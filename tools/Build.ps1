@@ -15,8 +15,8 @@ Runs the Silverlight360 SDK's Build-XboxApp.ps1 on the dashboard, as one of:
 Both then compile Silverdash360.dll to a native image (Silverdash360.ni.dll)
 with XboxNGen, as the SDK's Build-XboxApp.ps1 does (see its docs\native-images.md), so
 the dashboard's code runs compiled instead of through the runtime's IL
-interpreter. That runs xenia-edge (from the silverlight-build branch of
-jessenic/xenia-edge) for a minute or two, and fails while another xenia-edge
+interpreter. That runs xenia-edge (has207/xenia-edge from
+commit 1198c6b on) for a minute or two, and fails while another xenia-edge
 is running. -NoNGen leaves the image out; the package then runs interpreted.
 The image is unsigned: it runs in xenia-edge and on consoles that run
 unsigned code, as Silverdash360 needs anyway.

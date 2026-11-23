@@ -76,7 +76,9 @@ namespace Silverdash360.Debugging
         private JsonObject Probe(DebugRequest r)
         {
             string target = r.Args[0];
-            uint flags = r.Args.Count > 1 ? Convert.ToUInt32(r.Args[1], 16) : 8;
+            // A DLL (0x8) of the title's process (0x1): the console's loader refuses a title thread's load into the
+            // system process.
+            uint flags = r.Args.Count > 1 ? Convert.ToUInt32(r.Args[1], 16) : 9;
             string name = target.Substring(target.LastIndexOf('\\') + 1);
             using (NativeBuffer text = new NativeBuffer(Encoding.UTF8.GetBytes(name + "\0")))
             using (NativeBuffer path = new NativeBuffer(Encoding.UTF8.GetBytes(target + "\0")))
