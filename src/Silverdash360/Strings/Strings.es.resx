@@ -1708,7 +1708,7 @@
     <value>Puerta de enlace</value>
   </data>
   <data name="Network.Field.Gateway.Ask" xml:space="preserve">
-    <value>Escriba la puerta de enlace, por ejemplo 192.168.1.10.</value>
+    <value>Escriba la puerta de enlace, por ejemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
     <value>{0} no es una puerta de enlace válida.</value>
@@ -1726,7 +1726,7 @@
     <value>Servidor DNS principal</value>
   </data>
   <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
-    <value>Escriba el servidor DNS principal, por ejemplo 192.168.1.10.</value>
+    <value>Escriba el servidor DNS principal, por ejemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
     <value>{0} no es un servidor DNS principal válido.</value>
@@ -1735,7 +1735,7 @@
     <value>Servidor DNS secundario</value>
   </data>
   <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
-    <value>Escriba el servidor DNS secundario, por ejemplo 192.168.1.10.</value>
+    <value>Escriba el servidor DNS secundario, por ejemplo 192.168.1.2.</value>
   </data>
   <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
     <value>{0} no es un servidor DNS secundario válido.</value>
@@ -1744,7 +1744,7 @@
     <value>Máscara de subred</value>
   </data>
   <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
-    <value>Escriba la máscara de subred, por ejemplo 192.168.1.10.</value>
+    <value>Escriba la máscara de subred, por ejemplo 255.255.255.0.</value>
   </data>
   <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
     <value>{0} no es una máscara de subred válida.</value>

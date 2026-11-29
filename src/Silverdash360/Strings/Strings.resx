@@ -2260,7 +2260,7 @@ Restart now?</value>
     <comment>Row title and keyboard title</comment>
   </data>
   <data name="Network.Field.Gateway.Ask" xml:space="preserve">
-    <value>Enter the gateway, such as 192.168.1.10.</value>
+    <value>Enter the gateway, such as 192.168.1.1.</value>
     <comment>Keyboard description</comment>
   </data>
   <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
@@ -2272,11 +2272,11 @@ Restart now?</value>
     <comment>Row title and keyboard title</comment>
   </data>
   <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
-    <value>Enter the ip address, such as 192.168.1.10.</value>
+    <value>Enter the IP address, such as 192.168.1.10.</value>
     <comment>Keyboard description (the English lowercases the field's name)</comment>
   </data>
   <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
-    <value>{0} isn't a valid ip address.</value>
+    <value>{0} isn't a valid IP address.</value>
     <comment>Status message; {0} is what was typed</comment>
   </data>
   <data name="Network.Field.PrimaryDns" xml:space="preserve">
@@ -2284,11 +2284,11 @@ Restart now?</value>
     <comment>Row title and keyboard title</comment>
   </data>
   <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
-    <value>Enter the primary dns server, such as 192.168.1.10.</value>
+    <value>Enter the primary DNS server, such as 192.168.1.1.</value>
     <comment>Keyboard description (the English lowercases the field's name)</comment>
   </data>
   <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
-    <value>{0} isn't a valid primary dns server.</value>
+    <value>{0} isn't a valid primary DNS server.</value>
     <comment>Status message; {0} is what was typed</comment>
   </data>
   <data name="Network.Field.SecondaryDns" xml:space="preserve">
@@ -2296,11 +2296,11 @@ Restart now?</value>
     <comment>Row title and keyboard title</comment>
   </data>
   <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
-    <value>Enter the secondary dns server, such as 192.168.1.10.</value>
+    <value>Enter the secondary DNS server, such as 192.168.1.2.</value>
     <comment>Keyboard description (the English lowercases the field's name)</comment>
   </data>
   <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
-    <value>{0} isn't a valid secondary dns server.</value>
+    <value>{0} isn't a valid secondary DNS server.</value>
     <comment>Status message; {0} is what was typed</comment>
   </data>
   <data name="Network.Field.SubnetMask" xml:space="preserve">
@@ -2308,7 +2308,7 @@ Restart now?</value>
     <comment>Row title and keyboard title</comment>
   </data>
   <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
-    <value>Enter the subnet mask, such as 192.168.1.10.</value>
+    <value>Enter the subnet mask, such as 255.255.255.0.</value>
     <comment>Keyboard description</comment>
   </data>
   <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">

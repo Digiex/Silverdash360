@@ -1705,7 +1705,7 @@
     <value>Gateway</value>
   </data>
   <data name="Network.Field.Gateway.Ask" xml:space="preserve">
-    <value>Digite o gateway, por exemplo 192.168.1.10.</value>
+    <value>Digite o gateway, por exemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
     <value>{0} não é um gateway válido.</value>
@@ -1723,7 +1723,7 @@
     <value>Servidor DNS Primário</value>
   </data>
   <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
-    <value>Digite o servidor DNS primário, por exemplo 192.168.1.10.</value>
+    <value>Digite o servidor DNS primário, por exemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
     <value>{0} não é um servidor DNS primário válido.</value>
@@ -1732,7 +1732,7 @@
     <value>Servidor DNS Secundário</value>
   </data>
   <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
-    <value>Digite o servidor DNS secundário, por exemplo 192.168.1.10.</value>
+    <value>Digite o servidor DNS secundário, por exemplo 192.168.1.2.</value>
   </data>
   <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
     <value>{0} não é um servidor DNS secundário válido.</value>
@@ -1741,7 +1741,7 @@
     <value>Máscara de Sub-rede</value>
   </data>
   <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
-    <value>Digite a máscara de sub-rede, por exemplo 192.168.1.10.</value>
+    <value>Digite a máscara de sub-rede, por exemplo 255.255.255.0.</value>
   </data>
   <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
     <value>{0} não é uma máscara de sub-rede válida.</value>

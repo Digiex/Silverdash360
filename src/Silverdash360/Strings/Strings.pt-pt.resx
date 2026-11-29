@@ -664,19 +664,19 @@
     <value>Guardar estas definições</value>
   </data>
   <data name="Network.Field.Gateway.Ask" xml:space="preserve">
-    <value>Introduza o gateway, por exemplo 192.168.1.10.</value>
+    <value>Introduza o gateway, por exemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
     <value>Introduza o endereço IP, por exemplo 192.168.1.10.</value>
   </data>
   <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
-    <value>Introduza o servidor DNS primário, por exemplo 192.168.1.10.</value>
+    <value>Introduza o servidor DNS primário, por exemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
-    <value>Introduza o servidor DNS secundário, por exemplo 192.168.1.10.</value>
+    <value>Introduza o servidor DNS secundário, por exemplo 192.168.1.2.</value>
   </data>
   <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
-    <value>Introduza a máscara de sub-rede, por exemplo 192.168.1.10.</value>
+    <value>Introduza a máscara de sub-rede, por exemplo 255.255.255.0.</value>
   </data>
   <data name="Network.Ip.Description" xml:space="preserve">
     <value>Definições Básicas: o endereço IP da consola</value>
