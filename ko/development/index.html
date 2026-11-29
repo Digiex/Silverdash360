@@ -3,7 +3,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/ko/development/">
       <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Development - Silverdash360</title>
+    <title>개발 - Silverdash360</title>
     <link rel="stylesheet" href="../../css/theme.css">
     <link rel="stylesheet" href="../../css/theme_extra.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
@@ -11,8 +11,8 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Development";
-        var mkdocs_page_input_path = "development.md";
+        var mkdocs_page_name = "\uac1c\ubc1c";
+        var mkdocs_page_input_path = "development.ko.md";
         var mkdocs_page_url = "/Silverdash360/ko/development/";
       </script>
     
@@ -41,7 +41,7 @@
         </a>
   <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
+      <input type="text" name="q" placeholder="문서 검색" aria-label="문서 검색" title="검색어를 입력하세요">
   </form>
 </div>
     <div class="language-switcher">
@@ -98,7 +98,7 @@
     </div>
       </div>
 
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="탐색 메뉴">
               <ul>
                 <li class="toctree-l1"><a class="reference internal" href="../">홈</a>
                 </li>
@@ -111,57 +111,57 @@
                 <li class="toctree-l1"><a class="reference internal" href="../updating/">업데이트</a>
                 </li>
               </ul>
-              <p class="caption"><span class="caption-text">Using it</span></p>
+              <p class="caption"><span class="caption-text">사용하기</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Getting around</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">둘러보기</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Games and apps</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">게임과 앱</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../media/">미디어</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">설정</a>
                   </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">문제 해결</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problems and ideas</a>
+                <li class="toctree-l1"><a class="reference internal" href="../issues/">문제와 아이디어</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                <li class="toctree-l1"><a class="reference internal" href="../contributing/">기여하기</a>
                 </li>
               </ul>
               <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Translating</a>
+                <li class="toctree-l1"><a class="reference internal" href="../translating/">번역하기</a>
                 </li>
               </ul>
               <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Development</a>
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">개발</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Building</a>
+    <li class="toctree-l2"><a class="reference internal" href="#building">빌드</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">The runtime</a>
+    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">런타임</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Releases</a>
+    <li class="toctree-l2"><a class="reference internal" href="#releases">릴리스</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">The documentation</a>
+    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">문서</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Debug server and tests</a>
+    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">디버그 서버와 테스트</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">Running in xenia-edge</a>
+    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">xenia-edge에서 실행</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Screenshots for the docs</a>
+    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">문서용 스크린샷</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">The test library</a>
+    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">테스트 라이브러리</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">How it works</a>
+    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">작동 방식</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Extending it</a>
+    <li class="toctree-l2"><a class="reference internal" href="#extending-it">확장하기</a>
     </li>
     </ul>
                 </li>
@@ -171,7 +171,7 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+      <nav class="wy-nav-top" role="navigation" aria-label="모바일 탐색 메뉴">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../">Silverdash360</a>
         
@@ -179,10 +179,10 @@
       <div class="wy-nav-content">
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Development</li>
+    <li><a href="../" class="icon icon-home" aria-label="문서"></a></li>
+      <li class="breadcrumb-item active">개발</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.md">Edit on Digiex/Silverdash360</a>
+          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.ko.md">편집: Digiex/Silverdash360</a>
     </li>
   </ul>
   <hr>
@@ -190,98 +190,98 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="development">Development<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360 is C# and XAML for the Xbox 360's Silverlight platform, built with the <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK.</p>
-<h2 id="building">Building<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>You need what Silverlight360 needs (see its <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">getting started guide</a>), including a runtime profile (see <a href="#the-runtime">The runtime</a>). First, once after cloning, in PowerShell:</p>
+                <h1 id="development">개발<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360은 Xbox 360의 Silverlight 플랫폼용 C#과 XAML이며, <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK로 빌드합니다.</p>
+<h2 id="building">빌드<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
+<p>Silverlight360에 필요한 것(그 <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">시작 가이드</a> 참조)이 필요하며, 런타임 프로필도 포함됩니다(<a href="#the-runtime">런타임</a> 참조). 먼저 복제한 뒤 한 번, PowerShell에서:</p>
 <pre><code class="language-powershell">.\tools\Configure.ps1
 </code></pre>
-<p>It finds Silverlight360: <code>-Sdk &lt;folder&gt;</code>, the <code>SILVERLIGHT360</code> environment variable, the last configuration, or a <code>Silverlight360</code> clone next to this repository; with none, it offers to clone it there (<code>-CloneSdk</code> without asking). It then runs Silverlight360's own <code>tools\Configure.ps1</code>, which checks MSBuild, the Silverlight 3 SDK and the runtime profile, gets XboxNGen and finds xenia-edge (or offers to download it); <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> and <code>-NonInteractive</code> go to it. Then it downloads <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>'s release, which the package needs for HTTPS, checks it against its SHA-256 and unpacks it into <code>lib\Silverlight360.Https</code> (git ignores it). Last it checks what this repository's other tools need, all optional, as building needs none of it: Python 3.7 or later for <code>tools\deploy.py</code>, <code>tools\screenshot.py</code> and the tests, the GitHub CLI for <code>tools\Release.ps1</code> and MkDocs for the docs. What it found goes to <code>config.json</code> (git ignores it), so the other tools need no <code>-Sdk</code>; <code>.\tools\Configure.ps1 -Show</code> prints it. Run it again after installing something it reports missing, or to update XboxNGen.</p>
-<p>Then:</p>
+<p>Silverlight360을 찾습니다. <code>-Sdk &lt;folder&gt;</code>, <code>SILVERLIGHT360</code> 환경 변수, 마지막 구성, 또는 이 저장소 옆의 <code>Silverlight360</code> 복제본 순입니다. 없으면 그곳에 복제할지 묻습니다(<code>-CloneSdk</code>는 묻지 않고 복제). 그런 다음 Silverlight360 자체의 <code>tools\Configure.ps1</code>을 실행합니다. 이 스크립트는 MSBuild, Silverlight 3 SDK, 런타임 프로필을 확인하고, XboxNGen을 받고, xenia-edge를 찾습니다(또는 다운로드할지 묻습니다). <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code>, <code>-NonInteractive</code>는 그쪽으로 넘어갑니다. 다음으로 패키지가 HTTPS에 쓰는 <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>의 릴리스를 다운로드해 SHA-256으로 확인하고 <code>lib\Silverlight360.Https</code>에 풉니다(git이 무시합니다). 마지막으로 이 저장소의 다른 도구에 필요한 것을 확인합니다. 빌드에는 필요 없으므로 모두 선택 사항입니다. <code>tools\deploy.py</code>, <code>tools\screenshot.py</code>, 테스트용 Python 3.7 이상, <code>tools\Release.ps1</code>용 GitHub CLI, 문서용 MkDocs입니다. 찾은 것은 <code>config.json</code>(git이 무시합니다)에 기록되므로 다른 도구에는 <code>-Sdk</code>가 필요 없습니다. <code>.\tools\Configure.ps1 -Show</code>는 그 내용을 출력합니다. 없다고 알려 준 것을 설치한 뒤나 XboxNGen을 업데이트하려면 다시 실행하세요.</p>
+<p>그다음:</p>
 <pre><code class="language-powershell">.\tools\Build.ps1 -Debug
 </code></pre>
-<p>Every build is one of two:</p>
+<p>빌드는 다음 두 가지 중 하나입니다.</p>
 <ul>
-<li><code>-Debug</code> starts with the debug server on (see below) and lands in <code>src\Silverdash360\bin\Debug\xbox\</code>. <code>tools\deploy.py</code>, <code>tools\Run.ps1</code> and the tests use it.</li>
-<li><code>-Release</code> starts with the debug server off, until Settings &gt; <strong>Debug server</strong> turns it on, and lands in <code>src\Silverdash360\bin\Release\xbox\</code>. Builds for others are these. <code>tools\Run.ps1 -Release</code> runs it.</li>
+<li><code>-Debug</code>는 디버그 서버가 켜진 상태로 시작하며(아래 참조), <code>src\Silverdash360\bin\Debug\xbox\</code>에 만들어집니다. <code>tools\deploy.py</code>, <code>tools\Run.ps1</code>, 테스트가 이것을 씁니다.</li>
+<li><code>-Release</code>는 설정 &gt; <strong>디버그 서버</strong>로 켤 때까지 디버그 서버가 꺼진 상태로 시작하며, <code>src\Silverdash360\bin\Release\xbox\</code>에 만들어집니다. 다른 사람을 위한 빌드는 이것입니다. <code>tools\Run.ps1 -Release</code>가 실행합니다.</li>
 </ul>
-<p>Both compile <code>Silverdash360.dll</code> to a native image, <code>Silverdash360.ni.dll</code>, with <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> (as the SDK's <code>Build-XboxApp.ps1</code> does by default; see its <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">native images</a> page), so the dashboard's code runs compiled instead of through the runtime's IL interpreter: on a console its benchmarks run tens to hundreds of times faster. That runs <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (commit 1198c6b or later), the one <code>tools\Configure.ps1</code> set up, for a minute or so, and can't while another xenia-edge runs. <code>-NoNGen</code> builds without the image, quicker; that package runs interpreted. The image is unsigned, which the consoles Silverdash360 runs on allow.</p>
-<p>An image is bound to the exact <code>Silverdash360.dll</code> it was made from: one left beside a newer <code>Silverdash360.dll</code> stops the runtime as it starts. A build always has a matching one or none, and <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code> and the in-app update rename or delete an installed image when what they put in has none. Settings lists <strong>XboxNGen</strong> while the image is loaded, as XboxNGen's license asks.</p>
-<p><code>-AppOnly</code> writes Silverdash360's own files alone, without the runtime but with the native image, into <code>bin\&lt;Debug|Release&gt;\app\</code>. The image is made in the whole package first, which stays in <code>bin\&lt;Debug|Release&gt;\xbox\</code>, and fits only a runtime made from the same donor app as the SDK's profile (Plex's, as the base package's is); <code>-NoNGen</code> leaves it out. <code>-Sdk</code> picks another SDK than the one <code>Configure.ps1</code> found, as the <code>SILVERLIGHT360</code> environment variable does.</p>
-<p>The package runs as the title the SDK's runtime profile came from (Plex by default), so it's started like that app. The debug server listens on port 4601 without a password, which is why Release builds leave it off: turning it on lets anyone on the network control the dashboard.</p>
-<h2 id="the-runtime">The runtime<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360 runs on the Silverlight platform the console's own apps shipped with: the runtime (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> and the rest) and its framework assemblies. They're Microsoft's and the donor app's, so GitHub releases have only Silverdash360's own files, and users get the runtime with the base package from the <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex thread</a> (see <a href="../install/">Installing</a>). To build Silverdash360, or to make the base package, make the runtime yourself from the Plex app for Xbox 360, version 0.0.0.7, extracted; the <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360 getting started guide</a> says where to get it and how to extract it. In PowerShell in the Silverlight360 folder:</p>
+<p>둘 다 <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a>으로 <code>Silverdash360.dll</code>을 네이티브 이미지 <code>Silverdash360.ni.dll</code>로 컴파일하므로(SDK의 <code>Build-XboxApp.ps1</code>의 기본 동작과 같습니다. 그 <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">네이티브 이미지</a> 페이지 참조), 대시보드의 코드는 런타임의 IL 인터프리터를 거치지 않고 컴파일된 상태로 실행됩니다. 본체에서 벤치마크는 수십 배에서 수백 배 빠르게 실행됩니다. 이 과정은 <code>tools\Configure.ps1</code>이 설정한 <a href="https://github.com/has207/xenia-edge">xenia-edge</a>(커밋 1198c6b 이후)를 1분쯤 실행하며, 다른 xenia-edge가 실행 중이면 할 수 없습니다. <code>-NoNGen</code>은 이미지 없이 더 빨리 빌드하며, 그 패키지는 인터프리터로 실행됩니다. 이미지는 서명되어 있지 않으며, Silverdash360이 실행되는 본체는 이를 허용합니다.</p>
+<p>이미지는 만들어진 바로 그 <code>Silverdash360.dll</code>에 묶여 있습니다. 더 새로운 <code>Silverdash360.dll</code> 옆에 남은 이미지는 런타임이 시작할 때 런타임을 멈춥니다. 빌드에는 항상 맞는 이미지가 있거나 아예 없으며, <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code>, 앱 내 업데이트는 넣는 것에 이미지가 없으면 설치된 이미지의 이름을 바꾸거나 삭제합니다. XboxNGen의 라이선스가 요구하는 대로, 이미지가 로드되어 있는 동안 설정에 <strong>XboxNGen</strong>이 표시됩니다.</p>
+<p><code>-AppOnly</code>는 런타임 없이 네이티브 이미지와 함께 Silverdash360 자체의 파일만 <code>bin\&lt;Debug|Release&gt;\app\</code>에 씁니다. 이미지는 먼저 전체 패키지에서 만들어지고, 그 패키지는 <code>bin\&lt;Debug|Release&gt;\xbox\</code>에 남습니다. 이미지는 SDK의 프로필과 같은 도너 앱(기본 패키지와 같은 Plex의 것)으로 만든 런타임에만 맞습니다. <code>-NoNGen</code>은 이미지를 뺍니다. <code>-Sdk</code>는 <code>SILVERLIGHT360</code> 환경 변수처럼 <code>Configure.ps1</code>이 찾은 것과 다른 SDK를 고릅니다.</p>
+<p>패키지는 SDK의 런타임 프로필이 나온 타이틀(기본값은 Plex)로 실행되므로, 그 앱처럼 시작됩니다. 디버그 서버는 암호 없이 포트 4601에서 대기합니다. 그래서 Release 빌드는 디버그 서버를 꺼 둡니다. 켜면 네트워크의 누구나 대시보드를 조작할 수 있기 때문입니다.</p>
+<h2 id="the-runtime">런타임<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
+<p>Silverdash360은 본체 자체의 앱이 함께 출시된 Silverlight 플랫폼에서 실행됩니다. 런타임(<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> 등)과 그 프레임워크 어셈블리입니다. 이것은 Microsoft와 도너 앱의 것이므로 GitHub 릴리스에는 Silverdash360 자체의 파일만 있고, 사용자는 <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex 스레드</a>의 기본 패키지로 런타임을 받습니다(<a href="../install/">설치</a> 참조). Silverdash360을 빌드하거나 기본 패키지를 만들려면, 압축을 푼 Xbox 360용 Plex 앱 버전 0.0.0.7에서 런타임을 직접 만드세요. 어디서 받고 어떻게 푸는지는 <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360 시작 가이드</a>에 있습니다. Silverlight360 폴더의 PowerShell에서:</p>
 <pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
 </code></pre>
-<p>The runtime is the <code>runtime\plex-2015\package</code> folder it makes, once for every version of Silverdash360. A build puts it and Silverdash360's files together; so does copying a release zip's files over a copy of that folder. The package's <code>default.xex</code> is the platform's, changed to drop the donor app's title, so it starts only on a console that runs homebrew.</p>
-<h2 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
+<p>런타임은 이것이 만드는 <code>runtime\plex-2015\package</code> 폴더이며, Silverdash360의 모든 버전에 한 번만 만들면 됩니다. 빌드는 이것과 Silverdash360의 파일을 합칩니다. 릴리스 zip의 파일을 그 폴더의 사본 위에 복사해도 마찬가지입니다. 패키지의 <code>default.xex</code>는 플랫폼의 것을 도너 앱의 타이틀을 빼도록 바꾼 것이므로, 홈브루를 실행하는 본체에서만 시작됩니다.</p>
+<h2 id="releases">릴리스<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
 <pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
 .\tools\Release.ps1
 </code></pre>
-<p><code>Release.ps1</code> makes a Release build of Silverdash360's own files (<code>Build.ps1 -Release -AppOnly</code>, the ones the SDK's <code>XboxAppOnly</code> lists), zips them with an <code>INSTALL.txt</code>, and publishes the zip on GitHub Releases with the commits since the last release as its notes. The zip has no <code>default.xex</code>, runtime or framework assemblies, nor images of them: those are Microsoft's and the donor app's, and the script stops if one is there, so whoever installs it lays it over the base package or a runtime profile of their own.</p>
-<p>The zip always has the native image of its <code>Silverdash360.dll</code> too, which the build makes in the whole Release package, and <code>NativeImage.txt</code>, the runtime the image was made against: each of the runtime's native images and <code>xcoreclr.dll</code>, with its size. The base package's runtime is that one (Plex's). The in-app update installs the image only when the files in the dashboard's folder match the record; otherwise it leaves the image out and the dashboard runs interpreted. <code>INSTALL.txt</code> says to leave it out by hand over another runtime.</p>
-<p>Every release has a higher version than the last, tagged <code>v&lt;version&gt;</code>. That's <code>Silverdash360Version</code> in <code>Silverdash360.csproj</code> when it's higher than the last release's, so a minor or major version can be set by hand; otherwise the script raises the last release's patch number (or the part <code>-Bump Minor</code> or <code>-Bump Major</code> names). A new version is committed to the project file and that commit pushed, so the release is built and tagged from it; everything before it has to be committed and pushed already. The release's title has the build number settings shows. The script needs the GitHub CLI (<code>gh</code>) signed in. <code>-DryRun</code> shows the version, builds the zip and shows the notes, without committing, pushing or publishing. <code>-Highlight 'Huge performance improvements'</code> puts lines at the top of the notes, above the commits; the update screen shows the notes' first lines. <code>-NotesFile &lt;file&gt;</code> uses a Markdown file of notes written for the dashboard's users instead of the commits; the update screen shows its first 12 lines as plain text, so put what matters most first, a line each.</p>
-<p><code>.\tools\Release.ps1 -Console</code> makes the base package that the <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex thread</a> offers, and releases nothing: the whole Release package, runtime included, in a <code>Silverdash360</code> folder (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>) to copy to the console. It has the donor app's and Microsoft's files, so it's posted on Digiex rather than on GitHub. Beside the folder it has <code>install_updates.cmd</code> and <code>install_updates.command</code> (<code>tools\package</code>), which download the latest GitHub release and put its files into the folder as the dashboard's own update does: checked against GitHub's SHA-256, without <code>INSTALL.txt</code>, and without the native images over another runtime than <code>NativeImage.txt</code> lists.</p>
-<h2 id="the-documentation">The documentation<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
-<p>This site is the <code>docs</code> folder, built with <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>). A push to <code>master</code> that changes it publishes it to GitHub Pages (<code>.github/workflows/docs.yml</code>). To preview it:</p>
+<p><code>Release.ps1</code>은 Silverdash360 자체의 파일(<code>Build.ps1 -Release -AppOnly</code>, SDK의 <code>XboxAppOnly</code>가 나열하는 파일)을 Release 빌드로 만들고, <code>INSTALL.txt</code>와 함께 zip으로 묶어, 지난 릴리스 이후의 커밋을 노트로 붙여 GitHub Releases에 게시합니다. zip에는 <code>default.xex</code>, 런타임, 프레임워크 어셈블리, 그 이미지가 없습니다. 그것은 Microsoft와 도너 앱의 것이며, 하나라도 있으면 스크립트가 멈춥니다. 그래서 설치하는 사람은 기본 패키지나 직접 만든 런타임 프로필 위에 덮어씁니다.</p>
+<p>zip에는 항상 그 <code>Silverdash360.dll</code>의 네이티브 이미지도 들어 있습니다. 빌드가 전체 Release 패키지에서 만드는 것입니다. 그리고 이미지를 만든 대상 런타임인 <code>NativeImage.txt</code>가 있습니다. 런타임의 각 네이티브 이미지와 <code>xcoreclr.dll</code>, 그리고 그 크기입니다. 기본 패키지의 런타임이 그것(Plex의 것)입니다. 앱 내 업데이트는 대시보드 폴더의 파일이 그 기록과 일치할 때만 이미지를 설치합니다. 그렇지 않으면 이미지를 빼고, 대시보드는 인터프리터로 실행됩니다. <code>INSTALL.txt</code>는 다른 런타임 위에서는 직접 이미지를 빼라고 안내합니다.</p>
+<p>모든 릴리스는 지난 릴리스보다 높은 버전이며 <code>v&lt;version&gt;</code>으로 태그됩니다. <code>Silverdash360.csproj</code>의 <code>Silverdash360Version</code>이 지난 릴리스보다 높으면 그 버전이므로, 마이너나 메이저 버전은 직접 정할 수 있습니다. 그렇지 않으면 스크립트가 지난 릴리스의 패치 번호(또는 <code>-Bump Minor</code>나 <code>-Bump Major</code>가 지정한 부분)를 올립니다. 새 버전은 프로젝트 파일에 커밋되고 그 커밋이 푸시되어, 릴리스는 그 커밋에서 빌드되고 태그됩니다. 그 전의 모든 것은 이미 커밋되고 푸시되어 있어야 합니다. 릴리스 제목에는 설정에 표시되는 빌드 번호가 들어갑니다. 스크립트에는 로그인된 GitHub CLI(<code>gh</code>)가 필요합니다. <code>-DryRun</code>은 커밋, 푸시, 게시 없이 버전을 보여 주고, zip을 빌드하고, 노트를 보여 줍니다. <code>-Highlight 'Huge performance improvements'</code>는 노트 맨 위, 커밋 위에 줄을 넣습니다. 업데이트 화면은 노트의 첫 줄들을 보여 줍니다. <code>-NotesFile &lt;file&gt;</code>은 커밋 대신 대시보드 사용자를 위해 쓴 Markdown 노트 파일을 씁니다. 업데이트 화면은 그 처음 12줄을 일반 텍스트로 보여 주므로, 가장 중요한 것을 한 줄에 하나씩 앞에 두세요.</p>
+<p><code>.\tools\Release.ps1 -Console</code>은 <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex 스레드</a>에서 제공하는 기본 패키지를 만들며, 아무것도 릴리스하지 않습니다. 런타임을 포함한 전체 Release 패키지를 본체에 복사할 <code>Silverdash360</code> 폴더(<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>)에 담습니다. 도너 앱과 Microsoft의 파일이 들어 있으므로 GitHub이 아니라 Digiex에 게시됩니다. 폴더 옆에는 <code>install_updates.cmd</code>와 <code>install_updates.command</code>(<code>tools\package</code>)가 있으며, 최신 GitHub 릴리스를 다운로드해 대시보드 자체의 업데이트와 같은 방식으로 그 파일을 폴더에 넣습니다. GitHub의 SHA-256으로 확인하고, <code>INSTALL.txt</code>는 빼고, <code>NativeImage.txt</code>에 기록된 것과 다른 런타임 위에서는 네이티브 이미지를 뺍니다.</p>
+<h2 id="the-documentation">문서<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
+<p>이 사이트는 <a href="https://www.mkdocs.org/">MkDocs</a>(<code>mkdocs.yml</code>)로 빌드한 <code>docs</code> 폴더입니다. 이를 바꾸는 <code>master</code> 푸시가 GitHub Pages에 게시합니다(<code>.github/workflows/docs.yml</code>). 미리 보려면:</p>
 <pre><code class="language-powershell">pip install mkdocs==1.6.1
 python -m mkdocs serve
 </code></pre>
-<h2 id="debug-server-and-tests">Debug server and tests<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>While the debug server is on (from the start in a Debug build; in a Release build once Settings &gt; <strong>Debug server</strong> turns it on), it takes commands on TCP port 4601, one line each, and answers with a line of JSON: what the library holds, the console's functions called directly, memory, the log, what's on screen, button presses, frame rates and benchmarks of the dashboard's own work. Settings shows its address. The setting is kept, so a build deployed over one with it on starts with it on; it has no password, so anyone on the network can control the dashboard while it's on.</p>
+<h2 id="debug-server-and-tests">디버그 서버와 테스트<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
+<p>디버그 서버가 켜져 있는 동안(Debug 빌드에서는 시작부터, Release 빌드에서는 설정 &gt; <strong>디버그 서버</strong>로 켠 뒤부터) TCP 포트 4601에서 한 줄에 하나씩 명령을 받고, JSON 한 줄로 답합니다. 라이브러리의 내용, 직접 호출하는 본체의 함수, 메모리, 로그, 화면에 있는 것, 버튼 누르기, 프레임 속도, 대시보드 자체 작업의 벤치마크입니다. 설정에 주소가 표시됩니다. 설정은 보관되므로, 켜진 빌드 위에 배포한 빌드는 켜진 상태로 시작합니다. 암호가 없으므로 켜져 있는 동안에는 네트워크의 누구나 대시보드를 조작할 수 있습니다.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
-<p>The first runs the API, functional and performance tests against the console and can compare performance with an earlier run; the second is a shell for typing commands. See <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md">tests/README.md</a> for the commands, the protocol and adding tests.</p>
-<p>To put a new build on the console and start it, over the dashboard's own FTP server and the debug server:</p>
+<p>첫 번째는 본체를 대상으로 API, 기능, 성능 테스트를 실행하며, 이전 실행과 성능을 비교할 수 있습니다. 두 번째는 명령을 입력하는 셸입니다. 명령, 프로토콜, 테스트 추가는 <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md">tests/README.md</a>를 참조하세요.</p>
+<p>새 빌드를 대시보드 자체의 FTP 서버와 디버그 서버를 거쳐 본체에 올리고 시작하려면:</p>
 <pre><code class="language-bash">python tools/deploy.py 192.168.1.20 -- --suite functional
 </code></pre>
-<p>It finds where the dashboard runs from (else <code>/Hdd1/Apps/Silverdash360</code>), uploads only the files that changed, starts the new build through a staging folder so no running file is overwritten, checks it came up, and runs the tests given after <code>--</code>. See <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>.</p>
-<h2 id="running-in-xenia-edge">Running in xenia-edge<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
+<p>대시보드가 실행되는 위치(없으면 <code>/Hdd1/Apps/Silverdash360</code>)를 찾고, 바뀐 파일만 업로드하고, 실행 중인 파일을 덮어쓰지 않도록 스테이징 폴더를 거쳐 새 빌드를 시작하고, 시작되었는지 확인한 다음 <code>--</code> 뒤에 준 테스트를 실행합니다. <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">빌드 배포</a>를 참조하세요.</p>
+<h2 id="running-in-xenia-edge">xenia-edge에서 실행<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
 <pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
 </code></pre>
-<p><code>-ContentRoot</code> gives xenia a content folder of its own, so the dashboard can be tried on a known set of packages without touching xenia's (see <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>). The dashboard needs the XAM functions below, which xenia-edge doesn't have yet; they're on the <code>pr-dashboard-content</code> branch, to be proposed to xenia-edge.</p>
+<p><code>-ContentRoot</code>는 xenia에 별도의 콘텐츠 폴더를 주므로, xenia의 것을 건드리지 않고 알려진 패키지 모음으로 대시보드를 시험할 수 있습니다(<a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">xenia에서 테스트</a> 참조). 대시보드에는 아래의 XAM 함수가 필요한데, xenia-edge에는 아직 없습니다. 이 함수들은 <code>pr-dashboard-content</code> 브랜치에 있으며, xenia-edge에 제안할 예정입니다.</p>
 <table>
 <thead>
 <tr>
-<th>Function</th>
-<th>What the dashboard uses it for</th>
+<th>함수</th>
+<th>대시보드가 쓰는 용도</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Every package of every title, as the console's dashboard lists them</td>
+<td>본체의 대시보드처럼 모든 타이틀의 모든 패키지 나열</td>
 </tr>
 <tr>
 <td><code>XamContentGetMetaDataInternal</code></td>
-<td>A package header's names, description and art</td>
+<td>패키지 헤더의 이름, 설명, 아트</td>
 </tr>
 <tr>
 <td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Starting a package</td>
+<td>패키지 시작</td>
 </tr>
 </tbody>
 </table>
-<p>xenia's hard drive has only its <code>Content</code> folder, so a build run from <code>bin\Debug\xbox</code> can't save its library, art or logs. To have it save them, install it under the content folder: <code>-Install</code> copies the build to <code>&lt;ContentRoot&gt;\Silverdash360</code> and runs it from there, where the dashboard finds itself as <code>/Hdd1/Content/Silverdash360</code> and keeps its data in <code>Data</code> beside it. <code>-Fresh</code> deletes that <code>Data</code> first, as a new install.</p>
+<p>xenia의 하드 드라이브에는 <code>Content</code> 폴더만 있으므로, <code>bin\Debug\xbox</code>에서 실행한 빌드는 라이브러리, 아트, 로그를 저장할 수 없습니다. 저장하게 하려면 콘텐츠 폴더 아래에 설치하세요. <code>-Install</code>은 빌드를 <code>&lt;ContentRoot&gt;\Silverdash360</code>에 복사하고 그곳에서 실행하며, 대시보드는 자신을 <code>/Hdd1/Content/Silverdash360</code>으로 인식하고 그 옆의 <code>Data</code>에 데이터를 보관합니다. <code>-Fresh</code>는 새로 설치한 것처럼 먼저 그 <code>Data</code>를 삭제합니다.</p>
 <pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
 </code></pre>
-<h3 id="screenshots-for-the-docs">Screenshots for the docs<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code> takes the docs' screenshots from a running dashboard; <code>tools/Screenshots.ps1</code> does it in xenia, a language at a time, as a console set to that language and a country that speaks it, with the test library's titles:</p>
+<h3 id="screenshots-for-the-docs">문서용 스크린샷<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
+<p><code>tools/docs_screenshots.py</code>는 실행 중인 대시보드에서 문서의 스크린샷을 찍습니다. <code>tools/Screenshots.ps1</code>은 xenia에서 한 번에 한 언어씩, 그 언어로 설정되고 그 언어를 쓰는 나라로 설정된 본체처럼, 테스트 라이브러리의 타이틀로 찍습니다.</p>
 <pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
 </code></pre>
-<p>English ones are <code>docs/images/&lt;name&gt;.webp</code>, others <code>&lt;name&gt;.&lt;language&gt;.webp</code>, which the docs' pages in that language show (<a href="../translating/#translating-the-docs">Translating the docs</a>).</p>
-<h3 id="the-test-library">The test library<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>To try the UI with a library of any size where there's little installed, as in xenia, Debug builds have a test library: made-up packages for real titles, listed with the console's own. The shelves, filters, search, storage and title pages treat them as real packages, and their box art and details come from x360db and xdb by title ID, as any title's do. Nothing of them is on a drive, so starting one only says it's in the test library, and they aren't kept in the library cache.</p>
+<p>영어 스크린샷은 <code>docs/images/&lt;name&gt;.webp</code>, 다른 언어는 <code>&lt;name&gt;.&lt;language&gt;.webp</code>이며, 그 언어의 문서 페이지에 표시됩니다(<a href="../translating/#translating-the-docs">문서 번역하기</a>).</p>
+<h3 id="the-test-library">테스트 라이브러리<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
+<p>xenia처럼 설치된 것이 적은 곳에서 어떤 크기의 라이브러리로든 UI를 시험할 수 있도록, Debug 빌드에는 테스트 라이브러리가 있습니다. 실제 타이틀을 위한 가짜 패키지로, 본체 자체의 것과 함께 표시됩니다. 선반, 필터, 검색, 저장소, 타이틀 페이지는 이를 실제 패키지처럼 다루며, 박스 아트와 세부 정보는 다른 타이틀처럼 타이틀 ID로 x360db와 xdb에서 가져옵니다. 드라이브에는 아무것도 없으므로 시작하면 테스트 라이브러리에 있다고만 알려 주고, 라이브러리 캐시에는 보관되지 않습니다.</p>
 <pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
 python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code> (or the debug server's <code>library.test</code>, on a console too) takes how many titles of each kind: Xbox 360 games, Arcade, Indie and XNA, original Xbox games and apps, up to 50 each here, or <code>all</code> for every one, about 7,000, or <code>off</code>. <code>library.test</code> reads the library again at once. In xenia, keep to 300 or so of each kind: with more, xenia stops with "Overflowed stackpoints" while the library is read, which a console doesn't (it shows 1,000 of each kind, about 3,800 titles, beside its own). The first 12 games each have an add-on, a title update and a save, for the title page's content. They're on a storage device of their own, <strong>Test library</strong> in the shelves' options.</p>
-<p>The titles are <code>tests/library/TestLibrary.tsv</code>, which <code>tools/test_library.py</code> makes: the Xbox 360 games from x360db's <code>games.json</code>, the original Xbox games from xdb, and the apps from an extracted app dump (<code>--apps &lt;folder&gt;</code>, each app's folder with its <code>default.xex</code>, read with xextool). Run it again to bring the titles up to date.</p>
-<p>To sign a profile in at the start, pass <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> in <code>-ExtraArgs</code>; xenia keeps the flags it's given in its config, so clear that line there to start with nobody signed in again. Signing in and out while the dashboard runs is xenia's Profile menu.</p>
-<p>The dashboard writes what it does to xenia's log as <code>(DbgPrint) [Silverdash] ...</code>. For the FTP server, run with <code>--systemlink_transport=off</code> (for example <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): otherwise xenia's System Link emulation carries the dashboard's sockets and nothing listens on the PC. xenia moves port 21 to 10021, and the hard drive has only its <code>Content</code> folder there.</p>
-<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Everything is C#. The console's own functions are called with <code>DllImport</code> by ordinal, with structures passed as pinned big-endian buffers: <code>NativeBuffer</code> and <code>BigEndian</code>, from Silverlight360's common library, Silverlight360.Common (<a href="https://digiex.github.io/Silverlight360/common-library/">its docs</a>), which the SDK's build references and packages beside <code>Silverdash360.dll</code>, with its own native image.</p>
+<p><code>-TestLibrary</code>(또는 본체에서도 쓸 수 있는 디버그 서버의 <code>library.test</code>)는 종류별 타이틀 수를 받습니다. Xbox 360 게임, 아케이드, 인디 및 XNA, Xbox 1 게임, 앱이며, 여기서는 각각 최대 50개, 또는 전부(약 7,000개)인 <code>all</code>, 또는 <code>off</code>입니다. <code>library.test</code>는 바로 라이브러리를 다시 읽습니다. xenia에서는 종류별 300개 정도로 유지하세요. 그보다 많으면 라이브러리를 읽는 동안 xenia가 "Overflowed stackpoints"로 멈춥니다. 본체에서는 그렇지 않습니다(자체 타이틀 옆에 종류별 1,000개, 약 3,800개 타이틀을 보여 줍니다). 처음 12개 게임에는 타이틀 페이지의 콘텐츠용으로 각각 추가 콘텐츠, 타이틀 업데이트, 저장된 게임이 있습니다. 이들은 별도의 저장 장치에 있으며, 선반 옵션의 <strong>테스트 라이브러리</strong>입니다.</p>
+<p>타이틀은 <code>tools/test_library.py</code>가 만드는 <code>tests/library/TestLibrary.tsv</code>입니다. Xbox 360 게임은 x360db의 <code>games.json</code>에서, Xbox 1 게임은 xdb에서, 앱은 압축을 푼 앱 덤프(<code>--apps &lt;folder&gt;</code>, 각 앱 폴더와 그 <code>default.xex</code>, xextool로 읽음)에서 가져옵니다. 타이틀을 최신으로 만들려면 다시 실행하세요.</p>
+<p>시작할 때 프로필로 로그인하려면 <code>-ExtraArgs</code>에 <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code>를 넘기세요. xenia는 받은 플래그를 구성에 보관하므로, 다시 아무도 로그인하지 않은 상태로 시작하려면 그곳에서 그 줄을 지우세요. 대시보드 실행 중 로그인과 로그아웃은 xenia의 Profile 메뉴에서 합니다.</p>
+<p>대시보드는 하는 일을 xenia의 로그에 <code>(DbgPrint) [Silverdash] ...</code>로 씁니다. FTP 서버를 쓰려면 <code>--systemlink_transport=off</code>로 실행하세요(예: <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>). 그렇지 않으면 xenia의 System Link 에뮬레이션이 대시보드의 소켓을 가져가서 PC에서 아무것도 대기하지 않습니다. xenia는 포트 21을 10021로 옮기며, 그곳의 하드 드라이브에는 <code>Content</code> 폴더만 있습니다.</p>
+<h2 id="how-it-works">작동 방식<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<p>모든 것이 C#입니다. 본체 자체의 함수는 서수로 <code>DllImport</code>해 호출하며, 구조체는 고정된 빅 엔디언 버퍼로 넘깁니다. Silverlight360의 공통 라이브러리인 Silverlight360.Common(<a href="https://digiex.github.io/Silverlight360/common-library/">그 문서</a>)의 <code>NativeBuffer</code>와 <code>BigEndian</code>이며, SDK의 빌드가 참조하고 자체 네이티브 이미지와 함께 <code>Silverdash360.dll</code> 옆에 패키지로 넣습니다.</p>
 <pre><code>src/Silverdash360/
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
@@ -296,33 +296,33 @@ python tests/debugclient.py 192.168.1.20 library.test 50
   Debugging/  The debug server and its commands, on by default in Debug builds
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
-<p>The library is read the way the console's dashboard reads it:</p>
+<p>라이브러리는 본체의 대시보드가 읽는 방식으로 읽습니다.</p>
 <ol>
-<li><strong>Content</strong>: <code>XamContentAggregateCreateEnumerator</code> over every title, for common content and for the signed-in profile, returning 0x200-byte <code>XCONTENT_DATA_INTERNAL</code> records: of every type on a first start or a full refresh, otherwise of the types that start games and apps (see below).</li>
-<li><strong>Metadata</strong>: <code>XamContentGetMetaDataInternal</code> per package, for names, description, publisher, version, size and thumbnails.</li>
-<li><strong>Profile</strong>: <code>XamUserGetSigninInfo</code>, <code>XamUserReadProfileSettings</code> for the gamer card, <code>XamUserCreateTitlesPlayedEnumerator</code> and <code>XamUserCreateAchievementEnumerator</code>, and <code>XamReadTile</code> for game tiles and gamer pictures.</li>
-<li><strong>Launching</strong>: <code>XamContentLaunchImageInternalEx</code> with the package's record, after checking it isn't partly downloaded or damaged. An executable from an Apps or Games folder starts with <code>XamLoaderLaunchTitleEx</code> and flags 0, with its folder as the D: drive.</li>
-<li><strong>FTP</strong>: the console's Winsock (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) on threads of its own, and the kernel's file calls on the drives' device paths.</li>
+<li><strong>콘텐츠</strong>: 모든 타이틀에 대해, 공통 콘텐츠와 로그인한 프로필용으로 <code>XamContentAggregateCreateEnumerator</code>를 실행해 0x200바이트 <code>XCONTENT_DATA_INTERNAL</code> 레코드를 받습니다. 처음 시작하거나 전체 새로 고침을 할 때는 모든 유형의 것을, 그 밖에는 게임과 앱을 시작하는 유형의 것을 받습니다(아래 참조).</li>
+<li><strong>메타데이터</strong>: 패키지마다 <code>XamContentGetMetaDataInternal</code>로 이름, 설명, 배급사, 버전, 크기, 썸네일을 읽습니다.</li>
+<li><strong>프로필</strong>: <code>XamUserGetSigninInfo</code>, 게이머 카드용 <code>XamUserReadProfileSettings</code>, <code>XamUserCreateTitlesPlayedEnumerator</code>와 <code>XamUserCreateAchievementEnumerator</code>, 게임 타일과 게이머 사진용 <code>XamReadTile</code>.</li>
+<li><strong>실행</strong>: 일부만 다운로드되었거나 손상되지 않았는지 확인한 뒤 패키지의 레코드로 <code>XamContentLaunchImageInternalEx</code>를 호출합니다. Apps나 Games 폴더의 실행 파일은 <code>XamLoaderLaunchTitleEx</code>와 플래그 0으로, 그 폴더를 D: 드라이브로 해서 시작합니다.</li>
+<li><strong>FTP</strong>: 별도 스레드에서 본체의 Winsock(<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...)과, 드라이브의 장치 경로에 대한 커널의 파일 호출을 씁니다.</li>
 </ol>
-<p><code>LibraryCache</code> keeps the records and the header metadata in the <code>Data</code> folder of the folder the dashboard is installed in: the console's packages and the Apps and Games executables, the same whoever is signed in, in <code>library.bin</code>, and each profile's own packages (its saves and themes) in <code>Profiles\&lt;offline XUID&gt;.bin</code>. A package is the profile's when the profile's enumeration found it, whatever its record's XUID says. On a start the saved library is shown first, the console's packages with the signed-in profile's. Then only the types that start games and apps, with disc installs and themes, are listed again: on a console each type listed costs over 2 s however few packages it has, plus about 16 ms a package, and those are a few hundred of thousands. The nine types are listed at once, a thread each, as the console's listings overlap: 25 s one after another, 13 s at once (the debug server's <code>library.types</code> times both). Add-ons, saves, avatar items, videos and the rest stay as saved; a title's page lists that title's packages again (an add-on holding an app, as Air Band is, keeps what was found in it), and <strong>Refresh library</strong> in settings lists everything. Only packages the files don't know have their headers read. With nobody signed in, only the console's are shown. A profile signing in or out from the Guide changes only the profile's part: the new profile's file and enumeration are read, the titles it and the old profile touch are built again (or copied, when only their played stats and saves change), and the console's packages stay as they are. A sign-in during a refresh pauses the refresh until the profile is shown. The debug server's <code>library.profile</code> times that step by step and checks it against a whole build. Reading the library, the art and the Marketplace pause while the user moves (<code>UiIdle</code>), and a save is written to a new file before the old one is replaced, so starting a game part way through doesn't lose it.</p>
-<p><strong>Themes</strong>: the theme in use is kept per profile in <code>Data\CurrentTheme\&lt;offline XUID&gt;</code>: its wallpapers and the colours worked out from the first, with <code>theme.txt</code> naming the theme (<code>package:&lt;title&gt;/&lt;file&gt;</code> or <code>builtin:&lt;n&gt;</code>). A start reads only the profile's theme choice; when it names the kept theme, the wallpapers and colours come from there, without mounting the package or sampling a wallpaper again. Theme files don't change, so the name is all that's compared. The built-in themes' list is read from the DashPack (<code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code> on a console) only when the theme picker wants it. A picture theme made in the Xbox Dashboard keeps its wallpaper as raw pixels rather than a JPEG: <code>RGB</code>, the width and height as big-endian words, then red, green and blue bytes a row at a time; <code>WallpaperImage</code> turns those into a <code>WriteableBitmap</code>'s pixels in the background. The theme picked is each profile's too, and nobody signed in's, in <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code>; one with no pick follows the Xbox Dashboard's theme, which for nobody signed in is Silverdash's own look. Themes from the editor are kept per profile in <code>Data\CustomTheme</code> and, saved for everyone, in <code>Data\SavedThemes</code>.</p>
-<p><strong>Media</strong>: the platform's player plays only from a URI, so the dashboard serves a file on a drive to it over HTTP on the console itself (port 4602, with a key made up at each start in every URL). A media server's files go through the same server, as the player won't play from another machine. Media servers are found with an SSDP search and browsed through their ContentDirectory; <code>tests/dlna_server.py</code> is a small one for trying it.</p>
-<p><strong>Art</strong> (<code>Services/MarketplaceArt.cs</code>): box art, the background, the banner and the tile come first from <a href="https://github.com/xenia-manager/x360db">x360db</a>, its own copies on GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; an original Xbox game's under its Xbox Originals release, as the Marketplace has it), kept as <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, for what isn't kept from the Marketplace already (art kept from it stays). An original Xbox game's box art that x360db doesn't have comes from <a href="https://github.com/xemu-project/xdb">xdb</a>, its cover's 256 by 365 thumbnail (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, so 4D530002 is <code>MS/002</code>), under the game's own ID, kept as <code>xdb-boxartlg.jpg</code>; without them, and for screenshots, from the Xbox Marketplace (<code>download.xbox.com</code> and the catalog, over HTTP). A title's details (its name, description, genre, developer, publisher and release date) come from x360db's <code>info.json</code> too, kept as <code>x360db-info.json</code>, and from the catalog only for a title x360db hasn't got. GitHub serves only HTTPS. The platform's <code>HttpWebRequest</code> does HTTPS, but only with the console's old certificate authorities (it reaches <code>api.github.com</code> and GitHub Pages today, not <code>github.com</code> or <code>example.com</code>) and on the UI thread, so it goes through <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>: libcurl on Mbed TLS with TLS 1.2 and 1.3, as <code>https360.dll</code> beside <code>default.xex</code> with <code>cacert.pem</code>, Mozilla's root certificates, called through <code>HttpsClient</code> in <code>Silverlight360.Https.dll</code>, which the project references. The app starts it with a 16 MB heap (<code>App.xaml.cs</code>), not the library's 96 MB. <code>tools\Configure.ps1</code> downloads them from its GitHub release, checked against its SHA-256, into <code>lib/Silverlight360.Https</code> (git ignores it); a newer release is a change of <code>$httpsVersion</code> and <code>$httpsSha256</code> there. It loads at 0x8D000000, a base free in a Silverlight app's process on the console. A file a source doesn't have leaves a <code>.missing</code> marker, asked again after 7 days, and a source that can't be reached is left for 2 minutes without holding up the other. The debug server's <code>net.https &lt;url&gt;</code> makes a request through Silverlight360.Https. <code>net.dropin</code> registers Silverlight360.Https's drop-in (<code>HttpsRequestCreator</code>) for <code>https://</code> until the dashboard starts again, so <code>net.fetch</code> (an <code>HttpWebRequest</code>) and <code>net.webclient</code> (a <code>WebClient</code> GET, or with a body a POST) go through it; the dashboard itself doesn't register it.</p>
-<p><strong>System settings</strong> (<code>Services/ConsoleSettings.cs</code>): the Xbox Dashboard's Console Settings (dash 2.0.17559) read and written as it does: XConfig settings through <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (user category 3, Xbox category 7), the video driver's options (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> and the system controller for the remote. Network Settings (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) goes through xam's network configuration (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, then <code>XnpConfig</code>; xam keeps it encrypted in XConfig category 5) and the wireless adapter's options (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Network Statistics measures with the console's sockets, a UDP echo to <code>x1ds.xboxlive.com:3074</code>, an upload to <code>networktest.xboxlive.com</code> and an HTTP download from <code>speedtest.xboxlive.com</code>, as the Xbox Dashboard does. System Info (<code>Services/SystemInfo.cs</code>) reads the serial number and console ID with <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, the kernel's versions from its exports, and the support codes as the Xbox Dashboard builds them, except E and P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> takes the console down when an app calls it, so those two are left out. For an HDMI or DVI display the resolution list adds the modes <code>VdEnumerateVideoModes</code> gives, but that calls back into managed code, which the console's runtime refuses (xenia's display never gets that far); the HDTV list is shown instead. A resolution is recorded with <code>VdSetDisplayModeOverride</code> for the display's next start. Its lists, the 83 time zones, 42 locales and the language lists, are in <code>ConsoleSettingsTables.cs</code>. The Xbox Dashboard takes a video setting into use by resetting its own display; Silverdash360 starts again instead, and for a resolution keeps the old one in <code>Data\display-trial.txt</code> to put back unless the start in the new one is confirmed within 10 seconds. Started again from a page of settings, it goes back to that page through the Settings section and System settings (<code>Data\settings-return.txt</code>), so B comes back the same way. The system controller's set commands (Remote Control's 0x95) go with no reply buffer: <code>HalSendSMCMessage</code> waits for a reply with the kernel held, and they send none. The debug server's <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> and <code>xconfig.av</code> read them.</p>
-<p><strong>Updates</strong>: the latest release comes from GitHub's API over HTTPS through Silverlight360.Https (see <strong>Art</strong>), on a background thread, and the zip from the release's download, following its redirect to GitHub's file storage. 0.1.4 and earlier fetch through the platform's <code>HttpWebRequest</code>, which reaches GitHub's API with the console's own certificate authorities; Silverlight360.Https keeps updates working if GitHub's certificates move to an authority the console doesn't know. The zip is checked against the release's size and SHA-256, its files written next to the dashboard's as <code>.new</code>, each running file renamed to <code>.old</code> (the system allows that for a file in use) and the new one put in its place; a failure puts the old ones back. A release's native image goes in only over the runtime its <code>NativeImage.txt</code> records; without it, the update renames an installed <code>Silverdash360.ni.dll</code> to <code>.old</code> as well, and the dashboard runs interpreted. The dashboard starts again, and the next start deletes the <code>.old</code> files. Debug builds don't look by themselves; the debug server's <code>update.check</code>, <code>update.verify</code> and <code>update.install</code> test it.</p>
-<h2 id="extending-it">Extending it<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
+<p><code>LibraryCache</code>는 레코드와 헤더 메타데이터를 대시보드가 설치된 폴더의 <code>Data</code> 폴더에 보관합니다. 누가 로그인하든 같은 본체의 패키지와 Apps 및 Games 실행 파일은 <code>library.bin</code>에, 각 프로필 자체의 패키지(저장된 게임과 테마)는 <code>Profiles\&lt;offline XUID&gt;.bin</code>에 보관합니다. 패키지는 레코드의 XUID와 상관없이 프로필의 열거가 찾은 것이면 그 프로필의 것입니다. 시작할 때는 저장한 라이브러리, 즉 본체의 패키지와 로그인한 프로필의 패키지를 먼저 보여 줍니다. 그다음 게임과 앱을 시작하는 유형만 디스크 설치와 테마와 함께 다시 나열합니다. 본체에서는 나열하는 유형마다 패키지가 아무리 적어도 2초 넘게 걸리고, 패키지마다 약 16ms가 더 걸리는데, 이 유형들은 수천 개 중 수백 개에 불과합니다. 본체의 나열은 겹쳐서 실행되므로 아홉 유형을 동시에, 각각 스레드 하나로 나열합니다. 하나씩 하면 25초, 동시에 하면 13초입니다(디버그 서버의 <code>library.types</code>가 둘 다 측정합니다). 추가 콘텐츠, 저장된 게임, 아바타 아이템, 비디오 등은 저장한 그대로 둡니다. 타이틀의 페이지는 그 타이틀의 패키지를 다시 나열하며(Air Band처럼 앱을 담은 추가 콘텐츠는 그 안에서 찾은 것을 유지합니다), 설정의 <strong>라이브러리 새로 고침</strong>은 모든 것을 나열합니다. 파일이 모르는 패키지만 헤더를 읽습니다. 아무도 로그인하지 않았으면 본체의 것만 보여 줍니다. 가이드에서 프로필이 로그인하거나 로그아웃하면 프로필 부분만 바뀝니다. 새 프로필의 파일과 열거를 읽고, 그 프로필과 이전 프로필이 관련된 타이틀을 다시 만들며(플레이 통계와 저장된 게임만 바뀌면 복사), 본체의 패키지는 그대로 둡니다. 새로 고침 중에 로그인하면 그 프로필이 표시될 때까지 새로 고침이 일시 중지됩니다. 디버그 서버의 <code>library.profile</code>은 그 단계를 하나씩 측정하고 전체 빌드와 비교해 확인합니다. 라이브러리, 아트, 마켓플레이스 읽기는 사용자가 움직이는 동안 일시 중지되며(<code>UiIdle</code>), 저장은 이전 파일을 바꾸기 전에 새 파일에 쓰므로 도중에 게임을 시작해도 잃지 않습니다.</p>
+<p><strong>테마</strong>: 사용 중인 테마는 프로필마다 <code>Data\CurrentTheme\&lt;offline XUID&gt;</code>에 보관됩니다. 배경 화면과 첫 번째 배경 화면에서 계산한 색, 그리고 테마 이름(<code>package:&lt;title&gt;/&lt;file&gt;</code> 또는 <code>builtin:&lt;n&gt;</code>)을 적은 <code>theme.txt</code>입니다. 시작할 때는 프로필의 테마 선택만 읽습니다. 그것이 보관한 테마를 가리키면 패키지를 마운트하거나 배경 화면을 다시 샘플링하지 않고 배경 화면과 색을 그곳에서 가져옵니다. 테마 파일은 바뀌지 않으므로 이름만 비교합니다. 내장 테마 목록은 테마 선택기가 원할 때만 DashPack(본체에서는 <code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code>)에서 읽습니다. Xbox 대시보드에서 만든 사진 테마는 배경 화면을 JPEG가 아니라 원시 픽셀로 보관합니다. <code>RGB</code>, 빅 엔디언 워드로 된 너비와 높이, 그다음 한 줄씩 빨강, 초록, 파랑 바이트입니다. <code>WallpaperImage</code>가 백그라운드에서 이를 <code>WriteableBitmap</code>의 픽셀로 바꿉니다. 고른 테마도 프로필마다, 그리고 아무도 로그인하지 않았을 때용으로 <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code>에 있습니다. 고른 것이 없으면 Xbox 대시보드의 테마를 따르며, 아무도 로그인하지 않았을 때 그것은 Silverdash 자체의 모습입니다. 편집기에서 만든 테마는 프로필마다 <code>Data\CustomTheme</code>에, 모든 사용자용으로 저장한 것은 <code>Data\SavedThemes</code>에 보관됩니다.</p>
+<p><strong>미디어</strong>: 플랫폼의 플레이어는 URI에서만 재생하므로, 대시보드는 드라이브의 파일을 본체 자체에서 HTTP로 제공합니다(포트 4602, 시작할 때마다 만드는 키가 모든 URL에 들어감). 플레이어는 다른 기기에서 재생하지 않으므로, 미디어 서버의 파일도 같은 서버를 거칩니다. 미디어 서버는 SSDP 검색으로 찾고 그 ContentDirectory로 탐색합니다. <code>tests/dlna_server.py</code>는 시험용 작은 서버입니다.</p>
+<p><strong>아트</strong>(<code>Services/MarketplaceArt.cs</code>): 박스 아트, 배경, 배너, 타일은 마켓플레이스에서 이미 보관한 것이 아니면(그것에서 보관한 아트는 그대로 둡니다) 먼저 <a href="https://github.com/xenia-manager/x360db">x360db</a>에서, GitHub Pages에 있는 그 자체의 사본(<code>titles/&lt;title ID&gt;/artwork/</code>, Xbox 1 게임은 마켓플레이스에 있는 대로 Xbox Originals 릴리스 아래)에서 가져와 <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>로 보관합니다. x360db에 없는 Xbox 1 게임의 박스 아트는 <a href="https://github.com/xemu-project/xdb">xdb</a>에서, 표지의 256×365 썸네일(<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, 따라서 4D530002는 <code>MS/002</code>)을 게임 자체의 ID로 가져와 <code>xdb-boxartlg.jpg</code>로 보관합니다. 그것이 없으면, 그리고 스크린샷은 Xbox 마켓플레이스(<code>download.xbox.com</code>과 카탈로그, HTTP)에서 가져옵니다. 타이틀의 세부 정보(이름, 설명, 장르, 개발사, 배급사, 출시일)도 x360db의 <code>info.json</code>에서 가져와 <code>x360db-info.json</code>으로 보관하며, x360db에 없는 타이틀만 카탈로그에서 가져옵니다. GitHub은 HTTPS만 제공합니다. 플랫폼의 <code>HttpWebRequest</code>는 HTTPS를 하지만 본체의 오래된 인증 기관으로만(현재 <code>api.github.com</code>과 GitHub Pages에는 연결되지만 <code>github.com</code>이나 <code>example.com</code>에는 안 됩니다), 그리고 UI 스레드에서만 하므로, <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>를 거칩니다. TLS 1.2와 1.3을 지원하는 Mbed TLS 기반 libcurl이며, <code>default.xex</code> 옆의 <code>https360.dll</code>과 Mozilla의 루트 인증서인 <code>cacert.pem</code>으로 되어 있고, 프로젝트가 참조하는 <code>Silverlight360.Https.dll</code>의 <code>HttpsClient</code>를 통해 호출합니다. 앱은 라이브러리의 96MB가 아니라 16MB 힙으로 시작합니다(<code>App.xaml.cs</code>). <code>tools\Configure.ps1</code>이 그 GitHub 릴리스에서 다운로드해 SHA-256으로 확인하고 <code>lib/Silverlight360.Https</code>에 넣습니다(git이 무시합니다). 새 릴리스는 그곳의 <code>$httpsVersion</code>과 <code>$httpsSha256</code>을 바꾸면 됩니다. 본체의 Silverlight 앱 프로세스에서 비어 있는 주소인 0x8D000000에 로드됩니다. 소스에 없는 파일은 <code>.missing</code> 표시를 남기고 7일 뒤에 다시 묻습니다. 연결할 수 없는 소스는 다른 소스를 막지 않고 2분 동안 내버려 둡니다. 디버그 서버의 <code>net.https &lt;url&gt;</code>은 Silverlight360.Https로 요청합니다. <code>net.dropin</code>은 대시보드가 다시 시작할 때까지 <code>https://</code>용으로 Silverlight360.Https의 드롭인(<code>HttpsRequestCreator</code>)을 등록하므로, <code>net.fetch</code>(<code>HttpWebRequest</code>)와 <code>net.webclient</code>(<code>WebClient</code> GET, 본문이 있으면 POST)가 그것을 거칩니다. 대시보드 자체는 이를 등록하지 않습니다.</p>
+<p><strong>시스템 설정</strong>(<code>Services/ConsoleSettings.cs</code>): Xbox 대시보드의 본체 설정(dash 2.0.17559)을 같은 방식으로 읽고 씁니다. <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code>을 통한 XConfig 설정(사용자 범주 3, Xbox 범주 7), 비디오 드라이버의 옵션(<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code>, 그리고 리모컨용 시스템 컨트롤러입니다. 네트워크 설정(<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>)은 xam의 네트워크 구성(<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, 그다음 <code>XnpConfig</code>, xam은 이를 XConfig 범주 5에 암호화해 보관합니다)과 무선 어댑터의 옵션(<code>XNetGetOpt</code>/<code>XNetSetOpt</code>)을 거칩니다. 네트워크 통계는 Xbox 대시보드처럼 본체의 소켓으로 측정합니다. <code>x1ds.xboxlive.com:3074</code>로의 UDP 에코, <code>networktest.xboxlive.com</code>으로의 업로드, <code>speedtest.xboxlive.com</code>에서의 HTTP 다운로드입니다. 시스템 정보(<code>Services/SystemInfo.cs</code>)는 <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>로 일련 번호와 본체 ID를, 내보내기에서 커널의 버전을 읽고, 지원 코드는 Xbox 대시보드가 만드는 대로 만듭니다. 단 E와 P는 예외입니다. <code>XamPackageManagerGetAuthoritativeManifestVersion</code>은 앱이 호출하면 본체를 멈추게 하므로 그 둘은 뺐습니다. HDMI나 DVI 디스플레이에서는 해상도 목록에 <code>VdEnumerateVideoModes</code>가 주는 모드를 더하지만, 이 함수는 관리 코드로 콜백하는데 본체의 런타임이 이를 거부합니다(xenia의 디스플레이는 거기까지 가지 않습니다). 그래서 대신 HDTV 목록을 보여 줍니다. 해상도는 디스플레이의 다음 시작을 위해 <code>VdSetDisplayModeOverride</code>로 기록됩니다. 그 목록, 즉 83개 표준 시간대, 42개 지역/국가, 언어 목록은 <code>ConsoleSettingsTables.cs</code>에 있습니다. Xbox 대시보드는 비디오 설정을 자체 디스플레이를 재설정해서 적용하지만, Silverdash360은 대신 다시 시작하며, 해상도의 경우 새 해상도로의 시작이 10초 안에 확인되지 않으면 되돌리도록 이전 해상도를 <code>Data\display-trial.txt</code>에 보관합니다. 설정 페이지에서 다시 시작하면 설정 섹션과 시스템 설정을 거쳐 그 페이지로 돌아가므로(<code>Data\settings-return.txt</code>), B로 같은 길을 되돌아옵니다. 시스템 컨트롤러의 설정 명령(리모컨 설정의 0x95)은 응답 버퍼 없이 보냅니다. <code>HalSendSMCMessage</code>는 커널을 잡은 채 응답을 기다리는데, 이 명령들은 응답을 보내지 않기 때문입니다. 디버그 서버의 <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code>와 <code>xconfig.av</code>가 이를 읽습니다.</p>
+<p><strong>업데이트</strong>: 최신 릴리스는 백그라운드 스레드에서 Silverlight360.Https(<strong>아트</strong> 참조)를 통해 HTTPS로 GitHub의 API에서 가져오고, zip은 릴리스의 다운로드에서 GitHub의 파일 저장소로의 리디렉션을 따라 가져옵니다. 0.1.4 이전 버전은 플랫폼의 <code>HttpWebRequest</code>로 가져오는데, 이것은 본체 자체의 인증 기관으로 GitHub의 API에 연결됩니다. Silverlight360.Https는 GitHub의 인증서가 본체가 모르는 기관으로 옮겨 가도 업데이트가 계속 작동하게 합니다. zip은 릴리스의 크기와 SHA-256으로 확인하고, 그 파일을 대시보드의 파일 옆에 <code>.new</code>로 쓰고, 실행 중인 각 파일의 이름을 <code>.old</code>로 바꾼 다음(시스템은 사용 중인 파일에 이를 허용합니다) 새 파일을 그 자리에 둡니다. 실패하면 이전 파일을 되돌립니다. 릴리스의 네이티브 이미지는 그 <code>NativeImage.txt</code>에 기록된 런타임 위에서만 들어갑니다. 그렇지 않으면 업데이트는 설치된 <code>Silverdash360.ni.dll</code>의 이름도 <code>.old</code>로 바꾸고, 대시보드는 인터프리터로 실행됩니다. 대시보드가 다시 시작하고, 다음 시작에서 <code>.old</code> 파일을 삭제합니다. Debug 빌드는 스스로 찾지 않습니다. 디버그 서버의 <code>update.check</code>, <code>update.verify</code>, <code>update.install</code>로 테스트합니다.</p>
+<h2 id="extending-it">확장하기<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>A new hub section</strong>: implement <code>IDashboardModule</code> (or derive from <code>DashboardModule</code>) and add it to <code>ModuleRegistry</code>, or call <code>ModuleRegistry.Register</code> before the hub is shown. A section gives a view, a header, an order and a legend, and hands the D-pad's left and right edges to the hub with <code>ForwardEdges</code>.</li>
-<li><strong>A new basic setting</strong>: add a <code>BasicSetting</code> to <code>BasicSettings.All</code> with <code>Since</code> one higher than the newest. Settings lists it, and the welcome screen opens once after the update that brings it, with it marked new.</li>
-<li><strong>Telling more apps from games</strong>: add an <code>ITitleClassifier</code> to <code>Library.Classifiers</code>. Classifiers are asked in order and the first answer wins.</li>
-<li><strong>Another content source</strong>: implement <code>IContentSource</code>, for example to list packages from a network share, and pass it to <code>Library</code>.</li>
-<li><strong>A new view of titles</strong>: <code>TileGrid</code> takes any <code>ITileTemplate</code>. <code>RowTemplate</code> makes rows from a <code>RowData</code> description, and <code>CoverTileTemplate</code> makes covers.</li>
+<li><strong>새 허브 섹션</strong>: <code>IDashboardModule</code>을 구현하거나(또는 <code>DashboardModule</code>에서 파생) <code>ModuleRegistry</code>에 추가하거나, 허브가 표시되기 전에 <code>ModuleRegistry.Register</code>를 호출합니다. 섹션은 뷰, 머리글, 순서, 안내를 제공하고, <code>ForwardEdges</code>로 방향 패드의 왼쪽과 오른쪽 끝을 허브에 넘깁니다.</li>
+<li><strong>새 기본 설정</strong>: 가장 새로운 것보다 하나 높은 <code>Since</code>로 <code>BasicSettings.All</code>에 <code>BasicSetting</code>을 추가합니다. 설정에 표시되고, 그것을 가져오는 업데이트 후에 시작 화면이 한 번 열리며 신규로 표시됩니다.</li>
+<li><strong>더 많은 앱을 게임과 구별하기</strong>: <code>Library.Classifiers</code>에 <code>ITitleClassifier</code>를 추가합니다. 분류기는 순서대로 질문받고 첫 답이 이깁니다.</li>
+<li><strong>다른 콘텐츠 소스</strong>: <code>IContentSource</code>를 구현해서, 예를 들어 네트워크 공유의 패키지를 나열하고, <code>Library</code>에 넘깁니다.</li>
+<li><strong>타이틀의 새 보기</strong>: <code>TileGrid</code>는 어떤 <code>ITileTemplate</code>이든 받습니다. <code>RowTemplate</code>은 <code>RowData</code> 설명으로 줄을 만들고, <code>CoverTileTemplate</code>은 표지를 만듭니다.</li>
 </ul>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Translating"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../translating/" class="btn btn-neutral float-left" title="번역하기"><span class="icon icon-circle-arrow-left"></span> 이전</a>
     </div>
 
   <hr>
@@ -332,7 +332,7 @@ tests/        The tests that run over the debug server, and a client for it
       <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
   </div>
 
-  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+  빌드: <a href="https://www.mkdocs.org/">MkDocs</a> / <a href="https://github.com/readthedocs/sphinx_rtd_theme">테마</a> 제공: <a href="https://readthedocs.org">Read the Docs</a>.
 </footer>
           
         </div>
@@ -350,7 +350,7 @@ tests/        The tests that run over the debug server, and a client for it
         </span>
     
     
-      <span><a href="../translating/" style="color: #fcfcfc">« Previous</a></span>
+      <span><a href="../translating/" style="color: #fcfcfc">« 이전</a></span>
     
     
   </span>
