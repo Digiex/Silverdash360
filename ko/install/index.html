@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="writer-html5" lang="es"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/ko/install/">
+      <link rel="shortcut icon" href="../../img/favicon.ico">
+    <title>설치 - Silverdash360</title>
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/theme_extra.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="../../extra.css" rel="stylesheet">
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\uc124\uce58";
+        var mkdocs_page_input_path = "install.ko.md";
+        var mkdocs_page_url = "/Silverdash360/ko/install/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Silverdash360
+        </a>
+  <div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="문서 검색" aria-label="문서 검색" title="검색어를 입력하세요">
+  </form>
+</div>
+    <div class="language-switcher">
+      <label for="language-select" class="sr-only">Language</label>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+          <option value="../../install/" lang="en">English</option>
+          <option value="../../es/install/" lang="es">español</option>
+          <option value="../../pt/install/" lang="pt">português</option>
+          <option value="../../de/install/" lang="de">Deutsch</option>
+          <option value="../../nl/install/" lang="nl">Nederlands</option>
+          <option value="../../fr/install/" lang="fr">français</option>
+          <option value="../../it/install/" lang="it">italiano</option>
+          <option value="../../ja/install/" lang="ja">日本語</option>
+          <option value="../../ko/install/" lang="ko" selected="">한국어</option>
+          <option value="../../zh_TW/install/" lang="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/install/" lang="zh_CN">中文 (简体)</option>
+          <option value="../../pl/install/" lang="pl">polski</option>
+          <option value="../../ru/install/" lang="ru">русский</option>
+          <option value="../../sv/install/" lang="sv">svenska</option>
+          <option value="../../nb/install/" lang="nb">norsk (bokmål)</option>
+          <option value="../../tr/install/" lang="tr">Türkçe</option>
+          <option value="../../da/install/" lang="da">dansk</option>
+          <option value="../../fi/install/" lang="fi">suomi</option>
+          <option value="../../el/install/" lang="el">Ελληνικά</option>
+          <option value="../../hu/install/" lang="hu">magyar</option>
+          <option value="../../sk/install/" lang="sk">slovenčina</option>
+          <option value="../../cs/install/" lang="cs">čeština</option>
+          <option value="../../uk/install/" lang="uk">українська</option>
+      </select>
+      <noscript>
+          <a href="../../install/" hreflang="en">English</a>
+          <a href="../../es/install/" hreflang="es">español</a>
+          <a href="../../pt/install/" hreflang="pt">português</a>
+          <a href="../../de/install/" hreflang="de">Deutsch</a>
+          <a href="../../nl/install/" hreflang="nl">Nederlands</a>
+          <a href="../../fr/install/" hreflang="fr">français</a>
+          <a href="../../it/install/" hreflang="it">italiano</a>
+          <a href="../../ja/install/" hreflang="ja">日本語</a>
+          <a href="../../zh_TW/install/" hreflang="zh_TW">中文 (繁體)</a>
+          <a href="../../zh_CN/install/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../pl/install/" hreflang="pl">polski</a>
+          <a href="../../ru/install/" hreflang="ru">русский</a>
+          <a href="../../sv/install/" hreflang="sv">svenska</a>
+          <a href="../../nb/install/" hreflang="nb">norsk (bokmål)</a>
+          <a href="../../tr/install/" hreflang="tr">Türkçe</a>
+          <a href="../../da/install/" hreflang="da">dansk</a>
+          <a href="../../fi/install/" hreflang="fi">suomi</a>
+          <a href="../../el/install/" hreflang="el">Ελληνικά</a>
+          <a href="../../hu/install/" hreflang="hu">magyar</a>
+          <a href="../../sk/install/" hreflang="sk">slovenčina</a>
+          <a href="../../cs/install/" hreflang="cs">čeština</a>
+          <a href="../../uk/install/" hreflang="uk">українська</a>
+      </noscript>
+    </div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="탐색 메뉴">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">홈</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">설치</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">필요한 것</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1. 기본 패키지 다운로드</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2">2. 최신 업데이트 추가</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3. 본체에 복사</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4. 시작</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">다음 단계</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../updating/">업데이트</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Using it</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Getting around</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Games and apps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problems and ideas</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../translating/">Translating</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../development/">Development</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="모바일 탐색 메뉴">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Silverdash360</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="문서"></a></li>
+      <li class="breadcrumb-item active">설치</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/install.ko.md">편집: Digiex/Silverdash360</a>
+    </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">설치<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>Silverdash360은 두 부분으로 되어 있습니다. 실행에 필요한 모든 것이 들어 있는 기본 패키지(<a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex의 Silverdash360 스레드</a>에서 받음)와, 그 위에 덮어쓰는 최신 업데이트의 파일(<a href="https://github.com/Digiex/Silverdash360/releases/latest">GitHub</a>에서 받음)입니다.</p>
+<h2 id="_2">필요한 것<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>홈브루를 실행하는 Xbox 360</strong>(RGH 또는 JTAG). Silverdash360은 정품 본체용으로 서명되어 있지 않으므로 정품 본체에서는 시작되지 않습니다.</li>
+<li><strong>본체로 파일을 복사할 방법</strong>. FTP 클라이언트나 USB 드라이브 등.</li>
+</ul>
+<h2 id="1">1. 기본 패키지 다운로드<a class="headerlink" href="#1" title="Permanent link">¶</a></h2>
+<p><a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex의 Silverdash360 스레드</a> 첫 게시물에서 <code>Silverdash360-0.1.2-console.zip</code> 같은 기본 패키지를 다운로드하고 압축을 풉니다. Silverdash360에 필요한 모든 것이 들어 있는 <code>Silverdash360</code> 폴더가 있습니다.</p>
+<p><a id="2-add-the-latest-update"></a></p>
+<h2 id="2">2. 최신 업데이트 추가<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
+<p>기본 패키지는 버전마다 업데이트되지 않으므로, 가장 최신 버전의 파일을 추가합니다. <code>Silverdash360</code> 폴더 옆에 이 작업을 하는 스크립트 두 개가 있습니다. GitHub에서 최신 릴리스를 다운로드하고 확인한 다음, 그 파일을 폴더에 넣습니다.</p>
+<ul>
+<li><strong>Windows 10 이상</strong>: <code>install_updates.cmd</code>를 두 번 클릭합니다.</li>
+<li><strong>macOS 12 이상</strong>: <code>install_updates.command</code>를 두 번 클릭합니다. macOS가 악성 소프트웨어인지 확인할 수 없다고 하면, 마우스 오른쪽 버튼으로 클릭하고 <strong>열기</strong>를 선택한 다음 다시 <strong>열기</strong>를 선택합니다. 또는 터미널에서 <code>bash install_updates.command</code>를 실행합니다.</li>
+</ul>
+<p>패키지의 런타임이 네이티브 이미지가 만들어진 대상과 다르면, 스크립트는 본체 자체의 업데이트와 마찬가지로 네이티브 이미지는 넣지 않습니다. 더 새로운 릴리스가 나올 때마다 폴더를 본체에 복사하기 전에 다시 실행하세요.</p>
+<p>또는 직접:</p>
+<ol>
+<li>GitHub에서 <a href="https://github.com/Digiex/Silverdash360/releases/latest">최신 릴리스</a>의 zip(<code>Silverdash360-0.1.2.zip</code> 등)을 다운로드합니다.</li>
+<li>그 안의 모든 것을 기본 패키지의 <code>Silverdash360</code> 폴더에 압축 해제하여 기존 파일을 바꿉니다. <code>LICENSE.md</code>, <code>INSTALL.txt</code>, <code>NativeImage.txt</code>는 빼도 됩니다.</li>
+</ol>
+<p>최신 릴리스가 기본 패키지와 같은 버전이면 추가할 것이 없습니다.</p>
+<h2 id="3">3. 본체에 복사<a class="headerlink" href="#3" title="Permanent link">¶</a></h2>
+<p><code>Silverdash360</code> 폴더를 FTP나 USB 드라이브로 본체의 하드 드라이브(예: <code>Hdd1:\Apps\Silverdash360</code>)에 복사합니다.</p>
+<h2 id="4">4. 시작<a class="headerlink" href="#4" title="Permanent link">¶</a></h2>
+<p>파일 관리자나 런처로 그 폴더의 <code>default.xex</code>를 시작합니다. 처음 시작하면 Silverdash360과 함께 FTP 서버를 시작할지 등 몇 가지 기본 설정이 있는 시작 화면이 나오고(<a href="../settings/#welcome-screen">시작 화면</a> 참조), 본체의 모든 패키지를 읽습니다. 컬렉션이 크면 1~2분 걸립니다. 읽는 동안 게임과 앱이 차례로 채워지고, 그 다음부터는 빨리 시작됩니다.</p>
+<p>Silverdash360은 설정, 읽어 온 라이브러리, 다운로드한 박스 아트를 <code>default.xex</code> 옆의 <code>Data</code> 폴더에 보관합니다. <code>Data</code>를 삭제하면 처음부터 다시 시작합니다.</p>
+<h2 id="_3">다음 단계<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<ul>
+<li>새 버전은 원할 때 알아서 설치됩니다: <a href="../updating/">업데이트</a>를 참조하세요.</li>
+<li>사용법을 익히려면 <a href="../getting-around/">둘러보기</a>를 참조하세요.</li>
+<li>Silverdash360을 직접 빌드하거나, 실행 기반이 되는 앱에서 기본 패키지를 만들려면 <a href="../development/">개발</a>을 참조하세요.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="홈"><span class="icon icon-circle-arrow-left"></span> 이전</a>
+        <a href="../updating/" class="btn btn-neutral float-right" title="업데이트">다음 <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
+  </div>
+
+  빌드: <a href="https://www.mkdocs.org/">MkDocs</a> / <a href="https://github.com/readthedocs/sphinx_rtd_theme">테마</a> 제공: <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">« 이전</a></span>
+    
+    
+      <span><a href="../updating/" style="color: #fcfcfc">다음 »</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>

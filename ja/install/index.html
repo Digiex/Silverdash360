@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="writer-html5" lang="ja"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/ja/install/">
+      <link rel="shortcut icon" href="../../img/favicon.ico">
+    <title>インストール - Silverdash360</title>
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/theme_extra.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="../../extra.css" rel="stylesheet">
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb";
+        var mkdocs_page_input_path = "install.ja.md";
+        var mkdocs_page_url = "/Silverdash360/ja/install/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Silverdash360
+        </a>
+  <div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" title="検索語を入力">
+  </form>
+</div>
+    <div class="language-switcher">
+      <label for="language-select" class="sr-only">Language</label>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+          <option value="../../install/" lang="en">English</option>
+          <option value="../../es/install/" lang="es">español</option>
+          <option value="../../pt/install/" lang="pt">português</option>
+          <option value="../../de/install/" lang="de">Deutsch</option>
+          <option value="../../nl/install/" lang="nl">Nederlands</option>
+          <option value="../../fr/install/" lang="fr">français</option>
+          <option value="../../it/install/" lang="it">italiano</option>
+          <option value="../../ja/install/" lang="ja" selected="">日本語</option>
+          <option value="../../ko/install/" lang="ko">한국어</option>
+          <option value="../../zh_TW/install/" lang="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/install/" lang="zh_CN">中文 (简体)</option>
+          <option value="../../pl/install/" lang="pl">polski</option>
+          <option value="../../ru/install/" lang="ru">русский</option>
+          <option value="../../sv/install/" lang="sv">svenska</option>
+          <option value="../../nb/install/" lang="nb">norsk (bokmål)</option>
+          <option value="../../tr/install/" lang="tr">Türkçe</option>
+          <option value="../../da/install/" lang="da">dansk</option>
+          <option value="../../fi/install/" lang="fi">suomi</option>
+          <option value="../../el/install/" lang="el">Ελληνικά</option>
+          <option value="../../hu/install/" lang="hu">magyar</option>
+          <option value="../../sk/install/" lang="sk">slovenčina</option>
+          <option value="../../cs/install/" lang="cs">čeština</option>
+          <option value="../../uk/install/" lang="uk">українська</option>
+      </select>
+      <noscript>
+          <a href="../../install/" hreflang="en">English</a>
+          <a href="../../es/install/" hreflang="es">español</a>
+          <a href="../../pt/install/" hreflang="pt">português</a>
+          <a href="../../de/install/" hreflang="de">Deutsch</a>
+          <a href="../../nl/install/" hreflang="nl">Nederlands</a>
+          <a href="../../fr/install/" hreflang="fr">français</a>
+          <a href="../../it/install/" hreflang="it">italiano</a>
+          <a href="../../ko/install/" hreflang="ko">한국어</a>
+          <a href="../../zh_TW/install/" hreflang="zh_TW">中文 (繁體)</a>
+          <a href="../../zh_CN/install/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../pl/install/" hreflang="pl">polski</a>
+          <a href="../../ru/install/" hreflang="ru">русский</a>
+          <a href="../../sv/install/" hreflang="sv">svenska</a>
+          <a href="../../nb/install/" hreflang="nb">norsk (bokmål)</a>
+          <a href="../../tr/install/" hreflang="tr">Türkçe</a>
+          <a href="../../da/install/" hreflang="da">dansk</a>
+          <a href="../../fi/install/" hreflang="fi">suomi</a>
+          <a href="../../el/install/" hreflang="el">Ελληνικά</a>
+          <a href="../../hu/install/" hreflang="hu">magyar</a>
+          <a href="../../sk/install/" hreflang="sk">slovenčina</a>
+          <a href="../../cs/install/" hreflang="cs">čeština</a>
+          <a href="../../uk/install/" hreflang="uk">українська</a>
+      </noscript>
+    </div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="ナビゲーション メニュー">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">ホーム</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">インストール</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">必要なもの</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1. ベース パッケージをダウンロードする</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2">2. 最新のアップデートを追加する</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3. 本体にコピーする</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4. 起動する</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">次へ</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../updating/">アップデート</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Using it</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Getting around</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Games and apps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problems and ideas</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../translating/">Translating</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../development/">Development</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="モバイル ナビゲーション メニュー">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Silverdash360</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="ドキュメント"></a></li>
+      <li class="breadcrumb-item active">インストール</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/install.ja.md">編集: Digiex/Silverdash360</a>
+    </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="_1">インストール<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>Silverdash360 は 2 つの部分に分かれています。実行に必要なものがすべて入ったベース パッケージ (<a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex の Silverdash360 スレッド</a>から) と、その上に重ねる最新アップデートのファイル (<a href="https://github.com/Digiex/Silverdash360/releases/latest">GitHub</a> から) です。</p>
+<h2 id="_2">必要なもの<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Homebrew を実行できる Xbox 360</strong> (RGH または JTAG)。Silverdash360 は製品版の本体用に署名されていないので、製品版の本体では起動しません。</li>
+<li><strong>本体にファイルをコピーする方法</strong>。FTP クライアントや USB ドライブなど。</li>
+</ul>
+<h2 id="1">1. ベース パッケージをダウンロードする<a class="headerlink" href="#1" title="Permanent link">¶</a></h2>
+<p><a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex の Silverdash360 スレッド</a>の最初の投稿から、<code>Silverdash360-0.1.2-console.zip</code> などのベース パッケージをダウンロードして展開します。Silverdash360 に必要なものがすべて入った <code>Silverdash360</code> フォルダーがあります。</p>
+<p><a id="2-add-the-latest-update"></a></p>
+<h2 id="2">2. 最新のアップデートを追加する<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
+<p>ベース パッケージはバージョンごとには更新されないので、最新バージョンのファイルを追加します。<code>Silverdash360</code> フォルダーの隣に、それを行う 2 つのスクリプトがあります。GitHub から最新リリースをダウンロードし、確認して、そのファイルをフォルダーに入れます:</p>
+<ul>
+<li><strong>Windows 10 以降</strong>: <code>install_updates.cmd</code> をダブルクリックします。</li>
+<li><strong>macOS 12 以降</strong>: <code>install_updates.command</code> をダブルクリックします。macOS が悪質なソフトウェアかどうかを確認できないと表示した場合は、右クリックして <strong>開く</strong> を選び、もう一度 <strong>開く</strong> を選びます。または、ターミナルで <code>bash install_updates.command</code> を実行します。</li>
+</ul>
+<p>パッケージのランタイムがネイティブ イメージの作成対象と違う場合、スクリプトは本体でのアップデートと同じく、ネイティブ イメージを入れません。新しいリリースが出たら、フォルダーを本体にコピーする前に、もう一度実行してください。</p>
+<p>または手作業で:</p>
+<ol>
+<li>GitHub の <a href="https://github.com/Digiex/Silverdash360/releases/latest">最新リリース</a> の zip (<code>Silverdash360-0.1.2.zip</code> など) をダウンロードします。</li>
+<li>中身をすべてベース パッケージの <code>Silverdash360</code> フォルダーに展開し、既存のファイルを置き換えます。<code>LICENSE.md</code>、<code>INSTALL.txt</code>、<code>NativeImage.txt</code> は入れなくてもかまいません。</li>
+</ol>
+<p>最新リリースのバージョンがベース パッケージと同じなら、追加するものはありません。</p>
+<h2 id="3">3. 本体にコピーする<a class="headerlink" href="#3" title="Permanent link">¶</a></h2>
+<p><code>Silverdash360</code> フォルダーを、FTP または USB ドライブで本体のハード ドライブ (<code>Hdd1:\Apps\Silverdash360</code> など) にコピーします。</p>
+<h2 id="4">4. 起動する<a class="headerlink" href="#4" title="Permanent link">¶</a></h2>
+<p>ファイル マネージャーやランチャーで、そのフォルダーの <code>default.xex</code> を起動します。最初の起動では、Silverdash360 と一緒に FTP サーバーを起動するかなど、いくつかの基本的な設定をするようこそ画面が表示され (<a href="../settings/#welcome-screen">ようこそ画面</a> を参照)、本体のすべてのパッケージを読み込みます。コレクションが大きいと 1、2 分かかります。読み込みが進むにつれてゲームとアプリが表示され、2 回目以降の起動はすぐです。</p>
+<p>Silverdash360 は設定、読み込んだライブラリ、ダウンロードしたボックスアートを、<code>default.xex</code> の隣の <code>Data</code> フォルダーに保存します。<code>Data</code> を削除すると、最初からやり直しになります。</p>
+<h2 id="_3">次へ<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<ul>
+<li>新しいバージョンは、指示すれば自動でインストールされます: <a href="../updating/">アップデート</a> を参照してください。</li>
+<li>使い方は <a href="../getting-around/">操作方法</a> を参照してください。</li>
+<li>Silverdash360 を自分でビルドしたり、実行の土台となるアプリからベース パッケージを作ったりするには、<a href="../development/">開発</a> を参照してください。</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="ホーム"><span class="icon icon-circle-arrow-left"></span> 前へ</a>
+        <a href="../updating/" class="btn btn-neutral float-right" title="アップデート">次へ <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
+  </div>
+
+  ビルド: <a href="https://www.mkdocs.org/">MkDocs</a> / <a href="https://github.com/readthedocs/sphinx_rtd_theme">テーマ</a> 提供: <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">« 前へ</a></span>
+    
+    
+      <span><a href="../updating/" style="color: #fcfcfc">次へ »</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>

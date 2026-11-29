@@ -48,12 +48,52 @@
       <label for="language-select" class="sr-only">Language</label>
       <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
           <option value="../../development/" lang="en">English</option>
-          <option value="../../es/development/" lang="es">Español</option>
-          <option value="../../pt/development/" lang="pt" selected="">Português</option>
+          <option value="../../es/development/" lang="es">español</option>
+          <option value="../../pt/development/" lang="pt" selected="">português</option>
+          <option value="../../de/development/" lang="de">Deutsch</option>
+          <option value="../../nl/development/" lang="nl">Nederlands</option>
+          <option value="../../fr/development/" lang="fr">français</option>
+          <option value="../../it/development/" lang="it">italiano</option>
+          <option value="../../ja/development/" lang="ja">日本語</option>
+          <option value="../../ko/development/" lang="ko">한국어</option>
+          <option value="../../zh_TW/development/" lang="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/development/" lang="zh_CN">中文 (简体)</option>
+          <option value="../../pl/development/" lang="pl">polski</option>
+          <option value="../../ru/development/" lang="ru">русский</option>
+          <option value="../../sv/development/" lang="sv">svenska</option>
+          <option value="../../nb/development/" lang="nb">norsk (bokmål)</option>
+          <option value="../../tr/development/" lang="tr">Türkçe</option>
+          <option value="../../da/development/" lang="da">dansk</option>
+          <option value="../../fi/development/" lang="fi">suomi</option>
+          <option value="../../el/development/" lang="el">Ελληνικά</option>
+          <option value="../../hu/development/" lang="hu">magyar</option>
+          <option value="../../sk/development/" lang="sk">slovenčina</option>
+          <option value="../../cs/development/" lang="cs">čeština</option>
+          <option value="../../uk/development/" lang="uk">українська</option>
       </select>
       <noscript>
           <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">Español</a>
+          <a href="../../es/development/" hreflang="es">español</a>
+          <a href="../../de/development/" hreflang="de">Deutsch</a>
+          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
+          <a href="../../fr/development/" hreflang="fr">français</a>
+          <a href="../../it/development/" hreflang="it">italiano</a>
+          <a href="../../ja/development/" hreflang="ja">日本語</a>
+          <a href="../../ko/development/" hreflang="ko">한국어</a>
+          <a href="../../zh_TW/development/" hreflang="zh_TW">中文 (繁體)</a>
+          <a href="../../zh_CN/development/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../pl/development/" hreflang="pl">polski</a>
+          <a href="../../ru/development/" hreflang="ru">русский</a>
+          <a href="../../sv/development/" hreflang="sv">svenska</a>
+          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
+          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
+          <a href="../../da/development/" hreflang="da">dansk</a>
+          <a href="../../fi/development/" hreflang="fi">suomi</a>
+          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
+          <a href="../../hu/development/" hreflang="hu">magyar</a>
+          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
+          <a href="../../cs/development/" hreflang="cs">čeština</a>
+          <a href="../../uk/development/" hreflang="uk">українська</a>
       </noscript>
     </div>
       </div>
@@ -230,7 +270,7 @@ python tests/debugclient.py 192.168.1.20
 <p><code>tools/docs_screenshots.py</code> takes the docs' screenshots from a running dashboard; <code>tools/Screenshots.ps1</code> does it in xenia, a language at a time, as a console set to that language and a country that speaks it, with the test library's titles:</p>
 <pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
 </code></pre>
-<p>English ones are <code>docs/images/&lt;name&gt;.png</code>, others <code>&lt;name&gt;.&lt;language&gt;.png</code>, which the docs' pages in that language show (<a href="../translating/#translating-the-docs">Translating the docs</a>).</p>
+<p>English ones are <code>docs/images/&lt;name&gt;.webp</code>, others <code>&lt;name&gt;.&lt;language&gt;.webp</code>, which the docs' pages in that language show (<a href="../translating/#translating-the-docs">Translating the docs</a>).</p>
 <h3 id="the-test-library">The test library<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
 <p>To try the UI with a library of any size where there's little installed, as in xenia, Debug builds have a test library: made-up packages for real titles, listed with the console's own. The shelves, filters, search, storage and title pages treat them as real packages, and their box art and details come from x360db and xdb by title ID, as any title's do. Nothing of them is on a drive, so starting one only says it's in the test library, and they aren't kept in the library cache.</p>
 <pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50

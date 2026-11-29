@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="writer-html5" lang="es"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/da/install/">
+      <link rel="shortcut icon" href="../../img/favicon.ico">
+    <title>Installation - Silverdash360</title>
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/theme_extra.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="../../extra.css" rel="stylesheet">
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Installation";
+        var mkdocs_page_input_path = "install.da.md";
+        var mkdocs_page_url = "/Silverdash360/da/install/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Silverdash360
+        </a>
+  <div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Søg i dokumentationen" aria-label="Søg i dokumentationen" title="Skriv søgeord her">
+  </form>
+</div>
+    <div class="language-switcher">
+      <label for="language-select" class="sr-only">Language</label>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+          <option value="../../install/" lang="en">English</option>
+          <option value="../../es/install/" lang="es">español</option>
+          <option value="../../pt/install/" lang="pt">português</option>
+          <option value="../../de/install/" lang="de">Deutsch</option>
+          <option value="../../nl/install/" lang="nl">Nederlands</option>
+          <option value="../../fr/install/" lang="fr">français</option>
+          <option value="../../it/install/" lang="it">italiano</option>
+          <option value="../../ja/install/" lang="ja">日本語</option>
+          <option value="../../ko/install/" lang="ko">한국어</option>
+          <option value="../../zh_TW/install/" lang="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/install/" lang="zh_CN">中文 (简体)</option>
+          <option value="../../pl/install/" lang="pl">polski</option>
+          <option value="../../ru/install/" lang="ru">русский</option>
+          <option value="../../sv/install/" lang="sv">svenska</option>
+          <option value="../../nb/install/" lang="nb">norsk (bokmål)</option>
+          <option value="../../tr/install/" lang="tr">Türkçe</option>
+          <option value="../../da/install/" lang="da" selected="">dansk</option>
+          <option value="../../fi/install/" lang="fi">suomi</option>
+          <option value="../../el/install/" lang="el">Ελληνικά</option>
+          <option value="../../hu/install/" lang="hu">magyar</option>
+          <option value="../../sk/install/" lang="sk">slovenčina</option>
+          <option value="../../cs/install/" lang="cs">čeština</option>
+          <option value="../../uk/install/" lang="uk">українська</option>
+      </select>
+      <noscript>
+          <a href="../../install/" hreflang="en">English</a>
+          <a href="../../es/install/" hreflang="es">español</a>
+          <a href="../../pt/install/" hreflang="pt">português</a>
+          <a href="../../de/install/" hreflang="de">Deutsch</a>
+          <a href="../../nl/install/" hreflang="nl">Nederlands</a>
+          <a href="../../fr/install/" hreflang="fr">français</a>
+          <a href="../../it/install/" hreflang="it">italiano</a>
+          <a href="../../ja/install/" hreflang="ja">日本語</a>
+          <a href="../../ko/install/" hreflang="ko">한국어</a>
+          <a href="../../zh_TW/install/" hreflang="zh_TW">中文 (繁體)</a>
+          <a href="../../zh_CN/install/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../pl/install/" hreflang="pl">polski</a>
+          <a href="../../ru/install/" hreflang="ru">русский</a>
+          <a href="../../sv/install/" hreflang="sv">svenska</a>
+          <a href="../../nb/install/" hreflang="nb">norsk (bokmål)</a>
+          <a href="../../tr/install/" hreflang="tr">Türkçe</a>
+          <a href="../../fi/install/" hreflang="fi">suomi</a>
+          <a href="../../el/install/" hreflang="el">Ελληνικά</a>
+          <a href="../../hu/install/" hreflang="hu">magyar</a>
+          <a href="../../sk/install/" hreflang="sk">slovenčina</a>
+          <a href="../../cs/install/" hreflang="cs">čeština</a>
+          <a href="../../uk/install/" hreflang="uk">українська</a>
+      </noscript>
+    </div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigationsmenu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Hjem</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Installation</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#det-skal-du-bruge">Det skal du bruge</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1-download-basispakken">1. Download basispakken</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-tilfj-den-nyeste-opdatering">2. Tilføj den nyeste opdatering</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-kopier-det-til-konsollen">3. Kopier det til konsollen</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-start-det">4. Start det</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nste-skridt">Næste skridt</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../updating/">Opdatering</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Using it</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Getting around</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Games and apps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problems and ideas</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../translating/">Translating</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../development/">Development</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobil navigationsmenu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Silverdash360</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Dokumentation"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/install.da.md">Rediger på Digiex/Silverdash360</a>
+    </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">¶</a></h1>
+<p>Silverdash360 består af to dele: en basispakke med alt, hvad det skal bruge for at køre, fra <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Silverdash360-tråden på Digiex</a>, og filerne fra den nyeste opdatering på <a href="https://github.com/Digiex/Silverdash360/releases/latest">GitHub</a>, som lægges oven i.</p>
+<h2 id="det-skal-du-bruge">Det skal du bruge<a class="headerlink" href="#det-skal-du-bruge" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>En Xbox 360, der kører homebrew</strong> (RGH eller JTAG). Silverdash360 er ikke signeret til en almindelig konsol, så det starter ikke på en sådan.</li>
+<li><strong>En måde at kopiere filer til konsollen på</strong>, for eksempel en FTP-klient eller et USB-drev.</li>
+</ul>
+<h2 id="1-download-basispakken">1. Download basispakken<a class="headerlink" href="#1-download-basispakken" title="Permanent link">¶</a></h2>
+<p>Download basispakken, for eksempel <code>Silverdash360-0.1.2-console.zip</code>, fra det første indlæg i <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Silverdash360-tråden på Digiex</a>, og pak den ud. Den har en mappe <code>Silverdash360</code> med alt, hvad Silverdash360 skal bruge.</p>
+<p><a id="2-add-the-latest-update"></a></p>
+<h2 id="2-tilfj-den-nyeste-opdatering">2. Tilføj den nyeste opdatering<a class="headerlink" href="#2-tilfj-den-nyeste-opdatering" title="Permanent link">¶</a></h2>
+<p>Basispakken opdateres ikke med hver version, så tilføj filerne fra den nyeste. Ved siden af mappen <code>Silverdash360</code> ligger to scripts, der gør det: de downloader den nyeste udgivelse fra GitHub, kontrollerer den og lægger dens filer i mappen:</p>
+<ul>
+<li><strong>Windows 10 eller nyere</strong>: dobbeltklik på <code>install_updates.cmd</code>.</li>
+<li><strong>macOS 12 eller nyere</strong>: dobbeltklik på <code>install_updates.command</code>. Hvis macOS siger, at det ikke kan tjekke den for skadelig software, så højreklik på den, vælg <strong>Åbn</strong> og derefter <strong>Åbn</strong> igen; eller kør <code>bash install_updates.command</code> i Terminal.</li>
+</ul>
+<p>De udelader native images, ligesom konsollens egen opdatering gør, når pakkens runtime ikke er den, de blev lavet til. Kør et af dem igen, når der er en nyere udgivelse, før du kopierer mappen til konsollen.</p>
+<p>Eller i hånden:</p>
+<ol>
+<li>Download zip-filen til den <a href="https://github.com/Digiex/Silverdash360/releases/latest">nyeste udgivelse</a> på GitHub, for eksempel <code>Silverdash360-0.1.2.zip</code>.</li>
+<li>Pak alt i den ud i basispakkens mappe <code>Silverdash360</code>, og erstat de filer, der ligger der. <code>LICENSE.md</code>, <code>INSTALL.txt</code> og <code>NativeImage.txt</code> kan udelades.</li>
+</ol>
+<p>Hvis den nyeste udgivelse har samme version som basispakken, er der intet at tilføje.</p>
+<h2 id="3-kopier-det-til-konsollen">3. Kopier det til konsollen<a class="headerlink" href="#3-kopier-det-til-konsollen" title="Permanent link">¶</a></h2>
+<p>Kopier mappen <code>Silverdash360</code> til konsollens harddisk, for eksempel til <code>Hdd1:\Apps\Silverdash360</code>, over FTP eller fra et USB-drev.</p>
+<h2 id="4-start-det">4. Start det<a class="headerlink" href="#4-start-det" title="Permanent link">¶</a></h2>
+<p>Start <code>default.xex</code> i den mappe med din filhåndtering eller launcher. Første gang bliver du budt velkommen med nogle grundlæggende indstillinger, for eksempel at starte FTP-serveren med Silverdash360 (se <a href="../settings/#welcome-screen">Velkomstskærm</a>), og det læser hver pakke på konsollen, hvilket tager et minut eller to med en stor samling; spillene og apps fyldes ind undervejs, og senere starter går hurtigt.</p>
+<p>Silverdash360 gemmer sine indstillinger, det bibliotek, det har læst, og de omslagsbilleder, det har downloadet, i en mappe <code>Data</code> ved siden af <code>default.xex</code>. Sletter du <code>Data</code>, starter det helt forfra.</p>
+<h2 id="nste-skridt">Næste skridt<a class="headerlink" href="#nste-skridt" title="Permanent link">¶</a></h2>
+<ul>
+<li>Nye versioner installerer sig selv, når du siger til: se <a href="../updating/">Opdatering</a>.</li>
+<li>For at finde rundt, se <a href="../getting-around/">Find rundt</a>.</li>
+<li>For at bygge Silverdash360 selv, eller lave basispakken ud fra den app, det kører på, se <a href="../development/">Udvikling</a>.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Hjem"><span class="icon icon-circle-arrow-left"></span> Forrige</a>
+        <a href="../updating/" class="btn btn-neutral float-right" title="Opdatering">Næste <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
+  </div>
+
+  Bygget med <a href="https://www.mkdocs.org/">MkDocs</a> med et <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> fra <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">« Forrige</a></span>
+    
+    
+      <span><a href="../updating/" style="color: #fcfcfc">Næste »</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>

@@ -48,12 +48,52 @@
       <label for="language-select" class="sr-only">Language</label>
       <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
           <option value="../../translating/" lang="en">English</option>
-          <option value="../../es/translating/" lang="es" selected="">Español</option>
-          <option value="../../pt/translating/" lang="pt">Português</option>
+          <option value="../../es/translating/" lang="es" selected="">español</option>
+          <option value="../../pt/translating/" lang="pt">português</option>
+          <option value="../../de/translating/" lang="de">Deutsch</option>
+          <option value="../../nl/translating/" lang="nl">Nederlands</option>
+          <option value="../../fr/translating/" lang="fr">français</option>
+          <option value="../../it/translating/" lang="it">italiano</option>
+          <option value="../../ja/translating/" lang="ja">日本語</option>
+          <option value="../../ko/translating/" lang="ko">한국어</option>
+          <option value="../../zh_TW/translating/" lang="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/translating/" lang="zh_CN">中文 (简体)</option>
+          <option value="../../pl/translating/" lang="pl">polski</option>
+          <option value="../../ru/translating/" lang="ru">русский</option>
+          <option value="../../sv/translating/" lang="sv">svenska</option>
+          <option value="../../nb/translating/" lang="nb">norsk (bokmål)</option>
+          <option value="../../tr/translating/" lang="tr">Türkçe</option>
+          <option value="../../da/translating/" lang="da">dansk</option>
+          <option value="../../fi/translating/" lang="fi">suomi</option>
+          <option value="../../el/translating/" lang="el">Ελληνικά</option>
+          <option value="../../hu/translating/" lang="hu">magyar</option>
+          <option value="../../sk/translating/" lang="sk">slovenčina</option>
+          <option value="../../cs/translating/" lang="cs">čeština</option>
+          <option value="../../uk/translating/" lang="uk">українська</option>
       </select>
       <noscript>
           <a href="../../translating/" hreflang="en">English</a>
-          <a href="../../pt/translating/" hreflang="pt">Português</a>
+          <a href="../../pt/translating/" hreflang="pt">português</a>
+          <a href="../../de/translating/" hreflang="de">Deutsch</a>
+          <a href="../../nl/translating/" hreflang="nl">Nederlands</a>
+          <a href="../../fr/translating/" hreflang="fr">français</a>
+          <a href="../../it/translating/" hreflang="it">italiano</a>
+          <a href="../../ja/translating/" hreflang="ja">日本語</a>
+          <a href="../../ko/translating/" hreflang="ko">한국어</a>
+          <a href="../../zh_TW/translating/" hreflang="zh_TW">中文 (繁體)</a>
+          <a href="../../zh_CN/translating/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../pl/translating/" hreflang="pl">polski</a>
+          <a href="../../ru/translating/" hreflang="ru">русский</a>
+          <a href="../../sv/translating/" hreflang="sv">svenska</a>
+          <a href="../../nb/translating/" hreflang="nb">norsk (bokmål)</a>
+          <a href="../../tr/translating/" hreflang="tr">Türkçe</a>
+          <a href="../../da/translating/" hreflang="da">dansk</a>
+          <a href="../../fi/translating/" hreflang="fi">suomi</a>
+          <a href="../../el/translating/" hreflang="el">Ελληνικά</a>
+          <a href="../../hu/translating/" hreflang="hu">magyar</a>
+          <a href="../../sk/translating/" hreflang="sk">slovenčina</a>
+          <a href="../../cs/translating/" hreflang="cs">čeština</a>
+          <a href="../../uk/translating/" hreflang="uk">українська</a>
       </noscript>
     </div>
       </div>
@@ -111,6 +151,10 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#testing-that-everything-is-translated">Testing that everything is translated</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#reviewing-a-translation">Reviewing a translation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chinese-japanese-and-korean">Chinese, Japanese and Korean</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#translating-the-docs">Translating the docs</a>
     </li>
     </ul>
@@ -146,10 +190,30 @@
               
                 <h1 id="translating">Translating<a class="headerlink" href="#translating" title="Permanent link">¶</a></h1>
 <p>Silverdash360 can be shown in any language there's a translation for. It keeps its text as the console's own apps do (Viaplay's, for one): English is built into <code>Silverdash360.dll</code>, and each translation is a <code>Strings.&lt;language&gt;.resources</code> file beside <code>default.xex</code>. A string a translation doesn't have yet is shown in English.</p>
+<p>It has translations into every language the Xbox 360's own dashboard has, and seven more:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The dashboard's</td>
+<td>Chinese (Simplified and Traditional), Dutch, French, German, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish (Latin America and Spain), Swedish, Turkish</td>
+</tr>
+<tr>
+<td>More</td>
+<td>Czech, Danish, Finnish, Greek, Hungarian, Slovak, Ukrainian</td>
+</tr>
+</tbody>
+</table>
+<p>They were made by machine translation, so they want a native speaker's eye: corrections are very welcome (see <a href="#making-a-translation">Making a translation</a>).</p>
 <h2 id="which-language-is-shown">Which language is shown<a class="headerlink" href="#which-language-is-shown" title="Permanent link">¶</a></h2>
 <p><strong>Language</strong> in settings, and on the welcome screen, picks it. <strong>Same as the console</strong>, the default, picks it as the console's own apps do:</p>
 <ol>
-<li>The language of the console's locale, for the ones the console has no menus in: Swedish, Norwegian, Danish or Finnish when the console is set to Sweden, Norway, Denmark or Finland, whatever its language.</li>
+<li>The language of the console's locale, for Sweden and Norway, and for the countries whose language the console has no menus in: Swedish, Norwegian, Danish, Finnish, Greek, Hungarian, Slovak or Czech when the console is set to Sweden, Norway, Denmark, Finland, Greece, Hungary, Slovakia or the Czech Republic, whatever its language. The console has no Ukraine, so Ukrainian is picked in Language, in the settings.</li>
 <li>The console's language with its country, such as <code>pt-br</code> for Portuguese in Brazil, then the language alone (<code>pt</code>).</li>
 <li>English, when there's no translation for any of them.</li>
 </ol>
@@ -166,7 +230,7 @@
 <li>
 <p>Translate each <code>&lt;value&gt;</code>, and leave the <code>name</code>s as they are. Each string's <code>&lt;comment&gt;</code> says where it shows, when that isn't plain. Strings you leave out are shown in English, so a translation can be done a part at a time.</p>
 </li>
-<li><code>Language.Name</code> is the language's name for itself, as the language list shows it: <code>Suomi</code>, <code>Deutsch</code>.</li>
+<li><code>Language.Name</code> is the language's name for itself, as the language list shows it: <code>suomi</code>, <code>Deutsch</code> (with a capital letter only where the language writes one).</li>
 </ol>
 <h3 id="regional-variants">Regional variants<a class="headerlink" href="#regional-variants" title="Permanent link">¶</a></h3>
 <p>Where a language differs between countries, one file is the language in full and another, named for its country, has only what that country says differently. Each string of the country's file comes before the language's, and the language's before English:</p>
@@ -196,7 +260,7 @@
 </tr>
 </tbody>
 </table>
-<p>A console set to a country picks its file, so a Spanish console in Spain shows <code>es-es</code> over <code>es</code>, and one in Mexico or Argentina <code>es</code>. Each file's <code>Language.Name</code> names its variant, as the language list shows them: <code>Español (España)</code>, <code>Español (Latinoamérica)</code>. Put in a country's file only the strings that differ, and its <code>Language.Name</code>; <code>tools/strings.py check</code> says how many it has of its own.</p>
+<p>A console set to a country picks its file, so a Spanish console in Spain shows <code>es-es</code> over <code>es</code>, and one in Mexico or Argentina <code>es</code>. Each file's <code>Language.Name</code> names its variant, as the language list shows them: <code>español (España)</code>, <code>español (Latinoamérica)</code>. Put in a country's file only the strings that differ, and its <code>Language.Name</code>; <code>tools/strings.py check</code> says how many it has of its own.</p>
 <p>What to keep as it is:</p>
 <ul>
 <li><code>{0}</code>, <code>{1}</code> and so on, the values put in: a name, a size, a count. They can move within the sentence.</li>
@@ -264,9 +328,19 @@
 <pre><code>python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
 </code></pre>
 <p>writes it into the package, with the platform's controls in it too, so <code>.\tools\Run.ps1 -Install</code> and <code>tools\deploy.py</code> take it along; pick <strong>Pseudo [qps]</strong> under Settings &gt; <strong>Language</strong>. The debug server's <code>lang.state</code> says which language is shown and how many strings it has, and <code>lang.pick &lt;code&gt;</code> picks one for the next start.</p>
+<h2 id="reviewing-a-translation">Reviewing a translation<a class="headerlink" href="#reviewing-a-translation" title="Permanent link">¶</a></h2>
+<p><code>tools/Screenshots.ps1 -Review</code> takes a translation's screens in xenia, with the test library on the shelves, and checks each for text that doesn't fit: wider than the room it has, so it's cut off at the edge. After a Debug build:</p>
+<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,fi -Review
+</code></pre>
+<p>It puts the screens side by side, English first, in <code>index.html</code> in its folder (<code>%TEMP%\silverdash-screenshots\review</code>), with each text that doesn't fit listed under its screen and its string's key, such as <code>Settings.FileBrowser.Detail</code>, and all of them at the top. Make such a string shorter. The debug server's <code>ui.clipped</code> does the same check on whatever is on the screen, on a console too, for the screens xenia can't show, such as System settings.</p>
+<h2 id="chinese-japanese-and-korean">Chinese, Japanese and Korean<a class="headerlink" href="#chinese-japanese-and-korean" title="Permanent link">¶</a></h2>
+<p>The console's Silverlight runtime has fonts for Japanese and Korean (Xbox JK) and Traditional Chinese (Xbox TC), but not Simplified Chinese. Silverdash360 shows Simplified Chinese in Noto Sans SC (SIL Open Font License), cut down to the characters its strings use, in <code>src/Silverdash360/Assets/Fonts</code>. After the Simplified Chinese strings change, make it again from Noto Sans SC (<code>ofl/notosanssc</code> in <a href="https://github.com/google/fonts">Google Fonts</a>):</p>
+<pre><code>python tools/cjk_font.py NotoSansSC[wght].ttf
+</code></pre>
+<p><code>tools/strings.py check</code> says when a string has a character the font hasn't.</p>
 <h2 id="translating-the-docs">Translating the docs<a class="headerlink" href="#translating-the-docs" title="Permanent link">¶</a></h2>
-<p>These pages can be in other languages too: a translation of a page sits beside it, named for its language, as <code>docs/install.es.md</code> is <code>docs/install.md</code> in Spanish, published at <code>/es/install/</code>. Home, Installing and Updating are in Spanish and Portuguese so far. Keep a translated page's links as the English page's (<code>install.md</code>, <code>images/home.png</code>): they go to the page in the same language where there's one, and to the English page where there isn't. Name what's on screen as the app's translation does. A language the site doesn't have yet is added to the <code>i18n</code> plugin's <code>languages</code> in <code>mkdocs.yml</code>, with its navigation's names.</p>
-<p>The screenshots on a translated page are in its language: <code>images/home.es.png</code> in place of <code>images/home.png</code>. <code>tools/Screenshots.ps1</code> takes them in xenia, with the test library on the shelves, after a Debug build:</p>
+<p>These pages can be in other languages too: a translation of a page sits beside it, named for its language, as <code>docs/install.es.md</code> is <code>docs/install.md</code> in Spanish, published at <code>/es/install/</code>. Home, Installing and Updating are in every language the app is, with Spanish and Portuguese as one each (Chinese is <code>zh_TW</code> and <code>zh_CN</code> here: the site's theme takes only letters and <code>_</code> in a language's name). Keep a translated page's links as the English page's (<code>install.md</code>, <code>images/home.webp</code>): they go to the page in the same language where there's one, and to the English page where there isn't. Name what's on screen as the app's translation does. A language the site doesn't have yet is added to the <code>i18n</code> plugin's <code>languages</code> in <code>mkdocs.yml</code>, with its navigation's names, and the theme's words (Search docs, Previous, Next...) to <code>tools/docs_theme_words.json</code> for a language the theme hasn't them all in.</p>
+<p>The screenshots on a translated page are in its language: <code>images/home.es.webp</code> in place of <code>images/home.webp</code>. <code>tools/Screenshots.ps1</code> takes them in xenia, with the test library on the shelves, after a Debug build:</p>
 <pre><code class="language-powershell">.\tools\Build.ps1 -Debug
 .\tools\Screenshots.ps1 -Languages es,pt
 </code></pre>

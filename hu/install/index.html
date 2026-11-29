@@ -1,0 +1,270 @@
+<!DOCTYPE html><html class="writer-html5" lang="es"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/hu/install/">
+      <link rel="shortcut icon" href="../../img/favicon.ico">
+    <title>Telepítés - Silverdash360</title>
+    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/theme_extra.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="../../extra.css" rel="stylesheet">
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Telep\u00edt\u00e9s";
+        var mkdocs_page_input_path = "install.hu.md";
+        var mkdocs_page_url = "/Silverdash360/hu/install/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../" class="icon icon-home"> Silverdash360
+        </a>
+  <div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Keresés a dokumentációban" aria-label="Keresés a dokumentációban" title="Írd ide a keresett kifejezést">
+  </form>
+</div>
+    <div class="language-switcher">
+      <label for="language-select" class="sr-only">Language</label>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+          <option value="../../install/" lang="en">English</option>
+          <option value="../../es/install/" lang="es">español</option>
+          <option value="../../pt/install/" lang="pt">português</option>
+          <option value="../../de/install/" lang="de">Deutsch</option>
+          <option value="../../nl/install/" lang="nl">Nederlands</option>
+          <option value="../../fr/install/" lang="fr">français</option>
+          <option value="../../it/install/" lang="it">italiano</option>
+          <option value="../../ja/install/" lang="ja">日本語</option>
+          <option value="../../ko/install/" lang="ko">한국어</option>
+          <option value="../../zh_TW/install/" lang="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/install/" lang="zh_CN">中文 (简体)</option>
+          <option value="../../pl/install/" lang="pl">polski</option>
+          <option value="../../ru/install/" lang="ru">русский</option>
+          <option value="../../sv/install/" lang="sv">svenska</option>
+          <option value="../../nb/install/" lang="nb">norsk (bokmål)</option>
+          <option value="../../tr/install/" lang="tr">Türkçe</option>
+          <option value="../../da/install/" lang="da">dansk</option>
+          <option value="../../fi/install/" lang="fi">suomi</option>
+          <option value="../../el/install/" lang="el">Ελληνικά</option>
+          <option value="../../hu/install/" lang="hu" selected="">magyar</option>
+          <option value="../../sk/install/" lang="sk">slovenčina</option>
+          <option value="../../cs/install/" lang="cs">čeština</option>
+          <option value="../../uk/install/" lang="uk">українська</option>
+      </select>
+      <noscript>
+          <a href="../../install/" hreflang="en">English</a>
+          <a href="../../es/install/" hreflang="es">español</a>
+          <a href="../../pt/install/" hreflang="pt">português</a>
+          <a href="../../de/install/" hreflang="de">Deutsch</a>
+          <a href="../../nl/install/" hreflang="nl">Nederlands</a>
+          <a href="../../fr/install/" hreflang="fr">français</a>
+          <a href="../../it/install/" hreflang="it">italiano</a>
+          <a href="../../ja/install/" hreflang="ja">日本語</a>
+          <a href="../../ko/install/" hreflang="ko">한국어</a>
+          <a href="../../zh_TW/install/" hreflang="zh_TW">中文 (繁體)</a>
+          <a href="../../zh_CN/install/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../pl/install/" hreflang="pl">polski</a>
+          <a href="../../ru/install/" hreflang="ru">русский</a>
+          <a href="../../sv/install/" hreflang="sv">svenska</a>
+          <a href="../../nb/install/" hreflang="nb">norsk (bokmål)</a>
+          <a href="../../tr/install/" hreflang="tr">Türkçe</a>
+          <a href="../../da/install/" hreflang="da">dansk</a>
+          <a href="../../fi/install/" hreflang="fi">suomi</a>
+          <a href="../../el/install/" hreflang="el">Ελληνικά</a>
+          <a href="../../sk/install/" hreflang="sk">slovenčina</a>
+          <a href="../../cs/install/" hreflang="cs">čeština</a>
+          <a href="../../uk/install/" hreflang="uk">українська</a>
+      </noscript>
+    </div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigációs menü">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../">Kezdőlap</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Telepítés</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#ami-kell-hozza">Ami kell hozzá</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1-az-alapcsomag-letoltese">1. Az alapcsomag letöltése</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-a-legujabb-frissites-hozzaadasa">2. A legújabb frissítés hozzáadása</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-masolas-a-konzolra">3. Másolás a konzolra</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-inditas">4. Indítás</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kovetkezo-lepesek">Következő lépések</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../updating/">Frissítés</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Using it</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Getting around</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Games and apps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problems and ideas</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contributing</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../translating/">Translating</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../development/">Development</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobil navigációs menü">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../">Silverdash360</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../" class="icon icon-home" aria-label="Dokumentáció"></a></li>
+      <li class="breadcrumb-item active">Telepítés</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/install.hu.md">Szerkesztés itt: Digiex/Silverdash360</a>
+    </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="telepites">Telepítés<a class="headerlink" href="#telepites" title="Permanent link">¶</a></h1>
+<p>A Silverdash360 két részből áll: egy alapcsomagból, amelyben minden benne van, ami a futásához kell, a <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex Silverdash360 témájából</a>, és a legújabb frissítés fájljaiból a <a href="https://github.com/Digiex/Silverdash360/releases/latest">GitHubról</a>, amelyek ennek a tetejére kerülnek.</p>
+<h2 id="ami-kell-hozza">Ami kell hozzá<a class="headerlink" href="#ami-kell-hozza" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Egy homebrew futtatására képes Xbox 360</strong> (RGH vagy JTAG). A Silverdash360 nincs aláírva a bolti konzolokhoz, ezért azokon nem indul el.</li>
+<li><strong>Valamilyen mód a fájlok konzolra másolására</strong>, például egy FTP-kliens vagy egy USB-meghajtó.</li>
+</ul>
+<h2 id="1-az-alapcsomag-letoltese">1. Az alapcsomag letöltése<a class="headerlink" href="#1-az-alapcsomag-letoltese" title="Permanent link">¶</a></h2>
+<p>Töltsd le az alapcsomagot, például a <code>Silverdash360-0.1.2-console.zip</code> fájlt, a <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex Silverdash360 témájának</a> első hozzászólásából, és csomagold ki. Van benne egy <code>Silverdash360</code> mappa mindennel, ami a Silverdash360-nak kell.</p>
+<h2 id="2-a-legujabb-frissites-hozzaadasa">2. A legújabb frissítés hozzáadása<a class="headerlink" href="#2-a-legujabb-frissites-hozzaadasa" title="Permanent link">¶</a></h2>
+<p>Az alapcsomag nem frissül minden verzióval, ezért add hozzá a legújabb verzió fájljait. A <code>Silverdash360</code> mappa mellett van két szkript, amely ezt elvégzi: letöltik a legújabb kiadást a GitHubról, ellenőrzik, és a fájljait a mappába teszik:</p>
+<ul>
+<li><strong>Windows 10 vagy újabb</strong>: kattints duplán az <code>install_updates.cmd</code> fájlra.</li>
+<li><strong>macOS 12 vagy újabb</strong>: kattints duplán az <code>install_updates.command</code> fájlra. Ha a macOS azt írja, hogy nem tudja ellenőrizni, nem tartalmaz-e kártevőt, kattints rá a jobb gombbal, válaszd a <strong>Megnyitás</strong> lehetőséget, majd ismét a <strong>Megnyitás</strong> gombot; vagy futtasd a <code>bash install_updates.command</code> parancsot a Terminálban.</li>
+</ul>
+<p>A natív képeket (native image) kihagyják, ahogy a konzol saját frissítése is, ha a csomag runtime-ja nem az, amelyhez készültek. Futtasd újra valamelyiket, valahányszor újabb kiadás jelenik meg, mielőtt a mappát a konzolra másolod.</p>
+<p>Vagy kézzel:</p>
+<ol>
+<li>Töltsd le a <a href="https://github.com/Digiex/Silverdash360/releases/latest">legújabb kiadás</a> zip fájlját a GitHubról, például a <code>Silverdash360-0.1.2.zip</code> fájlt.</li>
+<li>Csomagold ki a teljes tartalmát az alapcsomag <code>Silverdash360</code> mappájába, felülírva az ott lévő fájlokat. A <code>LICENSE.md</code>, az <code>INSTALL.txt</code> és a <code>NativeImage.txt</code> kihagyható.</li>
+</ol>
+<p>Ha a legújabb kiadás verziója ugyanaz, mint az alapcsomagé, nincs mit hozzáadni.</p>
+<h2 id="3-masolas-a-konzolra">3. Másolás a konzolra<a class="headerlink" href="#3-masolas-a-konzolra" title="Permanent link">¶</a></h2>
+<p>Másold a <code>Silverdash360</code> mappát a konzol merevlemezére, például a <code>Hdd1:\Apps\Silverdash360</code> helyre, FTP-n keresztül vagy egy USB-meghajtóról.</p>
+<h2 id="4-inditas">4. Indítás<a class="headerlink" href="#4-inditas" title="Permanent link">¶</a></h2>
+<p>Indítsd el a mappában lévő <code>default.xex</code> fájlt a fájlkezelőddel vagy launchereddel. Az első indításkor néhány alapbeállítás fogad, például az FTP-kiszolgáló indítása a Silverdash360-nal együtt (lásd: <a href="../settings/#welcome-screen">Üdvözlőképernyő</a>), és beolvassa a konzol összes csomagját, ami nagy gyűjteménynél egy-két percig tart; a játékok és alkalmazások menet közben jelennek meg, a későbbi indítások pedig gyorsak.</p>
+<p>A Silverdash360 a beállításait, a beolvasott könyvtárat és a letöltött borítókat a <code>default.xex</code> melletti <code>Data</code> mappában tárolja. A <code>Data</code> törlésével elölről kezdi.</p>
+<h2 id="kovetkezo-lepesek">Következő lépések<a class="headerlink" href="#kovetkezo-lepesek" title="Permanent link">¶</a></h2>
+<ul>
+<li>Az új verziók maguktól települnek, ha jóváhagyod: lásd: <a href="../updating/">Frissítés</a>.</li>
+<li>Az eligazodáshoz lásd: <a href="../getting-around/">Eligazodás</a>.</li>
+<li>Ha magad szeretnéd lefordítani a Silverdash360-at, vagy elkészíteni az alapcsomagot abból az alkalmazásból, amelyen fut, lásd: <a href="../development/">Fejlesztés</a>.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Kezdőlap"><span class="icon icon-circle-arrow-left"></span> Előző</a>
+        <a href="../updating/" class="btn btn-neutral float-right" title="Frissítés">Következő <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
+  </div>
+
+  Készült ezzel: <a href="https://www.mkdocs.org/">MkDocs</a> – a felhasznált <a href="https://github.com/readthedocs/sphinx_rtd_theme">téma</a> forrása: <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">« Előző</a></span>
+    
+    
+      <span><a href="../updating/" style="color: #fcfcfc">Következő »</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>
