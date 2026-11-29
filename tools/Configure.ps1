@@ -22,7 +22,7 @@ missing, or to update XboxNGen. It:
      https://github.com/Digiex/Silverlight360.Https/releases, checked
      against the SHA-256 below and unpacked into lib\Silverlight360.Https
      (git ignores it): Silverlight360.Https.dll, which the project
-     references, https360.xex, cacert.pem and their licenses. Another
+     references, https360.dll, cacert.pem and their licenses. Another
      release is a change of $httpsVersion and $httpsSha256.
   4. Checks what Silverdash360's other tools need, all optional, as
      building needs none of it:
@@ -137,8 +137,8 @@ $sdkConfig = Join-Path $config.Sdk 'config.json'
 $sdkSettings = if (Test-Path -LiteralPath $sdkConfig) { Get-Content -LiteralPath $sdkConfig -Raw | ConvertFrom-Json } else { $null }
 
 # 3. Silverlight360.Https's release: downloaded, checked and unpacked over any other.
-$httpsVersion = '0.1.0'
-$httpsSha256 = 'c7014c7728d8ddebb97d8cb57729b2cace8e8420b614f61711640e0f48bba1d4'
+$httpsVersion = '0.1.1'
+$httpsSha256 = 'f30a2e70b18536f33205f3b39d3913911adadfed057a670009143c670d06ebe3'
 $httpsFolder = Join-Path $root 'lib\Silverlight360.Https'
 $httpsMarker = Join-Path $httpsFolder '.release'
 $httpsHave = (Test-Path -LiteralPath $httpsMarker) -and ((Get-Content -LiteralPath $httpsMarker -Raw).Trim() -eq $httpsVersion)
@@ -170,7 +170,7 @@ if (-not $httpsHave) {
 Write-Host ''
 Write-Host 'Silverdash360:'
 Report 'Silverlight360' $config.Sdk '' -Required
-Report 'Silverlight360.Https' $(if (Test-Path -LiteralPath (Join-Path $httpsFolder 'https360.xex')) { "$httpsVersion, lib\Silverlight360.Https" }) `
+Report 'Silverlight360.Https' $(if (Test-Path -LiteralPath (Join-Path $httpsFolder 'https360.dll')) { "$httpsVersion, lib\Silverlight360.Https" }) `
     'run .\tools\Configure.ps1 again: the package needs it' -Required
 $config.Python = if ($sdkSettings) { "$($sdkSettings.Python)" } else { '' }
 Report 'Python 3.7+' $config.Python ('optional: install Python 3.7 or later and put python on PATH, for ' +

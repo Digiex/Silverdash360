@@ -207,14 +207,14 @@
        checks servers against. tools\Configure.ps1 downloads its release into
        lib\Silverlight360.Https. -->
   <ItemGroup>
-    <Content Include="..\..\lib\Silverlight360.Https\https360.xex"><Link>https360.xex</Link></Content>
+    <Content Include="..\..\lib\Silverlight360.Https\https360.dll"><Link>https360.dll</Link></Content>
     <Content Include="..\..\lib\Silverlight360.Https\cacert.pem"><Link>cacert.pem</Link></Content>
     <!-- Their notices go with them, as their licences ask. -->
     <Content Include="..\..\lib\Silverlight360.Https\licenses\curl.txt"><Link>Silverlight360.Https\curl-COPYING.txt</Link></Content>
     <Content Include="..\..\lib\Silverlight360.Https\licenses\mbedtls.txt"><Link>Silverlight360.Https\mbedtls-LICENSE.txt</Link></Content>
   </ItemGroup>
   <Target Name="CheckSilverlight360Https" BeforeTargets="PrepareForBuild">
-    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\..\lib\Silverlight360.Https\https360.xex')"
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\..\..\lib\Silverlight360.Https\https360.dll')"
            Text="Silverlight360.Https's release isn't in lib\Silverlight360.Https: run .\tools\Configure.ps1, which downloads it." />
   </Target>
   <!-- The version, and the commit the build is made from, for the settings
