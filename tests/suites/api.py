@@ -88,8 +88,13 @@ def content_enumeration(t):
     library = t.library()
     content = t.call('xam.content')
     t.note('%d packages of %d titles in %d ms' % (content['count'], content['titles'], content['enumerateMs']))
-    if library['content'] == 0:
-        t.skip('the library has no content')
+    # The test library's packages (library.test) aren't the console's.
+    try:
+        made = t.call('library.test').get('packages', 0)
+    except Exception:
+        made = 0
+    if library['content'] - made <= 0:
+        t.skip("the library has none of the console's content")
     t.check(content['count'] > 0, 'XamContentAggregateCreateEnumerator found nothing')
     # The library adds the profile's own content and drops duplicates.
     t.check(content['titles'] <= library['titles'] + 1, '%d titles enumerated, %d in the library' % (

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Silverdash360.Core;
 using Silverdash360.Model;
 
@@ -292,8 +293,10 @@ namespace Silverdash360.Services
             writer.Write(sections.Count);
             foreach (IList<ContentItem> section in sections)
             {
-                writer.Write(section.Count);
-                foreach (ContentItem item in section)
+                // The test library's packages are made again at each start, and not kept.
+                List<ContentItem> kept = section.Where(i => !TestLibrary.IsTest(i)).ToList();
+                writer.Write(kept.Count);
+                foreach (ContentItem item in kept)
                 {
                     item.WriteRecord(writer);
                     writer.Write(item.Metadata != null ? HeaderMetadata

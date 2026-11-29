@@ -21,6 +21,10 @@ namespace Silverdash360.Services
         /// </summary>
         public string Launch(ContentItem item)
         {
+            if (TestLibrary.IsTest(item))
+            {
+                return Strings.Format("System.Launch.TestLibrary", item.DisplayName);
+            }
             if (item.IsPartial)
             {
                 return Strings.Get("System.Launch.Partial");

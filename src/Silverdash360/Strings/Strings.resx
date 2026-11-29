@@ -3067,6 +3067,10 @@ Restart now?</value>
     <value>Storage {0}</value>
     <comment>A storage device the console has no name for; {0} is its device number</comment>
   </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Test library</value>
+    <comment>The made-up storage the test library's titles are on, in the shelf options</comment>
+  </data>
   <data name="Shelf.Titles.One" xml:space="preserve">
     <value>{0} title</value>
     <comment>How many titles the shelf shows with its options</comment>
@@ -3158,6 +3162,10 @@ Restart now?</value>
   <data name="System.Launch.Partial" xml:space="preserve">
     <value>This content isn't completely downloaded.</value>
     <comment>Status line when a package can't start</comment>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} is in the test library: there is nothing to start.</value>
+    <comment>Starting a made-up title of the test library (for testing); {0} is its name</comment>
   </data>
   <data name="System.Size.Bytes" xml:space="preserve">
     <value>{0} B</value>

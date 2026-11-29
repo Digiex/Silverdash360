@@ -21,6 +21,9 @@ off until Settings > Debug server turns it on.
 
 .EXAMPLE
 .\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
+.EXAMPLE
+.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
+With the test library: up to 50 made-up titles of each kind beside xenia's own.
 #>
 param(
     [string]$Sdk = $env:SILVERLIGHT360,
@@ -37,7 +40,10 @@ param(
     # With -Install: without what an earlier run saved.
     [switch]$Fresh,
     # The Release build instead of the Debug one.
-    [switch]$Release
+    [switch]$Release,
+    # With -Install: the test library (Services/TestLibrary.cs), titles of each
+    # kind made up for trying the UI, as library.test sets it: a count, all or off.
+    [string]$TestLibrary = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -74,6 +80,16 @@ if ($Install) {
         Remove-Item -LiteralPath $data -Recurse -Force
     }
     New-Item -ItemType Directory -Force -Path $installed | Out-Null
+    if ($TestLibrary) {
+        New-Item -ItemType Directory -Force -Path $data | Out-Null
+        $settingsFile = Join-Path $data 'settings.txt'
+        $lines = @()
+        if (Test-Path -LiteralPath $settingsFile) {
+            $lines = @(Get-Content -LiteralPath $settingsFile | Where-Object { $_ -notlike 'testlibrary=*' })
+        }
+        $lines += 'testlibrary=' + $(if ($TestLibrary -eq 'off') { '' } else { $TestLibrary })
+        [System.IO.File]::WriteAllText($settingsFile, (($lines -join "`n") + "`n"))
+    }
     # An earlier build's native image beside this build's assembly stops the
     # runtime as it starts: a build made with -NoNGen has none of its own.
     $built = Split-Path -Parent $xex

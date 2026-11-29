@@ -104,6 +104,19 @@ xenia's hard drive has only its `Content` folder, so a build run from `bin\Debug
 .\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
 ```
 
+### The test library
+
+To try the UI with a library of any size where there's little installed, as in xenia, Debug builds have a test library: made-up packages for real titles, listed with the console's own. The shelves, filters, search, storage and title pages treat them as real packages, and their box art and details come from x360db and xdb by title ID, as any title's do. Nothing of them is on a drive, so starting one only says it's in the test library, and they aren't kept in the library cache.
+
+```powershell
+.	ools\Run.ps1 -ContentRoot $env:TEMP	estcontent -Install -TestLibrary 50
+python tests/debugclient.py 192.168.1.20 library.test 50
+```
+
+`-TestLibrary` (or the debug server's `library.test`, on a console too) takes how many titles of each kind: Xbox 360 games, Arcade, Indie and XNA, original Xbox games and apps, up to 50 each here, or `all` for every one, about 7,000, or `off`. `library.test` reads the library again at once. In xenia, keep to 300 or so of each kind: with more, xenia stops with "Overflowed stackpoints" while the library is read, which a console doesn't (it shows 1,000 of each kind, about 3,800 titles, beside its own). The first 12 games each have an add-on, a title update and a save, for the title page's content. They're on a storage device of their own, **Test library** in the shelves' options.
+
+The titles are `tests/library/TestLibrary.tsv`, which `tools/test_library.py` makes: the Xbox 360 games from x360db's `games.json`, the original Xbox games from xdb, and the apps from an extracted app dump (`--apps <folder>`, each app's folder with its `default.xex`, read with xextool). Run it again to bring the titles up to date.
+
 To sign a profile in at the start, pass `--logged_profile_slot_0_xuid=<offline XUID>` in `-ExtraArgs`; xenia keeps the flags it's given in its config, so clear that line there to start with nobody signed in again. Signing in and out while the dashboard runs is xenia's Profile menu.
 
 The dashboard writes what it does to xenia's log as `(DbgPrint) [Silverdash] ...`. For the FTP server, run with `--systemlink_transport=off` (for example `.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'`): otherwise xenia's System Link emulation carries the dashboard's sockets and nothing listens on the PC. xenia moves port 21 to 10021, and the hard drive has only its `Content` folder there.

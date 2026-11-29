@@ -65,7 +65,9 @@ namespace Silverdash360
             // The language, before anything is shown.
             Languages.Start();
             ProfileService profiles = new ProfileService();
-            XamContentSource content = new XamContentSource();
+            // The console's packages, and with the test library setting made-up
+            // ones too (Services/TestLibrary.cs).
+            IContentSource content = new TestLibrary(new XamContentSource());
             XboxFileSystem files = new XboxFileSystem();
             Library library = new Library(content, profiles, new LibraryCache(), new ExecutableScanner(files));
             artCache = new MarketplaceArtCache(library);

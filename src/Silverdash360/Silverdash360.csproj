@@ -78,6 +78,7 @@
     <Compile Include="Core\Strings.cs" />
     <Compile Include="Core\Languages.cs" />
     <Compile Include="Core\TextFold.cs" />
+    <Compile Include="Services\TestLibrary.cs" />
     <Compile Include="Services\ConsoleSettings.cs" />
     <Compile Include="Services\ConsoleSettingsTables.cs" />
     <Compile Include="Services\NetworkSettings.cs" />
@@ -196,6 +197,10 @@
       </Content>
     </ItemGroup>
   </Target>
+  <!-- The test library's titles (Services\TestLibrary.cs, tools\test_library.py), in Debug builds. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <Content Include="..\..\tests\library\TestLibrary.tsv"><Link>TestLibrary.tsv</Link></Content>
+  </ItemGroup>
   <!-- Silverlight360.Https (https://github.com/Digiex/Silverlight360.Https): HTTPS with
        TLS 1.2 and 1.3 and Mozilla's root certificates, which the console's
        own HTTPS lacks; beside default.xex, with the root certificates it

@@ -232,7 +232,7 @@ namespace Silverdash360.Modules
             {
                 return name;
             }
-            name = Strings.Format("Shelf.Storage", device);
+            name = device == TestLibrary.Device ? Strings.Get("Shelf.TestLibrary") : Strings.Format("Shelf.Storage", device);
             try
             {
                 using (NativeBuffer buffer = new NativeBuffer(2 * 64))

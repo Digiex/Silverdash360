@@ -712,6 +712,12 @@ namespace Silverdash360.Services
                     {
                         continue;
                     }
+                    // The test library's packages have no header to read.
+                    if (TestLibrary.IsTest(item))
+                    {
+                        item.HeaderRead = true;
+                        continue;
+                    }
                     ContentMetadata metadata;
                     // A launchable package kept from before discs were read is
                     // read again, once, for its disc number.

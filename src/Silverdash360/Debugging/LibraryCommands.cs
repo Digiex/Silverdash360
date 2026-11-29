@@ -33,6 +33,9 @@ namespace Silverdash360.Debugging
             commands.Add("cache.load", "", "Reads the library cache from storage, as at a start.", r => CacheLoad());
             commands.Add("library.profile", "[nobody]", "The read a sign-in (or with nobody, a sign-out) makes, timed step by step, without showing it.",
                          r => Library.TimeProfileRead(r.Arg(0, "") == "nobody"));
+            commands.Add("library.test", "[count|all|off]",
+                         "The test library (Services/TestLibrary.cs): up to count titles of each kind, made up, with the console's own; " +
+                         "reads the library again. With nothing, says how many.", r => UiThread.Invoke(() => TestLibraryCommand(r.Arg(0, ""))));
             commands.Add("library.types", "[parallel]",
                          "Lists the types a start lists again, one after another or all at once, timed.", Types);
         }
@@ -279,6 +282,30 @@ namespace Silverdash360.Debugging
                         { "contentSize", m.ContentSize },
                     }
                 },
+            };
+        }
+
+        private JsonObject TestLibraryCommand(string value)
+        {
+            if (value.Length > 0)
+            {
+                int count;
+                string setting = value == "off" ? "" : value == "all" ? "all" : int.TryParse(value, out count) && count > 0 ? count.ToString() : null;
+                if (setting == null)
+                {
+                    throw new DebugException("Give a count, all or off.");
+                }
+                Settings.Set(TestLibrary.Setting, setting);
+                // A refresh lists the packages again; only new ones' headers are read.
+                Library.Refresh(false);
+            }
+            int titles = TestLibrary.Count;
+            return new JsonObject
+            {
+                { "count", titles == int.MaxValue ? "all" : titles.ToString() },
+                { "file", System.IO.File.Exists(TestLibrary.FileName) },
+                { "packages", TestLibrary.Packages },
+                { "refreshing", value.Length > 0 },
             };
         }
     }
