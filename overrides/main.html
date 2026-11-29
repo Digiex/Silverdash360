@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 
-{#- The language switcher, under the search box: the page in each language
-    the site is built in (mkdocs-static-i18n), English where it has none. #}
+{#- The language selector, under the search box: the page in each language
+    the site is built in (mkdocs-static-i18n), English where it has none.
+    Without scripts, the links in <noscript> do the same. #}
 {%- block search_button %}
   {{ super() }}
   {%- if i18n_config is defined and page %}
@@ -10,14 +11,18 @@
       {%- set ns.path = ns.path[i18n_page_locale|length + 1:] %}
     {%- endif %}
     <div class="language-switcher">
-      {%- for language in i18n_config.languages if language.build %}
-        {%- set target = (base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path) %}
-        {%- if language.locale == i18n_page_locale %}
-          <span class="current">{{ language.name }}</span>
-        {%- else %}
-          <a href="{{ target }}" hreflang="{{ language.locale }}">{{ language.name }}</a>
-        {%- endif %}
-      {%- endfor %}
+      <label for="language-select" class="sr-only">Language</label>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+        {%- for language in i18n_config.languages if language.build %}
+          {%- set target = (base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path) %}
+          <option value="{{ target }}" lang="{{ language.locale }}"{% if language.locale == i18n_page_locale %} selected{% endif %}>{{ language.name }}</option>
+        {%- endfor %}
+      </select>
+      <noscript>
+        {%- for language in i18n_config.languages if language.build and language.locale != i18n_page_locale %}
+          <a href="{{ (base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path) }}" hreflang="{{ language.locale }}">{{ language.name }}</a>
+        {%- endfor %}
+      </noscript>
     </div>
   {%- endif %}
 {%- endblock %}
