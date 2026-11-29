@@ -149,13 +149,22 @@ namespace Silverdash360
         {
             Grid shell = new Grid { Background = (Brush)Current.Resources["PageBackground"] };
             shell.Children.Add(frame);
-            Image splash = new Image
+            Image splash = new Image { Stretch = Stretch.UniformToFill, IsHitTestVisible = false };
+            // The package's own, beside default.xex, which the runtime shows
+            // before: decoded now, as a picture given by its address is read
+            // later, after the frame is up.
+            try
             {
-                Source = new System.Windows.Media.Imaging.BitmapImage(
-                    new Uri("/Silverdash360;component/Assets/SplashScreenImage.jpg", UriKind.Relative)),
-                Stretch = Stretch.UniformToFill,
-                IsHitTestVisible = false,
-            };
+                System.Windows.Resources.StreamResourceInfo info = GetResourceStream(
+                    new Uri("SplashScreenImage.jpg", UriKind.Relative));
+                System.Windows.Media.Imaging.BitmapImage picture = new System.Windows.Media.Imaging.BitmapImage();
+                picture.SetSource(info.Stream);
+                splash.Source = picture;
+            }
+            catch (Exception e)
+            {
+                Log.Write("The splash screen's picture wasn't read: {0}", e.Message);
+            }
             shell.Children.Add(splash);
             int start = Environment.TickCount;
             int readyFrames = 0;

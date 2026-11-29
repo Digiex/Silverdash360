@@ -174,8 +174,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\Digiex.png" />
-    <!-- Shown over the frame until the hub has drawn (App.xaml.cs Shell). -->
-    <Resource Include="Assets\SplashScreenImage.jpg" />
     <!-- Simplified Chinese's font (Core\Languages.cs, tools\cjk_font.py), with its license beside default.xex. -->
     <Resource Include="Assets\Fonts\NotoSansSC-Silverdash360.ttf" />
     <Content Include="Assets\Fonts\NotoSansSC-OFL.txt"><Link>licenses\NotoSansSC-OFL.txt</Link></Content>
