@@ -1,51 +1,291 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-         <loc>https://digiex.github.io/Silverdash360/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/contributing/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/contributing/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/contributing/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/development/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/development/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/games-and-apps/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/games-and-apps/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/games-and-apps/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/games-and-apps/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/games-and-apps/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/getting-around/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/getting-around/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/getting-around/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/getting-around/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/getting-around/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/install/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/install/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/install/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/install/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/install/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/issues/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/issues/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/issues/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/issues/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/issues/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/media/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/media/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/media/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/media/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/media/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/settings/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/settings/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/settings/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/settings/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/settings/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/translating/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/translating/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/translating/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/translating/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/translating/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/troubleshooting/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/troubleshooting/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/"/>
     </url>
     <url>
-         <loc>https://digiex.github.io/Silverdash360/updating/</loc>
-         <lastmod>2026-11-29</lastmod>
+        <loc>https://digiex.github.io/Silverdash360/updating/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/updating/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/updating/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/updating/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/contributing/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/contributing/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/development/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/games-and-apps/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/games-and-apps/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/games-and-apps/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/games-and-apps/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/getting-around/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/getting-around/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/getting-around/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/getting-around/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/install/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/install/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/install/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/install/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/issues/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/issues/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/issues/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/issues/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/media/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/media/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/media/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/media/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/settings/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/settings/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/settings/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/translating/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/translating/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/translating/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/translating/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/troubleshooting/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/es/updating/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/updating/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/updating/"/>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/updating/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/contributing/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/contributing/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/development/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/games-and-apps/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/games-and-apps/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/games-and-apps/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/games-and-apps/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/getting-around/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/getting-around/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/getting-around/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/getting-around/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/install/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/install/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/install/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/install/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/issues/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/issues/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/issues/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/issues/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/media/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/media/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/media/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/media/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/settings/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/settings/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/settings/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/translating/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/translating/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/translating/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/translating/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/troubleshooting/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://digiex.github.io/Silverdash360/pt/updating/</loc>
+        <lastmod>2026-11-29</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/updating/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/updating/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/updating/"/>
     </url>
 </urlset>

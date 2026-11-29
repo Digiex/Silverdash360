@@ -19,3 +19,24 @@
 .wy-table-responsive table th {
   white-space: normal;
 }
+
+/* The language switcher under the search box (overrides/main.html). */
+.language-switcher {
+  margin-top: 8px;
+  font-size: 90%;
+}
+
+.language-switcher a,
+.language-switcher .current {
+  color: #fff;
+  margin: 0 6px;
+}
+
+.language-switcher a {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.language-switcher .current {
+  font-weight: bold;
+}

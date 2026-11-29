@@ -35,11 +35,17 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
           <a href=".." class="icon icon-home"> Silverdash360
-        </a><div role="search">
+        </a>
+  <div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
   </form>
 </div>
+    <div class="language-switcher">
+          <span class="current">English</span>
+          <a href="../es/translating/" hreflang="es">Español</a>
+          <a href="../pt/translating/" hreflang="pt">Português</a>
+    </div>
       </div>
 
       <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
@@ -94,6 +100,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#the-platforms-strings">The platform's strings</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#testing-that-everything-is-translated">Testing that everything is translated</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#translating-the-docs">Translating the docs</a>
     </li>
     </ul>
                 </li>
@@ -246,6 +254,12 @@
 <pre><code>python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
 </code></pre>
 <p>writes it into the package, with the platform's controls in it too, so <code>.\tools\Run.ps1 -Install</code> and <code>tools\deploy.py</code> take it along; pick <strong>Pseudo [qps]</strong> under Settings &gt; <strong>Language</strong>. The debug server's <code>lang.state</code> says which language is shown and how many strings it has, and <code>lang.pick &lt;code&gt;</code> picks one for the next start.</p>
+<h2 id="translating-the-docs">Translating the docs<a class="headerlink" href="#translating-the-docs" title="Permanent link">&para;</a></h2>
+<p>These pages can be in other languages too: a translation of a page sits beside it, named for its language, as <code>docs/install.es.md</code> is <code>docs/install.md</code> in Spanish, published at <code>/es/install/</code>. Home, Installing and Updating are in Spanish and Portuguese so far. Keep a translated page's links as the English page's (<code>install.md</code>, <code>images/home.png</code>): they go to the page in the same language where there's one, and to the English page where there isn't. Name what's on screen as the app's translation does. A language the site doesn't have yet is added to the <code>i18n</code> plugin's <code>languages</code> in <code>mkdocs.yml</code>, with its navigation's names.</p>
+<p>The screenshots on a translated page are in its language: <code>images/home.es.png</code> in place of <code>images/home.png</code>. <code>tools/Screenshots.ps1</code> takes them in xenia, with the test library on the shelves, after a Debug build:</p>
+<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+.\tools\Screenshots.ps1 -Languages es,pt
+</code></pre>
               
             </div>
           </div><footer>
