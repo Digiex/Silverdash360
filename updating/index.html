@@ -1,15 +1,13 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://digiex.github.io/Silverdash360/updating/" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/updating/">
+      <link rel="shortcut icon" href="../img/favicon.ico">
     <title>Updating - Silverdash360</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../extra.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme_extra.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="../extra.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -26,7 +24,12 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
       <script>hljs.highlightAll();</script> 
-</head>
+<link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -37,14 +40,14 @@
           <a href=".." class="icon icon-home"> Silverdash360
         </a>
   <div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
       <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
-          <option value="../updating/" lang="en" selected>English</option>
+          <option value="../updating/" lang="en" selected="">English</option>
           <option value="../es/updating/" lang="es">Español</option>
           <option value="../pt/updating/" lang="pt">Português</option>
       </select>
@@ -126,12 +129,12 @@
           <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/updating.md">Edit on Digiex/Silverdash360</a>
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">&para;</a></h1>
+                <h1 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">¶</a></h1>
 <p>Silverdash360 looks for a new version on GitHub a few seconds after it starts, once you've left the controller alone for a moment. It needs the console to be on the internet; it doesn't need Xbox LIVE.</p>
 <p>When there's a new version, it shows what's new in it and asks:</p>
 <table>
@@ -157,12 +160,12 @@
 </tbody>
 </table>
 <p><strong>Check for updates</strong> in settings looks any time, and offers a version you skipped too.</p>
-<h2 id="how-an-update-installs">How an update installs<a class="headerlink" href="#how-an-update-installs" title="Permanent link">&para;</a></h2>
+<h2 id="how-an-update-installs">How an update installs<a class="headerlink" href="#how-an-update-installs" title="Permanent link">¶</a></h2>
 <p>The update is checked against the release on GitHub before anything is changed: its size and its SHA-256 must match. Silverdash360 then puts each new file next to the one it replaces, swaps them, and starts again. The release's native image, <code>Silverdash360.ni.dll</code> (Silverdash360's code compiled with <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a>, which runs much faster), goes in only when the console has the runtime it was compiled for, the base package's; otherwise Silverdash360 leaves it out and runs without it, slower. If a step fails, the old files are put back and it carries on as it was. Your settings and library in the <code>Data</code> folder stay as they are.</p>
-<h2 id="updating-by-hand">Updating by hand<a class="headerlink" href="#updating-by-hand" title="Permanent link">&para;</a></h2>
+<h2 id="updating-by-hand">Updating by hand<a class="headerlink" href="#updating-by-hand" title="Permanent link">¶</a></h2>
 <p>On a PC, the base package's <code>install_updates.cmd</code> (Windows) or <code>install_updates.command</code> (macOS) puts the latest release into its <code>Silverdash360</code> folder, to copy to the console: see <a href="../install/#2-add-the-latest-update">Add the latest update</a>. By hand, download the zip of the <a href="https://github.com/Digiex/Silverdash360/releases/latest">latest release</a> and copy what's in it over the files in Silverdash360's folder on the console, replacing them. The runtime files stay as they are. If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one <code>NativeImage.txt</code> lists, leave <code>Silverdash360.ni.dll</code> out: Silverdash360 doesn't start with it over another runtime.</p>
 <p>Version 0.1.0 doesn't look for updates, so updating from it to 0.1.1 or later is done by hand once.</p>
-<h2 id="which-version-you-have">Which version you have<a class="headerlink" href="#which-version-you-have" title="Permanent link">&para;</a></h2>
+<h2 id="which-version-you-have">Which version you have<a class="headerlink" href="#which-version-you-have" title="Permanent link">¶</a></h2>
 <p><strong>Version</strong> in settings shows it, such as <code>0.1.1, build 50 (commit 80c3ccc)</code>.</p>
               
             </div>
@@ -172,7 +175,7 @@
         <a href="../getting-around/" class="btn btn-neutral float-right" title="Getting around">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -197,10 +200,10 @@
         </span>
     
     
-      <span><a href="../install/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../install/" style="color: #fcfcfc">« Previous</a></span>
     
     
-      <span><a href="../getting-around/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../getting-around/" style="color: #fcfcfc">Next »</a></span>
     
   </span>
 </div>
@@ -215,5 +218,7 @@
         });
     </script>
 
-</body>
-</html>
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>

@@ -1,15 +1,13 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://digiex.github.io/Silverdash360/install/" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/install/">
+      <link rel="shortcut icon" href="../img/favicon.ico">
     <title>Installing - Silverdash360</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../extra.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme_extra.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <link href="../extra.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -26,7 +24,12 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
       <script>hljs.highlightAll();</script> 
-</head>
+<link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -37,14 +40,14 @@
           <a href=".." class="icon icon-home"> Silverdash360
         </a>
   <div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
       <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
-          <option value="../install/" lang="en" selected>English</option>
+          <option value="../install/" lang="en" selected="">English</option>
           <option value="../es/install/" lang="es">Español</option>
           <option value="../pt/install/" lang="pt">Português</option>
       </select>
@@ -132,21 +135,21 @@
           <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/install.md">Edit on Digiex/Silverdash360</a>
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="installing">Installing<a class="headerlink" href="#installing" title="Permanent link">&para;</a></h1>
+                <h1 id="installing">Installing<a class="headerlink" href="#installing" title="Permanent link">¶</a></h1>
 <p>Silverdash360 comes in two parts: a base package with everything it needs to run, from the <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Silverdash360 thread on Digiex</a>, and the latest update's files from <a href="https://github.com/Digiex/Silverdash360/releases/latest">GitHub</a>, which go over it.</p>
-<h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
+<h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>An Xbox 360 that runs homebrew</strong> (RGH or JTAG). Silverdash360 isn't signed for a retail console, so it won't start on one.</li>
 <li><strong>A way to copy files to the console</strong>, such as an FTP client or a USB drive.</li>
 </ul>
-<h2 id="1-download-the-base-package">1. Download the base package<a class="headerlink" href="#1-download-the-base-package" title="Permanent link">&para;</a></h2>
+<h2 id="1-download-the-base-package">1. Download the base package<a class="headerlink" href="#1-download-the-base-package" title="Permanent link">¶</a></h2>
 <p>Download the base package, such as <code>Silverdash360-0.1.2-console.zip</code>, from the first post of the <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Silverdash360 thread on Digiex</a>, and extract it. It has a <code>Silverdash360</code> folder with everything Silverdash360 needs.</p>
-<h2 id="2-add-the-latest-update">2. Add the latest update<a class="headerlink" href="#2-add-the-latest-update" title="Permanent link">&para;</a></h2>
+<h2 id="2-add-the-latest-update">2. Add the latest update<a class="headerlink" href="#2-add-the-latest-update" title="Permanent link">¶</a></h2>
 <p>The base package isn't updated with every version, so add the newest one's files to it. Beside its <code>Silverdash360</code> folder are two scripts that do it, which download the latest release from GitHub, check it and put its files into the folder:</p>
 <ul>
 <li><strong>Windows 10 or later</strong>: double-click <code>install_updates.cmd</code>.</li>
@@ -159,12 +162,12 @@
 <li>Extract everything in it into the base package's <code>Silverdash360</code> folder, replacing the files that are there. <code>LICENSE.md</code>, <code>INSTALL.txt</code> and <code>NativeImage.txt</code> can be left out.</li>
 </ol>
 <p>If the latest release has the same version as the base package, there's nothing to add.</p>
-<h2 id="3-copy-it-to-the-console">3. Copy it to the console<a class="headerlink" href="#3-copy-it-to-the-console" title="Permanent link">&para;</a></h2>
+<h2 id="3-copy-it-to-the-console">3. Copy it to the console<a class="headerlink" href="#3-copy-it-to-the-console" title="Permanent link">¶</a></h2>
 <p>Copy the <code>Silverdash360</code> folder to the console's hard drive, such as to <code>Hdd1:\Apps\Silverdash360</code>, over FTP or from a USB drive.</p>
-<h2 id="4-start-it">4. Start it<a class="headerlink" href="#4-start-it" title="Permanent link">&para;</a></h2>
+<h2 id="4-start-it">4. Start it<a class="headerlink" href="#4-start-it" title="Permanent link">¶</a></h2>
 <p>Start <code>default.xex</code> in that folder with your file manager or launcher. The first start welcomes you with a few basic settings, such as starting the FTP server with Silverdash360 (see <a href="../settings/#welcome-screen">Welcome screen</a>), and reads every package on the console, which takes a minute or two with a large collection; the games and apps fill in as it goes, and later starts are quick.</p>
 <p>Silverdash360 keeps its settings, the library it read and the box art it downloaded in a <code>Data</code> folder next to <code>default.xex</code>. Deleting <code>Data</code> starts it afresh.</p>
-<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">¶</a></h2>
 <ul>
 <li>New versions install themselves when you say so: see <a href="../updating/">Updating</a>.</li>
 <li>To find your way around, see <a href="../getting-around/">Getting around</a>.</li>
@@ -178,7 +181,7 @@
         <a href="../updating/" class="btn btn-neutral float-right" title="Updating">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -203,10 +206,10 @@
         </span>
     
     
-      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href=".." style="color: #fcfcfc">« Previous</a></span>
     
     
-      <span><a href="../updating/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../updating/" style="color: #fcfcfc">Next »</a></span>
     
   </span>
 </div>
@@ -221,5 +224,7 @@
         });
     </script>
 
-</body>
-</html>
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>
