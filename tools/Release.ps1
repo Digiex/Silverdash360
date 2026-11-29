@@ -130,13 +130,18 @@ if ($Console) {
     Compress-Archive -Path $staging -DestinationPath $zip
     # Beside the folder, the scripts that put the latest GitHub release over
     # it (tools\package): Windows' with CRLF, macOS's with LF and executable,
-    # so Finder runs it with a double-click.
+    # so Finder runs it with a double-click; and README.txt, which is the
+    # zip's comment too.
+    $readme = ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'package\README.txt')) -replace "`r`n", "`n").Replace('{version}', $version)
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::Open($zip, 'Update')
     try {
-        foreach ($script in @(@{ Name = 'install_updates.cmd'; Line = "`r`n"; Mode = 0 },
+        foreach ($script in @(@{ Name = 'README.txt'; Line = "`r`n"; Mode = 0; Text = $readme },
+                              @{ Name = 'install_updates.cmd'; Line = "`r`n"; Mode = 0 },
                               @{ Name = 'install_updates.command'; Line = "`n"; Mode = [Convert]::ToInt32('100755', 8) })) {
-            $text = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "package\$($script.Name)")) -replace "`r`n", "`n"
+            $text = if ($script.Text) { $script.Text } else {
+                [IO.File]::ReadAllText((Join-Path $PSScriptRoot "package\$($script.Name)")) -replace "`r`n", "`n"
+            }
             $entry = $archive.CreateEntry($script.Name)
             if ($script.Mode) {
                 $entry.ExternalAttributes = $script.Mode -shl 16
@@ -167,7 +172,23 @@ if ($Console) {
             }
         }
     }
+    # The zip's comment, in its end of central directory record (its last
+    # 22 bytes, as it has none yet), which archivers show when it's opened.
+    $comment = [Text.Encoding]::ASCII.GetBytes($readme.Replace("`n", "`r`n"))
+    $end = $bytes.Length - 22
+    if ($bytes[$end] -ne 0x50 -or $bytes[$end + 1] -ne 0x4B -or $bytes[$end + 2] -ne 5 -or $bytes[$end + 3] -ne 6) {
+        throw "The zip's end of central directory isn't where it should be."
+    }
+    $bytes[$end + 20] = $comment.Length -band 0xFF
+    $bytes[$end + 21] = $comment.Length -shr 8
     [IO.File]::WriteAllBytes($zip, $bytes)
+    $stream = [IO.File]::Open($zip, 'Append')
+    try {
+        $stream.Write($comment, 0, $comment.Length)
+    }
+    finally {
+        $stream.Dispose()
+    }
     Write-Host "Silverdash360 $version (build $number), the base package: $zip"
     Write-Host 'Copy its Silverdash360 folder to the console, such as to Hdd1:\Apps, and start default.xex in it.'
     Write-Host "It has the donor app's and Microsoft's files: it goes on the Digiex thread, never on GitHub."
