@@ -23,7 +23,32 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script> 
+      <script>hljs.highlightAll();</script>
+  <meta name="description" content="Una dashboard per Xbox 360">
+  <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/updating/">
+  <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/updating/">
+  <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/updating/">
+  <link rel="alternate" hreflang="de" href="https://digiex.github.io/Silverdash360/de/updating/">
+  <link rel="alternate" hreflang="nl" href="https://digiex.github.io/Silverdash360/nl/updating/">
+  <link rel="alternate" hreflang="fr" href="https://digiex.github.io/Silverdash360/fr/updating/">
+  <link rel="alternate" hreflang="it" href="https://digiex.github.io/Silverdash360/it/updating/">
+  <link rel="alternate" hreflang="ja" href="https://digiex.github.io/Silverdash360/ja/updating/">
+  <link rel="alternate" hreflang="ko" href="https://digiex.github.io/Silverdash360/ko/updating/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://digiex.github.io/Silverdash360/zh_TW/updating/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://digiex.github.io/Silverdash360/zh_CN/updating/">
+  <link rel="alternate" hreflang="pl" href="https://digiex.github.io/Silverdash360/pl/updating/">
+  <link rel="alternate" hreflang="ru" href="https://digiex.github.io/Silverdash360/ru/updating/">
+  <link rel="alternate" hreflang="sv" href="https://digiex.github.io/Silverdash360/sv/updating/">
+  <link rel="alternate" hreflang="nb" href="https://digiex.github.io/Silverdash360/nb/updating/">
+  <link rel="alternate" hreflang="tr" href="https://digiex.github.io/Silverdash360/tr/updating/">
+  <link rel="alternate" hreflang="da" href="https://digiex.github.io/Silverdash360/da/updating/">
+  <link rel="alternate" hreflang="fi" href="https://digiex.github.io/Silverdash360/fi/updating/">
+  <link rel="alternate" hreflang="el" href="https://digiex.github.io/Silverdash360/el/updating/">
+  <link rel="alternate" hreflang="hu" href="https://digiex.github.io/Silverdash360/hu/updating/">
+  <link rel="alternate" hreflang="sk" href="https://digiex.github.io/Silverdash360/sk/updating/">
+  <link rel="alternate" hreflang="cs" href="https://digiex.github.io/Silverdash360/cs/updating/">
+  <link rel="alternate" hreflang="uk" href="https://digiex.github.io/Silverdash360/uk/updating/">
+  <link rel="alternate" hreflang="x-default" href="https://digiex.github.io/Silverdash360/updating/">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
@@ -46,30 +71,30 @@
 </div>
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
-          <option value="../../updating/" lang="en">English</option>
-          <option value="../../es/updating/" lang="es">español</option>
-          <option value="../../pt/updating/" lang="pt">português</option>
-          <option value="../../de/updating/" lang="de">Deutsch</option>
-          <option value="../../nl/updating/" lang="nl">Nederlands</option>
-          <option value="../../fr/updating/" lang="fr">français</option>
-          <option value="../../it/updating/" lang="it" selected="">italiano</option>
-          <option value="../../ja/updating/" lang="ja">日本語</option>
-          <option value="../../ko/updating/" lang="ko">한국어</option>
-          <option value="../../zh_TW/updating/" lang="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/updating/" lang="zh_CN">中文 (简体)</option>
-          <option value="../../pl/updating/" lang="pl">polski</option>
-          <option value="../../ru/updating/" lang="ru">русский</option>
-          <option value="../../sv/updating/" lang="sv">svenska</option>
-          <option value="../../nb/updating/" lang="nb">norsk (bokmål)</option>
-          <option value="../../tr/updating/" lang="tr">Türkçe</option>
-          <option value="../../da/updating/" lang="da">dansk</option>
-          <option value="../../fi/updating/" lang="fi">suomi</option>
-          <option value="../../el/updating/" lang="el">Ελληνικά</option>
-          <option value="../../hu/updating/" lang="hu">magyar</option>
-          <option value="../../sk/updating/" lang="sk">slovenčina</option>
-          <option value="../../cs/updating/" lang="cs">čeština</option>
-          <option value="../../uk/updating/" lang="uk">українська</option>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
+          <option value="../../updating/" lang="en" data-locale="en">English</option>
+          <option value="../../es/updating/" lang="es" data-locale="es">español</option>
+          <option value="../../pt/updating/" lang="pt" data-locale="pt">português</option>
+          <option value="../../de/updating/" lang="de" data-locale="de">Deutsch</option>
+          <option value="../../nl/updating/" lang="nl" data-locale="nl">Nederlands</option>
+          <option value="../../fr/updating/" lang="fr" data-locale="fr">français</option>
+          <option value="../../it/updating/" lang="it" data-locale="it" selected="">italiano</option>
+          <option value="../../ja/updating/" lang="ja" data-locale="ja">日本語</option>
+          <option value="../../ko/updating/" lang="ko" data-locale="ko">한국어</option>
+          <option value="../../zh_TW/updating/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/updating/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+          <option value="../../pl/updating/" lang="pl" data-locale="pl">polski</option>
+          <option value="../../ru/updating/" lang="ru" data-locale="ru">русский</option>
+          <option value="../../sv/updating/" lang="sv" data-locale="sv">svenska</option>
+          <option value="../../nb/updating/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+          <option value="../../tr/updating/" lang="tr" data-locale="tr">Türkçe</option>
+          <option value="../../da/updating/" lang="da" data-locale="da">dansk</option>
+          <option value="../../fi/updating/" lang="fi" data-locale="fi">suomi</option>
+          <option value="../../el/updating/" lang="el" data-locale="el">Ελληνικά</option>
+          <option value="../../hu/updating/" lang="hu" data-locale="hu">magyar</option>
+          <option value="../../sk/updating/" lang="sk" data-locale="sk">slovenčina</option>
+          <option value="../../cs/updating/" lang="cs" data-locale="cs">čeština</option>
+          <option value="../../uk/updating/" lang="uk" data-locale="uk">українська</option>
       </select>
       <noscript>
           <a href="../../updating/" hreflang="en">English</a>
@@ -80,8 +105,8 @@
           <a href="../../fr/updating/" hreflang="fr">français</a>
           <a href="../../ja/updating/" hreflang="ja">日本語</a>
           <a href="../../ko/updating/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/updating/" hreflang="zh_TW">中文 (繁體)</a>
-          <a href="../../zh_CN/updating/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../zh_TW/updating/" hreflang="zh-Hant">中文 (繁體)</a>
+          <a href="../../zh_CN/updating/" hreflang="zh-Hans">中文 (简体)</a>
           <a href="../../pl/updating/" hreflang="pl">polski</a>
           <a href="../../ru/updating/" hreflang="ru">русский</a>
           <a href="../../sv/updating/" hreflang="sv">svenska</a>

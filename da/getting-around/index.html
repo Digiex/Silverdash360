@@ -23,7 +23,32 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script> 
+      <script>hljs.highlightAll();</script>
+  <meta name="description" content="Et dashboard til Xbox 360">
+  <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/getting-around/">
+  <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/getting-around/">
+  <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/getting-around/">
+  <link rel="alternate" hreflang="de" href="https://digiex.github.io/Silverdash360/de/getting-around/">
+  <link rel="alternate" hreflang="nl" href="https://digiex.github.io/Silverdash360/nl/getting-around/">
+  <link rel="alternate" hreflang="fr" href="https://digiex.github.io/Silverdash360/fr/getting-around/">
+  <link rel="alternate" hreflang="it" href="https://digiex.github.io/Silverdash360/it/getting-around/">
+  <link rel="alternate" hreflang="ja" href="https://digiex.github.io/Silverdash360/ja/getting-around/">
+  <link rel="alternate" hreflang="ko" href="https://digiex.github.io/Silverdash360/ko/getting-around/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://digiex.github.io/Silverdash360/zh_TW/getting-around/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://digiex.github.io/Silverdash360/zh_CN/getting-around/">
+  <link rel="alternate" hreflang="pl" href="https://digiex.github.io/Silverdash360/pl/getting-around/">
+  <link rel="alternate" hreflang="ru" href="https://digiex.github.io/Silverdash360/ru/getting-around/">
+  <link rel="alternate" hreflang="sv" href="https://digiex.github.io/Silverdash360/sv/getting-around/">
+  <link rel="alternate" hreflang="nb" href="https://digiex.github.io/Silverdash360/nb/getting-around/">
+  <link rel="alternate" hreflang="tr" href="https://digiex.github.io/Silverdash360/tr/getting-around/">
+  <link rel="alternate" hreflang="da" href="https://digiex.github.io/Silverdash360/da/getting-around/">
+  <link rel="alternate" hreflang="fi" href="https://digiex.github.io/Silverdash360/fi/getting-around/">
+  <link rel="alternate" hreflang="el" href="https://digiex.github.io/Silverdash360/el/getting-around/">
+  <link rel="alternate" hreflang="hu" href="https://digiex.github.io/Silverdash360/hu/getting-around/">
+  <link rel="alternate" hreflang="sk" href="https://digiex.github.io/Silverdash360/sk/getting-around/">
+  <link rel="alternate" hreflang="cs" href="https://digiex.github.io/Silverdash360/cs/getting-around/">
+  <link rel="alternate" hreflang="uk" href="https://digiex.github.io/Silverdash360/uk/getting-around/">
+  <link rel="alternate" hreflang="x-default" href="https://digiex.github.io/Silverdash360/getting-around/">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
@@ -46,30 +71,30 @@
 </div>
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
-          <option value="../../getting-around/" lang="en">English</option>
-          <option value="../../es/getting-around/" lang="es">español</option>
-          <option value="../../pt/getting-around/" lang="pt">português</option>
-          <option value="../../de/getting-around/" lang="de">Deutsch</option>
-          <option value="../../nl/getting-around/" lang="nl">Nederlands</option>
-          <option value="../../fr/getting-around/" lang="fr">français</option>
-          <option value="../../it/getting-around/" lang="it">italiano</option>
-          <option value="../../ja/getting-around/" lang="ja">日本語</option>
-          <option value="../../ko/getting-around/" lang="ko">한국어</option>
-          <option value="../../zh_TW/getting-around/" lang="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/getting-around/" lang="zh_CN">中文 (简体)</option>
-          <option value="../../pl/getting-around/" lang="pl">polski</option>
-          <option value="../../ru/getting-around/" lang="ru">русский</option>
-          <option value="../../sv/getting-around/" lang="sv">svenska</option>
-          <option value="../../nb/getting-around/" lang="nb">norsk (bokmål)</option>
-          <option value="../../tr/getting-around/" lang="tr">Türkçe</option>
-          <option value="../../da/getting-around/" lang="da" selected="">dansk</option>
-          <option value="../../fi/getting-around/" lang="fi">suomi</option>
-          <option value="../../el/getting-around/" lang="el">Ελληνικά</option>
-          <option value="../../hu/getting-around/" lang="hu">magyar</option>
-          <option value="../../sk/getting-around/" lang="sk">slovenčina</option>
-          <option value="../../cs/getting-around/" lang="cs">čeština</option>
-          <option value="../../uk/getting-around/" lang="uk">українська</option>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
+          <option value="../../getting-around/" lang="en" data-locale="en">English</option>
+          <option value="../../es/getting-around/" lang="es" data-locale="es">español</option>
+          <option value="../../pt/getting-around/" lang="pt" data-locale="pt">português</option>
+          <option value="../../de/getting-around/" lang="de" data-locale="de">Deutsch</option>
+          <option value="../../nl/getting-around/" lang="nl" data-locale="nl">Nederlands</option>
+          <option value="../../fr/getting-around/" lang="fr" data-locale="fr">français</option>
+          <option value="../../it/getting-around/" lang="it" data-locale="it">italiano</option>
+          <option value="../../ja/getting-around/" lang="ja" data-locale="ja">日本語</option>
+          <option value="../../ko/getting-around/" lang="ko" data-locale="ko">한국어</option>
+          <option value="../../zh_TW/getting-around/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/getting-around/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+          <option value="../../pl/getting-around/" lang="pl" data-locale="pl">polski</option>
+          <option value="../../ru/getting-around/" lang="ru" data-locale="ru">русский</option>
+          <option value="../../sv/getting-around/" lang="sv" data-locale="sv">svenska</option>
+          <option value="../../nb/getting-around/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+          <option value="../../tr/getting-around/" lang="tr" data-locale="tr">Türkçe</option>
+          <option value="../../da/getting-around/" lang="da" data-locale="da" selected="">dansk</option>
+          <option value="../../fi/getting-around/" lang="fi" data-locale="fi">suomi</option>
+          <option value="../../el/getting-around/" lang="el" data-locale="el">Ελληνικά</option>
+          <option value="../../hu/getting-around/" lang="hu" data-locale="hu">magyar</option>
+          <option value="../../sk/getting-around/" lang="sk" data-locale="sk">slovenčina</option>
+          <option value="../../cs/getting-around/" lang="cs" data-locale="cs">čeština</option>
+          <option value="../../uk/getting-around/" lang="uk" data-locale="uk">українська</option>
       </select>
       <noscript>
           <a href="../../getting-around/" hreflang="en">English</a>
@@ -81,8 +106,8 @@
           <a href="../../it/getting-around/" hreflang="it">italiano</a>
           <a href="../../ja/getting-around/" hreflang="ja">日本語</a>
           <a href="../../ko/getting-around/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/getting-around/" hreflang="zh_TW">中文 (繁體)</a>
-          <a href="../../zh_CN/getting-around/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../zh_TW/getting-around/" hreflang="zh-Hant">中文 (繁體)</a>
+          <a href="../../zh_CN/getting-around/" hreflang="zh-Hans">中文 (简体)</a>
           <a href="../../pl/getting-around/" hreflang="pl">polski</a>
           <a href="../../ru/getting-around/" hreflang="ru">русский</a>
           <a href="../../sv/getting-around/" hreflang="sv">svenska</a>

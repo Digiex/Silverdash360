@@ -23,7 +23,32 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script> 
+      <script>hljs.highlightAll();</script>
+  <meta name="description" content="Xbox 360용 대시보드">
+  <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/games-and-apps/">
+  <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/games-and-apps/">
+  <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/games-and-apps/">
+  <link rel="alternate" hreflang="de" href="https://digiex.github.io/Silverdash360/de/games-and-apps/">
+  <link rel="alternate" hreflang="nl" href="https://digiex.github.io/Silverdash360/nl/games-and-apps/">
+  <link rel="alternate" hreflang="fr" href="https://digiex.github.io/Silverdash360/fr/games-and-apps/">
+  <link rel="alternate" hreflang="it" href="https://digiex.github.io/Silverdash360/it/games-and-apps/">
+  <link rel="alternate" hreflang="ja" href="https://digiex.github.io/Silverdash360/ja/games-and-apps/">
+  <link rel="alternate" hreflang="ko" href="https://digiex.github.io/Silverdash360/ko/games-and-apps/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://digiex.github.io/Silverdash360/zh_TW/games-and-apps/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://digiex.github.io/Silverdash360/zh_CN/games-and-apps/">
+  <link rel="alternate" hreflang="pl" href="https://digiex.github.io/Silverdash360/pl/games-and-apps/">
+  <link rel="alternate" hreflang="ru" href="https://digiex.github.io/Silverdash360/ru/games-and-apps/">
+  <link rel="alternate" hreflang="sv" href="https://digiex.github.io/Silverdash360/sv/games-and-apps/">
+  <link rel="alternate" hreflang="nb" href="https://digiex.github.io/Silverdash360/nb/games-and-apps/">
+  <link rel="alternate" hreflang="tr" href="https://digiex.github.io/Silverdash360/tr/games-and-apps/">
+  <link rel="alternate" hreflang="da" href="https://digiex.github.io/Silverdash360/da/games-and-apps/">
+  <link rel="alternate" hreflang="fi" href="https://digiex.github.io/Silverdash360/fi/games-and-apps/">
+  <link rel="alternate" hreflang="el" href="https://digiex.github.io/Silverdash360/el/games-and-apps/">
+  <link rel="alternate" hreflang="hu" href="https://digiex.github.io/Silverdash360/hu/games-and-apps/">
+  <link rel="alternate" hreflang="sk" href="https://digiex.github.io/Silverdash360/sk/games-and-apps/">
+  <link rel="alternate" hreflang="cs" href="https://digiex.github.io/Silverdash360/cs/games-and-apps/">
+  <link rel="alternate" hreflang="uk" href="https://digiex.github.io/Silverdash360/uk/games-and-apps/">
+  <link rel="alternate" hreflang="x-default" href="https://digiex.github.io/Silverdash360/games-and-apps/">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
@@ -46,30 +71,30 @@
 </div>
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
-          <option value="../../games-and-apps/" lang="en">English</option>
-          <option value="../../es/games-and-apps/" lang="es">español</option>
-          <option value="../../pt/games-and-apps/" lang="pt">português</option>
-          <option value="../../de/games-and-apps/" lang="de">Deutsch</option>
-          <option value="../../nl/games-and-apps/" lang="nl">Nederlands</option>
-          <option value="../../fr/games-and-apps/" lang="fr">français</option>
-          <option value="../../it/games-and-apps/" lang="it">italiano</option>
-          <option value="../../ja/games-and-apps/" lang="ja">日本語</option>
-          <option value="../../ko/games-and-apps/" lang="ko" selected="">한국어</option>
-          <option value="../../zh_TW/games-and-apps/" lang="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/games-and-apps/" lang="zh_CN">中文 (简体)</option>
-          <option value="../../pl/games-and-apps/" lang="pl">polski</option>
-          <option value="../../ru/games-and-apps/" lang="ru">русский</option>
-          <option value="../../sv/games-and-apps/" lang="sv">svenska</option>
-          <option value="../../nb/games-and-apps/" lang="nb">norsk (bokmål)</option>
-          <option value="../../tr/games-and-apps/" lang="tr">Türkçe</option>
-          <option value="../../da/games-and-apps/" lang="da">dansk</option>
-          <option value="../../fi/games-and-apps/" lang="fi">suomi</option>
-          <option value="../../el/games-and-apps/" lang="el">Ελληνικά</option>
-          <option value="../../hu/games-and-apps/" lang="hu">magyar</option>
-          <option value="../../sk/games-and-apps/" lang="sk">slovenčina</option>
-          <option value="../../cs/games-and-apps/" lang="cs">čeština</option>
-          <option value="../../uk/games-and-apps/" lang="uk">українська</option>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
+          <option value="../../games-and-apps/" lang="en" data-locale="en">English</option>
+          <option value="../../es/games-and-apps/" lang="es" data-locale="es">español</option>
+          <option value="../../pt/games-and-apps/" lang="pt" data-locale="pt">português</option>
+          <option value="../../de/games-and-apps/" lang="de" data-locale="de">Deutsch</option>
+          <option value="../../nl/games-and-apps/" lang="nl" data-locale="nl">Nederlands</option>
+          <option value="../../fr/games-and-apps/" lang="fr" data-locale="fr">français</option>
+          <option value="../../it/games-and-apps/" lang="it" data-locale="it">italiano</option>
+          <option value="../../ja/games-and-apps/" lang="ja" data-locale="ja">日本語</option>
+          <option value="../../ko/games-and-apps/" lang="ko" data-locale="ko" selected="">한국어</option>
+          <option value="../../zh_TW/games-and-apps/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/games-and-apps/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+          <option value="../../pl/games-and-apps/" lang="pl" data-locale="pl">polski</option>
+          <option value="../../ru/games-and-apps/" lang="ru" data-locale="ru">русский</option>
+          <option value="../../sv/games-and-apps/" lang="sv" data-locale="sv">svenska</option>
+          <option value="../../nb/games-and-apps/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+          <option value="../../tr/games-and-apps/" lang="tr" data-locale="tr">Türkçe</option>
+          <option value="../../da/games-and-apps/" lang="da" data-locale="da">dansk</option>
+          <option value="../../fi/games-and-apps/" lang="fi" data-locale="fi">suomi</option>
+          <option value="../../el/games-and-apps/" lang="el" data-locale="el">Ελληνικά</option>
+          <option value="../../hu/games-and-apps/" lang="hu" data-locale="hu">magyar</option>
+          <option value="../../sk/games-and-apps/" lang="sk" data-locale="sk">slovenčina</option>
+          <option value="../../cs/games-and-apps/" lang="cs" data-locale="cs">čeština</option>
+          <option value="../../uk/games-and-apps/" lang="uk" data-locale="uk">українська</option>
       </select>
       <noscript>
           <a href="../../games-and-apps/" hreflang="en">English</a>
@@ -80,8 +105,8 @@
           <a href="../../fr/games-and-apps/" hreflang="fr">français</a>
           <a href="../../it/games-and-apps/" hreflang="it">italiano</a>
           <a href="../../ja/games-and-apps/" hreflang="ja">日本語</a>
-          <a href="../../zh_TW/games-and-apps/" hreflang="zh_TW">中文 (繁體)</a>
-          <a href="../../zh_CN/games-and-apps/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../zh_TW/games-and-apps/" hreflang="zh-Hant">中文 (繁體)</a>
+          <a href="../../zh_CN/games-and-apps/" hreflang="zh-Hans">中文 (简体)</a>
           <a href="../../pl/games-and-apps/" hreflang="pl">polski</a>
           <a href="../../ru/games-and-apps/" hreflang="ru">русский</a>
           <a href="../../sv/games-and-apps/" hreflang="sv">svenska</a>

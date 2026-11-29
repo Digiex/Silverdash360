@@ -23,7 +23,32 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script> 
+      <script>hljs.highlightAll();</script>
+  <meta name="description" content="Оболочка для Xbox 360">
+  <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/settings/">
+  <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/settings/">
+  <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/settings/">
+  <link rel="alternate" hreflang="de" href="https://digiex.github.io/Silverdash360/de/settings/">
+  <link rel="alternate" hreflang="nl" href="https://digiex.github.io/Silverdash360/nl/settings/">
+  <link rel="alternate" hreflang="fr" href="https://digiex.github.io/Silverdash360/fr/settings/">
+  <link rel="alternate" hreflang="it" href="https://digiex.github.io/Silverdash360/it/settings/">
+  <link rel="alternate" hreflang="ja" href="https://digiex.github.io/Silverdash360/ja/settings/">
+  <link rel="alternate" hreflang="ko" href="https://digiex.github.io/Silverdash360/ko/settings/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://digiex.github.io/Silverdash360/zh_TW/settings/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://digiex.github.io/Silverdash360/zh_CN/settings/">
+  <link rel="alternate" hreflang="pl" href="https://digiex.github.io/Silverdash360/pl/settings/">
+  <link rel="alternate" hreflang="ru" href="https://digiex.github.io/Silverdash360/ru/settings/">
+  <link rel="alternate" hreflang="sv" href="https://digiex.github.io/Silverdash360/sv/settings/">
+  <link rel="alternate" hreflang="nb" href="https://digiex.github.io/Silverdash360/nb/settings/">
+  <link rel="alternate" hreflang="tr" href="https://digiex.github.io/Silverdash360/tr/settings/">
+  <link rel="alternate" hreflang="da" href="https://digiex.github.io/Silverdash360/da/settings/">
+  <link rel="alternate" hreflang="fi" href="https://digiex.github.io/Silverdash360/fi/settings/">
+  <link rel="alternate" hreflang="el" href="https://digiex.github.io/Silverdash360/el/settings/">
+  <link rel="alternate" hreflang="hu" href="https://digiex.github.io/Silverdash360/hu/settings/">
+  <link rel="alternate" hreflang="sk" href="https://digiex.github.io/Silverdash360/sk/settings/">
+  <link rel="alternate" hreflang="cs" href="https://digiex.github.io/Silverdash360/cs/settings/">
+  <link rel="alternate" hreflang="uk" href="https://digiex.github.io/Silverdash360/uk/settings/">
+  <link rel="alternate" hreflang="x-default" href="https://digiex.github.io/Silverdash360/settings/">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
@@ -46,30 +71,30 @@
 </div>
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
-          <option value="../../settings/" lang="en">English</option>
-          <option value="../../es/settings/" lang="es">español</option>
-          <option value="../../pt/settings/" lang="pt">português</option>
-          <option value="../../de/settings/" lang="de">Deutsch</option>
-          <option value="../../nl/settings/" lang="nl">Nederlands</option>
-          <option value="../../fr/settings/" lang="fr">français</option>
-          <option value="../../it/settings/" lang="it">italiano</option>
-          <option value="../../ja/settings/" lang="ja">日本語</option>
-          <option value="../../ko/settings/" lang="ko">한국어</option>
-          <option value="../../zh_TW/settings/" lang="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/settings/" lang="zh_CN">中文 (简体)</option>
-          <option value="../../pl/settings/" lang="pl">polski</option>
-          <option value="../../ru/settings/" lang="ru" selected="">русский</option>
-          <option value="../../sv/settings/" lang="sv">svenska</option>
-          <option value="../../nb/settings/" lang="nb">norsk (bokmål)</option>
-          <option value="../../tr/settings/" lang="tr">Türkçe</option>
-          <option value="../../da/settings/" lang="da">dansk</option>
-          <option value="../../fi/settings/" lang="fi">suomi</option>
-          <option value="../../el/settings/" lang="el">Ελληνικά</option>
-          <option value="../../hu/settings/" lang="hu">magyar</option>
-          <option value="../../sk/settings/" lang="sk">slovenčina</option>
-          <option value="../../cs/settings/" lang="cs">čeština</option>
-          <option value="../../uk/settings/" lang="uk">українська</option>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
+          <option value="../../settings/" lang="en" data-locale="en">English</option>
+          <option value="../../es/settings/" lang="es" data-locale="es">español</option>
+          <option value="../../pt/settings/" lang="pt" data-locale="pt">português</option>
+          <option value="../../de/settings/" lang="de" data-locale="de">Deutsch</option>
+          <option value="../../nl/settings/" lang="nl" data-locale="nl">Nederlands</option>
+          <option value="../../fr/settings/" lang="fr" data-locale="fr">français</option>
+          <option value="../../it/settings/" lang="it" data-locale="it">italiano</option>
+          <option value="../../ja/settings/" lang="ja" data-locale="ja">日本語</option>
+          <option value="../../ko/settings/" lang="ko" data-locale="ko">한국어</option>
+          <option value="../../zh_TW/settings/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+          <option value="../../zh_CN/settings/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+          <option value="../../pl/settings/" lang="pl" data-locale="pl">polski</option>
+          <option value="../../ru/settings/" lang="ru" data-locale="ru" selected="">русский</option>
+          <option value="../../sv/settings/" lang="sv" data-locale="sv">svenska</option>
+          <option value="../../nb/settings/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+          <option value="../../tr/settings/" lang="tr" data-locale="tr">Türkçe</option>
+          <option value="../../da/settings/" lang="da" data-locale="da">dansk</option>
+          <option value="../../fi/settings/" lang="fi" data-locale="fi">suomi</option>
+          <option value="../../el/settings/" lang="el" data-locale="el">Ελληνικά</option>
+          <option value="../../hu/settings/" lang="hu" data-locale="hu">magyar</option>
+          <option value="../../sk/settings/" lang="sk" data-locale="sk">slovenčina</option>
+          <option value="../../cs/settings/" lang="cs" data-locale="cs">čeština</option>
+          <option value="../../uk/settings/" lang="uk" data-locale="uk">українська</option>
       </select>
       <noscript>
           <a href="../../settings/" hreflang="en">English</a>
@@ -81,8 +106,8 @@
           <a href="../../it/settings/" hreflang="it">italiano</a>
           <a href="../../ja/settings/" hreflang="ja">日本語</a>
           <a href="../../ko/settings/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/settings/" hreflang="zh_TW">中文 (繁體)</a>
-          <a href="../../zh_CN/settings/" hreflang="zh_CN">中文 (简体)</a>
+          <a href="../../zh_TW/settings/" hreflang="zh-Hant">中文 (繁體)</a>
+          <a href="../../zh_CN/settings/" hreflang="zh-Hans">中文 (简体)</a>
           <a href="../../pl/settings/" hreflang="pl">polski</a>
           <a href="../../sv/settings/" hreflang="sv">svenska</a>
           <a href="../../nb/settings/" hreflang="nb">norsk (bokmål)</a>
