@@ -54,8 +54,19 @@ namespace Silverdash360.Services
                 gamer.Xuid = info.U64(0x00);
                 gamer.State = (SigninState)info.U32(0x0C);
                 gamer.Gamertag = info.Ansi(0x18, 16);
-                gamer.OfflineXuid = Xam.XamUserGetSigninInfo(userIndex, Xam.SigninInfoOfflineXuidOnly, info.Address) ==
-                                    Xam.ErrorSuccess ? info.U64(0x00) : gamer.Xuid;
+                uint offline = Xam.XamUserGetSigninInfo(userIndex, Xam.SigninInfoOfflineXuidOnly, info.Address);
+                if (offline == Xam.ErrorSuccess)
+                {
+                    gamer.OfflineXuid = info.U64(0x00);
+                }
+                else
+                {
+                    // Its content is under the offline XUID, so a profile
+                    // signed in to LIVE would show none of it.
+                    Log.Write("Reading the offline XUID of {0} failed: {1}", gamer.Gamertag, offline);
+                    gamer.OfflineXuid = gamer.Xuid;
+                    gamer.ReadFailed = true;
+                }
             }
             ReadGamercard(gamer);
             return gamer;
@@ -78,6 +89,7 @@ namespace Silverdash360.Services
                 if (result != Xam.ErrorSuccess)
                 {
                     Log.Write("Reading the gamer card of {0} failed: {1}", gamer.Gamertag, result);
+                    gamer.ReadFailed = true;
                     return;
                 }
                 // XUSER_READ_PROFILE_SETTING_RESULT: a count, then a pointer to
@@ -125,6 +137,7 @@ namespace Silverdash360.Services
             if (result != Xam.ErrorSuccess)
             {
                 Log.Write("Listing the titles {0} played failed: {1}", gamer.Gamertag, result);
+                gamer.ReadFailed = true;
                 return titles;
             }
             try

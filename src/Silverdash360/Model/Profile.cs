@@ -38,6 +38,20 @@ namespace Silverdash360.Model
         }
 
         public string XuidText { get { return Xuid.ToString("X16"); } }
+
+        /// <summary>
+        /// Something of the profile couldn't be read: its gamer card, its
+        /// offline XUID, its played titles or its own packages. It's read
+        /// again a few times, as it can be when the profile isn't ready yet.
+        /// </summary>
+        public bool ReadFailed { get; set; }
+
+        /// <summary>For the log: the gamertag, sign-in state and both XUIDs.</summary>
+        public string Describe()
+        {
+            return string.Format("{0} on controller {1}, {2}, XUID {3:X16}, offline XUID {4:X16}{5}", Gamertag, UserIndex,
+                                 State, Xuid, OfflineXuid, ReadFailed ? ", not all of it read" : "");
+        }
     }
 
     public enum SigninState

@@ -163,6 +163,50 @@ namespace Silverdash360.Services
                 refreshAgainFull = false;
                 Refresh(full);
             }
+            RetryProfile();
+        }
+
+        // A profile not all of which could be read, as can happen while the
+        // console is still getting it ready after a game, is read again a
+        // few times, a little apart.
+        private const int ProfileRetries = 3;
+        private const int ProfileRetryMs = 5000;
+        private DispatcherTimer profileRetryTimer;
+        private int profileRetriesLeft = ProfileRetries;
+        private ulong profileRetryXuid;
+        private static volatile bool rereadProfile;
+
+        private void RetryProfile()
+        {
+            Gamer gamer = Gamer;
+            if (gamer == null || !gamer.ReadFailed)
+            {
+                profileRetriesLeft = ProfileRetries;
+                return;
+            }
+            if (gamer.Xuid != profileRetryXuid)
+            {
+                profileRetryXuid = gamer.Xuid;
+                profileRetriesLeft = ProfileRetries;
+            }
+            if (profileRetriesLeft == 0 || IsLoading)
+            {
+                return;
+            }
+            profileRetriesLeft--;
+            Log.Write("Library: {0}; reading it again in {1} ms", gamer.Describe(), ProfileRetryMs);
+            if (profileRetryTimer == null)
+            {
+                profileRetryTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(ProfileRetryMs) };
+                profileRetryTimer.Tick += delegate
+                {
+                    profileRetryTimer.Stop();
+                    rereadProfile = true;
+                    LoadProfile();
+                };
+            }
+            profileRetryTimer.Stop();
+            profileRetryTimer.Start();
         }
 
         // A refresh asked for while one was under way, and whether it's a full one.
@@ -286,14 +330,17 @@ namespace Silverdash360.Services
             Gamer gamer = profiles.SignedIn().FirstOrDefault();
             ulong xuid = gamer != null ? gamer.Xuid : 0;
             ulong was = before.Gamer != null ? before.Gamer.Xuid : 0;
-            if (xuid == was)
+            // The same profile is read again only when its last read failed.
+            bool again = rereadProfile;
+            rereadProfile = false;
+            if (xuid == was && !again)
             {
                 return null;
             }
             Report("Reading the profile...", null);
             string steps;
             LoadResult built = ReadProfileSteps(before, gamer, (int)(DateTime.UtcNow - started).TotalMilliseconds, out steps);
-            Log.Write("Library: now for {0} in {1} ms: {2}", gamer != null ? gamer.Gamertag : "nobody signed in",
+            Log.Write("Library: now for {0} in {1} ms: {2}", gamer != null ? gamer.Describe() : "nobody signed in",
                       (int)(DateTime.UtcNow - started).TotalMilliseconds, steps);
             return built;
         }
@@ -462,6 +509,7 @@ namespace Silverdash360.Services
             DateTime started = DateTime.UtcNow;
             latestProfile = null;
             Gamer gamer = profiles.SignedIn().FirstOrDefault();
+            Log.Write("Library: reading for {0}", gamer != null ? gamer.Describe() : "nobody signed in");
             List<PlayedTitle> played = gamer != null ? profiles.PlayedTitles(gamer) : new List<PlayedTitle>();
 
             // What earlier runs read from package and executable headers: of
@@ -789,7 +837,13 @@ namespace Silverdash360.Services
             Dictionary<string, bool> seen = new Dictionary<string, bool>();
             List<ContentItem> own = new List<ContentItem>();
             int read = 0;
-            foreach (ContentItem item in Owned(source.Enumerate(gamer.OfflineXuid, null, pace), gamer.OfflineXuid))
+            bool complete;
+            List<ContentItem> listed = source.Enumerate(gamer.OfflineXuid, null, pace, out complete);
+            if (!complete)
+            {
+                gamer.ReadFailed = true;
+            }
+            foreach (ContentItem item in Owned(listed, gamer.OfflineXuid))
             {
                 string key = LibraryCache.KeyOf(item);
                 if (item.TitleId == 0 || seen.ContainsKey(key))

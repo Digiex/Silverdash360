@@ -20,6 +20,9 @@ namespace Silverdash360.Services
         /// </summary>
         List<ContentItem> Enumerate(ulong xuid, Action<int> found, Action pace);
 
+        /// <summary>As above; complete is false when the listing failed before its end.</summary>
+        List<ContentItem> Enumerate(ulong xuid, Action<int> found, Action pace, out bool complete);
+
         /// <summary>One title's packages, of every type, for the user or common content.</summary>
         List<ContentItem> EnumerateTitle(ulong xuid, uint titleId);
 
@@ -62,24 +65,37 @@ namespace Silverdash360.Services
 
         public List<ContentItem> Enumerate(ulong xuid, Action<int> found, Action pace)
         {
-            return Enumerate(xuid, 0, ContentType.Any, found, pace);
+            bool complete;
+            return Enumerate(xuid, 0, ContentType.Any, found, pace, out complete);
+        }
+
+        public List<ContentItem> Enumerate(ulong xuid, Action<int> found, Action pace, out bool complete)
+        {
+            return Enumerate(xuid, 0, ContentType.Any, found, pace, out complete);
         }
 
         /// <summary>Every package of one content type (Any for all) of one title (0 for every title).</summary>
         public List<ContentItem> EnumerateType(ulong xuid, uint contentType, uint titleId)
         {
-            return Enumerate(xuid, titleId, contentType, null, null);
+            bool complete;
+            return Enumerate(xuid, titleId, contentType, null, null, out complete);
         }
 
         public List<ContentItem> EnumerateTitle(ulong xuid, uint titleId)
         {
-            return Enumerate(xuid, titleId, ContentType.Any, null, null);
+            bool complete;
+            return Enumerate(xuid, titleId, ContentType.Any, null, null, out complete);
         }
 
+        // XamEnumerate's answer once there's no more.
+        private const uint NoMoreFiles = 18;
+
         // Title 0 is every title.
-        private List<ContentItem> Enumerate(ulong xuid, uint titleId, uint contentType, Action<int> found, Action pace)
+        private List<ContentItem> Enumerate(ulong xuid, uint titleId, uint contentType, Action<int> found, Action pace,
+                                            out bool complete)
         {
             List<ContentItem> items = new List<ContentItem>();
+            complete = false;
             uint handle;
             uint result = Xam.XamContentAggregateCreateEnumerator(xuid, 0, contentType, titleId, out handle);
             if (result != Xam.ErrorSuccess)
@@ -130,6 +146,8 @@ namespace Silverdash360.Services
             {
                 Kernel.NtClose(handle);
             }
+            // Waiting out empty answers leaves it at success.
+            complete = result == NoMoreFiles || result == Xam.ErrorSuccess;
             if (titleId == 0)
             {
                 Log.Write("Found {0} packages for {1:X16}; the enumeration ended with {2}{3}", items.Count, xuid,
