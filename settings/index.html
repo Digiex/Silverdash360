@@ -77,6 +77,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#file-browser">File browser</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#scan-folders">Scan folders</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#ftp-server">FTP server</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#debug-server">Debug server</a>
@@ -170,6 +172,10 @@
 <tr>
 <td><strong>Welcome screen</strong></td>
 <td>The basic settings, as at the first start: see <a href="#welcome-screen">Welcome screen</a></td>
+</tr>
+<tr>
+<td><strong>Scan folders</strong></td>
+<td>More folders to look in for games and apps, besides each drive's <code>Games</code> and <code>Apps</code>: see <a href="#scan-folders">Scan folders</a></td>
 </tr>
 <tr>
 <td><strong>Refresh library</strong></td>
@@ -297,6 +303,17 @@
 <h2 id="file-browser">File browser<a class="headerlink" href="#file-browser" title="Permanent link">&para;</a></h2>
 <p>Every folder and file on the console's drives. A opens a folder, plays a song, video or picture, or starts a <code>.xex</code>. A content package shows its name and picture.</p>
 <p>Y on a <code>.xex</code> adds it to the library, wherever it is: pick <strong>Games</strong> or <strong>Apps</strong> for the shelf it's listed on. Y on one added before moves it to the other shelf, or <strong>Remove from library</strong> takes it out again; the file itself stays where it is. See <a href="../games-and-apps/#whats-listed">What's listed</a>.</p>
+<p>Y on a folder has the library scan it: see <a href="#scan-folders">Scan folders</a>.</p>
+<h2 id="scan-folders">Scan folders<a class="headerlink" href="#scan-folders" title="Permanent link">&para;</a></h2>
+<p>Silverdash360 looks for games and apps in each drive's <code>Games</code> and <code>Apps</code> folders. If you keep them elsewhere, or sorted into folders of their own such as <code>Games\360</code>, add those folders to scan:</p>
+<ol>
+<li>In the <a href="#file-browser">file browser</a>, go to the folder that holds the games' folders, such as <code>Hdd1\Games\360</code>.</li>
+<li>Select it (don't open it) and press Y.</li>
+<li>Pick <strong>Scan for games</strong> or <strong>Scan for apps</strong>.</li>
+</ol>
+<p>Each folder in it is then looked in as the ones in <code>Games</code> are: its <code>default.xex</code>, or for apps also the <code>.xex</code> named after the folder (<code>Aurora\Aurora.xex</code>), and listed with the games or the apps. Only the folders right inside it are looked in, not folders inside those. The library is read again at once, and a game already found elsewhere is listed once.</p>
+<p><strong>Scan folders</strong> in settings lists the folders scanned, with <strong>Add a folder</strong> to go to the drives. Y on one in the list scans it for the other shelf, or <strong>Stop scanning</strong> takes its games out of the library; the files stay where they are. A folder on a USB drive that isn't plugged in shows as not connected and is looked in again when it's back.</p>
+<p>Original Xbox games kept as folders (<code>default.xbe</code>) aren't listed yet.</p>
 <h2 id="ftp-server">FTP server<a class="headerlink" href="#ftp-server" title="Permanent link">&para;</a></h2>
 <p>The FTP server shares the console's drives while Silverdash360 runs. <strong>FTP server</strong> turns it on and off with A, and shows the address, user name and password while it's on. With <strong>Start the FTP server with Silverdash</strong> on, it starts by itself each time.</p>
 <p>The user name is <code>xbox</code> and the password six digits made up at the first start; both stay the same until you change them. A on <strong>FTP user name</strong> or <strong>FTP password</strong> opens the console's keyboard to change it.</p>
