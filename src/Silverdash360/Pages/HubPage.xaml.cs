@@ -295,6 +295,20 @@ namespace Silverdash360.Pages
             return view;
         }
 
+        /// <summary>
+        /// Whether the hub shows its section, built from the library as read
+        /// (the splash screen waits for it): not the empty view a section
+        /// waits in, nor one waiting to be redrawn.
+        /// </summary>
+        public bool ShowsContent
+        {
+            get
+            {
+                return Context.Library.IsLoaded && SectionHost.Content != null && SectionHost.Content != waitingView &&
+                       current < Modules.Count && !IsStale(Modules[current]);
+            }
+        }
+
         private static bool IsStale(IDashboardModule module)
         {
             bool isStale;

@@ -137,9 +137,14 @@ namespace Silverdash360
 #endif
         }
 
+        // How long the splash screen fades, and the most it waits for the hub.
+        private const int SplashFadeMs = 700;
+        private const int SplashMostMs = 10000;
+
         // The frame on the pages' background, with the splash screen over it
-        // until the hub has drawn: between the runtime's splash and the hub's
-        // first frame the frame is empty, and the runtime's background white.
+        // until the hub shows its section, laid out from the library as read:
+        // before that the frame is empty (on the runtime's white, at first),
+        // then the hub with no content.
         private static Grid Shell(XboxApplicationFrame frame)
         {
             Grid shell = new Grid { Background = (Brush)Current.Resources["PageBackground"] };
@@ -152,36 +157,38 @@ namespace Silverdash360
                 IsHitTestVisible = false,
             };
             shell.Children.Add(splash);
-            System.Windows.Navigation.NavigatedEventHandler navigated = null;
-            navigated = delegate
+            int start = Environment.TickCount;
+            int readyFrames = 0;
+            EventHandler rendering = null;
+            rendering = delegate
             {
-                frame.Navigated -= navigated;
-                // Two frames after the hub arrives, so it's drawn under the
-                // splash, then the splash fades.
-                int frames = 0;
-                EventHandler rendering = null;
-                rendering = delegate
+                // Checked each frame: three after the hub is ready, so it's
+                // drawn under the splash, then the splash fades.
+                Silverdash360.Pages.HubPage hub = frame.Content as Silverdash360.Pages.HubPage;
+                // The hub once it shows its section; another page (the
+                // welcome screen, at a first start) as soon as it's there.
+                bool ready = hub != null ? hub.ShowsContent : frame.Content != null;
+                readyFrames = ready ? readyFrames + 1 : 0;
+                if (readyFrames < 3 && Environment.TickCount - start < SplashMostMs)
                 {
-                    if (++frames < 3)
-                    {
-                        return;
-                    }
-                    System.Windows.Media.CompositionTarget.Rendering -= rendering;
-                    System.Windows.Media.Animation.DoubleAnimation fade = new System.Windows.Media.Animation.DoubleAnimation
-                    {
-                        To = 0,
-                        Duration = TimeSpan.FromMilliseconds(250),
-                    };
-                    System.Windows.Media.Animation.Storyboard.SetTarget(fade, splash);
-                    System.Windows.Media.Animation.Storyboard.SetTargetProperty(fade, new PropertyPath("Opacity"));
-                    System.Windows.Media.Animation.Storyboard story = new System.Windows.Media.Animation.Storyboard();
-                    story.Children.Add(fade);
-                    story.Completed += delegate { shell.Children.Remove(splash); };
-                    story.Begin();
+                    return;
+                }
+                System.Windows.Media.CompositionTarget.Rendering -= rendering;
+                Log.Write("Splash screen off {0} ms after the shell{1}", Environment.TickCount - start, ready ? "" : ", the hub not ready");
+                System.Windows.Media.Animation.DoubleAnimation fade = new System.Windows.Media.Animation.DoubleAnimation
+                {
+                    To = 0,
+                    Duration = TimeSpan.FromMilliseconds(SplashFadeMs),
+                    EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseInOut },
                 };
-                System.Windows.Media.CompositionTarget.Rendering += rendering;
+                System.Windows.Media.Animation.Storyboard.SetTarget(fade, splash);
+                System.Windows.Media.Animation.Storyboard.SetTargetProperty(fade, new PropertyPath("Opacity"));
+                System.Windows.Media.Animation.Storyboard story = new System.Windows.Media.Animation.Storyboard();
+                story.Children.Add(fade);
+                story.Completed += delegate { shell.Children.Remove(splash); };
+                story.Begin();
             };
-            frame.Navigated += navigated;
+            System.Windows.Media.CompositionTarget.Rendering += rendering;
             return shell;
         }
 

@@ -30,7 +30,7 @@ namespace Silverdash360.Controls
         /// cached picture while it fades, which keeps it cheap.
         /// </summary>
         public static bool SectionFade = true;
-        public static int SectionFadeMs = 160;
+        public static int SectionFadeMs = 300;
 
         /// <summary>
         /// A hub section's wallpaper fading into the next one's: 0 swaps at
