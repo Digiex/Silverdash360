@@ -18,7 +18,21 @@ Opdateringen kontrolleres mod udgivelsen på GitHub, før noget ændres: dens st
 
 ## Opdatering i hånden
 
-På en pc lægger basispakkens `install_updates.cmd` (Windows) eller `install_updates.command` (macOS) den nyeste udgivelse i dens mappe `Silverdash360`, klar til at kopiere til konsollen: se [Tilføj den nyeste opdatering](install.md#2-add-the-latest-update). I hånden downloader du zip-filen til den [nyeste udgivelse](https://github.com/Digiex/Silverdash360/releases/latest) og kopierer indholdet over filerne i Silverdash360's mappe på konsollen, så de erstattes. Runtime-filerne forbliver, som de er. Hvis du installerede Silverdash360 over en runtime, du selv har lavet, i stedet for basispakken, og den ikke er den samme som den, `NativeImage.txt` angiver, så udelad `Silverdash360.ni.dll`: Silverdash360 starter ikke med den over en anden runtime.
+Uden internet på konsollen, eller for at holde en kopi af Silverdash360 på en pc opdateret, opdaterer du basispakken på en pc og kopierer den til konsollen. Ikke alle udgivelser har en ny basispakke, så også en netop downloadet basispakke skal opdateres.
+
+Automatisk, med basispakkens scripts: ved siden af dens mappe `Silverdash360` ligger `install_updates.cmd` og `install_updates.command`, der downloader den nyeste udgivelse fra GitHub, kontrollerer den og lægger dens filer i mappen.
+
+- **Windows 10 eller nyere**: dobbeltklik på `install_updates.cmd`.
+- **macOS 12 eller nyere**: dobbeltklik på `install_updates.command`. Hvis macOS siger, at det ikke kan tjekke den for skadelig software, så højreklik på den, vælg **Åbn** og derefter **Åbn** igen; eller kør `bash install_updates.command` i Terminal.
+
+Eller i hånden:
+
+1. Download zip-filen til den [nyeste udgivelse](https://github.com/Digiex/Silverdash360/releases/latest) på GitHub, for eksempel `Silverdash360-0.5.0.zip`.
+2. Pak alt i den ud i mappen `Silverdash360`, og erstat de filer, der ligger der. `LICENSE.md`, `INSTALL.txt` og `NativeImage.txt` kan udelades.
+
+Kopiér derefter mappen `Silverdash360` til konsollen oven i den gamle, og erstat dens filer. Dine indstillinger og dit bibliotek i dens mappe `Data` forbliver, som de er. Runtime-filerne er de samme i alle basispakker, så en ældre basispakke, der er opdateret på denne måde, er lige så god som en ny.
+
+Hvis du installerede Silverdash360 over en runtime, du selv har lavet, i stedet for basispakken, og den ikke er den samme som den, `NativeImage.txt` angiver, så udelad `Silverdash360.ni.dll`: Silverdash360 starter ikke med den over en anden runtime. Det sørger scriptene selv for.
 
 Version 0.1.0 søger ikke efter opdateringer, så opdateringen fra den til 0.1.1 eller nyere sker i hånden én gang.
 

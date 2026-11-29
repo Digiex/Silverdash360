@@ -18,7 +18,21 @@ Päivitys tarkistetaan GitHubin julkaisua vasten ennen kuin mitään muutetaan: 
 
 ## Päivittäminen käsin
 
-PC:llä peruspaketin `install_updates.cmd` (Windows) tai `install_updates.command` (macOS) kopioi uusimman julkaisun sen `Silverdash360`-kansioon konsolille kopioitavaksi: katso [Lisää uusin päivitys](install.md#2-lisaa-uusin-paivitys). Käsin lataat [uusimman julkaisun](https://github.com/Digiex/Silverdash360/releases/latest) zipin ja kopioit sen sisällön konsolilla olevan Silverdash360-kansion tiedostojen päälle korvaten ne. Runtimen tiedostot pysyvät ennallaan. Jos asensit Silverdash360:n itse tekemäsi runtimen päälle peruspaketin sijaan, eikä se ole sama kuin `NativeImage.txt`:n mainitsema, jätä `Silverdash360.ni.dll` pois: Silverdash360 ei käynnisty sen kanssa toisen runtimen päällä.
+Jos konsoli ei ole internetissä tai haluat pitää PC:llä olevan Silverdash360-kopion ajan tasalla, päivitä peruspaketti PC:llä ja kopioi se konsolille. Kaikilla julkaisuilla ei ole uutta peruspakettia, joten juuri ladattukin peruspaketti pitää päivittää.
+
+Automaattisesti peruspaketin skripteillä: sen `Silverdash360`-kansion vieressä ovat `install_updates.cmd` ja `install_updates.command`, jotka lataavat uusimman julkaisun GitHubista, tarkistavat sen ja kopioivat sen tiedostot kansioon.
+
+- **Windows 10 tai uudempi**: kaksoisnapsauta `install_updates.cmd`.
+- **macOS 12 tai uudempi**: kaksoisnapsauta `install_updates.command`. Jos macOS sanoo, ettei se voi tarkistaa sitä haittaohjelmien varalta, napsauta sitä hiiren oikealla painikkeella, valitse **Avaa** ja sitten uudelleen **Avaa**; tai suorita `bash install_updates.command` Päätteessä.
+
+Tai käsin:
+
+1. Lataa [uusimman julkaisun](https://github.com/Digiex/Silverdash360/releases/latest) zip GitHubista, esimerkiksi `Silverdash360-0.5.0.zip`.
+2. Pura kaikki sen sisältö `Silverdash360`-kansioon ja korvaa siellä olevat tiedostot. `LICENSE.md`, `INSTALL.txt` ja `NativeImage.txt` voi jättää pois.
+
+Kopioi sitten `Silverdash360`-kansio konsolille vanhan päälle ja korvaa sen tiedostot. Asetuksesi ja kirjastosi sen `Data`-kansiossa pysyvät ennallaan. Runtimen tiedostot ovat samat jokaisessa peruspaketissa, joten näin päivitetty vanhempi peruspaketti on yhtä hyvä kuin uusi.
+
+Jos asensit Silverdash360:n itse tekemäsi runtimen päälle peruspaketin sijaan, eikä se ole sama kuin `NativeImage.txt`:n mainitsema, jätä `Silverdash360.ni.dll` pois: Silverdash360 ei käynnisty sen kanssa toisen runtimen päällä. Skriptit jättävät sen pois puolestasi.
 
 Versio 0.1.0 ei etsi päivityksiä, joten päivitys siitä versioon 0.1.1 tai uudempaan tehdään kerran käsin.
 

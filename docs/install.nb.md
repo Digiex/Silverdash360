@@ -9,7 +9,7 @@ Silverdash360 består av to deler: en grunnpakke med alt det trenger for å kjø
 
 ## 1. Last ned grunnpakken
 
-Last ned grunnpakken, for eksempel `Silverdash360-0.1.2-console.zip`, fra det første innlegget i [Silverdash360-tråden på Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), og pakk den ut. Den har en mappe `Silverdash360` med alt Silverdash360 trenger.
+Last ned grunnpakken, for eksempel `Silverdash360-0.5.0-console.zip`, fra det første innlegget i [Silverdash360-tråden på Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), og pakk den ut. Den har en mappe `Silverdash360` med alt Silverdash360 trenger.
 
 ## 2. Legg til den nyeste oppdateringen
 
@@ -22,7 +22,7 @@ De utelater native images, slik konsollens egen oppdatering gjør, når pakkens 
 
 Eller for hånd:
 
-1. Last ned zip-filen for den [nyeste utgivelsen](https://github.com/Digiex/Silverdash360/releases/latest) på GitHub, for eksempel `Silverdash360-0.1.2.zip`.
+1. Last ned zip-filen for den [nyeste utgivelsen](https://github.com/Digiex/Silverdash360/releases/latest) på GitHub, for eksempel `Silverdash360-0.5.0.zip`.
 2. Pakk ut alt i den til grunnpakkens mappe `Silverdash360`, og erstatt filene som ligger der. `LICENSE.md`, `INSTALL.txt` og `NativeImage.txt` kan utelates.
 
 Hvis den nyeste utgivelsen har samme versjon som grunnpakken, er det ingenting å legge til.

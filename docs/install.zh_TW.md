@@ -9,7 +9,7 @@ Silverdash360 分成兩部分：一個包含執行所需一切內容的基本套
 
 ## 1. 下載基本套件
 
-從 [Digiex 上的 Silverdash360 討論串](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) 的第一篇文章下載基本套件，例如 `Silverdash360-0.1.2-console.zip`，然後解壓縮。其中有一個 `Silverdash360` 資料夾，包含 Silverdash360 所需的一切。
+從 [Digiex 上的 Silverdash360 討論串](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) 的第一篇文章下載基本套件，例如 `Silverdash360-0.5.0-console.zip`，然後解壓縮。其中有一個 `Silverdash360` 資料夾，包含 Silverdash360 所需的一切。
 
 <a id="2-add-the-latest-update"></a>
 ## 2. 加入最新更新
@@ -23,7 +23,7 @@ Silverdash360 分成兩部分：一個包含執行所需一切內容的基本套
 
 或者手動進行：
 
-1. 從 GitHub 下載 [最新版本](https://github.com/Digiex/Silverdash360/releases/latest) 的 zip，例如 `Silverdash360-0.1.2.zip`。
+1. 從 GitHub 下載 [最新版本](https://github.com/Digiex/Silverdash360/releases/latest) 的 zip，例如 `Silverdash360-0.5.0.zip`。
 2. 將其中的所有內容解壓縮到基本套件的 `Silverdash360` 資料夾中，取代原有的檔案。`LICENSE.md`、`INSTALL.txt` 和 `NativeImage.txt` 可以省略。
 
 如果最新版本與基本套件的版本相同，就沒有東西需要加入。

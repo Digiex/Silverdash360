@@ -18,7 +18,21 @@ Avant toute modification, la mise à jour est vérifiée par rapport à la versi
 
 ## Mettre à jour à la main
 
-Sur un PC, `install_updates.cmd` (Windows) ou `install_updates.command` (macOS) du paquet de base place la dernière version dans son dossier `Silverdash360`, à copier sur la console : consultez [Ajouter la dernière mise à jour](install.md#2-ajouter-la-derniere-mise-a-jour). À la main, téléchargez le zip de la [dernière version](https://github.com/Digiex/Silverdash360/releases/latest) et copiez son contenu par-dessus les fichiers du dossier de Silverdash360 sur la console, en les remplaçant. Les fichiers du runtime ne changent pas. Si vous avez installé Silverdash360 sur un runtime que vous avez créé vous-même plutôt que sur le paquet de base, et qu'il n'est pas le même que celui qu'indique `NativeImage.txt`, laissez de côté `Silverdash360.ni.dll` : Silverdash360 ne démarre pas avec elle sur un autre runtime.
+Sans connexion Internet sur la console, ou pour tenir à jour une copie de Silverdash360 sur un PC, mettez à jour le paquet de base sur un PC et copiez-le sur la console. Toutes les versions n'ont pas de nouveau paquet de base, donc un paquet de base tout juste téléchargé doit lui aussi être mis à jour.
+
+Automatiquement, avec les scripts du paquet de base : à côté de son dossier `Silverdash360` se trouvent `install_updates.cmd` et `install_updates.command`, qui téléchargent la dernière version publiée sur GitHub, la vérifient et placent ses fichiers dans le dossier.
+
+- **Windows 10 ou ultérieur** : double-cliquez sur `install_updates.cmd`.
+- **macOS 12 ou ultérieur** : double-cliquez sur `install_updates.command`. Si macOS indique qu'il ne peut pas vérifier l'absence de logiciel malveillant, faites un clic droit dessus, choisissez **Ouvrir**, puis de nouveau **Ouvrir** ; ou exécutez `bash install_updates.command` dans le Terminal.
+
+Ou à la main :
+
+1. Téléchargez le zip de la [dernière version](https://github.com/Digiex/Silverdash360/releases/latest) sur GitHub, par exemple `Silverdash360-0.5.0.zip`.
+2. Extrayez tout son contenu dans le dossier `Silverdash360`, en remplaçant les fichiers qui s'y trouvent. `LICENSE.md`, `INSTALL.txt` et `NativeImage.txt` peuvent être laissés de côté.
+
+Copiez ensuite le dossier `Silverdash360` sur la console par-dessus l'ancien, en remplaçant ses fichiers. Vos paramètres et votre bibliothèque, dans son dossier `Data`, ne changent pas. Les fichiers du runtime sont les mêmes dans tous les paquets de base, donc un ancien paquet de base mis à jour ainsi vaut un neuf.
+
+Si vous avez installé Silverdash360 sur un runtime que vous avez créé vous-même plutôt que sur le paquet de base, et qu'il n'est pas le même que celui qu'indique `NativeImage.txt`, laissez de côté `Silverdash360.ni.dll` : Silverdash360 ne démarre pas avec elle sur un autre runtime. Les scripts la laissent de côté d'eux-mêmes.
 
 La version 0.1.0 ne cherche pas de mises à jour, donc la mise à jour de celle-ci vers la 0.1.1 ou ultérieure se fait une fois à la main.
 

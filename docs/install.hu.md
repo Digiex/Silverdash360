@@ -9,7 +9,7 @@ A Silverdash360 két részből áll: egy alapcsomagból, amelyben minden benne v
 
 ## 1. Az alapcsomag letöltése
 
-Töltsd le az alapcsomagot, például a `Silverdash360-0.1.2-console.zip` fájlt, a [Digiex Silverdash360 témájának](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) első hozzászólásából, és csomagold ki. Van benne egy `Silverdash360` mappa mindennel, ami a Silverdash360-nak kell.
+Töltsd le az alapcsomagot, például a `Silverdash360-0.5.0-console.zip` fájlt, a [Digiex Silverdash360 témájának](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) első hozzászólásából, és csomagold ki. Van benne egy `Silverdash360` mappa mindennel, ami a Silverdash360-nak kell.
 
 ## 2. A legújabb frissítés hozzáadása
 
@@ -22,7 +22,7 @@ A natív képeket (native image) kihagyják, ahogy a konzol saját frissítése 
 
 Vagy kézzel:
 
-1. Töltsd le a [legújabb kiadás](https://github.com/Digiex/Silverdash360/releases/latest) zip fájlját a GitHubról, például a `Silverdash360-0.1.2.zip` fájlt.
+1. Töltsd le a [legújabb kiadás](https://github.com/Digiex/Silverdash360/releases/latest) zip fájlját a GitHubról, például a `Silverdash360-0.5.0.zip` fájlt.
 2. Csomagold ki a teljes tartalmát az alapcsomag `Silverdash360` mappájába, felülírva az ott lévő fájlokat. A `LICENSE.md`, az `INSTALL.txt` és a `NativeImage.txt` kihagyható.
 
 Ha a legújabb kiadás verziója ugyanaz, mint az alapcsomagé, nincs mit hozzáadni.

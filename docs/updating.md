@@ -18,7 +18,21 @@ The update is checked against the release on GitHub before anything is changed: 
 
 ## Updating by hand
 
-On a PC, the base package's `install_updates.cmd` (Windows) or `install_updates.command` (macOS) puts the latest release into its `Silverdash360` folder, to copy to the console: see [Add the latest update](install.md#2-add-the-latest-update). By hand, download the zip of the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) and copy what's in it over the files in Silverdash360's folder on the console, replacing them. The runtime files stay as they are. If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one `NativeImage.txt` lists, leave `Silverdash360.ni.dll` out: Silverdash360 doesn't start with it over another runtime.
+Without the console on the internet, or to keep a copy of Silverdash360 on a PC up to date, update the base package on a PC and copy it to the console. Not every release has a new base package, so a base package just downloaded wants updating too.
+
+Automatically, with the base package's scripts: beside its `Silverdash360` folder are `install_updates.cmd` and `install_updates.command`, which download the latest release from GitHub, check it and put its files into the folder.
+
+- **Windows 10 or later**: double-click `install_updates.cmd`.
+- **macOS 12 or later**: double-click `install_updates.command`. If macOS says it can't check it for malicious software, right-click it, choose **Open**, then **Open** again; or run `bash install_updates.command` in Terminal.
+
+Or by hand:
+
+1. Download the zip of the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) on GitHub, such as `Silverdash360-0.5.0.zip`.
+2. Extract everything in it into the `Silverdash360` folder, replacing the files that are there. `LICENSE.md`, `INSTALL.txt` and `NativeImage.txt` can be left out.
+
+Then copy the `Silverdash360` folder to the console over the old one, replacing its files. Your settings and library in its `Data` folder stay as they are. The runtime files are the same in every base package, so an older base package updated this way is as good as a new one.
+
+If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one `NativeImage.txt` lists, leave `Silverdash360.ni.dll` out: Silverdash360 doesn't start with it over another runtime. The scripts leave it out for you.
 
 Version 0.1.0 doesn't look for updates, so updating from it to 0.1.1 or later is done by hand once.
 

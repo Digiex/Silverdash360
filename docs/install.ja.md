@@ -9,7 +9,7 @@ Silverdash360 は 2 つの部分に分かれています。実行に必要なも
 
 ## 1. ベース パッケージをダウンロードする
 
-[Digiex の Silverdash360 スレッド](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/)の最初の投稿から、`Silverdash360-0.1.2-console.zip` などのベース パッケージをダウンロードして展開します。Silverdash360 に必要なものがすべて入った `Silverdash360` フォルダーがあります。
+[Digiex の Silverdash360 スレッド](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/)の最初の投稿から、`Silverdash360-0.5.0-console.zip` などのベース パッケージをダウンロードして展開します。Silverdash360 に必要なものがすべて入った `Silverdash360` フォルダーがあります。
 
 <a id="2-add-the-latest-update"></a>
 ## 2. 最新のアップデートを追加する
@@ -23,7 +23,7 @@ Silverdash360 は 2 つの部分に分かれています。実行に必要なも
 
 または手作業で:
 
-1. GitHub の [最新リリース](https://github.com/Digiex/Silverdash360/releases/latest) の zip (`Silverdash360-0.1.2.zip` など) をダウンロードします。
+1. GitHub の [最新リリース](https://github.com/Digiex/Silverdash360/releases/latest) の zip (`Silverdash360-0.5.0.zip` など) をダウンロードします。
 2. 中身をすべてベース パッケージの `Silverdash360` フォルダーに展開し、既存のファイルを置き換えます。`LICENSE.md`、`INSTALL.txt`、`NativeImage.txt` は入れなくてもかまいません。
 
 最新リリースのバージョンがベース パッケージと同じなら、追加するものはありません。

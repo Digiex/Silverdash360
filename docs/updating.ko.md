@@ -18,7 +18,21 @@ Silverdash360은 시작하고 몇 초 뒤, 컨트롤러를 잠시 건드리지 �
 
 ## 직접 업데이트
 
-PC에서는 기본 패키지의 `install_updates.cmd`(Windows) 또는 `install_updates.command`(macOS)가 최신 릴리스를 `Silverdash360` 폴더에 넣어 주므로, 그것을 본체에 복사합니다: [최신 업데이트 추가](install.md#2-add-the-latest-update)를 참조하세요. 완전히 직접 하려면 [최신 릴리스](https://github.com/Digiex/Silverdash360/releases/latest)의 zip을 다운로드하고, 그 내용을 본체의 Silverdash360 폴더에 있는 파일 위에 복사하여 바꿉니다. 런타임 파일은 그대로 둡니다. 기본 패키지가 아니라 직접 만든 런타임 위에 Silverdash360을 설치했고 그 런타임이 `NativeImage.txt`에 나온 것과 같지 않다면, `Silverdash360.ni.dll`은 빼세요: 다른 런타임 위에서는 그것이 있으면 Silverdash360이 시작되지 않습니다.
+본체가 인터넷에 연결되어 있지 않거나 PC에 있는 Silverdash360 사본을 최신 상태로 유지하려면, PC에서 기본 패키지를 업데이트한 다음 본체에 복사합니다. 모든 릴리스마다 새 기본 패키지가 나오는 것은 아니므로, 방금 다운로드한 기본 패키지도 업데이트해야 합니다.
+
+기본 패키지의 스크립트로 자동으로 하려면: `Silverdash360` 폴더 옆에 `install_updates.cmd`와 `install_updates.command`가 있습니다. GitHub에서 최신 릴리스를 다운로드하고 확인한 다음, 그 파일을 폴더에 넣습니다.
+
+- **Windows 10 이상**: `install_updates.cmd`를 두 번 클릭합니다.
+- **macOS 12 이상**: `install_updates.command`를 두 번 클릭합니다. macOS가 악성 소프트웨어인지 확인할 수 없다고 하면, 마우스 오른쪽 버튼으로 클릭하고 **열기**를 선택한 다음 다시 **열기**를 선택합니다. 또는 터미널에서 `bash install_updates.command`를 실행합니다.
+
+또는 직접:
+
+1. GitHub에서 [최신 릴리스](https://github.com/Digiex/Silverdash360/releases/latest)의 zip(`Silverdash360-0.5.0.zip` 등)을 다운로드합니다.
+2. 그 안의 모든 것을 `Silverdash360` 폴더에 압축 해제하여 기존 파일을 바꿉니다. `LICENSE.md`, `INSTALL.txt`, `NativeImage.txt`는 빼도 됩니다.
+
+그런 다음 `Silverdash360` 폴더를 본체의 이전 폴더 위에 복사하여 파일을 바꿉니다. 그 `Data` 폴더의 설정과 라이브러리는 그대로 유지됩니다. 런타임 파일은 모든 기본 패키지에서 같으므로, 이렇게 업데이트한 오래된 기본 패키지도 새것과 다름없습니다.
+
+기본 패키지가 아니라 직접 만든 런타임 위에 Silverdash360을 설치했고 그 런타임이 `NativeImage.txt`에 나온 것과 같지 않다면, `Silverdash360.ni.dll`은 빼세요: 다른 런타임 위에서는 그것이 있으면 Silverdash360이 시작되지 않습니다. 스크립트는 이 파일을 알아서 빼 줍니다.
 
 버전 0.1.0은 업데이트를 찾지 않으므로, 0.1.0에서 0.1.1 이상으로의 업데이트는 한 번 직접 해야 합니다.
 

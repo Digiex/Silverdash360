@@ -9,7 +9,7 @@ O Silverdash360 vem em duas partes: um pacote base com tudo o que ele precisa pa
 
 ## 1. Baixe o pacote base
 
-Baixe o pacote base, como `Silverdash360-0.1.2-console.zip`, da primeira postagem do [tópico do Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) e extraia-o. Ele tem uma pasta `Silverdash360` com tudo o que o Silverdash360 precisa.
+Baixe o pacote base, como `Silverdash360-0.5.0-console.zip`, da primeira postagem do [tópico do Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) e extraia-o. Ele tem uma pasta `Silverdash360` com tudo o que o Silverdash360 precisa.
 
 ## 2. Adicione a atualização mais recente
 
@@ -22,7 +22,7 @@ Eles deixam as imagens nativas de fora, como faz a atualização feita no própr
 
 Ou manualmente:
 
-1. Baixe o zip da [versão mais recente](https://github.com/Digiex/Silverdash360/releases/latest) no GitHub, como `Silverdash360-0.1.2.zip`.
+1. Baixe o zip da [versão mais recente](https://github.com/Digiex/Silverdash360/releases/latest) no GitHub, como `Silverdash360-0.5.0.zip`.
 2. Extraia tudo o que há nele para a pasta `Silverdash360` do pacote base, substituindo os arquivos que estão lá. `LICENSE.md`, `INSTALL.txt` e `NativeImage.txt` podem ficar de fora.
 
 Se a versão mais recente for a mesma do pacote base, não há nada a adicionar.

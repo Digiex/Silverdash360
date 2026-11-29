@@ -18,7 +18,21 @@ Silverdash360 は起動の数秒後、コントローラーをしばらく操作
 
 ## 手作業でのアップデート
 
-PC では、ベース パッケージの `install_updates.cmd` (Windows) または `install_updates.command` (macOS) が最新リリースを `Silverdash360` フォルダーに入れるので、それを本体にコピーします: [最新のアップデートを追加する](install.md#2-add-the-latest-update) を参照してください。完全に手作業で行う場合は、[最新リリース](https://github.com/Digiex/Silverdash360/releases/latest) の zip をダウンロードし、中身を本体の Silverdash360 フォルダーのファイルの上にコピーして置き換えます。ランタイムのファイルはそのままです。ベース パッケージではなく自分で作ったランタイムの上に Silverdash360 をインストールしていて、それが `NativeImage.txt` に書かれているものと違う場合は、`Silverdash360.ni.dll` を入れないでください: 別のランタイムの上では、それがあると Silverdash360 は起動しません。
+本体がインターネットにつながっていない場合や、PC 上の Silverdash360 のコピーを最新に保ちたい場合は、PC でベース パッケージをアップデートしてから本体にコピーします。ベース パッケージはリリースごとに新しくなるわけではないので、ダウンロードしたばかりのベース パッケージもアップデートが必要です。
+
+ベース パッケージのスクリプトで自動的に行う場合: `Silverdash360` フォルダーの隣に `install_updates.cmd` と `install_updates.command` があり、GitHub から最新リリースをダウンロードし、確認して、そのファイルをフォルダーに入れます。
+
+- **Windows 10 以降**: `install_updates.cmd` をダブルクリックします。
+- **macOS 12 以降**: `install_updates.command` をダブルクリックします。macOS が悪質なソフトウェアかどうかを確認できないと表示した場合は、右クリックして **開く** を選び、もう一度 **開く** を選びます。または、ターミナルで `bash install_updates.command` を実行します。
+
+または手作業で:
+
+1. GitHub の [最新リリース](https://github.com/Digiex/Silverdash360/releases/latest) の zip (`Silverdash360-0.5.0.zip` など) をダウンロードします。
+2. 中身をすべて `Silverdash360` フォルダーに展開し、既存のファイルを置き換えます。`LICENSE.md`、`INSTALL.txt`、`NativeImage.txt` は入れなくてもかまいません。
+
+その後、`Silverdash360` フォルダーを本体の古いフォルダーの上にコピーし、ファイルを置き換えます。その `Data` フォルダーの設定とライブラリはそのまま残ります。ランタイムのファイルはどのベース パッケージでも同じなので、この方法でアップデートした古いベース パッケージは新しいものと変わりません。
+
+ベース パッケージではなく自分で作ったランタイムの上に Silverdash360 をインストールしていて、それが `NativeImage.txt` に書かれているものと違う場合は、`Silverdash360.ni.dll` を入れないでください: 別のランタイムの上では、それがあると Silverdash360 は起動しません。スクリプトは自動的にそれを入れません。
 
 バージョン 0.1.0 はアップデートを探さないので、0.1.0 から 0.1.1 以降へのアップデートは一度だけ手作業で行います。
 

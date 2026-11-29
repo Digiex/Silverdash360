@@ -9,7 +9,7 @@ Silverdash360 состоит из двух частей: базового пак
 
 ## 1. Загрузка базового пакета
 
-Загрузите базовый пакет, например `Silverdash360-0.1.2-console.zip`, из первого сообщения [темы Silverdash360 на Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) и распакуйте его. В нём есть папка `Silverdash360` со всем, что нужно Silverdash360.
+Загрузите базовый пакет, например `Silverdash360-0.5.0-console.zip`, из первого сообщения [темы Silverdash360 на Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) и распакуйте его. В нём есть папка `Silverdash360` со всем, что нужно Silverdash360.
 
 <a id="2-add-the-latest-update"></a>
 ## 2. Добавление последнего обновления
@@ -23,7 +23,7 @@ Silverdash360 состоит из двух частей: базового пак
 
 Или вручную:
 
-1. Загрузите zip-архив [последнего выпуска](https://github.com/Digiex/Silverdash360/releases/latest) на GitHub, например `Silverdash360-0.1.2.zip`.
+1. Загрузите zip-архив [последнего выпуска](https://github.com/Digiex/Silverdash360/releases/latest) на GitHub, например `Silverdash360-0.5.0.zip`.
 2. Распакуйте всё его содержимое в папку `Silverdash360` базового пакета с заменой имеющихся файлов. `LICENSE.md`, `INSTALL.txt` и `NativeImage.txt` можно не копировать.
 
 Если версия последнего выпуска совпадает с версией базового пакета, добавлять нечего.

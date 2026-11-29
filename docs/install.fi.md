@@ -9,7 +9,7 @@ Silverdash360 koostuu kahdesta osasta: peruspaketista, jossa on kaikki sen ajami
 
 ## 1. Lataa peruspaketti
 
-Lataa peruspaketti, esimerkiksi `Silverdash360-0.1.2-console.zip`, [Digiexin Silverdash360-ketjun](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) ensimmäisestä viestistä ja pura se. Siinä on `Silverdash360`-kansio, jossa on kaikki, mitä Silverdash360 tarvitsee.
+Lataa peruspaketti, esimerkiksi `Silverdash360-0.5.0-console.zip`, [Digiexin Silverdash360-ketjun](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) ensimmäisestä viestistä ja pura se. Siinä on `Silverdash360`-kansio, jossa on kaikki, mitä Silverdash360 tarvitsee.
 
 ## 2. Lisää uusin päivitys
 
@@ -22,7 +22,7 @@ Ne jättävät native imaget pois, kuten konsolin oma päivitys tekee, kun paket
 
 Tai käsin:
 
-1. Lataa [uusimman julkaisun](https://github.com/Digiex/Silverdash360/releases/latest) zip GitHubista, esimerkiksi `Silverdash360-0.1.2.zip`.
+1. Lataa [uusimman julkaisun](https://github.com/Digiex/Silverdash360/releases/latest) zip GitHubista, esimerkiksi `Silverdash360-0.5.0.zip`.
 2. Pura kaikki sen sisältö peruspaketin `Silverdash360`-kansioon ja korvaa siellä olevat tiedostot. `LICENSE.md`, `INSTALL.txt` ja `NativeImage.txt` voi jättää pois.
 
 Jos uusimmalla julkaisulla on sama versio kuin peruspaketilla, lisättävää ei ole.

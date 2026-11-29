@@ -9,7 +9,7 @@ Silverdash360은 두 부분으로 되어 있습니다. 실행에 필요한 모�
 
 ## 1. 기본 패키지 다운로드
 
-[Digiex의 Silverdash360 스레드](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) 첫 게시물에서 `Silverdash360-0.1.2-console.zip` 같은 기본 패키지를 다운로드하고 압축을 풉니다. Silverdash360에 필요한 모든 것이 들어 있는 `Silverdash360` 폴더가 있습니다.
+[Digiex의 Silverdash360 스레드](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) 첫 게시물에서 `Silverdash360-0.5.0-console.zip` 같은 기본 패키지를 다운로드하고 압축을 풉니다. Silverdash360에 필요한 모든 것이 들어 있는 `Silverdash360` 폴더가 있습니다.
 
 <a id="2-add-the-latest-update"></a>
 ## 2. 최신 업데이트 추가
@@ -23,7 +23,7 @@ Silverdash360은 두 부분으로 되어 있습니다. 실행에 필요한 모�
 
 또는 직접:
 
-1. GitHub에서 [최신 릴리스](https://github.com/Digiex/Silverdash360/releases/latest)의 zip(`Silverdash360-0.1.2.zip` 등)을 다운로드합니다.
+1. GitHub에서 [최신 릴리스](https://github.com/Digiex/Silverdash360/releases/latest)의 zip(`Silverdash360-0.5.0.zip` 등)을 다운로드합니다.
 2. 그 안의 모든 것을 기본 패키지의 `Silverdash360` 폴더에 압축 해제하여 기존 파일을 바꿉니다. `LICENSE.md`, `INSTALL.txt`, `NativeImage.txt`는 빼도 됩니다.
 
 최신 릴리스가 기본 패키지와 같은 버전이면 추가할 것이 없습니다.

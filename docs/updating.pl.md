@@ -18,7 +18,21 @@ Zanim cokolwiek zostanie zmienione, aktualizacja jest sprawdzana z wydaniem na G
 
 ## Ręczna aktualizacja
 
-Na komputerze PC `install_updates.cmd` (Windows) lub `install_updates.command` (macOS) z pakietu bazowego umieszcza najnowsze wydanie w jego folderze `Silverdash360`, do skopiowania na konsolę: zobacz [Dodaj najnowszą aktualizację](install.md#2-dodaj-najnowsza-aktualizacje). Ręcznie: pobierz plik zip [najnowszego wydania](https://github.com/Digiex/Silverdash360/releases/latest) i skopiuj jego zawartość na pliki w folderze Silverdash360 na konsoli, zastępując je. Pliki środowiska uruchomieniowego pozostają bez zmian. Jeśli zainstalowałeś Silverdash360 na środowisku uruchomieniowym utworzonym samodzielnie zamiast na pakiecie bazowym i nie jest ono takie samo jak to, które podaje `NativeImage.txt`, pomiń `Silverdash360.ni.dll`: z nim Silverdash360 nie uruchamia się na innym środowisku uruchomieniowym.
+Gdy konsola nie ma dostępu do internetu albo żeby aktualizować kopię Silverdash360 na komputerze PC, zaktualizuj pakiet bazowy na komputerze PC i skopiuj go na konsolę. Nie każde wydanie ma nowy pakiet bazowy, więc świeżo pobrany pakiet bazowy też trzeba zaktualizować.
+
+Automatycznie, skryptami pakietu bazowego: obok jego folderu `Silverdash360` są `install_updates.cmd` i `install_updates.command`, które pobierają najnowsze wydanie z GitHub, sprawdzają je i umieszczają jego pliki w folderze.
+
+- **Windows 10 lub nowszy**: kliknij dwukrotnie `install_updates.cmd`.
+- **macOS 12 lub nowszy**: kliknij dwukrotnie `install_updates.command`. Jeśli macOS informuje, że nie może sprawdzić, czy plik nie zawiera złośliwego oprogramowania, kliknij go prawym przyciskiem, wybierz **Otwórz**, a potem ponownie **Otwórz**; albo uruchom `bash install_updates.command` w Terminalu.
+
+Albo ręcznie:
+
+1. Pobierz plik zip [najnowszego wydania](https://github.com/Digiex/Silverdash360/releases/latest) z GitHub, na przykład `Silverdash360-0.5.0.zip`.
+2. Rozpakuj całą jego zawartość do folderu `Silverdash360`, zastępując istniejące pliki. `LICENSE.md`, `INSTALL.txt` i `NativeImage.txt` można pominąć.
+
+Następnie skopiuj folder `Silverdash360` na konsolę w miejsce starego, zastępując jego pliki. Twoje ustawienia i biblioteka w jego folderze `Data` pozostają bez zmian. Pliki środowiska uruchomieniowego są takie same w każdym pakiecie bazowym, więc starszy pakiet bazowy zaktualizowany w ten sposób jest równie dobry jak nowy.
+
+Jeśli zainstalowałeś Silverdash360 na środowisku uruchomieniowym utworzonym samodzielnie zamiast na pakiecie bazowym i nie jest ono takie samo jak to, które podaje `NativeImage.txt`, pomiń `Silverdash360.ni.dll`: z nim Silverdash360 nie uruchamia się na innym środowisku uruchomieniowym. Skrypty pomijają go same.
 
 Wersja 0.1.0 nie szuka aktualizacji, więc aktualizację z niej do 0.1.1 lub nowszej wykonuje się raz ręcznie.
 

@@ -18,7 +18,21 @@ Mielőtt bármi megváltozna, a frissítést összeveti a GitHubon lévő kiadá
 
 ## Frissítés kézzel
 
-PC-n az alapcsomag `install_updates.cmd` (Windows) vagy `install_updates.command` (macOS) szkriptje a legújabb kiadást a `Silverdash360` mappájába teszi, hogy a konzolra másolhasd: lásd: [A legújabb frissítés hozzáadása](install.md#2-a-legujabb-frissites-hozzaadasa). Kézzel töltsd le a [legújabb kiadás](https://github.com/Digiex/Silverdash360/releases/latest) zip fájlját, és másold a tartalmát a konzolon lévő Silverdash360 mappa fájljaira, felülírva őket. A runtime fájljai változatlanok maradnak. Ha a Silverdash360-at nem az alapcsomagra, hanem egy saját készítésű runtime-ra telepítetted, és az nem egyezik a `NativeImage.txt` fájlban megadottal, hagyd ki a `Silverdash360.ni.dll` fájlt: a Silverdash360 nem indul el vele egy másik runtime-on.
+Ha a konzol nincs az interneten, vagy egy PC-n lévő Silverdash360-példányt szeretnél naprakészen tartani, frissítsd az alapcsomagot egy PC-n, és másold a konzolra. Nem minden kiadáshoz készül új alapcsomag, ezért egy épp most letöltött alapcsomagot is frissíteni kell.
+
+Automatikusan, az alapcsomag szkriptjeivel: a `Silverdash360` mappája mellett található az `install_updates.cmd` és az `install_updates.command`, amelyek letöltik a legújabb kiadást a GitHubról, ellenőrzik, és a fájljait a mappába teszik.
+
+- **Windows 10 vagy újabb**: kattints duplán az `install_updates.cmd` fájlra.
+- **macOS 12 vagy újabb**: kattints duplán az `install_updates.command` fájlra. Ha a macOS azt írja, hogy nem tudja ellenőrizni, nem tartalmaz-e kártevőt, kattints rá a jobb gombbal, válaszd a **Megnyitás** lehetőséget, majd ismét a **Megnyitás** gombot; vagy futtasd a `bash install_updates.command` parancsot a Terminálban.
+
+Vagy kézzel:
+
+1. Töltsd le a [legújabb kiadás](https://github.com/Digiex/Silverdash360/releases/latest) zip fájlját a GitHubról, például a `Silverdash360-0.5.0.zip` fájlt.
+2. Csomagold ki a teljes tartalmát a `Silverdash360` mappába, felülírva az ott lévő fájlokat. A `LICENSE.md`, az `INSTALL.txt` és a `NativeImage.txt` kihagyható.
+
+Ezután másold a `Silverdash360` mappát a konzolra a régi fölé, felülírva a fájljait. A `Data` mappájában lévő beállításaid és könyvtárad változatlanok maradnak. A runtime fájljai minden alapcsomagban ugyanazok, így egy így frissített régebbi alapcsomag ugyanolyan jó, mint egy új.
+
+Ha a Silverdash360-at nem az alapcsomagra, hanem egy saját készítésű runtime-ra telepítetted, és az nem egyezik a `NativeImage.txt` fájlban megadottal, hagyd ki a `Silverdash360.ni.dll` fájlt: a Silverdash360 nem indul el vele egy másik runtime-on. A szkriptek ezt maguktól kihagyják.
 
 A 0.1.0-s verzió nem keres frissítéseket, ezért az onnan 0.1.1-es vagy újabb verzióra történő frissítést egyszer kézzel kell elvégezni.
 

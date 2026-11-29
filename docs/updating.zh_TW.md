@@ -18,7 +18,21 @@ Silverdash360 啟動幾秒後，當您暫時沒有操作控制器時，會到 Gi
 
 ## 手動更新
 
-在 PC 上，基本套件的 `install_updates.cmd`（Windows）或 `install_updates.command`（macOS）會將最新版本放入其 `Silverdash360` 資料夾，再複製到主機：請參閱 [加入最新更新](install.md#2-add-the-latest-update)。若要完全手動，請下載 [最新版本](https://github.com/Digiex/Silverdash360/releases/latest) 的 zip，並將其中的內容複製到主機上 Silverdash360 資料夾中的檔案上，取代它們。執行階段檔案保持不變。如果您是在自己製作的執行階段上安裝 Silverdash360，而不是基本套件，且該執行階段與 `NativeImage.txt` 所列的不同，請不要放入 `Silverdash360.ni.dll`：在其他執行階段上有了它，Silverdash360 就無法啟動。
+如果主機沒有連上網際網路，或要讓 PC 上的 Silverdash360 副本保持最新，請在 PC 上更新基本套件，再將它複製到主機。並非每個版本都有新的基本套件，因此剛下載的基本套件也需要更新。
+
+使用基本套件的指令碼自動進行：在其 `Silverdash360` 資料夾旁邊有 `install_updates.cmd` 和 `install_updates.command`，它們會從 GitHub 下載最新版本、檢查它，並將檔案放入資料夾。
+
+- **Windows 10 或更新版本**：按兩下 `install_updates.cmd`。
+- **macOS 12 或更新版本**：按兩下 `install_updates.command`。如果 macOS 表示無法檢查它是否含有惡意軟體，請按右鍵，選擇 **打開**，然後再選一次 **打開**；或在終端機中執行 `bash install_updates.command`。
+
+或者手動進行：
+
+1. 從 GitHub 下載 [最新版本](https://github.com/Digiex/Silverdash360/releases/latest) 的 zip，例如 `Silverdash360-0.5.0.zip`。
+2. 將其中的所有內容解壓縮到 `Silverdash360` 資料夾中，取代原有的檔案。`LICENSE.md`、`INSTALL.txt` 和 `NativeImage.txt` 可以省略。
+
+然後將 `Silverdash360` 資料夾複製到主機上，覆蓋舊的資料夾，取代其中的檔案。其 `Data` 資料夾中的設定和媒體庫保持不變。每個基本套件的執行階段檔案都相同，因此以這種方式更新的舊基本套件和新的一樣好。
+
+如果您是在自己製作的執行階段上安裝 Silverdash360，而不是基本套件，且該執行階段與 `NativeImage.txt` 所列的不同，請不要放入 `Silverdash360.ni.dll`：在其他執行階段上有了它，Silverdash360 就無法啟動。指令碼會自動將它省略。
 
 0.1.0 版不會尋找更新，因此從它更新到 0.1.1 或更新版本時，需要手動進行一次。
 

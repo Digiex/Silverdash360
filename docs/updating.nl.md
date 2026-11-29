@@ -18,7 +18,21 @@ Voordat er iets wordt gewijzigd, wordt de update gecontroleerd tegen de release 
 
 ## Met de hand bijwerken
 
-Op een pc zet `install_updates.cmd` (Windows) of `install_updates.command` (macOS) van het basispakket de nieuwste release in de map `Silverdash360` ervan, om naar de console te kopiëren: zie [De nieuwste update toevoegen](install.md#2-de-nieuwste-update-toevoegen). Met de hand download je de zip van de [nieuwste release](https://github.com/Digiex/Silverdash360/releases/latest) en kopieer je de inhoud over de bestanden in de map van Silverdash360 op de console, zodat ze worden vervangen. De bestanden van de runtime blijven zoals ze zijn. Als je Silverdash360 hebt geïnstalleerd over een runtime die je zelf hebt gemaakt in plaats van over het basispakket, en die niet dezelfde is als de runtime die `NativeImage.txt` noemt, laat `Silverdash360.ni.dll` dan weg: Silverdash360 start er niet mee over een andere runtime.
+Zonder internet op de console, of om een kopie van Silverdash360 op een pc up-to-date te houden, werk je het basispakket bij op een pc en kopieer je het naar de console. Niet elke release heeft een nieuw basispakket, dus ook een net gedownload basispakket moet worden bijgewerkt.
+
+Automatisch, met de scripts van het basispakket: naast de map `Silverdash360` staan `install_updates.cmd` en `install_updates.command`, die de nieuwste release van GitHub downloaden, die controleren en de bestanden in de map zetten.
+
+- **Windows 10 of later**: dubbelklik op `install_updates.cmd`.
+- **macOS 12 of later**: dubbelklik op `install_updates.command`. Als macOS zegt dat het niet kan controleren op schadelijke software, klik er dan met de rechtermuisknop op, kies **Open** en daarna nogmaals **Open**; of voer `bash install_updates.command` uit in Terminal.
+
+Of met de hand:
+
+1. Download de zip van de [nieuwste release](https://github.com/Digiex/Silverdash360/releases/latest) op GitHub, zoals `Silverdash360-0.5.0.zip`.
+2. Pak alles daarin uit in de map `Silverdash360` en vervang de bestanden die er al staan. `LICENSE.md`, `INSTALL.txt` en `NativeImage.txt` kun je weglaten.
+
+Kopieer daarna de map `Silverdash360` naar de console over de oude heen en vervang de bestanden ervan. Je instellingen en bibliotheek in de map `Data` ervan blijven zoals ze zijn. De bestanden van de runtime zijn in elk basispakket hetzelfde, dus een ouder basispakket dat zo is bijgewerkt, is net zo goed als een nieuw.
+
+Als je Silverdash360 hebt geïnstalleerd over een runtime die je zelf hebt gemaakt in plaats van over het basispakket, en die niet dezelfde is als de runtime die `NativeImage.txt` noemt, laat `Silverdash360.ni.dll` dan weg: Silverdash360 start er niet mee over een andere runtime. De scripts laten het vanzelf weg.
 
 Versie 0.1.0 zoekt niet naar updates, dus bijwerken van die versie naar 0.1.1 of later gebeurt eenmalig met de hand.
 

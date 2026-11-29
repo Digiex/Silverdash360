@@ -9,7 +9,7 @@ Silverdash360 se skládá ze dvou částí: ze základního balíčku se vším,
 
 ## 1. Stažení základního balíčku
 
-Stáhněte základní balíček, například `Silverdash360-0.1.2-console.zip`, z prvního příspěvku [vlákna Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) a rozbalte ho. Obsahuje složku `Silverdash360` se vším, co Silverdash360 potřebuje.
+Stáhněte základní balíček, například `Silverdash360-0.5.0-console.zip`, z prvního příspěvku [vlákna Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) a rozbalte ho. Obsahuje složku `Silverdash360` se vším, co Silverdash360 potřebuje.
 
 ## 2. Přidání nejnovější aktualizace
 
@@ -22,7 +22,7 @@ Nativní obrazy vynechají, stejně jako aktualizace v konzoli, když runtime ba
 
 Nebo ručně:
 
-1. Stáhněte zip [nejnovějšího vydání](https://github.com/Digiex/Silverdash360/releases/latest) na GitHubu, například `Silverdash360-0.1.2.zip`.
+1. Stáhněte zip [nejnovějšího vydání](https://github.com/Digiex/Silverdash360/releases/latest) na GitHubu, například `Silverdash360-0.5.0.zip`.
 2. Rozbalte vše, co obsahuje, do složky `Silverdash360` základního balíčku a nahraďte soubory, které tam jsou. `LICENSE.md`, `INSTALL.txt` a `NativeImage.txt` můžete vynechat.
 
 Pokud má nejnovější vydání stejnou verzi jako základní balíček, není co přidávat.

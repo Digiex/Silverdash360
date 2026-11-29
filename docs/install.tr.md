@@ -9,7 +9,7 @@ Silverdash360 iki parçadan oluşur: çalışması için gereken her şeyi içer
 
 ## 1. Temel paketi indirin
 
-`Silverdash360-0.1.2-console.zip` gibi temel paketi [Digiex'teki Silverdash360 konusunun](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) ilk mesajından indirin ve ayıklayın. İçinde, Silverdash360'ın ihtiyaç duyduğu her şeyi içeren bir `Silverdash360` klasörü vardır.
+`Silverdash360-0.5.0-console.zip` gibi temel paketi [Digiex'teki Silverdash360 konusunun](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) ilk mesajından indirin ve ayıklayın. İçinde, Silverdash360'ın ihtiyaç duyduğu her şeyi içeren bir `Silverdash360` klasörü vardır.
 
 ## 2. En son güncelleştirmeyi ekleyin
 
@@ -22,7 +22,7 @@ Paketin çalışma zamanı, yerel görüntülerin oluşturulduğu çalışma zam
 
 Ya da elle:
 
-1. GitHub'daki [en son sürümün](https://github.com/Digiex/Silverdash360/releases/latest) zip dosyasını, örneğin `Silverdash360-0.1.2.zip`, indirin.
+1. GitHub'daki [en son sürümün](https://github.com/Digiex/Silverdash360/releases/latest) zip dosyasını, örneğin `Silverdash360-0.5.0.zip`, indirin.
 2. İçindeki her şeyi temel paketin `Silverdash360` klasörüne ayıklayın ve oradaki dosyaları değiştirin. `LICENSE.md`, `INSTALL.txt` ve `NativeImage.txt` dışarıda bırakılabilir.
 
 En son sürüm temel paketle aynı sürümdeyse eklenecek bir şey yoktur.

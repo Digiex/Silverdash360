@@ -18,7 +18,21 @@ Skôr než sa čokoľvek zmení, aktualizácia sa skontroluje podľa vydania na 
 
 ## Ručná aktualizácia
 
-Na PC vloží `install_updates.cmd` (Windows) alebo `install_updates.command` (macOS) zo základného balíka najnovšie vydanie do jeho priečinka `Silverdash360`, ktorý potom skopírujete do konzoly: pozrite si [Pridanie najnovšej aktualizácie](install.md#2-pridanie-najnovsej-aktualizacie). Ručne stiahnite zip [najnovšieho vydania](https://github.com/Digiex/Silverdash360/releases/latest) a skopírujte jeho obsah cez súbory v priečinku Silverdash360 v konzole, aby ich nahradil. Súbory runtimu zostanú, ako sú. Ak ste Silverdash360 nainštalovali na runtime, ktorý ste si vytvorili sami, a nie na základný balík, a nie je rovnaký ako ten, ktorý uvádza `NativeImage.txt`, vynechajte `Silverdash360.ni.dll`: s ním sa Silverdash360 na inom runtime nespustí.
+Ak konzola nie je pripojená na internet alebo ak chcete mať kópiu Silverdash360 na PC aktuálnu, aktualizujte základný balík na PC a skopírujte ho do konzoly. Nie každé vydanie má nový základný balík, takže aj práve stiahnutý základný balík treba aktualizovať.
+
+Automaticky, skriptmi základného balíka: vedľa jeho priečinka `Silverdash360` sú `install_updates.cmd` a `install_updates.command`, ktoré stiahnu najnovšie vydanie z GitHubu, skontrolujú ho a vložia jeho súbory do priečinka.
+
+- **Windows 10 alebo novší**: dvakrát kliknite na `install_updates.cmd`.
+- **macOS 12 alebo novší**: dvakrát kliknite na `install_updates.command`. Ak macOS hlási, že ho nemôže skontrolovať na škodlivý softvér, kliknite naň pravým tlačidlom, vyberte **Otvoriť** a potom znova **Otvoriť**; alebo spustite `bash install_updates.command` v Termináli.
+
+Alebo ručne:
+
+1. Stiahnite zip [najnovšieho vydania](https://github.com/Digiex/Silverdash360/releases/latest) na GitHube, napríklad `Silverdash360-0.5.0.zip`.
+2. Rozbaľte všetko, čo obsahuje, do priečinka `Silverdash360` a nahraďte súbory, ktoré tam sú. `LICENSE.md`, `INSTALL.txt` a `NativeImage.txt` môžete vynechať.
+
+Potom skopírujte priečinok `Silverdash360` do konzoly cez starý a nahraďte jeho súbory. Vaše nastavenia a knižnica v jeho priečinku `Data` zostanú, ako sú. Súbory runtimu sú v každom základnom balíku rovnaké, takže starší základný balík aktualizovaný týmto spôsobom je rovnako dobrý ako nový.
+
+Ak ste Silverdash360 nainštalovali na runtime, ktorý ste si vytvorili sami, a nie na základný balík, a nie je rovnaký ako ten, ktorý uvádza `NativeImage.txt`, vynechajte `Silverdash360.ni.dll`: s ním sa Silverdash360 na inom runtime nespustí. Skripty ho vynechajú za vás.
 
 Verzia 0.1.0 aktualizácie nehľadá, takže aktualizácia z nej na 0.1.1 alebo novšiu sa raz robí ručne.
 
