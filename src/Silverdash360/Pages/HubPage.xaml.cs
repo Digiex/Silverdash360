@@ -87,7 +87,9 @@ namespace Silverdash360.Pages
             Motion.UsePageTransitions(this);
             clock.Tick += delegate { ShowClock(); };
             brandTimer.Tick += delegate { SwapLogo(); };
-            Headers.SizeChanged += delegate { CentreLogo(); };
+            Headers.SizeChanged += delegate { CentreLogo(); FitHeaders(); };
+            TopBar.SizeChanged += delegate { FitHeaders(); };
+            ProfilePanel.SizeChanged += delegate { FitHeaders(); };
             LogoHost.SizeChanged += delegate { CentreLogo(); };
             DigiexImage.ImageFailed += (s, e) => Log.Write("The Digiex logo didn't load: {0}", e.ErrorException.Message);
             MakeBrandSwap();
@@ -397,6 +399,35 @@ namespace Silverdash360.Pages
 
         // Moves the logo so its middle is on the section names' middle: the
         // names sit at the bottom of the header, the logo in its centre.
+        // The sections' names in the room between the logo and the profile:
+        // closer together, then smaller, where a language's are longer
+        // ("configuración", "aplicaciones"), so they don't run under it.
+        private void FitHeaders()
+        {
+            if (headers.Count == 0 || TopBar.ActualWidth <= 0)
+            {
+                return;
+            }
+            double left = Headers.TransformToVisual(TopBar).Transform(new Point(0, 0)).X;
+            double room = TopBar.ActualWidth - ProfilePanel.ActualWidth - left - 24;
+            double[][] steps = { new[] { 26.0, 30 }, new[] { 26.0, 20 }, new[] { 24.0, 18 }, new[] { 22.0, 14 }, new[] { 20.0, 12 } };
+            foreach (double[] step in steps)
+            {
+                double width = 0;
+                foreach (TextBlock header in headers)
+                {
+                    header.FontSize = step[0];
+                    header.Margin = new Thickness(0, 0, step[1], 0);
+                    header.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    width += header.DesiredSize.Width + step[1];
+                }
+                if (width <= room)
+                {
+                    return;
+                }
+            }
+        }
+
         private void CentreLogo()
         {
             if (Headers.ActualHeight <= 0 || LogoHost.ActualHeight <= 0)

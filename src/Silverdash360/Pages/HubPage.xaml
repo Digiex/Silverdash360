@@ -27,7 +27,7 @@
       </Grid.RowDefinitions>
 
       <!-- Logo, the sections, and the profile and clock on the right. -->
-      <Grid Height="64">
+      <Grid x:Name="TopBar" Height="64">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <!-- The logo, which turns into the Digiex one for a while now and then;
                moved to centre on the section names' line (CentreLogo). -->
@@ -50,7 +50,7 @@
           </Grid>
           <StackPanel x:Name="Headers" Orientation="Horizontal" Margin="44,0,0,0" VerticalAlignment="Bottom" />
         </StackPanel>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <StackPanel x:Name="ProfilePanel" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
           <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
             <TextBlock x:Name="GamertagText" FontSize="20" Foreground="White" HorizontalAlignment="Right" />
             <TextBlock x:Name="GamerscoreText" FontSize="16" Foreground="{StaticResource SubText}" HorizontalAlignment="Right" />

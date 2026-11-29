@@ -410,6 +410,16 @@ namespace Silverdash360.Controls
                 detail.Margin = new Thickness(12, 0, 8, 0);
                 Grid.SetColumn(detail, 2);
                 layout.Children.Add(detail);
+                // Half the row at most, so a long detail doesn't push the title
+                // out, as longer languages' would: it's cut at the row's edge.
+                layout.SizeChanged += delegate(object sender, SizeChangedEventArgs e)
+                {
+                    double most = Math.Max(0, e.NewSize.Width * 0.5);
+                    if (Math.Abs(detail.MaxWidth - most) > 1)
+                    {
+                        detail.MaxWidth = most;
+                    }
+                };
             }
             tile.Children.Add(layout);
             if (row.Dimmed)

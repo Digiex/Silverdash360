@@ -279,7 +279,17 @@ def check():
             if placeholders(value) != placeholders(english_keys[key]):
                 print('%s: %s has %s, English %s' % (code, key, placeholders(value), placeholders(english_keys[key])))
                 problems += 1
-        missing = set(english_keys) - set(k for k, _, _ in translation)
+        have = set(k for k, _, _ in translation)
+        # A regional variant (es-es) has only what it says differently from its
+        # language (es), whose strings it shows for the rest.
+        parent = code.split('-')[0] if '-' in code else None
+        parent_path = os.path.join(STRINGS, 'Strings.%s.resx' % parent) if parent else None
+        if parent_path and os.path.exists(parent_path):
+            parent_keys = set(k for k, _, _ in read_resx(parent_path))
+            missing = set(english_keys) - have - parent_keys
+            print('%s: %d strings of its own over %s' % (code, len(have), parent))
+        else:
+            missing = set(english_keys) - have
         if missing:
             print('%s: %d of %d strings not translated (shown in English)' % (code, len(missing), len(english_keys)))
     print('%d strings in English, %d keys used; %s' % (len(english_keys), len(used),

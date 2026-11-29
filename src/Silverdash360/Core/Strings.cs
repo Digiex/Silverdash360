@@ -40,13 +40,43 @@ namespace Silverdash360.Core
             // English now, on the UI thread, as background work looks strings up too.
             english = null;
             english = English;
-            chosen =Language == BaseLanguage ? null : Read(Language);
+            chosen = Language == BaseLanguage ? null : ReadWithParent(Language);
             // An English file beside default.xex, if there's one, corrects the built-in strings.
             Dictionary<string, string> overrides = Language == BaseLanguage ? Read(BaseLanguage) : null;
             if (overrides != null && overrides.Count > 0)
             {
                 chosen = overrides;
             }
+        }
+
+        /// <summary>
+        /// A regional variant over its language: es-es's own strings over es's,
+        /// so a variant's file has only what it says differently. Then English.
+        /// </summary>
+        private static Dictionary<string, string> ReadWithParent(string language)
+        {
+            Dictionary<string, string> own = Read(language);
+            string parent = ParentOf(language);
+            Dictionary<string, string> under = parent != null ? Read(parent) : null;
+            if (under == null)
+            {
+                return own;
+            }
+            if (own != null)
+            {
+                foreach (KeyValuePair<string, string> pair in own)
+                {
+                    under[pair.Key] = pair.Value;
+                }
+            }
+            return under;
+        }
+
+        /// <summary>The language a regional variant is of (es for es-es); null for a language.</summary>
+        internal static string ParentOf(string language)
+        {
+            int dash = language.IndexOf('-');
+            return dash > 0 ? language.Substring(0, dash) : null;
         }
 
         /// <summary>A string by its key, such as "Settings.Theme".</summary>
@@ -180,10 +210,21 @@ namespace Silverdash360.Core
                 {
                     return null;
                 }
+                // Read whole, then parsed from memory: the reader takes the file a few
+                // bytes at a time, and each read of a file took long enough that a
+                // translation took 15 s to load in xenia, before anything is shown.
+                MemoryStream memory = new MemoryStream();
                 using (Stream stream = File.Open(path, FileMode.Open, FileAccess.Read))
                 {
-                    return ReadSet(stream);
+                    byte[] buffer = new byte[64 * 1024];
+                    int count;
+                    while ((count = stream.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        memory.Write(buffer, 0, count);
+                    }
                 }
+                memory.Position = 0;
+                return ReadSet(memory);
             }
             catch (Exception e)
             {

@@ -59,7 +59,7 @@ namespace Silverdash360.Core
         // variants; a file for any of them is listed.
         private static readonly string[] Known =
         {
-            "ar", "bg", "ca", "cs", "da", "de", "el", "en-gb", "es", "es-mx", "et", "fi", "fr", "fr-ca", "he",
+            "ar", "bg", "ca", "cs", "da", "de", "el", "en-gb", "es", "es-es", "es-mx", "et", "fi", "fr", "fr-ca", "he",
             "hr", "hu", "id", "is", "it", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "pt-br", "pt-pt",
             "ro", "ru", "sk", "sl", "sr", "sv", "th", "tr", "uk", "vi", "zh-hans", "zh-hant", "zh",
             // tools/strings.py pseudo's test language.
@@ -70,7 +70,7 @@ namespace Silverdash360.Core
         // are named for one (Microsoft.Xbox.Strings.fi-fi.resources).
         private static readonly Dictionary<string, string> SdkCountries = new Dictionary<string, string>
         {
-            { "en", "us" }, { "ja", "jp" }, { "ko", "kr" }, { "da", "dk" }, { "sv", "se" }, { "nb", "no" },
+            { "en", "us" }, { "es", "mx" }, { "ja", "jp" }, { "ko", "kr" }, { "da", "dk" }, { "sv", "se" }, { "nb", "no" },
             { "pt", "br" }, { "cs", "cz" }, { "el", "gr" }, { "uk", "ua" }, { "he", "il" }, { "zh-hant", "hk" },
             { "zh-hans", "cn" }, { "zh", "hk" },
         };

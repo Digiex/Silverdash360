@@ -20,12 +20,25 @@ The strings are in [`src/Silverdash360/Strings`](https://github.com/Digiex/Silve
 
 1. Copy `Strings.resx` to `Strings.<code>.resx`, such as `Strings.fi.resx`. The code is the language's, in lower case: `fi`, `de`, `pt-br`. Silverdash360 looks for these:
 
-    `ar` `bg` `ca` `cs` `da` `de` `el` `en-gb` `es` `es-mx` `et` `fi` `fr` `fr-ca` `he` `hr` `hu` `id` `is` `it` `ja` `ko` `lt` `lv` `nb` `nl` `pl` `pt` `pt-br` `pt-pt` `ro` `ru` `sk` `sl` `sr` `sv` `th` `tr` `uk` `vi` `zh-hans` `zh-hant` `zh`
+    `ar` `bg` `ca` `cs` `da` `de` `el` `en-gb` `es` `es-es` `es-mx` `et` `fi` `fr` `fr-ca` `he` `hr` `hu` `id` `is` `it` `ja` `ko` `lt` `lv` `nb` `nl` `pl` `pt` `pt-br` `pt-pt` `ro` `ru` `sk` `sl` `sr` `sv` `th` `tr` `uk` `vi` `zh-hans` `zh-hant` `zh`
 
     Another needs adding to `Known` in `src/Silverdash360/Core/Languages.cs`.
 
 2. Translate each `<value>`, and leave the `name`s as they are. Each string's `<comment>` says where it shows, when that isn't plain. Strings you leave out are shown in English, so a translation can be done a part at a time.
 3. `Language.Name` is the language's name for itself, as the language list shows it: `Suomi`, `Deutsch`.
+
+### Regional variants
+
+Where a language differs between countries, one file is the language in full and another, named for its country, has only what that country says differently. Each string of the country's file comes before the language's, and the language's before English:
+
+| File | |
+|---|---|
+| `Strings.es.resx` | Spanish, as Latin America writes it |
+| `Strings.es-es.resx` | What Spain says differently: `vídeo` for `video` |
+| `Strings.pt.resx` | Portuguese, as Brazil writes it |
+| `Strings.pt-pt.resx` | What Portugal says differently: `ecrã` for `tela`, `ficheiro` for `arquivo` |
+
+A console set to a country picks its file, so a Spanish console in Spain shows `es-es` over `es`, and one in Mexico or Argentina `es`. Each file's `Language.Name` names its variant, as the language list shows them: `Español (España)`, `Español (Latinoamérica)`. Put in a country's file only the strings that differ, and its `Language.Name`; `tools/strings.py check` says how many it has of its own.
 
 What to keep as it is:
 
@@ -38,7 +51,7 @@ A string for a count has a key for each form the count takes: `.One` and `.Other
 
 | Language | Forms |
 |---|---|
-| Most, such as German, Finnish, Swedish, Spanish | `.One` (1), `.Other` |
+| Most, such as German, Finnish, Swedish, Spanish, European Portuguese | `.One` (1), `.Other` |
 | French, Brazilian Portuguese | `.One` (0 and 1), `.Other` |
 | Japanese, Korean, Chinese, Turkish | `.Other` only |
 | Polish | `.One` (1), `.Few` (2 to 4, 22 to 24...), `.Many` (the rest) |
