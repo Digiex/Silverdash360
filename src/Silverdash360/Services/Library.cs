@@ -712,8 +712,7 @@ namespace Silverdash360.Services
                     {
                         continue;
                     }
-                    // The test library's packages have no header to read.
-                    if (TestLibrary.IsTest(item))
+                    if (!HeaderWorthReading(item))
                     {
                         item.HeaderRead = true;
                         continue;
@@ -857,7 +856,7 @@ namespace Silverdash360.Services
                     continue;
                 }
                 seen[key] = true;
-                if (item.Type != ContentType.SavedGame)
+                if (HeaderWorthReading(item))
                 {
                     ContentItem kept;
                     if (known.TryGetValue(key, out kept) && (kept.Metadata != null || kept.HeaderRead))
@@ -1027,7 +1026,7 @@ namespace Silverdash360.Services
                 if (!kept.TryGetValue(LibraryCache.KeyOf(item), out was))
                 {
                     same = false;
-                    if (item.Type != ContentType.SavedGame)
+                    if (HeaderWorthReading(item))
                     {
                         item.Metadata = source.ReadMetadata(item, false);
                         item.HeaderRead = true;
@@ -1150,6 +1149,16 @@ namespace Silverdash360.Services
 
         // A pause between steps of the refresh, and a wait while the user
         // moves or a profile is read.
+        // Whether a package's header is read for its names, description and
+        // art. Saves have little worth the read; avatar items' headers can't be
+        // read (XamContentGetMetaDataInternal gives 1392, at 0.1 s each on a
+        // console, which a profile with hundreds of them waited minutes for),
+        // and their records have their names; the test library's have none.
+        private static bool HeaderWorthReading(ContentItem item)
+        {
+            return item.Type != ContentType.SavedGame && item.Type != ContentType.AvatarItem && !TestLibrary.IsTest(item);
+        }
+
         private static Action Pace(int ms)
         {
             return delegate
