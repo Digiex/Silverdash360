@@ -134,7 +134,13 @@
 <h2 id="1-download-the-base-package">1. Download the base package<a class="headerlink" href="#1-download-the-base-package" title="Permanent link">&para;</a></h2>
 <p>Download the base package, such as <code>Silverdash360-0.1.2-console.zip</code>, from the first post of the <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Silverdash360 thread on Digiex</a>, and extract it. It has a <code>Silverdash360</code> folder with everything Silverdash360 needs.</p>
 <h2 id="2-add-the-latest-update">2. Add the latest update<a class="headerlink" href="#2-add-the-latest-update" title="Permanent link">&para;</a></h2>
-<p>The base package isn't updated with every version, so add the newest one's files to it:</p>
+<p>The base package isn't updated with every version, so add the newest one's files to it. Beside its <code>Silverdash360</code> folder are two scripts that do it, which download the latest release from GitHub, check it and put its files into the folder:</p>
+<ul>
+<li><strong>Windows 10 or later</strong>: double-click <code>install_updates.cmd</code>.</li>
+<li><strong>macOS 12 or later</strong>: double-click <code>install_updates.command</code>. If macOS says it can't check it for malicious software, right-click it, choose <strong>Open</strong>, then <strong>Open</strong> again; or run <code>bash install_updates.command</code> in Terminal.</li>
+</ul>
+<p>They leave the native images out, as the console's own update does, when the package's runtime isn't the one they were made for. Run one again whenever there's a newer release, before copying the folder to the console.</p>
+<p>Or by hand:</p>
 <ol>
 <li>Download the zip of the <a href="https://github.com/Digiex/Silverdash360/releases/latest">latest release</a> on GitHub, such as <code>Silverdash360-0.1.2.zip</code>.</li>
 <li>Extract everything in it into the base package's <code>Silverdash360</code> folder, replacing the files that are there. <code>LICENSE.md</code>, <code>INSTALL.txt</code> and <code>NativeImage.txt</code> can be left out.</li>
