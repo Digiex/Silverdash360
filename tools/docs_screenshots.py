@@ -2,6 +2,7 @@
 
     python tools/docs_screenshots.py 127.0.0.1:4601
     python tools/docs_screenshots.py 192.168.1.20 --out shots --only home search
+    python tools/docs_screenshots.py 127.0.0.1 --language es --test-library 30 --content-root <xenia content>
 
 The dashboard (a build with the debug server) goes to each screen and draws
 it (ui.screenshot); once they're all drawn, they're copied off with the
@@ -11,6 +12,15 @@ dashboard's FTP server, so its messages aren't in them, and saved as
 What's on screen is the console's: its titles, the profile signed in and
 its theme. Take them in xenia with test content (tools/Run.ps1) for
 pictures to publish, or pick a theme with --theme.
+
+--language takes them in a language (es, pt...) as home.es.png and so on,
+which the docs' pages in that language show in place of home.png
+(mkdocs-static-i18n): the dashboard is switched to it, starting again,
+unless it's in it already. --test-library fills the shelves with the test
+library's titles (library.test) for the pictures, and puts the setting back
+after. --content-root reads the pictures from xenia's content folder on the
+PC rather than over FTP. tools/Screenshots.ps1 does it all in xenia, a
+language at a time.
 """
 
 import argparse
@@ -19,8 +29,10 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tests'))
 import screenshot  # noqa: E402
 from screenshot import DebugClient, parse_address  # noqa: E402
+from debugclient import CommandError  # noqa: E402
 
 DOCS_IMAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'images')
 WIDTH, HEIGHT = 960, 540
@@ -135,10 +147,20 @@ def main():
     parser.add_argument('--query', help="The search typed; the start of the games shelf's first title by default.")
     parser.add_argument('--theme', help='A theme to take them with, as theme.set takes it (silverdash, builtin:1, scheme:carbon...).')
     parser.add_argument('--full-size', action='store_true', help='Keep them 1280x720.')
+    parser.add_argument('--language', help='Take them in this language (es, pt-pt...), saved as <name>.<language>.png.')
+    parser.add_argument('--test-library', metavar='COUNT', help='Titles of each kind from the test library (library.test), for the pictures.')
+    parser.add_argument('--content-root', help="xenia's content folder on this PC: the pictures are read from it, not over FTP.")
     args = parser.parse_args()
 
     host, port = parse_address(args.address)
     c = DebugClient(host, port, timeout=120)
+    if args.language:
+        c = use_language(c, host, port, args.language)
+    test_library = None
+    if args.test_library:
+        test_library = c.call('library.test')['count']
+        c.call('library.test', args.test_library)
+        time.sleep(1)
     print('Waiting for the library', flush=True)
     c.call('library.wait', '300000')
     if c.call('ui.state')['page'] == 'WelcomePage':
@@ -175,20 +197,51 @@ def main():
         screens.hub('home')
         if theme:
             c.call('theme.set', theme, '30000')
+        if test_library is not None:
+            c.call('library.test', 'off' if test_library == '0' else test_library)
 
     os.makedirs(args.out, exist_ok=True)
-    ftp = screenshot.Ftp(c, host)
+    ftp = None if args.content_root else screenshot.Ftp(c, host)
     try:
         for name, reply in drawn:
-            shot = screenshot.fetch(ftp, reply)
+            if ftp:
+                shot = screenshot.fetch(ftp, reply)
+            else:
+                # /Hdd1/Content/... is <content root>/...
+                host_path = os.path.join(args.content_root, *reply['path'].split('/')[3:])
+                with open(host_path, 'rb') as f:
+                    shot = screenshot.Shot(reply, f.read())
             if not args.full_size:
                 shot = shot.scaled(WIDTH, HEIGHT)
-            path = os.path.join(args.out, name + '.png')
+            path = os.path.join(args.out, name + ('.' + args.language if args.language and args.language != 'en' else '') + '.png')
             with open(path, 'wb') as f:
                 f.write(shot.png())
             print('%s: %dx%d' % (os.path.normpath(path), shot.width, shot.height), flush=True)
     finally:
-        ftp.close()
+        if ftp:
+            ftp.close()
+
+
+def use_language(c, host, port, language):
+    """The dashboard in a language: picked and started again, unless it's in it already."""
+    if c.call('lang.state')['language'] == language:
+        return c
+    print('Switching the dashboard to %s; it starts again' % language, flush=True)
+    c.call('lang.pick', language)
+    try:
+        c.call('app.launch')
+    except Exception:
+        pass
+    end = time.time() + 180
+    while time.time() < end:
+        time.sleep(3)
+        try:
+            c = DebugClient(host, port, timeout=60)
+            if c.call('lang.state')['language'] == language:
+                return c
+        except (OSError, CommandError):
+            continue
+    sys.exit("The dashboard didn't come back in %s." % language)
 
 
 if __name__ == '__main__':

@@ -104,12 +104,22 @@ xenia's hard drive has only its `Content` folder, so a build run from `bin\Debug
 .\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
 ```
 
+### Screenshots for the docs
+
+`tools/docs_screenshots.py` takes the docs' screenshots from a running dashboard; `tools/Screenshots.ps1` does it in xenia, a language at a time, as a console set to that language and a country that speaks it, with the test library's titles:
+
+```powershell
+.\tools\Screenshots.ps1 -Languages en,es,pt
+```
+
+English ones are `docs/images/<name>.png`, others `<name>.<language>.png`, which the docs' pages in that language show ([Translating the docs](translating.md#translating-the-docs)).
+
 ### The test library
 
 To try the UI with a library of any size where there's little installed, as in xenia, Debug builds have a test library: made-up packages for real titles, listed with the console's own. The shelves, filters, search, storage and title pages treat them as real packages, and their box art and details come from x360db and xdb by title ID, as any title's do. Nothing of them is on a drive, so starting one only says it's in the test library, and they aren't kept in the library cache.
 
 ```powershell
-.	ools\Run.ps1 -ContentRoot $env:TEMP	estcontent -Install -TestLibrary 50
+.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
 python tests/debugclient.py 192.168.1.20 library.test 50
 ```
 

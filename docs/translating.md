@@ -107,3 +107,14 @@ python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
 ```
 
 writes it into the package, with the platform's controls in it too, so `.\tools\Run.ps1 -Install` and `tools\deploy.py` take it along; pick **Pseudo [qps]** under Settings > **Language**. The debug server's `lang.state` says which language is shown and how many strings it has, and `lang.pick <code>` picks one for the next start.
+
+## Translating the docs
+
+These pages can be in other languages too: a translation of a page sits beside it, named for its language, as `docs/install.es.md` is `docs/install.md` in Spanish, published at `/es/install/`. Home, Installing and Updating are in Spanish and Portuguese so far. Keep a translated page's links as the English page's (`install.md`, `images/home.png`): they go to the page in the same language where there's one, and to the English page where there isn't. Name what's on screen as the app's translation does. A language the site doesn't have yet is added to the `i18n` plugin's `languages` in `mkdocs.yml`, with its navigation's names.
+
+The screenshots on a translated page are in its language: `images/home.es.png` in place of `images/home.png`. `tools/Screenshots.ps1` takes them in xenia, with the test library on the shelves, after a Debug build:
+
+```powershell
+.\tools\Build.ps1 -Debug
+.\tools\Screenshots.ps1 -Languages es,pt
+```
