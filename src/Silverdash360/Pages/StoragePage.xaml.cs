@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Services;
 
@@ -28,13 +29,13 @@ namespace Silverdash360.Pages
 
         private readonly List<Filter> filters = new List<Filter>
         {
-            new Filter { Name = "all", Matches = c => true },
-            new Filter { Name = "games", Matches = c => c.IsLaunchable && Kind(c) == TitleKind.Game },
-            new Filter { Name = "apps", Matches = c => c.IsLaunchable && Kind(c) == TitleKind.App },
-            new Filter { Name = "add-ons", Matches = c => c.Type == ContentType.MarketplaceContent },
-            new Filter { Name = "updates", Matches = c => c.Type == ContentType.Installer },
-            new Filter { Name = "saves", Matches = c => c.Type == ContentType.SavedGame },
-            new Filter { Name = "media", Matches = c => c.Type >= ContentType.Video && c.Type != ContentType.Installer && !ContentType.IsLaunchable(c.Type) },
+            new Filter { Name = Strings.Get("Storage.Filter.All"), Matches = c => true },
+            new Filter { Name = Strings.Get("Storage.Filter.Games"), Matches = c => c.IsLaunchable && Kind(c) == TitleKind.Game },
+            new Filter { Name = Strings.Get("Storage.Filter.Apps"), Matches = c => c.IsLaunchable && Kind(c) == TitleKind.App },
+            new Filter { Name = Strings.Get("Storage.Filter.AddOns"), Matches = c => c.Type == ContentType.MarketplaceContent },
+            new Filter { Name = Strings.Get("Storage.Filter.Updates"), Matches = c => c.Type == ContentType.Installer },
+            new Filter { Name = Strings.Get("Storage.Filter.Saves"), Matches = c => c.Type == ContentType.SavedGame },
+            new Filter { Name = Strings.Get("Storage.Filter.Media"), Matches = c => c.Type >= ContentType.Video && c.Type != ContentType.Installer && !ContentType.IsLaunchable(c.Type) },
         };
 
         private readonly List<TextBlock> filterHeaders = new List<TextBlock>();
@@ -123,9 +124,9 @@ namespace Silverdash360.Pages
             List<ContentItem> items = App.Context.Library.AllContent.Where(filters[index].Matches)
                                          .OrderByDescending(c => c.BestSize).ToList();
             long total = items.Sum(c => c.BestSize);
-            TotalText.Text = string.Format("{0} in {1} {2}", total > 0 ? SystemService.FormatSize(total) : "0 B",
-                                           items.Count, items.Count == 1 ? "item" : "items");
-            Items.EmptyText = "Nothing here.";
+            TotalText.Text = Strings.Count("Storage.Total", items.Count,
+                                           total > 0 ? SystemService.FormatSize(total) : Strings.Get("Storage.NoSize"));
+            Items.EmptyText = Strings.Get("Storage.Empty");
             Items.Items = items.Cast<object>().ToList();
             BackSelection.Restore(Items, ref backRow);
         }

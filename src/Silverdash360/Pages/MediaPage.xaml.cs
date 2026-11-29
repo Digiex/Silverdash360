@@ -33,14 +33,16 @@ namespace Silverdash360.Pages
         {
             public string Name;
             public MediaKind? Kind;
+            // What the folder shows when it has none of the kind.
+            public string Empty;
         }
 
         private readonly List<Filter> filters = new List<Filter>
         {
-            new Filter { Name = "all" },
-            new Filter { Name = "music", Kind = MediaKind.Music },
-            new Filter { Name = "videos", Kind = MediaKind.Video },
-            new Filter { Name = "pictures", Kind = MediaKind.Picture },
+            new Filter { Name = Strings.Get("MediaPage.Filter.All"), Empty = Strings.Get("MediaPage.Empty.All") },
+            new Filter { Name = Strings.Get("MediaPage.Filter.Music"), Kind = MediaKind.Music, Empty = Strings.Get("MediaPage.Empty.Music") },
+            new Filter { Name = Strings.Get("MediaPage.Filter.Videos"), Kind = MediaKind.Video, Empty = Strings.Get("MediaPage.Empty.Videos") },
+            new Filter { Name = Strings.Get("MediaPage.Filter.Pictures"), Kind = MediaKind.Picture, Empty = Strings.Get("MediaPage.Empty.Pictures") },
         };
 
         private readonly List<TextBlock> filterHeaders = new List<TextBlock>();
@@ -100,9 +102,9 @@ namespace Silverdash360.Pages
             FocusHelper.Focus(Items);
             if (source == null)
             {
-                SourceText.Text = "media";
-                FolderText.Text = "Not available";
-                Items.EmptyText = "This drive or media server isn't there any more.";
+                SourceText.Text = Strings.Get("MediaPage.Media");
+                FolderText.Text = Strings.Get("MediaPage.NotAvailable");
+                Items.EmptyText = Strings.Get("MediaPage.SourceGone");
                 Items.Items = null;
                 return;
             }
@@ -156,7 +158,7 @@ namespace Silverdash360.Pages
                 loading = false;
                 if (error != null)
                 {
-                    Items.EmptyText = "Couldn't read this folder: " + error.Message;
+                    Items.EmptyText = Strings.Format("MediaPage.CouldNotRead", error.Message);
                     Items.Items = null;
                     return;
                 }
@@ -183,8 +185,7 @@ namespace Silverdash360.Pages
             }
             MediaKind? kind = filters[index].Kind;
             List<MediaEntry> shown = entries.Where(e => e.IsFolder || kind == null || e.Kind == kind).ToList();
-            Items.EmptyText = loading ? "Loading..."
-                : kind == null ? "No music, videos or pictures here." : "No " + filters[index].Name + " here.";
+            Items.EmptyText = loading ? Strings.Get("MediaPage.Loading") : filters[index].Empty;
             Items.Items = shown.Cast<object>().ToList();
             // Once the folder is listed; while loading it has no rows.
             if (!loading)
@@ -202,7 +203,7 @@ namespace Silverdash360.Pages
             }
             if (entry.Unplayable != null)
             {
-                StatusText.Text = "The Xbox 360 can't play " + entry.Unplayable + " files.";
+                StatusText.Text = Strings.Format("MediaPage.CantPlayFiles", entry.Unplayable);
                 return;
             }
             List<MediaEntry> shown = Items.Items.Cast<MediaEntry>().Where(e => e.Unplayable == null).ToList();
@@ -214,7 +215,7 @@ namespace Silverdash360.Pages
             List<string> details = new List<string>();
             if (!entry.IsFolder)
             {
-                details.Add(entry.Unplayable != null ? entry.Unplayable + ", which the Xbox 360 can't play"
+                details.Add(entry.Unplayable != null ? Strings.Format("MediaPage.Unplayable", entry.Unplayable)
                                                      : MediaFormats.NameOf(entry.Kind));
             }
             if (!string.IsNullOrEmpty(entry.Artist))
@@ -228,7 +229,7 @@ namespace Silverdash360.Pages
             return new RowData
             {
                 Title = entry.Name,
-                Subtitle = entry.IsFolder ? "Folder" : string.Join("  ·  ", details.ToArray()),
+                Subtitle = entry.IsFolder ? Strings.Get("MediaPage.Folder") : string.Join("  ·  ", details.ToArray()),
                 Detail = entry.Duration.HasValue ? FormatTime(entry.Duration.Value)
                     : entry.Size > 0 ? SystemService.FormatSize(entry.Size) : "",
                 ArtSeed = (uint)entry.Name.GetHashCode(),

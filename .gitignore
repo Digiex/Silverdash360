@@ -9,3 +9,6 @@ config.json
 
 # Downloaded by tools/Configure.ps1
 lib/Silverlight360.Https/
+
+# The runtime's own strings, from tools/strings.py sdk: Microsoft's, not ours
+src/Silverdash360/Strings/Microsoft.Xbox/base/

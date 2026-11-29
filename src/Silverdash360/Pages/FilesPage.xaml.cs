@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Services;
@@ -66,10 +67,16 @@ namespace Silverdash360.Pages
             public string Collection;
         }
 
-        private const string FolderLegend = "A open   B back";
-        private const string ExecutableLegend = "A start   Y add to library   B back";
-        private const string ScanLegend = "A open   Y scan for library   B back";
-        private const string ChoiceLegend = "A choose   B cancel";
+        private static string FolderLegend { get { return Strings.Get("Files.Legend"); } }
+        private static string ExecutableLegend { get { return Strings.Get("Files.Legend.Executable"); } }
+        private static string ScanLegend { get { return Strings.Get("Files.Legend.Scan"); } }
+        private static string ChoiceLegend { get { return Strings.Get("Files.Legend.Choice"); } }
+
+        // Whether a collection is the apps rather than the games.
+        private static bool IsApps(string collection)
+        {
+            return string.Equals(collection, "Apps", StringComparison.OrdinalIgnoreCase);
+        }
 
         private string path;
         // Picking a wallpaper for the theme editor: A on a picture takes it.
@@ -147,7 +154,7 @@ namespace Silverdash360.Pages
             }
             if (picking)
             {
-                StatusText.Text = "Pick a JPEG or PNG picture for the wallpaper.";
+                StatusText.Text = Strings.Get("Files.PickWallpaper");
             }
             scanList = NavigationContext.QueryString.TryGetValue("scan", out query) && query == "1";
             path = NavigationContext.QueryString.TryGetValue("path", out query) ? query : "/";
@@ -158,14 +165,14 @@ namespace Silverdash360.Pages
 
         private string Heading()
         {
-            return scanList ? "Scan folders" : path == "/" ? "Drives" : path;
+            return scanList ? Strings.Get("Files.Heading.ScanFolders") : path == "/" ? Strings.Get("Files.Heading.Drives") : path;
         }
 
         // Lists the folder, or the scanned folders, again: the one at
         // select, when given, is selected; otherwise the one left at.
         private void Load(string select)
         {
-            Items.EmptyText = "Loading...";
+            Items.EmptyText = Strings.Get("Files.Loading");
             Items.Items = null;
             string listing = path;
             bool scans = scanList;
@@ -173,10 +180,10 @@ namespace Silverdash360.Pages
             {
                 if (error != null)
                 {
-                    Items.EmptyText = "Couldn't read this folder: " + error.Message;
+                    Items.EmptyText = Strings.Format("Files.ReadFailed", error.Message);
                     return;
                 }
-                Items.EmptyText = "This folder is empty.";
+                Items.EmptyText = Strings.Get("Files.Empty");
                 Items.Items = result.Cast<object>().ToList();
                 Item selected = select == null ? null
                     : result.FirstOrDefault(i => string.Equals(i.Path, select, StringComparison.OrdinalIgnoreCase));
@@ -196,7 +203,7 @@ namespace Silverdash360.Pages
         // to add more.
         private static List<Item> ListScanFolders()
         {
-            List<Item> items = new List<Item> { new Item { Name = "Add a folder", Path = "", Kind = Kind.AddFolder } };
+            List<Item> items = new List<Item> { new Item { Name = Strings.Get("Files.AddFolder"), Path = "", Kind = Kind.AddFolder } };
             foreach (KeyValuePair<string, string> folder in ExecutableScanner.ScanFolders())
             {
                 Item item = new Item
@@ -297,7 +304,7 @@ namespace Silverdash360.Pages
                 case Kind.Folder:
                     if (item.Missing)
                     {
-                        StatusText.Text = item.Name + " isn't connected. Y stops scanning it.";
+                        StatusText.Text = Strings.Format("Files.NotConnected", item.Name);
                         break;
                     }
                     Context.OpenFiles(item.Path);
@@ -312,7 +319,7 @@ namespace Silverdash360.Pages
                     StartPackage(item);
                     break;
                 default:
-                    StatusText.Text = "Silverdash can't open " + item.Name + ".";
+                    StatusText.Text = Strings.Format("Files.CantOpen", item.Name);
                     break;
             }
         }
@@ -326,17 +333,17 @@ namespace Silverdash360.Pages
             }
             if (!ThemeDraft.IsPicture(item.Name))
             {
-                StatusText.Text = "A wallpaper is a JPEG or PNG picture.";
+                StatusText.Text = Strings.Get("Files.NotAPicture");
                 return;
             }
-            StatusText.Text = "Reading " + item.Name + "...";
+            StatusText.Text = Strings.Format("Files.ReadingPicture", item.Name);
             string picture = item.Path;
             long size = item.Size;
             Silverdash360.Core.Background.Run(() => ThemeDraft.ReadPicture(Files, picture, size), delegate(byte[] bytes, Exception error)
             {
                 if (error != null || bytes == null)
                 {
-                    StatusText.Text = "Couldn't use " + item.Name + ": " + (error != null ? error.Message : "it's empty");
+                    StatusText.Text = Strings.Format("Files.PictureFailed", item.Name, error != null ? error.Message : Strings.Get("Files.PictureEmpty"));
                     return;
                 }
                 ThemeDraft.Pick(bytes);
@@ -360,7 +367,7 @@ namespace Silverdash360.Pages
             IMediaSource source = Context.Media.Find("drive:" + drive);
             if (source == null)
             {
-                StatusText.Text = "Media on this drive can't be played.";
+                StatusText.Text = Strings.Get("Files.CantPlay");
                 return;
             }
             List<MediaEntry> queue = new List<MediaEntry>();
@@ -404,8 +411,8 @@ namespace Silverdash360.Pages
                 c => c.TitleId == titleId && string.Equals(c.FileName, name, StringComparison.OrdinalIgnoreCase));
             if (known == null || !known.IsLaunchable)
             {
-                StatusText.Text = item.Package.DisplayName + " is " + ContentType.NameOf(item.Package.ContentType).ToLowerInvariant() +
-                                  " content and doesn't start a title.";
+                StatusText.Text = Strings.Format("Files.NotLaunchable", item.Package.DisplayName,
+                                                 KindInSentence(ContentType.NameOf(item.Package.ContentType)));
                 return;
             }
             StatusText.Text = Context.System.Launch(known) ?? "";
@@ -439,22 +446,29 @@ namespace Silverdash360.Pages
                 List<object> choices = folder
                     ? new List<object>
                     {
-                        new Choice { Text = "Scan for games", Detail = "List the games in its folders", Collection = "Games" },
-                        new Choice { Text = "Scan for apps", Detail = "List the apps in its folders", Collection = "Apps" },
+                        new Choice { Text = Strings.Get("Files.Choice.ScanGames"), Detail = Strings.Get("Files.Choice.ScanGames.Detail"), Collection = "Games" },
+                        new Choice { Text = Strings.Get("Files.Choice.ScanApps"), Detail = Strings.Get("Files.Choice.ScanApps.Detail"), Collection = "Apps" },
                     }
                     : new List<object>
                     {
-                        new Choice { Text = "Games", Detail = "List it with the games", Collection = "Games" },
-                        new Choice { Text = "Apps", Detail = "List it with the apps", Collection = "Apps" },
+                        new Choice { Text = Strings.Get("Files.Choice.Games"), Detail = Strings.Get("Files.Choice.Games.Detail"), Collection = "Games" },
+                        new Choice { Text = Strings.Get("Files.Choice.Apps"), Detail = Strings.Get("Files.Choice.Apps.Detail"), Collection = "Apps" },
                     };
                 if (current != null)
                 {
-                    string now = current.ToLowerInvariant();
                     choices.Add(folder
-                        ? new Choice { Text = "Stop scanning", Detail = "It's scanned for " + now + " now" }
-                        : new Choice { Text = "Remove from library", Detail = "It's listed with the " + now + " now" });
+                        ? new Choice
+                        {
+                            Text = Strings.Get("Files.Choice.StopScanning"),
+                            Detail = IsApps(current) ? Strings.Get("Files.Choice.StopScanning.DetailApps") : Strings.Get("Files.Choice.StopScanning.DetailGames"),
+                        }
+                        : new Choice
+                        {
+                            Text = Strings.Get("Files.Choice.Remove"),
+                            Detail = IsApps(current) ? Strings.Get("Files.Choice.Remove.DetailApps") : Strings.Get("Files.Choice.Remove.DetailGames"),
+                        });
                 }
-                FolderText.Text = folder ? "Scan " + item.Name + " for the library" : "Add " + item.Name + " to the library";
+                FolderText.Text = folder ? Strings.Format("Files.Heading.Scan", item.Name) : Strings.Format("Files.Heading.Add", item.Name);
                 Items.Items = choices;
                 if (current != null)
                 {
@@ -498,13 +512,21 @@ namespace Silverdash360.Pages
             {
                 if (error != null)
                 {
-                    StatusText.Text = "Couldn't change the library: " + error.Message;
+                    StatusText.Text = Strings.Format("Files.ChangeFailed", error.Message);
                     return;
                 }
-                string kind = collection == null ? null : collection.ToLowerInvariant();
-                StatusText.Text = folder
-                    ? (kind == null ? name + " isn't scanned any more." : name + " is scanned for " + kind + ".")
-                    : (kind == null ? name + " is out of the library." : name + " is added to the " + kind + ".");
+                if (folder)
+                {
+                    StatusText.Text = collection == null ? Strings.Format("Files.Unscanned", name)
+                        : IsApps(collection) ? Strings.Format("Files.ScannedApps", name)
+                        : Strings.Format("Files.ScannedGames", name);
+                }
+                else
+                {
+                    StatusText.Text = collection == null ? Strings.Format("Files.Removed", name)
+                        : IsApps(collection) ? Strings.Format("Files.AddedApps", name)
+                        : Strings.Format("Files.AddedGames", name);
+                }
                 Context.Library.Refresh();
                 if (folder)
                 {
@@ -525,36 +547,45 @@ namespace Silverdash360.Pages
             switch (item.Kind)
             {
                 case Kind.Folder:
-                    row.Subtitle = item.Path.LastIndexOf('/') == 0 ? DriveMediaSource.NameOf(item.Name) : "Folder";
+                    row.Subtitle = item.Path.LastIndexOf('/') == 0 ? DriveMediaSource.NameOf(item.Name) : Strings.Get("Files.Row.Folder");
                     if (item.ScannedFor != null)
                     {
-                        row.Subtitle = (item.Missing ? "Not connected  ·  " : row.Subtitle + "  ·  ") +
-                                       "scanned for " + item.ScannedFor.ToLowerInvariant();
+                        string place = item.Missing ? Strings.Get("Files.Row.NotConnected") : row.Subtitle;
+                        row.Subtitle = IsApps(item.ScannedFor) ? Strings.Format("Files.Row.ScannedApps", place)
+                            : Strings.Format("Files.Row.ScannedGames", place);
                     }
                     break;
                 case Kind.AddFolder:
-                    row.Subtitle = "Go to a folder in the drives and press Y";
+                    row.Subtitle = Strings.Get("Files.Row.AddFolder");
                     break;
                 case Kind.Media:
                     row.Subtitle = MediaFormats.NameOf(item.Media);
                     break;
                 case Kind.Executable:
                     row.Subtitle = item.Name.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase)
-                        ? "Original Xbox executable" : "Executable";
+                        ? Strings.Get("Files.Row.OriginalXboxExecutable") : Strings.Get("Files.Row.Executable");
                     break;
                 case Kind.Package:
                     row.Title = item.Package.DisplayName.Length > 0 ? item.Package.DisplayName : item.Name;
-                    row.Subtitle = ContentType.NameOf(item.Package.ContentType) + "  ·  title " +
-                                   item.Package.TitleId.ToString("X8") + "  ·  " + item.Name;
+                    row.Subtitle = Strings.Format("Files.Row.Package", ContentType.NameOf(item.Package.ContentType),
+                                                  item.Package.TitleId.ToString("X8"), item.Name);
                     string packagePath = item.Path;
                     row.Art = done => Context.Images.PackageThumbnail(Files, packagePath, done);
                     break;
                 default:
-                    row.Subtitle = "File";
+                    row.Subtitle = Strings.Get("Files.Row.File");
                     break;
             }
             row.Detail = item.Kind == Kind.Folder || item.Kind == Kind.AddFolder ? "" : SystemService.FormatSize(item.Size);
             return row;
+        }
+
+        // A kind of content inside a sentence: lower case in English ("is theme
+        // content"); other languages keep it as their translation writes it,
+        // as German nouns keep their capitals.
+        private static string KindInSentence(string kind)
+        {
+            return Strings.Language == Strings.BaseLanguage ? kind.ToLowerInvariant() : kind;
         }
     }
 }

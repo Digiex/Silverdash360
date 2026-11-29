@@ -31,7 +31,8 @@ namespace Silverdash360.Modules
             context.Media.ServersChanged += delegate { Show(); };
         }
 
-        public override string Header { get { return "media"; } }
+        public override string Id { get { return "media"; } }
+        public override string Header { get { return Strings.Get("Hub.Section.Media"); } }
         public override int Order { get { return 35; } }
 
         private sealed class Entry
@@ -124,12 +125,12 @@ namespace Silverdash360.Modules
             string discText = DiscText(disc);
             if (discText != null)
             {
-                entries.Add(new Entry { Title = "Play disc", Detail = discText, Run = PlayDisc });
+                entries.Add(new Entry { Title = Strings.Get("Media.PlayDisc"), Detail = discText, Run = PlayDisc });
             }
             foreach (IMediaSource drive in drives)
             {
                 IMediaSource source = drive;
-                entries.Add(new Entry { Title = drive.Name, Detail = "Music, videos and pictures", Run = () => Context.OpenMedia(source, null) });
+                entries.Add(new Entry { Title = drive.Name, Detail = Strings.Get("Media.Drive.Detail"), Run = () => Context.OpenMedia(source, null) });
             }
             int videos = media.Downloads != null ? media.Downloads.Packages().Count : 0;
             if (videos > 0)
@@ -138,7 +139,7 @@ namespace Silverdash360.Modules
                 entries.Add(new Entry
                 {
                     Title = source.Name,
-                    Detail = videos + (videos == 1 ? " video" : " videos") + " from Xbox Live",
+                    Detail = Strings.Count("Media.Downloads.Detail", videos),
                     Run = () => Context.OpenMedia(source, null),
                 });
             }
@@ -148,11 +149,11 @@ namespace Silverdash360.Modules
                 entries.Add(new Entry { Title = server.Name, Detail = server.Description, Run = () => Context.OpenMedia(source, null) });
             }
             entries.Add(media.IsSearching
-                ? new Entry { Title = "Looking for media servers...", Detail = "Windows Media Player, Plex, Kodi and other DLNA servers" }
+                ? new Entry { Title = Strings.Get("Media.Searching"), Detail = Strings.Get("Media.Searching.Detail") }
                 : new Entry
                 {
-                    Title = "Look for media servers",
-                    Detail = media.Servers.Count == 0 ? "None found on the network" : media.Servers.Count + " found",
+                    Title = Strings.Get("Media.Search"),
+                    Detail = media.Servers.Count == 0 ? Strings.Get("Media.Search.NoneFound") : Strings.Count("Media.Search.Found", media.Servers.Count),
                     Run = media.Search,
                 });
             int selected = Math.Max(0, list.SelectedIndex);
@@ -164,16 +165,16 @@ namespace Silverdash360.Modules
         {
             switch (kind)
             {
-                case DiscKind.Video: return "DVD movie";
-                case DiscKind.Game: return "Xbox 360 game";
-                case DiscKind.OriginalXboxGame: return "Xbox game";
+                case DiscKind.Video: return Strings.Get("Media.Disc.Video");
+                case DiscKind.Game: return Strings.Get("Media.Disc.Game");
+                case DiscKind.OriginalXboxGame: return Strings.Get("Media.Disc.OriginalXbox");
                 default: return null;
             }
         }
 
         private void PlayDisc()
         {
-            Context.ShowStatus("Starting the disc...");
+            Context.ShowStatus(Strings.Get("Context.StartingDisc"));
             string error = Context.Media.PlayDisc();
             if (error != null)
             {

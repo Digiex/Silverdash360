@@ -23,11 +23,11 @@ namespace Silverdash360.Services
         {
             if (item.IsPartial)
             {
-                return "This content isn't completely downloaded.";
+                return Strings.Get("System.Launch.Partial");
             }
             if (item.IsCorrupt)
             {
-                return "This content is damaged.";
+                return Strings.Get("System.Launch.Corrupt");
             }
             Log.Write("Launching {0}", item);
             using (NativeBuffer record = new NativeBuffer(item.Record))
@@ -35,7 +35,7 @@ namespace Silverdash360.Services
                 string executable = item.Type == ContentType.XboxOriginalGame ? OriginalXboxExecutable : DefaultExecutable;
                 uint result = Xam.XamContentLaunchImageInternalEx(record.Address, executable, 0);
                 Log.Write("Launch returned {0}", result);
-                return result == Xam.ErrorSuccess ? null : "Couldn't start it (error " + result + ").";
+                return result == Xam.ErrorSuccess ? null : Strings.Format("System.Launch.Error", result);
             }
         }
 
@@ -48,11 +48,11 @@ namespace Silverdash360.Services
             if (executable == Library.XboxDashboard)
             {
                 ExitToDashboard();
-                return "Couldn't start the Xbox Dashboard.";
+                return Strings.Get("System.Launch.Dashboard");
             }
             Log.Write("Launching {0}", executable.DevicePath);
             Xam.XamLoaderLaunchTitleEx(executable.DevicePath, executable.DeviceFolder, null, 0);
-            return "Couldn't start " + executable.Name + ".";
+            return Strings.Format("System.Launch.Failed", executable.Name);
         }
 
         /// <summary>Starts Silverdash360 again from its folder, as a new run; returns only when it can't.</summary>
@@ -144,15 +144,24 @@ namespace Silverdash360.Services
             {
                 return "";
             }
-            string[] units = { "B", "KB", "MB", "GB", "TB" };
+            const int units = 5;
             double value = bytes;
             int unit = 0;
-            while (value >= 1024 && unit < units.Length - 1)
+            while (value >= 1024 && unit < units - 1)
             {
                 value /= 1024;
                 unit++;
             }
-            return value.ToString(unit == 0 || value >= 100 ? "0" : "0.0") + " " + units[unit];
+            // Each unit's string is a format, such as "{0} GB", given the number as written.
+            string number = value.ToString(unit == 0 || value >= 100 ? "0" : "0.0");
+            switch (unit)
+            {
+                case 0: return Strings.Format("System.Size.Bytes", number);
+                case 1: return Strings.Format("System.Size.KB", number);
+                case 2: return Strings.Format("System.Size.MB", number);
+                case 3: return Strings.Format("System.Size.GB", number);
+                default: return Strings.Format("System.Size.TB", number);
+            }
         }
     }
 }

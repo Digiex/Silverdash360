@@ -80,10 +80,10 @@ namespace Silverdash360.Services
             string serial = Serial();
             List<KeyValuePair<string, string>> lines = new List<KeyValuePair<string, string>>
             {
-                Line("Console Serial Number", serial),
-                Line("Console ID", Safe(ConsoleId)),
-                Line("Xbox 360™ video game and entertainment system", ""),
-                Line("© 2015 Microsoft Corporation. All rights reserved.", ""),
+                Line(Strings.Get("SystemInfo.SerialNumber"), serial),
+                Line(Strings.Get("SystemInfo.ConsoleId"), Safe(ConsoleId)),
+                Line(Strings.Get("SystemInfo.Product"), ""),
+                Line(Strings.Get("SystemInfo.Copyright"), ""),
                 Line("D", Safe(() => DashboardVersion() + " - K:" + KernelVersion(0x158) + " (BK:" + KernelVersion(0x157) + ")")),
             };
             // E and P, the package manager's manifest versions, are left out:
@@ -99,7 +99,7 @@ namespace Silverdash360.Services
         /// <summary>The Xbox Dashboard's text beside System Info: the dashboard's version.</summary>
         public static string Summary()
         {
-            return "Dashboard: " + Safe(DashboardVersion);
+            return Strings.Format("SystemInfo.Summary", Safe(DashboardVersion));
         }
 
         private static KeyValuePair<string, string> Line(string title, string value)
@@ -264,9 +264,15 @@ namespace Silverdash360.Services
             return sequence;
         }
 
-        public const string ResetTitle = "Reset System Settings";
-        public const string ResetQuestion = "Resetting your system settings will return all console settings to factory defaults. " +
-                                            "Do you want to reset to factory defaults?";
+        public static string ResetTitle
+        {
+            get { return Strings.Get("SystemInfo.ResetTitle"); }
+        }
+
+        public static string ResetQuestion
+        {
+            get { return Strings.Get("SystemInfo.ResetQuestion"); }
+        }
 
         /// <summary>
         /// The console's settings back to the factory's, as the Xbox Dashboard

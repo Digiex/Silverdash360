@@ -36,8 +36,8 @@ namespace Silverdash360.Services.Media
         }
 
         public string Key { get { return "downloads"; } }
-        public string Name { get { return "Downloaded videos"; } }
-        public string Description { get { return "Movies, TV and videos from Xbox Live"; } }
+        public string Name { get { return Strings.Get("MediaSource.Downloads.Name"); } }
+        public string Description { get { return Strings.Get("MediaSource.Downloads.Description"); } }
 
         /// <summary>The video packages, read from the library.</summary>
         public List<ContentItem> Packages()
@@ -75,7 +75,7 @@ namespace Silverdash360.Services.Media
             ContentItem package = Packages().FirstOrDefault(c => LibraryCache.KeyOf(c) == entry.Id);
             if (package == null)
             {
-                throw new InvalidOperationException(entry.Name + " isn't on the console any more.");
+                throw new InvalidOperationException(Strings.Format("MediaSource.Downloads.Gone", entry.Name));
             }
             lock (mountLock)
             {
@@ -91,7 +91,7 @@ namespace Silverdash360.Services.Media
                         uint result = Xam.XamContentCreateInternal(MountName, record.Address, OpenExisting, 0, 0, 0, 0, 0);
                         if (result != Xam.ErrorSuccess)
                         {
-                            throw new InvalidOperationException("The video's package didn't open: " + result);
+                            throw new InvalidOperationException(Strings.Format("MediaSource.Downloads.NotOpened", result));
                         }
                     }
                     mounted = entry.Id;
@@ -100,7 +100,7 @@ namespace Silverdash360.Services.Media
                 if (video == null)
                 {
                     Log.Write("No video in {0}", package);
-                    throw new InvalidOperationException("No video the console plays in " + entry.Name + ".");
+                    throw new InvalidOperationException(Strings.Format("MediaSource.Downloads.NoVideo", entry.Name));
                 }
                 return server.UrlFor(video);
             }

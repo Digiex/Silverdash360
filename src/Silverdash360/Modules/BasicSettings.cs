@@ -38,10 +38,18 @@ namespace Silverdash360.Modules
             {
                 new BasicSetting
                 {
-                    Title = "Start the FTP server with Silverdash",
-                    Description = "Shares the console's drives over FTP whenever Silverdash runs",
+                    Title = Strings.Get("Settings.Language"),
+                    Description = Strings.Get("Settings.Language.Description"),
+                    Since = 2,
+                    Value = LanguageValue,
+                    Change = done => context.OpenLanguage(),
+                },
+                new BasicSetting
+                {
+                    Title = Strings.Get("Settings.FtpAutoStart"),
+                    Description = Strings.Get("Settings.FtpAutoStart.Description"),
                     Since = 1,
-                    Value = () => ftp.AutoStart ? "On" : "Off",
+                    Value = () => Strings.Get(ftp.AutoStart ? "Settings.On" : "Settings.Off"),
                     Change = done =>
                     {
                         ftp.AutoStart = !ftp.AutoStart;
@@ -54,25 +62,32 @@ namespace Silverdash360.Modules
                 },
                 new BasicSetting
                 {
-                    Title = "FTP user name",
-                    Description = "The user name FTP clients log in with",
+                    Title = Strings.Get("Settings.FtpUserName"),
+                    Description = Strings.Get("Settings.FtpUserName.Description"),
                     Since = 1,
                     Value = () => ftp.UserName,
                     Shown = () => ftp.AutoStart,
-                    Change = done => Ask(context, "FTP user name", "The user name FTP clients log in with.", ftp.UserName,
+                    Change = done => Ask(context, Strings.Get("Settings.FtpUserName"), Strings.Get("Settings.FtpUserName.Keyboard"), ftp.UserName,
                                          value => { ftp.SetUserName(value); done(); }),
                 },
                 new BasicSetting
                 {
-                    Title = "FTP password",
-                    Description = "The password FTP clients log in with",
+                    Title = Strings.Get("Settings.FtpPassword"),
+                    Description = Strings.Get("Settings.FtpPassword.Description"),
                     Since = 1,
                     Value = () => ftp.Password,
                     Shown = () => ftp.AutoStart,
-                    Change = done => Ask(context, "FTP password", "The password FTP clients log in with.", ftp.Password,
+                    Change = done => Ask(context, Strings.Get("Settings.FtpPassword"), Strings.Get("Settings.FtpPassword.Keyboard"), ftp.Password,
                                          value => { ftp.SetPassword(value); done(); }),
                 },
             };
+        }
+
+        // The language shown, and whether it follows the console's.
+        private static string LanguageValue()
+        {
+            string name = Languages.NameOf(Strings.Language);
+            return Languages.Picked == null ? Strings.Format("Language.ConsoleValue", name) : name;
         }
 
         /// <summary>The welcome version: the newest setting's.</summary>
@@ -116,7 +131,7 @@ namespace Silverdash360.Modules
             }
             catch (Exception e)
             {
-                context.ShowStatus("The FTP server didn't start: " + e.Message);
+                context.ShowStatus(Strings.Format("Settings.FtpDidntStart", e.Message));
             }
         }
 
@@ -148,7 +163,7 @@ namespace Silverdash360.Modules
             catch (Exception e)
             {
                 Log.Write("The keyboard didn't open: {0}", e.Message);
-                context.ShowStatus("The keyboard didn't open: " + e.Message);
+                context.ShowStatus(Strings.Format("Settings.KeyboardDidntOpen", e.Message));
             }
         }
     }

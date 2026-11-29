@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Silverdash360.Core;
 using Silverdash360.Model;
 
 namespace Silverdash360.Controls
@@ -27,11 +28,11 @@ namespace Silverdash360.Controls
         {
             if (title.IsDisc)
             {
-                return new Style { Label = "DISC", Top = Rgb(0xD8, 0xDE, 0xE4), Bottom = Rgb(0x7C, 0x88, 0x94) };
+                return new Style { Label = Strings.Get("Controls.Cover.Disc"), Top = Rgb(0xD8, 0xDE, 0xE4), Bottom = Rgb(0x7C, 0x88, 0x94) };
             }
             if (title.Kind == TitleKind.App)
             {
-                return new Style { Label = "APP", Top = Rgb(0x5C, 0xB8, 0xF7), Bottom = Rgb(0x1E, 0x78, 0xC2) };
+                return new Style { Label = Strings.Get("Controls.Cover.App"), Top = Rgb(0x5C, 0xB8, 0xF7), Bottom = Rgb(0x1E, 0x78, 0xC2) };
             }
             ContentItem launch = title.LaunchItem;
             uint type = launch != null ? launch.Type : 0;
@@ -40,12 +41,12 @@ namespace Silverdash360.Controls
                 case ContentType.XboxOriginalGame:
                     return new Style { Label = "XBOX", Top = Rgb(0x6C, 0xC2, 0x2E), Bottom = Rgb(0x2F, 0x7A, 0x12) };
                 case ContentType.ArcadeTitle:
-                    return new Style { Label = "ARCADE", Top = Rgb(0xF5, 0x9E, 0x3B), Bottom = Rgb(0xC2, 0x5E, 0x0A) };
+                    return new Style { Label = Strings.Get("Controls.Cover.Arcade"), Top = Rgb(0xF5, 0x9E, 0x3B), Bottom = Rgb(0xC2, 0x5E, 0x0A) };
                 case ContentType.Xna:
                 case ContentType.CommunityGame:
-                    return new Style { Label = "INDIE", Top = Rgb(0xA0, 0x7C, 0xE0), Bottom = Rgb(0x5E, 0x3E, 0xA8) };
+                    return new Style { Label = Strings.Get("Controls.Cover.Indie"), Top = Rgb(0xA0, 0x7C, 0xE0), Bottom = Rgb(0x5E, 0x3E, 0xA8) };
                 case ContentType.GameDemo:
-                    return new Style { Label = "DEMO", Top = Rgb(0x9A, 0xA8, 0xB6), Bottom = Rgb(0x56, 0x63, 0x70) };
+                    return new Style { Label = Strings.Get("Controls.Cover.Demo"), Top = Rgb(0x9A, 0xA8, 0xB6), Bottom = Rgb(0x56, 0x63, 0x70) };
             }
             if (launch == null && title.Executable != null && title.Executable.IsOriginalXbox)
             {
@@ -53,7 +54,7 @@ namespace Silverdash360.Controls
             }
             if (launch == null && title.Executables.Count > 0)
             {
-                return new Style { Label = "HOMEBREW", Top = Rgb(0x8A, 0x8A, 0x8A), Bottom = Rgb(0x4A, 0x4A, 0x4A) };
+                return new Style { Label = Strings.Get("Controls.Cover.Homebrew"), Top = Rgb(0x8A, 0x8A, 0x8A), Bottom = Rgb(0x4A, 0x4A, 0x4A) };
             }
             return new Style { Label = "XBOX 360", Top = Rgb(0x9B, 0xD1, 0x4B), Bottom = Rgb(0x4E, 0x8F, 0x16) };
         }

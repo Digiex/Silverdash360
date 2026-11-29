@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Silverdash360.Core;
 
 namespace Silverdash360.Model
 {
@@ -37,42 +37,41 @@ namespace Silverdash360.Model
         /// <summary>Every type, for enumerating all content.</summary>
         public const uint Any = 0xFFFFFFFF;
 
-        private static readonly Dictionary<uint, string> Names = new Dictionary<uint, string>
-        {
-            { SavedGame, "Saved game" },
-            { MarketplaceContent, "Add-on" },
-            { Publisher, "Publisher content" },
-            { InstalledGame, "Installed game" },
-            { XboxOriginalGame, "Original Xbox game" },
-            { GameOnDemand, "Games on Demand" },
-            { AvatarItem, "Avatar item" },
-            { Profile, "Profile" },
-            { GamerPicture, "Gamer picture" },
-            { Theme, "Theme" },
-            { StorageDownload, "Download" },
-            { XboxSavedGame, "Original Xbox save" },
-            { XboxDownload, "Original Xbox download" },
-            { GameDemo, "Demo" },
-            { Video, "Video" },
-            { GameTitle, "Game" },
-            { Installer, "Title update" },
-            { GameTrailer, "Trailer" },
-            { ArcadeTitle, "Arcade game" },
-            { Xna, "XNA game" },
-            { LicenseStore, "License" },
-            { Movie, "Movie" },
-            { Tv, "TV episode" },
-            { MusicVideo, "Music video" },
-            { GameVideo, "Game video" },
-            { PodcastVideo, "Podcast" },
-            { ViralVideo, "Video" },
-            { CommunityGame, "Indie game" },
-        };
-
+        /// <summary>The type's name, in the language shown.</summary>
         public static string NameOf(uint type)
         {
-            string name;
-            return Names.TryGetValue(type, out name) ? name : "Content " + type.ToString("X8");
+            switch (type)
+            {
+                case SavedGame: return Strings.Get("Content.Type.SavedGame");
+                case MarketplaceContent: return Strings.Get("Content.Type.MarketplaceContent");
+                case Publisher: return Strings.Get("Content.Type.Publisher");
+                case InstalledGame: return Strings.Get("Content.Type.InstalledGame");
+                case XboxOriginalGame: return Strings.Get("Content.Type.XboxOriginalGame");
+                case GameOnDemand: return Strings.Get("Content.Type.GameOnDemand");
+                case AvatarItem: return Strings.Get("Content.Type.AvatarItem");
+                case Profile: return Strings.Get("Content.Type.Profile");
+                case GamerPicture: return Strings.Get("Content.Type.GamerPicture");
+                case Theme: return Strings.Get("Content.Type.Theme");
+                case StorageDownload: return Strings.Get("Content.Type.StorageDownload");
+                case XboxSavedGame: return Strings.Get("Content.Type.XboxSavedGame");
+                case XboxDownload: return Strings.Get("Content.Type.XboxDownload");
+                case GameDemo: return Strings.Get("Content.Type.GameDemo");
+                case Video: return Strings.Get("Content.Type.Video");
+                case GameTitle: return Strings.Get("Content.Type.GameTitle");
+                case Installer: return Strings.Get("Content.Type.Installer");
+                case GameTrailer: return Strings.Get("Content.Type.GameTrailer");
+                case ArcadeTitle: return Strings.Get("Content.Type.ArcadeTitle");
+                case Xna: return Strings.Get("Content.Type.Xna");
+                case LicenseStore: return Strings.Get("Content.Type.LicenseStore");
+                case Movie: return Strings.Get("Content.Type.Movie");
+                case Tv: return Strings.Get("Content.Type.Tv");
+                case MusicVideo: return Strings.Get("Content.Type.MusicVideo");
+                case GameVideo: return Strings.Get("Content.Type.GameVideo");
+                case PodcastVideo: return Strings.Get("Content.Type.PodcastVideo");
+                case ViralVideo: return Strings.Get("Content.Type.ViralVideo");
+                case CommunityGame: return Strings.Get("Content.Type.CommunityGame");
+                default: return Strings.Format("Content.Type.Unknown", type.ToString("X8"));
+            }
         }
 
         /// <summary>

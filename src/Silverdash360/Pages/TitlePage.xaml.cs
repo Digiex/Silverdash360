@@ -32,6 +32,8 @@ namespace Silverdash360.Pages
 
         private sealed class Tab
         {
+            // What the code knows it by: the header is translated.
+            public string Id;
             public string Header;
             public Func<List<object>> Items;
             public Func<object, RowData> Row;
@@ -112,8 +114,8 @@ namespace Silverdash360.Pages
             if (details != null && details.Genre.Length > 0) info.Add(details.Genre);
             if (details != null && details.ReleaseDate.Length >= 4) info.Add(details.ReleaseDate.Substring(0, 4));
             info.Add(title.Source);
-            if (launch != null && launch.Metadata != null) info.Add("version " + launch.Metadata.VersionText);
-            info.Add("title " + title.TitleIdText);
+            if (launch != null && launch.Metadata != null) info.Add(Strings.Format("Title.Info.Version", launch.Metadata.VersionText));
+            info.Add(Strings.Format("Title.Info.TitleId", title.TitleIdText));
             InfoText.Text = string.Join("  ·  ", info.ToArray());
             // The Marketplace's description is the store's, usually the
             // fuller one.
@@ -133,7 +135,7 @@ namespace Silverdash360.Pages
             string key;
             if (!NavigationContext.QueryString.TryGetValue("key", out key))
             {
-                NameText.Text = "Title not found";
+                NameText.Text = Strings.Get("Title.NotFound");
                 return;
             }
             waitingFor = Uri.UnescapeDataString(key);
@@ -159,12 +161,12 @@ namespace Silverdash360.Pages
             {
                 if (Context.Library.IsComplete)
                 {
-                    NameText.Text = "Title not found";
+                    NameText.Text = Strings.Get("Title.NotFound");
                 }
                 else
                 {
                     Context.Library.Changed += OnLibraryChanged;
-                    NameText.Text = "Loading...";
+                    NameText.Text = Strings.Get("Title.Loading");
                 }
                 return;
             }
@@ -180,7 +182,7 @@ namespace Silverdash360.Pages
                 {
                     title = updated;
                     contentItems = null;
-                    if (tabs.Count > tab && tabs[tab].Header == "content")
+                    if (tabs.Count > tab && tabs[tab].Id == "content")
                     {
                         ShowTab(tab);
                     }
@@ -251,12 +253,12 @@ namespace Silverdash360.Pages
             {
                 if (HasAchievements)
                 {
-                    stats.Add(string.Format("{0} / {1} G", title.Played.GamerscoreEarned, title.Played.GamerscoreTotal));
-                    stats.Add(string.Format("{0} of {1} achievements", title.Played.AchievementsUnlocked, title.Played.AchievementsTotal));
+                    stats.Add(Strings.Format("Title.Gamerscore", title.Played.GamerscoreEarned, title.Played.GamerscoreTotal));
+                    stats.Add(Strings.Count("Title.Achievements", title.Played.AchievementsTotal, title.Played.AchievementsUnlocked));
                 }
-                if (title.LastPlayed.HasValue) stats.Add("last played " + title.LastPlayed.Value.ToString("d"));
+                if (title.LastPlayed.HasValue) stats.Add(Strings.Format("Title.LastPlayed", Strings.Date(title.LastPlayed.Value)));
             }
-            if (title.TotalSize > 0) stats.Add(SystemService.FormatSize(title.TotalSize) + " on this console");
+            if (title.TotalSize > 0) stats.Add(Strings.Format("Title.SizeOnConsole", SystemService.FormatSize(title.TotalSize)));
             StatsText.Text = string.Join("  ·  ", stats.ToArray());
 
             List<ActionEntry> actions = new List<ActionEntry>();
@@ -264,17 +266,17 @@ namespace Silverdash360.Pages
             TitleEntry inDrive = Context.Discs.AsTitle(Context.Library);
             if (inDrive != null && inDrive.TitleId != 0 && inDrive.TitleId == title.TitleId)
             {
-                actions.Add(new ActionEntry { Text = "Play from disc", Run = () => Context.OpenDisc(inDrive) });
+                actions.Add(new ActionEntry { Text = Strings.Get("Title.Action.PlayFromDisc"), Run = () => Context.OpenDisc(inDrive) });
             }
             if (title.IsInstalled)
             {
-                actions.Add(new ActionEntry { Text = "Play", Run = () => Context.Launch(title) });
+                actions.Add(new ActionEntry { Text = Strings.Get("Title.Action.Play"), Run = () => Context.Launch(title) });
                 foreach (ContentItem disc in title.OtherDiscs)
                 {
                     ContentItem start = disc;
                     actions.Add(new ActionEntry
                     {
-                        Text = "Play disc " + disc.Metadata.DiscNumber,
+                        Text = Strings.Format("Title.Action.PlayDisc", disc.Metadata.DiscNumber),
                         Run = () => Context.ShowStatus(Context.System.Launch(start) ?? ""),
                     });
                 }
@@ -283,7 +285,7 @@ namespace Silverdash360.Pages
                     ContentItem start = version;
                     actions.Add(new ActionEntry
                     {
-                        Text = "Play version " + version.Metadata.VersionText,
+                        Text = Strings.Format("Title.Action.PlayVersion", version.Metadata.VersionText),
                         Run = () => Context.ShowStatus(Context.System.Launch(start) ?? ""),
                     });
                 }
@@ -292,20 +294,20 @@ namespace Silverdash360.Pages
             {
                 actions.Add(new ActionEntry
                 {
-                    Text = "Achievements",
+                    Text = Strings.Get("Title.Action.Achievements"),
                     Run = () => { ShowTab(IndexOfTab("achievements")); Details.Focus(); },
                 });
             }
             actions.Add(new ActionEntry
             {
-                Text = "Stored content",
+                Text = Strings.Get("Title.Action.StoredContent"),
                 Run = () => { ShowTab(IndexOfTab("content")); Details.Focus(); },
             });
-            actions.Add(new ActionEntry { Text = "Rename", Run = Rename });
+            actions.Add(new ActionEntry { Text = Strings.Get("Title.Action.Rename"), Run = Rename });
             renamed = TitleNames.Of(title.Key) != null;
             if (renamed)
             {
-                actions.Add(new ActionEntry { Text = "Use its own name", Run = () => SetName(null) });
+                actions.Add(new ActionEntry { Text = Strings.Get("Title.Action.UseOwnName"), Run = () => SetName(null) });
             }
             Actions.Items = actions.Cast<object>().ToList();
 
@@ -317,7 +319,7 @@ namespace Silverdash360.Pages
 
         private void Rename()
         {
-            BasicSettings.Ask(Context, "Rename", "The name the library shows for this title.", title.Name, SetName);
+            BasicSettings.Ask(Context, Strings.Get("Title.Rename.Title"), Strings.Get("Title.Rename.Description"), title.Name, SetName);
         }
 
         // Keeps the name, or with null takes it away, and reads the library
@@ -330,7 +332,7 @@ namespace Silverdash360.Pages
             {
                 if (error != null)
                 {
-                    Context.ShowStatus("Couldn't rename it: " + error.Message);
+                    Context.ShowStatus(Strings.Format("Title.RenameFailed", error.Message));
                     return;
                 }
                 if (name != null)
@@ -362,16 +364,18 @@ namespace Silverdash360.Pages
                 List<Achievement> achievements = null;
                 tabs.Add(new Tab
                 {
-                    Header = "achievements",
-                    Empty = "Reading achievements...",
+                    Id = "achievements",
+                    Header = Strings.Get("Title.Tab.Achievements"),
+                    Empty = Strings.Get("Title.Tab.Achievements.Reading"),
                     Items = () => achievements != null ? achievements.Cast<object>().ToList() : LoadAchievements(a => achievements = a),
                     Row = o => AchievementRow((Achievement)o),
                 });
             }
             tabs.Add(new Tab
             {
-                Header = "content",
-                Empty = "Nothing is stored for this title.",
+                Id = "content",
+                Header = Strings.Get("Title.Tab.Content"),
+                Empty = Strings.Get("Title.Tab.Content.Empty"),
                 Items = () => contentItems ?? SortContent(),
                 Row = o => o is ExecutableItem ? ExecutableRow((ExecutableItem)o) : ContentRow((ContentItem)o),
             });
@@ -386,11 +390,11 @@ namespace Silverdash360.Pages
             ShowTab(Math.Min(lastTab, tabs.Count - 1));
         }
 
-        private int IndexOfTab(string header)
+        private int IndexOfTab(string id)
         {
             for (int i = 0; i < tabs.Count; i++)
             {
-                if (tabs[i].Header == header)
+                if (tabs[i].Id == id)
                 {
                     return i;
                 }
@@ -431,16 +435,16 @@ namespace Silverdash360.Pages
                         return;
                     }
                     contentItems = rows ?? new List<object>();
-                    if (tabs.Count > tab && tabs[tab].Header == "content")
+                    if (tabs.Count > tab && tabs[tab].Id == "content")
                     {
                         Details.EmptyText = tabs[tab].Empty;
                         ShowTab(tab);
                     }
                 });
             }
-            if (tabs.Count > tab && tabs[tab].Header == "content")
+            if (tabs.Count > tab && tabs[tab].Id == "content")
             {
-                Details.EmptyText = "Reading...";
+                Details.EmptyText = Strings.Get("Title.Tab.Content.Reading");
             }
             return new List<object>();
         }
@@ -471,7 +475,7 @@ namespace Silverdash360.Pages
             Details.EmptyText = t.Empty;
             Details.TileTemplate = new RowTemplate(t.Row);
             Details.Items = t.Items();
-            Log.Write("Title page: the {0} tab in {1} ms", t.Header, Environment.TickCount - started);
+            Log.Write("Title page: the {0} tab in {1} ms", t.Id, Environment.TickCount - started);
         }
 
         // Reads them in the background and shows them when the tab is still open.
@@ -482,9 +486,9 @@ namespace Silverdash360.Pages
             Core.Background.Run(() => Context.Profiles.Achievements(gamer, titleId), delegate(List<Achievement> result, Exception error)
             {
                 keep(result ?? new List<Achievement>());
-                if (tabs[tab].Header == "achievements")
+                if (tabs[tab].Id == "achievements")
                 {
-                    Details.EmptyText = "This title has no achievements.";
+                    Details.EmptyText = Strings.Get("Title.Tab.Achievements.None");
                     ShowTab(tab);
                 }
             });
@@ -494,12 +498,12 @@ namespace Silverdash360.Pages
         private RowData AchievementRow(Achievement a)
         {
             bool unlocked = a.IsUnlocked;
-            string text = unlocked ? a.Description : (a.IsSecret ? "Keep playing to unlock it." : a.Unachieved.Length > 0 ? a.Unachieved : a.Description);
+            string text = unlocked ? a.Description : (a.IsSecret ? Strings.Get("Title.Achievement.SecretHint") : a.Unachieved.Length > 0 ? a.Unachieved : a.Description);
             return new RowData
             {
-                Title = unlocked || !a.IsSecret ? a.Label : "Secret achievement",
-                Subtitle = unlocked && a.Unlocked.HasValue ? text + "  ·  unlocked " + a.Unlocked.Value.ToString("d") : text,
-                Detail = a.Gamerscore + " G",
+                Title = unlocked || !a.IsSecret ? a.Label : Strings.Get("Title.Achievement.Secret"),
+                Subtitle = unlocked && a.Unlocked.HasValue ? Strings.Format("Title.Achievement.Unlocked", text, Strings.Date(a.Unlocked.Value)) : text,
+                Detail = Strings.Format("Title.Achievement.Gamerscore", a.Gamerscore),
                 ArtSeed = a.Id + title.TitleId,
                 Art = unlocked ? (Action<Action<ImageSource>>)(done => Context.Images.AchievementArt(title.TitleId, a, Context.UserIndex, done)) : null,
                 Locked = !unlocked,
@@ -512,7 +516,7 @@ namespace Silverdash360.Pages
             return new RowData
             {
                 Title = item.Name,
-                Subtitle = "Executable  ·  " + item.Path.TrimStart('/').Replace('/', '\\'),
+                Subtitle = Strings.Format("Title.Row.Executable", item.Path.TrimStart('/').Replace('/', '\\')),
                 Detail = SystemService.FormatSize(item.Size),
                 ArtSeed = item.TitleId ^ (uint)item.Path.Length,
             };
@@ -524,7 +528,7 @@ namespace Silverdash360.Pages
             return new RowData
             {
                 Title = name,
-                Subtitle = item.TypeName + (item.IsPartial ? "  ·  partly downloaded" : "") + (item.IsCorrupt ? "  ·  damaged" : ""),
+                Subtitle = item.TypeName + (item.IsPartial ? "  ·  " + Strings.Get("Title.Row.PartlyDownloaded") : "") + (item.IsCorrupt ? "  ·  " + Strings.Get("Title.Row.Damaged") : ""),
                 Detail = SystemService.FormatSize(item.BestSize),
                 ArtSeed = item.Type ^ title.TitleId,
                 Art = done => Context.Images.ContentArt(item, done),

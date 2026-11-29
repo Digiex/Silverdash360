@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Silverdash360.Core;
 using Silverdash360.Services.Files;
 
 namespace Silverdash360.Services.Media
@@ -31,16 +32,16 @@ namespace Silverdash360.Services.Media
         {
             switch (drive)
             {
-                case "Hdd1": return "Hard drive";
-                case "Dvd": return "Disc";
+                case "Hdd1": return Strings.Get("MediaSource.Drive.HardDrive");
+                case "Dvd": return Strings.Get("MediaSource.Drive.Disc");
                 default:
                     // Usb0 is the first USB drive: USB storage 1.
                     int number;
                     if (drive.StartsWith("Usb") && int.TryParse(drive.Substring(3), out number))
                     {
-                        return "USB storage " + (number + 1);
+                        return Strings.Format("MediaSource.Drive.Usb", number + 1);
                     }
-                    return drive.StartsWith("Mu") ? "Memory unit" : drive;
+                    return drive.StartsWith("Mu") ? Strings.Get("MediaSource.Drive.MemoryUnit") : drive;
             }
         }
 

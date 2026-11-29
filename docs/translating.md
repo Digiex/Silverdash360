@@ -1,0 +1,95 @@
+# Translating
+
+Silverdash360 can be shown in any language there's a translation for. It keeps its text as the console's own apps do (Viaplay's, for one): English is built into `Silverdash360.dll`, and each translation is a `Strings.<language>.resources` file beside `default.xex`. A string a translation doesn't have yet is shown in English.
+
+## Which language is shown
+
+**Language** in settings, and on the welcome screen, picks it. **Same as the console**, the default, picks it as the console's own apps do:
+
+1. The language of the console's locale, for the ones the console has no menus in: Swedish, Norwegian, Danish or Finnish when the console is set to Sweden, Norway, Denmark or Finland, whatever its language.
+2. The console's language with its country, such as `pt-br` for Portuguese in Brazil, then the language alone (`pt`).
+3. English, when there's no translation for any of them.
+
+Picking another language starts Silverdash360 again in it. The language picked is kept with the other settings; a translation that's no longer there falls back to the console's.
+
+The controls that come with the Silverlight platform, such as the video player's bar and the search keyboard, follow the same language, from the runtime's `Microsoft.Xbox.Strings.<culture>.resources`. The runtime has them in 18 languages: Danish, Dutch, English, Finnish, French (France and Canada), German, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Russian, Spanish (Spain and Mexico), Swedish and Chinese (Hong Kong). See [The platform's strings](#the-platforms-strings) for others.
+
+## Making a translation
+
+The strings are in [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings). `Strings.resx` is English. A translation is a copy of it named for its language:
+
+1. Copy `Strings.resx` to `Strings.<code>.resx`, such as `Strings.fi.resx`. The code is the language's, in lower case: `fi`, `de`, `pt-br`. Silverdash360 looks for these:
+
+    `ar` `bg` `ca` `cs` `da` `de` `el` `en-gb` `es` `es-mx` `et` `fi` `fr` `fr-ca` `he` `hr` `hu` `id` `is` `it` `ja` `ko` `lt` `lv` `nb` `nl` `pl` `pt` `pt-br` `pt-pt` `ro` `ru` `sk` `sl` `sr` `sv` `th` `tr` `uk` `vi` `zh-hans` `zh-hant` `zh`
+
+    Another needs adding to `Known` in `src/Silverdash360/Core/Languages.cs`.
+
+2. Translate each `<value>`, and leave the `name`s as they are. Each string's `<comment>` says where it shows, when that isn't plain. Strings you leave out are shown in English, so a translation can be done a part at a time.
+3. `Language.Name` is the language's name for itself, as the language list shows it: `Suomi`, `Deutsch`.
+
+What to keep as it is:
+
+- `{0}`, `{1}` and so on, the values put in: a name, a size, a count. They can move within the sentence.
+- In the button legends at the bottom of a page (`A select   B back`), the buttons' names: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` and `BACK`. Each item starts with its buttons, and three spaces part the items: `A valitse   B takaisin`.
+- `Format.Date` and `Format.DateTime` are how a date is written, in .NET's custom format: `dd.MM.yyyy` and `dd.MM.yyyy HH:mm` for Finnish. Leave the letters for the parts (`dd`, `MM`, `yyyy`, `HH`, `mm`) and change the order and what's between them.
+
+A string for a count has a key for each form the count takes: `.One` and `.Other` in English (`{0} title`, `{0} titles`). A language can have others:
+
+| Language | Forms |
+|---|---|
+| Most, such as German, Finnish, Swedish, Spanish | `.One` (1), `.Other` |
+| French, Brazilian Portuguese | `.One` (0 and 1), `.Other` |
+| Japanese, Korean, Chinese, Turkish | `.Other` only |
+| Polish | `.One` (1), `.Few` (2 to 4, 22 to 24...), `.Many` (the rest) |
+| Russian, Ukrainian | `.One` (1, 21, 31...), `.Few` (2 to 4, 22 to 24...), `.Many` (the rest) |
+| Czech, Slovak | `.One` (1), `.Few` (2 to 4), `.Other` |
+
+Add the forms your language needs, such as `Shelf.Titles.Few`; one it doesn't have uses `.Other`.
+
+## Trying it
+
+Without building, `tools/strings.py` makes the file Silverdash360 reads:
+
+```
+python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
+```
+
+Copy the `Strings.fi.resources` it writes into Silverdash360's folder on the console, beside `default.xex` (over FTP, for one), start Silverdash360 again and pick the language under Settings > **Language**.
+
+A build puts every translation in the package by itself (`.\tools\Build.ps1`), and releases have them, so an update brings them too.
+
+Check a translation before sending it in:
+
+```
+python tools/strings.py check
+```
+
+It says when a translation has a key English hasn't, or a string with other `{0}`s than English's, and how many strings are still in English. For developers, it also checks that every key the code uses is in `Strings.resx`, and every one there is used.
+
+Send a translation as a pull request (see [Contributing](contributing.md)), or attach it to an issue.
+
+## The platform's strings
+
+The platform's controls have their own strings, the runtime's `Microsoft.Xbox.Strings.<culture>.resources`. They're Microsoft's, from the donor app, so they aren't in the repository, but translations of them can be: put them in `src/Silverdash360/Strings/Microsoft.Xbox` as `Microsoft.Xbox.Strings.<culture>.resx`, with a language and a country, such as `cs-cz` or `pt-pt`. The build puts them in the package beside the runtime's, and one for a culture the runtime has comes before the runtime's.
+
+To start one from the runtime's English, with your runtime profile built:
+
+```
+python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
+```
+
+It writes `Microsoft.Xbox.Strings.en-us.resx` into `src/Silverdash360/Strings/Microsoft.Xbox/base`, which git ignores. Copy it out of `base`, rename it for the culture and translate it. Leave the keys ending in `Runes`, which are the letters the search keyboard offers, as letters: add your language's to them (`abcdefghijklmnopqrstuvwxyzåäö`).
+
+The controls pick the culture of the language shown with the console's country first (`pt-br` on a Brazilian console), then the language's usual one (`fi-fi`), then `en-us`.
+
+The platform's debug strings, the messages of the exceptions its controls throw, stay in English. The runtime reads them from `Microsoft.Xbox.DebugStrings.resources` alone, and doesn't let an app pick another language for them. They show only in logs. `tools/strings.py sdk` writes them into `base` too, as `Microsoft.Xbox.DebugStrings.resx`, to read.
+
+## Testing that everything is translated
+
+`tools/strings.py pseudo` writes a test language, `qps`: every string in English, in brackets, with accents. Text that shows without them on a page wasn't moved into the strings. After a Debug build:
+
+```
+python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+```
+
+writes it into the package, with the platform's controls in it too, so `.\tools\Run.ps1 -Install` and `tools\deploy.py` take it along; pick **Pseudo [qps]** under Settings > **Language**. The debug server's `lang.state` says which language is shown and how many strings it has, and `lang.pick <code>` picks one for the next start.

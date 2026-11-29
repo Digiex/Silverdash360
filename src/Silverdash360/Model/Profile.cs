@@ -1,4 +1,5 @@
 using System;
+using Silverdash360.Core;
 
 namespace Silverdash360.Model
 {
@@ -28,10 +29,10 @@ namespace Silverdash360.Model
             {
                 switch (Zone)
                 {
-                    case 1: return "Recreation";
-                    case 2: return "Pro";
-                    case 3: return "Family";
-                    case 4: return "Underground";
+                    case 1: return Strings.Get("Profile.Zone.Recreation");
+                    case 2: return Strings.Get("Profile.Zone.Pro");
+                    case 3: return Strings.Get("Profile.Zone.Family");
+                    case 4: return Strings.Get("Profile.Zone.Underground");
                     default: return "";
                 }
             }

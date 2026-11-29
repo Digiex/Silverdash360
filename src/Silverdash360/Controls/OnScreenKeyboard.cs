@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Silverdash360.Core;
 
 namespace Silverdash360.Controls
 {
@@ -90,7 +91,11 @@ namespace Silverdash360.Controls
             {
                 string key = (string)item;
                 Grid tile = NewTile(Theme.Panel);
-                TextBlock label = Theme.TextBlock(key, key.Length == 1 ? 24 : 14, Theme.Text);
+                string shown = key == Space ? Strings.Get("Controls.Keyboard.Space")
+                    : key == Delete ? Strings.Get("Controls.Keyboard.Delete")
+                    : key == Clear ? Strings.Get("Controls.Keyboard.Clear")
+                    : key;
+                TextBlock label = Theme.TextBlock(shown, key.Length == 1 ? 24 : 14, Theme.Text);
                 label.HorizontalAlignment = HorizontalAlignment.Center;
                 label.VerticalAlignment = VerticalAlignment.Center;
                 tile.Children.Add(label);

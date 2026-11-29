@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Services;
@@ -48,7 +49,7 @@ namespace Silverdash360.Pages
                     Context.OpenThemeEditor();
                     return;
                 }
-                StatusText.Text = "Loading " + choice.Title + "...";
+                StatusText.Text = Strings.Format("Theme.Loading", choice.Title);
                 Themes.Choose(choice.Setting, delegate
                 {
                     StatusText.Text = "";
@@ -66,11 +67,11 @@ namespace Silverdash360.Pages
                 if (deleting != choice.Saved)
                 {
                     deleting = choice.Saved;
-                    StatusText.Text = "Press X again to delete " + choice.Saved.Name + " for everyone.";
+                    StatusText.Text = Strings.Format("Theme.PressXToDelete", choice.Saved.Name);
                     return;
                 }
                 deleting = null;
-                StatusText.Text = "Deleting " + choice.Saved.Name + "...";
+                StatusText.Text = Strings.Format("Theme.Deleting", choice.Saved.Name);
                 Themes.DeleteSavedTheme(choice.Saved, delegate
                 {
                     StatusText.Text = "";
@@ -81,7 +82,7 @@ namespace Silverdash360.Pages
             {
                 deleting = null;
                 Choice selected = Items.SelectedItem as Choice;
-                Legend.Text = selected != null && selected.Saved != null ? "A use theme   X delete   B back" : "A use theme   B back";
+                Legend.Text = selected != null && selected.Saved != null ? Strings.Get("Theme.Legend.Delete") : Strings.Get("Theme.Legend");
             };
             Items.SelectionChanged += delegate
             {
@@ -115,25 +116,30 @@ namespace Silverdash360.Pages
                 new Choice
                 {
                     Setting = EditSetting,
-                    Title = "Edit current theme",
-                    Subtitle = "Its colours and wallpapers, mixed from other themes and your pictures",
+                    Title = Strings.Get("Theme.Edit"),
+                    Subtitle = Strings.Get("Theme.Edit.Subtitle"),
                 },
                 new Choice
                 {
                     Setting = ThemeService.FollowDashboard,
-                    Title = "Same as the Xbox Dashboard",
-                    Subtitle = "The theme the profile signed in uses there",
+                    Title = Strings.Get("Theme.Scheme.FollowDashboard"),
+                    Subtitle = Strings.Get("Theme.Scheme.FollowDashboard.Subtitle"),
                 },
-                new Choice { Setting = ThemeService.NoTheme, Title = "Silverdash", Subtitle = "No wallpaper, the usual colours" },
+                new Choice
+                {
+                    Setting = ThemeService.NoTheme,
+                    Title = Strings.Get("Theme.Scheme.Silverdash"),
+                    Subtitle = Strings.Get("Theme.Scheme.Silverdash.Subtitle"),
+                },
             };
             if (Themes.HasCustomTheme())
             {
                 choices.Add(new Choice
                 {
                     Setting = ThemeService.CustomTheme,
-                    Title = ThemeService.CustomThemeName,
-                    Subtitle = Context.Library.Gamer != null ? "The one you saved for " + Context.Library.Gamer.Gamertag
-                        : "The one saved for nobody signed in",
+                    Title = ThemeService.CustomThemeTitle,
+                    Subtitle = Context.Library.Gamer != null ? Strings.Format("Theme.Custom.SavedFor", Context.Library.Gamer.Gamertag)
+                        : Strings.Get("Theme.Custom.SavedForNobody"),
                 });
             }
             foreach (ThemeService.SavedTheme saved in Themes.SavedThemes())
@@ -142,7 +148,7 @@ namespace Silverdash360.Pages
                 {
                     Setting = saved.Setting,
                     Title = saved.Name,
-                    Subtitle = "Saved in Silverdash for everyone on this console",
+                    Subtitle = Strings.Get("Theme.Saved.Subtitle"),
                     Saved = saved,
                 });
             }
@@ -152,7 +158,7 @@ namespace Silverdash360.Pages
                 {
                     Setting = ThemeService.SettingFor(scheme),
                     Title = scheme.Name,
-                    Subtitle = "Colours of the first Xbox 360 dashboard, no wallpaper",
+                    Subtitle = Strings.Get("Theme.Scheme.Blades.Subtitle"),
                 });
             }
             foreach (int builtIn in Themes.BuiltInThemes)
@@ -161,7 +167,7 @@ namespace Silverdash360.Pages
                 {
                     Setting = ThemeService.SettingFor(builtIn),
                     Title = ThemeService.BuiltInName(builtIn),
-                    Subtitle = "Built into the Xbox Dashboard",
+                    Subtitle = Strings.Get("Theme.BuiltIn.Subtitle"),
                 });
             }
             foreach (ContentItem package in Themes.Installed())
@@ -190,7 +196,7 @@ namespace Silverdash360.Pages
             {
                 Title = choice.Title,
                 Subtitle = choice.Subtitle,
-                Detail = choice.Setting == Themes.Setting ? "in use" : "",
+                Detail = choice.Setting == Themes.Setting ? Strings.Get("Theme.InUse") : "",
                 ArtSeed = choice.Package != null ? choice.Package.TitleId : 0,
             };
             // A theme package's thumbnail is a preview of the theme.

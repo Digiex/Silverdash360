@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:xbox="clr-namespace:Microsoft.Xbox.Controls;assembly=Microsoft.Xbox"
     xmlns:local="clr-namespace:Silverdash360.Controls"
+    xmlns:core="clr-namespace:Silverdash360.Core"
     Title="Theme">
   <Grid Background="{StaticResource PageBackground}">
     <Grid Margin="64,40,64,28">
@@ -12,13 +13,13 @@
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
       <StackPanel Margin="0,0,0,18">
-        <TextBlock Text="theme" FontSize="26" Foreground="{StaticResource SubText}" />
+        <TextBlock core:Strings.Key="Theme.Heading" FontSize="26" Foreground="{StaticResource SubText}" />
         <TextBlock x:Name="CurrentText" FontSize="36" Foreground="White" Margin="0,4,0,0" />
       </StackPanel>
       <local:TileGrid x:Name="Items" Grid.Row="1" />
       <Grid Grid.Row="2" Height="34">
         <TextBlock x:Name="StatusText" FontSize="18" Foreground="{StaticResource SubText}" VerticalAlignment="Center" />
-        <local:ButtonLegend x:Name="Legend" VerticalAlignment="Center" HorizontalAlignment="Right" Text="A use theme   B back" />
+        <local:ButtonLegend x:Name="Legend" VerticalAlignment="Center" HorizontalAlignment="Right" core:Strings.Key="Theme.Legend" />
       </Grid>
     </Grid>
   </Grid>

@@ -84,6 +84,8 @@ namespace Silverdash360.Services
         public Action<ISettingHost> Run;
         /// <summary>A question asked before a choice is taken, as the Xbox Dashboard's restart questions.</summary>
         public string Confirm;
+        /// <summary>A name that's the same in every language, for a setting on trial across a start; the title when null.</summary>
+        public string Id;
 
         public SettingChoice Current()
         {
@@ -106,7 +108,7 @@ namespace Silverdash360.Services
                 return "";
             }
             SettingChoice current = Current();
-            return current == null ? "Other" : current.Label ?? current.Name;
+            return current == null ? Strings.Get("Console.Value.Other") : current.Label ?? current.Name;
         }
 
         /// <summary>For HDTV Settings: the AV pack and its screen size setting, which a trial tries timings for.</summary>
@@ -179,33 +181,51 @@ namespace Silverdash360.Services
         private const uint PackVga = 6;
         private const uint PackHdmi = 8;
 
-        public const string Display = "Display";
-        public const string Audio = "Audio";
-        public const string LanguageAndLocale = "Language and Locale";
-        public const string Clock = "Clock";
-        public const string StartupAndShutdown = "Startup and Shutdown";
-        public const string AutoPlayPage = "Auto-Play";
-        public const string AutoDownloadsPage = "Auto-Downloads";
-        public const string RemoteControl = "Remote Control";
-        public const string DateAndTime = "Date and Time";
-        public const string TvSizePage = "TV Size";
-        public const string ConsoleNamePage = "Console Name";
-        public const string SystemInfoPage = "System Info";
+        public static readonly string Display = Strings.Get("Console.Page.Display");
+        public static readonly string Audio = Strings.Get("Console.Page.Audio");
+        public static readonly string LanguageAndLocale = Strings.Get("Console.Page.LanguageAndLocale");
+        public static readonly string Clock = Strings.Get("Console.Page.Clock");
+        public static readonly string StartupAndShutdown = Strings.Get("Console.Page.StartupAndShutdown");
+        public static readonly string AutoPlayPage = Strings.Get("Console.Page.AutoPlay");
+        public static readonly string AutoDownloadsPage = Strings.Get("Console.Page.AutoDownloads");
+        public static readonly string RemoteControl = Strings.Get("Console.Page.RemoteControl");
+        public static readonly string DateAndTime = Strings.Get("Console.Page.DateAndTime");
+        public static readonly string TvSizePage = Strings.Get("Console.Page.TvSize");
+        public static readonly string ConsoleNamePage = Strings.Get("Console.Page.ConsoleName");
+        public static readonly string SystemInfoPage = Strings.Get("Console.Page.SystemInfo");
+
+        // The pages by a name that's the same in every language, for the
+        // page Silverdash360 goes back to when it starts again.
+        private static readonly KeyValuePair<string, string>[] PageIds =
+        {
+            new KeyValuePair<string, string>("Display", Display),
+            new KeyValuePair<string, string>("Audio", Audio),
+            new KeyValuePair<string, string>("LanguageAndLocale", LanguageAndLocale),
+            new KeyValuePair<string, string>("Clock", Clock),
+            new KeyValuePair<string, string>("StartupAndShutdown", StartupAndShutdown),
+            new KeyValuePair<string, string>("AutoPlay", AutoPlayPage),
+            new KeyValuePair<string, string>("AutoDownloads", AutoDownloadsPage),
+            new KeyValuePair<string, string>("RemoteControl", RemoteControl),
+            new KeyValuePair<string, string>("DateAndTime", DateAndTime),
+            new KeyValuePair<string, string>("TvSize", TvSizePage),
+            new KeyValuePair<string, string>("ConsoleName", ConsoleNamePage),
+            new KeyValuePair<string, string>("SystemInfo", SystemInfoPage),
+        };
 
         /// <summary>The top of Console Settings, in the Xbox Dashboard's order (0x9201EDB8), with what each is for.</summary>
         public static readonly KeyValuePair<string, string>[] Categories =
         {
-            new KeyValuePair<string, string>(Display, "Set the display to match your TV."),
-            new KeyValuePair<string, string>(Audio, "Change audio output settings and mute sound effects."),
-            new KeyValuePair<string, string>(LanguageAndLocale, "Choose the console's language and locale."),
-            new KeyValuePair<string, string>(Clock, "Set the date, time, time format and time zone."),
-            new KeyValuePair<string, string>(StartupAndShutdown, "Choose what the console starts, when it turns itself off and background downloads."),
-            new KeyValuePair<string, string>(AutoPlayPage, "Choose whether discs and media start when they're put in."),
-            new KeyValuePair<string, string>(AutoDownloadsPage, "Choose whether updates download by themselves."),
-            new KeyValuePair<string, string>(RemoteControl, "Choose which remotes control the console."),
-            new KeyValuePair<string, string>(SystemInfoPage, "View your console's system information."),
-            new KeyValuePair<string, string>(ConsoleNamePage, "Name this console, as it shows on your network."),
-            new KeyValuePair<string, string>(NetworkSettings.Page, "Set up and test your network connection."),
+            new KeyValuePair<string, string>(Display, Strings.Get("Console.Page.Display.Description")),
+            new KeyValuePair<string, string>(Audio, Strings.Get("Console.Page.Audio.Description")),
+            new KeyValuePair<string, string>(LanguageAndLocale, Strings.Get("Console.Page.LanguageAndLocale.Description")),
+            new KeyValuePair<string, string>(Clock, Strings.Get("Console.Page.Clock.Description")),
+            new KeyValuePair<string, string>(StartupAndShutdown, Strings.Get("Console.Page.StartupAndShutdown.Description")),
+            new KeyValuePair<string, string>(AutoPlayPage, Strings.Get("Console.Page.AutoPlay.Description")),
+            new KeyValuePair<string, string>(AutoDownloadsPage, Strings.Get("Console.Page.AutoDownloads.Description")),
+            new KeyValuePair<string, string>(RemoteControl, Strings.Get("Console.Page.RemoteControl.Description")),
+            new KeyValuePair<string, string>(SystemInfoPage, Strings.Get("Console.Page.SystemInfo.Description")),
+            new KeyValuePair<string, string>(ConsoleNamePage, Strings.Get("Console.Page.ConsoleName.Description")),
+            new KeyValuePair<string, string>(NetworkSettings.Page, Strings.Get("Console.Page.NetworkSettings.Description")),
         };
 
         // The Xbox Dashboard's names, in its order (dashSysCslSetConsoleName.xur).
@@ -253,25 +273,25 @@ namespace Silverdash360.Services
             AddStartupAndShutdown(all);
             all.Add(new ConsoleSetting
             {
-                Group = AutoPlayPage, Title = "Auto-Play",
-                Description = "Start a disc, music or video when it's put in",
-                Choices = Choices(Choice("Enable", 0), Choice("Disable", 1)),
+                Group = AutoPlayPage, Title = AutoPlayPage,
+                Description = Strings.Get("Console.AutoPlay.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.AutoPlay.Enable"), 0), Choice(Strings.Get("Console.AutoPlay.Disable"), 1)),
                 Read = () => XConfig.GetU16(Xbox, AutoPlay) == 1 ? 1u : 0u,
                 Write = v => XConfig.SetU16(Xbox, AutoPlay, (ushort)v),
             });
             all.Add(new ConsoleSetting
             {
-                Group = AutoDownloadsPage, Title = "Auto-Downloads",
-                Description = "Download updates for your games and apps by themselves",
-                Choices = Choices(Choice("On", AutoDownloads), Choice("Off", 0)),
+                Group = AutoDownloadsPage, Title = AutoDownloadsPage,
+                Description = Strings.Get("Console.AutoDownloads.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.AutoDownloads.On"), AutoDownloads), Choice(Strings.Get("Console.AutoDownloads.Off"), 0)),
                 Read = () => XConfig.GetU32(Xbox, XboxFlags) & AutoDownloads,
                 Write = v => XConfig.SetBits(Xbox, XboxFlags, AutoDownloads, v),
             });
             all.Add(new ConsoleSetting
             {
-                Group = RemoteControl, Title = "Remote Control",
-                Description = "Which remotes control the console",
-                Choices = Choices(Choice("Both Remotes", 1), Choice("Xbox 360 Media Remote", 0xF)),
+                Group = RemoteControl, Title = RemoteControl,
+                Description = Strings.Get("Console.RemoteControl.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.RemoteControl.Both"), 1), Choice(Strings.Get("Console.RemoteControl.MediaRemote"), 0xF)),
                 // Kept in the system controller: asked with 0x16, set with 0x95.
                 Read = () => (uint)(XConfig.Smc(0x16)[1] & 0xF),
                 Write = v => XConfig.SmcSend(0x95, (byte)v),
@@ -281,19 +301,19 @@ namespace Silverdash360.Services
             List<SettingChoice> names = ConsoleNames.Select((n, i) => Choice(n, (uint)i)).ToList();
             names.Add(new SettingChoice
             {
-                Name = "Custom...", Value = CustomName,
-                Run = host => host.Ask("Console Name", "Enter a name for this console.", XConfig.ConsoleName(), typed =>
+                Name = Strings.Get("Console.ConsoleName.Custom"), Value = CustomName,
+                Run = host => host.Ask(ConsoleNamePage, Strings.Get("Console.ConsoleName.Enter"), XConfig.ConsoleName(), typed =>
                 {
                     XConfig.SetConsoleName(typed);
                     Log.Write("Console named {0}", typed);
-                    host.Status("Console Name: " + typed + ".");
+                    host.Status(Strings.Format("Console.ConsoleName.Named", typed));
                     host.Back();
                 }),
             });
             all.Add(new ConsoleSetting
             {
-                Group = ConsoleNamePage, Title = "Console Name",
-                Description = "The console's name, as it shows on your network",
+                Group = ConsoleNamePage, Title = ConsoleNamePage,
+                Description = Strings.Get("Console.ConsoleName.Description"),
                 Choices = names,
                 Value = XConfig.ConsoleName,
                 Read = () =>
@@ -336,9 +356,8 @@ namespace Silverdash360.Services
                 List<SettingChoice> modes = Resolutions(pack, discovery, out hdtv);
                 all.Add(new ConsoleSetting
                 {
-                    Group = Display, Title = hdtv ? "HDTV Settings" : "Screen Resolution",
-                    Description = "Select a high definition output setting. When you change it, you'll be asked if you can " +
-                                  "see a picture. If you don't answer within 10 seconds, the console goes back to its original setting",
+                    Group = Display, Title = hdtv ? Strings.Get("Console.Resolution.Hdtv") : Strings.Get("Console.Resolution.Title"), Id = "Resolution",
+                    Description = Strings.Get("Console.Resolution.Description"),
                     Effect = SettingEffect.TestDisplay,
                     Choices = modes,
                     Read = () => XConfig.GetU32(User, sizeSetting),
@@ -348,14 +367,14 @@ namespace Silverdash360.Services
             }
             all.Add(new ConsoleSetting
             {
-                Group = Display, Title = "Screen Format",
-                Description = "Widescreen for a 16:9 TV",
+                Group = Display, Title = Strings.Get("Console.ScreenFormat"),
+                Description = Strings.Get("Console.ScreenFormat.Description"),
                 Effect = SettingEffect.RestartDashboard,
-                Choices = Choices(Choice("Normal", 0), Choice("Widescreen", Widescreen)),
+                Choices = Choices(Choice(Strings.Get("Console.ScreenFormat.Normal"), 0), Choice(Strings.Get("Console.ScreenFormat.Widescreen"), Widescreen)),
                 Read = () => XConfig.GetU32(User, VideoFlags) & Widescreen,
                 Write = v => XConfig.SetBits(User, VideoFlags, Widescreen | Letterbox, v),
                 Disabled = () => sizeSetting != 0 && IsWideOnly(XConfig.GetU32(User, sizeSetting))
-                    ? "This resolution is widescreen." : null,
+                    ? Strings.Get("Console.ScreenFormat.WideOnly") : null,
             });
             if (digital || region == 1)
             {
@@ -363,10 +382,10 @@ namespace Silverdash360.Services
                 int shift = 2 * (int)(pack == PackHdmi ? 4 : pack);
                 all.Add(new ConsoleSetting
                 {
-                    Group = Display, Title = digital ? "Reference Levels" : "Black Level",
-                    Description = "How dark black is: Expanded for a display that shows the whole range",
+                    Group = Display, Title = digital ? Strings.Get("Console.ReferenceLevels") : Strings.Get("Console.BlackLevel"),
+                    Description = Strings.Get("Console.ReferenceLevels.Description"),
                     Effect = SettingEffect.RestartDashboard,
-                    Choices = Choices(Choice("Standard", 3), Choice("Intermediate", 2), Choice(digital ? "Expanded" : "Extended", 1)),
+                    Choices = Choices(Choice(Strings.Get("Console.ReferenceLevels.Standard"), 3), Choice(Strings.Get("Console.ReferenceLevels.Intermediate"), 2), Choice(digital ? Strings.Get("Console.ReferenceLevels.Expanded") : Strings.Get("Console.BlackLevel.Extended"), 1)),
                     Read = () =>
                     {
                         uint level = (XConfig.GetU32(User, ReferenceLevels) >> shift) & 3;
@@ -379,8 +398,8 @@ namespace Silverdash360.Services
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = Display, Title = "PAL Settings",
-                    Description = "PAL-60 for a TV that shows 60 Hz, PAL-50 otherwise. Kept only if you say so",
+                    Group = Display, Title = Strings.Get("Console.Pal"), Id = "PalSettings",
+                    Description = Strings.Get("Console.Pal.Description"),
                     Effect = SettingEffect.TestDisplay,
                     Choices = Choices(Choice("PAL-60", Pal60), Choice("PAL-50", 0)),
                     Read = () => XConfig.GetU32(User, VideoFlags) & Pal60,
@@ -391,10 +410,10 @@ namespace Silverdash360.Services
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = Display, Title = "HDMI Color Space",
-                    Description = "How colours are sent over HDMI. Auto lets the display and the console agree",
+                    Group = Display, Title = Strings.Get("Console.ColorSpace"),
+                    Description = Strings.Get("Console.ColorSpace.Description"),
                     Effect = SettingEffect.RestartDashboard,
-                    Choices = Choices(Choice("Auto", 7), Choice("Source", 6), Choice("RGB", 0), Choice("YCbCr709", 2), Choice("YCbCr601", 1)),
+                    Choices = Choices(Choice(Strings.Get("Console.ColorSpace.Auto"), 7), Choice(Strings.Get("Console.ColorSpace.Source"), 6), Choice("RGB", 0), Choice("YCbCr709", 2), Choice("YCbCr601", 1)),
                     Read = () => XConfig.GetU32(User, VideoOptions) & 7,
                     Write = v => XConfig.SetVideoOption(1, v),
                 });
@@ -403,12 +422,11 @@ namespace Silverdash360.Services
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = Display, Title = "Display Discovery",
-                    Description = "The console asks the display what it can show",
+                    Group = Display, Title = Strings.Get("Console.DisplayDiscovery"),
+                    Description = Strings.Get("Console.DisplayDiscovery.Description"),
                     Effect = SettingEffect.RestartConsole,
-                    Confirm = "Your console needs to restart to use the new display discovery setting. After your console " +
-                              "restarts, you can choose your new digital audio and HDTV settings.",
-                    Choices = Choices(Choice("Display Discovery Enabled", 0), Choice("Display Discovery Disabled", 1)),
+                    Confirm = Strings.Get("Console.DisplayDiscovery.Confirm"),
+                    Choices = Choices(Choice(Strings.Get("Console.DisplayDiscovery.Enabled"), 0), Choice(Strings.Get("Console.DisplayDiscovery.Disabled"), 1)),
                     Read = () => (XConfig.GetU32(User, VideoOptions) >> 3) & 1,
                     Write = v =>
                     {
@@ -425,9 +443,9 @@ namespace Silverdash360.Services
             }
             all.Add(new ConsoleSetting
             {
-                Group = Display, Title = "Screen Saver",
-                Description = "Dim the screen after 10 minutes without a press",
-                Choices = Choices(Choice("Screen Saver Enabled", 0x000A), Choice("Screen Saver Disabled", 0x1000)),
+                Group = Display, Title = Strings.Get("Console.ScreenSaver"),
+                Description = Strings.Get("Console.ScreenSaver.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.ScreenSaver.Enabled"), 0x000A), Choice(Strings.Get("Console.ScreenSaver.Disabled"), 0x1000)),
                 // Nothing stored yet is on.
                 Read = () => XConfig.GetU16(Xbox, ScreenSaver) == 0x1000 ? 0x1000u : 0x000Au,
                 Write = v =>
@@ -440,11 +458,11 @@ namespace Silverdash360.Services
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = Display, Title = "3D TV",
-                    Description = "Let games show 3D on your 3D TV",
+                    Group = Display, Title = Strings.Get("Console.Tv3D"),
+                    Description = Strings.Get("Console.Tv3D.Description"),
                     Effect = SettingEffect.RestartConsole,
-                    Confirm = "Your console needs to restart to use the new 3D TV setting.\n\nRestart now?",
-                    Choices = Choices(Choice("3D Enabled", 0), Choice("3D Disabled", 1)),
+                    Confirm = Strings.Get("Console.Tv3D.Confirm"),
+                    Choices = Choices(Choice(Strings.Get("Console.Tv3D.Enabled"), 0), Choice(Strings.Get("Console.Tv3D.Disabled"), 1)),
                     // Video option 5, bit 21 of user setting 0x2C: 1 is off.
                     Read = () => (XConfig.GetU32(User, VideoOptions) >> 21) & 1,
                     Write = v => XConfig.SetVideoOption(5, v),
@@ -519,7 +537,7 @@ namespace Silverdash360.Services
                 {
                     list.Insert(0, new SettingChoice
                     {
-                        Name = "Optimal Resolution", Value = value, Label = string.Format("{0} x {1}", mode.Width, mode.Height),
+                        Name = Strings.Get("Console.Resolution.Optimal"), Value = value, Label = string.Format("{0} x {1}", mode.Width, mode.Height),
                         Interlaced = mode.Interlaced,
                     });
                     fixedCount++;
@@ -558,12 +576,12 @@ namespace Silverdash360.Services
             Func<string> size = () =>
             {
                 uint cm = XConfig.GetU16(Xbox, TvSize);
-                return cm == 0 ? "Not set" : string.Format("{0}\" ({1} cm)", (uint)(cm * 0.3937008 + 0.5), cm);
+                return cm == 0 ? Strings.Get("Console.TvSize.NotSet") : Strings.Format("Console.TvSize.Value", (uint)(cm * 0.3937008 + 0.5), cm);
             };
             all.Add(new ConsoleSetting
             {
-                Group = Display, Title = "TV Size",
-                Description = "Your TV's size, for games that use it",
+                Group = Display, Title = TvSizePage,
+                Description = Strings.Get("Console.TvSize.Description"),
                 Opens = TvSizePage,
                 Value = size,
                 // A size not set yet is worked out when the page opens.
@@ -578,20 +596,20 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = TvSizePage, Title = "Enter TV Size",
-                Description = "The size from one corner of the screen to the opposite one",
+                Group = TvSizePage, Title = Strings.Get("Console.TvSize.Enter"),
+                Description = Strings.Get("Console.TvSize.Enter.Description"),
                 Value = size,
                 Run = host =>
                 {
                     uint cm = XConfig.GetU16(Xbox, TvSize);
                     uint shown = Math.Min(9999, tvSizeInInches ? (uint)(cm * 0.3937008 + 0.5) : cm);
-                    host.Ask("TV Size", tvSizeInInches ? "Enter your screen size in inches." : "Enter your screen size in centimeters.",
+                    host.Ask(TvSizePage, tvSizeInInches ? Strings.Get("Console.TvSize.AskInches") : Strings.Get("Console.TvSize.AskCentimeters"),
                              shown == 0 ? "" : shown.ToString(), typed =>
                     {
                         uint entered;
                         if (!uint.TryParse(typed, out entered) || entered == 0 || entered > 9999)
                         {
-                            host.Status("Enter the size as a number.");
+                            host.Status(Strings.Get("Console.TvSize.NotANumber"));
                             return;
                         }
                         XConfig.SetU16(Xbox, TvSize, (ushort)Math.Min(9999, tvSizeInInches ? (uint)(entered * 2.54 + 0.5) : entered));
@@ -601,23 +619,23 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = TvSizePage, Title = "Units",
-                Description = "What Enter TV Size takes",
+                Group = TvSizePage, Title = Strings.Get("Console.TvSize.Units"),
+                Description = Strings.Get("Console.TvSize.Units.Description"),
                 Effect = SettingEffect.Draft,
-                Choices = Choices(Choice("Inches (in)", 1), Choice("Centimeters (cm)", 0)),
+                Choices = Choices(Choice(Strings.Get("Console.TvSize.Inches"), 1), Choice(Strings.Get("Console.TvSize.Centimeters"), 0)),
                 Read = () => tvSizeInInches ? 1u : 0u,
                 Write = v => tvSizeInInches = v == 1,
             });
             all.Add(new ConsoleSetting
             {
-                Group = TvSizePage, Title = "Detect Size",
-                Description = "Ask the TV its size",
+                Group = TvSizePage, Title = Strings.Get("Console.TvSize.Detect"),
+                Description = Strings.Get("Console.TvSize.Detect.Description"),
                 Run = host =>
                 {
                     ushort detected = DetectedTvSize(XConfig.DisplayDiscovery());
                     if (detected == 0)
                     {
-                        host.Status("Your TV doesn't say its size.");
+                        host.Status(Strings.Get("Console.TvSize.NotDetected"));
                         return;
                     }
                     XConfig.SetU16(Xbox, TvSize, detected);
@@ -645,18 +663,18 @@ namespace Silverdash360.Services
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = Audio, Title = "Digital Output",
-                    Description = "What goes out over HDMI and the optical audio port",
-                    Choices = Choices(Choice("Digital Stereo", 0), Choice("Dolby Digital 5.1", 0x10000), Choice("Dolby Digital with WMA Pro", 0x30000)),
+                    Group = Audio, Title = Strings.Get("Console.DigitalOutput"),
+                    Description = Strings.Get("Console.DigitalOutput.Description"),
+                    Choices = Choices(Choice(Strings.Get("Console.DigitalOutput.Stereo"), 0), Choice(Strings.Get("Console.DigitalOutput.Dolby"), 0x10000), Choice(Strings.Get("Console.DigitalOutput.DolbyWmaPro"), 0x30000)),
                     Read = () => AudioFlagsInUse() & 0x30000,
                     Write = WriteDigitalOutput,
                 });
             }
             all.Add(new ConsoleSetting
             {
-                Group = Audio, Title = "Sound Effects",
-                Description = "The console's own sounds",
-                Choices = Choices(Choice("Sound Effects Enabled", 0), Choice("Sound Effects Disabled", SoundEffectsMuted)),
+                Group = Audio, Title = Strings.Get("Console.SoundEffects"),
+                Description = Strings.Get("Console.SoundEffects.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.SoundEffects.Enabled"), 0), Choice(Strings.Get("Console.SoundEffects.Disabled"), SoundEffectsMuted)),
                 Read = () => XConfig.GetU32(User, RetailFlags) & SoundEffectsMuted,
                 Write = v =>
                 {
@@ -666,9 +684,9 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = Audio, Title = "Ratings Collection Sound",
-                Description = "The background sound for TV ratings collection. Sign in to Xbox Live for this to take effect",
-                Choices = Choices(Choice("Background Sound On", RatingsSound), Choice("Background Sound Off", 0)),
+                Group = Audio, Title = Strings.Get("Console.RatingsSound"),
+                Description = Strings.Get("Console.RatingsSound.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.RatingsSound.On"), RatingsSound), Choice(Strings.Get("Console.RatingsSound.Off"), 0)),
                 Read = () => XConfig.GetU32(Xbox, XboxFlags) & RatingsSound,
                 Write = v => XConfig.SetBits(Xbox, XboxFlags, RatingsSound, v),
             });
@@ -699,8 +717,8 @@ namespace Silverdash360.Services
             ConsoleSettingsTables.Language[] languages = ConsoleSettingsTables.Languages[set];
             all.Add(new ConsoleSetting
             {
-                Group = LanguageAndLocale, Title = "Language",
-                Description = "The console's language: the Guide's and the games'. Silverdash360 stays in English",
+                Group = LanguageAndLocale, Title = Strings.Get("Console.Language"),
+                Description = Strings.Get("Console.Language.Description"),
                 // An input method variant: its place in the list with a bit
                 // to tell it from the plain language.
                 Choices = languages.Select((l, i) => Choice(l.Name, l.Keyboard != 0 ? 0x80000000u | (uint)i : l.Value)).ToList(),
@@ -731,9 +749,8 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = LanguageAndLocale, Title = "Locale",
-                Description = "Locale affects Family Settings and wireless networking. Changing it isn't recommended after " +
-                              "your wireless network has been set up, and it doesn't change the console's DVD region",
+                Group = LanguageAndLocale, Title = Strings.Get("Console.Locale"),
+                Description = Strings.Get("Console.Locale.Description"),
                 Choices = ConsoleSettingsTables.Countries.Select(c => Choice(c.Key, (uint)c.Value)).ToList(),
                 Read = () =>
                 {
@@ -751,11 +768,11 @@ namespace Silverdash360.Services
         private static void AddClock(List<ConsoleSetting> all)
         {
             Func<string> liveSet = () => XConfig.ClockSetByLive()
-                ? "When connected to Xbox Live, the clock is set automatically and can't be changed." : null;
+                ? Strings.Get("Console.Clock.SetByLive") : null;
             all.Add(new ConsoleSetting
             {
-                Group = Clock, Title = "Date and Time",
-                Description = "Set the console's date and time",
+                Group = Clock, Title = DateAndTime,
+                Description = Strings.Get("Console.DateAndTime.Description"),
                 Opens = DateAndTime,
                 Value = () => LocalNow().ToString(Clock24Hour() ? "d MMM yyyy  HH:mm" : "d MMM yyyy  h:mm tt"),
                 Disabled = liveSet,
@@ -763,32 +780,32 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = Clock, Title = "Time Format",
-                Description = "How the console and games show the time",
-                Choices = Choices(Choice("12-Hour Clock", 0), Choice("24-Hour Clock", Clock24)),
+                Group = Clock, Title = Strings.Get("Console.TimeFormat"),
+                Description = Strings.Get("Console.TimeFormat.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.TimeFormat.Hour12"), 0), Choice(Strings.Get("Console.TimeFormat.Hour24"), Clock24)),
                 Read = () => XConfig.GetU32(User, RetailFlags) & Clock24,
                 Write = v => XConfig.SetBits(User, RetailFlags, Clock24, v),
             });
             all.Add(new ConsoleSetting
             {
-                Group = Clock, Title = "Time Zone",
-                Description = "Where the console is",
+                Group = Clock, Title = Strings.Get("Console.TimeZone"),
+                Description = Strings.Get("Console.TimeZone.Description"),
                 Choices = ConsoleSettingsTables.Zones.Select((z, i) => Choice(z.Name, (uint)i)).ToList(),
                 Read = CurrentZone,
                 Write = v => SetZone(ConsoleSettingsTables.Zones[v]),
             });
             all.Add(new ConsoleSetting
             {
-                Group = Clock, Title = "Daylight Saving",
-                Description = "Whether the clock moves with daylight saving time in your time zone",
-                Choices = Choices(Choice("Daylight Saving On", 0), Choice("Daylight Saving Off", DaylightSavingOff)),
+                Group = Clock, Title = Strings.Get("Console.DaylightSaving"),
+                Description = Strings.Get("Console.DaylightSaving.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.DaylightSaving.On"), 0), Choice(Strings.Get("Console.DaylightSaving.Off"), DaylightSavingOff)),
                 Read = () => XConfig.GetU32(User, RetailFlags) & DaylightSavingOff,
                 Write = v => KeepingTheTime(() => XConfig.SetBits(User, RetailFlags, DaylightSavingOff, v)),
                 Disabled = () =>
                 {
                     uint zone = CurrentZone();
                     return zone < ConsoleSettingsTables.Zones.Length && !ConsoleSettingsTables.Zones[zone].UsesDaylightSaving
-                        ? "This time zone doesn't use daylight saving time." : null;
+                        ? Strings.Get("Console.DaylightSaving.None") : null;
                 },
             });
             AddDateAndTime(all);
@@ -799,30 +816,41 @@ namespace Silverdash360.Services
 
         private static readonly string[] MonthNames =
         {
-            "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
+            Strings.Get("Console.Month.January"),
+            Strings.Get("Console.Month.February"),
+            Strings.Get("Console.Month.March"),
+            Strings.Get("Console.Month.April"),
+            Strings.Get("Console.Month.May"),
+            Strings.Get("Console.Month.June"),
+            Strings.Get("Console.Month.July"),
+            Strings.Get("Console.Month.August"),
+            Strings.Get("Console.Month.September"),
+            Strings.Get("Console.Month.October"),
+            Strings.Get("Console.Month.November"),
+            Strings.Get("Console.Month.December"),
         };
 
         private static void AddDateAndTime(List<ConsoleSetting> all)
         {
-            all.Add(Field("Day", Enumerable.Range(1, 31).Select(d => Choice(d.ToString(), (uint)d)), () => draft.Day,
+            all.Add(Field(Strings.Get("Console.DateAndTime.Day"), Enumerable.Range(1, 31).Select(d => Choice(d.ToString(), (uint)d)), () => draft.Day,
                           v => draft = new DateTime(draft.Year, draft.Month, Math.Min((int)v, DateTime.DaysInMonth(draft.Year, draft.Month)),
                                                     draft.Hour, draft.Minute, draft.Second)));
-            all.Add(Field("Month", MonthNames.Select((m, i) => Choice(m, (uint)i + 1)), () => draft.Month,
+            all.Add(Field(Strings.Get("Console.DateAndTime.Month"), MonthNames.Select((m, i) => Choice(m, (uint)i + 1)), () => draft.Month,
                           v => draft = new DateTime(draft.Year, (int)v, Math.Min(draft.Day, DateTime.DaysInMonth(draft.Year, (int)v)),
                                                     draft.Hour, draft.Minute, draft.Second)));
             // The Xbox Dashboard stops at 2025 (0x9294B9F0), which has gone.
-            all.Add(Field("Year", Enumerable.Range(2005, 95).Select(y => Choice(y.ToString(), (uint)y)), () => draft.Year,
+            all.Add(Field(Strings.Get("Console.DateAndTime.Year"), Enumerable.Range(2005, 95).Select(y => Choice(y.ToString(), (uint)y)), () => draft.Year,
                           v => draft = new DateTime((int)v, draft.Month, Math.Min(draft.Day, DateTime.DaysInMonth((int)v, draft.Month)),
                                                     draft.Hour, draft.Minute, draft.Second)));
             bool clock24 = Clock24Hour();
-            all.Add(Field("Hour", Enumerable.Range(0, 24).Select(h => Choice(HourName(h, clock24), (uint)h)), () => draft.Hour,
+            all.Add(Field(Strings.Get("Console.DateAndTime.Hour"), Enumerable.Range(0, 24).Select(h => Choice(HourName(h, clock24), (uint)h)), () => draft.Hour,
                           v => draft = draft.AddHours((int)v - draft.Hour)));
-            all.Add(Field("Minute", Enumerable.Range(0, 60).Select(m => Choice(m.ToString("00"), (uint)m)), () => draft.Minute,
+            all.Add(Field(Strings.Get("Console.DateAndTime.Minute"), Enumerable.Range(0, 60).Select(m => Choice(m.ToString("00"), (uint)m)), () => draft.Minute,
                           v => draft = draft.AddMinutes((int)v - draft.Minute)));
             all.Add(new ConsoleSetting
             {
-                Group = DateAndTime, Title = "Set Date and Time",
-                Description = "Set the clock to the date and time above",
+                Group = DateAndTime, Title = Strings.Get("Console.DateAndTime.Set"),
+                Description = Strings.Get("Console.DateAndTime.Set.Description"),
                 Value = () => draft.ToString(clock24 ? "d MMM yyyy  HH:mm" : "d MMM yyyy  h:mm tt"),
                 Run = host =>
                 {
@@ -832,13 +860,13 @@ namespace Silverdash360.Services
                         SetLocalTime(draft);
                         XConfig.NoteSystemTime();
                         Log.Write("Console clock set to {0}", draft);
-                        host.Status("The clock is set.");
+                        host.Status(Strings.Get("Console.DateAndTime.Done"));
                         host.Back();
                     }
                     catch (Exception e)
                     {
                         Log.Write("Console clock wasn't set: {0}", e);
-                        host.Status("The clock wasn't set: " + e.Message);
+                        host.Status(Strings.Format("Console.DateAndTime.Failed", e.Message));
                     }
                 },
             });
@@ -846,7 +874,7 @@ namespace Silverdash360.Services
 
         private static string HourName(int hour, bool clock24)
         {
-            return clock24 ? hour.ToString("00") : ((hour + 11) % 12 + 1) + (hour < 12 ? " AM" : " PM");
+            return clock24 ? hour.ToString("00") : Strings.Format(hour < 12 ? "Console.Hour.Am" : "Console.Hour.Pm", (hour + 11) % 12 + 1);
         }
 
         private static ConsoleSetting Field(string title, IEnumerable<SettingChoice> choices, Func<int> read, Action<uint> write)
@@ -867,10 +895,10 @@ namespace Silverdash360.Services
         {
             all.Add(new ConsoleSetting
             {
-                Group = StartupAndShutdown, Title = "Startup",
-                Description = "What the console starts. A dashboard set up with DashLaunch starts in place of the Xbox Dashboard",
+                Group = StartupAndShutdown, Title = Strings.Get("Console.Startup"),
+                Description = Strings.Get("Console.Startup.Description"),
                 Effect = SettingEffect.NextStart,
-                Choices = Choices(Choice("Start Disc", StartupDisc), Choice("Start Xbox Dashboard", 0), Choice("Start Windows Media Center", StartupMediaCenter)),
+                Choices = Choices(Choice(Strings.Get("Console.Startup.Disc"), StartupDisc), Choice(Strings.Get("Console.Startup.Dashboard"), 0), Choice(Strings.Get("Console.Startup.MediaCenter"), StartupMediaCenter)),
                 Read = () =>
                 {
                     uint flags = XConfig.GetU32(User, RetailFlags);
@@ -882,9 +910,9 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = StartupAndShutdown, Title = "Auto-Off",
-                Description = "Turn the console off when nothing has been pressed or played for a while",
-                Choices = Choices(Choice("Auto-Off After 1 Hour", 60), Choice("Auto-Off After 6 Hours", 360), Choice("Auto-Off Disabled", 0)),
+                Group = StartupAndShutdown, Title = Strings.Get("Console.AutoOff"),
+                Description = Strings.Get("Console.AutoOff.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.AutoOff.Hour1"), 60), Choice(Strings.Get("Console.AutoOff.Hours6"), 360), Choice(Strings.Get("Console.AutoOff.Disabled"), 0)),
                 Read = () => (uint)(XConfig.GetU16(Xbox, AutoOff) & 0x7FFF),
                 Write = v =>
                 {
@@ -894,9 +922,9 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = StartupAndShutdown, Title = "Background Downloads",
-                Description = "Downloads go on while a game is played and while the console is off",
-                Choices = Choices(Choice("Background Downloads On", BackgroundDownloads), Choice("Background Downloads Off", 0)),
+                Group = StartupAndShutdown, Title = Strings.Get("Console.BackgroundDownloads"),
+                Description = Strings.Get("Console.BackgroundDownloads.Description"),
+                Choices = Choices(Choice(Strings.Get("Console.BackgroundDownloads.On"), BackgroundDownloads), Choice(Strings.Get("Console.BackgroundDownloads.Off"), 0)),
                 Read = () => XConfig.GetU32(User, RetailFlags) & BackgroundDownloads,
                 Write = v => XConfig.SetBits(User, RetailFlags, BackgroundDownloads, v),
             });
@@ -1031,7 +1059,9 @@ namespace Silverdash360.Services
         /// <summary>Notes the page of settings to open when Silverdash360 starts again.</summary>
         public static void SaveReturn(string group)
         {
-            AppStorage.WriteText(ReturnFile, group ?? "");
+            // A page of these by its name in every language: the language may be another at the next start.
+            KeyValuePair<string, string> page = PageIds.FirstOrDefault(p => p.Value == group);
+            AppStorage.WriteText(ReturnFile, page.Key ?? group ?? "");
         }
 
         /// <summary>
@@ -1045,7 +1075,13 @@ namespace Silverdash360.Services
             {
                 AppStorage.Delete(ReturnFile);
             }
-            return group == null ? null : group.Trim();
+            if (group == null)
+            {
+                return null;
+            }
+            group = group.Trim();
+            KeyValuePair<string, string> page = PageIds.FirstOrDefault(p => p.Key == group);
+            return page.Value ?? group;
         }
 
         /// <summary>Changes a display setting on trial: the old value is kept to put back.</summary>
@@ -1055,7 +1091,7 @@ namespace Silverdash360.Services
             if (setting.ResolutionPack != uint.MaxValue && !Override(choice.Value, choice.Interlaced, 0))
             {
                 XConfig.ClearDisplayModeOverride();
-                throw new InvalidOperationException("The console has no way to show " + choice.Name + ".");
+                throw new InvalidOperationException(Strings.Format("Console.Resolution.CantShow", choice.Name));
             }
             setting.Write(choice.Value);
             SaveTrial(new Trial { Setting = setting, Old = old, New = choice.Value, Interlaced = choice.Interlaced, Timing = 0 });
@@ -1070,7 +1106,7 @@ namespace Silverdash360.Services
 
         private static void SaveTrial(Trial trial)
         {
-            AppStorage.WriteText(TrialFile, trial.Setting.Title + "\n" + trial.Old.ToString("X8") + "\n" + trial.New.ToString("X8") +
+            AppStorage.WriteText(TrialFile, (trial.Setting.Id ?? trial.Setting.Title) + "\n" + trial.Old.ToString("X8") + "\n" + trial.New.ToString("X8") +
                                             "\n" + trial.Timing + "\n" + (trial.Interlaced ? 1 : 0));
         }
 
@@ -1083,7 +1119,7 @@ namespace Silverdash360.Services
                 return null;
             }
             string[] lines = text.Split('\n');
-            ConsoleSetting setting = lines.Length >= 5 ? All().FirstOrDefault(s => s.Title == lines[0]) : null;
+            ConsoleSetting setting = lines.Length >= 5 ? All().FirstOrDefault(s => (s.Id ?? s.Title) == lines[0]) : null;
             if (setting == null)
             {
                 AppStorage.Delete(TrialFile);

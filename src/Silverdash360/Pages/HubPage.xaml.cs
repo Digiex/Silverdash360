@@ -392,7 +392,7 @@ namespace Silverdash360.Pages
 
         private void ShowLegend()
         {
-            LegendText.Text = Modules[current].Legend + "   LB RB sections";
+            LegendText.Text = Strings.Format("Hub.Legend.Sections", Modules[current].Legend);
         }
 
         // Moves the logo so its middle is on the section names' middle: the
@@ -566,7 +566,7 @@ namespace Silverdash360.Pages
             bool ready = built.Contains(module);
             Host(ready ? module.View : waitingView);
             ShowLegend();
-            StatusText.Text = Context.Library.IsLoading ? "Reading the console's content..." : "";
+            StatusText.Text = Context.Library.IsLoading ? Strings.Get("Hub.ReadingContent") : "";
             if (direction != 0)
             {
                 Slide(direction);
@@ -636,7 +636,7 @@ namespace Silverdash360.Pages
                 // as a blade was; that too waits for the user to stop.
                 if (now)
                 {
-                    Theme.ShowSection(Modules[current].Header);
+                    Theme.ShowSection(Modules[current].Id);
                 }
                 else if (!wallpaperWaiting)
                 {
@@ -653,7 +653,7 @@ namespace Silverdash360.Pages
                 }
                 return;
             }
-            int index = ThemeService.WallpaperSlot(Modules[current].Header, current, themes.Current.Wallpapers.Count);
+            int index = ThemeService.WallpaperSlot(Modules[current].Id, current, themes.Current.Wallpapers.Count);
             if (index == shownWallpaper)
             {
                 return;
@@ -766,12 +766,12 @@ namespace Silverdash360.Pages
             GamerInitials.Text = "";
             if (gamer == null)
             {
-                GamertagText.Text = Context.Library.IsLoaded ? "Not signed in" : "";
+                GamertagText.Text = Context.Library.IsLoaded ? Strings.Get("Hub.NotSignedIn") : "";
                 GamerscoreText.Text = "";
                 return;
             }
             GamertagText.Text = gamer.Gamertag;
-            GamerscoreText.Text = gamer.Gamerscore + " G";
+            GamerscoreText.Text = Strings.Format("Hub.Gamerscore", gamer.Gamerscore);
             GamerInitials.Text = Theme.Initials(gamer.Gamertag);
             Context.Images.GamerPicture(gamer, source =>
             {

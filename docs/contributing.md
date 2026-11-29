@@ -6,6 +6,7 @@ Contributions are welcome: fixes, features, documentation, testing on your conso
 
 - **Report problems and ideas** on [GitHub Issues](https://github.com/Digiex/Silverdash360/issues): see [Problems and ideas](issues.md).
 - **Test on your console**, especially with a large collection, USB drives, media servers or themes that others might not have, and say what works and what doesn't.
+- **Translate it** into your language: see [Translating](translating.md).
 - **Improve the docs**: every page here has an edit link to its file in the `docs` folder.
 - **Fix something or add a feature** with a pull request.
 

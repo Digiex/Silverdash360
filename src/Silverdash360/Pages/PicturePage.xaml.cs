@@ -44,7 +44,7 @@ namespace Silverdash360.Pages
                     Load(entry);
                     return;
                 }
-                StatusText.Text = "This picture can't be shown.   " + Legend();
+                StatusText.Text = Strings.Format("Picture.CantShow", Legend());
             };
         }
 
@@ -123,8 +123,8 @@ namespace Silverdash360.Pages
 
         private string Legend()
         {
-            return string.Format("{0} of {1}   LEFT RIGHT next   A {2} slideshow   B back", Media.Position + 1,
-                                 Media.Queue != null ? Media.Queue.Count : 0, slideshow.IsEnabled ? "stop" : "start");
+            return Strings.Format(slideshow.IsEnabled ? "Picture.Legend.StopSlideshow" : "Picture.Legend.StartSlideshow",
+                                  Media.Position + 1, Media.Queue != null ? Media.Queue.Count : 0);
         }
 
         private void Show()
@@ -132,14 +132,14 @@ namespace Silverdash360.Pages
             MediaEntry entry = Media.Current;
             if (entry == null)
             {
-                StatusText.Text = "Nothing to show.";
+                StatusText.Text = Strings.Get("Picture.NothingToShow");
                 return;
             }
             NameText.Text = entry.Name;
             if (entry.Size > MaxBytes)
             {
                 Picture.Source = null;
-                StatusText.Text = "It's too large to show.   " + Legend();
+                StatusText.Text = Strings.Format("Picture.TooLarge", Legend());
                 return;
             }
             retried = false;
@@ -158,7 +158,7 @@ namespace Silverdash360.Pages
             catch (Exception e)
             {
                 Picture.Source = null;
-                StatusText.Text = "This picture can't be shown: " + e.Message + "   " + Legend();
+                StatusText.Text = Strings.Format("Picture.CantShowBecause", e.Message, Legend());
             }
         }
     }

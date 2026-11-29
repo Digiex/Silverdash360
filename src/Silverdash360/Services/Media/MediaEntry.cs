@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Silverdash360.Core;
 
 namespace Silverdash360.Services.Media
 {
@@ -109,10 +110,10 @@ namespace Silverdash360.Services.Media
         {
             switch (kind)
             {
-                case MediaKind.Music: return "Music";
-                case MediaKind.Video: return "Video";
-                case MediaKind.Picture: return "Picture";
-                default: return "Folder";
+                case MediaKind.Music: return Strings.Get("MediaSource.Kind.Music");
+                case MediaKind.Video: return Strings.Get("MediaSource.Kind.Video");
+                case MediaKind.Picture: return Strings.Get("MediaSource.Kind.Picture");
+                default: return Strings.Get("MediaSource.Kind.Folder");
             }
         }
     }

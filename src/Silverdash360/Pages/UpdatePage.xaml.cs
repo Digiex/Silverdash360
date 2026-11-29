@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Services;
 
 namespace Silverdash360.Pages
@@ -67,18 +68,23 @@ namespace Silverdash360.Pages
             release = Updates.Offered;
             if (release == null)
             {
-                NameText.Text = "No update";
+                NameText.Text = Strings.Get("Update.NoUpdate");
                 Actions.Items = null;
                 return;
             }
-            NameText.Text = release.Name + " is out";
-            CurrentText.Text = "You have " + BuildInfo.Version + ".";
+            NameText.Text = Strings.Format("Update.IsOut", release.Name);
+            CurrentText.Text = Strings.Format("Update.YouHave", BuildInfo.Version);
             NotesText.Text = Notes(release.Notes);
             Actions.Items = new List<object>
             {
-                new Choice { Title = "Update now", Detail = "Download it, install it and start it", Run = Update },
-                new Choice { Title = "Later", Detail = "Ask again the next time Silverdash starts", Run = Later },
-                new Choice { Title = "Skip this version", Detail = "Don't ask about " + release.Version + " again", Run = Skip },
+                new Choice { Title = Strings.Get("Update.Now"), Detail = Strings.Get("Update.Now.Detail"), Run = Update },
+                new Choice { Title = Strings.Get("Update.Later"), Detail = Strings.Get("Update.Later.Detail"), Run = Later },
+                new Choice
+                {
+                    Title = Strings.Get("Update.Skip"),
+                    Detail = Strings.Format("Update.Skip.Detail", release.Version),
+                    Run = Skip,
+                },
             };
             FocusHelper.Focus(Actions);
         }
@@ -102,7 +108,7 @@ namespace Silverdash360.Pages
                             problem =>
                             {
                                 installing = false;
-                                Legend.Text = "A select   B later";
+                                Legend.Text = Strings.Get("Update.Legend");
                                 StatusText.Text = problem;
                             });
         }
@@ -153,7 +159,7 @@ namespace Silverdash360.Pages
             {
                 int more = lines.Count - NotesLines + 1;
                 lines = lines.Take(NotesLines - 1).ToList();
-                lines.Add("and " + more + " more");
+                lines.Add(Strings.Count("Update.NotesMore", more));
             }
             return string.Join("\n", lines.ToArray());
         }

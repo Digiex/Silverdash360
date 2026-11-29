@@ -5,6 +5,7 @@
 | Setting | |
 |---|---|
 | **Theme** | The wallpapers and colours: see [Themes](#themes) |
+| **Language** | The language Silverdash360 is in: the console's, as its own apps pick it, or another there's a translation for. Silverdash360 starts again in the one picked: see [Translating](translating.md#which-language-is-shown) |
 | **System settings** | The console's own settings, as the Xbox Dashboard has them: see [System settings](#system-settings) |
 | **Storage** | Everything stored, largest first |
 | **Search** | Find a game or app |
@@ -16,7 +17,7 @@
 | **Scan folders** | More folders to look in for games and apps, besides each drive's `Games` and `Apps`: see [Scan folders](#scan-folders) |
 | **Refresh library** | Reads every package again, add-ons, saves and videos too, for when something is missing or out of date |
 | **Sign in** | Signs a profile in |
-| **System version**, **Language**, **Console time** | The console's |
+| **System version**, **Console time** | The console's |
 | **Running as title**, **Running from** | The title ID Silverdash360 runs as, and its folder |
 | **Version** | Silverdash360's version, build and commit |
 | **Check for updates** | Looks for a new version: see [Updating](updating.md) |

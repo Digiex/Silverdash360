@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Silverdash360.Core;
 using Silverlight360;
 
 namespace Silverdash360.Native
@@ -135,7 +136,7 @@ namespace Silverdash360.Native
             byte[] value = Get(category, setting, 4);
             if (value == null)
             {
-                throw new InvalidOperationException(string.Format("Setting {0}/{1:X} can't be read.", category, setting));
+                throw new InvalidOperationException(Strings.Format("XConfig.CantRead", category, setting));
             }
             return BigEndian.U32(value, 0);
         }
@@ -152,7 +153,7 @@ namespace Silverdash360.Native
             byte[] value = Get(category, setting, 2);
             if (value == null)
             {
-                throw new InvalidOperationException(string.Format("Setting {0}/{1:X} can't be read.", category, setting));
+                throw new InvalidOperationException(Strings.Format("XConfig.CantRead", category, setting));
             }
             return (ushort)((value[0] << 8) | value[1]);
         }
@@ -178,7 +179,7 @@ namespace Silverdash360.Native
         {
             if (status < 0)
             {
-                throw new InvalidOperationException(string.Format("Setting {0}/{1:X} wasn't written ({2:X8}).", category, setting, status));
+                throw new InvalidOperationException(Strings.Format("XConfig.NotWritten", category, setting, status));
             }
         }
 
@@ -187,7 +188,7 @@ namespace Silverdash360.Native
             int status = VdSetOption(option, value, 0);
             if (status < 0)
             {
-                throw new InvalidOperationException(string.Format("Video option {0} wasn't set ({1:X8}).", option, status));
+                throw new InvalidOperationException(Strings.Format("XConfig.VideoOptionNotSet", option, status));
             }
         }
 
@@ -217,7 +218,7 @@ namespace Silverdash360.Native
             int status = XAudioSetSpeakerConfig(flags);
             if (status < 0)
             {
-                throw new InvalidOperationException(string.Format("The speakers weren't set ({0:X8}).", status));
+                throw new InvalidOperationException(Strings.Format("XConfig.SpeakersNotSet", status));
             }
         }
 
@@ -268,7 +269,7 @@ namespace Silverdash360.Native
                 int status = NtSetSystemTime(time.Address, 0);
                 if (status < 0)
                 {
-                    throw new InvalidOperationException(string.Format("The clock wasn't set ({0:X8}).", status));
+                    throw new InvalidOperationException(Strings.Format("XConfig.ClockNotSet", status));
                 }
             }
         }
@@ -401,7 +402,7 @@ namespace Silverdash360.Native
                 uint result = XamSetConsoleFriendlyName(buffer.Address);
                 if (result != 0)
                 {
-                    throw new InvalidOperationException(string.Format("The console wasn't named ({0:X8}).", result));
+                    throw new InvalidOperationException(Strings.Format("XConfig.NotNamed", result));
                 }
             }
         }

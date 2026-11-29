@@ -38,6 +38,8 @@ namespace Silverdash360
         {
             LogFile.Start();
             Log.Write("Starting Silverdash360 {0}", SettingsModule.VersionDetail());
+            // The language, before anything is shown, an update's install too.
+            Languages.Start();
             if (StartPendingInstall())
             {
                 return;
@@ -60,6 +62,8 @@ namespace Silverdash360
         // In host when given, else as the root visual.
         private void StartDashboard(Panel host)
         {
+            // The language, before anything is shown.
+            Languages.Start();
             ProfileService profiles = new ProfileService();
             XamContentSource content = new XamContentSource();
             XboxFileSystem files = new XboxFileSystem();
@@ -153,7 +157,7 @@ namespace Silverdash360
             // The root visual can be set only once: a panel the dashboard can
             // go into if the install fails.
             Grid root = new Grid { Background = new SolidColorBrush(Colors.Black) };
-            TextBlock status = Theme.TextBlock("Installing an update...", 28, Theme.Text);
+            TextBlock status = Theme.TextBlock(Strings.Get("App.InstallingUpdate"), 28, Theme.Text);
             status.HorizontalAlignment = HorizontalAlignment.Center;
             status.VerticalAlignment = VerticalAlignment.Center;
             root.Children.Add(status);
@@ -164,7 +168,7 @@ namespace Silverdash360
                 Background.OnUi(delegate
                 {
                     StartDashboard(root);
-                    Context.ShowStatus("Update failed: " + error);
+                    Context.ShowStatus(Strings.Format("App.UpdateFailed", error));
                 });
             }) { IsBackground = true, Name = "Install" }.Start();
             return true;
@@ -177,7 +181,7 @@ namespace Silverdash360
             e.Handled = true;
             if (Context != null)
             {
-                Context.ShowStatus("Something went wrong: " + e.ExceptionObject.Message);
+                Context.ShowStatus(Strings.Format("App.SomethingWentWrong", e.ExceptionObject.Message));
             }
         }
     }

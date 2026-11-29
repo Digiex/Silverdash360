@@ -55,6 +55,46 @@ namespace Silverdash360.Services
             });
         }
 
+        /// <summary>
+        /// One stored value, read from the file now, before the settings have
+        /// loaded: for what's needed before anything is shown, such as the
+        /// language. Null when it isn't stored.
+        /// </summary>
+        public static string ReadNow(string key)
+        {
+            string value;
+            if (values.TryGetValue(key, out value))
+            {
+                return value;
+            }
+            foreach (string line in (AppStorage.ReadText(FileName) ?? "").Split('\n'))
+            {
+                int equals = line.IndexOf('=');
+                if (equals > 0 && line.Substring(0, equals).Trim() == key)
+                {
+                    return line.Substring(equals + 1).Trim();
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Writes the settings now, as before Silverdash360 starts again.</summary>
+        public static void SaveNow()
+        {
+            if (!IsLoaded)
+            {
+                // Writing now would drop what's stored and not read yet.
+                Save();
+                return;
+            }
+            StringBuilder text = new StringBuilder();
+            foreach (KeyValuePair<string, string> pair in values)
+            {
+                text.Append(pair.Key).Append('=').Append(pair.Value).Append('\n');
+            }
+            AppStorage.WriteText(FileName, text.ToString());
+        }
+
         public static string Get(string key, string fallback)
         {
             string value;

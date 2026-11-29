@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Native;
 using Silverdash360.Services;
 using Silverdash360.Services.Files;
@@ -99,7 +100,7 @@ namespace Silverdash360.Pages
         {
             if (size > MaxPictureSize)
             {
-                throw new IOException("The picture is larger than " + MaxPictureSize / (1024 * 1024) + " MB.");
+                throw new IOException(Strings.Format("Wallpaper.PictureTooLarge", MaxPictureSize / (1024 * 1024)));
             }
             using (KernelFile file = files.OpenRead(path))
             using (NativeBuffer block = new NativeBuffer(ReadBlock))

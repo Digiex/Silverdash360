@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 
@@ -54,7 +55,7 @@ namespace Silverdash360.Pages
             base.OnNavigatedTo(e);
             string name;
             NavigationContext.QueryString.TryGetValue("shelf", out name);
-            shelf = App.Modules.OfType<LibraryModule>().FirstOrDefault(m => m.Header == name);
+            shelf = App.Modules.OfType<LibraryModule>().FirstOrDefault(m => m.Id == name);
             if (shelf == null)
             {
                 return;
@@ -64,43 +65,43 @@ namespace Silverdash360.Pages
             {
                 new Setting
                 {
-                    Title = "Show",
+                    Title = Strings.Get("Shelf.Option.Show"),
                     Choices = () => options.ShowChoices(shelf.AllTitles),
                     Get = () => options.Show,
                     Set = v => options.Show = v,
                 },
                 new Setting
                 {
-                    Title = "Stored on",
+                    Title = Strings.Get("Shelf.Option.StoredOn"),
                     Choices = () => options.LocationChoices(shelf.AllTitles),
                     Get = () => options.Location,
                     Set = v => options.Location = v,
                 },
                 new Setting
                 {
-                    Title = "Sort by",
+                    Title = Strings.Get("Shelf.Option.SortBy"),
                     Choices = () => ShelfOptions.Sorts,
                     Get = () => options.Sort,
                     Set = v => options.Sort = v,
                 },
                 new Setting
                 {
-                    Title = "View",
+                    Title = Strings.Get("Shelf.Option.View"),
                     Choices = () => new List<ShelfOptions.Choice>
                     {
-                        new ShelfOptions.Choice { Key = "covers", Name = "Covers" },
-                        new ShelfOptions.Choice { Key = "list", Name = "List" },
+                        new ShelfOptions.Choice { Key = "covers", Name = Strings.Get("Shelf.View.Covers") },
+                        new ShelfOptions.Choice { Key = "list", Name = Strings.Get("Shelf.View.List") },
                     },
                     Get = () => options.ListView ? "list" : "covers",
                     Set = v => options.ListView = v == "list",
                 },
                 new Setting
                 {
-                    Title = "A button",
+                    Title = Strings.Get("Shelf.Option.AButton"),
                     Choices = () => new List<ShelfOptions.Choice>
                     {
-                        new ShelfOptions.Choice { Key = "details", Name = "Show details (START plays)" },
-                        new ShelfOptions.Choice { Key = "play", Name = "Play (START shows details)" },
+                        new ShelfOptions.Choice { Key = "details", Name = Strings.Get("Shelf.AButton.Details") },
+                        new ShelfOptions.Choice { Key = "play", Name = Strings.Get("Shelf.AButton.Play") },
                     },
                     Get = () => options.APlays ? "play" : "details",
                     Set = v => options.APlays = v == "play",
@@ -127,7 +128,7 @@ namespace Silverdash360.Pages
         {
             ShelfText.Text = shelf.Header;
             int shown = shelf.Options.Apply(shelf.AllTitles).Count;
-            CountText.Text = shown + (shown == 1 ? " title" : " titles");
+            CountText.Text = Strings.Count("Shelf.Titles", shown);
             Items.Items = settings.Cast<object>().ToList();
             Items.SelectedIndex = Math.Max(0, selected);
         }

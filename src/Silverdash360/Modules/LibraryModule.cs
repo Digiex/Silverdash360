@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Services;
 
@@ -21,7 +22,9 @@ namespace Silverdash360.Modules
     /// </summary>
     public sealed class LibraryModule : DashboardModule
     {
+        private readonly string id;
         private readonly string header;
+        private readonly string countKey;
         private readonly int order;
         private readonly Func<Library, IEnumerable<TitleEntry>> select;
         private readonly string emptyText;
@@ -47,15 +50,22 @@ namespace Silverdash360.Modules
             public int Count;
         }
 
-        public LibraryModule(DashboardContext context, string header, int order,
+        /// <summary>
+        /// A shelf: id names it in English and keys its settings, header is
+        /// what the hub shows, and countKey's .One and .Other count its
+        /// titles ("12 games").
+        /// </summary>
+        public LibraryModule(DashboardContext context, string id, string header, string countKey, int order,
                              Func<Library, IEnumerable<TitleEntry>> select, string emptyText)
             : base(context)
         {
+            this.id = id;
             this.header = header;
+            this.countKey = countKey;
             this.order = order;
             this.select = select;
             this.emptyText = emptyText;
-            options = new ShelfOptions(header);
+            options = new ShelfOptions(id);
             Settings.Loaded += delegate { OptionsChanged(); };
         }
 
@@ -79,6 +89,7 @@ namespace Silverdash360.Modules
             Refresh();
         }
 
+        public override string Id { get { return id; } }
         public override string Header { get { return header; } }
         public override int Order { get { return order; } }
 
@@ -87,9 +98,9 @@ namespace Silverdash360.Modules
             get
             {
                 string a = grid != null && grid.SelectedItem is LetterGroup
-                    ? (lettersOnly ? "A show " + header : "A letters only")
-                    : options.APlays ? "A play   START details" : "A details   START play";
-                return a + "   X search   Y " + (listView ? "covers" : "list") + "   BACK options";
+                    ? (lettersOnly ? Strings.Format("Library.Legend.ShowShelf", header) : Strings.Get("Library.Legend.LettersOnly"))
+                    : Strings.Get(options.APlays ? "Library.Legend.APlays" : "Library.Legend.ADetails");
+                return Strings.Format("Library.Legend", a, Strings.Get(listView ? "Library.Legend.Covers" : "Library.Legend.List"));
             }
         }
 
@@ -161,7 +172,7 @@ namespace Silverdash360.Modules
                         e.Handled = true;
                         break;
                     case GamePadButton.Back:
-                        Context.OpenShelfOptions(header);
+                        Context.OpenShelfOptions(id);
                         e.Handled = true;
                         break;
                     case GamePadButton.Start:
@@ -235,7 +246,7 @@ namespace Silverdash360.Modules
         // "12 games", "1 app".
         private string CountText(int count)
         {
-            return count + " " + (count == 1 ? header.TrimEnd('s') : header);
+            return Strings.Count(countKey, count);
         }
 
         // The letter a title goes under.
@@ -290,12 +301,9 @@ namespace Silverdash360.Modules
 
         private static string Describe(TitleEntry title)
         {
-            string text = title.Name;
-            if (title.LastPlayed.HasValue)
-            {
-                text += "  ·  last played " + title.LastPlayed.Value.ToString("d");
-            }
-            return text;
+            return title.LastPlayed.HasValue
+                ? Strings.Format("Library.LastPlayed", title.Name, Strings.Date(title.LastPlayed.Value))
+                : title.Name;
         }
 
         public override void Activate()
@@ -309,8 +317,8 @@ namespace Silverdash360.Modules
             {
                 return;
             }
-            grid.EmptyText = !Context.Library.IsLoaded ? "Looking for content..."
-                : options.IsFiltered ? "Nothing here matches the filter. BACK changes it." : emptyText;
+            grid.EmptyText = !Context.Library.IsLoaded ? Strings.Get("Library.Loading")
+                : options.IsFiltered ? Strings.Get("Library.NoMatch") : emptyText;
             // Showing the new items selects one, so what was selected is kept first.
             string letter = lastLetter;
             TitleEntry selected = lastSelected;

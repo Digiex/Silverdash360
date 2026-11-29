@@ -52,7 +52,8 @@ namespace Silverdash360.Pages
                     Play(entry);
                     return;
                 }
-                ShowError("This can't be played" + (e.ErrorException != null ? ": " + e.ErrorException.Message : "."));
+                ShowError(e.ErrorException != null ? Strings.Format("Player.CantPlayBecause", e.ErrorException.Message)
+                                                   : Strings.Get("Player.CantPlay"));
             };
             Player.CurrentStateChanged += delegate { Log.Write("Player: {0} is {1}", Media.Current, Player.CurrentState); };
             // X and Y aren't transport buttons, so they come up to the page.
@@ -114,7 +115,7 @@ namespace Silverdash360.Pages
             {
                 if (!wrap)
                 {
-                    QueueText.Text = "End of the queue.   X previous   Y next";
+                    QueueText.Text = Strings.Get("Player.EndOfQueue");
                     return;
                 }
                 next = (next + Media.Queue.Count) % Media.Queue.Count;
@@ -128,14 +129,14 @@ namespace Silverdash360.Pages
             MediaEntry entry = Media.Current;
             if (entry == null)
             {
-                ShowError("Nothing to play.");
+                ShowError(Strings.Get("Player.NothingToPlay"));
                 return;
             }
             bool music = entry.Kind == MediaKind.Music;
-            KindText.Text = music ? "music" : "video";
+            KindText.Text = music ? Strings.Get("Player.Kind.Music") : Strings.Get("Player.Kind.Video");
             TitleText.Text = entry.Name;
             ArtistText.Text = string.Join("  ·  ", new[] { entry.Artist, entry.Album }.Where(s => !string.IsNullOrEmpty(s)).ToArray());
-            QueueText.Text = string.Format("{0} of {1}   X previous   Y next", Media.Position + 1, Media.Queue.Count);
+            QueueText.Text = Strings.Format("Player.Queue", Media.Position + 1, Media.Queue.Count);
             ErrorText.Text = "";
             // Music keeps its details on screen; a video's fade away.
             fadeInfo.Stop();
@@ -159,7 +160,7 @@ namespace Silverdash360.Pages
             }
             catch (Exception e)
             {
-                ShowError("Couldn't open it: " + e.Message);
+                ShowError(Strings.Format("Player.CouldNotOpen", e.Message));
             }
         }
 

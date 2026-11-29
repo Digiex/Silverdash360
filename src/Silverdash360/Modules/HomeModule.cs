@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 
 namespace Silverdash360.Modules
@@ -24,11 +25,12 @@ namespace Silverdash360.Modules
         {
         }
 
-        public override string Header { get { return "home"; } }
+        public override string Id { get { return "home"; } }
+        public override string Header { get { return Strings.Get("Hub.Section.Home"); } }
         public override int Order { get { return 10; } }
         public override string Legend
         {
-            get { return "A play   START details   X search   Y " + (Context.Discs.IsTrayOpen ? "close tray" : "open tray"); }
+            get { return Strings.Format("Home.Legend", Strings.Get(Context.Discs.IsTrayOpen ? "Home.Legend.CloseTray" : "Home.Legend.OpenTray")); }
         }
 
         protected override FrameworkElement CreateView()
@@ -40,7 +42,7 @@ namespace Silverdash360.Modules
             view.RowDefinitions.Add(new RowDefinition { Height = new GridLength(140) });
 
             Grid recentHeader = new Grid { Margin = new Thickness(0, 0, 0, 10) };
-            recentHeader.Children.Add(Theme.TextBlock("jump back in", 22, Theme.SubText));
+            recentHeader.Children.Add(Theme.TextBlock(Strings.Get("Home.JumpBackIn"), 22, Theme.SubText));
             summary = Theme.TextBlock("", 18, Theme.SubText);
             summary.HorizontalAlignment = HorizontalAlignment.Right;
             recentHeader.Children.Add(summary);
@@ -64,7 +66,7 @@ namespace Silverdash360.Modules
             Grid.SetRow(recent, 1);
             view.Children.Add(recent);
 
-            TextBlock appsHeader = Theme.TextBlock("apps", 22, Theme.SubText);
+            TextBlock appsHeader = Theme.TextBlock(Strings.Get("Home.Apps"), 22, Theme.SubText);
             appsHeader.Margin = new Thickness(0, 14, 0, 10);
             Grid.SetRow(appsHeader, 2);
             view.Children.Add(appsHeader);
@@ -115,7 +117,7 @@ namespace Silverdash360.Modules
                     }
                     else if (e.Button == GamePadButton.Y)
                     {
-                        Context.ShowStatus(Context.Discs.IsTrayOpen ? "Closing the disc tray" : "Opening the disc tray");
+                        Context.ShowStatus(Strings.Get(Context.Discs.IsTrayOpen ? "Home.ClosingTray" : "Home.OpeningTray"));
                         Context.Discs.ToggleTray();
                         e.Handled = true;
                     }
@@ -171,7 +173,7 @@ namespace Silverdash360.Modules
                 return;
             }
             var library = Context.Library;
-            recent.EmptyText = library.IsLoaded ? "Nothing played yet. Your games and apps are in the next sections." : "Looking for content...";
+            recent.EmptyText = Strings.Get(library.IsLoaded ? "Home.NothingPlayed" : "Home.Loading");
             // The disc in the drive first, in place of its title.
             List<object> items = new List<object>();
             TitleEntry disc = Context.Discs.AsTitle(library);
@@ -184,7 +186,8 @@ namespace Silverdash360.Modules
             recent.Items = items;
             apps.Items = library.Apps.Where(a => a.IsInstalled).Cast<object>().ToList();
             summary.Text = library.IsLoaded
-                ? string.Format("{0} games  ·  {1} apps", library.Games.Count(), library.Apps.Count())
+                ? Strings.Format("Home.Summary", Strings.Count("Home.Summary.Games", library.Games.Count()),
+                  Strings.Count("Home.Summary.Apps", library.Apps.Count()))
                 : "";
         }
     }

@@ -98,7 +98,7 @@ namespace Silverdash360.Services
                     // curl's message, or GitHub's status: the log keeps it,
                     // settings says what it most likely means.
                     Log.Write("Update check failed: {0}", error.Message);
-                    why = "Couldn't reach GitHub. Check that the console is connected to the internet.";
+                    why = Strings.Get("Update.Check.Unreachable");
                 }
                 else
                 {
@@ -107,25 +107,25 @@ namespace Silverdash360.Services
                         release = Parse(Encoding.UTF8.GetString(body, 0, body.Length));
                         if (release == null)
                         {
-                            why = "The latest release can't be installed from here.";
+                            why = Strings.Get("Update.Check.NotInstallable");
                         }
                     }
                     catch (Exception e)
                     {
                         Log.Write("Update check: the answer is unreadable: {0}", e.Message);
-                        why = "GitHub's answer is unreadable.";
+                        why = Strings.Get("Update.Check.Unreadable");
                     }
                 }
                 if (release != null && release.Version <= than)
                 {
                     Log.Write("Update check: {0} is the latest", release.Tag);
-                    why = "Silverdash360 is up to date (" + BuildInfo.Version + ").";
+                    why = Strings.Format("Update.Check.UpToDate", BuildInfo.Version);
                     release = null;
                 }
                 else if (release != null && !offerSkipped && release.Tag == Settings.Get(SkipSetting, ""))
                 {
                     Log.Write("Update check: {0} is out, and skipped", release.Tag);
-                    why = release.Version + " is skipped.";
+                    why = Strings.Format("Update.Check.Skipped", release.Version);
                     release = null;
                 }
                 else if (release != null)
@@ -199,7 +199,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void Install(Release release, Action<string> progress, Action<string> failed)
         {
-            progress("Downloading " + release.Name + "...");
+            progress(Strings.Format("Update.Downloading", release.Name));
             Download(release, delegate(byte[] zip, string problem)
             {
                 if (problem != null)
@@ -225,20 +225,20 @@ namespace Silverdash360.Services
             catch (Exception e)
             {
                 Log.Write("Update {0}: the zip is unreadable: {1}", release.Tag, e);
-                failed("The download is unreadable: " + e.Message);
+                failed(Strings.Format("Update.DownloadUnreadable", e.Message));
                 return;
             }
-            progress("Installing " + release.Name + "...");
+            progress(Strings.Format("Update.Installing", release.Name));
             Background.Run(() => Put(contents), delegate(int count, Exception putError)
             {
                 if (putError != null)
                 {
                     Log.Write("Update {0} not installed: {1}", release.Tag, putError);
-                    failed("Couldn't install it: " + putError.Message);
+                    failed(Strings.Format("Update.InstallFailed", putError.Message));
                     return;
                 }
                 Log.Write("Installed {0}: {1} files; starting it", release.Tag, count);
-                progress("Starting " + release.Name + "...");
+                progress(Strings.Format("Update.Starting", release.Name));
                 Restart();
             });
         }
@@ -253,7 +253,7 @@ namespace Silverdash360.Services
             {
                 if (error != null)
                 {
-                    done(null, "The download failed: " + error.Message);
+                    done(null, Strings.Format("Update.DownloadFailed", error.Message));
                     return;
                 }
                 Background.Run(() => Verify(release, zip), delegate(string problem, Exception verifyError)
@@ -269,7 +269,7 @@ namespace Silverdash360.Services
         {
             if (release.ZipSize >= 0 && zip.Length != release.ZipSize)
             {
-                return string.Format("The download is {0} bytes, not {1}.", zip.Length, release.ZipSize);
+                return Strings.Format("Update.WrongSize", zip.Length, release.ZipSize);
             }
             if (release.ZipSha256 != null)
             {
@@ -281,7 +281,7 @@ namespace Silverdash360.Services
                 }
                 if (hex.ToString() != release.ZipSha256)
                 {
-                    return "The download isn't the release's: its SHA-256 differs.";
+                    return Strings.Get("Update.WrongHash");
                 }
             }
             return null;
@@ -303,7 +303,7 @@ namespace Silverdash360.Services
             }
             if (end < 0)
             {
-                throw new InvalidOperationException("It isn't a zip.");
+                throw new InvalidOperationException(Strings.Get("Update.Zip.NotZip"));
             }
             int count = U16(zip, end + 10);
             int at = (int)U32(zip, end + 16);
@@ -312,7 +312,7 @@ namespace Silverdash360.Services
             {
                 if (U32(zip, at) != 0x02014b50)
                 {
-                    throw new InvalidOperationException("Its directory is damaged.");
+                    throw new InvalidOperationException(Strings.Get("Update.Zip.Damaged"));
                 }
                 int method = U16(zip, at + 10);
                 int compressed = (int)U32(zip, at + 20);
@@ -327,7 +327,7 @@ namespace Silverdash360.Services
                 }
                 if (name.StartsWith("/") || name.Contains("..") || name.Contains(":"))
                 {
-                    throw new InvalidOperationException(name + " would go outside the dashboard's folder.");
+                    throw new InvalidOperationException(Strings.Format("Update.Zip.Outside", name));
                 }
                 if (method == 0)
                 {
@@ -342,7 +342,7 @@ namespace Silverdash360.Services
                         new StreamResourceInfo(new MemoryStream(zip), null), new Uri(name, UriKind.Relative));
                     if (file == null)
                     {
-                        throw new InvalidOperationException(name + " can't be read from it.");
+                        throw new InvalidOperationException(Strings.Format("Update.Zip.Unreadable", name));
                     }
                     using (Stream stream = file.Stream)
                     using (MemoryStream bytes = new MemoryStream())
@@ -359,7 +359,7 @@ namespace Silverdash360.Services
             }
             if (!contents.ContainsKey("Silverdash360.dll"))
             {
-                throw new InvalidOperationException("It has no Silverdash360.dll.");
+                throw new InvalidOperationException(Strings.Get("Update.Zip.NoDll"));
             }
             return contents;
         }
@@ -554,7 +554,7 @@ namespace Silverdash360.Services
             string folder = AppFolder.Path(files);
             if (folder == null || files.IsReadOnly(folder))
             {
-                throw new IOException("The dashboard's folder can't be written.");
+                throw new IOException(Strings.Get("Update.FolderReadOnly"));
             }
             return folder;
         }
@@ -620,7 +620,7 @@ namespace Silverdash360.Services
                         null);
                     if (response.Status != 200)
                     {
-                        throw new IOException("GitHub answered " + response.Status + ".");
+                        throw new IOException(Strings.Format("Update.GitHubStatus", response.Status));
                     }
                     return response.Body;
                 }

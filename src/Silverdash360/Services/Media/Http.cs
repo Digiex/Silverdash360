@@ -129,7 +129,7 @@ namespace Silverdash360.Services.Media
                     int got = Reader.Read(block, 0, (int)Math.Min(block.Length, count));
                     if (got <= 0)
                     {
-                        throw new IOException("The server closed the connection early.");
+                        throw new IOException(Strings.Get("MediaSource.Http.ClosedEarly"));
                     }
                     body.Write(block, 0, got);
                     count -= got;
@@ -190,7 +190,7 @@ namespace Silverdash360.Services.Media
                 string[] parts = status.Split(' ');
                 if (parts.Length < 2 || !parts[0].StartsWith("HTTP/") || !int.TryParse(parts[1], out response.Status))
                 {
-                    throw new IOException("Not an HTTP response: " + status);
+                    throw new IOException(Strings.Format("MediaSource.Http.NotHttp", status));
                 }
                 string line;
                 while ((line = reader.ReadLine()).Length > 0)
@@ -217,7 +217,7 @@ namespace Silverdash360.Services.Media
             {
                 if (response.Status != 200)
                 {
-                    throw new IOException(url + " answered " + response.Status + ".");
+                    throw new IOException(Strings.Format("MediaSource.Http.Answered", url, response.Status));
                 }
                 return response.ReadText();
             }
@@ -241,7 +241,7 @@ namespace Silverdash360.Services.Media
         {
             if (!socket.WaitReadable(Http.Timeout))
             {
-                throw new IOException("The server didn't answer.");
+                throw new IOException(Strings.Get("MediaSource.Http.NoAnswer"));
             }
             start = 0;
             end = socket.Receive(buffer, buffer.Length);
@@ -256,7 +256,7 @@ namespace Silverdash360.Services.Media
             {
                 if (start == end && !Fill())
                 {
-                    throw new IOException("The server closed the connection.");
+                    throw new IOException(Strings.Get("MediaSource.Http.Closed"));
                 }
                 int newline = Array.IndexOf(buffer.Bytes, (byte)'\n', start, end - start);
                 int stop = newline < 0 ? end : newline;

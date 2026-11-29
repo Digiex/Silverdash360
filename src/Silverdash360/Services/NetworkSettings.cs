@@ -92,23 +92,45 @@ namespace Silverdash360.Services
             return new SettingChoice { Name = name, Value = value };
         }
 
+        /// <summary>
+        /// A page's shown title, by its id (<see cref="Page"/>, <see cref="Configure"/>...);
+        /// null for a page that isn't Network Settings'. The ids stay English: they're
+        /// in the page's address and the page saved to come back to after a start again.
+        /// </summary>
+        public static string PageTitle(string page)
+        {
+            switch (page)
+            {
+                case Page: return Strings.Get("Network.Page.NetworkSettings");
+                case Configure: return Strings.Get("Network.Page.Configure");
+                case IpPage: return Strings.Get("Network.Page.Ip");
+                case DnsPage: return Strings.Get("Network.Page.Dns");
+                case WirelessPage: return Strings.Get("Network.Page.Wireless");
+                case PppoePage: return Strings.Get("Network.Page.Pppoe");
+                case AdvancedPage: return Strings.Get("Network.Page.Advanced");
+                case TestPage: return Strings.Get("Network.Page.Test");
+                case StatisticsPage: return Strings.Get("Network.Page.Statistics");
+                default: return null;
+            }
+        }
+
         /// <summary>Adds Network Settings' pages to Console Settings'.</summary>
         public static void Add(List<ConsoleSetting> all)
         {
             all.Add(new ConsoleSetting
             {
-                Group = Page, Title = Configure, Description = "Set up your network connection",
+                Group = Page, Title = PageTitle(Configure), Description = Strings.Get("Network.Configure.Description"),
                 Opens = Configure, OnOpen = () => draft = XNet.LoadParameters(),
                 Value = ConnectionType,
             });
             all.Add(new ConsoleSetting
             {
-                Group = Page, Title = TestPage, Description = "See whether the console reaches the Internet and Xbox Live",
+                Group = Page, Title = PageTitle(TestPage), Description = Strings.Get("Network.Test.Description"),
                 Opens = TestPage, OnOpen = () => StartTest(TestPage),
             });
             all.Add(new ConsoleSetting
             {
-                Group = Page, Title = StatisticsPage, Description = "Measure the connection's latency, packet loss and speeds",
+                Group = Page, Title = PageTitle(StatisticsPage), Description = Strings.Get("Network.Statistics.Description"),
                 Opens = StatisticsPage, OnOpen = () => StartTest(StatisticsPage),
             });
             AddStatus(all);
@@ -128,14 +150,14 @@ namespace Silverdash360.Services
             Func<int, string> address = offset =>
             {
                 uint value = BigEndian.U32(XNet.ConfigStatus(), offset);
-                return value == 0 ? "Not available" : XNet.FormatAddress(value);
+                return value == 0 ? Strings.Get("Network.NotAvailable") : XNet.FormatAddress(value);
             };
-            all.Add(Info(Page, "Connection", ConnectionType));
-            all.Add(Info(Page, "IP Address", () => address(0x04)));
-            all.Add(Info(Page, "Subnet Mask", () => address(0x08)));
-            all.Add(Info(Page, "Gateway", () => address(0x0C)));
-            all.Add(Info(Page, "Primary DNS Server", () => address(0x1C)));
-            all.Add(Info(Page, "Secondary DNS Server", () => address(0x20)));
+            all.Add(Info(Page, Strings.Get("Network.Status.Connection"), ConnectionType));
+            all.Add(Info(Page, Strings.Get("Network.Field.IpAddress"), () => address(0x04)));
+            all.Add(Info(Page, Strings.Get("Network.Field.SubnetMask"), () => address(0x08)));
+            all.Add(Info(Page, Strings.Get("Network.Field.Gateway"), () => address(0x0C)));
+            all.Add(Info(Page, Strings.Get("Network.Field.PrimaryDns"), () => address(0x1C)));
+            all.Add(Info(Page, Strings.Get("Network.Field.SecondaryDns"), () => address(0x20)));
         }
 
         private static ConsoleSetting Info(string group, string title, Func<string> value)
@@ -148,14 +170,14 @@ namespace Silverdash360.Services
             uint link = XNet.LinkStatus();
             if ((link & 1) == 0)
             {
-                return "Not connected";
+                return Strings.Get("Network.Connection.NotConnected");
             }
             if ((link & 0x20) == 0)
             {
-                return "Wired";
+                return Strings.Get("Network.Connection.Wired");
             }
             string ssid = CurrentSsid();
-            return ssid.Length > 0 ? "Wireless: " + ssid : "Wireless";
+            return ssid.Length > 0 ? Strings.Format("Network.Connection.WirelessTo", ssid) : Strings.Get("Network.Connection.Wireless");
         }
 
         private static void AddConfigure(List<ConsoleSetting> all)
@@ -164,42 +186,42 @@ namespace Silverdash360.Services
             // what's set when it's manual (0x922DB7A4).
             all.Add(new ConsoleSetting
             {
-                Group = Configure, Title = IpPage, Description = "Basic Settings: the console's IP address",
-                Opens = IpPage, Value = () => DraftFlag(StaticIp) ? "Manual" : "Automatic",
+                Group = Configure, Title = PageTitle(IpPage), Description = Strings.Get("Network.Ip.Description"),
+                Opens = IpPage, Value = () => DraftFlag(StaticIp) ? Strings.Get("Network.Manual") : Strings.Get("Network.Automatic"),
             });
             all.Add(new ConsoleSetting
             {
-                Group = Configure, Title = DnsPage, Description = "Basic Settings: the DNS servers",
-                Opens = DnsPage, Value = () => DraftFlag(ManualDns) ? "Manual" : "Automatic",
+                Group = Configure, Title = PageTitle(DnsPage), Description = Strings.Get("Network.Dns.Description"),
+                Opens = DnsPage, Value = () => DraftFlag(ManualDns) ? Strings.Get("Network.Manual") : Strings.Get("Network.Automatic"),
             });
             if (WirelessAdapter())
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = Configure, Title = WirelessPage, Description = "Basic Settings: the wireless network",
+                    Group = Configure, Title = PageTitle(WirelessPage), Description = Strings.Get("Network.Wireless.Description"),
                     Opens = WirelessPage, OnOpen = Scan,
                     Value = () =>
                     {
                         string ssid = CurrentSsid();
-                        return ssid.Length > 0 ? ssid : "Not set";
+                        return ssid.Length > 0 ? ssid : Strings.Get("Network.NotSet");
                     },
                 });
             }
             all.Add(new ConsoleSetting
             {
-                Group = Configure, Title = PppoePage, Description = "Additional Settings: PPPoE, for an Internet connection that asks for a user name",
-                Opens = PppoePage, Value = () => DraftFlag(UsesPppoe) ? DraftText(PppoeUser, 0x40) : "Off",
+                Group = Configure, Title = PageTitle(PppoePage), Description = Strings.Get("Network.Pppoe.Description"),
+                Opens = PppoePage, Value = () => DraftFlag(UsesPppoe) ? DraftText(PppoeUser, 0x40) : Strings.Get("Network.Pppoe.Off"),
             });
             all.Add(new ConsoleSetting
             {
-                Group = Configure, Title = AdvancedPage, Description = "Additional Settings: host name and alternate MAC address",
+                Group = Configure, Title = PageTitle(AdvancedPage), Description = Strings.Get("Network.Advanced.Description"),
                 Opens = AdvancedPage,
             });
             all.Add(new ConsoleSetting
             {
-                Group = Configure, Title = "Restore to Factory Defaults", Description = "Additional Settings: forget all network settings",
-                Run = host => host.Confirm("Restore to Factory Defaults",
-                                           "Are you sure you want to restore your network settings to factory defaults?", delegate
+                Group = Configure, Title = Strings.Get("Network.Restore"), Description = Strings.Get("Network.Restore.Description"),
+                Run = host => host.Confirm(Strings.Get("Network.Restore"),
+                                           Strings.Get("Network.Restore.Question"), delegate
                 {
                     // As the Xbox Dashboard (0x922DC2C0): the wireless network
                     // forgotten and the configuration cleared, then saved.
@@ -208,7 +230,7 @@ namespace Silverdash360.Services
                         Forget();
                     }
                     draft = new byte[XNet.ParametersSize];
-                    Save(host, "Your network settings are back to the factory defaults.");
+                    Save(host, Strings.Get("Network.Restore.Done"));
                 }),
             });
         }
@@ -217,57 +239,66 @@ namespace Silverdash360.Services
         {
             all.Add(new ConsoleSetting
             {
-                Group = IpPage, Title = "IP Settings", Effect = SettingEffect.Draft,
-                Choices = new List<SettingChoice> { Choice("Automatic", 0), Choice("Manual", 1) },
+                Group = IpPage, Title = PageTitle(IpPage), Effect = SettingEffect.Draft,
+                Choices = new List<SettingChoice> { Choice(Strings.Get("Network.Automatic"), 0), Choice(Strings.Get("Network.Manual"), 1) },
                 Read = () => DraftFlag(StaticIp) ? 1u : 0u,
                 Write = v => SetDraftFlag(StaticIp, v == 1),
             });
-            Func<string> automatic = () => DraftFlag(StaticIp) ? null : "Choose Manual to set this.";
-            all.Add(AddressField(IpPage, "IP Address", IpAddress, automatic, false));
-            all.Add(AddressField(IpPage, "Subnet Mask", SubnetMask, automatic, true));
-            all.Add(AddressField(IpPage, "Gateway", Gateway, automatic, false));
+            Func<string> automatic = () => DraftFlag(StaticIp) ? null : Strings.Get("Network.ChooseManual");
+            all.Add(AddressField(IpPage, "Network.Field.IpAddress", "Network.Field.IpAddress.Ask", "Network.Field.IpAddress.Invalid",
+                                 IpAddress, automatic, false));
+            all.Add(AddressField(IpPage, "Network.Field.SubnetMask", "Network.Field.SubnetMask.Ask", "Network.Field.SubnetMask.Invalid",
+                                 SubnetMask, automatic, true));
+            all.Add(AddressField(IpPage, "Network.Field.Gateway", "Network.Field.Gateway.Ask", "Network.Field.Gateway.Invalid",
+                                 Gateway, automatic, false));
             all.Add(Done(IpPage, () => !DraftFlag(StaticIp) || (BigEndian.U32(draft, IpAddress) != 0 && BigEndian.U32(draft, SubnetMask) != 0)
-                ? null : "Enter the IP address and subnet mask."));
+                ? null : Strings.Get("Network.Ip.Missing")));
         }
 
         private static void AddDns(List<ConsoleSetting> all)
         {
             all.Add(new ConsoleSetting
             {
-                Group = DnsPage, Title = "DNS Settings", Effect = SettingEffect.Draft,
-                Choices = new List<SettingChoice> { Choice("Automatic", 0), Choice("Manual", 1) },
+                Group = DnsPage, Title = PageTitle(DnsPage), Effect = SettingEffect.Draft,
+                Choices = new List<SettingChoice> { Choice(Strings.Get("Network.Automatic"), 0), Choice(Strings.Get("Network.Manual"), 1) },
                 Read = () => DraftFlag(ManualDns) ? 1u : 0u,
                 Write = v => SetDraftFlag(ManualDns, v == 1),
             });
-            Func<string> automatic = () => DraftFlag(ManualDns) ? null : "Choose Manual to set this.";
-            all.Add(AddressField(DnsPage, "Primary DNS Server", PrimaryDns, automatic, false));
-            all.Add(AddressField(DnsPage, "Secondary DNS Server", SecondaryDns, automatic, false));
+            Func<string> automatic = () => DraftFlag(ManualDns) ? null : Strings.Get("Network.ChooseManual");
+            all.Add(AddressField(DnsPage, "Network.Field.PrimaryDns", "Network.Field.PrimaryDns.Ask", "Network.Field.PrimaryDns.Invalid",
+                                 PrimaryDns, automatic, false));
+            all.Add(AddressField(DnsPage, "Network.Field.SecondaryDns", "Network.Field.SecondaryDns.Ask", "Network.Field.SecondaryDns.Invalid",
+                                 SecondaryDns, automatic, false));
             all.Add(Done(DnsPage, () => !DraftFlag(ManualDns) || BigEndian.U32(draft, PrimaryDns) != 0
-                ? null : "Enter the primary DNS server."));
+                ? null : Strings.Get("Network.Dns.Missing")));
         }
 
         // An address entered with the keyboard, 15 characters at most, checked
-        // as the Xbox Dashboard checks it (a mask's bits from the top).
-        private static ConsoleSetting AddressField(string group, string title, int offset, Func<string> disabled, bool mask)
+        // as the Xbox Dashboard checks it (a mask's bits from the top). Its
+        // title, what the keyboard asks and the message for a wrong one are
+        // strings' keys; the message's {0} is what was typed.
+        private static ConsoleSetting AddressField(string group, string titleKey, string askKey, string invalidKey,
+                                                   int offset, Func<string> disabled, bool mask)
         {
+            string title = Strings.Get(titleKey);
             return new ConsoleSetting
             {
                 Group = group, Title = title, Disabled = disabled,
                 Value = () =>
                 {
                     uint value = BigEndian.U32(draft, offset);
-                    return value == 0 ? "Not set" : XNet.FormatAddress(value);
+                    return value == 0 ? Strings.Get("Network.NotSet") : XNet.FormatAddress(value);
                 },
                 Run = host =>
                 {
                     uint value = BigEndian.U32(draft, offset);
-                    host.Ask(title, "Enter the " + title.ToLowerInvariant() + ", such as 192.168.1.10.",
+                    host.Ask(title, Strings.Get(askKey),
                              value == 0 ? "" : XNet.FormatAddress(value), typed =>
                     {
                         uint? address = XNet.ParseAddress(typed);
                         if (address == null || (mask && (~address.Value & (~address.Value + 1)) != 0))
                         {
-                            host.Status(typed + " isn't a valid " + title.ToLowerInvariant() + ".");
+                            host.Status(Strings.Format(invalidKey, typed));
                             return;
                         }
                         BigEndian.SetU32(draft, offset, address.Value);
@@ -282,7 +313,7 @@ namespace Silverdash360.Services
         {
             return new ConsoleSetting
             {
-                Group = group, Title = "Done", Description = "Save these settings",
+                Group = group, Title = Strings.Get("Network.Done"), Description = Strings.Get("Network.Done.Description"),
                 Run = host =>
                 {
                     string why = missing != null ? missing() : null;
@@ -291,7 +322,7 @@ namespace Silverdash360.Services
                         host.Status(why);
                         return;
                     }
-                    Save(host, "Your network settings are saved.");
+                    Save(host, Strings.Get("Network.Saved"));
                 },
             };
         }
@@ -308,46 +339,48 @@ namespace Silverdash360.Services
             catch (Exception e)
             {
                 Log.Write("Network settings weren't saved: {0}", e);
-                host.Status("Your network settings weren't saved: " + e.Message);
+                host.Status(Strings.Format("Network.NotSaved", e.Message));
             }
         }
 
         private static void AddPppoe(List<ConsoleSetting> all)
         {
-            all.Add(TextField(PppoePage, "User Name", PppoeUser, 0x40, false));
-            all.Add(TextField(PppoePage, "Password", PppoePassword, 0x40, true));
-            all.Add(TextField(PppoePage, "Service Name", PppoeService, 0x28, false));
+            all.Add(TextField(PppoePage, "Network.Pppoe.UserName", "Network.Pppoe.UserName.Ask", PppoeUser, 0x40, false));
+            all.Add(TextField(PppoePage, "Network.Pppoe.Password", "Network.Pppoe.Password.Ask", PppoePassword, 0x40, true));
+            all.Add(TextField(PppoePage, "Network.Pppoe.ServiceName", "Network.Pppoe.ServiceName.Ask", PppoeService, 0x28, false));
             all.Add(new ConsoleSetting
             {
-                Group = PppoePage, Title = "Clear Settings", Description = "Turn PPPoE off and clear its settings",
+                Group = PppoePage, Title = Strings.Get("Network.Pppoe.Clear"), Description = Strings.Get("Network.Pppoe.Clear.Description"),
                 Run = host =>
                 {
                     SetDraftText(PppoeUser, 0x40, "");
                     SetDraftText(PppoePassword, 0x40, "");
                     SetDraftText(PppoeService, 0x28, "");
-                    Save(host, "PPPoE is off.");
+                    Save(host, Strings.Get("Network.Pppoe.Cleared"));
                 },
             });
             all.Add(new ConsoleSetting
             {
-                Group = PppoePage, Title = "Done", Description = "Save these settings",
-                Run = host => Save(host, "Your PPPoE settings are saved."),
+                Group = PppoePage, Title = Strings.Get("Network.Done"), Description = Strings.Get("Network.Done.Description"),
+                Run = host => Save(host, Strings.Get("Network.Pppoe.Saved")),
             });
         }
 
         // Text entered with the keyboard, as the PPPoE fields and the host
         // name (63 or 39 characters at most). PPPoE is on with a user name.
-        private static ConsoleSetting TextField(string group, string title, int offset, int size, bool secret)
+        // Its title and what the keyboard asks are strings' keys.
+        private static ConsoleSetting TextField(string group, string titleKey, string askKey, int offset, int size, bool secret)
         {
+            string title = Strings.Get(titleKey);
             return new ConsoleSetting
             {
                 Group = group, Title = title,
                 Value = () =>
                 {
                     string text = DraftText(offset, size);
-                    return text.Length == 0 ? "Not set" : secret ? new string('*', text.Length) : text;
+                    return text.Length == 0 ? Strings.Get("Network.NotSet") : secret ? new string('*', text.Length) : text;
                 },
-                Run = host => host.Ask(title, "Enter the " + title.ToLowerInvariant() + ".", secret ? "" : DraftText(offset, size), typed =>
+                Run = host => host.Ask(title, Strings.Get(askKey), secret ? "" : DraftText(offset, size), typed =>
                 {
                     SetDraftText(offset, size, typed.Length > size - 1 ? typed.Substring(0, size - 1) : typed);
                     if (group == PppoePage)
@@ -365,12 +398,12 @@ namespace Silverdash360.Services
 
         private static void AddAdvanced(List<ConsoleSetting> all)
         {
-            all.Add(TextField(AdvancedPage, "Host Name", HostName, 0x28, false));
+            all.Add(TextField(AdvancedPage, "Network.Advanced.HostName", "Network.Advanced.HostName.Ask", HostName, 0x28, false));
             all.Add(new ConsoleSetting
             {
-                Group = AdvancedPage, Title = "Alternate MAC Address", Description = "12 hexadecimal digits; empty for none",
-                Value = () => DraftFlag(UsesAlternateMac) ? FormatMac() : "Not set",
-                Run = host => host.Ask("Alternate MAC Address", "Enter the alternate MAC address: 12 hexadecimal digits.",
+                Group = AdvancedPage, Title = Strings.Get("Network.Advanced.Mac"), Description = Strings.Get("Network.Advanced.Mac.Description"),
+                Value = () => DraftFlag(UsesAlternateMac) ? FormatMac() : Strings.Get("Network.NotSet"),
+                Run = host => host.Ask(Strings.Get("Network.Advanced.Mac"), Strings.Get("Network.Advanced.Mac.Ask"),
                                        DraftFlag(UsesAlternateMac) ? FormatMac().Replace("-", "") : "", typed =>
                 {
                     string hex = typed.Replace("-", "").Replace(":", "").Trim();
@@ -383,7 +416,7 @@ namespace Silverdash360.Services
                     // Twelve hex digits, the second even (0x922DF8C4).
                     if (hex.Length != 12 || !hex.All(Uri.IsHexDigit) || Convert.ToInt32(hex.Substring(1, 1), 16) % 2 != 0)
                     {
-                        host.Status(typed + " isn't a valid MAC address.");
+                        host.Status(Strings.Format("Network.Advanced.Mac.Invalid", typed));
                         return;
                     }
                     for (int i = 0; i < 6; i++)
@@ -396,8 +429,8 @@ namespace Silverdash360.Services
             });
             all.Add(new ConsoleSetting
             {
-                Group = AdvancedPage, Title = "Done", Description = "Save these settings",
-                Run = host => Save(host, "Your network settings are saved."),
+                Group = AdvancedPage, Title = Strings.Get("Network.Done"), Description = Strings.Get("Network.Done.Description"),
+                Run = host => Save(host, Strings.Get("Network.Saved")),
             });
         }
 
@@ -506,12 +539,12 @@ namespace Silverdash360.Services
             {
                 all.Add(new ConsoleSetting
                 {
-                    Group = WirelessPage, Title = "Disconnect", Description = "Forget " + current,
+                    Group = WirelessPage, Title = Strings.Get("Network.Wireless.Disconnect"), Description = Strings.Format("Network.Wireless.Forget", current),
                     Value = () => current,
                     Run = host =>
                     {
                         Forget();
-                        Save(host, "The console has forgotten " + current + ".");
+                        Save(host, Strings.Format("Network.Wireless.Forgotten", current));
                     },
                 });
             }
@@ -523,14 +556,16 @@ namespace Silverdash360.Services
                     Group = WirelessPage, Title = network.Ssid,
                     Description = SecurityName(network.Security),
                     Value = () => chosen.Ssid == current ? WirelessState(chosen.Ssid) : Bars(chosen.Rssi),
-                    Disabled = () => chosen.Security > 3 ? "The console can't join this kind of network." : null,
+                    Disabled = () => chosen.Security > 3 ? Strings.Get("Network.Wireless.CantJoin") : null,
                     Run = host => Join(host, chosen),
                 });
             }
             all.Add(new ConsoleSetting
             {
-                Group = WirelessPage, Title = scanning ? "Scanning..." : networks.Count == 0 ? "No networks found: scan again" : "Scan Again",
-                Description = "Look for wireless networks",
+                Group = WirelessPage,
+                Title = scanning ? Strings.Get("Network.Wireless.Scanning")
+                    : networks.Count == 0 ? Strings.Get("Network.Wireless.NoneFound") : Strings.Get("Network.Wireless.ScanAgain"),
+                Description = Strings.Get("Network.Wireless.Scan.Description"),
                 Run = host =>
                 {
                     Scan();
@@ -543,11 +578,11 @@ namespace Silverdash360.Services
         {
             switch (security)
             {
-                case 0: return "Unsecured";
+                case 0: return Strings.Get("Network.Security.None");
                 case 1: return "WEP";
                 case 2: return "WPA";
                 case 3: return "WPA2";
-                default: return "Not supported";
+                default: return Strings.Get("Network.Security.NotSupported");
             }
         }
 
@@ -562,18 +597,17 @@ namespace Silverdash360.Services
         {
             if (network.Security == 0)
             {
-                host.Confirm(network.Ssid, "This network is not secured. Anyone nearby can see what you send over it. Connect anyway?",
+                host.Confirm(network.Ssid, Strings.Get("Network.Wireless.Unsecured"),
                              () => Connect(host, network, new byte[0]));
                 return;
             }
-            string kind = network.Security == 1 ? "WEP key: 5 or 13 characters, or 10 or 26 hexadecimal digits"
-                                                : "password: 8 to 63 characters, or 64 hexadecimal digits";
-            host.Ask(network.Ssid, "Enter the " + kind + ".", "", typed =>
+            string ask = network.Security == 1 ? Strings.Get("Network.Wireless.AskWepKey") : Strings.Get("Network.Wireless.AskPassword");
+            host.Ask(network.Ssid, ask, "", typed =>
             {
                 byte[] key = Key(network.Security, typed);
                 if (key == null)
                 {
-                    host.Status("That isn't a valid " + (network.Security == 1 ? "WEP key." : "password."));
+                    host.Status(network.Security == 1 ? Strings.Get("Network.Wireless.InvalidWepKey") : Strings.Get("Network.Wireless.InvalidPassword"));
                     return;
                 }
                 Connect(host, network, key);
@@ -627,13 +661,13 @@ namespace Silverdash360.Services
                 XNet.SetOption(OptSsid, Ssid(network.Ssid));
                 Log.Write("Wireless network set: {0}", network.Ssid);
                 draft = XNet.LoadParameters();
-                Save(host, "Connecting to " + network.Ssid + "...");
+                Save(host, Strings.Format("Network.Wireless.ConnectingTo", network.Ssid));
                 WaitForJoin(host, network.Ssid);
             }
             catch (Exception e)
             {
                 Log.Write("Wireless network wasn't set: {0}", e);
-                host.Status("The console didn't join " + network.Ssid + ": " + e.Message);
+                host.Status(Strings.Format("Network.Wireless.NotJoined", network.Ssid, e.Message));
             }
         }
 
@@ -659,13 +693,13 @@ namespace Silverdash360.Services
         {
             if (WirelessUp())
             {
-                return "Connected";
+                return Strings.Get("Network.Wireless.Connected");
             }
             if (CableInUse())
             {
-                return "Saved: the network cable is in use";
+                return Strings.Get("Network.Wireless.CableInUse");
             }
-            return joining == ssid ? "Connecting..." : "Not connected";
+            return joining == ssid ? Strings.Get("Network.Wireless.Connecting") : Strings.Get("Network.Wireless.NotConnected");
         }
 
         // Says whether the network was joined: the wireless link up within
@@ -681,9 +715,10 @@ namespace Silverdash360.Services
                 {
                     Thread.Sleep(500);
                 }
-                string result = WirelessUp() ? "Connected to " + ssid + "."
-                    : CableInUse() ? ssid + " is saved. The console uses the network cable while it's plugged in; unplug it to use " + ssid + "."
-                    : "The console couldn't connect to " + ssid + ". Check the password and try again.";
+                string result = WirelessUp() ? Strings.Format("Network.Wireless.ConnectedTo", ssid)
+                    : CableInUse() ? Strings.Format("Network.Wireless.SavedCableInUse", ssid)
+                    : Strings.Format("Network.Wireless.CouldntConnect", ssid);
+
                 Log.Write("Wireless network {0}: {1}", ssid, WirelessUp() ? "connected" : CableInUse() ? "saved, the cable in use" : "not connected");
                 joining = null;
                 RaiseChanged();
@@ -718,15 +753,54 @@ namespace Silverdash360.Services
         // Dashboard's steps to the Live logon (0x922D8B90), each row
         // Testing..., Connected or Failed, and for the statistics then its
         // latency, upload and download tests (0x922F27E8). Rows a failed step
-        // keeps from running show Blocked.
+        // keeps from running show Blocked. A row's result is one of the
+        // states below, shown in the language's words, or a measurement
+        // already written out; the rows are by their English ids.
         private static readonly Dictionary<string, string> results = new Dictionary<string, string>();
         private static bool testing;
         private static string tested;
+        private const string ResultTesting = "testing";
+        private const string ResultConnected = "connected";
+        private const string ResultFailed = "failed";
+        private const string ResultBlocked = "blocked";
+        private const string ResultUnknown = "unknown";
         private static readonly string[] TestRows = { "Network", "Internet", "Xbox Live" };
         private static readonly string[] StatisticsRows =
         {
             "Network", "Internet", "Xbox Live", "Latency", "Packet loss", "Upload speed", "Download speed",
         };
+
+        // A test row's shown title, by its id.
+        private static string RowTitle(string row)
+        {
+            switch (row)
+            {
+                case "Network": return Strings.Get("Network.Test.Row.Network");
+                case "Internet": return Strings.Get("Network.Test.Row.Internet");
+                case "Xbox Live": return Strings.Get("Network.Test.Row.XboxLive");
+                case "Latency": return Strings.Get("Network.Test.Row.Latency");
+                case "Packet loss": return Strings.Get("Network.Test.Row.PacketLoss");
+                case "Upload speed": return Strings.Get("Network.Test.Row.UploadSpeed");
+                case "Download speed": return Strings.Get("Network.Test.Row.DownloadSpeed");
+                case "Signal strength": return Strings.Get("Network.Test.Row.SignalStrength");
+                case "Wi-Fi speed": return Strings.Get("Network.Test.Row.WifiSpeed");
+                default: return row;
+            }
+        }
+
+        // A row's result as shown: a state in words, or the measurement.
+        private static string ShowResult(string result)
+        {
+            switch (result)
+            {
+                case ResultTesting: return Strings.Get("Network.Test.Testing");
+                case ResultConnected: return Strings.Get("Network.Test.Connected");
+                case ResultFailed: return Strings.Get("Network.Test.Failed");
+                case ResultBlocked: return Strings.Get("Network.Test.Blocked");
+                case ResultUnknown: return Strings.Get("Network.Test.Unknown");
+                default: return result;
+            }
+        }
 
         private static void AddTest(List<ConsoleSetting> all, string page)
         {
@@ -739,15 +813,16 @@ namespace Silverdash360.Services
             foreach (string row in rows)
             {
                 string name = row;
-                all.Add(Info(page, name, () =>
+                all.Add(Info(page, RowTitle(name), () =>
                 {
                     string result;
-                    return tested == page && results.TryGetValue(name, out result) ? result : "Unknown";
+                    return ShowResult(tested == page && results.TryGetValue(name, out result) ? result : ResultUnknown);
                 }));
             }
             all.Add(new ConsoleSetting
             {
-                Group = page, Title = testing ? "Testing..." : "Test Again", Description = "Run the test again",
+                Group = page, Title = testing ? Strings.Get("Network.Test.Button.Testing") : Strings.Get("Network.Test.Button.Again"),
+                Description = Strings.Get("Network.Test.Button.Description"),
                 Run = host =>
                 {
                     StartTest(page);
@@ -772,9 +847,9 @@ namespace Silverdash360.Services
             results.Clear();
             foreach (string row in Rows(page))
             {
-                results[row] = "Blocked";
+                results[row] = ResultBlocked;
             }
-            results["Network"] = results["Internet"] = results["Xbox Live"] = "Testing...";
+            results["Network"] = results["Internet"] = results["Xbox Live"] = ResultTesting;
             RaiseChanged();
             new Thread(() => RunTest(page)) { IsBackground = true, Name = "Network test" }.Start();
         }
@@ -814,9 +889,9 @@ namespace Silverdash360.Services
             catch (Exception e)
             {
                 Log.Write("Network test failed: {0}", e);
-                foreach (string row in Rows(page).Where(r => results[r] == "Testing..."))
+                foreach (string row in Rows(page).Where(r => results[r] == ResultTesting).ToList())
                 {
-                    results[row] = "Failed";
+                    results[row] = ResultFailed;
                 }
             }
             finally
@@ -828,7 +903,7 @@ namespace Silverdash360.Services
 
         private static void Pass(string row)
         {
-            results[row] = "Connected";
+            results[row] = ResultConnected;
             RaiseChanged();
         }
 
@@ -841,12 +916,12 @@ namespace Silverdash360.Services
             {
                 if (name == row)
                 {
-                    results[name] = "Failed";
+                    results[name] = ResultFailed;
                     after = true;
                 }
                 else if (after)
                 {
-                    results[name] = tested == StatisticsPage ? "Blocked" : "Unknown";
+                    results[name] = tested == StatisticsPage ? ResultBlocked : ResultUnknown;
                 }
             }
         }
@@ -855,33 +930,35 @@ namespace Silverdash360.Services
         // formats; each test has 10 s, as the Xbox Dashboard gives it.
         private static void RunStatistics()
         {
-            results["Latency"] = results["Packet loss"] = "Testing...";
+            results["Latency"] = results["Packet loss"] = ResultTesting;
             RaiseChanged();
             int latency, loss;
             if (!Measure("latency", MeasureLatency, out latency, out loss))
             {
-                results["Latency"] = results["Packet loss"] = "Failed";
+                results["Latency"] = results["Packet loss"] = ResultFailed;
                 return;
             }
-            results["Latency"] = latency + " ms";
-            results["Packet loss"] = loss + "%";
-            results["Upload speed"] = "Testing...";
+            results["Latency"] = Strings.Format("Network.Statistics.Milliseconds", latency);
+            results["Packet loss"] = Strings.Format("Network.Statistics.Percent", loss);
+            results["Upload speed"] = ResultTesting;
             RaiseChanged();
-            results["Upload speed"] = Speed("upload", MeasureUpload);
-            if (results["Upload speed"] == "Failed")
+            string upload = Speed("upload", MeasureUpload);
+            results["Upload speed"] = upload ?? ResultFailed;
+            if (upload == null)
             {
                 return;
             }
-            results["Download speed"] = "Testing...";
+            results["Download speed"] = ResultTesting;
             RaiseChanged();
-            results["Download speed"] = Speed("download", MeasureDownload);
+            results["Download speed"] = Speed("download", MeasureDownload) ?? ResultFailed;
             if (WirelessAdapter())
             {
                 byte[] rssi = XNet.GetOption(OptRssi, 4);
                 byte[] speed = XNet.GetOption(OptLinkSpeed, 4);
-                results["Signal strength"] = rssi == null ? "Unknown"
-                    : Math.Max(0, Math.Min(100, ((int)BigEndian.U32(rssi, 0) + 100) * 2)) + "%";
-                results["Wi-Fi speed"] = speed == null ? "Unknown" : BigEndian.U32(speed, 0) / 1000000 + " Mbps";
+                results["Signal strength"] = rssi == null ? ResultUnknown
+                    : Strings.Format("Network.Statistics.Percent", Math.Max(0, Math.Min(100, ((int)BigEndian.U32(rssi, 0) + 100) * 2)));
+                results["Wi-Fi speed"] = speed == null ? ResultUnknown
+                    : Strings.Format("Network.Statistics.Mbps", (BigEndian.U32(speed, 0) / 1000000).ToString());
             }
         }
 
@@ -901,7 +978,7 @@ namespace Silverdash360.Services
             }
         }
 
-        // A rate in bits/s as the Xbox Dashboard shows it, or Failed for none.
+        // A rate in bits/s as the Xbox Dashboard shows it, or null for none.
         private static string Speed(string name, Func<double> test)
         {
             double bitsPerSecond;
@@ -912,9 +989,10 @@ namespace Silverdash360.Services
             catch (Exception e)
             {
                 Log.Write("Network statistics: the {0} test failed: {1}", name, e.Message);
-                return "Failed";
+                return null;
             }
-            return bitsPerSecond <= 0 ? "Failed" : ((bitsPerSecond + 5000) * 1e-6).ToString("0.00") + " Mbps";
+            return bitsPerSecond <= 0 ? null
+                : Strings.Format("Network.Statistics.Mbps", ((bitsPerSecond + 5000) * 1e-6).ToString("0.00"));
         }
 
         private const int EchoCount = 250;

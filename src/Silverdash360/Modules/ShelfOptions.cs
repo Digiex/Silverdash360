@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Native;
 using Silverdash360.Services;
@@ -37,21 +38,21 @@ namespace Silverdash360.Modules
 
         private static readonly List<Kind> Kinds = new List<Kind>
         {
-            new Kind { Key = Installed, Name = "Installed", Matches = t => t.IsInstalled },
-            new Kind { Key = "360", Name = "Xbox 360 games", Matches = t => LaunchType(t) == ContentType.GameOnDemand || LaunchType(t) == ContentType.GameTitle },
-            new Kind { Key = "arcade", Name = "Arcade", Matches = t => LaunchType(t) == ContentType.ArcadeTitle },
-            new Kind { Key = "indie", Name = "Indie and XNA", Matches = t => LaunchType(t) == ContentType.Xna || LaunchType(t) == ContentType.CommunityGame },
-            new Kind { Key = "demo", Name = "Demos", Matches = t => LaunchType(t) == ContentType.GameDemo },
-            new Kind { Key = "xbox", Name = "Original Xbox", Matches = t => t.Content.Any(c => c.Type == ContentType.XboxOriginalGame) || IsXbe(t) },
-            new Kind { Key = "homebrew", Name = "Homebrew", Matches = t => t.LaunchItem == null && t.Executables.Count > 0 && !IsXbe(t) },
-            new Kind { Key = "missing", Name = "Not installed", Matches = t => !t.IsInstalled },
+            new Kind { Key = Installed, Name = Strings.Get("Shelf.Kind.Installed"), Matches = t => t.IsInstalled },
+            new Kind { Key = "360", Name = Strings.Get("Shelf.Kind.Xbox360"), Matches = t => LaunchType(t) == ContentType.GameOnDemand || LaunchType(t) == ContentType.GameTitle },
+            new Kind { Key = "arcade", Name = Strings.Get("Shelf.Kind.Arcade"), Matches = t => LaunchType(t) == ContentType.ArcadeTitle },
+            new Kind { Key = "indie", Name = Strings.Get("Shelf.Kind.Indie"), Matches = t => LaunchType(t) == ContentType.Xna || LaunchType(t) == ContentType.CommunityGame },
+            new Kind { Key = "demo", Name = Strings.Get("Shelf.Kind.Demos"), Matches = t => LaunchType(t) == ContentType.GameDemo },
+            new Kind { Key = "xbox", Name = Strings.Get("Shelf.Kind.OriginalXbox"), Matches = t => t.Content.Any(c => c.Type == ContentType.XboxOriginalGame) || IsXbe(t) },
+            new Kind { Key = "homebrew", Name = Strings.Get("Shelf.Kind.Homebrew"), Matches = t => t.LaunchItem == null && t.Executables.Count > 0 && !IsXbe(t) },
+            new Kind { Key = "missing", Name = Strings.Get("Shelf.Kind.NotInstalled"), Matches = t => !t.IsInstalled },
         };
 
         public static readonly List<Choice> Sorts = new List<Choice>
         {
-            new Choice { Key = "name", Name = "Name" },
-            new Choice { Key = "size", Name = "Size" },
-            new Choice { Key = "played", Name = "Last played" },
+            new Choice { Key = "name", Name = Strings.Get("Shelf.Sort.Name") },
+            new Choice { Key = "size", Name = Strings.Get("Shelf.Sort.Size") },
+            new Choice { Key = "played", Name = Strings.Get("Shelf.Sort.Played") },
         };
 
         private static readonly Dictionary<uint, string> deviceNames = new Dictionary<uint, string>();
@@ -109,8 +110,8 @@ namespace Silverdash360.Modules
             List<TitleEntry> list = titles.ToList();
             List<Choice> choices = new List<Choice>
             {
-                new Choice { Key = Installed, Name = "Installed" },
-                new Choice { Key = All, Name = "Everything" },
+                new Choice { Key = Installed, Name = Strings.Get("Shelf.Kind.Installed") },
+                new Choice { Key = All, Name = Strings.Get("Shelf.Kind.Everything") },
             };
             choices.AddRange(Kinds.Where(k => k.Key != Installed && list.Any(k.Matches))
                                   .Select(k => new Choice { Key = k.Key, Name = k.Name }));
@@ -120,7 +121,7 @@ namespace Silverdash360.Modules
         /// <summary>The storage the shelf's titles are on, after "all".</summary>
         public List<Choice> LocationChoices(IEnumerable<TitleEntry> titles)
         {
-            List<Choice> choices = new List<Choice> { new Choice { Key = All, Name = "All storage" } };
+            List<Choice> choices = new List<Choice> { new Choice { Key = All, Name = Strings.Get("Shelf.AllStorage") } };
             choices.AddRange(titles.Select(t => LocationOf(t)).Where(l => l != null).Distinct()
                                    .Select(l => new Choice { Key = l, Name = LocationName(l) })
                                    .OrderBy(c => c.Name, StringComparer.OrdinalIgnoreCase));
@@ -206,11 +207,11 @@ namespace Silverdash360.Modules
                 int number;
                 if (drive == "Hdd1")
                 {
-                    return "Hard drive";
+                    return Strings.Get("Shelf.HardDrive");
                 }
                 if (drive.StartsWith("Usb") && int.TryParse(drive.Substring(3), out number))
                 {
-                    return "USB storage " + (number + 1);
+                    return Strings.Format("Shelf.UsbStorage", number + 1);
                 }
                 return drive;
             }
@@ -231,7 +232,7 @@ namespace Silverdash360.Modules
             {
                 return name;
             }
-            name = "Storage " + device;
+            name = Strings.Format("Shelf.Storage", device);
             try
             {
                 using (NativeBuffer buffer = new NativeBuffer(2 * 64))

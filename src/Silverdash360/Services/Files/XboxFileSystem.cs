@@ -151,7 +151,7 @@ namespace Silverdash360.Services.Files
             int status = TryList(device, out entries);
             if (status != Kernel.StatusSuccess)
             {
-                throw new IOException(string.Format("{0} can't be listed: 0x{1:X8}", device, status));
+                throw new IOException(Core.Strings.Format("FileSystem.CantList", device, status));
             }
             return entries;
         }
@@ -259,7 +259,7 @@ namespace Silverdash360.Services.Files
             // Folders go only when empty, whatever the file system would do.
             if (directory && List(path).Count > 0)
             {
-                throw new IOException(path + " isn't empty.");
+                throw new IOException(Core.Strings.Format("FileSystem.NotEmpty", path));
             }
             using (KernelFile file = KernelFile.Open(device, Kernel.Delete | Kernel.Synchronize,
                                                      Kernel.FileShareRead | Kernel.FileShareWrite | Kernel.FileShareDelete,
@@ -277,7 +277,7 @@ namespace Silverdash360.Services.Files
             string target = Resolve(to, out toDrive);
             if (fromDrive != toDrive)
             {
-                throw new IOException("Can't move between drives.");
+                throw new IOException(Core.Strings.Get("FileSystem.MoveBetweenDrives"));
             }
             Writable(fromDrive, from);
             using (KernelFile file = KernelFile.Open(source, Kernel.Delete | Kernel.Synchronize,
@@ -311,7 +311,7 @@ namespace Silverdash360.Services.Files
             drive = Drives.FirstOrDefault(d => string.Equals(d.Name, driveName, StringComparison.OrdinalIgnoreCase));
             if (drive == null)
             {
-                throw new FileNotFoundException("No drive " + driveName + ".");
+                throw new FileNotFoundException(Core.Strings.Format("FileSystem.NoDrive", driveName));
             }
             StringBuilder device = new StringBuilder(drive.DevicePath);
             for (int i = 1; i < parts.Length; i++)
@@ -331,7 +331,7 @@ namespace Silverdash360.Services.Files
         {
             if (drive.ReadOnly)
             {
-                throw new UnauthorizedAccessException(drive.Name + " is read-only.");
+                throw new UnauthorizedAccessException(Core.Strings.Format("FileSystem.ReadOnly", drive.Name));
             }
         }
 
@@ -419,15 +419,15 @@ namespace Silverdash360.Services.Files
         {
             switch ((uint)status)
             {
-                case 0xC0000034: return path + " doesn't exist.";
-                case 0xC000003A: return "The folder of " + path + " doesn't exist.";
-                case 0xC0000035: return path + " already exists.";
-                case 0xC0000022: return "Access to " + path + " is denied.";
-                case 0xC0000101: return path + " isn't empty.";
-                case 0xC0000103: return path + " isn't a folder.";
-                case 0xC00000BA: return path + " is a folder.";
-                case 0xC000007F: return "The drive is full.";
-                default: return string.Format("{0}: error {1:X8}.", path, status);
+                case 0xC0000034: return Core.Strings.Format("FileSystem.DoesNotExist", path);
+                case 0xC000003A: return Core.Strings.Format("FileSystem.FolderDoesNotExist", path);
+                case 0xC0000035: return Core.Strings.Format("FileSystem.AlreadyExists", path);
+                case 0xC0000022: return Core.Strings.Format("FileSystem.AccessDenied", path);
+                case 0xC0000101: return Core.Strings.Format("FileSystem.NotEmpty", path);
+                case 0xC0000103: return Core.Strings.Format("FileSystem.NotAFolder", path);
+                case 0xC00000BA: return Core.Strings.Format("FileSystem.IsAFolder", path);
+                case 0xC000007F: return Core.Strings.Get("FileSystem.DriveFull");
+                default: return Core.Strings.Format("FileSystem.Error", path, status);
             }
         }
     }
@@ -517,7 +517,7 @@ namespace Silverdash360.Services.Files
             }
             if (status != Kernel.StatusSuccess)
             {
-                throw new IOException(string.Format("Read failed: {0:X8}.", status));
+                throw new IOException(Core.Strings.Format("FileSystem.ReadFailed", status));
             }
             return (int)io.U32(4);
         }
@@ -528,7 +528,7 @@ namespace Silverdash360.Services.Files
             int status = Kernel.NtWriteFile(Handle, 0, 0, 0, io[0], buffer.Address, (uint)count, io[8]);
             if (status != Kernel.StatusSuccess)
             {
-                throw new IOException(string.Format("Write failed: {0:X8}.", status));
+                throw new IOException(Core.Strings.Format("FileSystem.WriteFailed", status));
             }
         }
 

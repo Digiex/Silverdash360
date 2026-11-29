@@ -61,6 +61,8 @@
     <Page Include="Pages\StoragePage.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="Pages\StoragePage.xaml.cs"><DependentUpon>Pages\StoragePage.xaml</DependentUpon></Compile>
     <Page Include="Pages\ThemePage.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="Pages\LanguagePage.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="Pages\LanguagePage.xaml.cs"><DependentUpon>Pages\LanguagePage.xaml</DependentUpon></Compile>
     <Page Include="Pages\ShelfOptionsPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="Pages\ShelfOptionsPage.xaml.cs"><DependentUpon>Pages\ShelfOptionsPage.xaml</DependentUpon></Compile>
     <Compile Include="Pages\ThemePage.xaml.cs"><DependentUpon>Pages\ThemePage.xaml</DependentUpon></Compile>
@@ -73,6 +75,8 @@
     <Compile Include="Pages\ThemeDraft.cs" />
     <Page Include="Pages\SystemSettingsPage.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="Pages\SystemSettingsPage.xaml.cs"><DependentUpon>Pages\SystemSettingsPage.xaml</DependentUpon></Compile>
+    <Compile Include="Core\Strings.cs" />
+    <Compile Include="Core\Languages.cs" />
     <Compile Include="Services\ConsoleSettings.cs" />
     <Compile Include="Services\ConsoleSettingsTables.cs" />
     <Compile Include="Services\NetworkSettings.cs" />
@@ -167,6 +171,30 @@
   <ItemGroup>
     <Resource Include="Assets\Digiex.png" />
   </ItemGroup>
+  <!-- The strings (Core\Strings.cs): English built into the assembly, and
+       each translation, Strings\Strings.<language>.resx, made into
+       Strings.<language>.resources beside default.xex, as the console's own
+       apps have theirs. Strings\Microsoft.Xbox has translations of the SDK's
+       controls (Microsoft.Xbox.Strings.<culture>.resx), which go beside the
+       runtime's own and come before them. See docs\translating.md. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Strings\Strings.resx">
+      <LogicalName>Silverdash360.Strings.resources</LogicalName>
+    </EmbeddedResource>
+    <Translation Include="Strings\Strings.*.resx" Exclude="Strings\Strings.resx" />
+    <Translation Include="Strings\Microsoft.Xbox\Microsoft.Xbox.Strings.*.resx" />
+  </ItemGroup>
+  <Target Name="BuildTranslations" BeforeTargets="XboxPackage" Condition="'@(Translation)' != ''">
+    <MakeDir Directories="$(IntermediateOutputPath)Strings" />
+    <GenerateResource Sources="@(Translation)" OutputResources="@(Translation->'$(IntermediateOutputPath)Strings\%(Filename).resources')">
+      <Output TaskParameter="OutputResources" ItemName="_TranslationFile" />
+    </GenerateResource>
+    <ItemGroup>
+      <Content Include="@(_TranslationFile)">
+        <Link>%(Filename)%(Extension)</Link>
+      </Content>
+    </ItemGroup>
+  </Target>
   <!-- Silverlight360.Https (https://github.com/Digiex/Silverlight360.Https): HTTPS with
        TLS 1.2 and 1.3 and Mozilla's root certificates, which the console's
        own HTTPS lacks; beside default.xex, with the root certificates it

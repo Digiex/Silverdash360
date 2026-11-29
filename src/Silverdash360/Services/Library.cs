@@ -337,7 +337,7 @@ namespace Silverdash360.Services
             {
                 return null;
             }
-            Report("Reading the profile...", null);
+            Report(Strings.Get("Library.Service.ReadingProfile"), null);
             string steps;
             LoadResult built = ReadProfileSteps(before, gamer, (int)(DateTime.UtcNow - started).TotalMilliseconds, out steps);
             Log.Write("Library: now for {0} in {1} ms: {2}", gamer != null ? gamer.Describe() : "nobody signed in",
@@ -534,7 +534,7 @@ namespace Silverdash360.Services
             }
             else
             {
-                Report("Opening the saved library...", null);
+                Report(Strings.Get("Library.Service.OpeningSaved"), null);
                 // The profile's packages are few: they go up with the first
                 // section, its themes among them.
                 if (profileCache != null)
@@ -633,7 +633,7 @@ namespace Silverdash360.Services
                 ? Owned(source.Enumerate(gamer.OfflineXuid, null, pace), gamer.OfflineXuid)
                 : new List<ContentItem>();
 
-            Report("Looking in the Apps and Games folders...", null);
+            Report(Strings.Get("Library.Service.LookingInFolders"), null);
             List<ExecutableItem> found = executables.Scan(knownExecutables, paceExecutable);
 
             // With a library saved, only the console's packages that start
@@ -657,13 +657,13 @@ namespace Silverdash360.Services
                 List<ContentItem> listed;
                 if (types == null)
                 {
-                    Report("Looking for content...", null);
-                    listed = source.Enumerate(0, count => Report("Looking for content... " + count + " found", null), pace);
+                    Report(Strings.Get("Library.Service.LookingForContent"), null);
+                    listed = source.Enumerate(0, count => Report(Strings.Format("Library.Service.LookingForContentFound", count), null), pace);
                     shared = listed;
                 }
                 else
                 {
-                    Report("Looking for games and apps...", null);
+                    Report(Strings.Get("Library.Service.LookingForGamesAndApps"), null);
                     listed = ListTypes(types);
                     pace();
                     // The kept records of the types not listed, with the
@@ -733,7 +733,7 @@ namespace Silverdash360.Services
                     if (percent != reported)
                     {
                         reported = percent;
-                        Report(string.Format("Reading {0} of {1} packages...", i + 1, toRead.Count), (double)i / toRead.Count);
+                        Report(Strings.Format("Library.Service.ReadingPackages", i + 1, toRead.Count), (double)i / toRead.Count);
                     }
                     toRead[i].Metadata = source.ReadMetadata(toRead[i], false);
                     toRead[i].HeaderRead = true;
@@ -808,7 +808,7 @@ namespace Silverdash360.Services
             LoadResult built = changed || !shown ? Build(content, found, gamer, played) : null;
             if (sharedChanged)
             {
-                Report("Saving the library...", 1);
+                Report(Strings.Get("Library.Service.Saving"), 1);
                 List<IList<ContentItem>> sections = CacheSections(built)
                     .Select(s => (IList<ContentItem>)s.Where(c => c.Owner == 0).ToList()).ToList();
                 cache.Save(sections, found, paceSave);
@@ -898,7 +898,7 @@ namespace Silverdash360.Services
             Name = "Xbox Dashboard",
             Collection = "Apps",
             Drive = "Flash",
-            Location = "Built into the console",
+            Location = Strings.Get("Library.Service.BuiltIntoConsole"),
             TitleId = 0xFFFE07D1,
         };
 
@@ -1182,7 +1182,7 @@ namespace Silverdash360.Services
                 }
                 if (checkedCount == 0)
                 {
-                    Report("Looking for apps in add-ons...", null);
+                    Report(Strings.Get("Library.Service.LookingInAddOns"), null);
                 }
                 item.AppCheck = source.HoldsApp(item) ? ContentItem.AppInside : ContentItem.AppNone;
                 checkedCount++;
@@ -1222,7 +1222,7 @@ namespace Silverdash360.Services
                 }
                 if (opened == 0)
                 {
-                    Report("Looking in homebrew packages...", null);
+                    Report(Strings.Get("Library.Service.LookingInHomebrew"), null);
                 }
                 source.LookInside(item);
                 opened++;
@@ -1243,7 +1243,7 @@ namespace Silverdash360.Services
                                                  .OrderByDescending(p => p.LastPlayed.Value)
                                                  .Take(RecentFirst))
             {
-                Report("Looking for " + title.Name + "...", null);
+                Report(Strings.Format("Library.Service.LookingForTitle", title.Name), null);
                 foreach (ContentItem item in source.EnumerateTitle(0, title.TitleId))
                 {
                     if (ContentType.IsLaunchable(item.Type))
@@ -1956,7 +1956,7 @@ namespace Silverdash360.Services
             {
                 return t.Executables[0].Name;
             }
-            return "Title " + t.TitleIdText;
+            return Strings.Format("Library.Service.UnnamedTitle", t.TitleIdText);
         }
 
         private static List<TitleEntry> Sorted(IEnumerable<TitleEntry> source)

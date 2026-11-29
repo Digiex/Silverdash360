@@ -184,9 +184,10 @@ namespace Silverdash360.Pages
                 int slot = i;
                 rows.Add(new Row
                 {
-                    Title = "Wallpaper " + (slot + 1),
-                    Subtitle = SlotSections[slot],
-                    Detail = () => ThemeDraft.Wallpapers[slot] != null ? (ThemeDraft.Wallpapers[slot].Length / 1024) + " KB" : "none",
+                    Title = Strings.Format("ThemeEditor.WallpaperSlot", slot + 1),
+                    Subtitle = Strings.Get(SlotSections[slot]),
+                    Detail = () => ThemeDraft.Wallpapers[slot] != null
+                        ? Strings.Format("ThemeEditor.SizeKb", ThemeDraft.Wallpapers[slot].Length / 1024) : Strings.Get("ThemeEditor.NoWallpaper"),
                     Run = () =>
                     {
                         ThemeDraft.Slot = slot;
@@ -198,23 +199,23 @@ namespace Silverdash360.Pages
             Gamer gamer = Context.Library.Gamer;
             rows.Add(new Row
             {
-                Title = "Save",
-                Subtitle = gamer != null ? "Use it whenever " + gamer.Gamertag + " is signed in" : "Use it while nobody is signed in",
+                Title = Strings.Get("ThemeEditor.Save"),
+                Subtitle = gamer != null ? Strings.Format("ThemeEditor.Save.ForGamer", gamer.Gamertag) : Strings.Get("ThemeEditor.Save.ForNobody"),
                 Run = () => Save(false),
             });
             if (gamer != null)
             {
                 rows.Add(new Row
                 {
-                    Title = "Save for nobody signed in too",
-                    Subtitle = "Use it for " + gamer.Gamertag + " and while nobody is signed in",
+                    Title = Strings.Get("ThemeEditor.SaveForNobodyToo"),
+                    Subtitle = Strings.Format("ThemeEditor.SaveForNobodyToo.Subtitle", gamer.Gamertag),
                     Run = () => Save(true),
                 });
             }
             rows.Add(new Row
             {
-                Title = "Save as...",
-                Subtitle = "Keep it under a name in Silverdash, for everyone on this console",
+                Title = Strings.Get("ThemeEditor.SaveAs"),
+                Subtitle = Strings.Get("ThemeEditor.SaveAs.Subtitle"),
                 Run = SaveAs,
             });
             if (first)
@@ -228,21 +229,23 @@ namespace Silverdash360.Pages
         }
 
         // The sections each wallpaper shows in, as the first dashboard's
-        // blades had them (ThemeService.WallpaperSlot).
+        // blades had them (ThemeService.WallpaperSlot); string keys.
         private static readonly string[] SlotSections =
         {
-            "Home, apps and me (the Xbox Live blade)",
-            "Games",
-            "Media",
-            "Settings (the System blade)",
+            "ThemeEditor.Slot.Live",
+            "ThemeEditor.Slot.Games",
+            "ThemeEditor.Slot.Media",
+            "ThemeEditor.Slot.System",
         };
 
         private static List<ColourSetting> Colours()
         {
             string[] names =
             {
-                "Accent", "Secondary text", "Panels", "Selected panel", "Background, top left", "Background, middle",
-                "Background, bottom right",
+                Strings.Get("ThemeEditor.Colour.Accent"), Strings.Get("ThemeEditor.Colour.SecondaryText"),
+                Strings.Get("ThemeEditor.Colour.Panels"), Strings.Get("ThemeEditor.Colour.SelectedPanel"),
+                Strings.Get("ThemeEditor.Colour.BackgroundTopLeft"), Strings.Get("ThemeEditor.Colour.BackgroundMiddle"),
+                Strings.Get("ThemeEditor.Colour.BackgroundBottomRight"),
             };
             List<ColourSetting> colours = new List<ColourSetting>();
             for (int i = 0; i < names.Length; i++)
@@ -259,7 +262,7 @@ namespace Silverdash360.Pages
             SwatchTitle.Text = setting.Name;
             HelpText.Visibility = Visibility.Collapsed;
             Swatches.Visibility = Visibility.Visible;
-            Legend.Text = "A use colour   B keep the old one";
+            Legend.Text = Strings.Get("ThemeEditor.Legend.Picking");
             // The swatch nearest the colour it has.
             IList<object> colours = Swatches.Items;
             int nearest = 0;
@@ -287,7 +290,7 @@ namespace Silverdash360.Pages
             SwatchTitle.Text = "";
             Swatches.Visibility = Visibility.Collapsed;
             HelpText.Visibility = Visibility.Visible;
-            Legend.Text = "A change   B back without saving";
+            Legend.Text = Strings.Get("ThemeEditor.Legend");
             ShowRows();
             FocusHelper.Focus(Rows);
         }
@@ -302,7 +305,7 @@ namespace Silverdash360.Pages
         private void Save(bool forNobodyToo)
         {
             saving = true;
-            StatusText.Text = "Saving...";
+            StatusText.Text = Strings.Get("ThemeEditor.Saving");
             Context.Themes.SaveCustomTheme(ThemeDraft.Palette.Copy(), ThemeDraft.SetWallpapers(), forNobodyToo, delegate
             {
                 saving = false;
@@ -318,11 +321,12 @@ namespace Silverdash360.Pages
         // Asks for a name with the console's keyboard, then saves it for everyone.
         private void SaveAs()
         {
-            BasicSettings.Ask(Context, "Save theme as", "A name for the theme, for everyone on this console.", "My theme",
+            BasicSettings.Ask(Context, Strings.Get("ThemeEditor.SaveAs.Title"), Strings.Get("ThemeEditor.SaveAs.Description"),
+                              Strings.Get("ThemeEditor.SaveAs.DefaultName"),
                               delegate(string name)
                               {
                                   saving = true;
-                                  StatusText.Text = "Saving " + name + "...";
+                                  StatusText.Text = Strings.Format("ThemeEditor.SavingName", name);
                                   Context.Themes.SaveThemeAs(name, ThemeDraft.Palette.Copy(), ThemeDraft.SetWallpapers(), delegate
                                   {
                                       saving = false;

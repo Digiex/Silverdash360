@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Modules;
 
 namespace Silverdash360.Pages
@@ -53,8 +54,8 @@ namespace Silverdash360.Pages
             base.OnNavigatedTo(e);
             seen = BasicSettings.Seen;
             IntroText.Text = seen < 0
-                ? "A few settings to start with. Settings has them too, to change later."
-                : "This version has new settings, marked new. Settings has them too, to change later.";
+                ? Strings.Get("Welcome.IntroFirst")
+                : Strings.Get("Welcome.IntroUpdate");
             Show();
             FocusHelper.Focus(Rows);
         }
@@ -62,6 +63,12 @@ namespace Silverdash360.Pages
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             base.OnNavigatedFrom(e);
+            // Going on to pick a language isn't leaving: a new language starts
+            // Silverdash360 again, and the welcome screen shows again in it.
+            if (e.Uri != null && e.Uri.OriginalString.Contains("LanguagePage"))
+            {
+                return;
+            }
             BasicSettings.MarkSeen(Context);
         }
 
@@ -81,7 +88,7 @@ namespace Silverdash360.Pages
             BasicSetting setting = item as BasicSetting;
             if (setting == null)
             {
-                return new RowData { Title = "Continue", Subtitle = "Go to Silverdash360" };
+                return new RowData { Title = Strings.Get("Welcome.Continue"), Subtitle = Strings.Get("Welcome.Continue.Detail") };
             }
             return new RowData
             {

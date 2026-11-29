@@ -21,11 +21,18 @@ namespace Silverdash360.Modules
         {
         }
 
-        public override string Header { get { return "settings"; } }
+        public override string Id { get { return "settings"; } }
+        public override string Header { get { return Strings.Get("Hub.Section.Settings"); } }
         public override int Order { get { return 50; } }
+
+        // Ids of the entries others go after.
+        private const string FtpServerId = "ftp";
+        private const string BuiltWithId = "builtwith";
 
         private sealed class Entry
         {
+            /// <summary>Finds the entry, whatever language its title is in; null for most.</summary>
+            public string Id;
             public string Title;
             public string Detail;
             public Action Run;
@@ -74,38 +81,56 @@ namespace Silverdash360.Modules
             List<ContentItem> content = library.AllContent.ToList();
             List<Entry> entries = new List<Entry>
             {
-                new Entry { Title = "Theme", Detail = Context.Themes.Describe(), Run = Context.OpenThemes },
-                new Entry { Title = "System settings", Detail = "Display, audio, clock, startup and more", Run = Context.OpenSystemSettings },
-                new Entry { Title = "Storage", Detail = SystemService.FormatSize(content.Sum(c => c.BestSize)) + " in " + content.Count + " items", Run = Context.OpenStorage },
-                new Entry { Title = "Search", Detail = "Find a game or app", Run = Context.OpenSearch },
-                new Entry { Title = "File browser", Detail = "Every file on the console's drives", Run = () => Context.OpenFiles("/") },
-                new Entry { Title = "FTP server", Detail = FtpDetail(), Run = ToggleFtp },
-                new Entry { Title = "Welcome screen", Detail = "The basic settings, as at the first start", Run = Context.OpenWelcome },
-                new Entry { Title = "Scan folders", Detail = ScanFoldersDetail(), Run = Context.OpenScanFolders },
-                new Entry { Title = "Refresh library", Detail = library.IsLoading ? "Reading..." : "Read every package again", Run = () => library.Refresh(true) },
-                new Entry { Title = "Sign in", Detail = library.Gamer != null ? "Signed in as " + library.Gamer.Gamertag : "Not signed in", Run = Context.Profiles.ShowSignin },
-                new Entry { Title = "System version", Detail = Safe(() => system.SystemVersion) },
-                new Entry { Title = "Language", Detail = Safe(() => system.Language) },
-                new Entry { Title = "Console time", Detail = Safe(() => system.ConsoleTime.ToString("g")) },
-                new Entry { Title = "Running as title", Detail = Safe(() => system.CurrentTitleId) },
-                new Entry { Title = "Running from", Detail = Safe(() => AppFolder.Path(Context.Ftp.Files) ?? AppFolder.DevicePath() ?? "unknown") },
-                new Entry { Title = "Version", Detail = VersionDetail() },
-                new Entry { Title = "Check for updates", Detail = "Look for a new version on GitHub", Run = Context.CheckForUpdate },
-                new Entry { Title = "About Silverdash360", Detail = "github.com/Digiex/Silverdash360" },
+                new Entry { Title = Strings.Get("Settings.Theme"), Detail = Context.Themes.Describe(), Run = Context.OpenThemes },
+                new Entry { Title = Strings.Get("Settings.SystemSettings"), Detail = Strings.Get("Settings.SystemSettings.Detail"), Run = Context.OpenSystemSettings },
+                new Entry
+                {
+                    Title = Strings.Get("Settings.Storage"),
+                    Detail = Strings.Count("Settings.Storage.Detail", content.Count, SystemService.FormatSize(content.Sum(c => c.BestSize))),
+                    Run = Context.OpenStorage,
+                },
+                new Entry { Title = Strings.Get("Settings.Search"), Detail = Strings.Get("Settings.Search.Detail"), Run = Context.OpenSearch },
+                new Entry { Title = Strings.Get("Settings.FileBrowser"), Detail = Strings.Get("Settings.FileBrowser.Detail"), Run = () => Context.OpenFiles("/") },
+                new Entry { Id = FtpServerId, Title = Strings.Get("Settings.FtpServer"), Detail = FtpDetail(), Run = ToggleFtp },
+                new Entry { Title = Strings.Get("Settings.WelcomeScreen"), Detail = Strings.Get("Settings.WelcomeScreen.Detail"), Run = Context.OpenWelcome },
+                new Entry { Title = Strings.Get("Settings.ScanFolders"), Detail = ScanFoldersDetail(), Run = Context.OpenScanFolders },
+                new Entry
+                {
+                    Title = Strings.Get("Settings.RefreshLibrary"),
+                    Detail = Strings.Get(library.IsLoading ? "Settings.RefreshLibrary.Reading" : "Settings.RefreshLibrary.Detail"),
+                    Run = () => library.Refresh(true),
+                },
+                new Entry
+                {
+                    Title = Strings.Get("Settings.SignIn"),
+                    Detail = library.Gamer != null ? Strings.Format("Settings.SignIn.SignedInAs", library.Gamer.Gamertag) : Strings.Get("Settings.SignIn.NotSignedIn"),
+                    Run = Context.Profiles.ShowSignin,
+                },
+                new Entry { Title = Strings.Get("Settings.SystemVersion"), Detail = Safe(() => system.SystemVersion) },
+                new Entry { Title = Strings.Get("Settings.ConsoleTime"), Detail = Safe(() => Strings.DateAndTime(system.ConsoleTime)) },
+                new Entry { Title = Strings.Get("Settings.RunningAsTitle"), Detail = Safe(() => system.CurrentTitleId) },
+                new Entry
+                {
+                    Title = Strings.Get("Settings.RunningFrom"),
+                    Detail = Safe(() => AppFolder.Path(Context.Ftp.Files) ?? AppFolder.DevicePath() ?? Strings.Get("Settings.RunningFrom.Unknown")),
+                },
+                new Entry { Title = Strings.Get("Settings.Version"), Detail = ShownVersion() },
+                new Entry { Title = Strings.Get("Settings.CheckForUpdates"), Detail = Strings.Get("Settings.CheckForUpdates.Detail"), Run = Context.CheckForUpdate },
+                new Entry { Title = Strings.Get("Settings.About"), Detail = "github.com/Digiex/Silverdash360" },
                 new Entry { Title = "Digiex", Detail = "digiex.net" },
-                new Entry { Title = "Built with Silverlight360", Detail = "github.com/Digiex/Silverlight360" },
-                new Entry { Title = "Return to the Xbox Dashboard", Detail = "Exit Silverdash", Run = system.ExitToDashboard },
-                new Entry { Title = "Debug server", Detail = DebugDetail(), Run = ToggleDebugServer },
+                new Entry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Silverlight360" },
+                new Entry { Title = Strings.Get("Settings.ReturnToDashboard"), Detail = Strings.Get("Settings.ReturnToDashboard.Detail"), Run = system.ExitToDashboard },
+                new Entry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(), Run = ToggleDebugServer },
             };
             // XboxNGen's license asks apps with its native images to name it,
             // so it's here when the dashboard runs compiled.
             if (NativeImage())
             {
-                int built = entries.IndexOf(entries.First(e => e.Title == "Built with Silverlight360")) + 1;
+                int built = entries.IndexOf(entries.First(e => e.Id == BuiltWithId)) + 1;
                 entries.Insert(built, new Entry { Title = "XboxNGen", Detail = "github.com/Digiex/Silverlight360-XboxNGen" });
             }
             // The welcome screen's settings, after the FTP server's switch.
-            int basic = entries.IndexOf(entries.First(e => e.Title == "FTP server")) + 1;
+            int basic = entries.IndexOf(entries.First(e => e.Id == FtpServerId)) + 1;
             foreach (BasicSetting setting in BasicSettings.All(Context))
             {
                 BasicSetting changing = setting;
@@ -123,13 +148,20 @@ namespace Silverdash360.Modules
 
         /// <summary>
         /// Such as "0.1.0, build 43 (commit 56aa54d)"; "with changes" for one
-        /// made from files changed since that commit. Settings and the log's
-        /// first line show it.
+        /// made from files changed since that commit. The log's first line
+        /// shows it, in English; settings shows <see cref="ShownVersion"/>.
         /// </summary>
         internal static string VersionDetail()
         {
             return BuildInfo.Version + ", build " + BuildInfo.Number + " (commit " + BuildInfo.Commit +
                    (BuildInfo.Changed ? ", with changes" : "") + ")";
+        }
+
+        /// <summary><see cref="VersionDetail"/> in the language shown.</summary>
+        internal static string ShownVersion()
+        {
+            return Strings.Format(BuildInfo.Changed ? "Settings.Version.DetailChanged" : "Settings.Version.Detail",
+                                  BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
         }
 
         private static bool? nativeImage;
@@ -156,7 +188,7 @@ namespace Silverdash360.Modules
         private static string ScanFoldersDetail()
         {
             List<string> folders = ExecutableScanner.ScanFolders().Select(f => ExecutableScanner.LocationOf(f.Key)).ToList();
-            return folders.Count == 0 ? "More folders to look in for games and apps" : string.Join(", ", folders.ToArray());
+            return folders.Count == 0 ? Strings.Get("Settings.ScanFolders.Detail") : string.Join(", ", folders.ToArray());
         }
 
         private string FtpDetail()
@@ -164,10 +196,10 @@ namespace Silverdash360.Modules
             FtpServer ftp = Context.Ftp;
             if (!ftp.IsRunning)
             {
-                return "Off. Press A to share the console's drives.";
+                return Strings.Get("Settings.FtpServer.Off");
             }
-            return string.Format("ftp://{0}:{1}  user {2}  password {3}", ftp.Address ?? "this console",
-                                 ftp.ListeningPort, ftp.UserName, ftp.Password);
+            return Strings.Format("Settings.FtpServer.On", ftp.Address ?? Strings.Get("Settings.ThisConsole"),
+                                  ftp.ListeningPort, ftp.UserName, ftp.Password);
         }
 
         // It takes no password, so the detail says what turning it on means;
@@ -177,9 +209,9 @@ namespace Silverdash360.Modules
             DebugServer server = DebugServer.Current;
             if (server == null || !server.IsRunning)
             {
-                return DebugServer.Enabled ? "On, but not running: see the log" : "Off. Anyone on the network could control it";
+                return Strings.Get(DebugServer.Enabled ? "Settings.DebugServer.NotRunning" : "Settings.DebugServer.Off");
             }
-            return string.Format("On at {0}:{1}, no password", Context.Ftp.Address ?? "this console", server.ListeningPort);
+            return Strings.Format("Settings.DebugServer.On", Context.Ftp.Address ?? Strings.Get("Settings.ThisConsole"), server.ListeningPort);
         }
 
         private void ToggleDebugServer()
@@ -188,7 +220,7 @@ namespace Silverdash360.Modules
             DebugServer.Apply(Context);
             if (DebugServer.Enabled)
             {
-                Context.ShowStatus("Debug server on: anyone on the network can control Silverdash, without a password.");
+                Context.ShowStatus(Strings.Get("Settings.DebugServer.TurnedOn"));
             }
             Refresh();
         }
@@ -214,7 +246,7 @@ namespace Silverdash360.Modules
             }
             catch (Exception e)
             {
-                return "unavailable (" + e.GetType().Name + ")";
+                return Strings.Format("Settings.Unavailable", e.GetType().Name);
             }
         }
     }

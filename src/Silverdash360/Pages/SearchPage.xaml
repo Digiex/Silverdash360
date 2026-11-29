@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:xbox="clr-namespace:Microsoft.Xbox.Controls;assembly=Microsoft.Xbox"
     xmlns:local="clr-namespace:Silverdash360.Controls"
+    xmlns:core="clr-namespace:Silverdash360.Core"
     Title="Search">
   <Grid Background="{StaticResource PageBackground}">
     <Grid Margin="64,40,64,28">
@@ -17,10 +18,10 @@
       </Grid.ColumnDefinitions>
 
       <StackPanel Grid.ColumnSpan="2">
-        <TextBlock Text="search" FontSize="26" Foreground="{StaticResource SubText}" />
+        <TextBlock core:Strings.Key="Search.Heading" FontSize="26" Foreground="{StaticResource SubText}" />
         <Border Background="{StaticResource Panel}" Height="64" Margin="0,8,0,20" Padding="18,0">
           <Grid>
-            <TextBlock x:Name="QueryHint" Text="Type a name, a publisher or a title ID" FontSize="26"
+            <TextBlock x:Name="QueryHint" core:Strings.Key="Search.Hint" FontSize="26"
                        Foreground="{StaticResource SubText}" VerticalAlignment="Center" Margin="14,0,0,0" />
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
               <TextBlock x:Name="QueryText" FontSize="30" Foreground="White" />
@@ -35,7 +36,7 @@
 
       <Grid Grid.Row="2" Grid.ColumnSpan="2" Height="34">
         <TextBlock x:Name="CountText" FontSize="18" Foreground="{StaticResource SubText}" VerticalAlignment="Center" />
-        <local:ButtonLegend VerticalAlignment="Center" HorizontalAlignment="Right" Text="A type   X delete   Y space   right results   B back" />
+        <local:ButtonLegend VerticalAlignment="Center" HorizontalAlignment="Right" core:Strings.Key="Search.Legend" />
       </Grid>
     </Grid>
   </Grid>

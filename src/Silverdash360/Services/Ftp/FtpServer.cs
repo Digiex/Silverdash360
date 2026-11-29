@@ -224,13 +224,29 @@ namespace Silverdash360.Services.Ftp
             }
         }
 
+        // The messages shown on screen, by their English format (the
+        // sessions report theirs in English): logged in English, shown in
+        // the language chosen.
+        private static readonly Dictionary<string, string> Shown = new Dictionary<string, string>
+        {
+            { "FTP server listening on port {0}", "Ftp.Listening" },
+            { "FTP server stopped", "Ftp.Stopped" },
+            { "FTP accept stopped: {0}", "Ftp.AcceptStopped" },
+            { "FTP client connected", "Ftp.ClientConnected" },
+            { "FTP session ended: {0}", "Ftp.SessionEnded" },
+            { "FTP client disconnected", "Ftp.ClientDisconnected" },
+            { "FTP sent {0} ({1} bytes)", "Ftp.Sent" },
+            { "FTP received {0} ({1} bytes)", "Ftp.Received" },
+        };
+
         internal void Report(string format, params object[] args)
         {
             string text = string.Format(format, args);
             Log.Write(text);
             if (Message != null)
             {
-                Message(text);
+                string key;
+                Message(Shown.TryGetValue(format, out key) ? Strings.Format(key, args) : text);
             }
         }
     }

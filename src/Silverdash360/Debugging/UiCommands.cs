@@ -44,7 +44,7 @@ namespace Silverdash360.Debugging
         {
             commands.Add("ui.state", "", "The page, the hub's section, and the focused control and selection.", r => UiThread.Invoke(() => State()));
             commands.Add("ui.section", "<index|header>", "Shows a hub section.", Section);
-            commands.Add("ui.navigate", "<hub|search [text]|storage|theme|theme-editor|welcome|files [path] [pick]|media <source>|shelf <header>|title <key>>", "Goes to a page.", Navigate);
+            commands.Add("ui.navigate", "<hub|search [text]|storage|theme|theme-editor|welcome|language|system [page]|files [path] [pick]|media <source>|shelf <header>|title <key>>", "Goes to a page.", Navigate);
             commands.Add("ui.tab", "<next|previous>", "On a title's page, shows another tab, as RB and LB do.", r =>
             {
                 UiThread.Invoke(() =>
@@ -248,8 +248,9 @@ namespace Silverdash360.Debugging
                 { "uri", Frame.CurrentSource != null ? Frame.CurrentSource.OriginalString : null },
                 { "canGoBack", Frame.CanGoBack },
                 { "section", HubPage.CurrentSection },
-                { "sectionHeader", App.Modules[HubPage.CurrentSection].Header },
-                { "sections", App.Modules.Select(m => m.Header).ToList() },
+                { "sectionHeader", App.Modules[HubPage.CurrentSection].Id },
+                { "sectionTitle", App.Modules[HubPage.CurrentSection].Header },
+                { "sections", App.Modules.Select(m => m.Id).ToList() },
             };
             LibraryModule shelf = App.Modules[HubPage.CurrentSection] as LibraryModule;
             if (shelf != null)
@@ -293,7 +294,7 @@ namespace Silverdash360.Debugging
                 if (!int.TryParse(which, out index))
                 {
                     // Silverlight 3's List has no FindIndex.
-                    IDashboardModule module = App.Modules.FirstOrDefault(m => string.Equals(m.Header, which, StringComparison.OrdinalIgnoreCase));
+                    IDashboardModule module = App.Modules.FirstOrDefault(m => string.Equals(m.Id, which, StringComparison.OrdinalIgnoreCase));
                     index = module != null ? App.Modules.IndexOf(module) : -1;
                 }
                 if (index < 0 || index >= App.Modules.Count)
@@ -324,6 +325,14 @@ namespace Silverdash360.Debugging
                     case "theme": context.OpenThemes(); break;
                     case "theme-editor": context.OpenThemeEditor(); break;
                     case "welcome": context.OpenWelcome(); break;
+                    case "language": context.OpenLanguage(); break;
+                    case "system":
+                        // A page of System settings by its place in the top list (0 = Display), or the list.
+                        int category;
+                        string group = int.TryParse(request.Arg(1, ""), out category) && category >= 0 && category < ConsoleSettings.Categories.Length
+                            ? "?group=" + Uri.EscapeDataString(ConsoleSettings.Categories[category].Key) : "";
+                        context.Navigate(new Uri("/Pages/SystemSettingsPage.xaml" + group, UriKind.Relative));
+                        break;
                     case "files": context.OpenFiles(request.Arg(1, "/"), request.Arg(2, "") == "pick"); break;
                     case "media": context.OpenMedia(context.Media.Find(request.Arg(1, "source", true)), null); break;
                     case "shelf": context.OpenShelfOptions(request.Arg(1, "shelf", true)); break;

@@ -120,10 +120,10 @@ namespace Silverdash360.Controls
             ShowBackground();
         }
 
-        /// <summary>The hub shows a section: its background, when the colours have one for it.</summary>
-        public static void ShowSection(string header)
+        /// <summary>The hub shows a section, by its id: its background, when the colours have one for it.</summary>
+        public static void ShowSection(string id)
         {
-            section = header;
+            section = id;
             if (applied != null && applied.Sections != null)
             {
                 ShowBackground();

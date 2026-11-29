@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Services;
 
@@ -66,9 +67,9 @@ namespace Silverdash360.Pages
             QueryText.Text = lastQuery;
             QueryHint.Visibility = lastQuery.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
             List<TitleEntry> found = App.Context.Library.Search(lastQuery);
-            Results.EmptyText = lastQuery.Trim().Length == 0 ? "" : "Nothing matches \"" + lastQuery.Trim() + "\".";
+            Results.EmptyText = lastQuery.Trim().Length == 0 ? "" : Strings.Format("Search.NothingMatches", lastQuery.Trim());
             Results.Items = found.Cast<object>().ToList();
-            CountText.Text = lastQuery.Trim().Length == 0 ? "" : found.Count == 1 ? "1 result" : found.Count + " results";
+            CountText.Text = lastQuery.Trim().Length == 0 ? "" : Strings.Count("Search.Results", found.Count);
         }
 
         private static RowData Row(TitleEntry title)
@@ -76,7 +77,8 @@ namespace Silverdash360.Pages
             return new RowData
             {
                 Title = title.Name,
-                Subtitle = (title.Kind == TitleKind.App ? "App" : "Game") + "  ·  " + CoverTileTemplate.Subtitle(title),
+                Subtitle = title.Kind == TitleKind.App ? Strings.Format("Search.Row.App", CoverTileTemplate.Subtitle(title))
+                    : Strings.Format("Search.Row.Game", CoverTileTemplate.Subtitle(title)),
                 Detail = SystemService.FormatSize(title.TotalSize),
                 ArtSeed = title.TitleId,
                 Art = done => App.Context.Images.TitleArt(title, App.Context.UserIndex, done),

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Services;
 
@@ -196,11 +197,11 @@ namespace Silverdash360.Controls
         {
             if (title.Played != null && title.Played.GamerscoreTotal > 0)
             {
-                return string.Format("{0}/{1} G", title.Played.GamerscoreEarned, title.Played.GamerscoreTotal);
+                return Strings.Format("Controls.Tile.Gamerscore", title.Played.GamerscoreEarned, title.Played.GamerscoreTotal);
             }
             if (!title.IsInstalled)
             {
-                return "Not installed";
+                return Strings.Get("Controls.Tile.NotInstalled");
             }
             return title.Publisher.Length > 0 ? title.Publisher : title.Source;
         }
@@ -378,7 +379,7 @@ namespace Silverdash360.Controls
                     Padding = new Thickness(7, 1, 7, 2),
                     Margin = new Thickness(10, 0, 0, 0),
                     VerticalAlignment = VerticalAlignment.Center,
-                    Child = Theme.TextBlock("new", 14, Theme.Text),
+                    Child = Theme.TextBlock(Strings.Get("Controls.Row.New"), 14, Theme.Text),
                 };
                 titled.Children.Add(mark);
                 text.Children.Add(titled);

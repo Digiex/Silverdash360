@@ -102,7 +102,7 @@ namespace Silverdash360.Services
                     Path = DiscExecutable,
                     DevicePath = DiscDevice + @"\default.xex",
                     DeviceFolder = DiscDevice,
-                    Name = "Game disc",
+                    Name = Strings.Get("Disc.GameDisc"),
                     TitleId = TitleId,
                 });
             }
@@ -155,9 +155,9 @@ namespace Silverdash360.Services
                 TitleDetails details = MarketplaceArt.ReadDetails(titleId);
                 name = details != null && details.Name.Length > 0 ? details.Name : null;
             }
-            string fallback = kind == DiscKind.Game ? "Game disc"
-                : kind == DiscKind.OriginalXboxGame ? "Original Xbox disc"
-                : kind == DiscKind.Video ? "DVD" : "Disc";
+            string fallback = kind == DiscKind.Game ? Strings.Get("Disc.GameDisc")
+                : kind == DiscKind.OriginalXboxGame ? Strings.Get("Disc.OriginalXboxDisc")
+                : kind == DiscKind.Video ? Strings.Get("Disc.Dvd") : Strings.Get("Disc.Disc");
             Background.OnUi(delegate
             {
                 bool changed = kind != Kind || titleId != TitleId;

@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:xbox="clr-namespace:Microsoft.Xbox.Controls;assembly=Microsoft.Xbox"
     xmlns:local="clr-namespace:Silverdash360.Controls"
+    xmlns:core="clr-namespace:Silverdash360.Core"
     Title="Filter">
   <Grid Background="{StaticResource PageBackground}">
     <Grid Margin="64,40,64,28">
@@ -17,7 +18,7 @@
       </StackPanel>
       <local:TileGrid x:Name="Items" Grid.Row="1" />
       <Grid Grid.Row="2" Height="34">
-        <local:ButtonLegend VerticalAlignment="Center" HorizontalAlignment="Right" Text="A change   X back a step   B done" />
+        <local:ButtonLegend VerticalAlignment="Center" HorizontalAlignment="Right" core:Strings.Key="Shelf.Legend" />
       </Grid>
     </Grid>
   </Grid>

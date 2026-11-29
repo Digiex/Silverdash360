@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Pages;
 using Silverdash360.Services;
@@ -156,6 +157,12 @@ namespace Silverdash360.Modules
             Navigate(new Uri("/Pages/WelcomePage.xaml", UriKind.Relative));
         }
 
+        /// <summary>Picks Silverdash360's language.</summary>
+        public void OpenLanguage()
+        {
+            Navigate(new Uri("/Pages/LanguagePage.xaml", UriKind.Relative));
+        }
+
         /// <summary>The console's own settings, as the Xbox Dashboard has them.</summary>
         public void OpenSystemSettings()
         {
@@ -174,7 +181,7 @@ namespace Silverdash360.Modules
         /// </summary>
         public void CheckForUpdate()
         {
-            ShowStatus("Checking for updates...");
+            ShowStatus(Strings.Get("Context.CheckingForUpdates"));
             Updates.Check(UpdateService.Current, true, delegate(UpdateService.Release release, string why)
             {
                 ShowStatus(release != null ? "" : why);
@@ -186,7 +193,7 @@ namespace Silverdash360.Modules
             });
         }
 
-        /// <summary>A shelf's filters, order and view, by its header.</summary>
+        /// <summary>A shelf's filters, order and view, by its <see cref="IDashboardModule.Id"/>.</summary>
         public void OpenShelfOptions(string shelf)
         {
             Navigate(new Uri("/Pages/ShelfOptionsPage.xaml?shelf=" + Uri.EscapeDataString(shelf), UriKind.Relative));
@@ -203,7 +210,7 @@ namespace Silverdash360.Modules
             // console then ends Silverdash with "disc unreadable".
             if (!Discs.IsReady)
             {
-                ShowStatus("Wait for the disc tray to close and the disc to be read.");
+                ShowStatus(Strings.Get("Context.DiscNotReady"));
                 return;
             }
             switch (Discs.Kind)
@@ -219,14 +226,14 @@ namespace Silverdash360.Modules
                     }
                     else
                     {
-                        ShowStatus("The disc's files can't be read.");
+                        ShowStatus(Strings.Get("Context.DiscFilesUnreadable"));
                     }
                     break;
                 case DiscKind.None:
-                    ShowStatus("There's no disc in the drive.");
+                    ShowStatus(Strings.Get("Context.NoDisc"));
                     break;
                 default:
-                    ShowStatus("Starting the disc...");
+                    ShowStatus(Strings.Get("Context.StartingDisc"));
                     ShowStatus(Media.PlayDisc());
                     break;
             }
@@ -280,10 +287,10 @@ namespace Silverdash360.Modules
             ExecutableItem executable = title.Executable;
             if (item == null && executable == null)
             {
-                ShowStatus(title.Name + " isn't installed on this console.");
+                ShowStatus(Strings.Format("Context.NotInstalled", title.Name));
                 return;
             }
-            ShowStatus("Starting " + title.Name + "...");
+            ShowStatus(Strings.Format("Context.Starting", title.Name));
             string error = item != null ? System.Launch(item) : System.Launch(executable);
             if (error != null)
             {

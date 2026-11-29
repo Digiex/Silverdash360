@@ -122,7 +122,7 @@ namespace Silverdash360.Services.Media
         public string Udn { get; private set; }
         public string Key { get { return "dlna:" + Udn; } }
         public string Name { get; private set; }
-        public string Description { get { return "Media server, " + Location.Host; } }
+        public string Description { get { return Strings.Format("MediaSource.Dlna.Description", Location.Host); } }
 
         /// <summary>Reads a server's description; null when it has no ContentDirectory.</summary>
         public static DlnaMediaSource Describe(Uri location)
@@ -205,7 +205,7 @@ namespace Silverdash360.Services.Media
             }
             if (status != 200)
             {
-                throw new IOException(Name + " refused to list a folder (" + status + ").");
+                throw new IOException(Strings.Format("MediaSource.Dlna.Refused", Name, status));
             }
             XDocument answer = XDocument.Parse(text);
             XElement result = answer.Descendants().FirstOrDefault(e => e.Name.LocalName == "Result");
@@ -334,7 +334,7 @@ namespace Silverdash360.Services.Media
             }
             int slash = mime.IndexOf('/');
             string subtype = slash >= 0 ? mime.Substring(slash + 1) : mime;
-            return subtype.Length > 0 ? subtype.ToUpperInvariant() : "this format";
+            return subtype.Length > 0 ? subtype.ToUpperInvariant() : Strings.Get("MediaSource.ThisFormat");
         }
 
         private static string Escape(string text)

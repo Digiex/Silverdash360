@@ -70,7 +70,7 @@ namespace Silverdash360.Pages
             theme = NavigationContext.QueryString.TryGetValue("theme", out query) ? query : null;
             string name;
             NavigationContext.QueryString.TryGetValue("name", out name);
-            TitleText.Text = theme == null ? "Wallpaper " + (ThemeDraft.Slot + 1) : name;
+            TitleText.Text = theme == null ? Strings.Format("Wallpaper.Slot", ThemeDraft.Slot + 1) : name;
             FocusHelper.Focus(Items);
             if (theme == null)
             {
@@ -89,11 +89,11 @@ namespace Silverdash360.Pages
             int selected = Math.Max(0, Items.SelectedIndex);
             List<Choice> choices = new List<Choice>
             {
-                new Choice { Title = "No wallpaper", Subtitle = "The background colours alone", Run = () => Pick(null) },
+                new Choice { Title = Strings.Get("Wallpaper.None"), Subtitle = Strings.Get("Wallpaper.None.Subtitle"), Run = () => Pick(null) },
                 new Choice
                 {
-                    Title = "A picture on the console's drives",
-                    Subtitle = "JPEG or PNG, up to " + ThemeDraft.MaxPictureSize / (1024 * 1024) + " MB",
+                    Title = Strings.Get("Wallpaper.Picture"),
+                    Subtitle = Strings.Format("Wallpaper.Picture.Subtitle", ThemeDraft.MaxPictureSize / (1024 * 1024)),
                     Run = () => Context.OpenFiles("/", true),
                 },
             };
@@ -105,7 +105,7 @@ namespace Silverdash360.Pages
                 choices.Add(new Choice
                 {
                     Title = name,
-                    Subtitle = "Built into the Xbox Dashboard",
+                    Subtitle = Strings.Get("Wallpaper.BuiltIn.Subtitle"),
                     Run = () => Context.OpenWallpaperPicker(setting, name),
                 });
             }
@@ -126,20 +126,20 @@ namespace Silverdash360.Pages
 
         private void ShowThemeWallpapers()
         {
-            KindText.Text = "wallpaper " + (ThemeDraft.Slot + 1) + " from";
-            Items.EmptyText = "Reading the theme...";
+            KindText.Text = Strings.Format("Wallpaper.SlotFrom", ThemeDraft.Slot + 1);
+            Items.EmptyText = Strings.Get("Wallpaper.Reading");
             Items.Items = null;
             Context.Themes.ReadWallpapers(theme, delegate(List<byte[]> wallpapers)
             {
-                Items.EmptyText = "This theme has no wallpapers Silverdash can show.";
+                Items.EmptyText = Strings.Get("Wallpaper.NoneInTheme");
                 List<Choice> choices = new List<Choice>();
                 for (int i = 0; i < wallpapers.Count; i++)
                 {
                     byte[] wallpaper = wallpapers[i];
                     choices.Add(new Choice
                     {
-                        Title = "Wallpaper " + (i + 1),
-                        Subtitle = wallpaper.Length / 1024 + " KB",
+                        Title = Strings.Format("Wallpaper.Numbered", i + 1),
+                        Subtitle = Strings.Format("Wallpaper.SizeKb", wallpaper.Length / 1024),
                         Wallpaper = wallpaper,
                         Run = () => Pick(wallpaper),
                     });

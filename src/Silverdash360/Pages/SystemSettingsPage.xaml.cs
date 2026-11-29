@@ -189,7 +189,7 @@ namespace Silverdash360.Pages
             {
                 Log.Write("Console settings can't be read: {0}", error);
                 settings = new List<ConsoleSetting>();
-                Context.ShowStatus("The console's settings can't be read: " + error.Message);
+                Context.ShowStatus(Strings.Format("SystemSettings.CantRead", error.Message));
             }
             return settings;
         }
@@ -221,7 +221,7 @@ namespace Silverdash360.Pages
             if (chosen != null)
             {
                 TitleText.Text = chosen.Title;
-                IntroText.Text = chosen.Description + ". " + EffectText(chosen.Effect);
+                IntroText.Text = Strings.Format("SystemSettings.DescriptionAndEffect", chosen.Description, EffectText(chosen.Effect));
                 rows.AddRange(chosen.Choices.Cast<object>());
                 if (selected < 0)
                 {
@@ -231,19 +231,19 @@ namespace Silverdash360.Pages
             }
             else if (group != null)
             {
-                TitleText.Text = group;
+                TitleText.Text = PageTitle(group);
                 KeyValuePair<string, string> category = ConsoleSettings.Categories.FirstOrDefault(c => c.Key == group);
                 IntroText.Text = category.Value ?? "";
                 if (group == ConsoleSettings.TvSizePage)
                 {
-                    IntroText.Text = "Your TV is " + Safe(() => settings.First(s => s.Opens == group).ValueText()) + ".";
+                    IntroText.Text = Strings.Format("SystemSettings.YourTvIs", Safe(() => settings.First(s => s.Opens == group).ValueText()));
                 }
                 rows.AddRange(settings.Where(s => s.Group == group).Cast<object>());
             }
             else
             {
-                TitleText.Text = "System settings";
-                IntroText.Text = "The console's own settings, as the Xbox Dashboard's Console Settings have them.";
+                TitleText.Text = Strings.Get("SystemSettings.Title");
+                IntroText.Text = Strings.Get("SystemSettings.Intro");
                 foreach (KeyValuePair<string, string> category in ConsoleSettings.Categories)
                 {
                     if (settings.Any(s => s.Group == category.Key))
@@ -256,16 +256,23 @@ namespace Silverdash360.Pages
             Rows.SelectedIndex = Math.Max(0, Math.Min(selected, rows.Count - 1));
         }
 
+        // A page's shown title: Network Settings' pages are by an English id,
+        // Console Settings' by their shown name.
+        private static string PageTitle(string page)
+        {
+            return NetworkSettings.PageTitle(page) ?? page;
+        }
+
         private static string EffectText(SettingEffect effect)
         {
             switch (effect)
             {
-                case SettingEffect.RestartDashboard: return "Silverdash360 starts again to take it into use.";
-                case SettingEffect.TestDisplay: return "Silverdash360 starts again in it, and goes back unless you keep it.";
-                case SettingEffect.RestartConsole: return "The console restarts to take it into use.";
-                case SettingEffect.NextStart: return "It's taken into use the next time the console starts.";
+                case SettingEffect.RestartDashboard: return Strings.Get("SystemSettings.Effect.RestartDashboard");
+                case SettingEffect.TestDisplay: return Strings.Get("SystemSettings.Effect.TestDisplay");
+                case SettingEffect.RestartConsole: return Strings.Get("SystemSettings.Effect.RestartConsole");
+                case SettingEffect.NextStart: return Strings.Get("SystemSettings.Effect.NextStart");
                 case SettingEffect.Draft: return "";
-                default: return "It's taken into use at once.";
+                default: return Strings.Get("SystemSettings.Effect.AtOnce");
             }
         }
 
@@ -292,7 +299,7 @@ namespace Silverdash360.Pages
                     ? SystemInfo.Summary()
                     : string.Join(", ", settings.Where(s => s.Group == category.Name && s.Opens == null)
                                                 .Take(2).Select(s => Safe(() => s.ValueText())).Where(v => !string.IsNullOrEmpty(v)).ToArray());
-                return new RowData { Title = category.Name, Subtitle = category.Description, Detail = values };
+                return new RowData { Title = PageTitle(category.Name), Subtitle = category.Description, Detail = values };
             }
             ConsoleSetting setting = item as ConsoleSetting;
             if (setting != null)
@@ -313,7 +320,7 @@ namespace Silverdash360.Pages
                 return new RowData
                 {
                     Title = choice.Name,
-                    Detail = current == choice ? "Current" : choice.Label ?? "",
+                    Detail = current == choice ? Strings.Get("SystemSettings.Current") : choice.Label ?? "",
                     Dimmed = choice.Unavailable,
                 };
             }
@@ -394,7 +401,7 @@ namespace Silverdash360.Pages
         {
             if (choice.Unavailable)
             {
-                Context.ShowStatus("Your display doesn't take " + choice.Name + ".");
+                Context.ShowStatus(Strings.Format("SystemSettings.DisplayDoesntTake", choice.Name));
                 return;
             }
             if (choice.Run != null)
@@ -416,8 +423,8 @@ namespace Silverdash360.Pages
                 IntroText.Text = chosen.Confirm;
                 Rows.Items = new List<object>
                 {
-                    new Answer { Title = "Yes", Do = () => Take(choice) },
-                    new Answer { Title = "No", Do = Back },
+                    new Answer { Title = Strings.Get("SystemSettings.Yes"), Do = () => Take(choice) },
+                    new Answer { Title = Strings.Get("SystemSettings.No"), Do = Back },
                 };
                 Rows.SelectedIndex = 1;
                 return;
@@ -445,27 +452,27 @@ namespace Silverdash360.Pages
             catch (Exception e)
             {
                 Log.Write("Console setting {0} wasn't changed: {1}", chosen.Title, e);
-                Context.ShowStatus(chosen.Title + " wasn't changed: " + e.Message);
+                Context.ShowStatus(Strings.Format("SystemSettings.NotChanged", chosen.Title, e.Message));
                 return;
             }
             switch (chosen.Effect)
             {
                 case SettingEffect.RestartDashboard:
                 case SettingEffect.TestDisplay:
-                    StartAgain("Starting Silverdash360 again...", chosen.Group);
+                    StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
                     break;
                 case SettingEffect.RestartConsole:
-                    Restart("Restarting the console...", XConfig.Restart);
+                    Restart(Strings.Get("SystemSettings.RestartingConsole"), XConfig.Restart);
                     break;
                 case SettingEffect.NextStart:
-                    Context.ShowStatus(chosen.Title + ": " + choice.Name + ", from the next time the console starts.");
+                    Context.ShowStatus(Strings.Format("SystemSettings.ChangedNextStart", chosen.Title, choice.Name));
                     Back();
                     break;
                 case SettingEffect.Draft:
                     Back();
                     break;
                 default:
-                    Context.ShowStatus(chosen.Title + ": " + choice.Name + ".");
+                    Context.ShowStatus(Strings.Format("SystemSettings.Changed", chosen.Title, choice.Name));
                     Back();
                     break;
             }
@@ -514,8 +521,8 @@ namespace Silverdash360.Pages
             IntroText.Text = text;
             Rows.Items = new List<object>
             {
-                new Answer { Title = "Yes", Do = yes },
-                new Answer { Title = "No", Do = Show },
+                new Answer { Title = Strings.Get("SystemSettings.Yes"), Do = yes },
+                new Answer { Title = Strings.Get("SystemSettings.No"), Do = Show },
             };
             Rows.SelectedIndex = 1;
         }
@@ -601,7 +608,7 @@ namespace Silverdash360.Pages
             Confirm(SystemInfo.ResetTitle, SystemInfo.ResetQuestion, delegate
             {
                 busy = true;
-                IntroText.Text = "Resetting your system settings and restarting the console...";
+                IntroText.Text = Strings.Get("SystemSettings.Resetting");
                 try
                 {
                     SystemInfo.ResetSystemSettings();
@@ -610,7 +617,7 @@ namespace Silverdash360.Pages
                 {
                     busy = false;
                     Log.Write("System settings weren't reset: {0}", error);
-                    Context.ShowStatus("Your system settings weren't reset: " + error.Message);
+                    Context.ShowStatus(Strings.Format("SystemSettings.NotReset", error.Message));
                 }
             });
         }
@@ -645,12 +652,12 @@ namespace Silverdash360.Pages
             }
             SettingChoice now = trial.Setting.Choices.FirstOrDefault(c => c.Value == trial.New);
             SettingChoice before = trial.Setting.Choices.FirstOrDefault(c => c.Value == trial.Old);
-            TitleText.Text = "Display Settings";
-            Legend.Text = "A select";
+            TitleText.Text = Strings.Get("SystemSettings.Trial.Title");
+            Legend.Text = Strings.Get("SystemSettings.Trial.Legend");
             Rows.Items = new List<object>
             {
-                new Answer { Title = "Yes, keep the new settings", Detail = now != null ? now.Name : "", Do = () => EndTrial(true) },
-                new Answer { Title = "No, go back", Detail = before != null ? before.Name : "", Do = () => EndTrial(false) },
+                new Answer { Title = Strings.Get("SystemSettings.Trial.Keep"), Detail = now != null ? now.Name : "", Do = () => EndTrial(true) },
+                new Answer { Title = Strings.Get("SystemSettings.Trial.GoBack"), Detail = before != null ? before.Name : "", Do = () => EndTrial(false) },
             };
             Rows.SelectedIndex = 0;
             secondsLeft = ConsoleSettings.TrialSeconds;
@@ -670,8 +677,7 @@ namespace Silverdash360.Pages
 
         private void ShowCountdown()
         {
-            IntroText.Text = string.Format("Your display settings have changed. Do you want to keep the new settings? " +
-                                           "They go back in {0} s.", Math.Max(0, secondsLeft));
+            IntroText.Text = Strings.Format("SystemSettings.Trial.Question", Math.Max(0, secondsLeft));
         }
 
         private void EndTrial(bool keep)
@@ -691,7 +697,7 @@ namespace Silverdash360.Pages
                 {
                     Log.Write("Console setting {0}: the timing wasn't kept: {1}", trial.Setting.Title, e);
                 }
-                Context.ShowStatus(trial.Setting.Title + " kept.");
+                Context.ShowStatus(Strings.Format("SystemSettings.Trial.Kept", trial.Setting.Title));
                 trial = null;
                 Back();
                 return;
@@ -705,8 +711,9 @@ namespace Silverdash360.Pages
             {
                 Log.Write("Console setting {0} wasn't put back: {1}", trial.Setting.Title, e);
             }
-            StartAgain(retrying ? "Trying another way to show it, starting Silverdash360 again..."
-                                : "Going back and starting Silverdash360 again...", trial.Setting.Group);
+            StartAgain(retrying ? Strings.Get("SystemSettings.Trial.Retrying")
+                                : Strings.Get("SystemSettings.Trial.GoingBack"), trial.Setting.Group);
+
         }
     }
 }

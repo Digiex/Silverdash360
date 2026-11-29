@@ -45,8 +45,15 @@ namespace Silverdash360.Services
             get
             {
                 return Package != null ? Package.DisplayName
-                    : BuiltIn >= 0 ? ThemeService.BuiltInName(BuiltIn) : SavedName ?? ThemeService.CustomThemeName;
+                    : BuiltIn >= 0 ? ThemeService.BuiltInName(BuiltIn)
+                    : IsCustom || SavedName == null ? ThemeService.CustomThemeTitle : SavedName;
             }
+        }
+
+        /// <summary>A profile's, or nobody signed in's, custom theme from the editor.</summary>
+        public bool IsCustom
+        {
+            get { return Package == null && BuiltIn < 0 && Id.StartsWith(ThemeService.CustomTheme + ":", StringComparison.Ordinal); }
         }
 
         /// <summary>The name kept with a theme read from the cache before its package was found.</summary>
@@ -133,7 +140,7 @@ namespace Silverdash360.Services
                 new ColourScheme
                 {
                     Id = "xbox360",
-                    Name = "Blades (Default)",
+                    Name = Strings.Get("Theme.Scheme.BladesDefault"),
                     Palette = new Theme.Palette
                     {
                         Accent = Rgb(0xD4, 0xE8, 0xFF),
@@ -154,7 +161,7 @@ namespace Silverdash360.Services
                 new ColourScheme
                 {
                     Id = "carbon",
-                    Name = "Blades (Carbon)",
+                    Name = Strings.Get("Theme.Scheme.BladesCarbon"),
                     Palette = new Theme.Palette
                     {
                         Accent = Rgb(0xEB, 0xEB, 0xEB),
@@ -231,7 +238,14 @@ namespace Silverdash360.Services
         /// </summary>
         public const string CustomTheme = "custom";
 
+        // The custom theme's name as its cache keeps it; it's shown as CustomThemeTitle.
         public const string CustomThemeName = "Custom theme";
+
+        /// <summary>The custom theme's name, as it's shown.</summary>
+        public static string CustomThemeTitle
+        {
+            get { return Strings.Get("Theme.CustomTheme"); }
+        }
 
         private const string PackagePrefix = "package:";
         private const string BuiltInPrefix = "builtin:";
@@ -390,7 +404,7 @@ namespace Silverdash360.Services
             // The dashboard lists its own Xbox 360 theme first, which isn't
             // in the DashPack, then these.
             string[] names = { "Spectrum", "Day", "Night" };
-            return number >= 0 && number < names.Length ? names[number] : "Xbox Dashboard theme " + (number + 1);
+            return number >= 0 && number < names.Length ? names[number] : Strings.Format("Theme.BuiltInNumbered", number + 1);
         }
 
         public static string SettingFor(int builtIn)
@@ -647,18 +661,19 @@ namespace Silverdash360.Services
         /// <summary>What the theme is, for settings.</summary>
         public string Describe()
         {
-            string name = Current != null ? Current.Name : CurrentScheme != null ? CurrentScheme.Name : "Silverdash";
+            string silverdash = Strings.Get("Theme.Scheme.Silverdash");
+            string name = Current != null ? Current.Name : CurrentScheme != null ? CurrentScheme.Name : silverdash;
             if (Setting == FollowDashboard)
             {
                 if (Current == null && DashboardThemeIsBuiltIn)
                 {
-                    return "Silverdash (the Xbox Dashboard's built-in theme couldn't be read)";
+                    return Strings.Format("Theme.Describe.BuiltInUnreadable", silverdash);
                 }
                 if (Current == null && DashboardThemeMissing != null)
                 {
-                    return "Silverdash (the Xbox Dashboard's theme " + DashboardThemeMissing + " isn't installed)";
+                    return Strings.Format("Theme.Describe.NotInstalled", silverdash, DashboardThemeMissing);
                 }
-                return name + " (from the Xbox Dashboard)";
+                return Strings.Format("Theme.Describe.FromDashboard", name);
             }
             return name;
         }
@@ -1133,7 +1148,7 @@ namespace Silverdash360.Services
         {
             StringBuilder text = new StringBuilder();
             text.Append("id=").Append(theme.Id).Append('\n');
-            text.Append("name=").Append(theme.Name).Append('\n');
+            text.Append("name=").Append(theme.IsCustom ? CustomThemeName : theme.Name).Append('\n');
             text.Append("builtIn=").Append(theme.BuiltIn).Append('\n');
             text.Append("sphereColor=").Append(theme.SphereColor).Append('\n');
             text.Append("bladeStyle=").Append(theme.BladeStyle).Append('\n');

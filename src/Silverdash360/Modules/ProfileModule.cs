@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 using Silverdash360.Model;
 
 namespace Silverdash360.Modules
@@ -27,9 +28,10 @@ namespace Silverdash360.Modules
         {
         }
 
-        public override string Header { get { return "me"; } }
+        public override string Id { get { return "me"; } }
+        public override string Header { get { return Strings.Get("Hub.Section.Me"); } }
         public override int Order { get { return 40; } }
-        public override string Legend { get { return "A details   X friends   Y sign in"; } }
+        public override string Legend { get { return Strings.Get("Me.Legend"); } }
 
         protected override FrameworkElement CreateView()
         {
@@ -99,13 +101,20 @@ namespace Silverdash360.Modules
             return new RowData
             {
                 Title = title.Name,
-                Subtitle = string.Format("{0} of {1} achievements{2}", p.AchievementsUnlocked, p.AchievementsTotal,
-                                         p.LastPlayed.HasValue ? "  ·  last played " + p.LastPlayed.Value.ToString("d") : ""),
-                Detail = string.Format("{0} / {1} G", p.GamerscoreEarned, p.GamerscoreTotal),
+                Subtitle = p.LastPlayed.HasValue
+                    ? Strings.Format("Me.LastPlayed", Achievements(p), Strings.Date(p.LastPlayed.Value))
+                    : Achievements(p),
+                Detail = Strings.Format("Me.TitleGamerscore", p.GamerscoreEarned, p.GamerscoreTotal),
                 Progress = p.Progress,
                 ArtSeed = title.TitleId,
                 Art = done => Context.Images.TitleArt(title, Context.UserIndex, done),
             };
+        }
+
+        // "3 of 12 achievements".
+        private static string Achievements(PlayedTitle p)
+        {
+            return Strings.Count("Me.TitleAchievements", p.AchievementsTotal, p.AchievementsUnlocked);
         }
 
         public override void Activate()
@@ -124,9 +133,9 @@ namespace Silverdash360.Modules
             if (gamer == null)
             {
                 initials.Text = "?";
-                gamertag.Text = "Not signed in";
+                gamertag.Text = Strings.Get("Me.NotSignedIn");
                 gamerscore.Text = "";
-                details.Text = "Press Y to sign in to a profile.";
+                details.Text = Strings.Get("Me.PressYToSignIn");
                 motto.Text = "";
                 played.EmptyText = "";
                 played.Items = null;
@@ -134,18 +143,19 @@ namespace Silverdash360.Modules
             }
             initials.Text = Theme.Initials(gamer.Gamertag);
             gamertag.Text = gamer.Gamertag;
-            gamerscore.Text = gamer.Gamerscore + " G";
-            details.Text = string.Format("{0} achievements  ·  {1} titles played\n{2}{3}",
-                                         gamer.AchievementsEarned, gamer.TitlesPlayed,
-                                         gamer.State == SigninState.SignedInToLive ? "Xbox LIVE" : "Offline profile",
-                                         gamer.ZoneName.Length > 0 ? "  ·  " + gamer.ZoneName : "");
+            gamerscore.Text = Strings.Format("Me.Gamerscore", gamer.Gamerscore);
+            details.Text = Strings.Format("Me.Details",
+                                          Strings.Count("Me.AchievementsEarned", gamer.AchievementsEarned),
+                                          Strings.Count("Me.TitlesPlayed", gamer.TitlesPlayed),
+                                          Strings.Get(gamer.State == SigninState.SignedInToLive ? "Me.XboxLive" : "Me.Offline"),
+                                          gamer.ZoneName.Length > 0 ? "  ·  " + gamer.ZoneName : "");
             motto.Text = gamer.Motto ?? "";
             Context.Images.GamerPicture(gamer, source =>
             {
                 picture.Source = source;
                 initials.Text = "";
             });
-            played.EmptyText = "No played titles yet.";
+            played.EmptyText = Strings.Get("Me.NoPlayedTitles");
             played.Items = Context.Library.Titles.Where(t => t.Played != null)
                                   .OrderByDescending(t => t.LastPlayed)
                                   .Cast<object>().ToList();

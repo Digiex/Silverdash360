@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Silverdash360.Core;
 
 namespace Silverdash360.Model
 {
@@ -121,16 +122,16 @@ namespace Silverdash360.Model
             {
                 if (IsDisc)
                 {
-                    return "Disc";
+                    return Strings.Get("Title.Source.Disc");
                 }
                 ContentItem launch = LaunchItem;
                 if (launch != null)
                 {
                     // An app's package is often a Games on Demand one.
-                    return Kind == TitleKind.App ? "App" : launch.TypeName;
+                    return Kind == TitleKind.App ? Strings.Get("Title.Source.App") : launch.TypeName;
                 }
                 ExecutableItem executable = Executables.FirstOrDefault();
-                return executable != null ? executable.Location : "Not installed";
+                return executable != null ? executable.Location : Strings.Get("Title.Source.NotInstalled");
             }
         }
 

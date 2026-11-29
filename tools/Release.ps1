@@ -220,7 +220,13 @@ $name = "Silverdash360 $version (build $number)"
 # and an image goes in only beside the assembly of ours it was made from.
 $appFiles = Join-Path $project 'bin\Release\app'
 $ours = @(Get-ChildItem -LiteralPath $appFiles -Recurse -File | ForEach-Object { $_.FullName.Substring($appFiles.Length + 1) })
+# Translations of the SDK's strings are ours (src\Silverdash360\Strings\Microsoft.Xbox).
+$sdkTranslations = @(Get-ChildItem -LiteralPath (Join-Path $project 'Strings\Microsoft.Xbox') -Filter '*.resx' -File -ErrorAction SilentlyContinue |
+    ForEach-Object { $_.BaseName + '.resources' })
 foreach ($relative in $ours) {
+    if ($sdkTranslations -contains $relative) {
+        continue
+    }
     if ($relative -eq 'default.xex' -or $relative -like 'Microsoft.*' -or $relative -like 'System.*' -or
         $relative -like 'MWM.*' -or $relative -like 'SW.*' -or $relative -like 'mscorlib*' -or $relative -like 'xcoreclr*' -or
         ($relative -like '*.ni.dll' -and $ours -notcontains ($relative -replace '\.ni\.dll$', '.dll'))) {

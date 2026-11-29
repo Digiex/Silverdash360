@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using Silverdash360.Controls;
+using Silverdash360.Core;
 
 namespace Silverdash360.Modules
 {
@@ -15,7 +16,14 @@ namespace Silverdash360.Modules
     /// </summary>
     public interface IDashboardModule
     {
-        /// <summary>The section's name in the hub's header.</summary>
+        /// <summary>
+        /// The section's name in English, such as "games": what finds it
+        /// (the debug server's ui.section, the shelf options page), keys its
+        /// settings and picks its wallpaper, whatever the language shown.
+        /// </summary>
+        string Id { get; }
+
+        /// <summary>The section's name in the hub's header, in the language shown.</summary>
         string Header { get; }
 
         /// <summary>Where the section goes in the header, lowest first.</summary>
@@ -49,9 +57,10 @@ namespace Silverdash360.Modules
 
         protected DashboardContext Context { get; private set; }
 
+        public abstract string Id { get; }
         public abstract string Header { get; }
         public abstract int Order { get; }
-        public virtual string Legend { get { return "A select"; } }
+        public virtual string Legend { get { return Strings.Get("Hub.Section.Legend"); } }
 
         public FrameworkElement View
         {
@@ -104,8 +113,10 @@ namespace Silverdash360.Modules
             new List<Func<DashboardContext, IDashboardModule>>
             {
                 c => new HomeModule(c),
-                c => new LibraryModule(c, "games", 20, l => l.Games, "No games found on this console."),
-                c => new LibraryModule(c, "apps", 30, l => l.Apps, "No apps found on this console."),
+                c => new LibraryModule(c, "games", Strings.Get("Hub.Section.Games"), "Library.Games", 20, l => l.Games,
+                                       Strings.Get("Library.NoGames")),
+                c => new LibraryModule(c, "apps", Strings.Get("Hub.Section.Apps"), "Library.Apps", 30, l => l.Apps,
+                                       Strings.Get("Library.NoApps")),
                 c => new MediaModule(c),
                 c => new ProfileModule(c),
                 c => new SettingsModule(c),

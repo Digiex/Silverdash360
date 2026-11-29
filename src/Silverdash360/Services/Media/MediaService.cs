@@ -133,7 +133,7 @@ namespace Silverdash360.Services.Media
             DlnaMediaSource server = DlnaMediaSource.Describe(location);
             if (server == null)
             {
-                throw new System.IO.IOException(location + " isn't a media server.");
+                throw new System.IO.IOException(Strings.Format("MediaSource.NotAServer", location));
             }
             server.Relay = LocalServer;
             Background.OnUi(() =>
@@ -210,7 +210,7 @@ namespace Silverdash360.Services.Media
             {
                 Xam.XamLoaderLaunchTitleEx(null, null, null, LaunchDisc);
             }
-            return "The console didn't start the disc.";
+            return Strings.Get("MediaSource.DiscNotStarted");
         }
 
         /// <summary>
