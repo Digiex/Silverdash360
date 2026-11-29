@@ -42,9 +42,16 @@
   </form>
 </div>
     <div class="language-switcher">
+      <label for="language-select" class="sr-only">Language</label>
+      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+          <option value="../../development/" lang="en">English</option>
+          <option value="../../es/development/" lang="es" selected>Español</option>
+          <option value="../../pt/development/" lang="pt">Português</option>
+      </select>
+      <noscript>
           <a href="../../development/" hreflang="en">English</a>
-          <span class="current">Español</span>
           <a href="../../pt/development/" hreflang="pt">Português</a>
+      </noscript>
     </div>
       </div>
 
