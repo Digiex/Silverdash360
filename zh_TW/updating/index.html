@@ -203,7 +203,19 @@
 <h2 id="_2">更新如何安裝<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>在變更任何內容之前，會先將更新與 GitHub 上的版本比對：大小和 SHA-256 都必須相符。接著 Silverdash360 會將每個新檔案放在要取代的檔案旁邊，將兩者互換，然後重新啟動。版本的原生映像 <code>Silverdash360.ni.dll</code>（以 <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> 編譯的 Silverdash360 程式碼，執行速度快得多）只有在主機具有其編譯時所針對的執行階段（即基本套件的執行階段）時才會放入；否則 Silverdash360 會將它省略，在沒有它的情況下執行，速度較慢。如果某個步驟失敗，會還原舊檔案，並照原樣繼續執行。<code>Data</code> 資料夾中的設定和媒體庫保持不變。</p>
 <h2 id="_3">手動更新<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>在 PC 上，基本套件的 <code>install_updates.cmd</code>（Windows）或 <code>install_updates.command</code>（macOS）會將最新版本放入其 <code>Silverdash360</code> 資料夾，再複製到主機：請參閱 <a href="../install/#2-add-the-latest-update">加入最新更新</a>。若要完全手動，請下載 <a href="https://github.com/Digiex/Silverdash360/releases/latest">最新版本</a> 的 zip，並將其中的內容複製到主機上 Silverdash360 資料夾中的檔案上，取代它們。執行階段檔案保持不變。如果您是在自己製作的執行階段上安裝 Silverdash360，而不是基本套件，且該執行階段與 <code>NativeImage.txt</code> 所列的不同，請不要放入 <code>Silverdash360.ni.dll</code>：在其他執行階段上有了它，Silverdash360 就無法啟動。</p>
+<p>如果主機沒有連上網際網路，或要讓 PC 上的 Silverdash360 副本保持最新，請在 PC 上更新基本套件，再將它複製到主機。並非每個版本都有新的基本套件，因此剛下載的基本套件也需要更新。</p>
+<p>使用基本套件的指令碼自動進行：在其 <code>Silverdash360</code> 資料夾旁邊有 <code>install_updates.cmd</code> 和 <code>install_updates.command</code>，它們會從 GitHub 下載最新版本、檢查它，並將檔案放入資料夾。</p>
+<ul>
+<li><strong>Windows 10 或更新版本</strong>：按兩下 <code>install_updates.cmd</code>。</li>
+<li><strong>macOS 12 或更新版本</strong>：按兩下 <code>install_updates.command</code>。如果 macOS 表示無法檢查它是否含有惡意軟體，請按右鍵，選擇 <strong>打開</strong>，然後再選一次 <strong>打開</strong>；或在終端機中執行 <code>bash install_updates.command</code>。</li>
+</ul>
+<p>或者手動進行：</p>
+<ol>
+<li>從 GitHub 下載 <a href="https://github.com/Digiex/Silverdash360/releases/latest">最新版本</a> 的 zip，例如 <code>Silverdash360-0.5.0.zip</code>。</li>
+<li>將其中的所有內容解壓縮到 <code>Silverdash360</code> 資料夾中，取代原有的檔案。<code>LICENSE.md</code>、<code>INSTALL.txt</code> 和 <code>NativeImage.txt</code> 可以省略。</li>
+</ol>
+<p>然後將 <code>Silverdash360</code> 資料夾複製到主機上，覆蓋舊的資料夾，取代其中的檔案。其 <code>Data</code> 資料夾中的設定和媒體庫保持不變。每個基本套件的執行階段檔案都相同，因此以這種方式更新的舊基本套件和新的一樣好。</p>
+<p>如果您是在自己製作的執行階段上安裝 Silverdash360，而不是基本套件，且該執行階段與 <code>NativeImage.txt</code> 所列的不同，請不要放入 <code>Silverdash360.ni.dll</code>：在其他執行階段上有了它，Silverdash360 就無法啟動。指令碼會自動將它省略。</p>
 <p>0.1.0 版不會尋找更新，因此從它更新到 0.1.1 或更新版本時，需要手動進行一次。</p>
 <h2 id="_4">您的版本<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>設定中的 <strong>版本</strong> 會顯示版本，例如 <code>0.1.1，組建 50 (提交 80c3ccc)</code>。</p>

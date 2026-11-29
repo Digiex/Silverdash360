@@ -203,7 +203,19 @@
 <h2 id="how-an-update-installs">How an update installs<a class="headerlink" href="#how-an-update-installs" title="Permanent link">¶</a></h2>
 <p>The update is checked against the release on GitHub before anything is changed: its size and its SHA-256 must match. Silverdash360 then puts each new file next to the one it replaces, swaps them, and starts again. The release's native image, <code>Silverdash360.ni.dll</code> (Silverdash360's code compiled with <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a>, which runs much faster), goes in only when the console has the runtime it was compiled for, the base package's; otherwise Silverdash360 leaves it out and runs without it, slower. If a step fails, the old files are put back and it carries on as it was. Your settings and library in the <code>Data</code> folder stay as they are.</p>
 <h2 id="updating-by-hand">Updating by hand<a class="headerlink" href="#updating-by-hand" title="Permanent link">¶</a></h2>
-<p>On a PC, the base package's <code>install_updates.cmd</code> (Windows) or <code>install_updates.command</code> (macOS) puts the latest release into its <code>Silverdash360</code> folder, to copy to the console: see <a href="../install/#2-add-the-latest-update">Add the latest update</a>. By hand, download the zip of the <a href="https://github.com/Digiex/Silverdash360/releases/latest">latest release</a> and copy what's in it over the files in Silverdash360's folder on the console, replacing them. The runtime files stay as they are. If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one <code>NativeImage.txt</code> lists, leave <code>Silverdash360.ni.dll</code> out: Silverdash360 doesn't start with it over another runtime.</p>
+<p>Without the console on the internet, or to keep a copy of Silverdash360 on a PC up to date, update the base package on a PC and copy it to the console. Not every release has a new base package, so a base package just downloaded wants updating too.</p>
+<p>Automatically, with the base package's scripts: beside its <code>Silverdash360</code> folder are <code>install_updates.cmd</code> and <code>install_updates.command</code>, which download the latest release from GitHub, check it and put its files into the folder.</p>
+<ul>
+<li><strong>Windows 10 or later</strong>: double-click <code>install_updates.cmd</code>.</li>
+<li><strong>macOS 12 or later</strong>: double-click <code>install_updates.command</code>. If macOS says it can't check it for malicious software, right-click it, choose <strong>Open</strong>, then <strong>Open</strong> again; or run <code>bash install_updates.command</code> in Terminal.</li>
+</ul>
+<p>Or by hand:</p>
+<ol>
+<li>Download the zip of the <a href="https://github.com/Digiex/Silverdash360/releases/latest">latest release</a> on GitHub, such as <code>Silverdash360-0.5.0.zip</code>.</li>
+<li>Extract everything in it into the <code>Silverdash360</code> folder, replacing the files that are there. <code>LICENSE.md</code>, <code>INSTALL.txt</code> and <code>NativeImage.txt</code> can be left out.</li>
+</ol>
+<p>Then copy the <code>Silverdash360</code> folder to the console over the old one, replacing its files. Your settings and library in its <code>Data</code> folder stay as they are. The runtime files are the same in every base package, so an older base package updated this way is as good as a new one.</p>
+<p>If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one <code>NativeImage.txt</code> lists, leave <code>Silverdash360.ni.dll</code> out: Silverdash360 doesn't start with it over another runtime. The scripts leave it out for you.</p>
 <p>Version 0.1.0 doesn't look for updates, so updating from it to 0.1.1 or later is done by hand once.</p>
 <h2 id="which-version-you-have">Which version you have<a class="headerlink" href="#which-version-you-have" title="Permanent link">¶</a></h2>
 <p><strong>Version</strong> in settings shows it, such as <code>0.1.1, build 50 (commit 80c3ccc)</code>.</p>

@@ -203,7 +203,19 @@
 <h2 id="_2">アップデートのインストール方法<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>何かを変更する前に、アップデートを GitHub のリリースと照合します。サイズと SHA-256 が一致する必要があります。その後 Silverdash360 は、新しいファイルをそれぞれ置き換える対象のファイルの隣に置いて入れ替え、再起動します。リリースのネイティブ イメージ <code>Silverdash360.ni.dll</code> (<a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> でコンパイルした Silverdash360 のコードで、ずっと速く動きます) は、本体にそのコンパイル対象のランタイム (ベース パッケージのランタイム) がある場合にだけ入ります。そうでなければ Silverdash360 はそれを入れず、ネイティブ イメージなしで、遅めに動きます。途中の手順が失敗すると、元のファイルが戻され、そのまま以前の状態で動き続けます。<code>Data</code> フォルダーの設定とライブラリはそのまま残ります。</p>
 <h2 id="_3">手作業でのアップデート<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>PC では、ベース パッケージの <code>install_updates.cmd</code> (Windows) または <code>install_updates.command</code> (macOS) が最新リリースを <code>Silverdash360</code> フォルダーに入れるので、それを本体にコピーします: <a href="../install/#2-add-the-latest-update">最新のアップデートを追加する</a> を参照してください。完全に手作業で行う場合は、<a href="https://github.com/Digiex/Silverdash360/releases/latest">最新リリース</a> の zip をダウンロードし、中身を本体の Silverdash360 フォルダーのファイルの上にコピーして置き換えます。ランタイムのファイルはそのままです。ベース パッケージではなく自分で作ったランタイムの上に Silverdash360 をインストールしていて、それが <code>NativeImage.txt</code> に書かれているものと違う場合は、<code>Silverdash360.ni.dll</code> を入れないでください: 別のランタイムの上では、それがあると Silverdash360 は起動しません。</p>
+<p>本体がインターネットにつながっていない場合や、PC 上の Silverdash360 のコピーを最新に保ちたい場合は、PC でベース パッケージをアップデートしてから本体にコピーします。ベース パッケージはリリースごとに新しくなるわけではないので、ダウンロードしたばかりのベース パッケージもアップデートが必要です。</p>
+<p>ベース パッケージのスクリプトで自動的に行う場合: <code>Silverdash360</code> フォルダーの隣に <code>install_updates.cmd</code> と <code>install_updates.command</code> があり、GitHub から最新リリースをダウンロードし、確認して、そのファイルをフォルダーに入れます。</p>
+<ul>
+<li><strong>Windows 10 以降</strong>: <code>install_updates.cmd</code> をダブルクリックします。</li>
+<li><strong>macOS 12 以降</strong>: <code>install_updates.command</code> をダブルクリックします。macOS が悪質なソフトウェアかどうかを確認できないと表示した場合は、右クリックして <strong>開く</strong> を選び、もう一度 <strong>開く</strong> を選びます。または、ターミナルで <code>bash install_updates.command</code> を実行します。</li>
+</ul>
+<p>または手作業で:</p>
+<ol>
+<li>GitHub の <a href="https://github.com/Digiex/Silverdash360/releases/latest">最新リリース</a> の zip (<code>Silverdash360-0.5.0.zip</code> など) をダウンロードします。</li>
+<li>中身をすべて <code>Silverdash360</code> フォルダーに展開し、既存のファイルを置き換えます。<code>LICENSE.md</code>、<code>INSTALL.txt</code>、<code>NativeImage.txt</code> は入れなくてもかまいません。</li>
+</ol>
+<p>その後、<code>Silverdash360</code> フォルダーを本体の古いフォルダーの上にコピーし、ファイルを置き換えます。その <code>Data</code> フォルダーの設定とライブラリはそのまま残ります。ランタイムのファイルはどのベース パッケージでも同じなので、この方法でアップデートした古いベース パッケージは新しいものと変わりません。</p>
+<p>ベース パッケージではなく自分で作ったランタイムの上に Silverdash360 をインストールしていて、それが <code>NativeImage.txt</code> に書かれているものと違う場合は、<code>Silverdash360.ni.dll</code> を入れないでください: 別のランタイムの上では、それがあると Silverdash360 は起動しません。スクリプトは自動的にそれを入れません。</p>
 <p>バージョン 0.1.0 はアップデートを探さないので、0.1.0 から 0.1.1 以降へのアップデートは一度だけ手作業で行います。</p>
 <h2 id="_4">使っているバージョン<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>設定の <strong>バージョン</strong> に、<code>0.1.1、ビルド 50 (コミット 80c3ccc)</code> のように表示されます。</p>

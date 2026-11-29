@@ -203,7 +203,19 @@
 <h2 id="_2">更新如何安装<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>在更改任何内容之前，会先将更新与 GitHub 上的版本核对：大小和 SHA-256 都必须一致。然后 Silverdash360 会把每个新文件放在要替换的文件旁边，将两者互换，然后重新启动。版本的原生映像 <code>Silverdash360.ni.dll</code>（用 <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> 编译的 Silverdash360 代码，运行速度快得多）只有在主机具有其编译时所针对的运行时（即基础包的运行时）时才会放入；否则 Silverdash360 会将它省略，在没有它的情况下运行，速度较慢。如果某个步骤失败，会恢复旧文件，并照原样继续运行。<code>Data</code> 文件夹中的设置和媒体库保持不变。</p>
 <h2 id="_3">手动更新<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>在 PC 上，基础包的 <code>install_updates.cmd</code>（Windows）或 <code>install_updates.command</code>（macOS）会把最新版本放入其 <code>Silverdash360</code> 文件夹，再复制到主机：请参阅 <a href="../install/#2-add-the-latest-update">添加最新更新</a>。如需完全手动，请下载 <a href="https://github.com/Digiex/Silverdash360/releases/latest">最新版本</a> 的 zip，将其中的内容复制到主机上 Silverdash360 文件夹中的文件上，替换它们。运行时文件保持不变。如果你是在自己制作的运行时上安装 Silverdash360，而不是基础包，且该运行时与 <code>NativeImage.txt</code> 所列的不同，请不要放入 <code>Silverdash360.ni.dll</code>：在其他运行时上有了它，Silverdash360 就无法启动。</p>
+<p>如果主机没有连接互联网，或要让 PC 上的 Silverdash360 副本保持最新，请在 PC 上更新基础包，再把它复制到主机。并非每个版本都有新的基础包，因此刚下载的基础包也需要更新。</p>
+<p>使用基础包的脚本自动完成：其 <code>Silverdash360</code> 文件夹旁边有 <code>install_updates.cmd</code> 和 <code>install_updates.command</code>，它们会从 GitHub 下载最新版本、检查它，并把文件放入文件夹。</p>
+<ul>
+<li><strong>Windows 10 或更高版本</strong>：双击 <code>install_updates.cmd</code>。</li>
+<li><strong>macOS 12 或更高版本</strong>：双击 <code>install_updates.command</code>。如果 macOS 提示无法检查它是否包含恶意软件，请右键点按它，选择 <strong>打开</strong>，然后再选一次 <strong>打开</strong>；或在终端中运行 <code>bash install_updates.command</code>。</li>
+</ul>
+<p>或者手动操作：</p>
+<ol>
+<li>从 GitHub 下载 <a href="https://github.com/Digiex/Silverdash360/releases/latest">最新版本</a> 的 zip，例如 <code>Silverdash360-0.5.0.zip</code>。</li>
+<li>将其中的所有内容解压到 <code>Silverdash360</code> 文件夹中，替换原有的文件。<code>LICENSE.md</code>、<code>INSTALL.txt</code> 和 <code>NativeImage.txt</code> 可以不放。</li>
+</ol>
+<p>然后把 <code>Silverdash360</code> 文件夹复制到主机上，覆盖旧的文件夹，替换其中的文件。其 <code>Data</code> 文件夹中的设置和媒体库保持不变。每个基础包的运行时文件都相同，因此用这种方式更新的旧基础包和新的一样好用。</p>
+<p>如果你是在自己制作的运行时上安装 Silverdash360，而不是基础包，且该运行时与 <code>NativeImage.txt</code> 所列的不同，请不要放入 <code>Silverdash360.ni.dll</code>：在其他运行时上有了它，Silverdash360 就无法启动。脚本会自动将它省略。</p>
 <p>0.1.0 版不会查找更新，因此从它更新到 0.1.1 或更高版本时，需要手动进行一次。</p>
 <h2 id="_4">你的版本<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>设置中的 <strong>版本</strong> 会显示版本，例如 <code>0.1.1，构建 50 (提交 80c3ccc)</code>。</p>
