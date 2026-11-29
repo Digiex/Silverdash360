@@ -1,0 +1,2976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>Frissítés telepítése...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>Hiba történt: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>A frissítés nem sikerült: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>A játékok és alkalmazások frissítéseinek automatikus letöltése</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>Automatikus kikapcsolás</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>A konzol kikapcsol, ha egy ideig nem nyomtak meg semmit és nem játszottak</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>Automatikus kikapcsolás tiltva</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>Kikapcsolás 1 óra után</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>Kikapcsolás 6 óra után</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>A lemez, zene vagy videó elindul, amikor behelyezed</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>Tiltás</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>Engedélyezés</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>Háttérbeli letöltések</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>A letöltések játék közben és kikapcsolt konzolon is folytatódnak</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>Háttérbeli letöltések ki</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>Háttérbeli letöltések be</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>Feketeszint</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>Kiterjesztett</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>Ha csatlakozol az Xbox Live-hoz, az óra automatikusan beáll, és nem módosítható.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>HDMI-színtér</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>Automatikus</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>A színek küldése HDMI-n. Automatikus: a kijelző és a konzol egyezteti</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>Egyéni...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>A konzol neve, ahogy a hálózaton látszik</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>Add meg a konzol nevét.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>Konzol neve: {0}.</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>Argentína</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>Ausztrália</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>Ausztria</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>Belgium</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>Brazília</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>Kolumbia</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>Csehország</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>Dánia</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>Finnország</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>Franciaország</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>Németország</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>Görögország</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>Hongkong (KKT)</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>Magyarország</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>Írország</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>Izrael</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>Olaszország</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>Japán</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>Mexikó</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>Hollandia</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>Új-Zéland</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>Norvégia</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>Lengyelország</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>Portugália</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>Oroszország</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Szaúd-Arábia</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>Szingapúr</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>Szlovákia</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>Dél-afrikai Köztársaság</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>Spanyolország</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>Svédország</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>Svájc</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>Tajvan</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>Törökország</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>Egyesült Arab Emírségek</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>Egyesült Királyság</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>Egyesült Államok</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>Nap</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>A konzol dátumának és idejének beállítása</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>Az óra beállítva.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>Az óra beállítása nem sikerült: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>Óra</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>Perc</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>Hónap</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>Dátum és idő beállítása</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>Az óra beállítása a fenti dátumra és időre</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>Év</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>Nyári időszámítás</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>Az óra kövesse-e az időzóna nyári időszámítását</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>Ebben az időzónában nincs nyári időszámítás.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>Nyári időszámítás ki</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>Nyári időszámítás be</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>Digitális kimenet</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>Mi megy ki HDMI-n és az optikai hangkimeneten</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>Dolby Digital WMA Pro-val</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>Digitális sztereó</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>Kijelzőfelismerés</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>Az új kijelzőfelismerési beállításhoz a konzolnak újra kell indulnia. Az újraindítás után kiválaszthatod az új digitális hang- és HDTV-beállításokat.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>A konzol lekérdezi, mit tud megjeleníteni a kijelző</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>Kijelzőfelismerés tiltva</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>Kijelzőfelismerés engedélyezve</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>de. {0}</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>du. {0}</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>A konzol nyelve: az Útmutatóé és a játékoké. A Silverdash360 saját nyelve a beállítások Nyelv pontjában van</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>Területi beállítás</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>A területi beállítás hatással van a családi beállításokra és a vezeték nélküli hálózatra. A vezeték nélküli hálózat beállítása után nem ajánlott módosítani, és a konzol DVD-régióját nem változtatja meg</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>Április</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>Augusztus</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>Február</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>Január</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>Július</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>Június</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>Március</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>Május</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>Október</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>Szeptember</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>Hang</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>Hangkimenet beállítása és a hangeffektusok némítása.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>Automatikus letöltések</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>A frissítések automatikus letöltésének beállítása.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>Automatikus lejátszás</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>A lemezek és médiák elindulása behelyezéskor.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>Óra</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>Dátum, idő, időformátum és időzóna beállítása.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>Konzol neve</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>A konzol neve, ahogy a hálózaton látszik.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>Dátum és idő</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>Kijelző</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>A kijelző beállítása a tévéhez.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>Nyelv és terület</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>A konzol nyelvének és területi beállításának kiválasztása.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>A hálózati kapcsolat beállítása és tesztelése.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Távirányító</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Mely távirányítók vezérlik a konzolt.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>Indítás és leállítás</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>Mit indít a konzol, mikor kapcsol ki magától, és a háttérbeli letöltések.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>Rendszerinformáció</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>A konzol rendszerinformációinak megtekintése.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Tévéméret</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>PAL-beállítások</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>PAL-60 a 60 Hz-et megjelenítő tévéhez, egyébként PAL-50. Csak jóváhagyás után marad meg</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>Nézettségmérési hang</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>A tévés nézettségméréshez használt háttérhang. Az érvényesítéshez jelentkezz be az Xbox Live-ra</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>Háttérhang ki</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>Háttérhang be</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>Referenciaszintek</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>Milyen sötét a fekete: Kiterjesztett a teljes tartományt mutató kijelzőhöz</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>Kiterjesztett</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>Közepes</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Mindkét távirányító</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Mely távirányítók vezérlik a konzolt</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Xbox 360 médiatávirányító</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>A konzol nem tudja megjeleníteni ezt: {0}.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>Válassz nagy felbontású kimeneti beállítást. Módosítás után a konzol megkérdezi, látsz-e képet. Ha 10 másodpercen belül nem válaszolsz, visszaáll az eredeti beállításra</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>HDTV-beállítások</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>Optimális felbontás</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>Képernyőfelbontás</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>Képformátum</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>Szélesvásznú a 16:9-es tévéhez</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>Ez a felbontás szélesvásznú.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>Szélesvásznú</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>Képernyőkímélő</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>A képernyő elsötétül 10 perc tétlenség után</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>Képernyőkímélő tiltva</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>Képernyőkímélő engedélyezve</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>Hangeffektusok</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>A konzol saját hangjai</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>Hangeffektusok tiltva</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>Hangeffektusok engedélyezve</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Xbox irányítópult indítása</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>Mit indít a konzol. A DashLaunch-csal beállított irányítópult az Xbox irányítópult helyett indul</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>Lemez indítása</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Windows Media Center indítása</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>Időformátum</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>Hogyan mutatja az időt a konzol és a játékok</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12 órás</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24 órás</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>Időzóna</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>Ahol a konzol van</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D-s tévé</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>Az új 3D-s tévé beállításhoz a konzolnak újra kell indulnia.
+
+Újraindítod most?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>A játékok 3D-ben jelenhetnek meg a 3D-s tévén</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>3D tiltva</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>3D engedélyezve</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>Add meg a képernyő méretét centiméterben.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>Add meg a képernyő méretét hüvelykben.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>Centiméter (cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>A tévé mérete, a játékoknak, amelyek használják</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>Méret felismerése</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>A méret lekérdezése a tévétől</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Tévéméret megadása</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>A képernyő egyik sarkától a szemközti sarkáig mért méret</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>Hüvelyk (in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>A méretet számmal add meg.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>A tévé nem adja meg a méretét.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>Nincs beállítva</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>Mértékegység</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>Miben kell megadni a tévéméretet</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 Abu-Dzabi</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 Adelaide</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 Alaszka</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 Almati</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 Arizona</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 Athén</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 Atlanti idő (USA és Kanada)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 Auckland</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 Azori-szigetek</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 Bagdad</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 Alsó-Kalifornia</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 Baku</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 Bangkok</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 Peking</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 Belgrád</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 Berlin</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 Bogotá</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 Brazíliaváros</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 Brisbane</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 Bukarest</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 Buenos Aires</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 Kairó</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 Zöld-foki-szigetek</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 Caracas</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 Casablanca</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 Közép-Amerika</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 Központi idő (USA és Kanada)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 Chihuahua</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 Darwin</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 Dakka</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 Keleti idő (USA és Kanada)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 Jekatyerinburg</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 Fidzsi-szigetek</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 Grönland</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 Guam</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 Hawaii</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 Helsinki</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 Hobart</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 Hongkong (KKT)</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 Irkutszk</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 Iszlámábád</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 Jeruzsálem</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 Kabul</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 Kalinyingrád</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 Kamcsatka</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 Katmandu</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 Kiribati</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 Krasznojarszk</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 Kuvait</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 London</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 Magadan</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 Mexikóváros</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 Közép-atlanti</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 Moszkva</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 Hegyvidéki idő (USA és Kanada)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 Nairobi</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 Újdelhi</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 Új-Fundland</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 Nuku'alofa</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 Omszk</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 Csendes-óceáni idő (USA és Kanada)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 Párizs, Madrid</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 Perth</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 Pretoria</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 Szamara</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 Szamoa</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 Santiago</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 Szarajevó</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 Saskatchewan</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 Szöul</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 Szingapúr</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 Salamon-szigetek</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 Szrednyekolimszk</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 Srí Lanka</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 Sydney</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 Tajpej</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 Teherán</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 Tokelau</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 Tokió</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 Vlagyivosztok</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 Nyugat-Közép-Afrika</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 Jakutszk</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 Yangon</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Arcade játék</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>Avatárelem</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>Indie játék</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>Demó</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>Games on Demand</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>Játékoskép</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>Játék</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>Előzetes</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Játékvideó</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>Telepített játék</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>Címfrissítés</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>Licenc</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>Bővítmény</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Videoklip</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>Podcast</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>Kiadói tartalom</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>Mentett játék</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>Letöltés</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>Tévéepizód</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>Tartalom {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Videó</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Videó</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Eredeti Xbox-letöltés</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Eredeti Xbox-játék</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Eredeti Xbox-mentés</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>XNA-játék</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>Frissítések keresése...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>A lemez fájljai nem olvashatók.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>Várd meg, amíg a tálca bezárul és a lemez beolvasódik.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>Nincs lemez a meghajtóban.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>{0} nincs telepítve ezen a konzolon.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>{0} indítása...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>A lemez indítása...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>ALKALMAZÁS</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARCADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>DEMÓ</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>LEMEZ</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>HOMEBREW</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>INDIE</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>törlés</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>del</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÖŐÚÜŰ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>szóköz</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>új</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>Nincs telepítve</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>Lemez</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>Játéklemez</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Eredeti Xbox-lemez</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} hozzáadva az alkalmazásokhoz.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} hozzáadva a játékokhoz.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Mappa hozzáadása</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>A Silverdash nem tudja megnyitni: {0}</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>A meghajtón lévő média nem játszható le.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>A könyvtár módosítása nem sikerült: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>Alkalmazások</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>Az alkalmazások közé kerül</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>Játékok</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>A játékok közé kerül</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>Eltávolítás a könyvtárból</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>Most az alkalmazások között van</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>Most a játékok között van</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>Alkalmazások keresése</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>A mappáiban lévő alkalmazások listázása</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>Játékok keresése</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>A mappáiban lévő játékok listázása</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>Keresés leállítása</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>Most alkalmazásokat keres benne</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>Most játékokat keres benne</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>Ez a mappa üres.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>fájlok</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>{0} hozzáadása a könyvtárhoz</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>Meghajtók</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>{0} – keresés a könyvtárhoz</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>Keresési mappák</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A megnyitás   B vissza</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A választás   B mégse</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A indítás   Y könyvtárba   B vissza</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A megnyitás   Y keresés a könyvtárhoz   B vissza</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>Betöltés...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>A háttérkép JPEG vagy PNG kép lehet.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0} nincs csatlakoztatva. Y: keresés leállítása.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0}: {1} típusú tartalom, nem indítható.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>Válassz egy JPEG vagy PNG képet háttérképnek.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>üres</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>Nem használható: {0}: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>A mappa nem olvasható: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>{0} beolvasása...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0} kikerült a könyvtárból.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Nyiss meg egy mappát a meghajtókon, és nyomd meg az Y-t</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>Futtatható fájl</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>Fájl</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>Nincs csatlakoztatva</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Eredeti Xbox futtatható fájl</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  cím {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  alkalmazások keresése</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  játékok keresése</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>{0}: alkalmazások keresése bekapcsolva.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>{0}: játékok keresése bekapcsolva.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>{0}: a keresés leállítva.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>Hozzáférés megtagadva: {0}.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} már létezik.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>{0} nem listázható: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} nem létezik.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>A meghajtó megtelt.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: {1:X8} hiba.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>{0} mappája nem létezik.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} egy mappa.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>Meghajtók között nem lehet áthelyezni.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>Nincs {0} meghajtó.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} nem mappa.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} nem üres.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>Olvasási hiba: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} csak olvasható.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>Írási hiba: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>yyyy. MM. dd.</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>yyyy. MM. dd. HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>Az FTP nem fogad több kapcsolatot: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>FTP-ügyfél csatlakozott</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>FTP-ügyfél lecsatlakozott</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>Az FTP-kiszolgáló figyel, port: {0}</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP fogadva: {0} ({1} bájt)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP elküldve: {0} ({1} bájt)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>FTP-munkamenet vége: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>FTP-kiszolgáló leállítva</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>alkalmazások</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>A lemeztálca bezárása</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>folytatás</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A játék   START részletek   X keresés   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>tálca be</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>tálca ki</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>Tartalom keresése...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>Még nem játszottál semmivel. A játékaid és alkalmazásaid a következő részekben vannak.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>A lemeztálca kinyitása</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} alkalmazás</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} alkalmazás</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} játék</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} játék</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB részek</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>Nincs bejelentkezve</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>A konzol tartalmának beolvasása...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>alkalmazások</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>játékok</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>kezdőlap</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A kiválasztás</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>én</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>média</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>beállítások</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}, mint a konzolon</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>nyelv</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A nyelv használata   B vissza</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>magyar</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>Kiválasztva</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>A Silverdash360 újraindul a kiválasztott nyelven...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>Mint a konzolon</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>Mentve. Indítsd újra a Silverdash360-at a kiválasztott nyelvhez.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} alkalmazás</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} alkalmazás</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} játék</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} játék</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  utoljára játszva: {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X keresés   Y {1}   BACK beállítások</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A részletek   START játék</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A játék   START részletek</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>borítók</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A csak betűk</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>lista</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A {0} mutatása</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>Tartalom keresése...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>Nem található alkalmazás ezen a konzolon.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>Nem található játék ezen a konzolon.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>Semmi sem felel meg a szűrőnek. A BACK gombbal módosíthatod.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>A konzolba építve</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>Tartalom keresése...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>Tartalom keresése... {0} található</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>Játékok és alkalmazások keresése...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>Keresés: {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>Alkalmazások keresése a bővítményekben...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Keresés az Apps és Games mappákban...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>Keresés a homebrew csomagokban...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>A mentett könyvtár megnyitása...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>Csomagok olvasása: {0}/{1}...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>A profil beolvasása...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>A könyvtár mentése...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>Cím {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} teljesítmény</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} teljesítmény</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  utoljára játszva: {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A részletek   X barátok   Y bejelentkezés</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>Még nincs játszott cím.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>Nincs bejelentkezve</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>Offline profil</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Nyomd meg az Y gombot egy profil bejelentkeztetéséhez.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1}/{0} teljesítmény</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1}/{0} teljesítmény</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>{0} játszott cím</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>{0} játszott cím</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Xbox 360-játék</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Xbox-játék</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>DVD-film</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} videó az Xbox Live-ról</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} videó az Xbox Live-ról</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Zene, videók és képek</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>Lemez lejátszása</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>Médiakiszolgálók keresése</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>{0} található</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>{0} található</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>Nincs a hálózaton</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>Médiakiszolgálók keresése...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player, Plex, Kodi és más DLNA-kiszolgálók</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Az Xbox 360 nem tud {0} fájlokat lejátszani.</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>A mappa nem olvasható: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>Itt nincs zene, videó vagy kép.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>Itt nincs zene.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>Itt nincs kép.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>Itt nincs videó.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>összes</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>zene</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>képek</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>videók</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A megnyitás   LB RB szűrő   B vissza</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>Betöltés...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>média</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>Nem érhető el</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>Ez a meghajtó vagy médiakiszolgáló már nem érhető el.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}, az Xbox 360 nem tudja lejátszani</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>A konzol nem indította el a lemezt.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>Médiakiszolgáló, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0} elutasította a mappa listázását ({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Filmek, tévéműsorok és videók az Xbox Live-ról</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0} már nincs a konzolon.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Letöltött videók</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>A videó csomagja nem nyílt meg: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>Nincs a konzolon lejátszható videó itt: {0}.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>Lemez</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>Merevlemez</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>Memóriaegység</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>USB-tároló {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} válasza: {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>A kiszolgáló bontotta a kapcsolatot.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>A kiszolgáló idő előtt bontotta a kapcsolatot.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>A kiszolgáló nem válaszolt.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>Nem HTTP-válasz: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>Zene</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>Kép</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Videó</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} nem médiakiszolgáló.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>ilyen formátumú</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>További beállítások: gazdagépnév és alternatív MAC-cím</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>Gazdagépnév</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>Add meg a gazdagépnevet.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>Alternatív MAC-cím</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>Add meg az alternatív MAC-címet: 12 hexadecimális számjegy.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 hexadecimális számjegy; üresen hagyva nincs</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} nem érvényes MAC-cím.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>Automatikus</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>A beállításhoz válaszd a Kézi lehetőséget.</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>A hálózati kapcsolat beállítása</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>Nincs csatlakozva</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>Vezetékes</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>Vezeték nélküli</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>Vezeték nélküli: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>Alapbeállítások: a DNS-kiszolgálók</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>Add meg az elsődleges DNS-kiszolgálót.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>A beállítások mentése</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>Átjáró</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>Add meg az átjárót, például 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} nem érvényes átjáró.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>IP-cím</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>Add meg az IP-címet, például 192.168.1.10.</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} nem érvényes IP-cím.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>Elsődleges DNS-kiszolgáló</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>Add meg az elsődleges DNS-kiszolgálót, például 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} nem érvényes elsődleges DNS-kiszolgáló.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>Másodlagos DNS-kiszolgáló</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>Add meg a másodlagos DNS-kiszolgálót, például 192.168.1.2.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} nem érvényes másodlagos DNS-kiszolgáló.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>Alhálózati maszk</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>Add meg az alhálózati maszkot, például 255.255.255.0.</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} nem érvényes alhálózati maszk.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>Alapbeállítások: a konzol IP-címe</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>Add meg az IP-címet és az alhálózati maszkot.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>Kézi</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>Nem érhető el</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>A hálózati beállítások nem lettek mentve: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>Nincs beállítva</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>További beállítások</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>Hálózat konfigurálása</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>DNS-beállítások</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>IP-beállítások</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>Hálózati beállítások</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>PPPoE-beállítások</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>Hálózati statisztika</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Xbox Live-kapcsolat tesztelése</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>Vezeték nélküli</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>Beállítások törlése</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>A PPPoE kikapcsolása és beállításainak törlése</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>A PPPoE ki van kapcsolva.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>További beállítások: PPPoE, felhasználónevet kérő internetkapcsolathoz</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>Jelszó</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>Add meg a jelszót.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>A PPPoE-beállítások mentve.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>Szolgáltatásnév</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>Add meg a szolgáltatásnevet.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>Felhasználónév</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>Add meg a felhasználónevet.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>Gyári alapértékek visszaállítása</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>További beállítások: minden hálózati beállítás törlése</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>A hálózati beállítások visszaálltak a gyári alapértékekre.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>Biztosan visszaállítod a hálózati beállításokat a gyári alapértékekre?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>A hálózati beállítások mentve.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>Nem biztonságos</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>Nem támogatott</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>A kapcsolat késleltetésének, csomagvesztésének és sebességének mérése</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Mbps</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>Kapcsolat</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>Blokkolva</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>Újratesztelés</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>A teszt újbóli futtatása</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>Tesztelés...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>Csatlakozva</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>Eléri-e a konzol az internetet és az Xbox Live-ot</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>Sikertelen</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>Letöltési sebesség</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>Késleltetés</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>Hálózat</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>Csomagvesztés</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>Jelerősség</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>Feltöltési sebesség</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Wi-Fi sebesség</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>Tesztelés...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>Ismeretlen</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>Add meg a jelszót: 8–63 karakter, vagy 64 hexadecimális számjegy.</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>Add meg a WEP-kulcsot: 5 vagy 13 karakter, vagy 10 vagy 26 hexadecimális számjegy.</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>Mentve: a hálózati kábel használatban van</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>A konzol nem tud ilyen hálózathoz csatlakozni.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>Csatlakozva</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>Csatlakozva: {0}.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>Csatlakozás...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>Csatlakozás: {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>A konzol nem tudott csatlakozni ehhez: {0}. Ellenőrizd a jelszót, és próbáld újra.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>Alapbeállítások: a vezeték nélküli hálózat</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>Leválasztás</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>{0} elfelejtése</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>A konzol elfelejtette ezt a hálózatot: {0}.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>Ez nem érvényes jelszó.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>Ez nem érvényes WEP-kulcs.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>Nincs hálózat: keresés újra</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>Nincs csatlakozva</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>A konzol nem csatlakozott ehhez: {0}: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>{0} mentve. Amíg a hálózati kábel be van dugva, a konzol azt használja; húzd ki a(z) {0} használatához.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>Vezeték nélküli hálózatok keresése</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>Keresés újra</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>Keresés...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>Ez a hálózat nem biztonságos. A közelben bárki láthatja, mit küldesz rajta. Csatlakozol mégis?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>Ez a kép nem jeleníthető meg.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>Ez a kép nem jeleníthető meg: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0}/{1}   BAL JOBB lapozás   A diavetítés   B vissza</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0}/{1}   BAL JOBB lapozás   A diavetítés vége   B vissza</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>Nincs mit megjeleníteni.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>Túl nagy a megjelenítéshez.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>Ez nem játszható le.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>Ez nem játszható le: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>Nem sikerült megnyitni: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>A sor vége.   X előző   Y következő</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>zene</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>videó</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>Nincs mit lejátszani.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0}/{1}   X előző   Y következő</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>Családi</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>Profi</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>Szabadidős</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>Underground</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>keresés</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Írj be egy nevet, kiadót vagy címazonosítót</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A beírás   X törlés   Y billentyűzet   jobbra találatok   B vissza</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>Nincs találat erre: „{0}”.</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} találat</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} találat</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>Alkalmazás  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>Játék  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>A Silverdash360 névjegye</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Készült a Silverlight360-nal</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>Frissítések keresése</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>Új verzió keresése a GitHubon</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>Konzol ideje</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>Hibakereső kiszolgáló</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>Be, de nem fut: lásd a naplót</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>Ki. A hálózaton bárki vezérelhetné</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>Be: {0}:{1}, jelszó nélkül</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>Hibakereső kiszolgáló be: a hálózaton bárki vezérelheti a Silverdasht, jelszó nélkül.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>Fájlböngésző</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>A konzol meghajtóinak összes fájlja</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>FTP-kiszolgáló indítása a Silverdash-sel</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>A konzol meghajtóinak megosztása FTP-n, amíg a Silverdash fut</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>Az FTP-kiszolgáló nem indult el: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>FTP-jelszó</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>Az FTP-ügyfelek bejelentkezési jelszava</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>Az FTP-ügyfelek bejelentkezési jelszava.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>FTP-kiszolgáló</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Ki. Az A gombbal megoszthatod a konzol meghajtóit.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  felhasználó {2}  jelszó {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>FTP-felhasználónév</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>Az FTP-ügyfelek bejelentkezési felhasználóneve</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>Az FTP-ügyfelek bejelentkezési felhasználóneve.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>A billentyűzet nem nyílt meg: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>A Silverdash360 nyelve</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>Könyvtár frissítése</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>Minden csomag újraolvasása</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>Olvasás...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Vissza az Xbox irányítópultra</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Kilépés a Silverdashból</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>Futó cím</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>Futás helye</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>ismeretlen</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>Keresési mappák</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>További mappák játékok és alkalmazások kereséséhez</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>Játék vagy alkalmazás keresése</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>Bejelentkezés</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>Nincs bejelentkezve</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>Bejelentkezve: {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>Tárhely</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{1}, {0} elem</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{1}, {0} elem</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>Rendszerbeállítások</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>Kijelző, hang, óra, indítás és egyebek</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>Rendszerverzió</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>ez a konzol</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>nem érhető el ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Verzió</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, build {1} (commit {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, build {1} (commit {2}, módosításokkal)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>Üdvözlőképernyő</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>Az alapbeállítások, mint az első indításkor</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>Részletek (START: játék)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>Játék (START: részletek)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>Minden tárhely</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>Merevlemez</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Arcade</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>Demók</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>Minden</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>Homebrew</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>Indie és XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>Telepítve</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>Nincs telepítve</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Eredeti Xbox</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Xbox 360-játékok</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A módosítás   X egy lépés vissza   B kész</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>A gomb</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>Megjelenítés</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>Rendezés</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>Tárolás helye</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>Nézet</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>Utoljára játszva</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>Tárhely {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Tesztkönyvtár</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} cím</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>{0} cím</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>USB-tároló {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>Borítók</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>Itt nincs semmi.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>bővítmények</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>összes</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>alkalmazások</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>játékok</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>média</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>mentések</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>frissítések</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>tárhely</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A cím megnyitása   LB RB szűrő   B vissza</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 B</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{1}, {0} elem</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{1}, {0} elem</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>Ez a tartalom sérült.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Nem sikerült elindítani az Xbox irányítópultot.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>Nem sikerült elindítani (hibakód: {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>Nem sikerült elindítani: {0}.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>Ez a tartalom nincs teljesen letöltve.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} a tesztkönyvtárban van: nincs mit elindítani.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>Konzolazonosító</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. Minden jog fenntartva.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Xbox 360™ videojáték- és szórakoztatórendszer</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>A rendszerbeállítások alaphelyzetbe állítása az összes konzolbeállítást a gyári alapértékekre állítja vissza. Visszaállítod a gyári alapértékeket?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>Rendszerbeállítások alaphelyzetbe állítása</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>Konzol sorozatszáma</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>Irányítópult: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>A konzol beállításai nem olvashatók: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}, a konzol következő indításától.</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>Jelenlegi</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>A kijelző nem támogatja ezt: {0}.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>Azonnal érvénybe lép.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>A konzol következő indításakor lép érvénybe.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>A konzol újraindul az érvényesítéshez.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>A Silverdash360 újraindul az érvényesítéshez.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>A Silverdash360 újraindul vele, és visszaáll, ha nem tartod meg.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>A konzol saját beállításai, ahogy az Xbox irányítópult Konzolbeállítások részében vannak.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A módosítás   B vissza</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>Nem</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>{0} nem módosult: {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>A rendszerbeállítások nem álltak alaphelyzetbe: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>A rendszerbeállítások alaphelyzetbe állítása és a konzol újraindítása...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>A konzol újraindítása...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>A Silverdash360 újraindítása...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>Rendszerbeállítások</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>Nem, vissza</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>Visszaállítás és a Silverdash360 újraindítása...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>Igen, az új beállítások megtartása</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>{0} megtartva.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A kiválasztás</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>A kijelzőbeállítások megváltoztak. Megtartod az új beállításokat? {0} mp múlva visszaállnak.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>Más megjelenítési mód kipróbálása, a Silverdash360 újraindítása...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>Kijelzőbeállítások</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>Igen</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>A tévé mérete: {0}.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Az Xbox irányítópultba építve</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Xbox irányítópult téma {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>Amit ennek mentettél: {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>Amit bejelentkezés nélkülre mentettél</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>Egyéni téma</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>{0} törlése...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (az Xbox irányítópult beépített témája nem olvasható)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (az Xbox irányítópultról)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (az Xbox irányítópult {1} témája nincs telepítve)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>Jelenlegi téma szerkesztése</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>Színei és háttérképei, más témákból és a képeidből</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>téma</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>használatban</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A téma használata   B vissza</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A téma használata   X törlés   B vissza</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>{0} betöltése...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Nyomd meg újra az X-et a(z) {0} törléséhez mindenkinél.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>A Silverdashben mentve, a konzol minden felhasználójának</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>Az első Xbox 360 irányítópult színei, háttérkép nélkül</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbon)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (alapértelmezett)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Mint az Xbox irányítópulton</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>A bejelentkezett profil ottani témája</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>Háttérkép nélkül, a szokásos színekkel</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>Kiemelőszín</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>Háttér, jobb alsó</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>Háttér, közép</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>Háttér, bal felső</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>Panelek</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>Másodlagos szöveg</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>Kijelölt panel</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>téma szerkesztése</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>Válassz egy színt a módosításához, vagy egy háttérképet, hogy egy témából vagy a konzol meghajtóin lévő képből vedd. Ahogy az első irányítópult pengéinél, a központ részei négy háttérképen osztoznak: Xbox Live, Játékok, Média és Rendszer.</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A módosítás   B vissza mentés nélkül</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A szín használata   B a régi marad</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>nincs</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>Használat, amikor {0} be van jelentkezve</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>Használat, amikor senki sincs bejelentkezve</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>Mentés másként...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>Saját téma</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>A téma neve, a konzol minden felhasználójának.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>Mentés néven a Silverdashben, a konzol minden felhasználójának</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>Téma mentése másként</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>Mentés bejelentkezés nélkülre is</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>Használat ennél: {0}, és amikor senki sincs bejelentkezve</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>Mentés...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>{0} mentése...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>Játékok</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>Kezdőlap, alkalmazások és én (az Xbox Live penge)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>Beállítások (a Rendszer penge)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>Színeid és háttérképeid</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>{0}. háttérkép</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>Titkos teljesítmény</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>Játssz tovább a feloldásához.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  feloldva: {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1}/{0} teljesítmény</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1}/{0} teljesítmény</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>Teljesítmények</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>Játék</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>{0}. lemez lejátszása</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>Játék lemezről</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>{0} verzió indítása</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>Tárolt tartalom</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>Saját nevének használata</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>cím {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>verzió {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>utoljára játszva: {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A kiválasztás   B vissza   LB RB listák</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>Betöltés...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>A cím nem található</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>A cím neve a könyvtárban.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>Az átnevezés nem sikerült: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>sérült</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>Futtatható fájl  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>részben letöltve</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>{0} ezen a konzolon</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>Alkalmazás</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>Lemez</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>Nincs telepítve</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>teljesítmények</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>Ennek a címnek nincsenek teljesítményei.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>Teljesítmények beolvasása...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>tartalom</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>Ehhez a címhez nincs tárolt tartalom.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>Olvasás...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>A legújabb kiadás innen nem telepíthető.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>{0} kihagyva.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>A GitHub nem érhető el. Ellenőrizd, hogy a konzol csatlakozik-e az internethez.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>A GitHub válasza olvashatatlan.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>A Silverdash360 naprakész ({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>A letöltés nem sikerült: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>{0} letöltése...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>A letöltés olvashatatlan: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>Az irányítópult mappája nem írható.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>A GitHub válasza: {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>frissítés</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>A telepítés nem sikerült: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>{0} telepítése...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>Megjelent: {0}</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>Később</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>Kérdezzen újra a Silverdash következő indításakor</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A kiválasztás   B később</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>és még {0}</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>és még {0}</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>Nincs frissítés</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>Frissítés most</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>Letöltés, telepítés és indítás</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>Verzió kihagyása</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>Ne kérdezzen többé erről: {0}</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>{0} indítása...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>A letöltés nem a kiadásé: eltér az SHA-256 értéke.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>A letöltés {0} bájt, nem {1}.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>Telepítve: {0}.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>A könyvtárszerkezete sérült.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>Nincs benne Silverdash360.dll.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>Nem zip-fájl.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} az irányítópult mappáján kívülre kerülne.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>{0} nem olvasható belőle.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Az Xbox irányítópultba építve</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>háttérkép</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A kiválasztás   B vissza</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>Nincs háttérkép</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>Csak a háttérszínek</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>Ebben a témában nincs a Silverdash által megjeleníthető háttérkép.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>{0}. háttérkép</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>Kép a konzol meghajtóiról</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG vagy PNG, legfeljebb {0} MB</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>A kép nagyobb, mint {0} MB.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>A téma beolvasása...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>{0}. háttérkép</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>{0}. háttérkép innen:</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>készítette</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>Tovább</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Tovább a Silverdash360-hoz</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>Néhány beállítás kezdésnek. Később a Beállításokban is módosíthatod őket.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>Ez a verzió új beállításokat hozott, „új” jelöléssel. Később a Beállításokban is módosíthatod őket.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A módosítás   B tovább</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Üdvözöl a Silverdash360</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>A(z) {0}/{1:X} beállítás nem olvasható.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>Az óra nem lett beállítva ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>A konzol nem kapott nevet ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>A(z) {0}/{1:X} beállítás nem lett mentve ({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>A hangszórók nem lettek beállítva ({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>A(z) {0}. videobeállítás nem lett beállítva ({1:X8}).</value>
+  </data>
+</root>

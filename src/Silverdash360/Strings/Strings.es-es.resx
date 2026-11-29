@@ -25,13 +25,13 @@
     <value>Elija qué mandos a distancia controlan la consola.</value>
   </data>
   <data name="Console.RemoteControl.Both" xml:space="preserve">
-    <value>Ambos mandos a distancia</value>
+    <value>Los dos mandos</value>
   </data>
   <data name="Console.RemoteControl.Description" xml:space="preserve">
     <value>Qué mandos a distancia controlan la consola</value>
   </data>
   <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
-    <value>Mando a distancia multimedia Xbox 360</value>
+    <value>Mando multimedia Xbox 360</value>
   </data>
   <data name="Content.Type.GameVideo" xml:space="preserve">
     <value>Vídeo de juego</value>
@@ -64,7 +64,7 @@
     <value>Vaya a una carpeta de las unidades y pulse Y</value>
   </data>
   <data name="Language.Name" xml:space="preserve">
-    <value>Español (España)</value>
+    <value>español (España)</value>
   </data>
   <data name="Me.PressYToSignIn" xml:space="preserve">
     <value>Pulse Y para iniciar sesión con un perfil.</value>
@@ -113,5 +113,11 @@
   </data>
   <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
     <value>No se estableció la opción de vídeo {0} ({1:X8}).</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Tamaño de la tele</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Introducir el tamaño de la tele</value>
   </data>
 </root>

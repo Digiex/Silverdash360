@@ -96,14 +96,15 @@ def search_finds_titles(t):
 
 def fold(text):
     """Lower case without accents, as Core/TextFold.cs does."""
-    two = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'þ': 'th', 'ð': 'd', 'đ': 'd',
+    two = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'þ': 'th', 'ð': 'd', 'đ': 'd', 'ї': 'і', 'ґ': 'г',
            'ħ': 'h', 'ı': 'i', 'ł': 'l', 'ø': 'o', 'ŧ': 't'}
     out = []
     for ch in text.lower():
         if ch in two:
             out.append(two[ch])
         else:
-            out.append(unicodedata.normalize('NFD', ch)[0] if 0xC0 <= ord(ch) <= 0x17F else ch)
+            out.append(unicodedata.normalize('NFD', ch)[0] if 0xC0 <= ord(ch) <= 0x17F or ch in 'άέήίϊΐόύϋΰώё' else
+                       'σ' if ch == 'ς' else ch)
     return ''.join(out)
 
 

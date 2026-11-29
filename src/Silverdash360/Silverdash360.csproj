@@ -133,6 +133,8 @@
     <Compile Include="Services\Ftp\NativeSocket.cs" />
     <Compile Include="Controls\ButtonLegend.cs" />
     <Compile Include="Controls\Covers.cs" />
+    <Compile Include="Controls\Marquee.cs" />
+    <Compile Include="Controls\ScrollingText.cs" />
     <Compile Include="Controls\BackSelection.cs" />
     <Compile Include="Controls\FocusHelper.cs" />
     <Compile Include="Controls\Motion.cs" />
@@ -172,6 +174,12 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\Digiex.png" />
+    <!-- Simplified Chinese's font (Core\Languages.cs, tools\cjk_font.py), with its license beside default.xex. -->
+    <Resource Include="Assets\Fonts\NotoSansSC-Silverdash360.ttf" />
+    <Content Include="Assets\Fonts\NotoSansSC-OFL.txt"><Link>licenses\NotoSansSC-OFL.txt</Link></Content>
+    <!-- Turkish letters Segoe Xbox lacks (Core\Languages.cs, tools\latin_font.py), from Selawik. -->
+    <Resource Include="Assets\Fonts\Silverdash360Latin.ttf" />
+    <Content Include="Assets\Fonts\Selawik-OFL.txt"><Link>licenses\Selawik-OFL.txt</Link></Content>
   </ItemGroup>
   <!-- The strings (Core\Strings.cs): English built into the assembly, and
        each translation, Strings\Strings.<language>.resx, made into

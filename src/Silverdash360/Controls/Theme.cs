@@ -316,6 +316,66 @@ namespace Silverdash360.Controls
             };
         }
 
+        /// <summary>
+        /// The text, or as much of it as fits in the width with "…" after it:
+        /// cut after any letter, so as much shows as fits. The runtime's
+        /// TextBlock has no TextTrimming, so it'd be cut through a letter.
+        /// </summary>
+        public static void Ellipsize(TextBlock block, string text, double width)
+        {
+            text = text ?? "";
+            double maxWidth = block.MaxWidth;
+            block.MaxWidth = double.PositiveInfinity;
+            try
+            {
+                if (Fits(block, text, width))
+                {
+                    return;
+                }
+                // Where it can be cut: after each letter (not inside a surrogate pair).
+                List<int> cuts = new List<int>();
+                for (int i = 1; i < text.Length; i++)
+                {
+                    if (text[i] < '\uDC00' || text[i] > '\uDFFF')
+                    {
+                        cuts.Add(i);
+                    }
+                }
+                // The longest that fits, by halves.
+                int low = -1;
+                int high = cuts.Count - 1;
+                while (low < high)
+                {
+                    int middle = (low + high + 1) / 2;
+                    if (Fits(block, Shortened(text, cuts[middle]), width))
+                    {
+                        low = middle;
+                    }
+                    else
+                    {
+                        high = middle - 1;
+                    }
+                }
+                block.Text = low >= 0 ? Shortened(text, cuts[low]) : "…";
+            }
+            finally
+            {
+                block.MaxWidth = maxWidth;
+            }
+        }
+
+        private static string Shortened(string text, int length)
+        {
+            return text.Substring(0, length).TrimEnd(' ', ',', '.', ';', ':', '-', '·') + "…";
+        }
+
+        private static bool Fits(TextBlock block, string text, double width)
+        {
+            block.Text = text;
+            block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return block.DesiredSize.Width - block.Margin.Left - block.Margin.Right <= width + 0.5;
+        }
+
         /// <summary>A colour of its own for each title, for art it doesn't have.</summary>
         public static Brush PlaceholderBrush(uint seed)
         {

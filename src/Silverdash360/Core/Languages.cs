@@ -28,7 +28,7 @@ namespace Silverdash360.Core
         {
             /// <summary>Such as "fi" or "pt-br".</summary>
             public string Code;
-            /// <summary>Its own name for itself, such as "Suomi".</summary>
+            /// <summary>Its own name for itself, such as "suomi".</summary>
             public string Name;
         }
 
@@ -48,11 +48,13 @@ namespace Silverdash360.Core
             "se", "ch", "tw", "gb", "us", "ru", null, "tr", "ar", "sa", "il", "ae",
         };
 
-        // The locales whose language the console has no menus in, as Viaplay
-        // reads them: their language comes before the console's.
+        // The locales whose language comes before the console's, as Viaplay
+        // reads them: Sweden's and Norway's, and the countries whose language
+        // the console has no menus in (Denmark, Finland, Greece, Hungary,
+        // Slovakia, the Czech Republic).
         private static readonly Dictionary<uint, string> LocaleLanguages = new Dictionary<uint, string>
         {
-            { 32, "sv" }, { 25, "nb" }, { 10, "da" }, { 11, "fi" },
+            { 32, "sv" }, { 25, "nb" }, { 10, "da" }, { 11, "fi" }, { 14, "el" }, { 16, "hu" }, { 29, "sk" }, { 9, "cs" },
         };
 
         // The languages looked for beside default.xex, with their countries'
@@ -116,6 +118,44 @@ namespace Silverdash360.Core
             string sdk = UseForControls(language);
             Log.Write("Language {0} (picked {1}; the console's {2}, country {3}; controls {4})", language,
                       Picked ?? "none", ConsoleLanguage ?? "unknown", ConsoleCountry ?? "unknown", sdk);
+        }
+
+        // The font for Simplified Chinese, which the runtime's fonts (Xbox TC,
+        // Xbox JK) lack many characters of: Noto Sans SC, cut down to the
+        // characters the strings use (tools/cjk_font.py).
+        private const string SimplifiedChineseFont = "/Silverdash360;component/Assets/Fonts/NotoSansSC-Silverdash360.ttf#Noto Sans SC";
+
+        // The font for Traditional Chinese: the runtime's default font is Segoe
+        // Xbox with Xbox JK for what it hasn't, and Xbox JK lacks some
+        // Traditional Chinese characters Xbox TC has (tools/strings.py check).
+        private const string TraditionalChineseFont = "Segoe Xbox Regular, Xbox TC";
+
+        // The font for Turkish: Segoe Xbox has no ğ, Ğ or İ, which come from
+        // Silverdash360 Latin, cut down from Selawik (tools/latin_font.py).
+        private const string LatinFont = "Segoe Xbox Regular, /Silverdash360;component/Assets/Fonts/Silverdash360Latin.ttf#Silverdash360 Latin, Xbox JK";
+
+        /// <summary>
+        /// The font for the language, on the frame every page and its text are
+        /// in, when the runtime's default doesn't have its characters.
+        /// </summary>
+        public static void UseFont(System.Windows.Controls.Control frame)
+        {
+            string font = Strings.Language == "zh-hans" ? SimplifiedChineseFont
+                        : Strings.Language == "zh-hant" ? TraditionalChineseFont
+                        : Strings.Language == "tr" ? LatinFont
+                        : null;
+            if (font == null)
+            {
+                return;
+            }
+            try
+            {
+                frame.FontFamily = new System.Windows.Media.FontFamily(font);
+            }
+            catch (Exception e)
+            {
+                Log.Write("The font {0} wasn't used: {1}", font, e.Message);
+            }
         }
 
         /// <summary>The language shown: the picked one if it's there, else the console's.</summary>

@@ -6,8 +6,9 @@ namespace Silverdash360.Core
     /// <summary>
     /// Text as search compares it: lower case, without accents, so "pokemon"
     /// finds "Pokémon" and "paa" or "pää" finds "Pää". The framework here has
-    /// no String.Normalize, so the Latin letters with accents, and the
-    /// letters written as two (ß, æ, œ), are mapped by a table.
+    /// no String.Normalize, so the Latin and Greek letters with accents, the
+    /// letters written as two (ß, æ, œ), Russian's ё and Ukrainian's ї and ґ are
+    /// mapped by a table.
     /// </summary>
     public static class TextFold
     {
@@ -50,6 +51,12 @@ namespace Silverdash360.Core
                 "a àáâãäåāăą", "c çćĉċč", "d ďđð", "e èéêëēĕėęě", "g ĝğġģ", "h ĥħ", "i ìíîïĩīĭįı", "j ĵ",
                 "k ķ", "l ĺļľŀł", "n ñńņňŉ", "o òóôõöøōŏő", "r ŕŗř", "s śŝşšș", "t ţťŧț", "u ùúûüũūŭůűų",
                 "w ŵ", "y ýÿŷ", "z źżž",
+                // Greek's accents (tonos, dialytika), and its final sigma.
+                "α ά", "ε έ", "η ή", "ι ίϊΐ", "ο ό", "υ ύϋΰ", "ω ώ", "σ ς",
+                // Russian's ё, written е as often as not.
+                "е ё",
+                // Ukrainian's ї and ґ, often typed і and г.
+                "і ї", "г ґ",
             };
             foreach (string group in groups)
             {

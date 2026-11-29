@@ -1,0 +1,2976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>Asennetaan päivitystä...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>Jokin meni vikaan: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>Päivitys epäonnistui: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>Lataa pelien ja sovellusten päivitykset itsestään</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>Automaattinen sammutus</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>Sammuta konsoli, kun mitään ei ole painettu tai pelattu vähään aikaan</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>Automaattinen sammutus pois käytöstä</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>Automaattinen sammutus 1 tunnin jälkeen</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>Automaattinen sammutus 6 tunnin jälkeen</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>Käynnistä levy, musiikki tai video, kun se asetetaan konsoliin</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>Poista käytöstä</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>Ota käyttöön</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>Taustalataukset</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>Lataukset jatkuvat pelatessa ja konsolin ollessa sammutettuna</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>Taustalataukset pois</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>Taustalataukset käytössä</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>Mustan taso</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>Laajennettu</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>Kun konsoli on yhteydessä Xbox Liveen, kello asetetaan automaattisesti, eikä sitä voi muuttaa.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>HDMI-väriavaruus</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>Automaattinen</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>Miten värit lähetetään HDMI:n kautta. Automaattinen antaa näytön ja konsolin sopia siitä</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>Lähde</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>Mukautettu...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>Konsolin nimi, sellaisena kuin se näkyy verkossasi</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>Anna tälle konsolille nimi.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>Konsolin nimi: {0}.</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>Argentiina</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>Itävalta</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>Belgia</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>Brasilia</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>Kolumbia</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>Tšekki</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>Tanska</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>Suomi</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>Ranska</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>Saksa</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>Kreikka</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>Hongkong SAR</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>Unkari</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>Intia</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>Irlanti</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>Japani</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>Meksiko</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>Alankomaat</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>Uusi-Seelanti</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>Norja</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>Muu</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>Puola</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>Portugali</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>Venäjä</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Saudi-Arabia</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>Slovakia</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>Etelä-Afrikka</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>Espanja</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>Ruotsi</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>Sveitsi</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>Turkki</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>Arabiemiirikunnat</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>Iso-Britannia</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>Yhdysvallat</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>Päivä</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>Aseta konsolin päivämäärä ja aika</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>Kello on asetettu.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>Kelloa ei asetettu: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>Tunti</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>Minuutti</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>Kuukausi</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>Aseta päivämäärä ja aika</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>Aseta kello yllä olevaan päivämäärään ja aikaan</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>Vuosi</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>Kesäaika</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>Siirtyykö kello aikavyöhykkeesi kesäaikaan</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>Tällä aikavyöhykkeellä ei ole kesäaikaa.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>Kesäaika pois</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>Kesäaika käytössä</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>Digitaalinen lähtö</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>Mitä HDMI:n ja optisen ääniliitännän kautta lähetetään</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>Dolby Digital ja WMA Pro</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>Digitaalinen stereo</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>Näytön tunnistus</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>Konsoli on käynnistettävä uudelleen, jotta uusi näytön tunnistuksen asetus tulee käyttöön. Kun konsoli on käynnistynyt uudelleen, voit valita uudet digitaaliäänen ja HDTV:n asetukset.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>Konsoli kysyy näytöltä, mitä se voi näyttää</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>Näytön tunnistus pois käytöstä</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>Näytön tunnistus käytössä</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>{0} ap.</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>{0} ip.</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>Konsolin kieli: oppaan ja pelien. Silverdash360:n oma kieli on asetusten kohdassa Kieli</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>Alue</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>Alue vaikuttaa perheasetuksiin ja langattomaan verkkoon. Sitä ei kannata muuttaa, kun langaton verkko on jo määritetty, eikä se muuta konsolin DVD-aluetta</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>Huhtikuu</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>Elokuu</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>Joulukuu</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>Helmikuu</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>Tammikuu</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>Heinäkuu</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>Kesäkuu</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>Maaliskuu</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>Toukokuu</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>Marraskuu</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>Lokakuu</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>Syyskuu</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>Ääni</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>Muuta äänilähdön asetuksia ja mykistä äänitehosteet.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>Automaattiset lataukset</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>Valitse, latautuvatko päivitykset itsestään.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>Automaattinen toisto</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>Valitse, käynnistyvätkö levyt ja mediat, kun ne asetetaan konsoliin.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>Kello</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>Aseta päivämäärä, aika, ajan muoto ja aikavyöhyke.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>Konsolin nimi</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>Nimeä konsoli sellaiseksi kuin se näkyy verkossasi.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>Päivämäärä ja aika</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>Säädä näyttö televisiollesi sopivaksi.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>Kieli ja alue</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>Valitse konsolin kieli ja alue.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>Määritä ja testaa verkkoyhteytesi.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Kaukosäädin</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Valitse, mitkä kaukosäätimet ohjaavat konsolia.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>Käynnistys ja sammutus</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>Valitse, mitä konsoli käynnistää, milloin se sammuu itsestään ja taustalataukset.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>Järjestelmätiedot</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>Näytä konsolin järjestelmätiedot.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Television koko</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>PAL-asetukset</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>PAL-60 televisiolle, joka näyttää 60 Hz, muuten PAL-50. Säilytetään vain, jos niin sanot</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>Katsojamittauksen ääni</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>TV-katsojamittauksen taustaääni. Kirjaudu Xbox Liveen, jotta tämä tulee voimaan</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>Taustaääni pois</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>Taustaääni käytössä</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>Viitetasot</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>Kuinka tumma musta on: Laajennettu näytölle, joka näyttää koko alueen</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>Laajennettu</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>Keskitaso</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>Vakio</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Molemmat kaukosäätimet</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Mitkä kaukosäätimet ohjaavat konsolia</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Xbox 360 Media Remote</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>Konsoli ei voi näyttää tarkkuutta {0}.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>Valitse teräväpiirtolähdön asetus. Kun muutat sitä, sinulta kysytään, näetkö kuvan. Jos et vastaa 10 sekunnin kuluessa, konsoli palaa alkuperäiseen asetukseen</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>HDTV-asetukset</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>Paras tarkkuus</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>Näytön tarkkuus</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>Kuvasuhde</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>Laajakuva 16:9-televisiolle</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>Normaali</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>Tämä tarkkuus on laajakuvaa.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>Laajakuva</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>Näytönsäästäjä</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>Himmennä näyttö, kun mitään ei ole painettu 10 minuuttiin</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>Näytönsäästäjä pois käytöstä</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>Näytönsäästäjä käytössä</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>Äänitehosteet</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>Konsolin omat äänet</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>Äänitehosteet pois käytöstä</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>Äänitehosteet käytössä</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>Käynnistys</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Käynnistä Xbox Dashboard</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>Mitä konsoli käynnistää. DashLaunchilla määritetty dashboard käynnistyy Xbox Dashboardin sijaan</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>Käynnistä levy</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Käynnistä Windows Media Center</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>Ajan muoto</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>Miten konsoli ja pelit näyttävät ajan</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12 tunnin kello</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24 tunnin kello</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>Aikavyöhyke</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>Missä konsoli on</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D-televisio</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>Konsoli on käynnistettävä uudelleen, jotta uusi 3D-television asetus tulee käyttöön.
+
+Käynnistetäänkö nyt uudelleen?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>Anna pelien näyttää 3D-kuvaa 3D-televisiossasi</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>3D pois käytöstä</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>3D käytössä</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>Anna näytön koko senttimetreinä.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>Anna näytön koko tuumina.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>Senttimetrit (cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>Television koko peleille, jotka käyttävät sitä</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>Tunnista koko</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>Kysy televisiolta sen koko</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Anna television koko</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>Koko näytön kulmasta vastakkaiseen kulmaan</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>Tuumat (in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>Anna koko numerona.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>Televisiosi ei kerro kokoaan.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>Ei asetettu</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>Yksiköt</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>Missä yksikössä television koko annetaan</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>Muu</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 Abu Dhabi</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 Adelaide</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 Alaska</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 Almaty</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 Arizona</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 Ateena</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 Atlantti (Yhdysvallat ja Kanada)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 Auckland</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 Azorit</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 Bagdad</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 Baja California</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 Baku</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 Bangkok</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 Peking</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 Belgrad</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 Berliini</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 Bogotá</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 Brasília</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 Brisbane</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 Bukarest</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 Buenos Aires</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 Kairo</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 Kap Verde</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 Caracas</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 Casablanca</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 Keski-Amerikka</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 Keskinen (Yhdysvallat ja Kanada)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 Chihuahua</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 Darwin</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 Dhaka</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 Itäinen (Yhdysvallat ja Kanada)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 Jekaterinburg</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 Fidži</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 Grönlanti</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 Guam</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 Havaiji</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 Helsinki</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 Hobart</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 Hongkong SAR</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 Irkutsk</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 Islamabad</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 Jerusalem</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 Kabul</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 Kaliningrad</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 Kamtšatka</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 Kathmandu</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 Kiribati</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 Krasnojarsk</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 Kuwait</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 Lontoo</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 Magadan</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 México</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 Keski-Atlantti</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 Moskova</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 Vuoristo (Yhdysvallat ja Kanada)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 Nairobi</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 New Delhi</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 Newfoundland</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 Nuku'alofa</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 Omsk</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 Tyynimeri (Yhdysvallat ja Kanada)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 Pariisi, Madrid</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 Perth</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 Pretoria</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 Samara</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 Samoa</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 Santiago</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 Sarajevo</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 Saskatchewan</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 Soul</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 Singapore</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 Salomonsaaret</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 Srednekolymsk</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 Sri Lanka</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 Sydney</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 Taipei</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 Teheran</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 Tokelau</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 Tokio</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 Vladivostok</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 Läntinen Keski-Afrikka</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 Jakutsk</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 Yangon</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Arcade-peli</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>Avatar-esine</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>Indie-peli</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>Games on Demand</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>Pelaajakuva</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>Peli</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>Traileri</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Pelivideo</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>Asennettu peli</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>Pelin päivitys</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>Lisenssi</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>Lisäosa</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>Elokuva</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Musiikkivideo</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>Podcast</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>Profiili</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>Julkaisijan sisältö</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>Tallennettu peli</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>Lataus</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>TV-jakso</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>Sisältö {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Alkuperäisen Xboxin lataus</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Alkuperäisen Xboxin peli</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Alkuperäisen Xboxin tallennus</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>XNA-peli</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>Etsitään päivityksiä...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>Levyn tiedostoja ei voi lukea.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>Odota, että levykelkka sulkeutuu ja levy luetaan.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>Asemassa ei ole levyä.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>{0} ei ole asennettu tähän konsoliin.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>Käynnistetään: {0}...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>Käynnistetään levyä...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>SOVELLUS</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARCADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>DEMO</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>LEVY</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>HOMEBREW</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>INDIE</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>tyhjennä</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>poista</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>väli</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>uusi</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>Ei asennettu</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>Levy</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>Pelilevy</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Alkuperäisen Xboxin levy</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} on lisätty sovelluksiin.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} on lisätty peleihin.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Lisää kansio</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash ei voi avata tiedostoa {0}.</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>Tämän aseman mediaa ei voi toistaa.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>Kirjastoa ei voitu muuttaa: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>Sovellukset</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>Näytä se sovellusten joukossa</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>Pelit</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>Näytä se pelien joukossa</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>Poista kirjastosta</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>Se näkyy nyt sovellusten joukossa</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>Se näkyy nyt pelien joukossa</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>Etsi sovelluksia</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>Näytä sen kansioiden sovellukset</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>Etsi pelejä</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>Näytä sen kansioiden pelit</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>Lopeta etsiminen</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>Siitä etsitään nyt sovelluksia</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>Siitä etsitään nyt pelejä</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>Tämä kansio on tyhjä.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>tiedostot</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>Lisää {0} kirjastoon</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>Asemat</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>Etsi kirjastoon kansiosta {0}</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>Etsintäkansiot</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A avaa   B takaisin</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A valitse   B peruuta</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A käynnistä   Y lisää kirjastoon   B takaisin</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A avaa   Y etsi kirjastoon   B takaisin</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>Ladataan...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>Taustakuvan on oltava JPEG- tai PNG-kuva.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0} ei ole kytkettynä. Y lopettaa siitä etsimisen.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0} on sisältöä ({1}) eikä käynnistä nimikettä.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>Valitse taustakuvaksi JPEG- tai PNG-kuva.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>se on tyhjä</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>Kuvaa {0} ei voitu käyttää: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>Tätä kansiota ei voitu lukea: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>Luetaan: {0}...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0} on poistettu kirjastosta.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Siirry asemilla kansioon ja paina Y</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>Suoritettava tiedosto</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>Tiedosto</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>Kansio</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>Ei kytketty</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Alkuperäisen Xboxin suoritettava tiedosto</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  nimike {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  etsitään sovelluksia</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  etsitään pelejä</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>Kansiosta {0} etsitään sovelluksia.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>Kansiosta {0} etsitään pelejä.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>Kansiosta {0} ei enää etsitä.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>Pääsy kohteeseen {0} estetty.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} on jo olemassa.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>Kohdetta {0} ei voi listata: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} ei ole olemassa.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>Asema on täynnä.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: virhe {1:X8}.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>Kohteen {0} kansiota ei ole olemassa.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} on kansio.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>Asemien välillä ei voi siirtää.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>Asemaa {0} ei ole.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} ei ole kansio.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} ei ole tyhjä.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>Luku epäonnistui: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} on vain luku -tilassa.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>Kirjoitus epäonnistui: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>dd.MM.yyyy</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>dd.MM.yyyy HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP lopetti yhteyksien vastaanoton: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>FTP-asiakas yhdistetty</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>FTP-asiakas katkaistu</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>FTP-palvelin kuuntelee porttia {0}</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP vastaanotti {0} ({1} tavua)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP lähetti {0} ({1} tavua)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>FTP-istunto päättyi: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>FTP-palvelin pysäytetty</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>sovellukset</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>Suljetaan levykelkkaa</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>jatka pelaamista</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A pelaa   START tiedot   X hae   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>sulje kelkka</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>avaa kelkka</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>Etsitään sisältöä...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>Mitään ei ole vielä pelattu. Pelisi ja sovelluksesi ovat seuraavissa osioissa.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>Avataan levykelkkaa</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} sovellus</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} sovellusta</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} peli</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} peliä</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB osiot</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>Ei kirjautunut</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>Luetaan konsolin sisältöä...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>sovellukset</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>pelit</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>koti</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A valitse</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>minä</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>asetukset</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}, kuten konsoli</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>kieli</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A käytä kieltä   B takaisin</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>suomi</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>Valittu</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>Käynnistetään Silverdash360 uudelleen valitulla kielellä...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>Sama kuin konsolissa</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>Tallennettu. Käynnistä Silverdash360 uudelleen nähdäksesi sen valitulla kielellä.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} sovellus</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} sovellusta</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} peli</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} peliä</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  pelattu viimeksi {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X hae   Y {1}   BACK asetukset</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A tiedot   START pelaa</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A pelaa   START tiedot</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>kannet</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A vain kirjaimet</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>luettelo</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A näytä {0}</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>Etsitään sisältöä...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>Tästä konsolista ei löytynyt sovelluksia.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>Tästä konsolista ei löytynyt pelejä.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>Mikään ei vastaa suodatinta. BACK muuttaa sitä.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>Konsolin sisäänrakennettu</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>Etsitään sisältöä...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>Etsitään sisältöä... {0} löydetty</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>Etsitään pelejä ja sovelluksia...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>Etsitään: {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>Etsitään sovelluksia lisäosista...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Etsitään kansioista Apps ja Games...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>Etsitään homebrew-paketeista...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>Avataan tallennettua kirjastoa...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>Luetaan pakettia {0}/{1}...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>Luetaan profiilia...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>Tallennetaan kirjastoa...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>Nimike {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} saavutus</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} saavutusta</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  pelattu viimeksi {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A tiedot   X kaverit   Y kirjaudu</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>Ei vielä pelattuja nimikkeitä.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>Ei kirjautunut</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>Offline-profiili</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Kirjaudu profiiliin painamalla Y.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1}/{0} saavutus</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1}/{0} saavutusta</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>{0} nimike pelattu</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>{0} nimikettä pelattu</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Xbox 360 -peli</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Xbox-peli</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>DVD-elokuva</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} video Xbox Livestä</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} videota Xbox Livestä</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Musiikkia, videoita ja kuvia</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>Toista levy</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>Etsi mediapalvelimia</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>{0} löytyi</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>{0} löytyi</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>Verkosta ei löytynyt yhtään</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>Etsitään mediapalvelimia...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player, Plex, Kodi ja muut DLNA-palvelimet</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360 ei voi toistaa tiedostoja ({0}).</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>Tätä kansiota ei voitu lukea: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>Täällä ei ole musiikkia, videoita eikä kuvia.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>Täällä ei ole musiikkia.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>Täällä ei ole kuvia.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>Täällä ei ole videoita.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>kaikki</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>musiikki</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>kuvat</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>videot</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>Kansio</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A avaa   LB RB suodata   B takaisin</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>Ladataan...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>Ei käytettävissä</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>Tätä asemaa tai mediapalvelinta ei enää ole.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}: Xbox 360 ei voi toistaa</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>Konsoli ei käynnistänyt levyä.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>Mediapalvelin, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0} kieltäytyi listaamasta kansiota ({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Elokuvia, TV-ohjelmia ja videoita Xbox Livestä</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0} ei ole enää konsolissa.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Ladatut videot</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>Videon paketti ei avautunut: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>Kohteessa {0} ei ole videota, jota konsoli toistaa.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>Levy</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>Kiintolevy</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>Muistiyksikkö</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>USB-tallennustila {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} vastasi {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>Palvelin sulki yhteyden.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>Palvelin sulki yhteyden liian aikaisin.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>Palvelin ei vastannut.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>Ei HTTP-vastaus: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>Kansio</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>Musiikki</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>Kuva</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} ei ole mediapalvelin.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>tuntematon muoto</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>Lisäasetukset: isäntänimi ja vaihtoehtoinen MAC-osoite</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>Isäntänimi</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>Anna isäntänimi.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>Vaihtoehtoinen MAC-osoite</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>Anna vaihtoehtoinen MAC-osoite: 12 heksadesimaalinumeroa.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 heksadesimaalinumeroa; tyhjä, jos ei mitään</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} ei ole kelvollinen MAC-osoite.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>Automaattinen</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>Valitse Manuaalinen, jos haluat asettaa tämän.</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>Määritä verkkoyhteytesi</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>Ei yhteyttä</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>Langallinen</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>Langaton</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>Langaton: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>Perusasetukset: DNS-palvelimet</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>Anna ensisijainen DNS-palvelin.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>Tallenna nämä asetukset</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>Yhdyskäytävä</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>Anna yhdyskäytävä, esimerkiksi 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} ei ole kelvollinen yhdyskäytävä.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>IP-osoite</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>Anna IP-osoite, esimerkiksi 192.168.1.10.</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} ei ole kelvollinen IP-osoite.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>Ensisijainen DNS-palvelin</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>Anna ensisijainen DNS-palvelin, esimerkiksi 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} ei ole kelvollinen ensisijainen DNS-palvelin.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>Toissijainen DNS-palvelin</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>Anna toissijainen DNS-palvelin, esimerkiksi 192.168.1.2.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} ei ole kelvollinen toissijainen DNS-palvelin.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>Aliverkon peite</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>Anna aliverkon peite, esimerkiksi 255.255.255.0.</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} ei ole kelvollinen aliverkon peite.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>Perusasetukset: konsolin IP-osoite</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>Anna IP-osoite ja aliverkon peite.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>Manuaalinen</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>Ei käytettävissä</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>Verkkoasetuksia ei tallennettu: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>Ei asetettu</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>Lisäasetukset</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>Määritä verkko</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>DNS-asetukset</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>IP-asetukset</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>Verkkoasetukset</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>PPPoE-asetukset</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>Verkon tilastot</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Testaa Xbox Live -yhteys</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>Langaton</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>Tyhjennä asetukset</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>Poista PPPoE käytöstä ja tyhjennä sen asetukset</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE on pois käytöstä.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>Lisäasetukset: PPPoE internetyhteydelle, joka pyytää käyttäjänimeä</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>Salasana</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>Anna salasana.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>PPPoE-asetukset on tallennettu.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>Palvelun nimi</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>Anna palvelun nimi.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>Käyttäjänimi</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>Anna käyttäjänimi.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>Palauta tehdasasetukset</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>Lisäasetukset: unohda kaikki verkkoasetukset</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>Verkkoasetukset on palautettu tehdasasetuksiin.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>Haluatko varmasti palauttaa verkkoasetukset tehdasasetuksiin?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>Verkkoasetukset on tallennettu.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>Suojaamaton</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>Ei tuettu</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>Mittaa yhteyden viive, pakettihäviö ja nopeudet</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>Yhteys</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>Estetty</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>Testaa uudelleen</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>Suorita testi uudelleen</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>Testataan...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>Yhdistetty</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>Katso, saako konsoli yhteyden internetiin ja Xbox Liveen</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>Epäonnistui</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>Latausnopeus</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>Viive</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>Verkko</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>Pakettihäviö</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>Signaalin voimakkuus</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>Lähetysnopeus</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Wi-Fi-nopeus</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>Testataan...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>Anna salasana: 8–63 merkkiä tai 64 heksadesimaalinumeroa.</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>Anna WEP-avain: 5 tai 13 merkkiä tai 10 tai 26 heksadesimaalinumeroa.</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>Tallennettu: verkkokaapeli on käytössä</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>Konsoli ei voi liittyä tällaiseen verkkoon.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>Yhdistetty</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>Yhdistetty verkkoon {0}.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>Yhdistetään...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>Yhdistetään verkkoon {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>Konsoli ei voinut yhdistää verkkoon {0}. Tarkista salasana ja yritä uudelleen.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>Perusasetukset: langaton verkko</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>Katkaise yhteys</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>Unohda {0}</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>Konsoli on unohtanut verkon {0}.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>Salasana ei kelpaa.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>WEP-avain ei kelpaa.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>Verkkoja ei löytynyt: etsi uudelleen</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>Ei yhdistetty</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>Konsoli ei liittynyt verkkoon {0}: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>{0} on tallennettu. Konsoli käyttää verkkokaapelia, kun se on kytkettynä; irrota se, jos haluat käyttää verkkoa {0}.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>Etsi langattomia verkkoja</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>Etsi uudelleen</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>Etsitään...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>Tätä verkkoa ei ole suojattu. Kuka tahansa lähellä voi nähdä, mitä lähetät sen kautta. Yhdistetäänkö silti?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>Tätä kuvaa ei voi näyttää.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>Tätä kuvaa ei voi näyttää: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0}/{1}   VASEN OIKEA seuraava   A aloita diaesitys   B takaisin</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0}/{1}   VASEN OIKEA seuraava   A lopeta diaesitys   B takaisin</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>Ei näytettävää.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>Se on liian suuri näytettäväksi.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>Tätä ei voi toistaa.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>Tätä ei voi toistaa: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>Avaaminen epäonnistui: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>Jonon loppu.   X edellinen   Y seuraava</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>musiikki</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>Ei toistettavaa.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0}/{1}   X edellinen   Y seuraava</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>Perhe</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>Vapaa-aika</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>Underground</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>haku</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Kirjoita nimi, julkaisija tai nimikkeen tunnus</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Haku</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A kirjoita   X poista   Y näppäimistö   oikealle tulokset   B takaisin</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>Mikään ei vastaa hakua "{0}".</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} tulos</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} tulosta</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>Sovellus  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>Peli  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>Tietoja Silverdash360:sta</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Tehty Silverlight360:lla</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>Etsi päivityksiä</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>Etsi uutta versiota GitHubista</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>Konsolin aika</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>Virheenkorjauspalvelin</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>Käytössä, mutta ei käynnissä: katso loki</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>Pois. Kuka tahansa verkossa voisi ohjata sitä</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>Käytössä osoitteessa {0}:{1}, ei salasanaa</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>Virheenkorjauspalvelin käytössä: kuka tahansa verkossa voi ohjata Silverdashia ilman salasanaa.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>Tiedostoselain</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>Kaikki konsolin asemien tiedostot</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>Käynnistä FTP-palvelin Silverdashin kanssa</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Jakaa konsolin asemat FTP:llä aina, kun Silverdash on käynnissä</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>FTP-palvelin ei käynnistynyt: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>FTP-salasana</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>Salasana, jolla FTP-asiakkaat kirjautuvat</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>Salasana, jolla FTP-asiakkaat kirjautuvat.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>FTP-palvelin</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Pois. Jaa konsolin asemat painamalla A.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  käyttäjä {2}  salasana {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>FTP-käyttäjänimi</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>Käyttäjänimi, jolla FTP-asiakkaat kirjautuvat</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>Käyttäjänimi, jolla FTP-asiakkaat kirjautuvat.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>Näppäimistö ei avautunut: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>Silverdash360:n kieli</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>Päivitä kirjasto</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>Lue kaikki paketit uudelleen</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>Luetaan...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Palaa Xbox Dashboardiin</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Sulje Silverdash</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>Käynnissä nimikkeenä</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>Käynnissä kansiosta</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>tuntematon</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>Etsintäkansiot</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>Lisää kansioita, joista etsitään pelejä ja sovelluksia</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>Haku</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>Etsi peli tai sovellus</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>Kirjaudu sisään</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>Ei kirjautunut</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>Kirjautunut: {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>Tallennustila</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{1}, {0} kohde</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{1}, {0} kohdetta</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>Järjestelmäasetukset</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>Näyttö, ääni, kello, käynnistys ja muuta</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>Järjestelmän versio</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>tämä konsoli</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>ei käytettävissä ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Versio</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, koontiversio {1} (commit {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, koontiversio {1} (commit {2}, muutoksin)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>Tervetulonäyttö</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>Perusasetukset, kuten ensimmäisellä käynnistyskerralla</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>Näytä tiedot (START pelaa)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>Pelaa (START näyttää tiedot)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>Kaikki tallennustila</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>Kiintolevy</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Arcade</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>Demot</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>Homebrew</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>Indie ja XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>Asennetut</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>Ei asennetut</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Alkuperäinen Xbox</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Xbox 360 -pelit</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A muuta   X askel taaksepäin   B valmis</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>A-painike</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>Näytä</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>Lajittele</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>Tallennettu</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>Näkymä</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>Viimeksi pelattu</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>Koko</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>Tallennustila {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Testikirjasto</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} nimike</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>{0} nimikettä</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>USB-tallennustila {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>Kannet</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>Luettelo</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>Täällä ei ole mitään.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>lisäosat</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>kaikki</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>sovellukset</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>pelit</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>tallennukset</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>päivitykset</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>tallennustila</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A avaa nimike   LB RB suodata   B takaisin</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 t</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{1}, {0} kohde</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{1}, {0} kohdetta</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>Tämä sisältö on vioittunut.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Xbox Dashboardia ei voitu käynnistää.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>Käynnistys epäonnistui (virhe {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>Kohdetta {0} ei voitu käynnistää.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>Tätä sisältöä ei ole ladattu kokonaan.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} on testikirjastossa: käynnistettävää ei ole.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} t</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} Gt</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} kt</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} Mt</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} Tt</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>Konsolin tunnus</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. Kaikki oikeudet pidätetään.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Xbox 360™ -videopeli- ja viihdejärjestelmä</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>Järjestelmäasetusten palauttaminen palauttaa kaikki konsolin asetukset tehdasasetuksiin. Haluatko palauttaa tehdasasetukset?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>Palauta järjestelmäasetukset</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>Konsolin sarjanumero</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>Dashboard: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>Konsolin asetuksia ei voi lukea: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}, seuraavasta konsolin käynnistyksestä alkaen.</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>Nykyinen</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>Näyttösi ei tue tarkkuutta {0}.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>Se otetaan käyttöön heti.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>Se otetaan käyttöön, kun konsoli käynnistyy seuraavan kerran.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>Konsoli käynnistyy uudelleen ottaakseen sen käyttöön.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>Silverdash360 käynnistyy uudelleen ottaakseen sen käyttöön.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360 käynnistyy uudelleen sillä ja palaa takaisin, ellet säilytä sitä.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>Konsolin omat asetukset, kuten ne ovat Xbox Dashboardin konsoliasetuksissa.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A muuta   B takaisin</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>Ei</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>Asetusta {0} ei muutettu: {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>Järjestelmäasetuksia ei palautettu: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>Palautetaan järjestelmäasetuksia ja käynnistetään konsoli uudelleen...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>Käynnistetään konsoli uudelleen...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>Käynnistetään Silverdash360 uudelleen...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>Järjestelmäasetukset</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>Ei, palaa takaisin</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>Palataan ja käynnistetään Silverdash360 uudelleen...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>Kyllä, säilytä uudet asetukset</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>{0} säilytetty.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A valitse</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>Näyttöasetukset ovat muuttuneet. Haluatko säilyttää uudet asetukset? Ne palautuvat {0} sekunnin kuluttua.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>Kokeillaan toista tapaa näyttää se ja käynnistetään Silverdash360 uudelleen...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>Näyttöasetukset</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>Kyllä</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>Televisiosi koko on {0}.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Xbox Dashboardin sisäänrakennettu</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Xbox Dashboardin teema {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>Se, jonka tallensit käyttäjälle {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>Se, joka on tallennettu, kun kukaan ei ole kirjautunut</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>Mukautettu teema</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>Poistetaan: {0}...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (Xbox Dashboardin sisäänrakennettua teemaa ei voitu lukea)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (Xbox Dashboardista)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (Xbox Dashboardin teemaa {1} ei ole asennettu)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>Muokkaa nykyistä teemaa</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>Sen värit ja taustakuvat muista teemoista ja kuvistasi yhdisteltyinä</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>teema</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>käytössä</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A käytä teemaa   B takaisin</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A käytä teemaa   X poista   B takaisin</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>Ladataan: {0}...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Paina X uudelleen poistaaksesi teeman {0} kaikilta.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>Tallennettu Silverdashiin kaikille tämän konsolin käyttäjille</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>Ensimmäisen Xbox 360 -dashboardin värit, ei taustakuvaa</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbon)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (oletus)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Sama kuin Xbox Dashboardissa</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>Teema, jota kirjautunut profiili käyttää siellä</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>Ei taustakuvaa, tavalliset värit</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>Korostus</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>Tausta, oikea alakulma</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>Tausta, keskikohta</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>Tausta, vasen yläkulma</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>Paneelit</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>Toissijainen teksti</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>Valittu paneeli</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>muokkaa teemaa</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>Valitse väri muuttaaksesi sitä tai taustakuva ottaaksesi sen teemasta tai konsolin asemilla olevasta kuvasta. Kuten ensimmäisen dashboardin bladet, hubin osiot jakavat neljä taustakuvaa: Xbox Liven, Pelien, Median ja Järjestelmän.</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A muuta   B takaisin tallentamatta</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A käytä väriä   B pidä vanha</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>ei mitään</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>Käytä sitä aina, kun {0} on kirjautunut</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>Käytä sitä, kun kukaan ei ole kirjautunut</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>Tallenna nimellä...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>Oma teema</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>Teeman nimi kaikille tämän konsolin käyttäjille.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>Säilytä se nimellä Silverdashissa kaikille tämän konsolin käyttäjille</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>Tallenna teema nimellä</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>Tallenna myös, kun kukaan ei ole kirjautunut</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>Käytä sitä käyttäjälle {0} ja kun kukaan ei ole kirjautunut</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>Tallennetaan...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>Tallennetaan: {0}...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} kt</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>Pelit</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>Koti, sovellukset ja minä (Xbox Live -blade)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>Asetukset (System-blade)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>Värisi ja taustakuvasi</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>Taustakuva {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>Salainen saavutus</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>Jatka pelaamista avataksesi sen.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  avattu {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1}/{0} saavutus</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1}/{0} saavutusta</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>Saavutukset</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>Pelaa</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>Pelaa levyä {0}</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>Pelaa levyltä</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>Pelaa versiota {0}</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>Nimeä uudelleen</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>Tallennettu sisältö</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>Käytä sen omaa nimeä</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>nimike {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>versio {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>pelattu viimeksi {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A valitse   B takaisin   LB RB luettelot</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>Ladataan...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>Nimikettä ei löytynyt</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>Nimi, jonka kirjasto näyttää tälle nimikkeelle.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>Nimeä uudelleen</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>Uudelleennimeäminen epäonnistui: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>vioittunut</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>Suoritettava tiedosto  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>osittain ladattu</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>{0} tässä konsolissa</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>Sovellus</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>Levy</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>Ei asennettu</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>saavutukset</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>Tällä nimikkeellä ei ole saavutuksia.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>Luetaan saavutuksia...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>sisältö</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>Tälle nimikkeelle ei ole tallennettu mitään.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>Luetaan...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>Uusinta julkaisua ei voi asentaa täältä.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>{0} ohitetaan.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>GitHubiin ei saatu yhteyttä. Tarkista, että konsoli on yhteydessä internetiin.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>GitHubin vastausta ei voi lukea.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Silverdash360 on ajan tasalla ({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>Lataus epäonnistui: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>Ladataan: {0}...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>Latausta ei voi lukea: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>Dashboardin kansioon ei voi kirjoittaa.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub vastasi {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>päivitys</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>Asennus epäonnistui: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>Asennetaan: {0}...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>{0} on julkaistu</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>Myöhemmin</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>Kysy uudelleen, kun Silverdash käynnistyy seuraavan kerran</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A valitse   B myöhemmin</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>ja {0} lisää</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>ja {0} lisää</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>Ei päivitystä</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>Päivitä nyt</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>Lataa, asenna ja käynnistä se</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>Ohita tämä versio</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>Älä kysy versiosta {0} uudelleen</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>Käynnistetään: {0}...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>Lataus ei ole julkaisun oma: sen SHA-256 on eri.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>Latauksen koko on {0} tavua, ei {1}.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>Sinulla on {0}.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>Sen hakemisto on vioittunut.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>Siinä ei ole tiedostoa Silverdash360.dll.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>Se ei ole zip-tiedosto.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} menisi dashboardin kansion ulkopuolelle.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>Tiedostoa {0} ei voi lukea siitä.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Xbox Dashboardin sisäänrakennettu</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>taustakuva</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A valitse   B takaisin</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>Ei taustakuvaa</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>Pelkät taustavärit</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>Tässä teemassa ei ole taustakuvia, joita Silverdash voi näyttää.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>Taustakuva {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>Kuva konsolin asemilla</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG tai PNG, enintään {0} Mt</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>Kuva on suurempi kuin {0} Mt.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>Luetaan teemaa...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} kt</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>Taustakuva {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>taustakuva {0} lähteestä</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>tarjoaa</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>Jatka</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Siirry Silverdash360:een</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>Muutama asetus aluksi. Ne ovat myös Asetuksissa, jos haluat muuttaa niitä myöhemmin.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>Tässä versiossa on uusia asetuksia, merkitty uusi. Ne ovat myös Asetuksissa, jos haluat muuttaa niitä myöhemmin.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A muuta   B jatka</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Tervetuloa Silverdash360:een</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>Asetusta {0}/{1:X} ei voi lukea.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>Kelloa ei asetettu ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>Konsolia ei nimetty ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>Asetusta {0}/{1:X} ei kirjoitettu ({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>Kaiuttimia ei asetettu ({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>Videoasetusta {0} ei asetettu ({1:X8}).</value>
+  </data>
+</root>

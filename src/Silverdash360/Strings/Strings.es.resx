@@ -25,10 +25,10 @@
     <value>Descargar automáticamente las actualizaciones de sus juegos y aplicaciones</value>
   </data>
   <data name="Console.AutoDownloads.Off" xml:space="preserve">
-    <value>Desactivadas</value>
+    <value>Desactivado</value>
   </data>
   <data name="Console.AutoDownloads.On" xml:space="preserve">
-    <value>Activadas</value>
+    <value>Activado</value>
   </data>
   <data name="Console.AutoOff" xml:space="preserve">
     <value>Apagado automático</value>
@@ -37,37 +37,37 @@
     <value>Apagar la consola si no se pulsa ni se juega nada durante un tiempo</value>
   </data>
   <data name="Console.AutoOff.Disabled" xml:space="preserve">
-    <value>Apagado automático desactivado</value>
+    <value>Deshabilitado</value>
   </data>
   <data name="Console.AutoOff.Hour1" xml:space="preserve">
-    <value>Apagado automático tras 1 hora</value>
+    <value>Apagado automático después de una hora</value>
   </data>
   <data name="Console.AutoOff.Hours6" xml:space="preserve">
-    <value>Apagado automático tras 6 horas</value>
+    <value>Apagado automático después de seis horas</value>
   </data>
   <data name="Console.AutoPlay.Description" xml:space="preserve">
     <value>Iniciar un disco, música o video al insertarlo</value>
   </data>
   <data name="Console.AutoPlay.Disable" xml:space="preserve">
-    <value>Desactivar</value>
+    <value>Deshabilitar</value>
   </data>
   <data name="Console.AutoPlay.Enable" xml:space="preserve">
-    <value>Activar</value>
+    <value>Habilitar</value>
   </data>
   <data name="Console.BackgroundDownloads" xml:space="preserve">
-    <value>Descargas en segundo plano</value>
+    <value>Descargas de fondo</value>
   </data>
   <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
     <value>Las descargas continúan mientras se juega y con la consola apagada</value>
   </data>
   <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
-    <value>Descargas en segundo plano desactivadas</value>
+    <value>Desactivadas</value>
   </data>
   <data name="Console.BackgroundDownloads.On" xml:space="preserve">
-    <value>Descargas en segundo plano activadas</value>
+    <value>Activadas</value>
   </data>
   <data name="Console.BlackLevel" xml:space="preserve">
-    <value>Nivel de negro</value>
+    <value>Nivel negro</value>
   </data>
   <data name="Console.BlackLevel.Extended" xml:space="preserve">
     <value>Extendido</value>
@@ -88,7 +88,7 @@
     <value>Origen</value>
   </data>
   <data name="Console.ConsoleName.Custom" xml:space="preserve">
-    <value>Personalizado...</value>
+    <value>Personalizar...</value>
   </data>
   <data name="Console.ConsoleName.Description" xml:space="preserve">
     <value>El nombre de la consola, tal como aparece en su red</value>
@@ -142,7 +142,7 @@
     <value>Grecia</value>
   </data>
   <data name="Console.Country.HongKongSAR" xml:space="preserve">
-    <value>RAE de Hong Kong</value>
+    <value>Hong Kong, ZAE</value>
   </data>
   <data name="Console.Country.Hungary" xml:space="preserve">
     <value>Hungría</value>
@@ -178,7 +178,7 @@
     <value>Noruega</value>
   </data>
   <data name="Console.Country.Other" xml:space="preserve">
-    <value>Otro</value>
+    <value>Otros</value>
   </data>
   <data name="Console.Country.Poland" xml:space="preserve">
     <value>Polonia</value>
@@ -295,28 +295,28 @@
     <value>La consola pregunta a la pantalla qué puede mostrar</value>
   </data>
   <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
-    <value>Detección de pantalla desactivada</value>
+    <value>Detección deshabilitada</value>
   </data>
   <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
-    <value>Detección de pantalla activada</value>
+    <value>Detección habilitada</value>
   </data>
   <data name="Console.Hour.Am" xml:space="preserve">
-    <value>{0} a. m.</value>
+    <value>{0} a.m.</value>
   </data>
   <data name="Console.Hour.Pm" xml:space="preserve">
-    <value>{0} p. m.</value>
+    <value>{0} p.m.</value>
   </data>
   <data name="Console.Language" xml:space="preserve">
     <value>Idioma</value>
   </data>
   <data name="Console.Language.Description" xml:space="preserve">
-    <value>El idioma de la consola: el de la Guía y los juegos. El de Silverdash360 está en Idioma, en configuración</value>
+    <value>El idioma de la consola: el de la Guía Xbox y los juegos. El de Silverdash360 está en Idioma, en configuración</value>
   </data>
   <data name="Console.Locale" xml:space="preserve">
     <value>Configuración regional</value>
   </data>
   <data name="Console.Locale.Description" xml:space="preserve">
-    <value>La configuración regional afecta a la Configuración familiar y a las redes inalámbricas. No se recomienda cambiarla una vez configurada la red inalámbrica, y no cambia la región de DVD de la consola</value>
+    <value>La configuración regional afecta al control parental y a la red inalámbrica. No se recomienda cambiarla una vez configurada la red inalámbrica, y no cambia la región de DVD de la consola</value>
   </data>
   <data name="Console.Month.April" xml:space="preserve">
     <value>abril</value>
@@ -361,13 +361,13 @@
     <value>Cambie la configuración de salida de audio y silencie los efectos de sonido.</value>
   </data>
   <data name="Console.Page.AutoDownloads" xml:space="preserve">
-    <value>Descargas automáticas</value>
+    <value>Autodescargas</value>
   </data>
   <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
     <value>Elija si las actualizaciones se descargan solas.</value>
   </data>
   <data name="Console.Page.AutoPlay" xml:space="preserve">
-    <value>Reproducción automática</value>
+    <value>Inicio automático</value>
   </data>
   <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
     <value>Elija si los discos y el contenido multimedia se inician al insertarlos.</value>
@@ -394,7 +394,7 @@
     <value>Ajuste la pantalla a su televisor.</value>
   </data>
   <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
-    <value>Idioma y configuración regional</value>
+    <value>Idioma y región</value>
   </data>
   <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
     <value>Elija el idioma y la configuración regional de la consola.</value>
@@ -430,7 +430,7 @@
     <value>PAL-60 para un televisor que muestra 60 Hz; si no, PAL-50. Solo se conserva si usted lo indica</value>
   </data>
   <data name="Console.RatingsSound" xml:space="preserve">
-    <value>Sonido de medición de audiencia</value>
+    <value>Sonido recopilación de datos</value>
   </data>
   <data name="Console.RatingsSound.Description" xml:space="preserve">
     <value>El sonido de fondo para la medición de audiencia de TV. Inicie sesión en Xbox Live para que surta efecto</value>
@@ -445,10 +445,10 @@
     <value>Niveles de referencia</value>
   </data>
   <data name="Console.ReferenceLevels.Description" xml:space="preserve">
-    <value>Lo oscuro que es el negro: Ampliado para una pantalla que muestra todo el rango</value>
+    <value>Lo oscuro que es el negro: Expandido para una pantalla que muestra todo el rango</value>
   </data>
   <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
-    <value>Ampliado</value>
+    <value>Expandido</value>
   </data>
   <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
     <value>Intermedio</value>
@@ -472,7 +472,7 @@
     <value>Seleccione una configuración de salida de alta definición. Al cambiarla, se le preguntará si ve la imagen. Si no responde en 10 segundos, la consola vuelve a la configuración original</value>
   </data>
   <data name="Console.Resolution.Hdtv" xml:space="preserve">
-    <value>Configuración de HDTV</value>
+    <value>Configuración HDTV</value>
   </data>
   <data name="Console.Resolution.Optimal" xml:space="preserve">
     <value>Resolución óptima</value>
@@ -502,10 +502,10 @@
     <value>Atenuar la pantalla tras 10 minutos sin pulsar nada</value>
   </data>
   <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
-    <value>Protector de pantalla desactivado</value>
+    <value>Protector deshabilitado</value>
   </data>
   <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
-    <value>Protector de pantalla activado</value>
+    <value>Protector habilitado</value>
   </data>
   <data name="Console.SoundEffects" xml:space="preserve">
     <value>Efectos de sonido</value>
@@ -514,19 +514,19 @@
     <value>Los sonidos propios de la consola</value>
   </data>
   <data name="Console.SoundEffects.Disabled" xml:space="preserve">
-    <value>Efectos de sonido desactivados</value>
+    <value>Efectos sonoros deshabilitados</value>
   </data>
   <data name="Console.SoundEffects.Enabled" xml:space="preserve">
-    <value>Efectos de sonido activados</value>
+    <value>Efectos sonoros habilitados</value>
   </data>
   <data name="Console.Startup" xml:space="preserve">
     <value>Inicio</value>
   </data>
   <data name="Console.Startup.Dashboard" xml:space="preserve">
-    <value>Iniciar Panel de Xbox</value>
+    <value>Iniciar Interfaz Xbox</value>
   </data>
   <data name="Console.Startup.Description" xml:space="preserve">
-    <value>Qué inicia la consola. Un panel configurado con DashLaunch se inicia en lugar del Panel de Xbox</value>
+    <value>Qué inicia la consola. Un panel configurado con DashLaunch se inicia en lugar de la Interfaz Xbox</value>
   </data>
   <data name="Console.Startup.Disc" xml:space="preserve">
     <value>Iniciar disco</value>
@@ -564,10 +564,10 @@
     <value>Permitir que los juegos muestren 3D en su TV 3D</value>
   </data>
   <data name="Console.Tv3D.Disabled" xml:space="preserve">
-    <value>3D desactivado</value>
+    <value>3D deshabilitado</value>
   </data>
   <data name="Console.Tv3D.Enabled" xml:space="preserve">
-    <value>3D activado</value>
+    <value>3D habilitado</value>
   </data>
   <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
     <value>Escriba el tamaño de su pantalla en centímetros.</value>
@@ -582,19 +582,19 @@
     <value>El tamaño de su televisor, para los juegos que lo usan</value>
   </data>
   <data name="Console.TvSize.Detect" xml:space="preserve">
-    <value>Detectar tamaño</value>
+    <value>Detectar el tamaño</value>
   </data>
   <data name="Console.TvSize.Detect.Description" xml:space="preserve">
     <value>Preguntar su tamaño al televisor</value>
   </data>
   <data name="Console.TvSize.Enter" xml:space="preserve">
-    <value>Escribir tamaño del televisor</value>
+    <value>Introducir el tamaño del televisor</value>
   </data>
   <data name="Console.TvSize.Enter.Description" xml:space="preserve">
     <value>El tamaño de una esquina de la pantalla a la opuesta</value>
   </data>
   <data name="Console.TvSize.Inches" xml:space="preserve">
-    <value>Pulgadas (in)</value>
+    <value>Pulgadas (pulg.)</value>
   </data>
   <data name="Console.TvSize.NotANumber" xml:space="preserve">
     <value>Escriba el tamaño como un número.</value>
@@ -636,7 +636,7 @@
     <value>GMT+02 Atenas</value>
   </data>
   <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
-    <value>GMT-04 Atlántico (EE. UU. y Canadá)</value>
+    <value>GMT-04 Atlántico (Estados Unidos y Canadá)</value>
   </data>
   <data name="Console.Zone.Auckland" xml:space="preserve">
     <value>GMT+12 Auckland</value>
@@ -693,10 +693,10 @@
     <value>GMT+00 Casablanca</value>
   </data>
   <data name="Console.Zone.CentralAmerica" xml:space="preserve">
-    <value>GMT-06 Centroamérica</value>
+    <value>GMT-06 América Central</value>
   </data>
   <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
-    <value>GMT-06 Centro (EE. UU. y Canadá)</value>
+    <value>GMT-06 Hora central (Estados Unidos y Canadá)</value>
   </data>
   <data name="Console.Zone.Chihuahua" xml:space="preserve">
     <value>GMT-07 Chihuahua</value>
@@ -705,16 +705,16 @@
     <value>GMT+09:30 Darwin</value>
   </data>
   <data name="Console.Zone.Dhaka" xml:space="preserve">
-    <value>GMT+06 Daca</value>
+    <value>GMT+06 Dhaka (Dacca)</value>
   </data>
   <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
-    <value>GMT-05 Este (EE. UU. y Canadá)</value>
+    <value>GMT-05 Hora oriental (Estados Unidos y Canadá)</value>
   </data>
   <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
     <value>GMT+05 Ekaterimburgo</value>
   </data>
   <data name="Console.Zone.FijiIslands" xml:space="preserve">
-    <value>GMT+12 Islas Fiyi</value>
+    <value>GMT+12 Islas Fiji</value>
   </data>
   <data name="Console.Zone.Greenland" xml:space="preserve">
     <value>GMT-03 Groenlandia</value>
@@ -732,7 +732,7 @@
     <value>GMT+10 Hobart</value>
   </data>
   <data name="Console.Zone.HongKongSAR" xml:space="preserve">
-    <value>GMT+08 RAE de Hong Kong</value>
+    <value>GMT+08 Hong Kong, ZAE</value>
   </data>
   <data name="Console.Zone.Irkutsk" xml:space="preserve">
     <value>GMT+08 Irkutsk</value>
@@ -780,7 +780,7 @@
     <value>GMT+03 Moscú</value>
   </data>
   <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
-    <value>GMT-07 Montaña (EE. UU. y Canadá)</value>
+    <value>GMT-07 Montañas Rocosas (Estados Unidos y Canadá)</value>
   </data>
   <data name="Console.Zone.Nairobi" xml:space="preserve">
     <value>GMT+03 Nairobi</value>
@@ -792,7 +792,7 @@
     <value>GMT-03:30 Terranova</value>
   </data>
   <data name="Console.Zone.Nukualofa" xml:space="preserve">
-    <value>GMT+13 Nuku'alofa</value>
+    <value>GMT+13 Nukualofa</value>
   </data>
   <data name="Console.Zone.Omsk" xml:space="preserve">
     <value>GMT+06 Omsk</value>
@@ -864,16 +864,16 @@
     <value>GMT+09 Yakutsk</value>
   </data>
   <data name="Console.Zone.Yangon" xml:space="preserve">
-    <value>GMT+06:30 Yangón</value>
+    <value>GMT+06:30 Yangón (Rangún)</value>
   </data>
   <data name="Content.Type.ArcadeTitle" xml:space="preserve">
     <value>Juego Arcade</value>
   </data>
   <data name="Content.Type.AvatarItem" xml:space="preserve">
-    <value>Artículo de avatar</value>
+    <value>Elemento para avatar</value>
   </data>
   <data name="Content.Type.CommunityGame" xml:space="preserve">
-    <value>Juego indie</value>
+    <value>Juego independiente</value>
   </data>
   <data name="Content.Type.GameDemo" xml:space="preserve">
     <value>Demo</value>
@@ -945,7 +945,7 @@
     <value>Descarga de Xbox original</value>
   </data>
   <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
-    <value>Juego de Xbox original</value>
+    <value>Juego Xbox original</value>
   </data>
   <data name="Content.Type.XboxSavedGame" xml:space="preserve">
     <value>Partida de Xbox original</value>
@@ -1341,7 +1341,7 @@
     <value>A usar idioma   B atrás</value>
   </data>
   <data name="Language.Name" xml:space="preserve">
-    <value>Español (Latinoamérica)</value>
+    <value>español (Latinoamérica)</value>
   </data>
   <data name="Language.Picked" xml:space="preserve">
     <value>Elegido</value>
@@ -1492,7 +1492,7 @@
     <value>Xbox LIVE</value>
   </data>
   <data name="Media.Disc.Game" xml:space="preserve">
-    <value>Juego de Xbox 360</value>
+    <value>Juego Xbox 360</value>
   </data>
   <data name="Media.Disc.OriginalXbox" xml:space="preserve">
     <value>Juego de Xbox</value>
@@ -1672,7 +1672,7 @@
     <value>{0} no es una dirección MAC válida.</value>
   </data>
   <data name="Network.Automatic" xml:space="preserve">
-    <value>Automático</value>
+    <value>Automática</value>
   </data>
   <data name="Network.ChooseManual" xml:space="preserve">
     <value>Elija Manual para establecerlo.</value>
@@ -1684,7 +1684,7 @@
     <value>No conectado</value>
   </data>
   <data name="Network.Connection.Wired" xml:space="preserve">
-    <value>Cableada</value>
+    <value>Con cable</value>
   </data>
   <data name="Network.Connection.Wireless" xml:space="preserve">
     <value>Inalámbrica</value>
@@ -1696,7 +1696,7 @@
     <value>Configuración básica: los servidores DNS</value>
   </data>
   <data name="Network.Dns.Missing" xml:space="preserve">
-    <value>Escriba el servidor DNS principal.</value>
+    <value>Escriba el servidor DNS primario.</value>
   </data>
   <data name="Network.Done" xml:space="preserve">
     <value>Listo</value>
@@ -1723,13 +1723,13 @@
     <value>{0} no es una dirección IP válida.</value>
   </data>
   <data name="Network.Field.PrimaryDns" xml:space="preserve">
-    <value>Servidor DNS principal</value>
+    <value>Servidor DNS primario</value>
   </data>
   <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
-    <value>Escriba el servidor DNS principal, por ejemplo 192.168.1.1.</value>
+    <value>Escriba el servidor DNS primario, por ejemplo 192.168.1.1.</value>
   </data>
   <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
-    <value>{0} no es un servidor DNS principal válido.</value>
+    <value>{0} no es un servidor DNS primario válido.</value>
   </data>
   <data name="Network.Field.SecondaryDns" xml:space="preserve">
     <value>Servidor DNS secundario</value>
@@ -1792,7 +1792,7 @@
     <value>Probar conexión a Xbox Live</value>
   </data>
   <data name="Network.Page.Wireless" xml:space="preserve">
-    <value>Inalámbrica</value>
+    <value>Inalámbrico</value>
   </data>
   <data name="Network.Pppoe.Clear" xml:space="preserve">
     <value>Borrar configuración</value>
@@ -1819,7 +1819,7 @@
     <value>Se guardó la configuración PPPoE.</value>
   </data>
   <data name="Network.Pppoe.ServiceName" xml:space="preserve">
-    <value>Nombre del servicio</value>
+    <value>Nombre de servicio</value>
   </data>
   <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
     <value>Escriba el nombre del servicio.</value>
@@ -1849,7 +1849,7 @@
     <value>Sin seguridad</value>
   </data>
   <data name="Network.Security.NotSupported" xml:space="preserve">
-    <value>No compatible</value>
+    <value>No admitido</value>
   </data>
   <data name="Network.Statistics.Description" xml:space="preserve">
     <value>Medir la latencia, la pérdida de paquetes y las velocidades de la conexión</value>
@@ -1876,7 +1876,7 @@
     <value>Ejecutar la prueba de nuevo</value>
   </data>
   <data name="Network.Test.Button.Testing" xml:space="preserve">
-    <value>Probando...</value>
+    <value>Comprobando...</value>
   </data>
   <data name="Network.Test.Connected" xml:space="preserve">
     <value>Conectado</value>
@@ -1909,13 +1909,13 @@
     <value>Velocidad de carga</value>
   </data>
   <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
-    <value>Velocidad de Wi-Fi</value>
+    <value>Velocidad wifi</value>
   </data>
   <data name="Network.Test.Row.XboxLive" xml:space="preserve">
     <value>Xbox Live</value>
   </data>
   <data name="Network.Test.Testing" xml:space="preserve">
-    <value>Probando...</value>
+    <value>Comprobando...</value>
   </data>
   <data name="Network.Test.Unknown" xml:space="preserve">
     <value>Desconocido</value>
@@ -1966,7 +1966,7 @@
     <value>La clave WEP no es válida.</value>
   </data>
   <data name="Network.Wireless.NoneFound" xml:space="preserve">
-    <value>No se encontraron redes: buscar de nuevo</value>
+    <value>No se encontraron redes: explorar de nuevo</value>
   </data>
   <data name="Network.Wireless.NotConnected" xml:space="preserve">
     <value>No conectada</value>
@@ -1981,10 +1981,10 @@
     <value>Buscar redes inalámbricas</value>
   </data>
   <data name="Network.Wireless.ScanAgain" xml:space="preserve">
-    <value>Buscar de nuevo</value>
+    <value>Explorar de nuevo</value>
   </data>
   <data name="Network.Wireless.Scanning" xml:space="preserve">
-    <value>Buscando...</value>
+    <value>Explorando...</value>
   </data>
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Esta red no es segura. Cualquier persona cercana puede ver lo que envíe por ella. ¿Conectarse de todos modos?</value>
@@ -2167,7 +2167,7 @@
     <value>Leyendo...</value>
   </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
-    <value>Volver al Panel de Xbox</value>
+    <value>Volver a la Interfaz Xbox</value>
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Salir de Silverdash</value>
@@ -2269,7 +2269,7 @@
     <value>Homebrew</value>
   </data>
   <data name="Shelf.Kind.Indie" xml:space="preserve">
-    <value>Indie y XNA</value>
+    <value>Independientes y XNA</value>
   </data>
   <data name="Shelf.Kind.Installed" xml:space="preserve">
     <value>Instalados</value>
@@ -2281,7 +2281,7 @@
     <value>Xbox original</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
-    <value>Juegos de Xbox 360</value>
+    <value>Juegos Xbox 360</value>
   </data>
   <data name="Shelf.Legend" xml:space="preserve">
     <value>A cambiar   X un paso atrás   B listo</value>
@@ -2374,7 +2374,7 @@
     <value>Este contenido está dañado.</value>
   </data>
   <data name="System.Launch.Dashboard" xml:space="preserve">
-    <value>No se pudo iniciar el Panel de Xbox.</value>
+    <value>No se pudo iniciar la Interfaz Xbox.</value>
   </data>
   <data name="System.Launch.Error" xml:space="preserve">
     <value>No se pudo iniciar (error {0}).</value>
@@ -2404,13 +2404,13 @@
     <value>{0} TB</value>
   </data>
   <data name="SystemInfo.ConsoleId" xml:space="preserve">
-    <value>Id. de la consola</value>
+    <value>Id. de consola</value>
   </data>
   <data name="SystemInfo.Copyright" xml:space="preserve">
-    <value>© 2015 Microsoft Corporation. Todos los derechos reservados.</value>
+    <value>© 2015 Microsoft Corporation. Reservados todos los derechos.</value>
   </data>
   <data name="SystemInfo.Product" xml:space="preserve">
-    <value>Sistema de videojuegos y entretenimiento Xbox 360™</value>
+    <value>Sistema de entretenimiento y videojuegos Xbox 360™ de Microsoft</value>
   </data>
   <data name="SystemInfo.ResetQuestion" xml:space="preserve">
     <value>Al restablecer la configuración del sistema, toda la configuración de la consola volverá a los valores de fábrica. ¿Desea restablecer los valores de fábrica?</value>
@@ -2422,7 +2422,7 @@
     <value>Número de serie de la consola</value>
   </data>
   <data name="SystemInfo.Summary" xml:space="preserve">
-    <value>Panel: {0}</value>
+    <value>Interfaz: {0}</value>
   </data>
   <data name="SystemSettings.CantRead" xml:space="preserve">
     <value>No se puede leer la configuración de la consola: {0}</value>
@@ -2458,7 +2458,7 @@
     <value>Silverdash360 se reinicia con ella y vuelve atrás si usted no la conserva.</value>
   </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
-    <value>La configuración propia de la consola, como en la Configuración de la consola del Panel de Xbox.</value>
+    <value>La configuración propia de la consola, como en la Configuración de la consola de la Interfaz Xbox.</value>
   </data>
   <data name="SystemSettings.Legend" xml:space="preserve">
     <value>A cambiar   B atrás</value>
@@ -2491,16 +2491,16 @@
     <value>Volviendo atrás y reiniciando Silverdash360...</value>
   </data>
   <data name="SystemSettings.Trial.Keep" xml:space="preserve">
-    <value>Sí, conservar la nueva configuración</value>
+    <value>Sí, mantener la nueva configuración</value>
   </data>
   <data name="SystemSettings.Trial.Kept" xml:space="preserve">
-    <value>Se conservó {0}.</value>
+    <value>Se mantuvo {0}.</value>
   </data>
   <data name="SystemSettings.Trial.Legend" xml:space="preserve">
     <value>A seleccionar</value>
   </data>
   <data name="SystemSettings.Trial.Question" xml:space="preserve">
-    <value>La configuración de pantalla cambió. ¿Desea conservar la nueva configuración? Se revertirá en {0} s.</value>
+    <value>La configuración de pantalla ha cambiado. ¿Desea mantener la nueva configuración? Se revertirá en {0} s.</value>
   </data>
   <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
     <value>Probando otra forma de mostrarla; reiniciando Silverdash360...</value>
@@ -2515,10 +2515,10 @@
     <value>Su televisor es de {0}.</value>
   </data>
   <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
-    <value>Integrado en el Panel de Xbox</value>
+    <value>Integrado en la Interfaz Xbox</value>
   </data>
   <data name="Theme.BuiltInNumbered" xml:space="preserve">
-    <value>Tema {0} del Panel de Xbox</value>
+    <value>Tema {0} de la Interfaz Xbox</value>
   </data>
   <data name="Theme.Custom.SavedFor" xml:space="preserve">
     <value>El que guardó para {0}</value>
@@ -2533,13 +2533,13 @@
     <value>Eliminando {0}...</value>
   </data>
   <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
-    <value>{0} (no se pudo leer el tema integrado del Panel de Xbox)</value>
+    <value>{0} (no se pudo leer el tema integrado de la Interfaz Xbox)</value>
   </data>
   <data name="Theme.Describe.FromDashboard" xml:space="preserve">
-    <value>{0} (del Panel de Xbox)</value>
+    <value>{0} (de la Interfaz Xbox)</value>
   </data>
   <data name="Theme.Describe.NotInstalled" xml:space="preserve">
-    <value>{0} (el tema {1} del Panel de Xbox no está instalado)</value>
+    <value>{0} (el tema {1} de la Interfaz Xbox no está instalado)</value>
   </data>
   <data name="Theme.Edit" xml:space="preserve">
     <value>Editar tema actual</value>
@@ -2578,7 +2578,7 @@
     <value>Blades (predeterminado)</value>
   </data>
   <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
-    <value>Igual que el Panel de Xbox</value>
+    <value>Igual que la Interfaz Xbox</value>
   </data>
   <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
     <value>El tema que usa allí el perfil con sesión iniciada</value>
@@ -2893,7 +2893,7 @@
     <value>No se puede leer {0} del archivo.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
-    <value>Integrado en el Panel de Xbox</value>
+    <value>Integrado en la Interfaz Xbox</value>
   </data>
   <data name="Wallpaper.Heading" xml:space="preserve">
     <value>fondo</value>

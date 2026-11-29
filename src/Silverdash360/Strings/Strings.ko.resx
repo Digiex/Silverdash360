@@ -1,0 +1,2976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>업데이트를 설치하는 중...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>문제가 발생했습니다: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>업데이트 실패: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>게임과 앱의 업데이트를 자동으로 다운로드</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>자동 꺼짐</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>한동안 조작이나 플레이가 없으면 본체를 끕니다</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>1시간 뒤 자동 꺼짐</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>6시간 뒤 자동 꺼짐</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>디스크, 음악, 비디오를 넣으면 시작</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>사용함</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>백그라운드 다운로드</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>게임 중이나 본체가 꺼져 있을 때도 다운로드를 계속합니다</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>백그라운드 다운로드 끄기</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>백그라운드 다운로드 켜기</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>블랙 레벨</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>확장</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>Xbox Live에 연결하면 시계가 자동으로 맞춰지며 변경할 수 없습니다.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>HDMI 색 공간</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>HDMI로 색을 보내는 방식. 자동은 디스플레이와 본체가 정합니다</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>소스</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>사용자 지정...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>네트워크에 표시되는 본체 이름</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>이 본체의 이름을 입력하세요.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>본체 이름: {0}</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>아르헨티나</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>오스트레일리아</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>오스트리아</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>벨기에</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>브라질</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>캐나다</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>칠레</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>콜롬비아</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>체코 공화국</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>덴마크</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>핀란드</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>프랑스</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>독일</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>그리스</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>홍콩 특별 행정구</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>헝가리</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>인도</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>아일랜드</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>이스라엘</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>이탈리아</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>일본</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>대한민국</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>멕시코</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>네덜란드</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>뉴질랜드</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>노르웨이</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>폴란드</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>포르투갈</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>러시아</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>사우디아라비아</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>싱가포르</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>슬로바키아</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>남아프리카 공화국</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>스페인</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>스웨덴</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>스위스</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>대만</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>터키</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>아랍에미리트</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>영국</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>미국</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>일</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>본체의 날짜와 시간 설정</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>시계를 설정했습니다.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>시계를 설정하지 못했습니다: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>시</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>분</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>월</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>날짜 및 시간 설정</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>시계를 위의 날짜와 시간으로 설정</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>년</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>일광 절약 시간제</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>표준 시간대의 일광 절약 시간제에 맞춰 시계를 조정할지 여부</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>이 표준 시간대는 일광 절약 시간제를 사용하지 않습니다.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>디지털 출력</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>HDMI와 광 오디오 포트로 내보내는 출력</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>돌비 디지털 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>WMA Pro 지원 돌비 디지털</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>디지털 스테레오</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>디스플레이 디스커버리</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>새 디스플레이 디스커버리 설정을 적용하려면 본체를 다시 시작해야 합니다. 본체를 다시 시작하고 나면 새 디지털 오디오 및 HDTV 설정을 선택할 수 있습니다.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>본체가 디스플레이에 표시 가능한 형식을 묻습니다</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>디스플레이 디스커버리 꺼짐</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>디스플레이 디스커버리 켜짐</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>오전 {0}시</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>오후 {0}시</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>본체 언어(가이드와 게임). Silverdash360의 언어는 설정의 언어에서 선택합니다</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>지역/국가</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>보호자 통제 및 무선 네트워크는 지역/국가의 영향을 받습니다. 설정이 수정될 수 있으므로 무선 네트워크를 구성한 후에는 지역/국가를 변경하지 않는 것이 좋습니다. 지역/국가를 변경해도 DVD 지역 코드는 변경되지 않습니다</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>4월</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>8월</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>12월</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>2월</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>1월</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>7월</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>6월</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>3월</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>5월</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>11월</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>10월</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>9월</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>오디오</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>오디오 출력 설정과 효과음 음소거.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>자동 다운로드</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>업데이트를 자동으로 다운로드할지 선택합니다.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>자동 실행</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>디스크와 미디어를 넣으면 시작할지 선택합니다.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>시계</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>날짜, 시간, 시간 형식 및 표준 시간대를 설정합니다.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>본체 이름</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>네트워크에 표시되는 이 본체의 이름을 정합니다.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>날짜 및 시간</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>디스플레이</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>TV에 맞게 디스플레이를 설정합니다.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>언어 및 지역/국가</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>본체의 언어와 지역/국가를 선택합니다.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>네트워크 연결을 설정하고 테스트합니다.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>리모컨 설정</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>본체를 조작할 리모컨을 선택합니다.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>시작 및 종료</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>본체가 시작할 항목, 자동 꺼짐, 백그라운드 다운로드를 선택합니다.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>시스템 정보</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>본체의 시스템 정보를 봅니다.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>TV 크기</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>PAL 설정</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>60Hz를 표시하는 TV는 PAL-60, 그 외에는 PAL-50. 확인한 경우에만 유지됩니다</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>등급 수집 배경음</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>TV 등급 수집용 배경음. 적용하려면 Xbox Live에 로그인하세요</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>배경음 꺼짐</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>배경음 켜짐</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>레퍼런스 레벨</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>검은색의 어두운 정도. 전체 범위를 표시하는 디스플레이는 확장</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>확장</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>중간</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>표준</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>모든 리모컨</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>본체를 조작하는 리모컨</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Xbox 360 미디어 리모컨</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>이 본체는 {0}을(를) 표시할 수 없습니다.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>고화질(HD) 출력 설정을 선택합니다. 본체 출력 설정을 변경할 경우 화면이 표시되는지 묻는 메시지가 표시됩니다. 10초 이내에 화면이 표시되지 않으면 원래 설정으로 다시 변경됩니다</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>HDTV 설정</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>최적 해상도</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>화면 해상도</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>스크린 형식</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>16:9 TV는 와이드스크린</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>일반</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>이 해상도는 와이드스크린입니다.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>와이드스크린</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>화면 보호</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>10분 동안 조작이 없으면 화면을 어둡게 합니다</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>사용함</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>효과음</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>본체 자체의 소리</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>효과음 끄기</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>효과음 켜기</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Xbox 대시보드 시작</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>본체가 시작할 항목. DashLaunch로 설정한 대시보드는 Xbox 대시보드 대신 시작됩니다</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>디스크 시작</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Windows Media Center 시작</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>시간 형식</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>본체와 게임이 시간을 표시하는 방식</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12시간제</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24시간제</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>표준 시간대</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>본체가 있는 곳</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D TV</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>새 3D TV 설정을 적용하려면 본체를 다시 시작해야 합니다.
+
+지금 다시 시작하시겠습니까?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>3D TV에서 게임을 3D로 표시</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>3D 사용 안 함</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>3D 사용함</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>화면 크기를 센티미터로 입력하세요.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>화면 크기를 인치로 입력하세요.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>센티미터(cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>TV 크기(이를 사용하는 게임용)</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>크기 감지</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>TV에 크기를 묻습니다</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>TV 크기 입력</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>화면 한쪽 모서리에서 반대쪽 모서리까지의 크기</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>인치(in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>크기를 숫자로 입력하세요.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>TV가 크기를 알려 주지 않습니다.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>설정되지 않음</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>단위</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>TV 크기 입력에 쓰는 단위</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}인치({1}cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 아부다비</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 애들레이드</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 알래스카</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 알마티</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 애리조나</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 아테네</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 대서양(미국과 캐나다)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 오클랜드</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 아조레스</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 바그다드</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 바하 캘리포니아</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 바쿠</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 방콕</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 베이징</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 베오그라드</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 베를린</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 보고타</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 브라질리아</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 브리즈번</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 부카레스트</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 부에노스아이레스</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 카이로</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 카보베르데 제도</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 카라카스</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 카사블랑카</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 중앙 아메리카</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 중부(미국과 캐나다)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 치와와</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 다윈</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 다카</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 동부(미국과 캐나다)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 에카테린부르크</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 피지</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 그린란드</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 괌</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 하와이</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 헬싱키</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 호바트</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 홍콩 특별 행정구</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 이르쿠츠크</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 이슬라마바드</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 예루살렘</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 카불</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 칼리닌그라드</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 캄차카</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 카트만두</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 키리바시</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 크라스노아르스크</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 쿠웨이트</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 런던</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 마가단</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 멕시코시티</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 중부-대서양</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 모스크바</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 산지(미국과 캐나다)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 나이로비</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 뉴델리</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 뉴펀들랜드</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 누쿠알로파</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 옴스크</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 태평양(미국과 캐나다)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 파리, 마드리드</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 퍼스</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 프리토리아</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 사마라</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 사모아</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 산티아고</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 사라예보</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 서스캐처원</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 서울</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 싱가포르</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 솔로몬 제도</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 스레드네콜림스크</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 스리랑카</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 시드니</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 타이베이</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 테헤란</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 토켈라우</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 도쿄</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 블라디보스토크</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 서중앙 아프리카</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 야쿠츠크</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 양곤</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Arcade 게임</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>아바타 아이템</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>인디 게임</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>데모</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>주문형 게임</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>게이머 사진</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>예고편</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>게임 비디오</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>설치된 게임</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>타이틀 업데이트</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>라이선스</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>추가 콘텐츠</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>영화</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>뮤직 비디오</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>팟캐스트</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>배급사 콘텐츠</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>저장된 게임</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>다운로드</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>TV 에피소드</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>콘텐츠 {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>비디오</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>비디오</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Xbox 1 다운로드</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Xbox 1 게임</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Xbox 1 저장된 게임</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>XNA 게임</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>업데이트를 확인하는 중...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>디스크의 파일을 읽을 수 없습니다.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>디스크 트레이가 닫히고 디스크를 읽을 때까지 기다리세요.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>드라이브에 디스크가 없습니다.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>{0}은(는) 이 본체에 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>{0} 시작하는 중...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>디스크를 시작하는 중...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>아케이드</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>데모</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>디스크</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>홈브루</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>인디</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>지우기</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>스페이스</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>신규</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>설치 안 됨</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>디스크</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>게임 디스크</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Xbox 1 디스크</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0}을(를) 앱에 추가했습니다.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0}을(를) 게임에 추가했습니다.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>폴더 추가</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash에서 {0}을(를) 열 수 없습니다.</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>이 드라이브의 미디어는 재생할 수 없습니다.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>라이브러리를 변경하지 못했습니다: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>앱 목록에 넣기</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>게임 목록에 넣기</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>라이브러리에서 제거</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>지금 앱 목록에 있습니다</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>지금 게임 목록에 있습니다</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>앱 검색</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>폴더 안의 앱을 목록에 넣기</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>게임 검색</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>폴더 안의 게임을 목록에 넣기</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>검색 중지</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>지금 앱을 검색합니다</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>지금 게임을 검색합니다</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>이 폴더는 비어 있습니다.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>{0}을(를) 라이브러리에 추가</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>드라이브</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>{0}을(를) 라이브러리용으로 검색</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>검색할 폴더</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A 열기   B 뒤로</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A 선택   B 취소</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A 시작   Y 라이브러리에 추가   B 뒤로</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A 열기   Y 라이브러리용 검색   B 뒤로</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>불러오는 중...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>배경 화면은 JPEG 또는 PNG 사진이어야 합니다.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0}이(가) 연결되어 있지 않습니다. Y를 누르면 검색을 중지합니다.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0}은(는) {1} 콘텐츠이며 타이틀을 시작하지 않습니다.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>배경 화면으로 쓸 JPEG 또는 PNG 사진을 고르세요.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>비어 있습니다</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>{0}을(를) 사용할 수 없습니다: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>이 폴더를 읽지 못했습니다: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>{0} 읽는 중...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0}을(를) 라이브러리에서 제거했습니다.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>드라이브에서 폴더로 이동한 다음 Y를 누르세요</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>실행 파일</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>연결 안 됨</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Xbox 1 실행 파일</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  타이틀 {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  앱 검색</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  게임 검색</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>{0}에서 앱을 검색합니다.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>{0}에서 게임을 검색합니다.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>{0} 검색을 중지했습니다.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>{0}에 대한 액세스가 거부되었습니다.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0}이(가) 이미 있습니다.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>{0} 목록을 가져올 수 없습니다: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0}이(가) 없습니다.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>드라이브가 가득 찼습니다.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: 오류 {1:X8}.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>{0}의 폴더가 없습니다.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0}은(는) 폴더입니다.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>드라이브 간에는 이동할 수 없습니다.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>드라이브 {0}이(가) 없습니다.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0}은(는) 폴더가 아닙니다.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0}이(가) 비어 있지 않습니다.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>읽기 실패: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0}은(는) 읽기 전용입니다.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>쓰기 실패: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>yyyy-MM-dd</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>yyyy-MM-dd HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP 연결 수락이 중지되었습니다: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>FTP 클라이언트 연결됨</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>FTP 클라이언트 연결 끊김</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>FTP 서버가 포트 {0}에서 대기 중</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP 받음 {0}({1}바이트)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP 보냄 {0}({1}바이트)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>FTP 세션 종료: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>FTP 서버 중지됨</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>디스크 트레이를 닫는 중</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>최근 플레이</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A 플레이   START 세부 정보   X 검색   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>트레이 닫기</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>트레이 열기</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>콘텐츠를 찾는 중...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>아직 플레이한 항목이 없습니다. 게임과 앱은 다음 섹션에 있습니다.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>디스크 트레이를 여는 중</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>앱 {0}개</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>앱 {0}개</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>게임 {0}개</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>게임 {0}개</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB 섹션</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>로그인 안 됨</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>본체의 콘텐츠를 읽는 중...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>홈</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A 선택</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>미디어</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}(본체와 같음)</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A 이 언어 사용   B 뒤로</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>선택됨</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>선택한 언어로 Silverdash360을 다시 시작하는 중...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>본체와 같음</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>저장했습니다. Silverdash360을 다시 시작하면 선택한 언어로 표시됩니다.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>앱 {0}개</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>앱 {0}개</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>게임 {0}개</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>게임 {0}개</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  최근 플레이 {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X 검색   Y {1}   BACK 옵션</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A 세부 정보   START 플레이</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A 플레이   START 세부 정보</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>표지</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A 문자만</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A {0} 표시</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>콘텐츠를 찾는 중...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>이 본체에서 앱을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>이 본체에서 게임을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>필터에 맞는 항목이 없습니다. BACK으로 바꿀 수 있습니다.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>본체에 내장</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>콘텐츠를 찾는 중...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>콘텐츠를 찾는 중... {0}개 찾음</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>게임과 앱을 찾는 중...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>{0} 찾는 중...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>추가 콘텐츠에서 앱을 찾는 중...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Apps 및 Games 폴더를 찾아보는 중...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>홈브루 패키지를 찾아보는 중...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>저장된 라이브러리를 여는 중...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>패키지를 읽는 중({0}/{1})...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>프로필을 읽는 중...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>라이브러리를 저장하는 중...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>타이틀 {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>도전 과제 {0}개</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>도전 과제 {0}개</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  최근 플레이 {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A 세부 정보   X 친구   Y 로그인</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>아직 플레이한 타이틀이 없습니다.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>로그인 안 됨</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>오프라인 프로필</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Y를 눌러 프로필에 로그인하세요.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>도전 과제 {1}/{0}</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>도전 과제 {1}/{0}</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>플레이한 타이틀 {0}개</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>플레이한 타이틀 {0}개</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Xbox 360 게임</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Xbox 게임</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>DVD 영화</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>Xbox Live 비디오 {0}개</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>Xbox Live 비디오 {0}개</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>음악, 비디오, 사진</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>디스크 재생</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>미디어 서버 찾기</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>{0}개 찾음</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>{0}개 찾음</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>네트워크에서 찾을 수 없음</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>미디어 서버를 찾는 중...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player, Plex, Kodi 및 기타 DLNA 서버</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360은 {0} 파일을 재생할 수 없습니다.</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>이 폴더를 읽지 못했습니다: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>여기에는 음악, 비디오, 사진이 없습니다.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>여기에는 음악이 없습니다.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>여기에는 사진이 없습니다.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>여기에는 비디오가 없습니다.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>음악</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>사진</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>비디오</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A 열기   LB RB 필터   B 뒤로</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>불러오는 중...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>미디어</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>사용할 수 없음</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>이 드라이브 또는 미디어 서버가 더 이상 없습니다.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}(Xbox 360에서 재생 불가)</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>본체가 디스크를 시작하지 않았습니다.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>미디어 서버, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0}이(가) 폴더 목록을 거부했습니다({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Xbox Live의 영화, TV, 비디오</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0}이(가) 더 이상 본체에 없습니다.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>다운로드한 비디오</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>비디오 패키지를 열지 못했습니다: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>{0}에 본체에서 재생할 수 있는 비디오가 없습니다.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>디스크</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>하드 드라이브</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>메모리 유닛</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>USB 저장 장치 {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0}의 응답: {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>서버가 연결을 닫았습니다.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>서버가 연결을 일찍 닫았습니다.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>서버가 응답하지 않았습니다.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>HTTP 응답이 아닙니다: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>음악</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>사진</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>비디오</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0}은(는) 미디어 서버가 아닙니다.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>이 형식</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>추가 설정: 호스트 이름 및 대체 MAC 주소</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>호스트 이름</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>호스트 이름을 입력하세요.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>대체 MAC 주소</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>대체 MAC 주소를 16진수 12자리로 입력하세요.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>16진수 12자리. 비워 두면 사용 안 함</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0}은(는) 올바른 MAC 주소가 아닙니다.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>설정하려면 수동을 선택하세요.</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>네트워크 연결 설정</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>연결되지 않음</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>유선</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>무선</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>무선: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>기본 설정: DNS 서버</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>주 DNS 서버를 입력하세요.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>이 설정 저장</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>게이트웨이</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>게이트웨이를 입력하세요(예: 192.168.1.1).</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0}은(는) 올바른 게이트웨이가 아닙니다.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>IP 주소</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>IP 주소를 입력하세요(예: 192.168.1.10).</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0}은(는) 올바른 IP 주소가 아닙니다.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>주 DNS 서버</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>주 DNS 서버를 입력하세요(예: 192.168.1.1).</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0}은(는) 올바른 주 DNS 서버가 아닙니다.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>보조 DNS 서버</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>보조 DNS 서버를 입력하세요(예: 192.168.1.2).</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0}은(는) 올바른 보조 DNS 서버가 아닙니다.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>서브넷 마스크</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>서브넷 마스크를 입력하세요(예: 255.255.255.0).</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0}은(는) 올바른 서브넷 마스크가 아닙니다.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>기본 설정: 본체의 IP 주소</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>IP 주소와 서브넷 마스크를 입력하세요.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>수동</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>사용할 수 없음</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>네트워크 설정을 저장하지 못했습니다: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>설정되지 않음</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>고급 설정</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>네트워크 구성</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>DNS 설정</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>IP 설정</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>네트워크 설정</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>PPPoE 설정</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>네트워크 통계</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Xbox Live 연결 상태 테스트</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>무선</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>설정 지우기</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>PPPoE를 끄고 설정 지우기</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE를 껐습니다.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>추가 설정: 사용자 이름이 필요한 인터넷 연결용 PPPoE</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>암호</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>암호를 입력하세요.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>PPPoE 설정을 저장했습니다.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>서비스 이름</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>서비스 이름을 입력하세요.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>사용자 이름을 입력하세요.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>기본값으로 복원</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>추가 설정: 모든 네트워크 설정 지우기</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>네트워크 설정을 기본값으로 복원했습니다.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>네트워크 설정을 기본값으로 복원하시겠습니까?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>네트워크 설정을 저장했습니다.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>보안 없음</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>지원하지 않음</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>연결의 지연 시간, 패킷 손실, 속도 측정</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0}Mbps</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0}ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>차단</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>다시 테스트</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>테스트 다시 실행</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>테스트 중...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>본체가 인터넷과 Xbox Live에 연결되는지 확인</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>다운로드 속도</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>인터넷</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>대기 시간</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>네트워크</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>패킷 손실</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>신호 강도</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>업로드 속도</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Wi-Fi 속도</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>테스트 중...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>암호를 입력하세요(8~63자 또는 16진수 64자리).</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>WEP 키를 입력하세요(5자 또는 13자, 또는 16진수 10자리 또는 26자리).</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>저장됨: 네트워크 케이블 사용 중</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>본체가 이 유형의 네트워크에 연결할 수 없습니다.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>{0}에 연결했습니다.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>연결하는 중...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>{0}에 연결하는 중...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>{0}에 연결하지 못했습니다. 암호를 확인하고 다시 시도하세요.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>기본 설정: 무선 네트워크</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>연결 해제</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>{0} 삭제</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>{0}을(를) 삭제했습니다.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>올바른 암호가 아닙니다.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>올바른 WEP 키가 아닙니다.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>무선 네트워크가 없음: 다시 검색</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>연결되지 않음</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>{0}에 연결하지 못했습니다: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>{0}을(를) 저장했습니다. 네트워크 케이블이 연결되어 있으면 케이블을 사용합니다. {0}을(를) 사용하려면 케이블을 뽑으세요.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>무선 네트워크 찾기</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>다시 검색</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>무선 네트워크 검색 중...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>이 네트워크는 보안되지 않았습니다. 근처의 누구나 보내는 내용을 볼 수 있습니다. 그래도 연결하시겠습니까?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>이 사진은 표시할 수 없습니다.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>이 사진은 표시할 수 없습니다: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0}/{1}   좌우 다음   A 슬라이드 쇼 시작   B 뒤로</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0}/{1}   좌우 다음   A 슬라이드 쇼 중지   B 뒤로</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>표시할 항목이 없습니다.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>너무 커서 표시할 수 없습니다.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>재생할 수 없습니다.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>재생할 수 없습니다: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>열지 못했습니다: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>대기열의 끝입니다.   X 이전   Y 다음</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>음악</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>비디오</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>재생할 항목이 없습니다.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0}/{1}   X 이전   Y 다음</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>패밀리</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>프로</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>레크레이션</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>언더그라운드</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>이름, 배급사 또는 타이틀 ID를 입력</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A 입력   X 삭제   Y 키보드   오른쪽 결과   B 뒤로</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>"{0}"와(과) 일치하는 항목이 없습니다.</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>결과 {0}개</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>결과 {0}개</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>앱  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>게임  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>Silverdash360 정보</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Silverlight360으로 제작</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>업데이트 확인</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>GitHub에서 새 버전 찾기</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>본체 시간</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>디버그 서버</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>켜져 있지만 실행되지 않음: 로그를 확인하세요</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>꺼짐. 켜면 네트워크의 누구나 조작할 수 있습니다</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>{0}:{1}에서 켜짐, 암호 없음</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>디버그 서버 켜짐: 네트워크의 누구나 암호 없이 Silverdash를 조작할 수 있습니다.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>파일 브라우저</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>본체 드라이브의 모든 파일</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>Silverdash와 함께 FTP 서버 시작</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Silverdash가 실행되는 동안 항상 본체 드라이브를 FTP로 공유</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>FTP 서버를 시작하지 못했습니다: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>FTP 암호</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>FTP 클라이언트가 로그인할 때 쓰는 암호</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>FTP 클라이언트가 로그인할 때 쓰는 암호입니다.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>FTP 서버</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>꺼짐. A를 누르면 본체 드라이브를 공유합니다.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  사용자 {2}  암호 {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>FTP 사용자 이름</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>FTP 클라이언트가 로그인할 때 쓰는 사용자 이름</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>FTP 클라이언트가 로그인할 때 쓰는 사용자 이름입니다.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>키보드를 열지 못했습니다: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>Silverdash360의 표시 언어</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>라이브러리 새로 고침</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>모든 패키지를 다시 읽기</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>읽는 중...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Xbox 대시보드로 돌아가기</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Silverdash 종료</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>실행 타이틀 ID</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>실행 위치</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>검색할 폴더</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>게임과 앱을 찾을 폴더 추가</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>게임 또는 앱 찾기</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>로그인 안 됨</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>{0}(으)로 로그인됨</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>항목 {0}개, {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>항목 {0}개, {1}</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>시스템 설정</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>디스플레이, 오디오, 시계, 시작 등</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>시스템 버전</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>이 본체</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>사용할 수 없음({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, 빌드 {1}(커밋 {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, 빌드 {1}(커밋 {2}, 변경됨)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>시작 화면</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>처음 시작할 때와 같은 기본 설정</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>세부 정보 표시(START로 플레이)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>플레이(START로 세부 정보 표시)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>모든 저장소</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>하드 드라이브</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>아케이드</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>데모</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>홈브루</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>인디 및 XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>설치됨</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>설치 안 됨</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Xbox 1</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Xbox 360 게임</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A 변경   X 한 단계 뒤로   B 완료</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>A 버튼</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>표시</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>정렬 기준</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>저장 위치</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>보기</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>최근 플레이</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>크기</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>저장소 {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>테스트 라이브러리</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>타이틀 {0}개</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>타이틀 {0}개</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>USB 저장 장치 {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>표지</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>여기에는 아무것도 없습니다.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>추가 콘텐츠</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>미디어</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>저장된 게임</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A 타이틀 열기   LB RB 필터   B 뒤로</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 B</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>항목 {0}개, {1}</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>항목 {0}개, {1}</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>이 콘텐츠는 손상되었습니다.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Xbox 대시보드를 시작하지 못했습니다.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>시작하지 못했습니다(오류 {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>{0}을(를) 시작하지 못했습니다.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>이 콘텐츠는 다운로드가 완료되지 않았습니다.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0}은(는) 테스트 라이브러리에 있어 시작할 항목이 없습니다.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>본체 ID</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. All rights reserved.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Xbox 360™ 비디오 게임 및 엔터테인먼트 시스템</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>시스템을 재설정하면 본체의 모든 설정이 기본값으로 되돌아갑니다. 기본값으로 되돌리시겠습니까?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>시스템 재설정</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>본체 일련 번호</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>대시보드: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>본체 설정을 읽을 수 없습니다: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}(다음에 본체를 시작할 때부터).</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>현재 설정</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>디스플레이가 {0}을(를) 지원하지 않습니다.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>바로 적용됩니다.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>다음에 본체를 시작할 때 적용됩니다.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>적용하려면 본체가 다시 시작됩니다.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>적용하려면 Silverdash360이 다시 시작됩니다.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360이 이 설정으로 다시 시작되며, 유지하지 않으면 원래대로 돌아갑니다.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>Xbox 대시보드의 본체 설정과 같은 본체 자체의 설정입니다.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A 변경   B 뒤로</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>아니요</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>{0}을(를) 변경하지 못했습니다: {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>시스템 설정을 재설정하지 못했습니다: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>시스템 설정을 재설정하고 본체를 다시 시작하는 중...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>본체를 다시 시작하는 중...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>Silverdash360을 다시 시작하는 중...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>시스템 설정</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>아니요, 되돌리기</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>되돌리고 Silverdash360을 다시 시작하는 중...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>예, 새 설정 유지</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>{0}을(를) 유지했습니다.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A 선택</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>디스플레이 설정이 변경되었습니다. 새로운 설정을 유지하시겠습니까? {0}초 후에 원래대로 돌아갑니다.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>다른 방법으로 표시하기 위해 Silverdash360을 다시 시작하는 중...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>디스플레이 설정</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>예</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>TV 크기는 {0}입니다.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Xbox 대시보드에 내장</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Xbox 대시보드 테마 {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>{0}용으로 저장한 테마</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>로그인하지 않았을 때용으로 저장한 테마</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>사용자 지정 테마</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>{0} 삭제하는 중...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0}(Xbox 대시보드의 내장 테마를 읽지 못함)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0}(Xbox 대시보드에서)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0}(Xbox 대시보드 테마 {1}이(가) 설치되지 않음)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>현재 테마 편집</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>다른 테마와 내 사진을 섞은 색과 배경 화면</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>사용 중</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A 테마 사용   B 뒤로</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A 테마 사용   X 삭제   B 뒤로</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>{0} 불러오는 중...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>X를 한 번 더 누르면 모든 사용자의 {0}을(를) 삭제합니다.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>이 본체의 모든 사용자용으로 Silverdash에 저장됨</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>첫 Xbox 360 대시보드의 색, 배경 화면 없음</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>블레이드(카본)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>블레이드(기본)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Xbox 대시보드와 같음</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>로그인한 프로필이 대시보드에서 쓰는 테마</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>배경 화면 없음, 기본 색</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>강조</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>배경, 오른쪽 아래</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>배경, 가운데</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>배경, 왼쪽 위</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>패널</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>보조 텍스트</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>선택한 패널</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>테마 편집</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>색을 고르면 바꿀 수 있고, 배경 화면을 고르면 테마나 본체 드라이브의 사진에서 가져올 수 있습니다. 첫 대시보드의 블레이드처럼 허브의 섹션은 Xbox Live, 게임, 미디어, 시스템의 네 가지 배경 화면을 함께 씁니다.</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A 변경   B 저장하지 않고 뒤로</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A 이 색 사용   B 이전 색 유지</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>{0}이(가) 로그인할 때마다 사용</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>아무도 로그인하지 않았을 때 사용</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>다른 이름으로 저장...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>내 테마</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>이 본체의 모든 사용자를 위한 테마 이름입니다.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>이 본체의 모든 사용자용으로 이름을 붙여 Silverdash에 저장</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>테마를 다른 이름으로 저장</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>로그인하지 않았을 때용으로도 저장</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>{0} 및 아무도 로그인하지 않았을 때 사용</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>저장하는 중...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>{0} 저장하는 중...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>홈, 앱, 프로필(Xbox Live 블레이드)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>미디어</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>설정(시스템 블레이드)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>색 및 배경 화면</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>배경 화면 {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>비밀 도전 과제</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>계속 플레이해서 잠금을 해제하세요.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  {1}에 잠금 해제</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>도전 과제 {1}/{0}</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>도전 과제 {1}/{0}</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>도전 과제</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>플레이</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>디스크 {0} 플레이</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>디스크에서 플레이</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>버전 {0} 플레이</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>이름 바꾸기</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>저장된 콘텐츠</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>원래 이름 사용</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>타이틀 {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>최근 플레이 {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A 선택   B 뒤로   LB RB 목록</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>불러오는 중...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>타이틀을 찾을 수 없음</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>라이브러리에 표시되는 이 타이틀의 이름입니다.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>이름 바꾸기</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>이름을 바꾸지 못했습니다: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>손상됨</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>실행 파일  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>일부만 다운로드됨</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>이 본체에서 {0}</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>디스크</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>설치 안 됨</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>도전 과제</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>이 타이틀에는 도전 과제가 없습니다.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>도전 과제를 읽는 중...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>콘텐츠</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>이 타이틀에 저장된 항목이 없습니다.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>읽는 중...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>최신 릴리스는 여기서 설치할 수 없습니다.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>{0}은(는) 건너뜁니다.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>GitHub에 연결하지 못했습니다. 본체가 인터넷에 연결되어 있는지 확인하세요.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>GitHub의 응답을 읽을 수 없습니다.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Silverdash360이 최신 버전입니다({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>다운로드 실패: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>{0} 다운로드하는 중...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>다운로드한 파일을 읽을 수 없습니다: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>대시보드 폴더에 쓸 수 없습니다.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub의 응답: {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>설치하지 못했습니다: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>{0} 설치하는 중...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>{0} 출시</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>다음에 Silverdash를 시작할 때 다시 묻기</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A 선택   B 나중에</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>외 {0}줄</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>외 {0}줄</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>업데이트 없음</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>지금 업데이트</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>다운로드하고 설치한 다음 시작</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>이 버전 건너뛰기</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>{0}에 대해 다시 묻지 않기</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>{0} 시작하는 중...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>다운로드한 파일이 릴리스와 다릅니다: SHA-256이 일치하지 않습니다.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>다운로드한 파일은 {1}바이트가 아니라 {0}바이트입니다.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>현재 버전은 {0}입니다.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>디렉터리가 손상되었습니다.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>Silverdash360.dll이 없습니다.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>zip 파일이 아닙니다.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0}은(는) 대시보드 폴더 밖으로 나가게 됩니다.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>{0}을(를) 읽을 수 없습니다.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Xbox 대시보드에 내장</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>배경 화면</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A 선택   B 뒤로</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>배경 화면 없음</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>배경색만</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>이 테마에는 Silverdash에서 표시할 수 있는 배경 화면이 없습니다.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>배경 화면 {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>본체 드라이브의 사진</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG 또는 PNG, 최대 {0}MB</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>사진이 {0}MB보다 큽니다.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>테마를 읽는 중...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>배경 화면 {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>배경 화면 {0} 가져올 곳</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>제공</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>계속</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Silverdash360으로 이동</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>먼저 몇 가지를 설정합니다. 나중에 설정에서도 바꿀 수 있습니다.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>이 버전에는 새 설정이 있으며 신규로 표시됩니다. 나중에 설정에서도 바꿀 수 있습니다.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A 변경   B 계속</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Silverdash360에 오신 것을 환영합니다</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>설정 {0}/{1:X}을(를) 읽을 수 없습니다.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>시계를 설정하지 못했습니다({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>본체 이름을 정하지 못했습니다({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>설정 {0}/{1:X}을(를) 쓰지 못했습니다({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>스피커를 설정하지 못했습니다({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>비디오 옵션 {0}을(를) 설정하지 못했습니다({1:X8}).</value>
+  </data>
+</root>

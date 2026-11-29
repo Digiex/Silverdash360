@@ -36,8 +36,8 @@
           <TextBlock x:Name="NameText" FontSize="40" Foreground="White" />
           <TextBlock x:Name="InfoText" FontSize="18" Foreground="{StaticResource SubText}" Margin="0,4,0,0" />
           <TextBlock x:Name="StatsText" FontSize="18" Foreground="{StaticResource Accent}" Margin="0,8,0,0" />
-          <TextBlock x:Name="DescriptionText" FontSize="18" Foreground="White" TextWrapping="Wrap"
-                     MaxHeight="96" Margin="0,12,0,0" />
+          <!-- The right stick scrolls it when it's longer than it shows. -->
+          <local:ScrollingText x:Name="DescriptionText" Margin="0,12,0,0" />
         </StackPanel>
         <StackPanel x:Name="Tabs" Grid.Row="1" Orientation="Horizontal" Margin="0,18,0,10" />
         <local:TileGrid x:Name="Details" Grid.Row="2" />

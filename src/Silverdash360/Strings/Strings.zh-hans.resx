@@ -1,0 +1,2976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>正在安装更新...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>出错了：{0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>更新失败：{0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>自动下载游戏和应用程序的更新</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>自动关机</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>一段时间无操作或未游戏时关闭主机</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>已禁用自动关机</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>1 小时后自动关闭</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>6 小时后自动关闭</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>放入光盘、音乐或视频时自动开始</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>后台下载</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>玩游戏时及主机关闭时继续下载</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>后台下载关闭</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>后台下载打开</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>黑阶</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>延伸</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>连接到 Xbox Live 时，时钟会自动设置，无法更改。</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>HDMI 色彩空间</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>通过 HDMI 发送色彩的方式。自动会让显示器和主机自行协商</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>源</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>自定义...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>主机在网络上显示的名称</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>输入此台主机的名字。</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>主机名称：{0}。</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>阿根廷</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>澳大利亚</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>奥地利</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>比利时</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>巴西</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>加拿大</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>智利</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>哥伦比亚</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>捷克共和国</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>丹麦</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>芬兰</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>法国</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>德国</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>希腊</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>香港特别行政区</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>匈牙利</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>印度</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>爱尔兰</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>以色列</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>意大利</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>日本</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>韩国</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>墨西哥</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>荷兰</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>新西兰</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>挪威</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>波兰</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>葡萄牙</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>俄罗斯</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>沙特阿拉伯</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>新加坡</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>斯洛伐克</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>南非</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>西班牙</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>瑞典</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>瑞士</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>台湾</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>土耳其</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>阿拉伯联合酋长国</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>英国</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>美国</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>设置主机的日期和时间</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>时钟已设置。</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>时钟未设置：{0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>时</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>设置日期和时间</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>将时钟设为上方的日期和时间</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>夏令时</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>时钟是否随所在时区的夏令时调整</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>这个时区不使用夏令时。</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>关闭夏令时</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>打开夏令时</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>数字输出</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>通过 HDMI 和光纤音频端口输出的内容</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>支持 WMA Pro 的 Dolby Digital</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>数字立体声</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>显示侦测</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>你的主机需要重启以使用新的显示侦测设置。重启主机后，你可以选择新的数字音频和 HDTV 设置。</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>主机向显示器询问其可显示的内容</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>已禁用显示侦测</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>已启用显示侦测</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>上午 {0} 点</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>下午 {0} 点</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>主机的语言：Xbox 导航页和游戏使用的语言。Silverdash360 自己的语言在设置的“语言”中</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>区域</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>区域设置会影响“家长控制”和无线网络。无线网络配置完成后不推荐更改区域设置，而且更改区域设置不会更改主机的 DVD 区码</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>四月</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>八月</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>十二月</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>二月</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>一月</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>七月</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>六月</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>三月</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>五月</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>十一月</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>十月</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>九月</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>音频</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>更改音频输出设置并将音效静音。</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>自动下载</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>选择是否自动下载更新。</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>自动播放</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>选择放入光盘和媒体时是否自动开始。</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>时钟</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>设置日期、时间、时间格式和时区。</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>主机名称</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>为这台主机命名，即在网络上显示的名称。</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>日期和时间</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>设置显示模式以匹配你的电视。</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>语言和地区</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>选择主机的语言和区域。</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>设置并测试网络连接。</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>遥控</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>选择可控制主机的遥控器。</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>启动和关机</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>选择主机启动的内容、自动关机的时机和后台下载。</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>系统信息</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>查看主机的系统信息。</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>电视尺寸</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>PAL 设置</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>电视可显示 60 Hz 时用 PAL-60，否则用 PAL-50。只在你确认后保留</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>评分音效</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>评分收集背景音效。登录 Xbox Live 后才会生效</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>背景音效关闭</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>背景音效打开</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>参照黑阶</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>黑色有多深：显示器能显示完整范围时选择“扩展”</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>中等</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>双遥控</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>可控制主机的遥控器</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Xbox 360 媒体遥控器</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>主机无法显示 {0}。</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>选择高清输出设置。更改后，系统会询问你是否能看到画面。如果你在 10 秒内没有回应，主机会恢复原来的设置</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>HDTV 设置</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>最佳分辨率</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>屏幕分辨率</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>屏幕格式</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>16:9 电视选择宽屏</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>此分辨率为宽屏。</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>宽屏</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>屏幕保护程序</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>10 分钟无按键操作后让屏幕变暗</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>已禁用屏幕保护程序</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>已启用屏幕保护程序</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>音效</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>主机本身的声音</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>已禁用音效</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>已启用音效</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>启动 Xbox 操作面板</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>主机启动的内容。用 DashLaunch 设置的仪表板会取代 Xbox 操作面板启动</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>启动光盘</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>启动 Windows Media Center</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>时间格式</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>主机和游戏显示时间的方式</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12 小时制时钟</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24 小时制时钟</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>时区</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>主机所在的地方</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D 电视</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>你的主机需要重启以使用新的 3D 电视设置。
+
+是否立即重启？</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>让游戏在你的 3D 电视上显示 3D</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>关闭 3D</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>打开 3D</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>请输入你的显示屏的厘米数。</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>请输入你的显示屏的英寸数。</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>厘米 (cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>电视的尺寸，供需要的游戏使用</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>侦测尺寸</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>向电视询问其尺寸</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>输入电视尺寸</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>屏幕对角线的长度</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>英寸 (in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>请以数字输入尺寸。</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>你的电视没有提供尺寸。</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>单位</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>“输入电视尺寸”使用的单位</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 阿布扎比</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 阿德莱德</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 阿拉斯加</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 阿拉木图</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 亚利桑那</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 雅典</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 大西洋 (美国和加拿大)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 奥克兰</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 亚速尔群岛</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 巴格达</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 下加利福尼亚</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 巴库</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 曼谷</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 北京</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 贝尔格莱德</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 柏林</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 波哥大</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 巴西利亚</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 布里斯班</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 布加勒斯特</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 布宜诺斯艾利斯</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 开罗</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 佛得角群岛</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 加拉加斯</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 卡萨布兰卡</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 中美洲</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 中部 (美国和加拿大)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 奇瓦瓦</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 达尔文</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 达卡</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 东部 (美国和加拿大)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 叶卡捷琳堡</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 斐济群岛</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 格陵兰</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 关岛</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 夏威夷</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 赫尔辛基</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 霍巴特</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 香港特别行政区</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 伊尔库茨克</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 伊斯兰堡</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 耶路撒冷</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 喀布尔</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 加里宁格勒</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 堪察加</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 加德满都</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 基里巴斯</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 克拉斯诺亚尔斯克</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 科威特</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 伦敦</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 马加丹</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 墨西哥城</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 中大西洋</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 莫斯科</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 山地时间 (美国和加拿大)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 内罗毕</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 新德里</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 纽芬兰</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 努库阿洛法</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 鄂木斯克</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 太平洋 (美国和加拿大)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 巴黎、马德里</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 珀斯</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 比勒陀利亚</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 萨马拉</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 萨摩亚</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 圣地亚哥</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 萨拉热窝</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 萨斯喀彻温</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 首尔</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 新加坡</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 所罗门群岛</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 中科雷姆斯克</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 斯里兰卡</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 悉尼</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 台北</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 德黑兰</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 托克劳</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 东京</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 符拉迪沃斯托克</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 中非西部</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 雅库茨克</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 仰光</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Arcade 游戏</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>虚拟形象物品</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>特色游戏</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>演示</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>点播游戏</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>玩家图片</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>预告片</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>游戏视频</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>已安装的游戏</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>游戏更新</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>附加内容</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>电影</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>音乐视频</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>播客</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>档案</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>发行商内容</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>保存的游戏</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>电视剧集</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>内容 {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>第一代 Xbox 下载内容</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>第一代 Xbox 游戏</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>第一代 Xbox 存档</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>XNA 游戏</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>正在检查更新...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>无法读取光盘上的文件。</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>请等待光盘托盘关闭并读取光盘。</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>光驱中没有光盘。</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>这台主机未安装 {0}。</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>正在启动 {0}...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>正在启动光盘...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARCADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>演示</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>光盘</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>自制</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>特色</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>空格</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>光盘</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>游戏光盘</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>第一代 Xbox 光盘</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} 已添加到应用程序。</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} 已添加到游戏。</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>添加文件夹</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash 无法打开 {0}。</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>无法播放此驱动器上的媒体。</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>无法更改收藏库：{0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>列在应用程序中</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>列在游戏中</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>从收藏库移除</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>目前列在应用程序中</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>目前列在游戏中</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>扫描应用程序</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>列出其文件夹中的应用程序</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>扫描游戏</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>列出其文件夹中的游戏</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>停止扫描</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>目前会扫描应用程序</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>目前会扫描游戏</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>此文件夹是空的。</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>将 {0} 添加到收藏库</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>为收藏库扫描 {0}</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>扫描文件夹</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A 打开   B 返回</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A 选择   B 取消</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A 启动   Y 添加到收藏库   B 返回</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A 打开   Y 为收藏库扫描   B 返回</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>正在加载...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>壁纸必须是 JPEG 或 PNG 图片。</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0} 未连接。按 Y 停止扫描。</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0} 是{1}，无法启动。</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>选择一张 JPEG 或 PNG 图片作为壁纸。</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>文件是空的</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>无法使用 {0}：{1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>无法读取此文件夹：{0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>正在读取 {0}...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0} 已从收藏库移除。</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>在驱动器中转到文件夹并按 Y</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>可执行文件</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>第一代 Xbox 可执行文件</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  Title ID {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  扫描应用程序</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  扫描游戏</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>现在会扫描 {0} 中的应用程序。</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>现在会扫描 {0} 中的游戏。</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>{0} 不再扫描。</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>拒绝访问 {0}。</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} 已存在。</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>无法列出 {0}：0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} 不存在。</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>驱动器已满。</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}：错误 {1:X8}。</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>{0} 所在的文件夹不存在。</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} 是文件夹。</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>无法在驱动器之间移动。</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>没有驱动器 {0}。</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} 不是文件夹。</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} 不是空的。</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>读取失败：{0:X8}。</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} 为只读。</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>写入失败：{0:X8}。</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>yyyy/MM/dd</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>yyyy/MM/dd HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP 已停止接受连接：{0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>FTP 客户端已连接</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>FTP 客户端已断开连接</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>FTP 服务器正在端口 {0} 上监听</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP 已接收 {0} ({1} 字节)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP 已发送 {0} ({1} 字节)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>FTP 会话已结束：{0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>FTP 服务器已停止</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>正在关闭光盘托盘</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>继续游玩</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A 游玩   START 详细信息   X 搜索   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>关闭光驱</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>弹出光驱</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>正在查找内容...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>尚未游玩任何内容。你的游戏和应用程序在后面的版块中。</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>正在打开光盘托盘</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} 个应用程序</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} 个应用程序</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} 款游戏</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} 款游戏</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB 版块</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>未登录</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>正在读取主机的内容...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A 选择</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>我</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>媒体</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}，与主机相同</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A 使用语言   B 返回</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>中文 (简体)</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>已选择</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>正在以所选语言重新启动 Silverdash360...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>与主机相同</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>已保存。请重新启动 Silverdash360 以使用所选语言。</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} 个应用程序</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} 个应用程序</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} 款游戏</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} 款游戏</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  上次游玩 {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X 搜索   Y {1}   BACK 选项</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A 详细信息   START 游玩</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A 游玩   START 详细信息</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>封面</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A 只显示字母</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A 显示{0}</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>正在查找内容...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>这台主机上找不到应用程序。</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>这台主机上找不到游戏。</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>这里没有符合筛选条件的项目。按 BACK 更改。</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>内置于主机</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>正在查找内容...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>正在查找内容... 已找到 {0} 个</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>正在查找游戏和应用程序...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>正在查找 {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>正在附加内容中查找应用程序...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>正在 Apps 和 Games 文件夹中查找...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>正在自制内容包中查找...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>正在打开已保存的收藏库...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>正在读取第 {0} 个内容包，共 {1} 个...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>正在读取档案...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>正在保存收藏库...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>项目 {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} 项成就</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} 项成就</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  上次游玩 {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A 详细信息   X 好友   Y 登录</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>尚未游玩任何游戏。</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>未登录</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>离线档案</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>按 Y 登录档案。</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1}/{0} 项成就</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1}/{0} 项成就</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>已玩 {0} 款游戏</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>已玩 {0} 款游戏</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Xbox 360 游戏</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Xbox 游戏</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>DVD 电影</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} 个来自 Xbox Live 的视频</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} 个来自 Xbox Live 的视频</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>音乐、视频和图片</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>播放光盘</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>查找媒体服务器</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>找到 {0} 个</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>找到 {0} 个</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>网络上找不到任何服务器</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>正在查找媒体服务器...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player、Plex、Kodi 和其他 DLNA 服务器</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360 无法播放{0}格式的文件。</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>无法读取此文件夹：{0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>这里没有音乐、视频或图片。</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>这里没有音乐。</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>这里没有图片。</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>这里没有视频。</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A 打开   LB RB 筛选   B 返回</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>正在加载...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>媒体</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>此驱动器或媒体服务器已不存在。</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}格式，Xbox 360 无法播放</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>主机未启动光盘。</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>媒体服务器，{0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0} 拒绝列出文件夹 ({1})。</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>来自 Xbox Live 的电影、电视节目和视频</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0} 已不在主机上。</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>下载的视频</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>无法打开视频的内容包：{0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>{0} 中没有主机可播放的视频。</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>光盘</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>硬盘</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>记忆卡</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>USB 存储设备 {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} 返回了 {1}。</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>服务器已关闭连接。</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>服务器提前关闭了连接。</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>服务器没有响应。</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>不是 HTTP 响应：{0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} 不是媒体服务器。</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>这种</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>其他设置：主机名和备用 MAC 地址</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>主机名</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>输入一个主机名。</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>备用 MAC 地址</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>输入备用 MAC 地址：12 位十六进制数字。</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 位十六进制数字；留空表示不使用</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} 不是有效的 MAC 地址。</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>选择“手动”才能设置此项。</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>设置网络连接</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>有线</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>无线</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>无线：{0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>基本设置：DNS 服务器</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>输入主 DNS 服务器。</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>保存这些设置</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>网关</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>输入网关，例如 192.168.1.1。</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} 不是有效的网关。</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>IP 地址</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>输入 IP 地址，例如 192.168.1.10。</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} 不是有效的 IP 地址。</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>主 DNS 服务器</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>输入主 DNS 服务器，例如 192.168.1.1。</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} 不是有效的主 DNS 服务器。</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>辅助 DNS 服务器</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>输入辅助 DNS 服务器，例如 192.168.1.2。</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} 不是有效的辅助 DNS 服务器。</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>子网掩码</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>输入子网掩码，例如 255.255.255.0。</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} 不是有效的子网掩码。</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>基本设置：主机的 IP 地址</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>输入 IP 地址和子网掩码。</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>手动</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>未保存网络设置：{0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>高级设置</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>配置网络</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>DNS 设置</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>IP 设置</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>网络设置</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>PPPoE 设置</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>网络统计</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>测试 Xbox Live 连接</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>无线</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>清除设置</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>关闭 PPPoE 并清除其设置</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE 已关闭。</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>其他设置：PPPoE，用于需要用户名的 Internet 连接</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>输入密码。</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>已保存 PPPoE 设置。</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>服务名称</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>输入服务名称。</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>输入用户名。</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>还原为出厂时的默认设置</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>其他设置：清除所有网络设置</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>网络设置已还原为出厂时的默认设置。</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>是否确定要将网络设置还原为出厂时的默认设置？</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>已保存网络设置。</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>无安全保护</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>不受支持</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>测量连接的延迟、丢包率和速度</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Mbps</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>已阻止</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>再次测试</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>再运行一次测试</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>正在测试...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>检查主机是否能连接 Internet 和 Xbox Live</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>下载速度</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>数据包丢失</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>信号强度</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>上传速度</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Wi-Fi 速度</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>正在测试...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>输入密码：8 到 63 个字符，或 64 位十六进制数字。</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>输入 WEP 密钥：5 或 13 个字符，或 10 或 26 位十六进制数字。</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>已保存：正在使用网线</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>主机无法加入这类网络。</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>已连接到 {0}。</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>正在连接...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>正在连接到 {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>主机无法连接到 {0}。请检查密码后重试。</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>基本设置：无线网络</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>忘记 {0}</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>主机已忘记 {0}。</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>密码无效。</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>WEP 密钥无效。</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>找不到无线网络：重新扫描</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>主机未加入 {0}：{1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>已保存 {0}。插着网线时主机会使用网线；拔下网线才能使用 {0}。</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>查找无线网络</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>正在扫描...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>此网络未加密。附近的任何人都能看到你通过它发送的内容。仍要连接吗？</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>无法显示此图片。   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>无法显示此图片：{0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0}/{1}   左 右 下一张   A 开始幻灯片放映   B 返回</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0}/{1}   左 右 下一张   A 停止幻灯片放映   B 返回</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>没有可显示的内容。</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>图片太大，无法显示。   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>无法播放。</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>无法播放：{0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>无法打开：{0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>队列结束。   X 上一个   Y 下一个</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>没有可播放的内容。</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0}/{1}   X 上一个   Y 下一个</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>家庭区</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>高手区</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>娱乐区</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>地下区</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>输入名称、发行商或 Title ID</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A 输入   X 删除   Y 键盘   右 结果   B 返回</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>没有符合“{0}”的项目。</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} 个结果</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} 个结果</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>应用程序  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>游戏  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>关于 Silverdash360</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>使用 Silverlight360 构建</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>在 GitHub 上查找新版本</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>主机时间</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>调试服务器</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>已开启，但未运行：请查看日志</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>关闭。开启后，网络上的任何人都能控制它</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>开启于 {0}:{1}，无密码</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>调试服务器已开启：网络上的任何人都能控制 Silverdash，不需要密码。</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>文件浏览器</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>主机驱动器上的所有文件</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>随 Silverdash 启动 FTP 服务器</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Silverdash 运行时通过 FTP 共享主机的驱动器</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>FTP 服务器未启动：{0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>FTP 密码</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>FTP 客户端登录使用的密码</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>FTP 客户端登录使用的密码。</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>FTP 服务器</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>关闭。按 A 共享主机的驱动器。</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  用户 {2}  密码 {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>FTP 用户名</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>FTP 客户端登录使用的用户名</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>FTP 客户端登录使用的用户名。</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>键盘未打开：{0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>Silverdash360 使用的语言</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>刷新收藏库</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>重新读取所有内容包</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>正在读取...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>返回 Xbox 操作面板</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>退出 Silverdash</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>运行身份 Title ID</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>运行位置</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>扫描文件夹</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>查找游戏和应用程序的其他文件夹</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>查找游戏或应用程序</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>未登录</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>已登录为 {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>存储</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{0} 个项目，共 {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{0} 个项目，共 {1}</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>系统设置</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>显示、音频、时钟、启动等</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>系统版本</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>这台主机</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>不可用 ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}，构建 {1} (提交 {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}，构建 {1} (提交 {2}，含更改)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>欢迎界面</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>基本设置，与首次启动时相同</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>显示详细信息 (START 游玩)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>游玩 (START 显示详细信息)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>所有存储设备</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>硬盘</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Arcade</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>演示</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>自制</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>特色游戏和 XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>第一代 Xbox</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Xbox 360 游戏</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A 更改   X 上一步   B 完成</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>A 按钮</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>排序根据</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>存储位置</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>视图</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>上次游玩</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>存储设备 {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>测试收藏库</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} 个项目</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>{0} 个项目</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>USB 存储设备 {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>封面</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>这里没有任何内容。</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>附加内容</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>媒体</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>存档</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>存储</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A 打开项目   LB RB 筛选   B 返回</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 B</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{0} 个项目，共 {1}</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{0} 个项目，共 {1}</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>此内容已损坏。</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>无法启动 Xbox 操作面板。</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>无法启动 (错误 {0})。</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>无法启动 {0}。</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>此内容尚未完整下载。</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} 属于测试收藏库：没有可启动的内容。</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>主机 ID</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. 保留所有权利。</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Xbox 360™ 视频游戏及娱乐系统</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>重置系统设置会将所有主机设置更改为出厂时的默认设置。是否重置为出厂时的默认设置？</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>重置系统设置</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>主机序列号</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>操作面板：{0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>无法读取主机的设置：{0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}：{1}。</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}：{1}，下次主机启动时生效。</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}。{1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>你的显示器不支持 {0}。</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>立即生效。</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>下次主机启动时生效。</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>主机会重新启动以应用设置。</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>Silverdash360 会重新启动以应用设置。</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360 会以此设置重新启动，除非你保留，否则会恢复原设置。</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>主机本身的设置，与 Xbox 操作面板的主机设置相同。</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A 更改   B 返回</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>未更改 {0}：{1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>未重置系统设置：{0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>正在重置系统设置并重新启动主机...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>正在重新启动主机...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>正在重新启动 Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>系统设置</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>否，返回</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>正在恢复并重新启动 Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>是，保留新设置</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>已保留 {0}。</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A 选择</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>你的显示设置已变更。你要保留新设置吗？将在 {0} 秒后恢复。</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>正在尝试另一种显示方式，重新启动 Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>显示设置</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>你的电视是 {0}。</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>内置于 Xbox 操作面板</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Xbox 操作面板主题 {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>你为 {0} 保存的主题</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>未登录时使用的已保存主题</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>自定义主题</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>正在删除 {0}...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (无法读取 Xbox 操作面板的内置主题)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (来自 Xbox 操作面板)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (未安装 Xbox 操作面板的主题 {1})</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>编辑当前主题</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>色彩和壁纸，可混搭其他主题和你的图片</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A 使用主题   B 返回</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A 使用主题   X 删除   B 返回</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>正在加载 {0}...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>再按一次 X 即可为所有人删除 {0}。</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>已保存在 Silverdash 中，供这台主机上的所有人使用</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>第一代 Xbox 360 操作面板的色彩，无壁纸</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbon)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (默认)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>与 Xbox 操作面板相同</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>已登录的档案在操作面板中使用的主题</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>无壁纸，常规色彩</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>背景，右下</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>背景，中间</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>背景，左上</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>面板</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>次要文字</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>选中的面板</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>编辑主题</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>选择色彩即可更改，或选择壁纸以从主题或主机驱动器上的图片中选取。如同第一代操作面板的刀锋界面，主界面的版块共用四张壁纸：Xbox Live、游戏、媒体和系统。</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A 更改   B 返回但不保存</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A 使用色彩   B 保留原色彩</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>{0} 登录时使用</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>没有人登录时使用</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>另存为...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>我的主题</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>主题的名称，供这台主机上的所有人使用。</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>以名称保存在 Silverdash 中，供这台主机上的所有人使用</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>主题另存为</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>也保存为未登录时使用</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>{0} 和没有人登录时都使用</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>正在保存...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>正在保存 {0}...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>主页、应用程序和我 (Xbox Live 刀锋)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>媒体</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>设置 (系统刀锋)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>你的色彩和壁纸</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>壁纸 {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>秘密成就</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>继续游玩以解锁。</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  解锁于 {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1}/{0} 项成就</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1}/{0} 项成就</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>成就</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>游玩</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>游玩光盘 {0}</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>从光盘游玩</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>游玩版本 {0}</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>存储的内容</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>使用原来的名称</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>Title ID {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>上次游玩 {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A 选择   B 返回   LB RB 列表</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>正在加载...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>找不到项目</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>收藏库中显示的此项目名称。</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>无法重命名：{0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>已损坏</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>可执行文件  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>部分下载</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>在这台主机上占用 {0}</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>光盘</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>成就</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>此项目没有成就。</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>正在读取成就...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>此项目没有存储任何内容。</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>正在读取...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>无法从这里安装最新版本。</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>已跳过 {0}。</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>无法连接到 GitHub。请确认主机已连接 Internet。</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>无法读取 GitHub 的响应。</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Silverdash360 已是最新版本 ({0})。</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>下载失败：{0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>正在下载 {0}...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>无法读取下载的文件：{0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>无法写入仪表板的文件夹。</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub 返回了 {0}。</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>无法安装：{0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>正在安装 {0}...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>{0} 已发布</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>下次 Silverdash 启动时再询问</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A 选择   B 稍后</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>还有 {0} 行</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>还有 {0} 行</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>没有更新</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>下载、安装并启动</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>跳过此版本</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>不再询问 {0}</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>正在启动 {0}...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>下载的文件不是该版本的文件：SHA-256 不符。</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>下载的文件为 {0} 字节，而不是 {1}。</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>你当前的版本是 {0}。</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>其目录已损坏。</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>其中没有 Silverdash360.dll。</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>这不是 zip 文件。</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} 会被放到仪表板的文件夹之外。</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>无法从中读取 {0}。</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>内置于 Xbox 操作面板</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>壁纸</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A 选择   B 返回</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>无壁纸</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>只使用背景色彩</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>此主题没有 Silverdash 可显示的壁纸。</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>壁纸 {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>主机驱动器上的图片</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG 或 PNG，最大 {0} MB</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>图片大于 {0} MB。</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>正在读取主题...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>壁纸 {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>壁纸 {0} 来源</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>出品：</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>前往 Silverdash360</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>先做几项设置。之后也可以在“设置”中更改。</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>此版本有新的设置，标为“新”。之后也可以在“设置”中更改。</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A 更改   B 继续</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>欢迎使用 Silverdash360</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>无法读取设置 {0}/{1:X}。</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>时钟未设置 ({0:X8})。</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>主机未命名 ({0:X8})。</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>设置 {0}/{1:X} 未写入 ({2:X8})。</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>扬声器未设置 ({0:X8})。</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>视频选项 {0} 未设置 ({1:X8})。</value>
+  </data>
+</root>

@@ -1,0 +1,3066 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>Установка обновления...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>Что-то пошло не так: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>Загружать обновления игр и приложений автоматически</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>Автоматическое выключение</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>Выключать консоль, если какое-то время ничего не нажимается и не воспроизводится</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>Авт. выключение выключено</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>Автоматическое отключение через 1 час</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>Автоматическое отключение через 6 часов</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>Запускать диск, музыку или видео, когда они вставлены</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>Фоновые загрузки</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>Загрузка продолжается во время игры и когда консоль выключена</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>Фоновые загрузки отключены</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>Фоновые загрузки включены</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>Уровень черного</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>Расширенный</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>При подключении к Xbox Live часы устанавливаются автоматически, и их нельзя изменить.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>Цветовое пространство HDMI</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>Авто</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>Как цвета передаются по HDMI. Авто: экран и консоль договариваются сами</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>Другое...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>Имя консоли, как оно видно в сети</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>Укажите имя для этой консоли.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>Имя консоли: {0}.</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>Аргентина</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>Австралия</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>Австрия</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>Бельгия</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>Бразилия</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>Канада</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>Чили</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>Колумбия</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>Чехия</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>Дания</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>Финляндия</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>Франция</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>Германия</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>Греция</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>Гонконг</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>Венгрия</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>Индия</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>Ирландия</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>Израиль</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>Италия</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>Япония</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>Корея</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>Мексика</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>Нидерланды</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>Новая Зеландия</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>Норвегия</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>Другая</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>Польша</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>Португалия</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>Россия</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Саудовская Аравия</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>Сингапур</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>Словакия</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>ЮАР</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>Испания</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>Швеция</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>Швейцария</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>Тайвань</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>Турция</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>ОАЭ</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>Великобритания</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>США</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>День</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>Установить дату и время консоли</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>Часы установлены.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>Часы не установлены: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>Минута</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>Месяц</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>Установить дату и время</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>Установить часы на указанные выше дату и время</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>Год</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>Переход на летнее время</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>Переходят ли часы на летнее время в вашем часовом поясе</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>В этом часовом поясе нет летнего времени.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>Летнее время выкл.</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>Летнее время вкл.</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>Цифровой выход</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>Что выводится через HDMI и оптический аудиовыход</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>Dolby Digital с WMA Pro</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>Цифровое стерео</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>Функция обнаружения экрана</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>Перезапустите консоль, чтобы использовать новые параметры для функции обнаружения экрана. После перезапуска консоли можно установить новые параметры цифрового аудио и HDTV.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>Консоль спрашивает экран, что он может показать</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>Обнаружение экрана откл.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>Обнаружение экрана вкл.</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>{0} AM</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>{0} PM</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>Язык консоли: для Xbox Guide и игр. Язык Silverdash360 задается в настройках, в пункте «Язык»</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>Регион</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>Регион влияет на родительский контроль и беспроводную сеть. Не рекомендуется менять его после настройки беспроводной сети; регион DVD консоли он не меняет</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>Апрель</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>Август</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>Декабрь</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>Февраль</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>Январь</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>Июль</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>Июнь</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>Март</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>Май</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>Ноябрь</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>Октябрь</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>Сентябрь</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>Аудио</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>Параметры аудиовыхода и отключение звуковых эффектов.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>Автозагрузки</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>Загружать ли обновления автоматически.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>Автовоспроизведение</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>Запускать ли диски и мультимедиа, когда они вставлены.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>Часы</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>Дата, время, формат времени и часовой пояс.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>Имя консоли</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>Имя этой консоли, как оно видно в сети.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>Дата и время</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>Настройте изображение под ваш телевизор.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>Язык и регион</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>Выберите язык и регион консоли.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>Настройка и проверка сетевого подключения.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Дистанционное управление</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Какие пульты управляют консолью.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>Начало и завершение работы</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>Что запускает консоль, когда она выключается сама, и фоновые загрузки.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>Сведения о системе</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>Просмотр сведений о системе консоли.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Размер ТВ</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>Параметры PAL</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>PAL-60 для телевизора с 60 Гц, иначе PAL-50. Сохраняется только после подтверждения</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>Звук при сборе рейтингов</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>Фоновый звук для сбора телерейтингов. Действует после входа в Xbox Live</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>Фоновый звук отключен</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>Фоновый звук включен</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>Контрольные уровни</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>Насколько темный черный: «Расширенный» для экрана с полным диапазоном</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>Расширенный</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>Стандартный</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Оба канала ДУ</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Какие пульты управляют консолью</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Пульт ДУ Xbox 360</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>Консоль не может вывести {0}.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>Выберите параметр вывода высокой четкости. После изменения будет задан вопрос, видно ли изображение. Если не ответить в течение 10 секунд, консоль вернется к прежнему параметру</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>Настройки HDTV</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>Оптимальное разрешение</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>Разрешение экрана</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>Формат экрана</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>Широкоэкранный для телевизора 16:9</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>Нормальный</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>Это разрешение широкоэкранное.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>Широкоэкран.</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>Заставка</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>Затемнять экран через 10 минут без нажатий</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>Заставка выключена</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>Заставка включена</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>Звуковые эффекты</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>Собственные звуки консоли</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>Звуковые эффекты выключены</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>Звуковые эффекты включены</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>Начало работы</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Запустить панель Xbox</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>Что запускает консоль. Оболочка, настроенная в DashLaunch, запускается вместо панели управления Xbox</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>Запустить диск</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Запуск Windows Media Center</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>Формат времени</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>Как консоль и игры показывают время</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12-часовой</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24-часовой</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>Часовой пояс</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>Где находится консоль</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D-ТВ</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>Консоль нужно перезапустить, чтобы использовать новые настройки 3D-ТВ.
+
+Перезапустить?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>Разрешить играм показывать 3D на 3D-ТВ</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>Режим 3D отключен</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>Режим 3D включен</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>Введите размер экрана в сантиметрах.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>Введите размер экрана в дюймах.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>Сантиметры (см)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>Размер телевизора, для игр, которые его используют</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>Определить размер</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>Узнать размер у телевизора</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Введите размер ТВ</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>Расстояние от одного угла экрана до противоположного</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>Дюймы (in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>Введите размер числом.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>Телевизор не сообщает свой размер.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>Не задан</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>Единицы</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>В чем вводится размер</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} см)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 Абу-Даби</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 Аделаида</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 Аляска</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 Алматы</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 Аризона</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 Афины</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 Атлантическое время (США и Канада)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 Окленд</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 Азорские о-ва</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 Багдад</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 Нижняя Калифорния</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 Баку</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 Бангкок</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 Пекин</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 Белград</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 Берлин</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 Богота</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 Бразилия</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 Брисбен</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 Бухарест</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 Буэнос-Айрес</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 Каир</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 О-ва Зеленого Мыса</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 Каракас</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 Касабланка</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 Центральная Америка</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 Центральное время (США и Канада)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 Чихуахуа</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 Дарвин</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 Дакка</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 Восточное время (США и Канада)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 Екатеринбург</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 Фиджи</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 Гренландия</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 Гуам</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 Гавайи</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 Хельсинки</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 Хобарт</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 Гонконг</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 Иркутск</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 Исламабад</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 Иерусалим</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 Кабул</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 Калининград</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 Камчатка</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 Катманду</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 Кирибати</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 Красноярск</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 Кувейт</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 Лондон</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 Магадан</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 Мехико</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 Средняя Атлантика</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 Москва</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 Горное время (США и Канада)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 Найроби</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 Нью-Дели</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 Ньюфаундленд</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 Нукуалофа</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 Омск</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 Тихоокеанское время (США и Канада)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 Париж, Мадрид</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 Перт</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 Претория</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 Самара</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 Самоа</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 Сантьяго</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 Сараево</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 Саскачеван</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 Сеул</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 Сингапур</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 Соломоновы о-ва</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 Среднеколымск</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 Шри-Ланка</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 Сидней</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 Тайбэй</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 Тегеран</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 Токелау</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 Токио</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 Владивосток</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 Западная Центральная Африка</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 Якутск</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 Янгон</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Аркадная игра</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>Элемент аватара</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>Независимая игра</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>Демоверсия</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>Игры по запросу</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>Картинка игрока</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>Игра</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>Трейлер</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Игровое видео</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>Установленная игра</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>Обновление игры</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>Лицензия</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>Дополнение</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>Фильм</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Видеоклип</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>Подкаст</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>Материалы издателя</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>Сохраненная игра</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>Телевизионный эпизод</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>Содержимое {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Загрузка для оригинальной Xbox</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Оригинальная игра Xbox</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Сохранение оригинальной Xbox</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>Игра XNA</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>Проверка обновлений...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>Не удается прочитать файлы диска.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>Подождите, пока лоток закроется и диск будет прочитан.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>В дисководе нет диска.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>Не установлено на этой консоли: {0}.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>Запуск: {0}...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>Запуск диска...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>ПРИЛОЖЕНИЕ</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARCADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>ДЕМО</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>ДИСК</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>HOMEBREW</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>ИНДИ</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>очистить</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>удал.</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>пробел</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>новое</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>Не установлено</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>Игровой диск</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Диск оригинальной Xbox</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>Добавлено в приложения: {0}.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>Добавлено в игры: {0}.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Добавить папку</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash не может открыть {0}.</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>Мультимедиа на этом диске нельзя воспроизвести.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>Не удалось изменить библиотеку: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>Приложения</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>Показывать среди приложений</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>Игры</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>Показывать среди игр</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>Убрать из библиотеки</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>Сейчас среди приложений</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>Сейчас среди игр</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>Искать приложения</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>Показывать приложения из ее папок</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>Искать игры</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>Показывать игры из ее папок</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>Не сканировать</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>Сейчас сканируется на приложения</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>Сейчас сканируется на игры</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>Эта папка пуста.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>файлы</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>Добавить {0} в библиотеку</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>Диски</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>Сканировать {0} для библиотеки</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>Сканируемые папки</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A открыть   B назад</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A выбрать   B отмена</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A запустить   Y в библиотеку   B назад</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A открыть   Y сканировать   B назад</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>Обои — это изображение JPEG или PNG.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>Не подключено: {0}. Y отключает сканирование.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0}: тип «{1}», не запускает игру.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>Выберите изображение JPEG или PNG для обоев.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>файл пуст</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>Не удалось использовать {0}: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>Не удалось прочитать эту папку: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>Чтение {0}...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>Убрано из библиотеки: {0}.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Перейдите к папке на диске и нажмите Y</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>Исполняемый файл</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Исполняемый файл оригинальной Xbox</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  ID {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  сканируется на приложения</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  сканируется на игры</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>Сканируется на приложения: {0}.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>Сканируется на игры: {0}.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>Больше не сканируется: {0}.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>Доступ к {0} запрещен.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} уже существует.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>Не удается получить список {0}: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} не существует.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>Диск заполнен.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: ошибка {1:X8}.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>Папка для {0} не существует.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} — это папка.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>Нельзя перемещать между дисками.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>Нет диска {0}.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} — не папка.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} не пуст.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>Ошибка чтения: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} доступен только для чтения.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>Ошибка записи: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>dd.MM.yyyy</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>dd.MM.yyyy HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP перестал принимать подключения: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>FTP-клиент подключен</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>FTP-клиент отключен</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>FTP-сервер слушает порт {0}</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP: получено {0} ({1} байт)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP: отправлено {0} ({1} байт)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>Сеанс FTP завершен: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>FTP-сервер остановлен</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>приложения</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>Закрытие лотка</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>продолжить</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A играть   START сведения   X поиск   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>закрыть лоток</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>открыть лоток</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>Поиск содержимого...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>Вы еще ни во что не играли. Игры и приложения — в следующих разделах.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>Открытие лотка</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} приложение</value>
+  </data>
+  <data name="Home.Summary.Apps.Few" xml:space="preserve">
+    <value>{0} приложения</value>
+  </data>
+  <data name="Home.Summary.Apps.Many" xml:space="preserve">
+    <value>{0} приложений</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} приложений</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} игра</value>
+  </data>
+  <data name="Home.Summary.Games.Few" xml:space="preserve">
+    <value>{0} игры</value>
+  </data>
+  <data name="Home.Summary.Games.Many" xml:space="preserve">
+    <value>{0} игр</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} игр</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB разделы</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>Вход не выполнен</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>Чтение содержимого консоли...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>приложения</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>игры</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>домашняя</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A выбрать</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>профиль</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>мультимедиа</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>настройки</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}, как на консоли</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>язык</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A выбрать язык   B назад</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>русский</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>Выбран</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>Перезапуск Silverdash360 на выбранном языке...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>Как на консоли</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>Сохранено. Перезапустите Silverdash360, чтобы увидеть выбранный язык.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} приложение</value>
+  </data>
+  <data name="Library.Apps.Few" xml:space="preserve">
+    <value>{0} приложения</value>
+  </data>
+  <data name="Library.Apps.Many" xml:space="preserve">
+    <value>{0} приложений</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} приложений</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} игра</value>
+  </data>
+  <data name="Library.Games.Few" xml:space="preserve">
+    <value>{0} игры</value>
+  </data>
+  <data name="Library.Games.Many" xml:space="preserve">
+    <value>{0} игр</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} игр</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  последняя игра {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X поиск   Y {1}   BACK параметры</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A сведения   START играть</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A играть   START сведения</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>обложки</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A только буквы</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>список</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A показать: {0}</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>Поиск содержимого...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>На этой консоли не найдено приложений.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>На этой консоли не найдено игр.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>Ничего не подходит под фильтр. BACK меняет его.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>Встроено в консоль</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>Поиск содержимого...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>Поиск содержимого... найдено: {0}</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>Поиск игр и приложений...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>Поиск: {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>Поиск приложений в дополнениях...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Поиск в папках Apps и Games...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>Поиск в пакетах homebrew...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>Открытие сохраненной библиотеки...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>Чтение пакета {0} из {1}...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>Чтение профиля...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>Сохранение библиотеки...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>Игра {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} достижение</value>
+  </data>
+  <data name="Me.AchievementsEarned.Few" xml:space="preserve">
+    <value>{0} достижения</value>
+  </data>
+  <data name="Me.AchievementsEarned.Many" xml:space="preserve">
+    <value>{0} достижений</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} достижений</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  последняя игра {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A сведения   X друзья   Y войти</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>Вы еще ни во что не играли.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>Вход не выполнен</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>Автономный профиль</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Нажмите Y, чтобы войти в профиль.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} из {0} достижения</value>
+  </data>
+  <data name="Me.TitleAchievements.Few" xml:space="preserve">
+    <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Me.TitleAchievements.Many" xml:space="preserve">
+    <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>Сыграно игр: {0}</value>
+  </data>
+  <data name="Me.TitlesPlayed.Few" xml:space="preserve">
+    <value>Сыграно игр: {0}</value>
+  </data>
+  <data name="Me.TitlesPlayed.Many" xml:space="preserve">
+    <value>Сыграно игр: {0}</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>Сыграно игр: {0}</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Игра Xbox 360</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Игра Xbox</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>Фильм DVD</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} видео из Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Few" xml:space="preserve">
+    <value>{0} видео из Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Many" xml:space="preserve">
+    <value>{0} видео из Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} видео из Xbox Live</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Музыка, видео и картинки</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>Воспроизвести диск</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>Искать медиасерверы</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Media.Search.Found.Few" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Media.Search.Found.Many" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>В сети не найдено</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>Поиск медиасерверов...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Проигрыватель Windows Media, Plex, Kodi и другие серверы DLNA</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360 не воспроизводит файлы: {0}.</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>Не удалось прочитать эту папку: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>Здесь нет музыки, видео и картинок.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>Здесь нет музыки.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>Здесь нет картинок.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>Здесь нет видео.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>все</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>музыка</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>картинки</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>видео</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A открыть   LB RB фильтр   B назад</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>мультимедиа</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>Этого диска или медиасервера больше нет.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}, Xbox 360 это не воспроизводит</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>Консоль не запустила диск.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>Медиасервер, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0}: отказ в выводе папки ({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Фильмы, ТВ и видео из Xbox Live</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>Этого больше нет на консоли: {0}.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Загруженные видео</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>Пакет видео не открылся: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>Нет видео, которое консоль воспроизводит, в: {0}.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>Жесткий диск</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>Карта памяти</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>Запоминающее устройство USB {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} ответил {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>Сервер закрыл подключение.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>Сервер закрыл подключение раньше времени.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>Сервер не ответил.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>Это не ответ HTTP: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>Музыка</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Видео</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} — не медиасервер.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>этот формат</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>Дополнительные настройки: имя узла и дополнительный MAC-адрес</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>Имя узла</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>Введите имя узла.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>Дополнительный MAC-адрес</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>Введите дополнительный MAC-адрес: 12 шестнадцатеричных цифр.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 шестнадцатеричных цифр; пусто, если не нужен</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} — недопустимый MAC-адрес.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>Чтобы задать это, выберите «Вручную».</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>Настройка сетевого подключения</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>Проводное</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>Беспроводное подключение</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>Беспроводное подключение: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>Основные настройки: DNS-серверы</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>Введите основной DNS-сервер.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>Сохранить эти параметры</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>Шлюз</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>Введите шлюз, например 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} — недопустимый шлюз.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>IP-адрес</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>Введите IP-адрес, например 192.168.1.10.</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} — недопустимый IP-адрес.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>Основной DNS-сервер</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>Введите основной DNS-сервер, например 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} — недопустимый основной DNS-сервер.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>Дополнительный DNS-сервер</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>Введите дополнительный DNS-сервер, например 192.168.1.2.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} — недопустимый дополнительный DNS-сервер.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>Маска подсети</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>Введите маску подсети, например 255.255.255.0.</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} — недопустимая маска подсети.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>Основные настройки: IP-адрес консоли</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>Введите IP-адрес и маску подсети.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>Вручную</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>Параметры сети не сохранены: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>Не задано</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>Дополнительные параметры</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>Настроить сеть</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>Параметры DNS</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>Параметры IP</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>Параметры сети</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>Параметры PPPoE</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>Сетевая статистика</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Проверить подкл. к Xbox Live</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>Беспроводная сеть</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>Сброс параметров</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>Отключить PPPoE и очистить его параметры</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE отключен.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>Дополнительные настройки: PPPoE, для подключения к Интернету с именем пользователя</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>Введите пароль.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>Параметры PPPoE сохранены.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>Название службы</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>Введите название службы.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>Имя пользователя</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>Введите имя пользователя.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>Восстановить параметры по умолчанию</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>Дополнительные настройки: забыть все параметры сети</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>Восстановлены заводские параметры сети.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>Восстановить заводские параметры сети?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>Параметры сети сохранены.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>Незащищенная</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>Не поддерживается</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>Измерить задержку, потерю пакетов и скорость подключения</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Мбит/с</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} мс</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>Заблокировано</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>Проверить снова</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>Запустить проверку снова</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>Проверка...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>Подключено</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>Проверить, выходит ли консоль в Интернет и Xbox Live</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>Сбой</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>Скорость загрузки</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Интернет</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>Задержка</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>Потеря пакетов</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>Уровень сигнала</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>Скорость отправки</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Скорость Wi-Fi</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>Проверка...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>Введите пароль: от 8 до 63 символов или 64 шестнадцатеричные цифры.</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>Введите ключ WEP: 5 или 13 символов либо 10 или 26 шестнадцатеричных цифр.</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>Сохранено: используется сетевой кабель</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>Консоль не может подключиться к сети такого типа.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>Подключено</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>Подключено к сети {0}.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>Подключение...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>Подключение к сети {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>Консоли не удалось подключиться к сети {0}. Проверьте пароль и повторите попытку.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>Основные настройки: беспроводная сеть</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>Отключиться</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>Забыть сеть {0}</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>Консоль забыла сеть {0}.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>Это недопустимый пароль.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>Это недопустимый ключ WEP.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>Сети не найдены: повторите поиск</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>Не подключена</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>Консоль не подключилась к сети {0}: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>Сеть {0} сохранена. Пока подключен сетевой кабель, консоль использует его; отключите кабель, чтобы использовать сеть {0}.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>Искать беспроводные сети</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>Повторить поиск</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>Поиск...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>Эта сеть не защищена. Любой поблизости может видеть, что вы через нее отправляете. Все равно подключиться?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>Не удается показать это изображение.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>Не удается показать это изображение: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0} из {1}   LEFT RIGHT далее   A слайд-шоу   B назад</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0} из {1}   LEFT RIGHT далее   A остановить показ   B назад</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>Нечего показать.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>Оно слишком большое для показа.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>Это нельзя воспроизвести.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>Это нельзя воспроизвести: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>Не удалось открыть: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>Конец очереди.   X предыдущее   Y следующее</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>музыка</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>видео</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>Нечего воспроизводить.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0} из {1}   X предыдущее   Y следующее</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>Семейная</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>Для профи</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>Отдых</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>Экстрим</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>поиск</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Введите название, издателя или ID игры</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A ввод   X удалить   Y клавиатура   вправо результаты   B назад</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>Ничего не найдено по запросу «{0}».</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} результат</value>
+  </data>
+  <data name="Search.Results.Few" xml:space="preserve">
+    <value>{0} результата</value>
+  </data>
+  <data name="Search.Results.Many" xml:space="preserve">
+    <value>{0} результатов</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} результатов</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>Приложение  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>Игра  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>О Silverdash360</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Создано на Silverlight360</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>Искать новую версию на GitHub</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>Время консоли</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>Сервер отладки</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>Вкл., но не работает: см. журнал</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>Выкл. Любой в сети смог бы им управлять</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>Вкл.: {0}:{1}, без пароля</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>Сервер отладки вкл.: любой в сети может управлять Silverdash без пароля.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>Обзор файлов</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>Все файлы на дисках консоли</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>Запускать FTP-сервер с Silverdash</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Открывает доступ к дискам консоли по FTP, пока работает Silverdash</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>FTP-сервер не запустился: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>Пароль FTP</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>Пароль для входа FTP-клиентов</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>Пароль для входа FTP-клиентов.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>FTP-сервер</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Выкл. Нажмите A, чтобы открыть доступ к дискам консоли.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  пользователь {2}  пароль {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>Имя пользователя FTP</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>Имя пользователя для входа FTP-клиентов</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>Имя пользователя для входа FTP-клиентов.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>Клавиатура не открылась: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>Язык Silverdash360</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>Обновить библиотеку</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>Заново прочитать все пакеты</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>Чтение...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Вернуться в панель управления Xbox</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Выйти из Silverdash</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>ID игры для запуска</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>Запущено из</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>неизвестно</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>Сканируемые папки</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>Дополнительные папки для поиска игр и приложений</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>Найти игру или приложение</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>Вход не выполнен</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>Вход выполнен: {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{0} элемент, {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.Few" xml:space="preserve">
+    <value>{0} элемента, {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.Many" xml:space="preserve">
+    <value>{0} элементов, {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{0} элементов, {1}</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>Системные параметры</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>Экран, аудио, часы, запуск и другое</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>Версия системы</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>эта консоль</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>недоступно ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, сборка {1} (коммит {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, сборка {1} (коммит {2}, с изменениями)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>Экран приветствия</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>Основные настройки, как при первом запуске</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>Сведения (START запускает)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>Играть (START показывает сведения)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>Вся память</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>Жесткий диск</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Аркадные игры</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>Демоверсии</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>Homebrew</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>Независимые и XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>Установленные</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>Не установленные</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Оригинальная Xbox</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Игры Xbox 360</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A изменить   X шаг назад   B готово</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>Кнопка A</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>Показывать</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>Критерий сортировки</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>Где хранится</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>Вид</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>Последняя игра</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>Накопитель {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Тестовая библиотека</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Shelf.Titles.Few" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Shelf.Titles.Many" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>Запоминающее устройство USB {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>Обложки</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>Здесь ничего нет.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>дополнения</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>все</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>приложения</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>игры</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>мультимедиа</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>сохранения</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>обновления</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>память</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A открыть игру   LB RB фильтр   B назад</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 Б</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{0} элемент, {1}</value>
+  </data>
+  <data name="Storage.Total.Few" xml:space="preserve">
+    <value>{0} элемента, {1}</value>
+  </data>
+  <data name="Storage.Total.Many" xml:space="preserve">
+    <value>{0} элементов, {1}</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{0} элементов, {1}</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>Это содержимое повреждено.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Не удалось запустить панель управления Xbox.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>Не удалось запустить (ошибка {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>Не удалось запустить: {0}.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>Это содержимое загружено не полностью.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} — из тестовой библиотеки: запускать нечего.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} Б</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} ГБ</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} КБ</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} МБ</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} ТБ</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>Идентификатор консоли</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© Корпорация Майкрософт (Microsoft Corporation), 2015. Все права защищены.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Игровая и развлекательная система Xbox 360™</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>После сброса все системные параметры консоли вернутся к заводским значениям. Сбросить на заводские значения?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>Сброс системных параметров</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>Серийный номер консоли</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>Панель: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>Не удается прочитать настройки консоли: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}, со следующего запуска консоли.</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>Текущее</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>Ваш экран не поддерживает {0}.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>Применяется сразу.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>Применяется при следующем запуске консоли.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>Для применения консоль перезапустится.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>Для применения Silverdash360 перезапустится.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360 перезапустится с этим параметром и вернет прежний, если вы его не сохраните.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>Собственные настройки консоли, как в разделе «Настройки консоли» панели управления Xbox.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A изменить   B назад</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>{0}: не изменено. {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>Системные параметры не сброшены: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>Сброс системных параметров и перезапуск консоли...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>Перезапуск консоли...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>Перезапуск Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>Системные параметры</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>Нет, вернуть</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>Возврат и перезапуск Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>Да, сохранить новые параметры</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>Сохранено: {0}.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A выбрать</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>Параметры отображения изменены. Сохранить новые параметры? Возврат через {0} с.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>Пробуем другой способ вывода, перезапуск Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>Параметры отображения</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>Ваш телевизор: {0}.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Встроена в панель управления Xbox</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Тема панели управления Xbox {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>Сохраненная для {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>Сохраненная для случая без входа</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>Своя тема</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>Удаление: {0}...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (встроенную тему панели управления Xbox не удалось прочитать)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (из панели управления Xbox)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (тема панели управления Xbox {1} не установлена)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>Изменить текущую тему</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>Ее цвета и обои из других тем и ваших изображений</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>тема</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>используется</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A применить тему   B назад</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A применить тему   X удалить   B назад</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>Загрузка: {0}...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Нажмите X еще раз, чтобы удалить {0} для всех.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>Сохранена в Silverdash для всех на этой консоли</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>Цвета первой панели Xbox 360, без обоев</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbon)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (по умолчанию)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Как в панели управления Xbox</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>Тема, которую там использует вошедший профиль</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>Без обоев, обычные цвета</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>Акцент</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>Фон, справа внизу</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>Фон, середина</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>Фон, слева вверху</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>Панели</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>Второстепенный текст</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>Выбранная панель</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>изменить тему</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>Выберите цвет, чтобы изменить его, или обои, чтобы взять их из темы или изображения на дисках консоли. Как вкладки первой панели, разделы делят четверо обоев: Xbox Live, «Игры», «Мультимедиа» и «Система».</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A изменить   B назад без сохранения</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A применить цвет   B оставить старый</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>Использовать, когда вошел {0}</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>Использовать, когда никто не вошел</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>Сохранить как...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>Моя тема</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>Название темы, для всех на этой консоли.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>Сохранить под названием в Silverdash, для всех на этой консоли</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>Сохранить тему как</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>Сохранить и для случая без входа</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>Использовать для {0} и когда никто не вошел</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>Сохранение...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>Сохранение: {0}...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} КБ</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>Игры</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>Домашняя, приложения и профиль (вкладка Xbox Live)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>Мультимедиа</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>Настройки (вкладка «Система»)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>Ваши цвета и обои</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>Обои {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>Секретное достижение</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>Продолжайте играть, чтобы открыть его.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  получено {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} из {0} достижения</value>
+  </data>
+  <data name="Title.Achievements.Few" xml:space="preserve">
+    <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Title.Achievements.Many" xml:space="preserve">
+    <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>Достижения</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>Играть</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>Играть с диска {0}</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>Играть с диска</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>Играть в версию {0}</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>Сохраненное содержимое</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>Использовать свое название</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>ID {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>версия {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>последняя игра {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A выбрать   B назад   LB RB списки</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>Игра не найдена</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>Название этой игры в библиотеке.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>Не удалось переименовать: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>повреждено</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>Исполняемый файл  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>загружено частично</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>{0} на этой консоли</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>Не установлено</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>достижения</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>В этой игре нет достижений.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>Чтение достижений...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>содержимое</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>Для этой игры ничего не сохранено.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>Чтение...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>Последний выпуск нельзя установить отсюда.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>Версия {0} пропущена.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>Не удалось связаться с GitHub. Проверьте, подключена ли консоль к Интернету.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>Ответ GitHub не удается прочитать.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Установлена последняя версия Silverdash360 ({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>Ошибка загрузки: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>Загрузка: {0}...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>Загруженный файл не читается: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>В папку оболочки нельзя записывать.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub ответил {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>обновление</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>Не удалось установить: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>Установка: {0}...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>Вышла версия {0}</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>Спросить при следующем запуске Silverdash</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A выбрать   B позже</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>и еще {0}</value>
+  </data>
+  <data name="Update.NotesMore.Few" xml:space="preserve">
+    <value>и еще {0}</value>
+  </data>
+  <data name="Update.NotesMore.Many" xml:space="preserve">
+    <value>и еще {0}</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>и еще {0}</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>Нет обновления</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>Загрузить, установить и запустить</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>Пропустить эту версию</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>Больше не спрашивать о {0}</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>Запуск: {0}...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>Загруженный файл не из этого выпуска: его SHA-256 отличается.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>Размер загруженного файла {0} байт, а не {1}.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>У вас {0}.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>Его каталог поврежден.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>В нем нет Silverdash360.dll.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>Это не zip-архив.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} оказался бы вне папки оболочки.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>Не удается прочитать из него {0}.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Встроена в панель управления Xbox</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>обои</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A выбрать   B назад</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>Без обоев</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>Только цвета фона</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>В этой теме нет обоев, которые Silverdash может показать.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>Обои {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>Изображение на дисках консоли</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG или PNG, до {0} МБ</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>Изображение больше {0} МБ.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>Чтение темы...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} КБ</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>Обои {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>обои {0} из</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>от команды</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Перейти в Silverdash360</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>Несколько настроек для начала. Их можно изменить позже в настройках.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>В этой версии есть новые настройки, они помечены как новые. Их можно изменить позже в настройках.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A изменить   B продолжить</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Добро пожаловать в Silverdash360</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>Не удается прочитать параметр {0}/{1:X}.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>Часы не установлены ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>Имя консоли не задано ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>Параметр {0}/{1:X} не записан ({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>Динамики не настроены ({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>Параметр видео {0} не задан ({1:X8}).</value>
+  </data>
+</root>

@@ -2,11 +2,20 @@
 
 Silverdash360 can be shown in any language there's a translation for. It keeps its text as the console's own apps do (Viaplay's, for one): English is built into `Silverdash360.dll`, and each translation is a `Strings.<language>.resources` file beside `default.xex`. A string a translation doesn't have yet is shown in English.
 
+It has translations into every language the Xbox 360's own dashboard has, and seven more:
+
+| | |
+|---|---|
+| The dashboard's | Chinese (Simplified and Traditional), Dutch, French, German, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish (Latin America and Spain), Swedish, Turkish |
+| More | Czech, Danish, Finnish, Greek, Hungarian, Slovak, Ukrainian |
+
+They were made by machine translation, so they want a native speaker's eye: corrections are very welcome (see [Making a translation](#making-a-translation)).
+
 ## Which language is shown
 
 **Language** in settings, and on the welcome screen, picks it. **Same as the console**, the default, picks it as the console's own apps do:
 
-1. The language of the console's locale, for the ones the console has no menus in: Swedish, Norwegian, Danish or Finnish when the console is set to Sweden, Norway, Denmark or Finland, whatever its language.
+1. The language of the console's locale, for Sweden and Norway, and for the countries whose language the console has no menus in: Swedish, Norwegian, Danish, Finnish, Greek, Hungarian, Slovak or Czech when the console is set to Sweden, Norway, Denmark, Finland, Greece, Hungary, Slovakia or the Czech Republic, whatever its language. The console has no Ukraine, so Ukrainian is picked in Language, in the settings.
 2. The console's language with its country, such as `pt-br` for Portuguese in Brazil, then the language alone (`pt`).
 3. English, when there's no translation for any of them.
 
@@ -25,7 +34,7 @@ The strings are in [`src/Silverdash360/Strings`](https://github.com/Digiex/Silve
     Another needs adding to `Known` in `src/Silverdash360/Core/Languages.cs`.
 
 2. Translate each `<value>`, and leave the `name`s as they are. Each string's `<comment>` says where it shows, when that isn't plain. Strings you leave out are shown in English, so a translation can be done a part at a time.
-3. `Language.Name` is the language's name for itself, as the language list shows it: `Suomi`, `Deutsch`.
+3. `Language.Name` is the language's name for itself, as the language list shows it: `suomi`, `Deutsch` (with a capital letter only where the language writes one).
 
 ### Regional variants
 
@@ -38,7 +47,7 @@ Where a language differs between countries, one file is the language in full and
 | `Strings.pt.resx` | Portuguese, as Brazil writes it |
 | `Strings.pt-pt.resx` | What Portugal says differently: `ecrã` for `tela`, `ficheiro` for `arquivo` |
 
-A console set to a country picks its file, so a Spanish console in Spain shows `es-es` over `es`, and one in Mexico or Argentina `es`. Each file's `Language.Name` names its variant, as the language list shows them: `Español (España)`, `Español (Latinoamérica)`. Put in a country's file only the strings that differ, and its `Language.Name`; `tools/strings.py check` says how many it has of its own.
+A console set to a country picks its file, so a Spanish console in Spain shows `es-es` over `es`, and one in Mexico or Argentina `es`. Each file's `Language.Name` names its variant, as the language list shows them: `español (España)`, `español (Latinoamérica)`. Put in a country's file only the strings that differ, and its `Language.Name`; `tools/strings.py check` says how many it has of its own.
 
 What to keep as it is:
 
@@ -107,6 +116,26 @@ python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
 ```
 
 writes it into the package, with the platform's controls in it too, so `.\tools\Run.ps1 -Install` and `tools\deploy.py` take it along; pick **Pseudo [qps]** under Settings > **Language**. The debug server's `lang.state` says which language is shown and how many strings it has, and `lang.pick <code>` picks one for the next start.
+
+## Reviewing a translation
+
+`tools/Screenshots.ps1 -Review` takes a translation's screens in xenia, with the test library on the shelves, and checks each for text that doesn't fit: wider than the room it has, so it's cut off at the edge. After a Debug build:
+
+```powershell
+.\tools\Screenshots.ps1 -Languages en,fi -Review
+```
+
+It puts the screens side by side, English first, in `index.html` in its folder (`%TEMP%\silverdash-screenshots\review`), with each text that doesn't fit listed under its screen and its string's key, such as `Settings.FileBrowser.Detail`, and all of them at the top. Make such a string shorter. The debug server's `ui.clipped` does the same check on whatever is on the screen, on a console too, for the screens xenia can't show, such as System settings.
+
+## Chinese, Japanese and Korean
+
+The console's Silverlight runtime has fonts for Japanese and Korean (Xbox JK) and Traditional Chinese (Xbox TC), but not Simplified Chinese. Silverdash360 shows Simplified Chinese in Noto Sans SC (SIL Open Font License), cut down to the characters its strings use, in `src/Silverdash360/Assets/Fonts`. After the Simplified Chinese strings change, make it again from Noto Sans SC (`ofl/notosanssc` in [Google Fonts](https://github.com/google/fonts)):
+
+```
+python tools/cjk_font.py NotoSansSC[wght].ttf
+```
+
+`tools/strings.py check` says when a string has a character the font hasn't.
 
 ## Translating the docs
 

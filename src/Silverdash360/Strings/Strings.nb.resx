@@ -1,0 +1,2976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>Installerer en oppdatering...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>Noe gikk galt: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>Oppdateringen mislyktes: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>Last ned oppdateringer til spillene og appene dine automatisk</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>Automatisk avslåing</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>Slå av konsollen når ingenting er trykket eller spilt på en stund</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>Automatisk avslåing deaktivert</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>Slå av automatisk etter 1 time</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>Slå av automatisk etter 6 timer</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>Start en plate, musikk eller video når den settes inn</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>Deaktiver</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>Aktiver</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>Bakgrunnsnedlastinger</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>Nedlastinger fortsetter mens et spill spilles og mens konsollen er slått av</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>Bakgrunnsnedlastinger av</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>Bakgrunnsnedlastinger på</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>Svartnivå</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>Utvidet</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>Når du er koblet til Xbox Live, justeres klokken automatisk og kan ikke endres.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>HDMI-fargerom</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>Hvordan farger sendes over HDMI. Auto lar skjermen og konsollen bli enige</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>Kilde</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>Egendefinert...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>Konsollens navn, slik det vises på nettverket ditt</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>Oppgi navnet til denne konsollen.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>Konsollnavn: {0}.</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>Østerrike</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>Belgia</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>Brasil</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>Tsjekkia</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>Danmark</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>Finland</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>Frankrike</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>Tyskland</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>Hellas</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>Hongkong SAR</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>Ungarn</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>Irland</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>Japan</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>Mexico</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>Nederland</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>New Zealand</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>Norge</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>Annet</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>Polen</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>Russland</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Saudi-Arabia</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>Slovakia</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>Sør-Afrika</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>Spania</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>Sverige</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>Sveits</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>Tyrkia</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>Forente arabiske emirater</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>Storbritannia</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>USA</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>Still inn konsollens dato og klokkeslett</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>Klokken er stilt.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>Klokken ble ikke stilt: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>Minutt</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>Måned</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>Still inn dato og klokkeslett</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>Still klokken til datoen og klokkeslettet ovenfor</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>År</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>Sommertid</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>Om klokken følger sommertid i tidssonen din</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>Denne tidssonen bruker ikke sommertid.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>Sommertid av</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>Sommertid på</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>Digital utgang</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>Hva som sendes ut over HDMI og den optiske lydporten</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>Dolby Digital med WMA Pro</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>Digital stereo</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>Skjermgjenkjenning</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>Konsollen må startes på nytt for å bruke den nye innstillingen for skjermgjenkjenning. Etter at konsollen er startet på nytt kan du velge de nye innstillingene for digital lyd og HDTV.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>Konsollen spør skjermen hva den kan vise</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>Skjermgjenkjenning deaktivert</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>Skjermgjenkjenning aktivert</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>{0} a.m.</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>{0} p.m.</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>Konsollens språk: Xbox Guides og spillenes. Silverdash360s eget er under Språk i innstillingene</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>Nasjonal innstilling</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>Den nasjonale innstillingen påvirker familieinnstillinger og trådløse nettverk. Det anbefales ikke å endre den etter at det trådløse nettverket er konfigurert, og den endrer ikke konsollens DVD-region</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>april</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>august</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>desember</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>februar</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>januar</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>juli</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>juni</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>mars</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>mai</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>november</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>oktober</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>september</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>Lyd</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>Endre innstillinger for lydutgang og slå av lydeffekter.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>Autonedlastinger</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>Velg om oppdateringer skal lastes ned automatisk.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>Automatisk avspilling</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>Velg om plater og medier skal starte når de settes inn.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>Klokke</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>Still inn dato, klokkeslett, tidsformat og tidssone.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>Konsollnavn</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>Gi denne konsollen et navn, slik den vises på nettverket ditt.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>Dato og klokkeslett</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>Skjerm</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>Tilpass bildet til TV-en din.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>Språk og nasjonale innstillinger</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>Velg konsollens språk og nasjonale innstilling.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>Konfigurer og test nettverkstilkoblingen din.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Fjernkontroll</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Velg hvilke fjernkontroller som styrer konsollen.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>Oppstart og avslåing</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>Velg hva konsollen starter, når den slår seg av og bakgrunnsnedlastinger.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>Systeminformasjon</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>Vis systeminformasjon for konsollen.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>TV-ens størrelse</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>PAL-innstillinger</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>PAL-60 for en TV som viser 60 Hz, ellers PAL-50. Beholdes bare hvis du sier det</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>Graderings-samlingslyd</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>Bakgrunnslyden for TV-seermåling. Logg på Xbox Live for at den skal tre i kraft</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>Bakgrunnslyd av</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>Bakgrunnslyd på</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>Referansenivåer</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>Hvor mørkt svart er: Utvidet for en skjerm som viser hele området</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>Utvidet</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>Middels</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Begge fjernkontroller</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Hvilke fjernkontroller som styrer konsollen</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Fjernkontroll for Xbox 360</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>Konsollen kan ikke vise {0}.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>Velg en innstilling for HD-utgang. Når du endrer den, blir du spurt om du ser et bilde. Hvis du ikke svarer innen 10 sekunder, går konsollen tilbake til den opprinnelige innstillingen</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>HDTV-innstillinger</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>Optimal oppløsning</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>Skjermoppløsning</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>Skjermformat</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>Widescreen for en 16:9-TV</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>Denne oppløsningen er widescreen.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>Widescreen</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>Skjermsparer</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>Demp skjermen etter 10 minutter uten tastetrykk</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>Skjermsparer deaktivert</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>Skjermsparer aktivert</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>Lydeffekter</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>Konsollens egne lyder</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>Lydeffekter deaktivert</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>Lydeffekter aktivert</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>Oppstart</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Start Xbox-dashbordet</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>Hva konsollen starter. Et dashbord satt opp med DashLaunch starter i stedet for Xbox-dashbordet</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>Start plate</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Start Windows Media Center</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>Tidsformat</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>Hvordan konsollen og spillene viser klokkeslettet</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12-timersformat</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24-timersformat</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>Tidssone</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>Hvor konsollen er</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D-TV</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>Konsollen må startes på nytt for å bruke den nye innstillingen for 3D-TV.
+
+Start på nytt nå?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>La spill vise 3D på 3D-TV-en din</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>3D deaktivert</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>3D aktivert</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>Oppgi skjermstørrelsen i centimeter.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>Oppgi skjermstørrelsen i tommer.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>Centimeter (cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>TV-ens størrelse, for spill som bruker den</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>Oppdag størrelse</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>Spør TV-en om størrelsen</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Oppgi TV-ens størrelse</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>Størrelsen fra ett hjørne av skjermen til det motsatte</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>Tommer (in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>Skriv inn størrelsen som et tall.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>TV-en din oppgir ikke størrelsen sin.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>Ikke innstilt</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>Enheter</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>Hva Oppgi TV-ens størrelse tar imot</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>Annet</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 Abu Dhabi</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 Adelaide</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 Alaska</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 Almaty</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 Arizona</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 Athen</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 Atlantic Time (USA og Canada)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 Auckland</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 Asorene</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 Bagdad</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 Baja California</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 Baku</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 Bangkok</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 Beijing</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 Beograd</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 Berlin</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 Bogotá</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 Brasília</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 Brisbane</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 Bucuresti</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 Buenos Aires</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 Kairo</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 Kapp Verde</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 Caracas</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 Casablanca</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 Mellom-Amerika</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 Central Time (USA og Canada)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 Chihuahua</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 Darwin</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 Dhaka</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 Eastern Time (USA og Canada)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 Jekaterinburg</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 Fijiøyene</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 Grønland</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 Guam</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 Hawaii</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 Helsinki</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 Hobart</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 Hongkong SAR</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 Irkutsk</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 Islamabad</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 Jerusalem</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 Kabul</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 Kaliningrad</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 Kamtsjatka</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 Kathmandu</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 Kiribati</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 Krasnojarsk</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 Kuwait</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 London</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 Magadan</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 Mexico by</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 Midt-Atlanteren</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 Moskva</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 Mountain Time (USA og Canada)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 Nairobi</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 New Delhi</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 Newfoundland</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 Nuku'alofa</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 Omsk</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 Pacific Time (USA og Canada)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 Paris, Madrid</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 Perth</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 Pretoria</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 Samara</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 Samoa</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 Santiago</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 Sarajevo</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 Saskatchewan</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 Seoul</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 Singapore</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 Salomonøyene</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 Srednekolymsk</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 Sri Lanka</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 Sydney</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 Taipei</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 Teheran</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 Tokelau</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 Tokyo</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 Vladivostok</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 Vestre Sentral-Afrika</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 Jakutsk</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 Yangon</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Arkadespill</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>Avatar-artikkel</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>Uavhengig spill</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>Games on Demand</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>Spillerbilde</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Spillvideo</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>Installert spill</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>Titteloppdatering</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>Lisens</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>Spilltillegg</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Musikkvideo</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>Podkast</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>Utgiverinnhold</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>Lagret spill</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>Nedlasting</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>TV-episode</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>Innhold {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Nedlasting for original Xbox</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Original Xbox-spill</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Lagret spill for original Xbox</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>XNA-spill</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>Ser etter oppdateringer...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>Platens filer kan ikke leses.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>Vent til plateskuffen er lukket og platen er lest.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>Det er ingen plate i stasjonen.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>{0} er ikke installert på denne konsollen.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>Starter {0}...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>Starter platen...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>APP</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARKADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>DEMO</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>PLATE</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>HOMEBREW</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>INDIE</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>tøm</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>slett</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>mellomrom</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>ny</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>Ikke installert</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>Plate</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>Spillplate</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Plate for original Xbox</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} er lagt til blant appene.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} er lagt til blant spillene.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Legg til en mappe</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash kan ikke åpne {0}.</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>Medier på denne stasjonen kan ikke spilles av.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>Kunne ikke endre biblioteket: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>Apper</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>Vis den blant appene</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>Vis den blant spillene</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>Fjern fra biblioteket</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>Den vises blant appene nå</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>Den vises blant spillene nå</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>Søk etter apper</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>Vis appene i mappene dens</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>Søk etter spill</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>Vis spillene i mappene dens</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>Slutt å søke</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>Den gjennomsøkes etter apper nå</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>Den gjennomsøkes etter spill nå</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>Denne mappen er tom.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>filer</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>Legg til {0} i biblioteket</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>Stasjoner</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>Søk i {0} for biblioteket</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>Søkemapper</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A åpne   B tilbake</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A velg   B avbryt</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A start   Y legg til i biblioteket   B tilbake</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A åpne   Y søk for biblioteket   B tilbake</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>Laster inn...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>Et bakgrunnsbilde er et JPEG- eller PNG-bilde.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0} er ikke tilkoblet. Y slutter å søke i den.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0} er innhold av typen {1} og starter ingen tittel.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>Velg et JPEG- eller PNG-bilde som bakgrunnsbilde.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>det er tomt</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>Kunne ikke bruke {0}: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>Kunne ikke lese denne mappen: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>Leser {0}...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0} er ikke lenger i biblioteket.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Gå til en mappe på stasjonene og trykk Y</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>Kjørbar fil</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>Ikke tilkoblet</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Kjørbar fil for original Xbox</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  tittel {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  gjennomsøkes etter apper</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  gjennomsøkes etter spill</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>{0} gjennomsøkes etter apper.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>{0} gjennomsøkes etter spill.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>{0} gjennomsøkes ikke lenger.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>Tilgang til {0} er nektet.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} finnes allerede.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>{0} kan ikke listes: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} finnes ikke.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>Stasjonen er full.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: feil {1:X8}.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>Mappen til {0} finnes ikke.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} er en mappe.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>Kan ikke flytte mellom stasjoner.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>Ingen stasjon {0}.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} er ikke en mappe.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} er ikke tom.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>Lesing mislyktes: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} er skrivebeskyttet.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>Skriving mislyktes: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>dd.MM.yyyy</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>dd.MM.yyyy HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP sluttet å ta imot tilkoblinger: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>FTP-klient tilkoblet</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>FTP-klient frakoblet</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>FTP-serveren lytter på port {0}</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP mottok {0} ({1} byte)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP sendte {0} ({1} byte)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>FTP-økten ble avsluttet: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>FTP-serveren er stoppet</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>apper</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>Lukker plateskuffen</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>fortsett å spille</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A spill   START detaljer   X søk   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>lukk skuffen</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>åpne skuffen</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>Ser etter innhold...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>Ingenting spilt ennå. Spillene og appene dine er i de neste delene.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>Åpner plateskuffen</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} apper</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} spill</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} spill</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB deler</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>Ikke logget på</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>Leser konsollens innhold...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>apper</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>spill</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>startside</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A velg</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>meg</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>medier</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>innstillinger</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}, som konsollen</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>språk</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A bruk språk   B tilbake</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>norsk (bokmål)</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>Valgt</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>Starter Silverdash360 på nytt på det valgte språket...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>Samme som konsollen</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>Lagret. Start Silverdash360 på nytt for å se det på det valgte språket.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} apper</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} spill</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} spill</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  sist spilt {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X søk   Y {1}   BACK alternativer</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A detaljer   START spill</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A spill   START detaljer</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>omslag</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A bare bokstaver</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>liste</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A vis {0}</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>Ser etter innhold...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>Fant ingen apper på denne konsollen.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>Fant ingen spill på denne konsollen.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>Ingenting her passer med filteret. BACK endrer det.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>Innebygd i konsollen</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>Ser etter innhold...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>Ser etter innhold... {0} funnet</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>Ser etter spill og apper...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>Ser etter {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>Ser etter apper i spilltillegg...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Ser i mappene Apps og Games...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>Ser i homebrew-pakker...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>Åpner det lagrede biblioteket...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>Leser pakke {0} av {1}...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>Leser profilen...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>Lagrer biblioteket...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>Tittel {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} prestasjon</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} prestasjoner</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  sist spilt {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A detaljer   X venner   Y logg på</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>Ingen spilte titler ennå.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>Ikke logget på</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>Frakoblet profil</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Trykk Y for å logge på med en profil.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} av {0} prestasjon</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1} av {0} prestasjoner</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>{0} tittel spilt</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>{0} titler spilt</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Xbox 360-spill</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Xbox-spill</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>DVD-film</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} video fra Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} videoer fra Xbox Live</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Musikk, videoer og bilder</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>Spill plate</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>Se etter medieservere</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>{0} funnet</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>{0} funnet</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>Ingen funnet på nettverket</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>Ser etter medieservere...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player, Plex, Kodi og andre DLNA-servere</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360 kan ikke spille av {0}-filer.</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>Kunne ikke lese denne mappen: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>Ingen musikk, videoer eller bilder her.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>Ingen musikk her.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>Ingen bilder her.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>Ingen videoer her.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>alt</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>musikk</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>bilder</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>videoer</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A åpne   LB RB filtrer   B tilbake</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>Laster inn...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>medier</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>Ikke tilgjengelig</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>Denne stasjonen eller medieserveren er ikke der lenger.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}, som Xbox 360 ikke kan spille av</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>Konsollen startet ikke platen.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>Medieserver, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0} nektet å liste en mappe ({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Filmer, TV og videoer fra Xbox Live</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0} er ikke på konsollen lenger.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Nedlastede videoer</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>Videoens pakke ble ikke åpnet: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>Ingen video som konsollen kan spille av i {0}.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>Plate</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>Harddisk</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>Minneenhet</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>USB-lagringsenhet {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} svarte {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>Serveren lukket tilkoblingen.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>Serveren lukket tilkoblingen for tidlig.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>Serveren svarte ikke.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>Ikke et HTTP-svar: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>Musikk</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>Bilde</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} er ikke en medieserver.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>dette formatet</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>Flere innstillinger: vertsnavn og alternativ MAC-adresse</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>Vertsnavn</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>Skriv inn vertsnavnet.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>Alternativ MAC-adresse</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>Skriv inn den alternative MAC-adressen: 12 heksadesimale sifre.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 heksadesimale sifre; tomt for ingen</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} er ikke en gyldig MAC-adresse.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>Velg Manuell for å angi dette.</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>Konfigurer nettverkstilkoblingen din</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>Ikke tilkoblet</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>Kablet</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>Trådløs</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>Trådløs: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>Grunnleggende innstillinger: DNS-serverne</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>Skriv inn den primære DNS-serveren.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>Fullført</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>Lagre disse innstillingene</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>Gateway</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>Skriv inn gatewayen, for eksempel 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} er ikke en gyldig gateway.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>IP-adresse</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>Skriv inn IP-adressen, for eksempel 192.168.1.10.</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} er ikke en gyldig IP-adresse.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>Primær DNS-server</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>Skriv inn den primære DNS-serveren, for eksempel 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} er ikke en gyldig primær DNS-server.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>Sekundær DNS-server</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>Skriv inn den sekundære DNS-serveren, for eksempel 192.168.1.2.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} er ikke en gyldig sekundær DNS-server.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>Nettverksmaske</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>Skriv inn nettverksmasken, for eksempel 255.255.255.0.</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} er ikke en gyldig nettverksmaske.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>Grunnleggende innstillinger: konsollens IP-adresse</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>Skriv inn IP-adressen og nettverksmasken.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>Manuell</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>Ikke tilgjengelig</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>Nettverksinnstillingene dine ble ikke lagret: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>Ikke innstilt</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>Avanserte innstillinger</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>Konfigurer nettverk</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>DNS-innstillinger</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>IP-innstillinger</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>Nettverksinnstillinger</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>PPPoE-innstillinger</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>Nettverksstatistikk</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Test tilkoblingen til Xbox Live</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>Trådløs</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>Fjern innstillingene</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>Slå av PPPoE og tøm innstillingene</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE er slått av.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>Flere innstillinger: PPPoE, for en Internett-tilkobling som krever et brukernavn</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>Passord</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>Skriv inn passordet.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>PPPoE-innstillingene dine er lagret.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>Tjenestenavn</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>Skriv inn tjenestenavnet.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>Brukernavn</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>Skriv inn brukernavnet.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>Gjenopprett standardinnstillingene</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>Flere innstillinger: glem alle nettverksinnstillinger</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>Nettverksinnstillingene dine er tilbake til fabrikkinnstillingene.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>Er du sikker på at du vil gjenopprette standardinnstillingene for nettverket?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>Nettverksinnstillingene dine er lagret.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>Ingen sikkerhet</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>Støttes ikke</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>Mål tilkoblingens forsinkelse, pakketap og hastigheter</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Mbps</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>Tilkobling</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>Blokkert</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>Test på nytt</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>Kjør testen på nytt</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>Tester...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>Tilkoblet</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>Se om konsollen når Internett og Xbox Live</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>Mislyktes</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>Nedlastingshastighet</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Internett</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>Ventetid</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>Nettverk</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>Pakketap</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>Signalstyrke</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>Opplastingshastighet</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>WiFi-hastighet</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>Tester...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>Ukjent</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>Skriv inn passordet: 8 til 63 tegn, eller 64 heksadesimale sifre.</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>Skriv inn WEP-nøkkelen: 5 eller 13 tegn, eller 10 eller 26 heksadesimale sifre.</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>Lagret: nettverkskabelen er i bruk</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>Konsollen kan ikke koble til denne typen nettverk.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>Tilkoblet</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>Koblet til {0}.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>Kobler til...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>Kobler til {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>Konsollen kunne ikke koble til {0}. Kontroller passordet og prøv igjen.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>Grunnleggende innstillinger: det trådløse nettverket</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>Koble fra</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>Glem {0}</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>Konsollen har glemt {0}.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>Det er ikke et gyldig passord.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>Det er ikke en gyldig WEP-nøkkel.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>Fant ingen nettverk: søk på nytt</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>Ikke tilkoblet</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>Konsollen koblet ikke til {0}: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>{0} er lagret. Konsollen bruker nettverkskabelen mens den er koblet til; koble den fra for å bruke {0}.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>Se etter trådløse nettverk</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>Søk på nytt</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>Søker...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>Dette nettverket er ikke sikret. Alle i nærheten kan se hva du sender over det. Koble til likevel?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>Dette bildet kan ikke vises.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>Dette bildet kan ikke vises: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0} av {1}   VENSTRE HØYRE neste   A start lysbildefremvisning   B tilbake</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0} av {1}   VENSTRE HØYRE neste   A stopp lysbildefremvisning   B tilbake</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>Ingenting å vise.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>Det er for stort til å vises.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>Dette kan ikke spilles av.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>Dette kan ikke spilles av: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>Kunne ikke åpne det: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>Slutten av køen.   X forrige   Y neste</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>musikk</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>Ingenting å spille av.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0} av {1}   X forrige   Y neste</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>Chillout</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>Underground</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>søk</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Skriv et navn, en utgiver eller en tittel-ID</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Søk</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A skriv   X slett   Y tastatur   høyre resultater   B tilbake</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>Ingenting passer med "{0}".</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} resultat</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} resultater</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>App  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>Spill  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>Om Silverdash360</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Laget med Silverlight360</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>Se etter oppdateringer</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>Se etter en ny versjon på GitHub</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>Konsollens klokkeslett</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>Feilsøkingsserver</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>På, men kjører ikke: se loggen</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>Av. Alle på nettverket kunne styre den</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>På ved {0}:{1}, uten passord</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>Feilsøkingsserveren er på: alle på nettverket kan styre Silverdash, uten passord.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>Filutforsker</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>Alle filer på konsollens stasjoner</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>Start FTP-serveren med Silverdash</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Deler konsollens stasjoner over FTP når Silverdash kjører</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>FTP-serveren startet ikke: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>FTP-passord</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>Passordet FTP-klienter logger på med</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>Passordet FTP-klienter logger på med.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>FTP-server</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Av. Trykk A for å dele konsollens stasjoner.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  bruker {2}  passord {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>FTP-brukernavn</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>Brukernavnet FTP-klienter logger på med</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>Brukernavnet FTP-klienter logger på med.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>Tastaturet ble ikke åpnet: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>Språket Silverdash360 vises på</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>Oppdater biblioteket</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>Les alle pakker på nytt</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>Leser...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Tilbake til Xbox-dashbordet</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Avslutt Silverdash</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>Kjører som tittel</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>Kjører fra</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>ukjent</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>Søkemapper</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>Flere mapper å se etter spill og apper i</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>Søk</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>Finn et spill eller en app</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>Logg på</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>Ikke logget på</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>Logget på som {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>Lagring</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{1} i {0} element</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{1} i {0} elementer</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>Systeminnstillinger</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>Skjerm, lyd, klokke, oppstart og mer</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>Systemversjon</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>denne konsollen</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>ikke tilgjengelig ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Versjon</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, bygg {1} (commit {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, bygg {1} (commit {2}, med endringer)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>Velkomstskjerm</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>De grunnleggende innstillingene, som ved første oppstart</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>Vis detaljer (START spiller)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>Spill (START viser detaljer)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>All lagring</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>Harddisk</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Arkade</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>Demoer</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>Homebrew</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>Uavhengige og XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>Installert</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>Ikke installert</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Original Xbox</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Xbox 360-spill</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A endre   X ett steg tilbake   B ferdig</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>A-knappen</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>Vis</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>Sorter etter</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>Lagret på</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>Visning</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>Sist spilt</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>Størrelse</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>Lagring {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Testbibliotek</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} tittel</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>{0} titler</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>USB-lagringsenhet {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>Omslag</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>Ingenting her.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>spilltillegg</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>alt</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>apper</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>spill</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>medier</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>lagrede spill</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>oppdateringer</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>lagring</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A åpne tittel   LB RB filtrer   B tilbake</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 B</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{1} i {0} element</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{1} i {0} elementer</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>Dette innholdet er skadet.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Kunne ikke starte Xbox-dashbordet.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>Kunne ikke starte det (feil {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>Kunne ikke starte {0}.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>Dette innholdet er ikke helt lastet ned.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} er i testbiblioteket: det er ingenting å starte.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>Konsollens ID</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. Med enerett.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Videospill- og underholdningssystem for Xbox 360™</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>Hvis du tilbakestiller systeminnstillingene, tilbakestilles også alle konsollinnstillingene. Vil du tilbakestille til fabrikkinnstillinger?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>Tilbakestill systeminnstillingene</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>Konsollens serienummer</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>Dashbord: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>Konsollens innstillinger kan ikke leses: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}, fra neste gang konsollen starter.</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>Gjeldende</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>Skjermen din støtter ikke {0}.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>Det tas i bruk med en gang.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>Det tas i bruk neste gang konsollen starter.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>Konsollen starter på nytt for å ta det i bruk.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>Silverdash360 starter på nytt for å ta det i bruk.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360 starter på nytt med den, og går tilbake hvis du ikke beholder den.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>Konsollens egne innstillinger, slik Konsollinnstillinger i Xbox-dashbordet har dem.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A endre   B tilbake</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>Nei</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>{0} ble ikke endret: {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>Systeminnstillingene dine ble ikke tilbakestilt: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>Tilbakestiller systeminnstillingene og starter konsollen på nytt...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>Starter konsollen på nytt...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>Starter Silverdash360 på nytt...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>Systeminnstillinger</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>Nei, gå tilbake</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>Går tilbake og starter Silverdash360 på nytt...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>Ja, behold de nye innstillingene</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>{0} beholdt.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A velg</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>Skjerminnstillingene er endret. Vil du beholde de nye innstillingene? De går tilbake om {0} s.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>Prøver en annen måte å vise den på, starter Silverdash360 på nytt...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>Skjerminnstillinger</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>TV-en din er {0}.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Innebygd i Xbox-dashbordet</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Xbox-dashbordtema {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>Det du lagret for {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>Det som er lagret for når ingen er logget på</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>Egendefinert tema</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>Sletter {0}...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (det innebygde temaet i Xbox-dashbordet kunne ikke leses)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (fra Xbox-dashbordet)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (temaet {1} i Xbox-dashbordet er ikke installert)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>Rediger gjeldende tema</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>Fargene og bakgrunnsbildene, blandet fra andre temaer og bildene dine</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>tema</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>i bruk</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A bruk tema   B tilbake</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A bruk tema   X slett   B tilbake</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>Laster inn {0}...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Trykk X igjen for å slette {0} for alle.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>Lagret i Silverdash for alle på denne konsollen</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>Fargene fra det første Xbox 360-dashbordet, uten bakgrunnsbilde</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbon)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (standard)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Samme som Xbox-dashbordet</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>Temaet som den påloggede profilen bruker der</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>Uten bakgrunnsbilde, de vanlige fargene</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>Aksent</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>Bakgrunn, nede til høyre</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>Bakgrunn, midten</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>Bakgrunn, oppe til venstre</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>Paneler</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>Sekundær tekst</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>Valgt panel</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>rediger tema</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>Velg en farge for å endre den, eller et bakgrunnsbilde for å hente et fra et tema eller et bilde på konsollens stasjoner. Slik bladene i det første dashbordet gjorde, deler delene fire bakgrunnsbilder: Xbox Lives, Spills, Mediers og Systems.</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A endre   B tilbake uten å lagre</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A bruk farge   B behold den gamle</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>ingen</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>Lagre</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>Bruk det når {0} er logget på</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>Bruk det når ingen er logget på</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>Lagre som...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>Mitt tema</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>Et navn på temaet, for alle på denne konsollen.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>Lagre det under et navn i Silverdash, for alle på denne konsollen</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>Lagre tema som</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>Lagre også for ingen pålogget</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>Bruk det for {0} og når ingen er logget på</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>Lagrer...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>Lagrer {0}...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>Startside, apper og meg (Xbox Live-bladet)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>Medier</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>Innstillinger (System-bladet)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>Dine farger og bakgrunnsbilder</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>Bakgrunnsbilde {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>Hemmelig prestasjon</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>Fortsett å spille for å låse den opp.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  låst opp {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} av {0} prestasjon</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1} av {0} prestasjoner</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>Prestasjoner</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>Spill plate {0}</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>Spill fra plate</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>Spill versjon {0}</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>Gi nytt navn</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>Lagret innhold</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>Bruk eget navn</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>tittel {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>versjon {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>sist spilt {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A velg   B tilbake   LB RB lister</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>Laster inn...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>Fant ikke tittelen</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>Navnet biblioteket viser for denne tittelen.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>Gi nytt navn</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>Kunne ikke gi nytt navn: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>skadet</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>Kjørbar fil  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>delvis lastet ned</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>{0} på denne konsollen</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>Plate</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>Ikke installert</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>prestasjoner</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>Denne tittelen har ingen prestasjoner.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>Leser prestasjoner...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>innhold</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>Ingenting er lagret for denne tittelen.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>Leser...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>Den nyeste versjonen kan ikke installeres herfra.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>{0} hoppes over.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>Kunne ikke nå GitHub. Kontroller at konsollen er koblet til Internett.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>Svaret fra GitHub kan ikke leses.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Silverdash360 er oppdatert ({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>Nedlastingen mislyktes: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>Laster ned {0}...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>Nedlastingen kan ikke leses: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>Det kan ikke skrives til dashbordets mappe.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub svarte {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>oppdatering</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>Kunne ikke installere: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>Installerer {0}...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>{0} er ute</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>Senere</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>Spør igjen neste gang Silverdash starter</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A velg   B senere</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>og {0} til</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>og {0} til</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>Ingen oppdatering</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>Oppdater nå</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>Last ned, installer og start den</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>Hopp over denne versjonen</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>Ikke spør om {0} igjen</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>Starter {0}...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>Nedlastingen er ikke versjonens: SHA-256 stemmer ikke.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>Nedlastingen er {0} byte, ikke {1}.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>Du har {0}.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>Katalogen er skadet.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>Den har ingen Silverdash360.dll.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>Det er ikke en zip-fil.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} ville havnet utenfor dashbordets mappe.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>{0} kan ikke leses fra den.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Innebygd i Xbox-dashbordet</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>bakgrunnsbilde</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A velg   B tilbake</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>Uten bakgrunnsbilde</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>Bare bakgrunnsfargene</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>Dette temaet har ingen bakgrunnsbilder som Silverdash kan vise.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>Bakgrunnsbilde {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>Et bilde på konsollens stasjoner</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG eller PNG, opptil {0} MB</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>Bildet er større enn {0} MB.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>Leser temaet...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>Bakgrunnsbilde {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>bakgrunnsbilde {0} fra</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>presentert av</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>Fortsett</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Gå til Silverdash360</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>Noen innstillinger å begynne med. De finnes også under Innstillinger, så du kan endre dem senere.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>Denne versjonen har nye innstillinger, merket ny. De finnes også under Innstillinger, så du kan endre dem senere.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A endre   B fortsett</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Velkommen til Silverdash360</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>Innstilling {0}/{1:X} kan ikke leses.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>Klokken ble ikke stilt ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>Konsollen fikk ikke navn ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>Innstilling {0}/{1:X} ble ikke skrevet ({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>Høyttalerne ble ikke stilt inn ({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>Videoalternativ {0} ble ikke stilt inn ({1:X8}).</value>
+  </data>
+</root>

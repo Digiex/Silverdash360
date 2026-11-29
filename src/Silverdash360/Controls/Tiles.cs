@@ -34,6 +34,7 @@ namespace Silverdash360.Controls
             ScaleTransform transform = (ScaleTransform)tile.RenderTransform;
             transform.ScaleX = transform.ScaleY = scale;
             OnSelected(tile, selected && focused);
+            Marquee.Select(tile, selected && focused);
         }
 
         protected virtual void OnSelected(FrameworkElement tile, bool selected)
@@ -141,7 +142,7 @@ namespace Silverdash360.Controls
                 },
             };
             StackPanel text = new StackPanel { Margin = new Thickness(10, 22, 10, 8) };
-            text.Children.Add(Theme.TextBlock(title.Name, 17, Theme.Text));
+            text.Children.Add(Marquee.On(tile, Theme.TextBlock(title.Name, 17, Theme.Text)).FitToRoot().Root);
             text.Children.Add(Theme.TextBlock(Subtitle(title), 13, Theme.SubText));
             caption.Children.Add(text);
             tile.Children.Add(caption);
@@ -386,7 +387,7 @@ namespace Silverdash360.Controls
             }
             else
             {
-                text.Children.Add(Theme.TextBlock(row.Title, 21, Theme.Text));
+                text.Children.Add(Marquee.On(tile, Theme.TextBlock(row.Title, 21, Theme.Text)).FitToRoot().Root);
             }
             if (!string.IsNullOrEmpty(row.Subtitle))
             {
@@ -405,18 +406,21 @@ namespace Silverdash360.Controls
 
             if (!string.IsNullOrEmpty(row.Detail))
             {
-                TextBlock detail = Theme.TextBlock(row.Detail, 17, Theme.SubText);
+                Marquee marquee = Marquee.On(tile, Theme.TextBlock(row.Detail, 17, Theme.SubText));
+                FrameworkElement detail = marquee.Root;
                 detail.VerticalAlignment = VerticalAlignment.Center;
                 detail.Margin = new Thickness(12, 0, 8, 0);
                 Grid.SetColumn(detail, 2);
                 layout.Children.Add(detail);
                 // Half the row at most, so a long detail doesn't push the title
-                // out, as longer languages' would: it's cut at the row's edge.
+                // out, as longer languages' would: shortened with "…" to fit,
+                // and scrolled when the row is selected.
                 layout.SizeChanged += delegate(object sender, SizeChangedEventArgs e)
                 {
                     double most = Math.Max(0, e.NewSize.Width * 0.5);
                     if (Math.Abs(detail.MaxWidth - most) > 1)
                     {
+                        marquee.Fit(most);
                         detail.MaxWidth = most;
                     }
                 };

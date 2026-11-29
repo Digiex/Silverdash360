@@ -69,9 +69,6 @@
   <data name="Console.Country.CzechRepublic" xml:space="preserve">
     <value>República Checa</value>
   </data>
-  <data name="Console.Country.Netherlands" xml:space="preserve">
-    <value>Países Baixos</value>
-  </data>
   <data name="Console.Country.Poland" xml:space="preserve">
     <value>Polónia</value>
   </data>
@@ -127,7 +124,7 @@
     <value>Deteção de Ecrã Ativada</value>
   </data>
   <data name="Console.Language.Description" xml:space="preserve">
-    <value>O idioma da consola: o do Guia e o dos jogos. O do Silverdash360 está em Idioma, nas definições</value>
+    <value>O idioma da consola: o do Painel Xbox e o dos jogos. O do Silverdash360 está em Idioma, nas definições</value>
   </data>
   <data name="Console.Locale.Description" xml:space="preserve">
     <value>A localidade afeta as Definições de Família e a rede sem fios. Não é recomendável alterá-la depois de a rede sem fios estar configurada, e não altera a região de DVD da consola</value>
@@ -247,7 +244,7 @@
     <value>Arranque</value>
   </data>
   <data name="Console.Startup.Description" xml:space="preserve">
-    <value>O que a consola inicia. Um painel configurado com o DashLaunch inicia no lugar do Painel do Xbox</value>
+    <value>O que a consola inicia. Um painel configurado com o DashLaunch inicia no lugar do Menu Xbox</value>
   </data>
   <data name="Console.TimeFormat.Description" xml:space="preserve">
     <value>Como a consola e os jogos mostram a hora</value>
@@ -496,7 +493,7 @@
     <value>{0}, como a consola</value>
   </data>
   <data name="Language.Name" xml:space="preserve">
-    <value>Português (Portugal)</value>
+    <value>português (Portugal)</value>
   </data>
   <data name="Language.Restarting" xml:space="preserve">
     <value>A reiniciar o Silverdash360 no idioma escolhido...</value>
@@ -541,7 +538,7 @@
     <value>A procurar {0}...</value>
   </data>
   <data name="Library.Service.LookingInAddOns" xml:space="preserve">
-    <value>A procurar aplicações no conteúdo adicional...</value>
+    <value>A procurar aplicações nos complementos...</value>
   </data>
   <data name="Library.Service.LookingInFolders" xml:space="preserve">
     <value>A procurar nas pastas Apps e Games...</value>
@@ -991,7 +988,7 @@
     <value>O Silverdash360 reinicia com ela e volta atrás, a menos que a mantenha.</value>
   </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
-    <value>As definições da própria consola, como nas Definições da Consola do Painel do Xbox.</value>
+    <value>As definições da própria consola, como nas Definições da Consola do Menu Xbox.</value>
   </data>
   <data name="SystemSettings.NotReset" xml:space="preserve">
     <value>As suas definições do sistema não foram repostas: {0}</value>
@@ -1027,7 +1024,7 @@
     <value>A sua TV tem {0}.</value>
   </data>
   <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
-    <value>Integrado no Painel do Xbox</value>
+    <value>Integrado no Menu Xbox</value>
   </data>
   <data name="Theme.Custom.SavedFor" xml:space="preserve">
     <value>O que guardou para {0}</value>
@@ -1189,7 +1186,7 @@
     <value>Tem a {0}.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
-    <value>Integrado no Painel do Xbox</value>
+    <value>Integrado no Menu Xbox</value>
   </data>
   <data name="Wallpaper.Heading" xml:space="preserve">
     <value>imagem de fundo</value>

@@ -24,6 +24,7 @@ language at a time.
 """
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -137,6 +138,31 @@ class Screens:
             ('welcome', lambda: self.page('welcome'), 1.5),
         ]
 
+    # More screens for checking a translation (--review), with what the docs
+    # don't show. System settings aren't among them: xenia can't open them.
+    def review_steps(self):
+        return [
+            ('language', lambda: self.page('language'), 1.5),
+            ('files', lambda: self.page('files', '/'), 1.5),
+            ('files-content', lambda: self.page('files', '/Hdd1/Content'), 1.5),
+            ('scan-menu', self.scan_menu, 1.5),
+            ('shelf-options', lambda: self.page('shelf', 'games'), 1.5),
+            ('search-empty', lambda: self.page('search'), 1.5),
+            ('settings-more', self.settings_more, 2),
+        ]
+
+    def scan_menu(self):
+        # Y on a folder: scan it for games or apps.
+        self.page('files', '/Hdd1/Content')
+        time.sleep(1)
+        self.c.call('ui.press', 'y')
+
+    def settings_more(self):
+        # The lower half of settings.
+        self.hub('settings')
+        time.sleep(0.5)
+        self.c.call('ui.press', 'down', '8')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
@@ -150,6 +176,8 @@ def main():
     parser.add_argument('--language', help='Take them in this language (es, pt-pt...), saved as <name>.<language>.png.')
     parser.add_argument('--test-library', metavar='COUNT', help='Titles of each kind from the test library (library.test), for the pictures.')
     parser.add_argument('--content-root', help="xenia's content folder on this PC: the pictures are read from it, not over FTP.")
+    parser.add_argument('--review', action='store_true',
+                        help='For checking a translation: more screens, and clipped.json, the texts cut off on each (ui.clipped).')
     args = parser.parse_args()
 
     host, port = parse_address(args.address)
@@ -163,10 +191,12 @@ def main():
         time.sleep(1)
     print('Waiting for the library', flush=True)
     c.call('library.wait', '300000')
+    # The selected tile's text, still: it would scroll, a little way into it.
+    c.call('ui.marquee', 'off')
     if c.call('ui.state')['page'] == 'WelcomePage':
         c.call('ui.back')
     screens = Screens(c, args)
-    steps = screens.steps()
+    steps = screens.steps() + (screens.review_steps() if args.review else [])
     names = [name for name, _, _ in steps]
     for name in args.only or []:
         if name not in names:
@@ -176,6 +206,7 @@ def main():
     theme = c.call('theme.state')['setting'] if args.theme else None
     views = {h: screens.hub(h).get('listView') for h in ('games', 'apps')}
     drawn = []
+    clipped = {}
     try:
         if args.theme:
             c.call('theme.set', args.theme, '30000')
@@ -184,6 +215,12 @@ def main():
             screens.settle(wait)
             drawn.append((name, screenshot.take(c, name)))
             print('  drew %s' % name, flush=True)
+            if args.review:
+                cut = c.call('ui.clipped')['clipped']
+                clipped[name] = cut
+                for item in cut:
+                    print('    cut off: %r (%s) wants %d px, has %d' % (item['text'], ', '.join(item['keys'] or ['?']),
+                                                                       item['wants'], item['room']), flush=True)
             # Back to the hub; the theme editor puts the theme back as it goes.
             for _ in range(3):
                 if c.call('ui.state')['page'] == 'HubPage':
@@ -201,6 +238,9 @@ def main():
             c.call('library.test', 'off' if test_library == '0' else test_library)
 
     os.makedirs(args.out, exist_ok=True)
+    if args.review:
+        with open(os.path.join(args.out, 'clipped.json'), 'w', encoding='utf-8') as f:
+            json.dump({'language': args.language or 'en', 'screens': clipped}, f, ensure_ascii=False, indent=1)
     ftp = None if args.content_root else screenshot.Ftp(c, host)
     try:
         for name, reply in drawn:

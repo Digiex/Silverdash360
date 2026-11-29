@@ -50,6 +50,15 @@ namespace Silverdash360.Pages
         {
             InitializeComponent();
             Motion.UsePageTransitions(this);
+            // The right stick scrolls the description, whichever list has focus.
+            GamePadThumbStickMoved += delegate(object sender, GamePadThumbStickMovedEventArgs e)
+            {
+                if (e.Side == GamePadSide.Right)
+                {
+                    DescriptionText.Scroll(e.YPosition);
+                    e.Handled = DescriptionText.CanScroll;
+                }
+            };
             Actions.Direction = ScrollDirection.Vertical;
             Actions.Lines = 1;
             Actions.TileWidth = 300;

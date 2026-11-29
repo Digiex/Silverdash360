@@ -1,0 +1,3021 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>Instaluje se aktualizace...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>Něco se pokazilo: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>Aktualizace selhala: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>Stahovat aktualizace her a aplikací automaticky</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>Zapnuto</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>Automatické vypnutí</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>Vypnout konzoli, když se chvíli nic nestiskne ani nehraje</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>Automatické vypnutí zakázáno</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>Automatické vypnutí po 1 hodině</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>Automatické vypnutí po 6 hodinách</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>Spustit disk, hudbu nebo video po vložení</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>Zakázat</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>Povolit</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>Stahování na pozadí</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>Stahování pokračuje během hraní i při vypnuté konzoli</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>Stahování na pozadí vypnuto</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>Stahování na pozadí zapnuto</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>Úroveň černé</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>Rozšířená</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>Při připojení ke službě Xbox Live se hodiny nastaví automaticky a nelze je změnit.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>Barevný prostor HDMI</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>Automaticky</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>Jak se barvy posílají přes HDMI. Automaticky nechá domluvit displej a konzoli</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>Vlastní...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>Název konzole, jak se zobrazuje ve vaší síti</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>Zadejte název této konzole.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>Název konzole: {0}.</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>Austrálie</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>Rakousko</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>Belgie</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>Brazílie</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>Kanada</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>Kolumbie</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>Česká republika</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>Dánsko</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>Finsko</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>Francie</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>Německo</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>Řecko</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>Hongkong (ZAO)</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>Maďarsko</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>Indie</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>Irsko</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>Izrael</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>Itálie</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>Japonsko</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>Mexiko</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>Nizozemsko</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>Nový Zéland</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>Norsko</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>Jiná</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>Polsko</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>Portugalsko</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>Rusko</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Saúdská Arábie</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>Slovensko</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>Jižní Afrika</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>Španělsko</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>Švédsko</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>Švýcarsko</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>Tchaj-wan</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>Turecko</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>Spojené arabské emiráty</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>Spojené království</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>Spojené státy</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>Den</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>Nastavit datum a čas konzole</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>Hodiny jsou nastaveny.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>Hodiny se nenastavily: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>Hodina</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>Minuta</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>Měsíc</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>Nastavit datum a čas</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>Nastavit hodiny na datum a čas uvedený výše</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>Rok</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>Letní čas</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>Zda se hodiny posouvají podle letního času ve vašem časovém pásmu</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>Toto časové pásmo nepoužívá letní čas.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>Letní čas vypnut</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>Letní čas zapnut</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>Digitální výstup</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>Co jde ven přes HDMI a optický zvukový port</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>Dolby Digital s WMA Pro</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>Digitální stereo</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>Zjišťování displeje</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>Konzole se musí restartovat, aby použila nové nastavení zjišťování displeje. Po restartu konzole můžete zvolit nová nastavení digitálního zvuku a HDTV.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>Konzole se ptá displeje, co dokáže zobrazit</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>Zjišťování displeje zakázáno</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>Zjišťování displeje povoleno</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>{0} dop.</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>{0} odp.</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>Jazyk konzole: Průvodce a her. Jazyk Silverdash360 je v nastavení v části Jazyk</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>Místní nastavení</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>Místní nastavení ovlivňuje Rodinné nastavení a bezdrátovou síť. Po nastavení bezdrátové sítě se jeho změna nedoporučuje a nemění region DVD konzole</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>duben</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>srpen</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>prosinec</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>únor</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>leden</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>červenec</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>červen</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>březen</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>květen</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>listopad</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>říjen</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>září</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>Zvuk</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>Změňte nastavení zvukového výstupu a ztlumte zvukové efekty.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>Automatické stahování</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>Zvolte, zda se aktualizace stahují samy.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>Automatické přehrávání</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>Zvolte, zda se disky a média po vložení spustí.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>Hodiny</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>Nastavte datum, čas, formát času a časové pásmo.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>Název konzole</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>Pojmenujte tuto konzoli, jak se zobrazuje ve vaší síti.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>Datum a čas</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>Displej</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>Přizpůsobte obraz svému televizoru.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>Jazyk a místní nastavení</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>Zvolte jazyk a místní nastavení konzole.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>Nastavte a otestujte síťové připojení.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Dálkové ovládání</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Zvolte, které ovladače ovládají konzoli.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>Spuštění a vypnutí</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>Zvolte, co konzole spustí, kdy se sama vypne, a stahování na pozadí.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>Informace o systému</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>Zobrazte informace o systému konzole.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Velikost TV</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>Nastavení PAL</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>PAL-60 pro TV, který zobrazí 60 Hz, jinak PAL-50. Ponechá se, jen pokud to potvrdíte</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>Zvuk měření sledovanosti</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>Zvuk na pozadí pro měření sledovanosti TV. Projeví se po přihlášení ke službě Xbox Live</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>Zvuk na pozadí vypnut</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>Zvuk na pozadí zapnut</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>Referenční úrovně</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>Jak tmavá je černá: Rozšířené pro displej, který zobrazí celý rozsah</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>Rozšířené</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>Střední</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>Standardní</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Oba ovladače</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Které ovladače ovládají konzoli</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Xbox 360 Media Remote</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>Konzole nedokáže zobrazit {0}.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>Vyberte nastavení výstupu s vysokým rozlišením. Po změně se zobrazí dotaz, zda vidíte obraz. Pokud neodpovíte do 10 sekund, konzole se vrátí k původnímu nastavení</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>Nastavení HDTV</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>Optimální rozlišení</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>Rozlišení obrazovky</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>Formát obrazovky</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>Širokoúhlý pro TV 16:9</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>Normální</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>Toto rozlišení je širokoúhlé.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>Širokoúhlý</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>Spořič obrazovky</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>Ztlumit obrazovku po 10 minutách bez stisknutí</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>Spořič obrazovky zakázán</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>Spořič obrazovky povolen</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>Zvukové efekty</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>Vlastní zvuky konzole</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>Zvukové efekty zakázány</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>Zvukové efekty povoleny</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>Spuštění</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Spustit Panel Xbox</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>Co konzole spustí. Panel nastavený přes DashLaunch se spustí místo Panelu Xbox</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>Spustit disk</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Spustit Windows Media Center</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>Formát času</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>Jak konzole a hry zobrazují čas</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>12hodinový formát</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>24hodinový formát</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>Časové pásmo</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>Kde je konzole</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>3D TV</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>Konzole se musí restartovat, aby použila nové nastavení 3D TV.
+
+Restartovat nyní?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>Hry mohou zobrazovat 3D na vašem 3D televizoru</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>3D zakázáno</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>3D povoleno</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>Zadejte velikost obrazovky v centimetrech.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>Zadejte velikost obrazovky v palcích.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>Centimetry (cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>Velikost vašeho TV pro hry, které ji používají</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>Zjistit velikost</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>Zeptat se TV na velikost</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Zadat velikost TV</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>Velikost od jednoho rohu obrazovky k protějšímu</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>Palce (in)</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>Zadejte velikost jako číslo.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>Váš TV neuvádí svou velikost.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>Nenastaveno</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>Jednotky</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>V čem se zadává velikost TV</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>Jiné</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 Abú Zabí</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 Adelaide</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 Aljaška</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 Almaty</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 Arizona</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 Atény</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 Atlantik (USA a Kanada)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 Auckland</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 Azory</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 Bagdád</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 Baja California</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 Baku</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 Bangkok</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 Peking</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 Bělehrad</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 Berlín</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 Bogota</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 Brasília</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 Brisbane</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 Bukurešť</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 Buenos Aires</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 Káhira</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 Kapverdy</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 Caracas</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 Casablanca</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 Střední Amerika</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 Centrální (USA a Kanada)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 Chihuahua</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 Darwin</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 Dháka</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 Východní (USA a Kanada)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 Jekatěrinburg</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 Fidži</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 Grónsko</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 Guam</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 Havaj</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 Helsinky</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 Hobart</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 Hongkong (ZAO)</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 Irkutsk</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 Islámábád</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 Jeruzalém</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 Kábul</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 Kaliningrad</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 Kamčatka</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 Káthmándú</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 Kiribati</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 Krasnojarsk</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 Kuvajt</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 Londýn</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 Magadan</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 Ciudad de México</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 Střední Atlantik</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 Moskva</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 Horský (USA a Kanada)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 Nairobi</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 Nové Dillí</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 Newfoundland</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 Nuku'alofa</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 Omsk</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 Pacifický (USA a Kanada)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 Paříž, Madrid</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 Perth</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 Pretorie</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 Samara</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 Samoa</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 Santiago</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 Sarajevo</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 Saskatchewan</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 Soul</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 Singapur</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 Šalamounovy ostrovy</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 Sredněkolymsk</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 Srí Lanka</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 Sydney</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 Tchaj-pej</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 Teherán</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 Tokelau</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 Tokio</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 Vladivostok</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 Západní střední Afrika</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 Jakutsk</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 Rangún</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Hra Arcade</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>Předmět avatara</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>Nezávislá hra</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>Games on Demand</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>Obrázek hráče</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>Hra</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>Upoutávka</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Video ze hry</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>Nainstalovaná hra</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>Aktualizace titulu</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>Doplněk</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Videoklip</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>Podcast</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>Obsah vydavatele</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>Uložená hra</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>Stažený obsah</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>Motiv</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>Epizoda TV</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>Obsah {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Stažený obsah původního Xboxu</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Hra pro původní Xbox</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Uložená hra původního Xboxu</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>Hra XNA</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>Hledají se aktualizace...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>Soubory na disku nelze přečíst.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>Počkejte, až se zásuvka zavře a disk se načte.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>V jednotce není disk.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>{0} není na této konzoli nainstalováno.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>Spouští se {0}...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>Spouští se disk...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>APLIKACE</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARCADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>DEMO</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>DISK</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>HOMEBREW</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>INDIE</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>smazat</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>del</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>mezera</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>nové</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>Nenainstalováno</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>Herní disk</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Disk původního Xboxu</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} je přidán mezi aplikace.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} je přidán mezi hry.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Přidat složku</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash nedokáže otevřít {0}.</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>Média na této jednotce nelze přehrát.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>Knihovnu se nepodařilo změnit: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>Zařadit mezi aplikace</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>Hry</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>Zařadit mezi hry</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>Odebrat z knihovny</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>Teď je mezi aplikacemi</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>Teď je mezi hrami</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>Hledat aplikace</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>Zobrazit aplikace v jejích složkách</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>Hledat hry</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>Zobrazit hry v jejích složkách</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>Přestat prohledávat</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>Teď se v ní hledají aplikace</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>Teď se v ní hledají hry</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>Tato složka je prázdná.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>soubory</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>Přidat {0} do knihovny</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>Jednotky</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>Prohledávat {0} pro knihovnu</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>Prohledávané složky</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A otevřít   B zpět</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A zvolit   B zrušit</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A spustit   Y přidat do knihovny   B zpět</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A otevřít   Y prohledávat pro knihovnu   B zpět</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>Načítá se...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>Tapeta je obrázek JPEG nebo PNG.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0} není připojeno. Y ho přestane prohledávat.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0} je obsah typu {1} a nespouští žádný titul.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>Vyberte obrázek JPEG nebo PNG pro tapetu.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>je prázdný</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>{0} se nepodařilo použít: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>Tuto složku se nepodařilo přečíst: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>Čte se {0}...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0} už není v knihovně.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Přejděte na složku v jednotkách a stiskněte Y</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>Spustitelný soubor</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>Nepřipojeno</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Spustitelný soubor původního Xboxu</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  titul {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  hledají se aplikace</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  hledají se hry</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>V {0} se budou hledat aplikace.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>V {0} se budou hledat hry.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>{0} se už neprohledává.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>Přístup k {0} je odepřen.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} už existuje.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>Obsah {0} nelze zobrazit: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} neexistuje.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>Jednotka je plná.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: chyba {1:X8}.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>Složka pro {0} neexistuje.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} je složka.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>Mezi jednotkami nelze přesouvat.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>Jednotka {0} neexistuje.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} není složka.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} není prázdný.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>Čtení selhalo: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} je jen pro čtení.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>Zápis selhal: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>d. M. yyyy</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>d. M. yyyy H:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP přestalo přijímat připojení: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>Klient FTP připojen</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>Klient FTP odpojen</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>Server FTP naslouchá na portu {0}</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP přijalo {0} ({1} bajtů)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP odeslalo {0} ({1} bajtů)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>Relace FTP skončila: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>Server FTP zastaven</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>aplikace</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>Zavírá se zásuvka disku</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>zpět do hry</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A hrát   START podrobnosti   X hledat   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>zavřít zásuvku</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>otevřít zásuvku</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>Hledá se obsah...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>Zatím jste nic nehráli. Vaše hry a aplikace jsou v dalších sekcích.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>Otevírá se zásuvka disku</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} aplikace</value>
+  </data>
+  <data name="Home.Summary.Apps.Few" xml:space="preserve">
+    <value>{0} aplikace</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} aplikací</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} hra</value>
+  </data>
+  <data name="Home.Summary.Games.Few" xml:space="preserve">
+    <value>{0} hry</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} her</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB sekce</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>Nepřihlášen</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>Čte se obsah konzole...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>aplikace</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>hry</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>domů</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A vybrat</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>já</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>média</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>nastavení</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}, jako konzole</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>jazyk</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A použít jazyk   B zpět</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>čeština</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>Vybrán</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>Silverdash360 se znovu spouští ve vybraném jazyce...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>Stejný jako konzole</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>Uloženo. Spusťte Silverdash360 znovu, aby se zobrazil ve vybraném jazyce.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} aplikace</value>
+  </data>
+  <data name="Library.Apps.Few" xml:space="preserve">
+    <value>{0} aplikace</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} aplikací</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} hra</value>
+  </data>
+  <data name="Library.Games.Few" xml:space="preserve">
+    <value>{0} hry</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} her</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  naposledy hráno {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X hledat   Y {1}   BACK možnosti</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A podrobnosti   START hrát</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A hrát   START podrobnosti</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>obaly</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A jen písmena</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>seznam</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A zobrazit {0}</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>Hledá se obsah...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>Na této konzoli nebyly nalezeny žádné aplikace.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>Na této konzoli nebyly nalezeny žádné hry.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>Filtru tu nic neodpovídá. BACK ho změní.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>Součást konzole</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>Hledá se obsah...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>Hledá se obsah... nalezeno: {0}</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>Hledají se hry a aplikace...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>Hledá se {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>Hledají se aplikace v doplňcích...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Hledá se ve složkách Apps a Games...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>Hledá se v balíčcích homebrew...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>Otevírá se uložená knihovna...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>Čte se balíček {0} z {1}...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>Čte se profil...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>Ukládá se knihovna...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>Titul {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} úspěch</value>
+  </data>
+  <data name="Me.AchievementsEarned.Few" xml:space="preserve">
+    <value>{0} úspěchy</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} úspěchů</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  naposledy hráno {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A podrobnosti   X přátelé   Y přihlásit se</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>Zatím žádné hrané tituly.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>Nepřihlášen</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>Offline profil</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Stisknutím Y se přihlaste k profilu.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} z {0} úspěchu</value>
+  </data>
+  <data name="Me.TitleAchievements.Few" xml:space="preserve">
+    <value>{1} z {0} úspěchů</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1} z {0} úspěchů</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>{0} hraný titul</value>
+  </data>
+  <data name="Me.TitlesPlayed.Few" xml:space="preserve">
+    <value>{0} hrané tituly</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>{0} hraných titulů</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Hra pro Xbox 360</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Hra pro Xbox</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>Film na DVD</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} video ze služby Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Few" xml:space="preserve">
+    <value>{0} videa ze služby Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} videí ze služby Xbox Live</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Hudba, videa a obrázky</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>Přehrát disk</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>Hledat mediální servery</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>Nalezen {0}</value>
+  </data>
+  <data name="Media.Search.Found.Few" xml:space="preserve">
+    <value>Nalezeny {0}</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>Nalezeno {0}</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>V síti nebyl nalezen žádný</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>Hledají se mediální servery...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player, Plex, Kodi a další servery DLNA</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360 nedokáže přehrát soubory {0}.</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>Tuto složku se nepodařilo přečíst: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>Není tu žádná hudba, videa ani obrázky.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>Není tu žádná hudba.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>Nejsou tu žádné obrázky.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>Nejsou tu žádná videa.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>vše</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>hudba</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>obrázky</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>videa</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A otevřít   LB RB filtr   B zpět</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>Načítá se...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>média</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>Nedostupné</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>Tato jednotka nebo mediální server už není dostupný.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}, který Xbox 360 nedokáže přehrát</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>Konzole disk nespustila.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>Mediální server, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0} odmítl zobrazit obsah složky ({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Filmy, TV a videa ze služby Xbox Live</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0} už není na konzoli.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Stažená videa</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>Balíček videa se neotevřel: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>V {0} není žádné video, které konzole přehraje.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>Pevný disk</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>Paměťová jednotka</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>Úložiště USB {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} odpověděl {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>Server ukončil připojení.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>Server ukončil připojení předčasně.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>Server neodpověděl.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>Není to odpověď HTTP: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>Hudba</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>Obrázek</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} není mediální server.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>tohoto formátu</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>Další nastavení: název hostitele a alternativní adresa MAC</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>Název hostitele</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>Zadejte název hostitele.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>Alternativní adresa MAC</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>Zadejte alternativní adresu MAC: 12 šestnáctkových číslic.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 šestnáctkových číslic; prázdné pro žádnou</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} není platná adresa MAC.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>Automaticky</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>Chcete-li to nastavit, zvolte Ručně.</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>Nastavte síťové připojení</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>Nepřipojeno</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>Kabelové</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>Bezdrátové</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>Bezdrátové: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>Základní nastavení: servery DNS</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>Zadejte primární server DNS.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>Uložit tato nastavení</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>Brána</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>Zadejte bránu, například 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} není platná brána.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>Adresa IP</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>Zadejte adresu IP, například 192.168.1.10.</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} není platná adresa IP.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>Primární server DNS</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>Zadejte primární server DNS, například 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} není platný primární server DNS.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>Sekundární server DNS</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>Zadejte sekundární server DNS, například 192.168.1.2.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} není platný sekundární server DNS.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>Maska podsítě</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>Zadejte masku podsítě, například 255.255.255.0.</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} není platná maska podsítě.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>Základní nastavení: adresa IP konzole</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>Zadejte adresu IP a masku podsítě.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>Ručně</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>Nedostupné</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>Nastavení sítě se neuložilo: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>Nenastaveno</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>Upřesnit nastavení</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>Konfigurovat síť</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>Nastavení DNS</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>Nastavení IP</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>Nastavení sítě</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>Nastavení PPPoE</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>Statistiky sítě</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Test připojení k Xbox Live</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>Bezdrátová síť</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>Vymazat nastavení</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>Vypnout PPPoE a vymazat jeho nastavení</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE je vypnuto.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>Další nastavení: PPPoE pro připojení k internetu, které vyžaduje uživatelské jméno</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>Zadejte heslo.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>Nastavení PPPoE je uloženo.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>Název služby</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>Zadejte název služby.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>Zadejte uživatelské jméno.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>Obnovit výchozí nastavení</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>Další nastavení: zapomenout všechna nastavení sítě</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>Nastavení sítě je obnoveno na výchozí.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>Opravdu chcete obnovit výchozí nastavení sítě?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>Nastavení sítě je uloženo.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>Nezabezpečená</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>Nepodporováno</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>Změřit latenci, ztrátu paketů a rychlosti připojení</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Mb/s</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>Připojení</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>Blokováno</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>Otestovat znovu</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>Spustit test znovu</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>Testuje se...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>Připojeno</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>Zjistit, zda se konzole dostane na internet a k Xbox Live</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>Selhalo</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>Rychlost stahování</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>Latence</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>Síť</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>Ztráta paketů</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>Síla signálu</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>Rychlost odesílání</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Rychlost Wi-Fi</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>Testuje se...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>Neznámé</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>Zadejte heslo: 8 až 63 znaků nebo 64 šestnáctkových číslic.</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>Zadejte klíč WEP: 5 nebo 13 znaků, nebo 10 nebo 26 šestnáctkových číslic.</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>Uložena: používá se síťový kabel</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>Konzole se nedokáže připojit k tomuto typu sítě.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>Připojena</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>Připojeno k {0}.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>Připojuje se...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>Připojuje se k {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>Konzole se nedokázala připojit k {0}. Zkontrolujte heslo a zkuste to znovu.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>Základní nastavení: bezdrátová síť</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>Odpojit</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>Zapomenout {0}</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>Konzole zapomněla {0}.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>Toto není platné heslo.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>Toto není platný klíč WEP.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>Nebyly nalezeny žádné sítě: hledat znovu</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>Nepřipojena</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>Konzole se nepřipojila k {0}: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>{0} je uložena. Dokud je zapojen síťový kabel, konzole používá ten; chcete-li použít {0}, odpojte ho.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>Hledat bezdrátové sítě</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>Hledat znovu</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>Hledá se...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>Tato síť není zabezpečená. Kdokoli v blízkosti může vidět, co přes ni posíláte. Připojit se přesto?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>Tento obrázek nelze zobrazit.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>Tento obrázek nelze zobrazit: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0} z {1}   VLEVO VPRAVO další   A spustit prezentaci   B zpět</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0} z {1}   VLEVO VPRAVO další   A zastavit prezentaci   B zpět</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>Není co zobrazit.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>Je příliš velký na zobrazení.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>Toto nelze přehrát.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>Toto nelze přehrát: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>Nepodařilo se otevřít: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>Konec fronty.   X předchozí   Y další</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>hudba</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>Není co přehrát.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0} z {1}   X předchozí   Y další</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>Rodina</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>Zábava</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>Underground</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>hledat</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Zadejte název, vydavatele nebo ID titulu</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A psát   X smazat   Y klávesnice   vpravo výsledky   B zpět</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>Výrazu „{0}“ nic neodpovídá.</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} výsledek</value>
+  </data>
+  <data name="Search.Results.Few" xml:space="preserve">
+    <value>{0} výsledky</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} výsledků</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>Aplikace  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>Hra  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>O aplikaci Silverdash360</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Vytvořeno pomocí Silverlight360</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>Vyhledat aktualizace</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>Hledat novou verzi na GitHubu</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>Čas konzole</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>Ladicí server</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>Zapnut, ale neběží: viz protokol</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>Vypnut. Kdokoli v síti by ho mohl ovládat</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>Zapnut na {0}:{1}, bez hesla</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>Ladicí server zapnut: kdokoli v síti může ovládat Silverdash, bez hesla.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>Prohlížeč souborů</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>Všechny soubory na jednotkách konzole</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>Spouštět server FTP se Silverdash</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Zpřístupní jednotky konzole přes FTP vždy, když běží Silverdash</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>Server FTP se nespustil: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>Heslo FTP</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>Heslo, kterým se přihlašují klienti FTP</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>Heslo, kterým se přihlašují klienti FTP.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>Server FTP</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Vypnut. Stisknutím A zpřístupníte jednotky konzole.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  uživatel {2}  heslo {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>Uživatelské jméno FTP</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>Jméno, kterým se přihlašují klienti FTP</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>Jméno, kterým se přihlašují klienti FTP.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>Klávesnice se neotevřela: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>Jazyk, ve kterém je Silverdash360</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>Zapnuto</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>Obnovit knihovnu</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>Znovu přečíst všechny balíčky</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>Čte se...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Návrat do Panelu Xbox</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Ukončit Silverdash</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>Běží jako titul</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>Běží z</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>neznámé</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>Prohledávané složky</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>Další složky k hledání her a aplikací</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>Najít hru nebo aplikaci</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>Přihlásit se</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>Nepřihlášen</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>Přihlášen jako {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>Úložiště</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{1} v {0} položce</value>
+  </data>
+  <data name="Settings.Storage.Detail.Few" xml:space="preserve">
+    <value>{1} v {0} položkách</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{1} v {0} položkách</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>Nastavení systému</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>Displej, zvuk, hodiny, spuštění a další</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>Verze systému</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Motiv</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>tato konzole</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>nedostupné ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Verze</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, sestavení {1} (commit {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, sestavení {1} (commit {2}, se změnami)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>Uvítací obrazovka</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>Základní nastavení jako při prvním spuštění</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>Zobrazit podrobnosti (START hraje)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>Hrát (START zobrazí podrobnosti)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>Všechna úložiště</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>Pevný disk</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Arcade</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>Dema</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>Vše</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>Homebrew</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>Indie a XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>Nainstalované</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>Nenainstalované</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Původní Xbox</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Hry pro Xbox 360</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A změnit   X o krok zpět   B hotovo</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>Tlačítko A</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>Seřadit podle</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>Uloženo na</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>Zobrazení</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>Naposledy hrané</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>Velikost</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>Úložiště {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Testovací knihovna</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} titul</value>
+  </data>
+  <data name="Shelf.Titles.Few" xml:space="preserve">
+    <value>{0} tituly</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>{0} titulů</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>Úložiště USB {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>Obaly</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>Seznam</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>Nic tu není.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>doplňky</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>vše</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>aplikace</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>hry</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>média</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>uložené hry</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>aktualizace</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>úložiště</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A otevřít titul   LB RB filtr   B zpět</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 B</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{1} v {0} položce</value>
+  </data>
+  <data name="Storage.Total.Few" xml:space="preserve">
+    <value>{1} v {0} položkách</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{1} v {0} položkách</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>Tento obsah je poškozený.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Panel Xbox se nepodařilo spustit.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>Nepodařilo se spustit (chyba {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>{0} se nepodařilo spustit.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>Tento obsah není zcela stažen.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} je v testovací knihovně: není co spustit.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} kB</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>ID konzole</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. Všechna práva vyhrazena.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Videoherní a zábavní systém Xbox 360™</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>Obnovením systémových nastavení se všechna nastavení konzole vrátí na výchozí hodnoty. Chcete obnovit výchozí nastavení?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>Obnovit nastavení systému</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>Sériové číslo konzole</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>Panel: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>Nastavení konzole nelze přečíst: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}, od příštího spuštění konzole.</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>Aktuální</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>Váš displej nepodporuje {0}.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>Projeví se hned.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>Projeví se při příštím spuštění konzole.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>Konzole se restartuje, aby se projevilo.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>Silverdash360 se znovu spustí, aby se projevilo.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360 se s ním znovu spustí a vrátí se zpět, pokud ho neponecháte.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>Vlastní nastavení konzole, jak je má Panel Xbox v Nastavení konzole.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A změnit   B zpět</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>{0} se nezměnilo: {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>Nastavení systému se neobnovilo: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>Obnovuje se nastavení systému a konzole se restartuje...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>Konzole se restartuje...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>Silverdash360 se znovu spouští...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>Nastavení systému</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>Ne, vrátit zpět</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>Vrací se zpět a Silverdash360 se znovu spouští...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>Ano, ponechat nové nastavení</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>{0} ponecháno.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A vybrat</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>Nastavení displeje se změnilo. Chcete ponechat nové nastavení? Vrátí se za {0} s.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>Zkouší se jiný způsob zobrazení, Silverdash360 se znovu spouští...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>Nastavení displeje</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>Váš TV má {0}.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Součást Panelu Xbox</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Motiv Panelu Xbox {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>Ten, který jste uložili pro {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>Ten uložený pro stav bez přihlášení</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>Vlastní motiv</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>Odstraňuje se {0}...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (vestavěný motiv Panelu Xbox se nepodařilo přečíst)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (z Panelu Xbox)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (motiv Panelu Xbox {1} není nainstalován)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>Upravit aktuální motiv</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>Jeho barvy a tapety, složené z jiných motivů a vašich obrázků</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>motiv</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>používá se</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A použít motiv   B zpět</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A použít motiv   X odstranit   B zpět</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>Načítá se {0}...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Stisknutím X znovu odstraníte {0} pro všechny.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>Uložen v Silverdash pro všechny na této konzoli</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>Barvy prvního panelu Xbox 360, bez tapety</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbon)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (výchozí)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Stejný jako Panel Xbox</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>Motiv, který tam používá přihlášený profil</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>Bez tapety, obvyklé barvy</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>Zvýraznění</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>Pozadí, vpravo dole</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>Pozadí, střed</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>Pozadí, vlevo nahoře</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>Panely</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>Vedlejší text</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>Vybraný panel</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>upravit motiv</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>Vyberte barvu, chcete-li ji změnit, nebo tapetu, chcete-li ji vzít z motivu nebo obrázku na jednotkách konzole. Stejně jako čepele prvního panelu sdílejí i sekce čtyři tapety: Xbox Live, Hry, Média a Systém.</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A změnit   B zpět bez uložení</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A použít barvu   B ponechat starou</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>žádná</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>Použít vždy, když je přihlášen {0}</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>Použít, když není nikdo přihlášen</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>Uložit jako...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>Můj motiv</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>Název motivu pro všechny na této konzoli.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>Uložit pod názvem v Silverdash pro všechny na této konzoli</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>Uložit motiv jako</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>Uložit i pro stav bez přihlášení</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>Použít pro {0} i když není nikdo přihlášen</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>Ukládá se...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>Ukládá se {0}...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} kB</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>Hry</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>Domů, aplikace a já (čepel Xbox Live)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>Nastavení (čepel Systém)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>Vaše barvy a tapety</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>Tapeta {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>Tajný úspěch</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>Hrajte dál a odemknete ho.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  odemčeno {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} z {0} úspěchu</value>
+  </data>
+  <data name="Title.Achievements.Few" xml:space="preserve">
+    <value>{1} z {0} úspěchů</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1} z {0} úspěchů</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>Úspěchy</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>Hrát</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>Hrát disk {0}</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>Hrát z disku</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>Hrát verzi {0}</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>Přejmenovat</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>Uložený obsah</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>Použít vlastní název</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>titul {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>verze {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>naposledy hráno {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A vybrat   B zpět   LB RB seznamy</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>Načítá se...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>Titul nenalezen</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>Název, který knihovna zobrazuje pro tento titul.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>Přejmenovat</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>Nepodařilo se přejmenovat: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>poškozeno</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>Spustitelný soubor  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>částečně staženo</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>{0} na této konzoli</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>Nenainstalováno</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>úspěchy</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>Tento titul nemá žádné úspěchy.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>Čtou se úspěchy...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>obsah</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>Pro tento titul není nic uloženo.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>Čte se...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>Nejnovější vydání odsud nelze nainstalovat.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>{0} se přeskakuje.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>Nepodařilo se spojit s GitHubem. Zkontrolujte, zda je konzole připojena k internetu.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>Odpověď GitHubu nelze přečíst.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Silverdash360 je aktuální ({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>Stahování selhalo: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>Stahuje se {0}...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>Stažený soubor nelze přečíst: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>Do složky panelu nelze zapisovat.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub odpověděl {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>aktualizace</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>Nepodařilo se nainstalovat: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>Instaluje se {0}...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>Je k dispozici {0}</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>Později</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>Zeptat se znovu při příštím spuštění Silverdash</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A vybrat   B později</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>a {0} další</value>
+  </data>
+  <data name="Update.NotesMore.Few" xml:space="preserve">
+    <value>a {0} další</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>a {0} dalších</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>Žádná aktualizace</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>Aktualizovat nyní</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>Stáhnout, nainstalovat a spustit</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>Přeskočit tuto verzi</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>Už se neptat na {0}</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>Spouští se {0}...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>Stažený soubor není z vydání: jeho SHA-256 se liší.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>Stažený soubor má {0} bajtů, ne {1}.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>Máte {0}.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>Jeho adresář je poškozený.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>Neobsahuje Silverdash360.dll.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>Není to zip.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} by se ocitl mimo složku panelu.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>{0} z něj nelze přečíst.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Součást Panelu Xbox</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>tapeta</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A vybrat   B zpět</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>Bez tapety</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>Jen barvy pozadí</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>Tento motiv nemá žádné tapety, které Silverdash dokáže zobrazit.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>Tapeta {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>Obrázek na jednotkách konzole</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG nebo PNG, nejvýše {0} MB</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>Obrázek je větší než {0} MB.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>Čte se motiv...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} kB</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>Tapeta {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>tapeta {0} z</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>přináší vám</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Přejít do Silverdash360</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>Několik nastavení na začátek. Najdete je i v Nastavení, budete-li je chtít později změnit.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>Tato verze má nová nastavení, označená jako nová. Najdete je i v Nastavení, budete-li je chtít později změnit.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A změnit   B pokračovat</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Vítejte v Silverdash360</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>Nastavení {0}/{1:X} nelze přečíst.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>Hodiny se nenastavily ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>Konzole se nepojmenovala ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>Nastavení {0}/{1:X} se nezapsalo ({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>Reproduktory se nenastavily ({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>Možnost videa {0} se nenastavila ({1:X8}).</value>
+  </data>
+</root>

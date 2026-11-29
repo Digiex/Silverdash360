@@ -56,7 +56,7 @@ plugins:
           name: English
           build: true
         - locale: es
-          name: Español
+          name: español
           build: true
           site_description: Un panel para la Xbox 360
           # The theme's own words (Previous, Next, Search docs...) in the language.
@@ -67,7 +67,7 @@ plugins:
             Installing: Instalación
             Updating: Actualización
         - locale: pt
-          name: Português
+          name: português
           build: true
           site_description: Um painel para o Xbox 360
           theme:

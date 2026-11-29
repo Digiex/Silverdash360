@@ -292,9 +292,74 @@ def check():
             missing = set(english_keys) - have
         if missing:
             print('%s: %d of %d strings not translated (shown in English)' % (code, len(missing), len(english_keys)))
+    problems += check_font()
     print('%d strings in English, %d keys used; %s' % (len(english_keys), len(used),
                                                        'no problems' if problems == 0 else '%d problems' % problems))
     return 1 if problems else 0
+
+
+# The runtime's fonts, beside default.xex: its default font is Segoe Xbox
+# with Xbox JK for the characters Segoe Xbox hasn't (npctrl.dll's
+# "Portable User Interface"); Core/Languages.cs puts Traditional Chinese
+# in Segoe Xbox with Xbox TC, Turkish in Segoe Xbox with Silverdash360 Latin
+# (tools/latin_font.py), and Simplified Chinese in Noto Sans SC.
+RUNTIME_FONTS = {'segoe': 'SegoeXbox-Regular.ttf', 'tc': 'XenonCLatin.ttf', 'jk': 'XenonJKLatin.ttf'}
+FONTS_OF = {'zh-hans': ['noto'], 'zh-hant': ['segoe', 'tc'], 'tr': ['segoe', 'latin', 'jk']}
+DEFAULT_FONTS = ['segoe', 'jk']
+
+
+def runtime_fonts():
+    """The folder with the runtime's fonts: a build's, else the SDK's."""
+    places = [os.path.join(PROJECT, 'bin', c, 'xbox') for c in ('Debug', 'Release')]
+    sdk = os.environ.get('SILVERLIGHT360') or os.path.join(os.path.dirname(ROOT), 'XboxSilverlightSdk')
+    runtime = os.path.join(sdk, 'runtime')
+    if os.path.isdir(runtime):
+        places += sorted((os.path.join(runtime, d, 'package') for d in os.listdir(runtime)), reverse=True)
+    for place in places:
+        if all(os.path.exists(os.path.join(place, f)) for f in RUNTIME_FONTS.values()):
+            return place
+    return None
+
+
+def check_font():
+    # A character none of a language's fonts has is shown as a box.
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        print('fontTools is not installed, so the fonts are not checked (pip install fonttools)')
+        return 0
+    cmaps = {}
+    noto = os.path.join(PROJECT, 'Assets', 'Fonts', 'NotoSansSC-Silverdash360.ttf')
+    if os.path.exists(noto):
+        cmaps['noto'] = set(TTFont(noto).getBestCmap())
+    latin = os.path.join(PROJECT, 'Assets', 'Fonts', 'Silverdash360Latin.ttf')
+    if os.path.exists(latin):
+        cmaps['latin'] = set(TTFont(latin).getBestCmap())
+    place = runtime_fonts()
+    if place:
+        for name, file in RUNTIME_FONTS.items():
+            cmaps[name] = set(TTFont(os.path.join(place, file), lazy=True).getBestCmap())
+    else:
+        print("The runtime's fonts weren't found (build first), so only zh-hans's font is checked")
+    problems = 0
+    for name in sorted(os.listdir(STRINGS)):
+        match = re.match(r'Strings(?:\.(.+))?\.resx$', name)
+        if not match:
+            continue
+        language = match.group(1) or 'en'
+        path = os.path.join(STRINGS, name)
+        fonts = FONTS_OF.get(language, DEFAULT_FONTS)
+        if not all(f in cmaps for f in fonts):
+            continue
+        has = set().union(*(cmaps[f] for f in fonts))
+        missing = sorted(set(c for _, v, _ in read_resx(path) for c in v if ord(c) not in has and not c.isspace()))
+        if missing:
+            problems += 1
+            if language == 'zh-hans':
+                print('zh-hans: the font has no %s: run tools/cjk_font.py again' % ''.join(missing))
+            else:
+                print('%s: the fonts (%s) have no %s' % (language, ', '.join(RUNTIME_FONTS.get(f, f) for f in fonts), ''.join(missing)))
+    return problems
 
 
 def add(path):

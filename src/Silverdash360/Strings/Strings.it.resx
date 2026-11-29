@@ -1,0 +1,2976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.InstallingUpdate" xml:space="preserve">
+    <value>Installazione di un aggiornamento...</value>
+  </data>
+  <data name="App.SomethingWentWrong" xml:space="preserve">
+    <value>Si è verificato un problema: {0}</value>
+  </data>
+  <data name="App.UpdateFailed" xml:space="preserve">
+    <value>Aggiornamento non riuscito: {0}</value>
+  </data>
+  <data name="Console.AutoDownloads.Description" xml:space="preserve">
+    <value>Scarica da sé gli aggiornamenti di giochi e app</value>
+  </data>
+  <data name="Console.AutoDownloads.Off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="Console.AutoDownloads.On" xml:space="preserve">
+    <value>Attivato</value>
+  </data>
+  <data name="Console.AutoOff" xml:space="preserve">
+    <value>Spegnimento automatico</value>
+  </data>
+  <data name="Console.AutoOff.Description" xml:space="preserve">
+    <value>Spegne la console se per un po' non si preme né si gioca nulla</value>
+  </data>
+  <data name="Console.AutoOff.Disabled" xml:space="preserve">
+    <value>Spegnimento automatico disattivato</value>
+  </data>
+  <data name="Console.AutoOff.Hour1" xml:space="preserve">
+    <value>Spegnimento automatico dopo 1 ora</value>
+  </data>
+  <data name="Console.AutoOff.Hours6" xml:space="preserve">
+    <value>Spegnimento automatico dopo 6 ore</value>
+  </data>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>Avvia un disco, musica o video appena inserito</value>
+  </data>
+  <data name="Console.AutoPlay.Disable" xml:space="preserve">
+    <value>Disabilita</value>
+  </data>
+  <data name="Console.AutoPlay.Enable" xml:space="preserve">
+    <value>Abilita</value>
+  </data>
+  <data name="Console.BackgroundDownloads" xml:space="preserve">
+    <value>Download di sfondo</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Description" xml:space="preserve">
+    <value>I download proseguono durante il gioco e a console spenta</value>
+  </data>
+  <data name="Console.BackgroundDownloads.Off" xml:space="preserve">
+    <value>Download di sfondo disattivati</value>
+  </data>
+  <data name="Console.BackgroundDownloads.On" xml:space="preserve">
+    <value>Download di sfondo attivati</value>
+  </data>
+  <data name="Console.BlackLevel" xml:space="preserve">
+    <value>Livello del nero</value>
+  </data>
+  <data name="Console.BlackLevel.Extended" xml:space="preserve">
+    <value>Esteso</value>
+  </data>
+  <data name="Console.Clock.SetByLive" xml:space="preserve">
+    <value>Con la connessione a Xbox Live, l'orologio viene impostato automaticamente e non si può modificare.</value>
+  </data>
+  <data name="Console.ColorSpace" xml:space="preserve">
+    <value>Spazio colore HDMI</value>
+  </data>
+  <data name="Console.ColorSpace.Auto" xml:space="preserve">
+    <value>Automatico</value>
+  </data>
+  <data name="Console.ColorSpace.Description" xml:space="preserve">
+    <value>Come vengono inviati i colori via HDMI. Automatico lascia che schermo e console si accordino</value>
+  </data>
+  <data name="Console.ColorSpace.Source" xml:space="preserve">
+    <value>Sorgente</value>
+  </data>
+  <data name="Console.ConsoleName.Custom" xml:space="preserve">
+    <value>Personalizzato...</value>
+  </data>
+  <data name="Console.ConsoleName.Description" xml:space="preserve">
+    <value>Il nome della console, come appare sulla rete</value>
+  </data>
+  <data name="Console.ConsoleName.Enter" xml:space="preserve">
+    <value>Inserisci un nome per questa console.</value>
+  </data>
+  <data name="Console.ConsoleName.Named" xml:space="preserve">
+    <value>Nome della Console: {0}.</value>
+  </data>
+  <data name="Console.Country.Argentina" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="Console.Country.Australia" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="Console.Country.Austria" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="Console.Country.Belgium" xml:space="preserve">
+    <value>Belgio</value>
+  </data>
+  <data name="Console.Country.Brazil" xml:space="preserve">
+    <value>Brasile</value>
+  </data>
+  <data name="Console.Country.Canada" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+  <data name="Console.Country.Chile" xml:space="preserve">
+    <value>Cile</value>
+  </data>
+  <data name="Console.Country.Colombia" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="Console.Country.CzechRepublic" xml:space="preserve">
+    <value>Repubblica Ceca</value>
+  </data>
+  <data name="Console.Country.Denmark" xml:space="preserve">
+    <value>Danimarca</value>
+  </data>
+  <data name="Console.Country.Finland" xml:space="preserve">
+    <value>Finlandia</value>
+  </data>
+  <data name="Console.Country.France" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="Console.Country.Germany" xml:space="preserve">
+    <value>Germania</value>
+  </data>
+  <data name="Console.Country.Greece" xml:space="preserve">
+    <value>Grecia</value>
+  </data>
+  <data name="Console.Country.HongKongSAR" xml:space="preserve">
+    <value>RAS di Hong Kong</value>
+  </data>
+  <data name="Console.Country.Hungary" xml:space="preserve">
+    <value>Ungheria</value>
+  </data>
+  <data name="Console.Country.India" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="Console.Country.Ireland" xml:space="preserve">
+    <value>Irlanda</value>
+  </data>
+  <data name="Console.Country.Israel" xml:space="preserve">
+    <value>Israele</value>
+  </data>
+  <data name="Console.Country.Italy" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="Console.Country.Japan" xml:space="preserve">
+    <value>Giappone</value>
+  </data>
+  <data name="Console.Country.Korea" xml:space="preserve">
+    <value>Corea</value>
+  </data>
+  <data name="Console.Country.Mexico" xml:space="preserve">
+    <value>Messico</value>
+  </data>
+  <data name="Console.Country.Netherlands" xml:space="preserve">
+    <value>Paesi Bassi</value>
+  </data>
+  <data name="Console.Country.NewZealand" xml:space="preserve">
+    <value>Nuova Zelanda</value>
+  </data>
+  <data name="Console.Country.Norway" xml:space="preserve">
+    <value>Norvegia</value>
+  </data>
+  <data name="Console.Country.Other" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="Console.Country.Poland" xml:space="preserve">
+    <value>Polonia</value>
+  </data>
+  <data name="Console.Country.Portugal" xml:space="preserve">
+    <value>Portogallo</value>
+  </data>
+  <data name="Console.Country.Russia" xml:space="preserve">
+    <value>Russia</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Arabia Saudita</value>
+  </data>
+  <data name="Console.Country.Singapore" xml:space="preserve">
+    <value>Singapore</value>
+  </data>
+  <data name="Console.Country.Slovakia" xml:space="preserve">
+    <value>Slovacchia</value>
+  </data>
+  <data name="Console.Country.SouthAfrica" xml:space="preserve">
+    <value>Sudafrica</value>
+  </data>
+  <data name="Console.Country.Spain" xml:space="preserve">
+    <value>Spagna</value>
+  </data>
+  <data name="Console.Country.Sweden" xml:space="preserve">
+    <value>Svezia</value>
+  </data>
+  <data name="Console.Country.Switzerland" xml:space="preserve">
+    <value>Svizzera</value>
+  </data>
+  <data name="Console.Country.Taiwan" xml:space="preserve">
+    <value>Taiwan</value>
+  </data>
+  <data name="Console.Country.Turkey" xml:space="preserve">
+    <value>Turchia</value>
+  </data>
+  <data name="Console.Country.UnitedArabEmirates" xml:space="preserve">
+    <value>Emirati Arabi Uniti</value>
+  </data>
+  <data name="Console.Country.UnitedKingdom" xml:space="preserve">
+    <value>Regno Unito</value>
+  </data>
+  <data name="Console.Country.UnitedStates" xml:space="preserve">
+    <value>Stati Uniti</value>
+  </data>
+  <data name="Console.DateAndTime.Day" xml:space="preserve">
+    <value>Giorno</value>
+  </data>
+  <data name="Console.DateAndTime.Description" xml:space="preserve">
+    <value>Imposta data e ora della console</value>
+  </data>
+  <data name="Console.DateAndTime.Done" xml:space="preserve">
+    <value>L'orologio è impostato.</value>
+  </data>
+  <data name="Console.DateAndTime.Failed" xml:space="preserve">
+    <value>L'orologio non è stato impostato: {0}</value>
+  </data>
+  <data name="Console.DateAndTime.Hour" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="Console.DateAndTime.Minute" xml:space="preserve">
+    <value>Minuto</value>
+  </data>
+  <data name="Console.DateAndTime.Month" xml:space="preserve">
+    <value>Mese</value>
+  </data>
+  <data name="Console.DateAndTime.Set" xml:space="preserve">
+    <value>Imposta data e ora</value>
+  </data>
+  <data name="Console.DateAndTime.Set.Description" xml:space="preserve">
+    <value>Imposta l'orologio sulla data e l'ora qui sopra</value>
+  </data>
+  <data name="Console.DateAndTime.Year" xml:space="preserve">
+    <value>Anno</value>
+  </data>
+  <data name="Console.DaylightSaving" xml:space="preserve">
+    <value>Ora legale</value>
+  </data>
+  <data name="Console.DaylightSaving.Description" xml:space="preserve">
+    <value>Se l'orologio segue l'ora legale del tuo fuso orario</value>
+  </data>
+  <data name="Console.DaylightSaving.None" xml:space="preserve">
+    <value>Questo fuso orario non usa l'ora legale.</value>
+  </data>
+  <data name="Console.DaylightSaving.Off" xml:space="preserve">
+    <value>Ora legale disattivata</value>
+  </data>
+  <data name="Console.DaylightSaving.On" xml:space="preserve">
+    <value>Ora legale attivata</value>
+  </data>
+  <data name="Console.DigitalOutput" xml:space="preserve">
+    <value>Uscita digitale</value>
+  </data>
+  <data name="Console.DigitalOutput.Description" xml:space="preserve">
+    <value>Cosa esce da HDMI e dalla porta audio ottica</value>
+  </data>
+  <data name="Console.DigitalOutput.Dolby" xml:space="preserve">
+    <value>Dolby Digital 5.1</value>
+  </data>
+  <data name="Console.DigitalOutput.DolbyWmaPro" xml:space="preserve">
+    <value>Dolby Digital con WMA Pro</value>
+  </data>
+  <data name="Console.DigitalOutput.Stereo" xml:space="preserve">
+    <value>Stereo digitale</value>
+  </data>
+  <data name="Console.DisplayDiscovery" xml:space="preserve">
+    <value>Rileva impostazioni schermo</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Confirm" xml:space="preserve">
+    <value>Per utilizzare le nuove impostazioni di rilevamento dello schermo è necessario riavviare la console. Dopo il riavvio potrai scegliere le nuove impostazioni per audio digitale e HDTV.</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Description" xml:space="preserve">
+    <value>La console chiede allo schermo cosa può mostrare</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Disabled" xml:space="preserve">
+    <value>Rilev. impostaz. schermo disabilitato</value>
+  </data>
+  <data name="Console.DisplayDiscovery.Enabled" xml:space="preserve">
+    <value>Rilev. impostaz. schermo abilitato</value>
+  </data>
+  <data name="Console.Hour.Am" xml:space="preserve">
+    <value>{0} AM</value>
+  </data>
+  <data name="Console.Hour.Pm" xml:space="preserve">
+    <value>{0} PM</value>
+  </data>
+  <data name="Console.Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Console.Language.Description" xml:space="preserve">
+    <value>La lingua della console: quella della Guida e dei giochi. Quella di Silverdash360 è in Lingua, nelle impostazioni</value>
+  </data>
+  <data name="Console.Locale" xml:space="preserve">
+    <value>Impostazioni internazionali</value>
+  </data>
+  <data name="Console.Locale.Description" xml:space="preserve">
+    <value>Le impostazioni internazionali hanno effetto sulle impostazioni familiari e sul collegamento in rete wireless. La modifica non è consigliata dopo la configurazione della rete wireless e non modifica il codice di regione del DVD della console</value>
+  </data>
+  <data name="Console.Month.April" xml:space="preserve">
+    <value>aprile</value>
+  </data>
+  <data name="Console.Month.August" xml:space="preserve">
+    <value>agosto</value>
+  </data>
+  <data name="Console.Month.December" xml:space="preserve">
+    <value>dicembre</value>
+  </data>
+  <data name="Console.Month.February" xml:space="preserve">
+    <value>febbraio</value>
+  </data>
+  <data name="Console.Month.January" xml:space="preserve">
+    <value>gennaio</value>
+  </data>
+  <data name="Console.Month.July" xml:space="preserve">
+    <value>luglio</value>
+  </data>
+  <data name="Console.Month.June" xml:space="preserve">
+    <value>giugno</value>
+  </data>
+  <data name="Console.Month.March" xml:space="preserve">
+    <value>marzo</value>
+  </data>
+  <data name="Console.Month.May" xml:space="preserve">
+    <value>maggio</value>
+  </data>
+  <data name="Console.Month.November" xml:space="preserve">
+    <value>novembre</value>
+  </data>
+  <data name="Console.Month.October" xml:space="preserve">
+    <value>ottobre</value>
+  </data>
+  <data name="Console.Month.September" xml:space="preserve">
+    <value>settembre</value>
+  </data>
+  <data name="Console.Page.Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Console.Page.Audio.Description" xml:space="preserve">
+    <value>Modifica le impostazioni di uscita audio e disattiva gli effetti sonori.</value>
+  </data>
+  <data name="Console.Page.AutoDownloads" xml:space="preserve">
+    <value>Download automatici</value>
+  </data>
+  <data name="Console.Page.AutoDownloads.Description" xml:space="preserve">
+    <value>Scegli se gli aggiornamenti si scaricano da soli.</value>
+  </data>
+  <data name="Console.Page.AutoPlay" xml:space="preserve">
+    <value>Esecuzione automatica</value>
+  </data>
+  <data name="Console.Page.AutoPlay.Description" xml:space="preserve">
+    <value>Scegli se dischi e contenuti multimediali si avviano appena inseriti.</value>
+  </data>
+  <data name="Console.Page.Clock" xml:space="preserve">
+    <value>Orologio</value>
+  </data>
+  <data name="Console.Page.Clock.Description" xml:space="preserve">
+    <value>Imposta data, ora, formato dell'ora e fuso orario.</value>
+  </data>
+  <data name="Console.Page.ConsoleName" xml:space="preserve">
+    <value>Nome della Console</value>
+  </data>
+  <data name="Console.Page.ConsoleName.Description" xml:space="preserve">
+    <value>Dai un nome a questa console, come appare sulla rete.</value>
+  </data>
+  <data name="Console.Page.DateAndTime" xml:space="preserve">
+    <value>Data e ora</value>
+  </data>
+  <data name="Console.Page.Display" xml:space="preserve">
+    <value>Schermo</value>
+  </data>
+  <data name="Console.Page.Display.Description" xml:space="preserve">
+    <value>Adatta lo schermo al tuo televisore.</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale" xml:space="preserve">
+    <value>Lingua e impostazioni internazionali</value>
+  </data>
+  <data name="Console.Page.LanguageAndLocale.Description" xml:space="preserve">
+    <value>Scegli lingua e impostazioni internazionali della console.</value>
+  </data>
+  <data name="Console.Page.NetworkSettings.Description" xml:space="preserve">
+    <value>Configura e verifica la connessione di rete.</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Telecomando</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Scegli quali telecomandi controllano la console.</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown" xml:space="preserve">
+    <value>Avvio e arresto</value>
+  </data>
+  <data name="Console.Page.StartupAndShutdown.Description" xml:space="preserve">
+    <value>Scegli cosa avvia la console, quando si spegne da sola e i download di sfondo.</value>
+  </data>
+  <data name="Console.Page.SystemInfo" xml:space="preserve">
+    <value>Informazioni di sistema</value>
+  </data>
+  <data name="Console.Page.SystemInfo.Description" xml:space="preserve">
+    <value>Visualizza le informazioni di sistema della console.</value>
+  </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Dimensioni TV</value>
+  </data>
+  <data name="Console.Pal" xml:space="preserve">
+    <value>Impostazioni PAL</value>
+  </data>
+  <data name="Console.Pal.Description" xml:space="preserve">
+    <value>PAL-60 per un televisore che mostra 60 Hz, altrimenti PAL-50. Mantenuto solo se lo confermi</value>
+  </data>
+  <data name="Console.RatingsSound" xml:space="preserve">
+    <value>Suono della raccolta dei dati</value>
+  </data>
+  <data name="Console.RatingsSound.Description" xml:space="preserve">
+    <value>Il suono di sottofondo per il rilevamento degli ascolti TV. Accedi a Xbox Live perché abbia effetto</value>
+  </data>
+  <data name="Console.RatingsSound.Off" xml:space="preserve">
+    <value>Suono di sottofondo disattivato</value>
+  </data>
+  <data name="Console.RatingsSound.On" xml:space="preserve">
+    <value>Suono di sottofondo attivato</value>
+  </data>
+  <data name="Console.ReferenceLevels" xml:space="preserve">
+    <value>Livelli di riferimento</value>
+  </data>
+  <data name="Console.ReferenceLevels.Description" xml:space="preserve">
+    <value>Quanto è scuro il nero: Espanso per uno schermo che mostra tutta la gamma</value>
+  </data>
+  <data name="Console.ReferenceLevels.Expanded" xml:space="preserve">
+    <value>Espanso</value>
+  </data>
+  <data name="Console.ReferenceLevels.Intermediate" xml:space="preserve">
+    <value>Intermedio</value>
+  </data>
+  <data name="Console.ReferenceLevels.Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Entrambi i telecomandi</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Quali telecomandi controllano la console</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Telecom. multimed. Xbox 360</value>
+  </data>
+  <data name="Console.Resolution.CantShow" xml:space="preserve">
+    <value>La console non può mostrare {0}.</value>
+  </data>
+  <data name="Console.Resolution.Description" xml:space="preserve">
+    <value>Seleziona un'impostazione di uscita ad alta definizione. Quando cambi l'impostazione di uscita della console, ti viene chiesto se riesci a visualizzare un'immagine. Se non rispondi entro 10 secondi, vengono ripristinate le impostazioni originali della console</value>
+  </data>
+  <data name="Console.Resolution.Hdtv" xml:space="preserve">
+    <value>Impostazioni HDTV</value>
+  </data>
+  <data name="Console.Resolution.Optimal" xml:space="preserve">
+    <value>Risoluzione ottimale</value>
+  </data>
+  <data name="Console.Resolution.Title" xml:space="preserve">
+    <value>Risoluzione dello schermo</value>
+  </data>
+  <data name="Console.ScreenFormat" xml:space="preserve">
+    <value>Formato schermo</value>
+  </data>
+  <data name="Console.ScreenFormat.Description" xml:space="preserve">
+    <value>16:9 per un televisore panoramico</value>
+  </data>
+  <data name="Console.ScreenFormat.Normal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="Console.ScreenFormat.WideOnly" xml:space="preserve">
+    <value>Questa risoluzione è panoramica.</value>
+  </data>
+  <data name="Console.ScreenFormat.Widescreen" xml:space="preserve">
+    <value>16:9</value>
+  </data>
+  <data name="Console.ScreenSaver" xml:space="preserve">
+    <value>Screen saver</value>
+  </data>
+  <data name="Console.ScreenSaver.Description" xml:space="preserve">
+    <value>Oscura lo schermo dopo 10 minuti senza pressioni</value>
+  </data>
+  <data name="Console.ScreenSaver.Disabled" xml:space="preserve">
+    <value>Screen saver disabilitato</value>
+  </data>
+  <data name="Console.ScreenSaver.Enabled" xml:space="preserve">
+    <value>Screen saver abilitato</value>
+  </data>
+  <data name="Console.SoundEffects" xml:space="preserve">
+    <value>Effetti sonori</value>
+  </data>
+  <data name="Console.SoundEffects.Description" xml:space="preserve">
+    <value>I suoni della console</value>
+  </data>
+  <data name="Console.SoundEffects.Disabled" xml:space="preserve">
+    <value>Effetti sonori disattivati</value>
+  </data>
+  <data name="Console.SoundEffects.Enabled" xml:space="preserve">
+    <value>Effetti sonori attivati</value>
+  </data>
+  <data name="Console.Startup" xml:space="preserve">
+    <value>Avvio</value>
+  </data>
+  <data name="Console.Startup.Dashboard" xml:space="preserve">
+    <value>Avvia Xbox Dashboard</value>
+  </data>
+  <data name="Console.Startup.Description" xml:space="preserve">
+    <value>Cosa avvia la console. Una dashboard configurata con DashLaunch si avvia al posto di Xbox Dashboard</value>
+  </data>
+  <data name="Console.Startup.Disc" xml:space="preserve">
+    <value>Avvia disco</value>
+  </data>
+  <data name="Console.Startup.MediaCenter" xml:space="preserve">
+    <value>Avvia Windows Media Center</value>
+  </data>
+  <data name="Console.TimeFormat" xml:space="preserve">
+    <value>Formato ora</value>
+  </data>
+  <data name="Console.TimeFormat.Description" xml:space="preserve">
+    <value>Come console e giochi mostrano l'ora</value>
+  </data>
+  <data name="Console.TimeFormat.Hour12" xml:space="preserve">
+    <value>Formato 12 ore</value>
+  </data>
+  <data name="Console.TimeFormat.Hour24" xml:space="preserve">
+    <value>Formato 24 ore</value>
+  </data>
+  <data name="Console.TimeZone" xml:space="preserve">
+    <value>Fuso orario</value>
+  </data>
+  <data name="Console.TimeZone.Description" xml:space="preserve">
+    <value>Dove si trova la console</value>
+  </data>
+  <data name="Console.Tv3D" xml:space="preserve">
+    <value>TV 3D</value>
+  </data>
+  <data name="Console.Tv3D.Confirm" xml:space="preserve">
+    <value>Per utilizzare la nuova impostazione per la TV 3D, è necessario riavviare la console.
+
+Riavviare ora?</value>
+  </data>
+  <data name="Console.Tv3D.Description" xml:space="preserve">
+    <value>Consente ai giochi di mostrare il 3D sulla TV 3D</value>
+  </data>
+  <data name="Console.Tv3D.Disabled" xml:space="preserve">
+    <value>3D disabilitato</value>
+  </data>
+  <data name="Console.Tv3D.Enabled" xml:space="preserve">
+    <value>3D abilitato</value>
+  </data>
+  <data name="Console.TvSize.AskCentimeters" xml:space="preserve">
+    <value>Immetti le dimensioni dello schermo in centimetri.</value>
+  </data>
+  <data name="Console.TvSize.AskInches" xml:space="preserve">
+    <value>Immetti le dimensioni dello schermo in pollici.</value>
+  </data>
+  <data name="Console.TvSize.Centimeters" xml:space="preserve">
+    <value>Centimetri (cm)</value>
+  </data>
+  <data name="Console.TvSize.Description" xml:space="preserve">
+    <value>Le dimensioni del televisore, per i giochi che le usano</value>
+  </data>
+  <data name="Console.TvSize.Detect" xml:space="preserve">
+    <value>Rileva dimensioni</value>
+  </data>
+  <data name="Console.TvSize.Detect.Description" xml:space="preserve">
+    <value>Chiede al televisore le sue dimensioni</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Immetti dimensioni TV</value>
+  </data>
+  <data name="Console.TvSize.Enter.Description" xml:space="preserve">
+    <value>La misura da un angolo dello schermo a quello opposto</value>
+  </data>
+  <data name="Console.TvSize.Inches" xml:space="preserve">
+    <value>Pollici (")</value>
+  </data>
+  <data name="Console.TvSize.NotANumber" xml:space="preserve">
+    <value>Inserisci le dimensioni come numero.</value>
+  </data>
+  <data name="Console.TvSize.NotDetected" xml:space="preserve">
+    <value>Il televisore non indica le sue dimensioni.</value>
+  </data>
+  <data name="Console.TvSize.NotSet" xml:space="preserve">
+    <value>Non impostate</value>
+  </data>
+  <data name="Console.TvSize.Units" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="Console.TvSize.Units.Description" xml:space="preserve">
+    <value>L'unità per Immetti dimensioni TV</value>
+  </data>
+  <data name="Console.TvSize.Value" xml:space="preserve">
+    <value>{0}" ({1} cm)</value>
+  </data>
+  <data name="Console.Value.Other" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="Console.Zone.AbuDhabi" xml:space="preserve">
+    <value>GMT+04 Abu Dhabi</value>
+  </data>
+  <data name="Console.Zone.Adelaide" xml:space="preserve">
+    <value>GMT+09:30 Adelaide</value>
+  </data>
+  <data name="Console.Zone.Alaska" xml:space="preserve">
+    <value>GMT-09 Alaska</value>
+  </data>
+  <data name="Console.Zone.Almaty" xml:space="preserve">
+    <value>GMT+06 Almaty</value>
+  </data>
+  <data name="Console.Zone.Arizona" xml:space="preserve">
+    <value>GMT-07 Arizona</value>
+  </data>
+  <data name="Console.Zone.Athens" xml:space="preserve">
+    <value>GMT+02 Atene</value>
+  </data>
+  <data name="Console.Zone.AtlanticUSCanada" xml:space="preserve">
+    <value>GMT-04 Atlantico (USA e Canada)</value>
+  </data>
+  <data name="Console.Zone.Auckland" xml:space="preserve">
+    <value>GMT+12 Auckland</value>
+  </data>
+  <data name="Console.Zone.Azores" xml:space="preserve">
+    <value>GMT-01 Azzorre</value>
+  </data>
+  <data name="Console.Zone.Baghdad" xml:space="preserve">
+    <value>GMT+03 Bagdad</value>
+  </data>
+  <data name="Console.Zone.BajaCalifornia" xml:space="preserve">
+    <value>GMT-08 Bassa California</value>
+  </data>
+  <data name="Console.Zone.Baku" xml:space="preserve">
+    <value>GMT+04 Baku</value>
+  </data>
+  <data name="Console.Zone.Bangkok" xml:space="preserve">
+    <value>GMT+07 Bangkok</value>
+  </data>
+  <data name="Console.Zone.Beijing" xml:space="preserve">
+    <value>GMT+08 Pechino</value>
+  </data>
+  <data name="Console.Zone.Belgrade" xml:space="preserve">
+    <value>GMT+01 Belgrado</value>
+  </data>
+  <data name="Console.Zone.Berlin" xml:space="preserve">
+    <value>GMT+01 Berlino</value>
+  </data>
+  <data name="Console.Zone.Bogota" xml:space="preserve">
+    <value>GMT-05 Bogotá</value>
+  </data>
+  <data name="Console.Zone.Brasilia" xml:space="preserve">
+    <value>GMT-03 Brasilia</value>
+  </data>
+  <data name="Console.Zone.Brisbane" xml:space="preserve">
+    <value>GMT+10 Brisbane</value>
+  </data>
+  <data name="Console.Zone.Bucharest" xml:space="preserve">
+    <value>GMT+02 Bucarest</value>
+  </data>
+  <data name="Console.Zone.BuenosAires" xml:space="preserve">
+    <value>GMT-03 Buenos Aires</value>
+  </data>
+  <data name="Console.Zone.Cairo" xml:space="preserve">
+    <value>GMT+02 Il Cairo</value>
+  </data>
+  <data name="Console.Zone.CapeVerdeIs" xml:space="preserve">
+    <value>GMT-01 Isole di Capo Verde</value>
+  </data>
+  <data name="Console.Zone.Caracas" xml:space="preserve">
+    <value>GMT-04:30 Caracas</value>
+  </data>
+  <data name="Console.Zone.Casablanca" xml:space="preserve">
+    <value>GMT+00 Casablanca</value>
+  </data>
+  <data name="Console.Zone.CentralAmerica" xml:space="preserve">
+    <value>GMT-06 America Centrale</value>
+  </data>
+  <data name="Console.Zone.CentralUSCanada" xml:space="preserve">
+    <value>GMT-06 Centrale (USA e Canada)</value>
+  </data>
+  <data name="Console.Zone.Chihuahua" xml:space="preserve">
+    <value>GMT-07 Chihuahua</value>
+  </data>
+  <data name="Console.Zone.Darwin" xml:space="preserve">
+    <value>GMT+09:30 Darwin</value>
+  </data>
+  <data name="Console.Zone.Dhaka" xml:space="preserve">
+    <value>GMT+06 Dacca</value>
+  </data>
+  <data name="Console.Zone.EasternUSCanada" xml:space="preserve">
+    <value>GMT-05 Orientale (USA e Canada)</value>
+  </data>
+  <data name="Console.Zone.Ekaterinburg" xml:space="preserve">
+    <value>GMT+05 Ekaterinburg</value>
+  </data>
+  <data name="Console.Zone.FijiIslands" xml:space="preserve">
+    <value>GMT+12 Isole Figi</value>
+  </data>
+  <data name="Console.Zone.Greenland" xml:space="preserve">
+    <value>GMT-03 Groenlandia</value>
+  </data>
+  <data name="Console.Zone.Guam" xml:space="preserve">
+    <value>GMT+10 Guam</value>
+  </data>
+  <data name="Console.Zone.Hawaii" xml:space="preserve">
+    <value>GMT-10 Hawaii</value>
+  </data>
+  <data name="Console.Zone.Helsinki" xml:space="preserve">
+    <value>GMT+02 Helsinki</value>
+  </data>
+  <data name="Console.Zone.Hobart" xml:space="preserve">
+    <value>GMT+10 Hobart</value>
+  </data>
+  <data name="Console.Zone.HongKongSAR" xml:space="preserve">
+    <value>GMT+08 RAS di Hong Kong</value>
+  </data>
+  <data name="Console.Zone.Irkutsk" xml:space="preserve">
+    <value>GMT+08 Irkutsk</value>
+  </data>
+  <data name="Console.Zone.Islamabad" xml:space="preserve">
+    <value>GMT+05 Islamabad</value>
+  </data>
+  <data name="Console.Zone.Jerusalem" xml:space="preserve">
+    <value>GMT+02 Gerusalemme</value>
+  </data>
+  <data name="Console.Zone.Kabul" xml:space="preserve">
+    <value>GMT+04:30 Kabul</value>
+  </data>
+  <data name="Console.Zone.Kaliningrad" xml:space="preserve">
+    <value>GMT+02 Kaliningrad</value>
+  </data>
+  <data name="Console.Zone.Kamchatka" xml:space="preserve">
+    <value>GMT+12 Kamčatka</value>
+  </data>
+  <data name="Console.Zone.Kathmandu" xml:space="preserve">
+    <value>GMT+05:45 Kathmandu</value>
+  </data>
+  <data name="Console.Zone.Kiribati" xml:space="preserve">
+    <value>GMT+14 Kiribati</value>
+  </data>
+  <data name="Console.Zone.Krasnoyarsk" xml:space="preserve">
+    <value>GMT+07 Krasnojarsk</value>
+  </data>
+  <data name="Console.Zone.Kuwait" xml:space="preserve">
+    <value>GMT+03 Kuwait</value>
+  </data>
+  <data name="Console.Zone.London" xml:space="preserve">
+    <value>GMT+00 Londra</value>
+  </data>
+  <data name="Console.Zone.Magadan" xml:space="preserve">
+    <value>GMT+12 Magadan</value>
+  </data>
+  <data name="Console.Zone.MexicoCity" xml:space="preserve">
+    <value>GMT-06 Città del Messico</value>
+  </data>
+  <data name="Console.Zone.MidAtlantic" xml:space="preserve">
+    <value>GMT-02 Medio Atlantico</value>
+  </data>
+  <data name="Console.Zone.Moscow" xml:space="preserve">
+    <value>GMT+03 Mosca</value>
+  </data>
+  <data name="Console.Zone.MountainUSCanada" xml:space="preserve">
+    <value>GMT-07 Mountain (USA e Canada)</value>
+  </data>
+  <data name="Console.Zone.Nairobi" xml:space="preserve">
+    <value>GMT+03 Nairobi</value>
+  </data>
+  <data name="Console.Zone.NewDelhi" xml:space="preserve">
+    <value>GMT+05:30 Nuova Delhi</value>
+  </data>
+  <data name="Console.Zone.Newfoundland" xml:space="preserve">
+    <value>GMT-03:30 Terranova</value>
+  </data>
+  <data name="Console.Zone.Nukualofa" xml:space="preserve">
+    <value>GMT+13 Nuku'alofa</value>
+  </data>
+  <data name="Console.Zone.Omsk" xml:space="preserve">
+    <value>GMT+06 Omsk</value>
+  </data>
+  <data name="Console.Zone.PacificUSCanada" xml:space="preserve">
+    <value>GMT-08 Pacifico (USA e Canada)</value>
+  </data>
+  <data name="Console.Zone.ParisMadrid" xml:space="preserve">
+    <value>GMT+01 Parigi, Madrid</value>
+  </data>
+  <data name="Console.Zone.Perth" xml:space="preserve">
+    <value>GMT+08 Perth</value>
+  </data>
+  <data name="Console.Zone.Pretoria" xml:space="preserve">
+    <value>GMT+02 Pretoria</value>
+  </data>
+  <data name="Console.Zone.Samara" xml:space="preserve">
+    <value>GMT+04 Samara</value>
+  </data>
+  <data name="Console.Zone.Samoa" xml:space="preserve">
+    <value>GMT-11 Samoa</value>
+  </data>
+  <data name="Console.Zone.Santiago" xml:space="preserve">
+    <value>GMT-04 Santiago</value>
+  </data>
+  <data name="Console.Zone.Sarajevo" xml:space="preserve">
+    <value>GMT+01 Sarajevo</value>
+  </data>
+  <data name="Console.Zone.Saskatchewan" xml:space="preserve">
+    <value>GMT-06 Saskatchewan</value>
+  </data>
+  <data name="Console.Zone.Seoul" xml:space="preserve">
+    <value>GMT+09 Seul</value>
+  </data>
+  <data name="Console.Zone.Singapore" xml:space="preserve">
+    <value>GMT+08 Singapore</value>
+  </data>
+  <data name="Console.Zone.SolomonIslands" xml:space="preserve">
+    <value>GMT+11 Isole Salomone</value>
+  </data>
+  <data name="Console.Zone.Srednekolymsk" xml:space="preserve">
+    <value>GMT+11 Srednekolymsk</value>
+  </data>
+  <data name="Console.Zone.SriLanka" xml:space="preserve">
+    <value>GMT+06 Sri Lanka</value>
+  </data>
+  <data name="Console.Zone.Sydney" xml:space="preserve">
+    <value>GMT+10 Sydney</value>
+  </data>
+  <data name="Console.Zone.Taipei" xml:space="preserve">
+    <value>GMT+08 Taipei</value>
+  </data>
+  <data name="Console.Zone.Tehran" xml:space="preserve">
+    <value>GMT+03:30 Teheran</value>
+  </data>
+  <data name="Console.Zone.Tokelau" xml:space="preserve">
+    <value>GMT-12 Tokelau</value>
+  </data>
+  <data name="Console.Zone.Tokyo" xml:space="preserve">
+    <value>GMT+09 Tokyo</value>
+  </data>
+  <data name="Console.Zone.Vladivostok" xml:space="preserve">
+    <value>GMT+10 Vladivostok</value>
+  </data>
+  <data name="Console.Zone.WCentralAfrica" xml:space="preserve">
+    <value>GMT+01 Africa centro-occidentale</value>
+  </data>
+  <data name="Console.Zone.Yakutsk" xml:space="preserve">
+    <value>GMT+09 Jakutsk</value>
+  </data>
+  <data name="Console.Zone.Yangon" xml:space="preserve">
+    <value>GMT+06:30 Yangon</value>
+  </data>
+  <data name="Content.Type.ArcadeTitle" xml:space="preserve">
+    <value>Gioco Arcade</value>
+  </data>
+  <data name="Content.Type.AvatarItem" xml:space="preserve">
+    <value>Elemento avatar</value>
+  </data>
+  <data name="Content.Type.CommunityGame" xml:space="preserve">
+    <value>Giochi indipendenti</value>
+  </data>
+  <data name="Content.Type.GameDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Content.Type.GameOnDemand" xml:space="preserve">
+    <value>Giochi on Demand</value>
+  </data>
+  <data name="Content.Type.GamerPicture" xml:space="preserve">
+    <value>Immagine del giocatore</value>
+  </data>
+  <data name="Content.Type.GameTitle" xml:space="preserve">
+    <value>Gioco</value>
+  </data>
+  <data name="Content.Type.GameTrailer" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Video di gioco</value>
+  </data>
+  <data name="Content.Type.InstalledGame" xml:space="preserve">
+    <value>Gioco installato</value>
+  </data>
+  <data name="Content.Type.Installer" xml:space="preserve">
+    <value>Aggiornamento titolo</value>
+  </data>
+  <data name="Content.Type.LicenseStore" xml:space="preserve">
+    <value>Licenza</value>
+  </data>
+  <data name="Content.Type.MarketplaceContent" xml:space="preserve">
+    <value>Estensione del gioco</value>
+  </data>
+  <data name="Content.Type.Movie" xml:space="preserve">
+    <value>Film</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Video musicale</value>
+  </data>
+  <data name="Content.Type.PodcastVideo" xml:space="preserve">
+    <value>Podcast</value>
+  </data>
+  <data name="Content.Type.Profile" xml:space="preserve">
+    <value>Profilo</value>
+  </data>
+  <data name="Content.Type.Publisher" xml:space="preserve">
+    <value>Contenuto dell'editore</value>
+  </data>
+  <data name="Content.Type.SavedGame" xml:space="preserve">
+    <value>Gioco salvato</value>
+  </data>
+  <data name="Content.Type.StorageDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Content.Type.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Content.Type.Tv" xml:space="preserve">
+    <value>Episodio TV</value>
+  </data>
+  <data name="Content.Type.Unknown" xml:space="preserve">
+    <value>Contenuto {0}</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Content.Type.XboxDownload" xml:space="preserve">
+    <value>Download originale Xbox</value>
+  </data>
+  <data name="Content.Type.XboxOriginalGame" xml:space="preserve">
+    <value>Gioco originale Xbox</value>
+  </data>
+  <data name="Content.Type.XboxSavedGame" xml:space="preserve">
+    <value>Salvataggio originale Xbox</value>
+  </data>
+  <data name="Content.Type.Xna" xml:space="preserve">
+    <value>Gioco XNA</value>
+  </data>
+  <data name="Context.CheckingForUpdates" xml:space="preserve">
+    <value>Ricerca aggiornamenti...</value>
+  </data>
+  <data name="Context.DiscFilesUnreadable" xml:space="preserve">
+    <value>Impossibile leggere i file del disco.</value>
+  </data>
+  <data name="Context.DiscNotReady" xml:space="preserve">
+    <value>Attendi che il vano disco si chiuda e che il disco venga letto.</value>
+  </data>
+  <data name="Context.NoDisc" xml:space="preserve">
+    <value>Nessun disco nell'unità.</value>
+  </data>
+  <data name="Context.NotInstalled" xml:space="preserve">
+    <value>{0} non è installato su questa console.</value>
+  </data>
+  <data name="Context.Starting" xml:space="preserve">
+    <value>Avvio di {0}...</value>
+  </data>
+  <data name="Context.StartingDisc" xml:space="preserve">
+    <value>Avvio del disco...</value>
+  </data>
+  <data name="Controls.Cover.App" xml:space="preserve">
+    <value>APP</value>
+  </data>
+  <data name="Controls.Cover.Arcade" xml:space="preserve">
+    <value>ARCADE</value>
+  </data>
+  <data name="Controls.Cover.Demo" xml:space="preserve">
+    <value>DEMO</value>
+  </data>
+  <data name="Controls.Cover.Disc" xml:space="preserve">
+    <value>DISCO</value>
+  </data>
+  <data name="Controls.Cover.Homebrew" xml:space="preserve">
+    <value>HOMEBREW</value>
+  </data>
+  <data name="Controls.Cover.Indie" xml:space="preserve">
+    <value>INDIE</value>
+  </data>
+  <data name="Controls.Keyboard.Clear" xml:space="preserve">
+    <value>cancella</value>
+  </data>
+  <data name="Controls.Keyboard.Delete" xml:space="preserve">
+    <value>canc</value>
+  </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</value>
+  </data>
+  <data name="Controls.Keyboard.Space" xml:space="preserve">
+    <value>spazio</value>
+  </data>
+  <data name="Controls.Row.New" xml:space="preserve">
+    <value>nuovo</value>
+  </data>
+  <data name="Controls.Tile.Gamerscore" xml:space="preserve">
+    <value>{0}/{1} G</value>
+  </data>
+  <data name="Controls.Tile.NotInstalled" xml:space="preserve">
+    <value>Non installato</value>
+  </data>
+  <data name="Disc.Disc" xml:space="preserve">
+    <value>Disco</value>
+  </data>
+  <data name="Disc.Dvd" xml:space="preserve">
+    <value>DVD</value>
+  </data>
+  <data name="Disc.GameDisc" xml:space="preserve">
+    <value>Disco di gioco</value>
+  </data>
+  <data name="Disc.OriginalXboxDisc" xml:space="preserve">
+    <value>Disco originale Xbox</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} è stato aggiunto alle app.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} è stato aggiunto ai giochi.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Aggiungi una cartella</value>
+  </data>
+  <data name="Files.CantOpen" xml:space="preserve">
+    <value>Silverdash non può aprire {0}.</value>
+  </data>
+  <data name="Files.CantPlay" xml:space="preserve">
+    <value>Impossibile riprodurre i contenuti di questa unità.</value>
+  </data>
+  <data name="Files.ChangeFailed" xml:space="preserve">
+    <value>Impossibile modificare la raccolta: {0}</value>
+  </data>
+  <data name="Files.Choice.Apps" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Files.Choice.Apps.Detail" xml:space="preserve">
+    <value>Elencalo con le app</value>
+  </data>
+  <data name="Files.Choice.Games" xml:space="preserve">
+    <value>Giochi</value>
+  </data>
+  <data name="Files.Choice.Games.Detail" xml:space="preserve">
+    <value>Elencalo con i giochi</value>
+  </data>
+  <data name="Files.Choice.Remove" xml:space="preserve">
+    <value>Rimuovi dalla raccolta</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailApps" xml:space="preserve">
+    <value>Ora è elencato con le app</value>
+  </data>
+  <data name="Files.Choice.Remove.DetailGames" xml:space="preserve">
+    <value>Ora è elencato con i giochi</value>
+  </data>
+  <data name="Files.Choice.ScanApps" xml:space="preserve">
+    <value>Cerca app</value>
+  </data>
+  <data name="Files.Choice.ScanApps.Detail" xml:space="preserve">
+    <value>Elenca le app nelle sue cartelle</value>
+  </data>
+  <data name="Files.Choice.ScanGames" xml:space="preserve">
+    <value>Cerca giochi</value>
+  </data>
+  <data name="Files.Choice.ScanGames.Detail" xml:space="preserve">
+    <value>Elenca i giochi nelle sue cartelle</value>
+  </data>
+  <data name="Files.Choice.StopScanning" xml:space="preserve">
+    <value>Interrompi la ricerca</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailApps" xml:space="preserve">
+    <value>Ora vi si cercano app</value>
+  </data>
+  <data name="Files.Choice.StopScanning.DetailGames" xml:space="preserve">
+    <value>Ora vi si cercano giochi</value>
+  </data>
+  <data name="Files.Empty" xml:space="preserve">
+    <value>Questa cartella è vuota.</value>
+  </data>
+  <data name="Files.Heading" xml:space="preserve">
+    <value>file</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>Aggiungi {0} alla raccolta</value>
+  </data>
+  <data name="Files.Heading.Drives" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="Files.Heading.Scan" xml:space="preserve">
+    <value>Cerca in {0} per la raccolta</value>
+  </data>
+  <data name="Files.Heading.ScanFolders" xml:space="preserve">
+    <value>Cartelle di ricerca</value>
+  </data>
+  <data name="Files.Legend" xml:space="preserve">
+    <value>A apri   B indietro</value>
+  </data>
+  <data name="Files.Legend.Choice" xml:space="preserve">
+    <value>A scegli   B annulla</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A avvia   Y aggiungi alla raccolta   B indietro</value>
+  </data>
+  <data name="Files.Legend.Scan" xml:space="preserve">
+    <value>A apri   Y cerca per la raccolta   B indietro</value>
+  </data>
+  <data name="Files.Loading" xml:space="preserve">
+    <value>Caricamento...</value>
+  </data>
+  <data name="Files.NotAPicture" xml:space="preserve">
+    <value>Uno sfondo è un'immagine JPEG o PNG.</value>
+  </data>
+  <data name="Files.NotConnected" xml:space="preserve">
+    <value>{0} non è collegato. Y interrompe la ricerca.</value>
+  </data>
+  <data name="Files.NotLaunchable" xml:space="preserve">
+    <value>{0} è un contenuto di tipo {1} e non avvia alcun titolo.</value>
+  </data>
+  <data name="Files.PickWallpaper" xml:space="preserve">
+    <value>Scegli un'immagine JPEG o PNG per lo sfondo.</value>
+  </data>
+  <data name="Files.PictureEmpty" xml:space="preserve">
+    <value>è vuota</value>
+  </data>
+  <data name="Files.PictureFailed" xml:space="preserve">
+    <value>Impossibile usare {0}: {1}</value>
+  </data>
+  <data name="Files.ReadFailed" xml:space="preserve">
+    <value>Impossibile leggere questa cartella: {0}</value>
+  </data>
+  <data name="Files.ReadingPicture" xml:space="preserve">
+    <value>Lettura di {0}...</value>
+  </data>
+  <data name="Files.Removed" xml:space="preserve">
+    <value>{0} è stato rimosso dalla raccolta.</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Vai a una cartella delle unità e premi Y</value>
+  </data>
+  <data name="Files.Row.Executable" xml:space="preserve">
+    <value>Eseguibile</value>
+  </data>
+  <data name="Files.Row.File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Files.Row.Folder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="Files.Row.NotConnected" xml:space="preserve">
+    <value>Non collegato</value>
+  </data>
+  <data name="Files.Row.OriginalXboxExecutable" xml:space="preserve">
+    <value>Eseguibile originale Xbox</value>
+  </data>
+  <data name="Files.Row.Package" xml:space="preserve">
+    <value>{0}  ·  titolo {1}  ·  {2}</value>
+  </data>
+  <data name="Files.Row.ScannedApps" xml:space="preserve">
+    <value>{0}  ·  ricerca app</value>
+  </data>
+  <data name="Files.Row.ScannedGames" xml:space="preserve">
+    <value>{0}  ·  ricerca giochi</value>
+  </data>
+  <data name="Files.ScannedApps" xml:space="preserve">
+    <value>In {0} verranno cercate app.</value>
+  </data>
+  <data name="Files.ScannedGames" xml:space="preserve">
+    <value>In {0} verranno cercati giochi.</value>
+  </data>
+  <data name="Files.Unscanned" xml:space="preserve">
+    <value>In {0} non si cerca più.</value>
+  </data>
+  <data name="FileSystem.AccessDenied" xml:space="preserve">
+    <value>Accesso a {0} negato.</value>
+  </data>
+  <data name="FileSystem.AlreadyExists" xml:space="preserve">
+    <value>{0} esiste già.</value>
+  </data>
+  <data name="FileSystem.CantList" xml:space="preserve">
+    <value>Impossibile elencare {0}: 0x{1:X8}</value>
+  </data>
+  <data name="FileSystem.DoesNotExist" xml:space="preserve">
+    <value>{0} non esiste.</value>
+  </data>
+  <data name="FileSystem.DriveFull" xml:space="preserve">
+    <value>L'unità è piena.</value>
+  </data>
+  <data name="FileSystem.Error" xml:space="preserve">
+    <value>{0}: errore {1:X8}.</value>
+  </data>
+  <data name="FileSystem.FolderDoesNotExist" xml:space="preserve">
+    <value>La cartella di {0} non esiste.</value>
+  </data>
+  <data name="FileSystem.IsAFolder" xml:space="preserve">
+    <value>{0} è una cartella.</value>
+  </data>
+  <data name="FileSystem.MoveBetweenDrives" xml:space="preserve">
+    <value>Impossibile spostare tra unità diverse.</value>
+  </data>
+  <data name="FileSystem.NoDrive" xml:space="preserve">
+    <value>Nessuna unità {0}.</value>
+  </data>
+  <data name="FileSystem.NotAFolder" xml:space="preserve">
+    <value>{0} non è una cartella.</value>
+  </data>
+  <data name="FileSystem.NotEmpty" xml:space="preserve">
+    <value>{0} non è vuoto.</value>
+  </data>
+  <data name="FileSystem.ReadFailed" xml:space="preserve">
+    <value>Lettura non riuscita: {0:X8}.</value>
+  </data>
+  <data name="FileSystem.ReadOnly" xml:space="preserve">
+    <value>{0} è di sola lettura.</value>
+  </data>
+  <data name="FileSystem.WriteFailed" xml:space="preserve">
+    <value>Scrittura non riuscita: {0:X8}.</value>
+  </data>
+  <data name="Format.Date" xml:space="preserve">
+    <value>dd/MM/yyyy</value>
+  </data>
+  <data name="Format.DateTime" xml:space="preserve">
+    <value>dd/MM/yyyy HH:mm</value>
+  </data>
+  <data name="Ftp.AcceptStopped" xml:space="preserve">
+    <value>FTP non accetta più connessioni: {0}</value>
+  </data>
+  <data name="Ftp.ClientConnected" xml:space="preserve">
+    <value>Client FTP connesso</value>
+  </data>
+  <data name="Ftp.ClientDisconnected" xml:space="preserve">
+    <value>Client FTP disconnesso</value>
+  </data>
+  <data name="Ftp.Listening" xml:space="preserve">
+    <value>Server FTP in ascolto sulla porta {0}</value>
+  </data>
+  <data name="Ftp.Received" xml:space="preserve">
+    <value>FTP ha ricevuto {0} ({1} byte)</value>
+  </data>
+  <data name="Ftp.Sent" xml:space="preserve">
+    <value>FTP ha inviato {0} ({1} byte)</value>
+  </data>
+  <data name="Ftp.SessionEnded" xml:space="preserve">
+    <value>Sessione FTP terminata: {0}</value>
+  </data>
+  <data name="Ftp.Stopped" xml:space="preserve">
+    <value>Server FTP arrestato</value>
+  </data>
+  <data name="Home.Apps" xml:space="preserve">
+    <value>app</value>
+  </data>
+  <data name="Home.ClosingTray" xml:space="preserve">
+    <value>Chiusura del vano disco</value>
+  </data>
+  <data name="Home.JumpBackIn" xml:space="preserve">
+    <value>riprendi a giocare</value>
+  </data>
+  <data name="Home.Legend" xml:space="preserve">
+    <value>A gioca   START dettagli   X cerca   Y {0}</value>
+  </data>
+  <data name="Home.Legend.CloseTray" xml:space="preserve">
+    <value>chiudi vano disco</value>
+  </data>
+  <data name="Home.Legend.OpenTray" xml:space="preserve">
+    <value>apri vano disco</value>
+  </data>
+  <data name="Home.Loading" xml:space="preserve">
+    <value>Ricerca contenuti...</value>
+  </data>
+  <data name="Home.NothingPlayed" xml:space="preserve">
+    <value>Non hai ancora giocato a nulla. Giochi e app sono nelle sezioni successive.</value>
+  </data>
+  <data name="Home.OpeningTray" xml:space="preserve">
+    <value>Apertura del vano disco</value>
+  </data>
+  <data name="Home.Summary" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="Home.Summary.Apps.Other" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} gioco</value>
+  </data>
+  <data name="Home.Summary.Games.Other" xml:space="preserve">
+    <value>{0} giochi</value>
+  </data>
+  <data name="Hub.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Hub.Legend.Sections" xml:space="preserve">
+    <value>{0}   LB RB sezioni</value>
+  </data>
+  <data name="Hub.NotSignedIn" xml:space="preserve">
+    <value>Accesso non eseguito</value>
+  </data>
+  <data name="Hub.ReadingContent" xml:space="preserve">
+    <value>Lettura dei contenuti della console...</value>
+  </data>
+  <data name="Hub.Section.Apps" xml:space="preserve">
+    <value>app</value>
+  </data>
+  <data name="Hub.Section.Games" xml:space="preserve">
+    <value>giochi</value>
+  </data>
+  <data name="Hub.Section.Home" xml:space="preserve">
+    <value>inizio</value>
+  </data>
+  <data name="Hub.Section.Legend" xml:space="preserve">
+    <value>A seleziona</value>
+  </data>
+  <data name="Hub.Section.Me" xml:space="preserve">
+    <value>io</value>
+  </data>
+  <data name="Hub.Section.Media" xml:space="preserve">
+    <value>multimedia</value>
+  </data>
+  <data name="Hub.Section.Settings" xml:space="preserve">
+    <value>impostazioni</value>
+  </data>
+  <data name="Language.ConsoleValue" xml:space="preserve">
+    <value>{0}, come la console</value>
+  </data>
+  <data name="Language.Header" xml:space="preserve">
+    <value>lingua</value>
+  </data>
+  <data name="Language.Legend" xml:space="preserve">
+    <value>A usa lingua   B indietro</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>italiano</value>
+  </data>
+  <data name="Language.Picked" xml:space="preserve">
+    <value>Scelta</value>
+  </data>
+  <data name="Language.Restarting" xml:space="preserve">
+    <value>Riavvio di Silverdash360 nella lingua scelta...</value>
+  </data>
+  <data name="Language.SameAsConsole" xml:space="preserve">
+    <value>Come la console</value>
+  </data>
+  <data name="Language.StartAgainYourself" xml:space="preserve">
+    <value>Salvato. Riavvia Silverdash360 per vederlo nella lingua scelta.</value>
+  </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="Library.Apps.Other" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} gioco</value>
+  </data>
+  <data name="Library.Games.Other" xml:space="preserve">
+    <value>{0} giochi</value>
+  </data>
+  <data name="Library.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  ultima partita il {1}</value>
+  </data>
+  <data name="Library.Legend" xml:space="preserve">
+    <value>{0}   X cerca   Y {1}   BACK opzioni</value>
+  </data>
+  <data name="Library.Legend.ADetails" xml:space="preserve">
+    <value>A dettagli   START gioca</value>
+  </data>
+  <data name="Library.Legend.APlays" xml:space="preserve">
+    <value>A gioca   START dettagli</value>
+  </data>
+  <data name="Library.Legend.Covers" xml:space="preserve">
+    <value>copertine</value>
+  </data>
+  <data name="Library.Legend.LettersOnly" xml:space="preserve">
+    <value>A solo lettere</value>
+  </data>
+  <data name="Library.Legend.List" xml:space="preserve">
+    <value>elenco</value>
+  </data>
+  <data name="Library.Legend.ShowShelf" xml:space="preserve">
+    <value>A mostra {0}</value>
+  </data>
+  <data name="Library.Loading" xml:space="preserve">
+    <value>Ricerca contenuti...</value>
+  </data>
+  <data name="Library.NoApps" xml:space="preserve">
+    <value>Nessuna app trovata su questa console.</value>
+  </data>
+  <data name="Library.NoGames" xml:space="preserve">
+    <value>Nessun gioco trovato su questa console.</value>
+  </data>
+  <data name="Library.NoMatch" xml:space="preserve">
+    <value>Niente corrisponde al filtro. BACK lo modifica.</value>
+  </data>
+  <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
+    <value>Integrata nella console</value>
+  </data>
+  <data name="Library.Service.LookingForContent" xml:space="preserve">
+    <value>Ricerca contenuti...</value>
+  </data>
+  <data name="Library.Service.LookingForContentFound" xml:space="preserve">
+    <value>Ricerca contenuti... {0} trovati</value>
+  </data>
+  <data name="Library.Service.LookingForGamesAndApps" xml:space="preserve">
+    <value>Ricerca di giochi e app...</value>
+  </data>
+  <data name="Library.Service.LookingForTitle" xml:space="preserve">
+    <value>Ricerca di {0}...</value>
+  </data>
+  <data name="Library.Service.LookingInAddOns" xml:space="preserve">
+    <value>Ricerca di app nelle estensioni...</value>
+  </data>
+  <data name="Library.Service.LookingInFolders" xml:space="preserve">
+    <value>Ricerca nelle cartelle Apps e Games...</value>
+  </data>
+  <data name="Library.Service.LookingInHomebrew" xml:space="preserve">
+    <value>Ricerca nei pacchetti homebrew...</value>
+  </data>
+  <data name="Library.Service.OpeningSaved" xml:space="preserve">
+    <value>Apertura della raccolta salvata...</value>
+  </data>
+  <data name="Library.Service.ReadingPackages" xml:space="preserve">
+    <value>Lettura del pacchetto {0} di {1}...</value>
+  </data>
+  <data name="Library.Service.ReadingProfile" xml:space="preserve">
+    <value>Lettura del profilo...</value>
+  </data>
+  <data name="Library.Service.Saving" xml:space="preserve">
+    <value>Salvataggio della raccolta...</value>
+  </data>
+  <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>Titolo {0}</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} obiettivo</value>
+  </data>
+  <data name="Me.AchievementsEarned.Other" xml:space="preserve">
+    <value>{0} obiettivi</value>
+  </data>
+  <data name="Me.Details" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}{3}</value>
+  </data>
+  <data name="Me.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Me.LastPlayed" xml:space="preserve">
+    <value>{0}  ·  ultima partita il {1}</value>
+  </data>
+  <data name="Me.Legend" xml:space="preserve">
+    <value>A dettagli   X amici   Y accedi</value>
+  </data>
+  <data name="Me.NoPlayedTitles" xml:space="preserve">
+    <value>Ancora nessun titolo giocato.</value>
+  </data>
+  <data name="Me.NotSignedIn" xml:space="preserve">
+    <value>Accesso non eseguito</value>
+  </data>
+  <data name="Me.Offline" xml:space="preserve">
+    <value>Profilo offline</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Premi Y per accedere con un profilo.</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} di {0} obiettivo</value>
+  </data>
+  <data name="Me.TitleAchievements.Other" xml:space="preserve">
+    <value>{1} di {0} obiettivi</value>
+  </data>
+  <data name="Me.TitleGamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>{0} titolo giocato</value>
+  </data>
+  <data name="Me.TitlesPlayed.Other" xml:space="preserve">
+    <value>{0} titoli giocati</value>
+  </data>
+  <data name="Me.XboxLive" xml:space="preserve">
+    <value>Xbox LIVE</value>
+  </data>
+  <data name="Media.Disc.Game" xml:space="preserve">
+    <value>Gioco Xbox 360</value>
+  </data>
+  <data name="Media.Disc.OriginalXbox" xml:space="preserve">
+    <value>Gioco Xbox</value>
+  </data>
+  <data name="Media.Disc.Video" xml:space="preserve">
+    <value>Film in DVD</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} video da Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} video da Xbox Live</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Musica, video e immagini</value>
+  </data>
+  <data name="Media.PlayDisc" xml:space="preserve">
+    <value>Riproduci disco</value>
+  </data>
+  <data name="Media.Search" xml:space="preserve">
+    <value>Cerca server multimediali</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>{0} trovato</value>
+  </data>
+  <data name="Media.Search.Found.Other" xml:space="preserve">
+    <value>{0} trovati</value>
+  </data>
+  <data name="Media.Search.NoneFound" xml:space="preserve">
+    <value>Nessuno trovato sulla rete</value>
+  </data>
+  <data name="Media.Searching" xml:space="preserve">
+    <value>Ricerca server multimediali...</value>
+  </data>
+  <data name="Media.Searching.Detail" xml:space="preserve">
+    <value>Windows Media Player, Plex, Kodi e altri server DLNA</value>
+  </data>
+  <data name="MediaPage.CantPlayFiles" xml:space="preserve">
+    <value>Xbox 360 non può riprodurre file {0}.</value>
+  </data>
+  <data name="MediaPage.CouldNotRead" xml:space="preserve">
+    <value>Impossibile leggere questa cartella: {0}</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>Nessuna musica, video o immagine qui.</value>
+  </data>
+  <data name="MediaPage.Empty.Music" xml:space="preserve">
+    <value>Nessuna musica qui.</value>
+  </data>
+  <data name="MediaPage.Empty.Pictures" xml:space="preserve">
+    <value>Nessuna immagine qui.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>Nessun video qui.</value>
+  </data>
+  <data name="MediaPage.Filter.All" xml:space="preserve">
+    <value>tutto</value>
+  </data>
+  <data name="MediaPage.Filter.Music" xml:space="preserve">
+    <value>musica</value>
+  </data>
+  <data name="MediaPage.Filter.Pictures" xml:space="preserve">
+    <value>immagini</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="MediaPage.Folder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="MediaPage.Legend" xml:space="preserve">
+    <value>A apri   LB RB filtra   B indietro</value>
+  </data>
+  <data name="MediaPage.Loading" xml:space="preserve">
+    <value>Caricamento...</value>
+  </data>
+  <data name="MediaPage.Media" xml:space="preserve">
+    <value>multimedia</value>
+  </data>
+  <data name="MediaPage.NotAvailable" xml:space="preserve">
+    <value>Non disponibile</value>
+  </data>
+  <data name="MediaPage.SourceGone" xml:space="preserve">
+    <value>Questa unità o server multimediale non è più disponibile.</value>
+  </data>
+  <data name="MediaPage.Unplayable" xml:space="preserve">
+    <value>{0}, che Xbox 360 non può riprodurre</value>
+  </data>
+  <data name="MediaSource.DiscNotStarted" xml:space="preserve">
+    <value>La console non ha avviato il disco.</value>
+  </data>
+  <data name="MediaSource.Dlna.Description" xml:space="preserve">
+    <value>Server multimediale, {0}</value>
+  </data>
+  <data name="MediaSource.Dlna.Refused" xml:space="preserve">
+    <value>{0} si è rifiutato di elencare una cartella ({1}).</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Film, TV e video da Xbox Live</value>
+  </data>
+  <data name="MediaSource.Downloads.Gone" xml:space="preserve">
+    <value>{0} non è più sulla console.</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Video scaricati</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>Il pacchetto del video non si è aperto: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>Nessun video riproducibile dalla console in {0}.</value>
+  </data>
+  <data name="MediaSource.Drive.Disc" xml:space="preserve">
+    <value>Disco</value>
+  </data>
+  <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
+    <value>Disco rigido</value>
+  </data>
+  <data name="MediaSource.Drive.MemoryUnit" xml:space="preserve">
+    <value>Memory Unit</value>
+  </data>
+  <data name="MediaSource.Drive.Usb" xml:space="preserve">
+    <value>Periferica USB {0}</value>
+  </data>
+  <data name="MediaSource.Http.Answered" xml:space="preserve">
+    <value>{0} ha risposto {1}.</value>
+  </data>
+  <data name="MediaSource.Http.Closed" xml:space="preserve">
+    <value>Il server ha chiuso la connessione.</value>
+  </data>
+  <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
+    <value>Il server ha chiuso la connessione in anticipo.</value>
+  </data>
+  <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
+    <value>Il server non ha risposto.</value>
+  </data>
+  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
+    <value>Non è una risposta HTTP: {0}</value>
+  </data>
+  <data name="MediaSource.Kind.Folder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="MediaSource.Kind.Music" xml:space="preserve">
+    <value>Musica</value>
+  </data>
+  <data name="MediaSource.Kind.Picture" xml:space="preserve">
+    <value>Immagine</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="MediaSource.NotAServer" xml:space="preserve">
+    <value>{0} non è un server multimediale.</value>
+  </data>
+  <data name="MediaSource.ThisFormat" xml:space="preserve">
+    <value>questo formato</value>
+  </data>
+  <data name="Network.Advanced.Description" xml:space="preserve">
+    <value>Altre impostazioni: nome host e indirizzo MAC alternativo</value>
+  </data>
+  <data name="Network.Advanced.HostName" xml:space="preserve">
+    <value>Nome host</value>
+  </data>
+  <data name="Network.Advanced.HostName.Ask" xml:space="preserve">
+    <value>Inserisci il nome host.</value>
+  </data>
+  <data name="Network.Advanced.Mac" xml:space="preserve">
+    <value>Indirizzo MAC alternativo</value>
+  </data>
+  <data name="Network.Advanced.Mac.Ask" xml:space="preserve">
+    <value>Inserisci l'indirizzo MAC alternativo: 12 cifre esadecimali.</value>
+  </data>
+  <data name="Network.Advanced.Mac.Description" xml:space="preserve">
+    <value>12 cifre esadecimali; vuoto per nessuno</value>
+  </data>
+  <data name="Network.Advanced.Mac.Invalid" xml:space="preserve">
+    <value>{0} non è un indirizzo MAC valido.</value>
+  </data>
+  <data name="Network.Automatic" xml:space="preserve">
+    <value>Automatico</value>
+  </data>
+  <data name="Network.ChooseManual" xml:space="preserve">
+    <value>Scegli Manuale per impostarlo.</value>
+  </data>
+  <data name="Network.Configure.Description" xml:space="preserve">
+    <value>Configura la connessione di rete</value>
+  </data>
+  <data name="Network.Connection.NotConnected" xml:space="preserve">
+    <value>Non connesso</value>
+  </data>
+  <data name="Network.Connection.Wired" xml:space="preserve">
+    <value>Rete cablata</value>
+  </data>
+  <data name="Network.Connection.Wireless" xml:space="preserve">
+    <value>Wireless</value>
+  </data>
+  <data name="Network.Connection.WirelessTo" xml:space="preserve">
+    <value>Wireless: {0}</value>
+  </data>
+  <data name="Network.Dns.Description" xml:space="preserve">
+    <value>Impostazioni di base: i server DNS</value>
+  </data>
+  <data name="Network.Dns.Missing" xml:space="preserve">
+    <value>Inserisci il server DNS primario.</value>
+  </data>
+  <data name="Network.Done" xml:space="preserve">
+    <value>Fatto</value>
+  </data>
+  <data name="Network.Done.Description" xml:space="preserve">
+    <value>Salva queste impostazioni</value>
+  </data>
+  <data name="Network.Field.Gateway" xml:space="preserve">
+    <value>Gateway</value>
+  </data>
+  <data name="Network.Field.Gateway.Ask" xml:space="preserve">
+    <value>Inserisci il gateway, ad esempio 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.Gateway.Invalid" xml:space="preserve">
+    <value>{0} non è un gateway valido.</value>
+  </data>
+  <data name="Network.Field.IpAddress" xml:space="preserve">
+    <value>Indirizzo IP</value>
+  </data>
+  <data name="Network.Field.IpAddress.Ask" xml:space="preserve">
+    <value>Inserisci l'indirizzo IP, ad esempio 192.168.1.10.</value>
+  </data>
+  <data name="Network.Field.IpAddress.Invalid" xml:space="preserve">
+    <value>{0} non è un indirizzo IP valido.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns" xml:space="preserve">
+    <value>Server DNS primario</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Ask" xml:space="preserve">
+    <value>Inserisci il server DNS primario, ad esempio 192.168.1.1.</value>
+  </data>
+  <data name="Network.Field.PrimaryDns.Invalid" xml:space="preserve">
+    <value>{0} non è un server DNS primario valido.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns" xml:space="preserve">
+    <value>Server DNS secondario</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Ask" xml:space="preserve">
+    <value>Inserisci il server DNS secondario, ad esempio 192.168.1.2.</value>
+  </data>
+  <data name="Network.Field.SecondaryDns.Invalid" xml:space="preserve">
+    <value>{0} non è un server DNS secondario valido.</value>
+  </data>
+  <data name="Network.Field.SubnetMask" xml:space="preserve">
+    <value>Subnet Mask</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Ask" xml:space="preserve">
+    <value>Inserisci la subnet mask, ad esempio 255.255.255.0.</value>
+  </data>
+  <data name="Network.Field.SubnetMask.Invalid" xml:space="preserve">
+    <value>{0} non è una subnet mask valida.</value>
+  </data>
+  <data name="Network.Ip.Description" xml:space="preserve">
+    <value>Impostazioni di base: l'indirizzo IP della console</value>
+  </data>
+  <data name="Network.Ip.Missing" xml:space="preserve">
+    <value>Inserisci l'indirizzo IP e la subnet mask.</value>
+  </data>
+  <data name="Network.Manual" xml:space="preserve">
+    <value>Manuale</value>
+  </data>
+  <data name="Network.NotAvailable" xml:space="preserve">
+    <value>Non disponibile</value>
+  </data>
+  <data name="Network.NotSaved" xml:space="preserve">
+    <value>Le impostazioni di rete non sono state salvate: {0}</value>
+  </data>
+  <data name="Network.NotSet" xml:space="preserve">
+    <value>Non impostato</value>
+  </data>
+  <data name="Network.Page.Advanced" xml:space="preserve">
+    <value>Impostazioni avanzate</value>
+  </data>
+  <data name="Network.Page.Configure" xml:space="preserve">
+    <value>Configura rete</value>
+  </data>
+  <data name="Network.Page.Dns" xml:space="preserve">
+    <value>Impostazioni DNS</value>
+  </data>
+  <data name="Network.Page.Ip" xml:space="preserve">
+    <value>Impostazioni IP</value>
+  </data>
+  <data name="Network.Page.NetworkSettings" xml:space="preserve">
+    <value>Impostazioni di rete</value>
+  </data>
+  <data name="Network.Page.Pppoe" xml:space="preserve">
+    <value>Impostazioni PPPoE</value>
+  </data>
+  <data name="Network.Page.Statistics" xml:space="preserve">
+    <value>Statistiche di rete</value>
+  </data>
+  <data name="Network.Page.Test" xml:space="preserve">
+    <value>Verifica connessione Xbox Live</value>
+  </data>
+  <data name="Network.Page.Wireless" xml:space="preserve">
+    <value>Wireless</value>
+  </data>
+  <data name="Network.Pppoe.Clear" xml:space="preserve">
+    <value>Cancella impostazioni</value>
+  </data>
+  <data name="Network.Pppoe.Clear.Description" xml:space="preserve">
+    <value>Disattiva PPPoE e cancella le sue impostazioni</value>
+  </data>
+  <data name="Network.Pppoe.Cleared" xml:space="preserve">
+    <value>PPPoE è disattivato.</value>
+  </data>
+  <data name="Network.Pppoe.Description" xml:space="preserve">
+    <value>Altre impostazioni: PPPoE, per una connessione Internet che chiede un nome utente</value>
+  </data>
+  <data name="Network.Pppoe.Off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="Network.Pppoe.Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Network.Pppoe.Password.Ask" xml:space="preserve">
+    <value>Inserisci la password.</value>
+  </data>
+  <data name="Network.Pppoe.Saved" xml:space="preserve">
+    <value>Le impostazioni PPPoE sono state salvate.</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName" xml:space="preserve">
+    <value>Nome servizio</value>
+  </data>
+  <data name="Network.Pppoe.ServiceName.Ask" xml:space="preserve">
+    <value>Inserisci il nome del servizio.</value>
+  </data>
+  <data name="Network.Pppoe.UserName" xml:space="preserve">
+    <value>Nome utente</value>
+  </data>
+  <data name="Network.Pppoe.UserName.Ask" xml:space="preserve">
+    <value>Inserisci il nome utente.</value>
+  </data>
+  <data name="Network.Restore" xml:space="preserve">
+    <value>Ripristina i valori predefiniti di fabbrica</value>
+  </data>
+  <data name="Network.Restore.Description" xml:space="preserve">
+    <value>Altre impostazioni: dimentica tutte le impostazioni di rete</value>
+  </data>
+  <data name="Network.Restore.Done" xml:space="preserve">
+    <value>Le impostazioni di rete sono tornate ai valori predefiniti di fabbrica.</value>
+  </data>
+  <data name="Network.Restore.Question" xml:space="preserve">
+    <value>Confermi di voler ripristinare i valori predefiniti per le impostazioni di rete?</value>
+  </data>
+  <data name="Network.Saved" xml:space="preserve">
+    <value>Le impostazioni di rete sono state salvate.</value>
+  </data>
+  <data name="Network.Security.None" xml:space="preserve">
+    <value>Nessuna sicurezza</value>
+  </data>
+  <data name="Network.Security.NotSupported" xml:space="preserve">
+    <value>Non supportata</value>
+  </data>
+  <data name="Network.Statistics.Description" xml:space="preserve">
+    <value>Misura latenza, perdita di pacchetti e velocità della connessione</value>
+  </data>
+  <data name="Network.Statistics.Mbps" xml:space="preserve">
+    <value>{0} Mbps</value>
+  </data>
+  <data name="Network.Statistics.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Network.Statistics.Percent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Network.Status.Connection" xml:space="preserve">
+    <value>Connessione</value>
+  </data>
+  <data name="Network.Test.Blocked" xml:space="preserve">
+    <value>Bloccato</value>
+  </data>
+  <data name="Network.Test.Button.Again" xml:space="preserve">
+    <value>Riavvia il test</value>
+  </data>
+  <data name="Network.Test.Button.Description" xml:space="preserve">
+    <value>Esegui di nuovo il test</value>
+  </data>
+  <data name="Network.Test.Button.Testing" xml:space="preserve">
+    <value>Test in corso...</value>
+  </data>
+  <data name="Network.Test.Connected" xml:space="preserve">
+    <value>Connesso</value>
+  </data>
+  <data name="Network.Test.Description" xml:space="preserve">
+    <value>Verifica se la console raggiunge Internet e Xbox Live</value>
+  </data>
+  <data name="Network.Test.Failed" xml:space="preserve">
+    <value>Errore</value>
+  </data>
+  <data name="Network.Test.Row.DownloadSpeed" xml:space="preserve">
+    <value>Velocità di download</value>
+  </data>
+  <data name="Network.Test.Row.Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Network.Test.Row.Latency" xml:space="preserve">
+    <value>Latenza</value>
+  </data>
+  <data name="Network.Test.Row.Network" xml:space="preserve">
+    <value>Rete</value>
+  </data>
+  <data name="Network.Test.Row.PacketLoss" xml:space="preserve">
+    <value>Perdita pacchetti</value>
+  </data>
+  <data name="Network.Test.Row.SignalStrength" xml:space="preserve">
+    <value>Intensità segnale</value>
+  </data>
+  <data name="Network.Test.Row.UploadSpeed" xml:space="preserve">
+    <value>Velocità di caricamento</value>
+  </data>
+  <data name="Network.Test.Row.WifiSpeed" xml:space="preserve">
+    <value>Velocità Wi-Fi</value>
+  </data>
+  <data name="Network.Test.Row.XboxLive" xml:space="preserve">
+    <value>Xbox Live</value>
+  </data>
+  <data name="Network.Test.Testing" xml:space="preserve">
+    <value>Test in corso...</value>
+  </data>
+  <data name="Network.Test.Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
+  <data name="Network.Wireless.AskPassword" xml:space="preserve">
+    <value>Inserisci la password: da 8 a 63 caratteri, o 64 cifre esadecimali.</value>
+  </data>
+  <data name="Network.Wireless.AskWepKey" xml:space="preserve">
+    <value>Inserisci la chiave WEP: 5 o 13 caratteri, o 10 o 26 cifre esadecimali.</value>
+  </data>
+  <data name="Network.Wireless.CableInUse" xml:space="preserve">
+    <value>Salvata: è in uso il cavo di rete</value>
+  </data>
+  <data name="Network.Wireless.CantJoin" xml:space="preserve">
+    <value>La console non può connettersi a questo tipo di rete.</value>
+  </data>
+  <data name="Network.Wireless.Connected" xml:space="preserve">
+    <value>Connessa</value>
+  </data>
+  <data name="Network.Wireless.ConnectedTo" xml:space="preserve">
+    <value>Connessa a {0}.</value>
+  </data>
+  <data name="Network.Wireless.Connecting" xml:space="preserve">
+    <value>Connessione in corso...</value>
+  </data>
+  <data name="Network.Wireless.ConnectingTo" xml:space="preserve">
+    <value>Connessione a {0}...</value>
+  </data>
+  <data name="Network.Wireless.CouldntConnect" xml:space="preserve">
+    <value>La console non è riuscita a connettersi a {0}. Controlla la password e riprova.</value>
+  </data>
+  <data name="Network.Wireless.Description" xml:space="preserve">
+    <value>Impostazioni di base: la rete wireless</value>
+  </data>
+  <data name="Network.Wireless.Disconnect" xml:space="preserve">
+    <value>Scollegati</value>
+  </data>
+  <data name="Network.Wireless.Forget" xml:space="preserve">
+    <value>Dimentica {0}</value>
+  </data>
+  <data name="Network.Wireless.Forgotten" xml:space="preserve">
+    <value>La console ha dimenticato {0}.</value>
+  </data>
+  <data name="Network.Wireless.InvalidPassword" xml:space="preserve">
+    <value>La password non è valida.</value>
+  </data>
+  <data name="Network.Wireless.InvalidWepKey" xml:space="preserve">
+    <value>La chiave WEP non è valida.</value>
+  </data>
+  <data name="Network.Wireless.NoneFound" xml:space="preserve">
+    <value>Impossibile trovare una rete wireless: ripeti ricerca</value>
+  </data>
+  <data name="Network.Wireless.NotConnected" xml:space="preserve">
+    <value>Non connessa</value>
+  </data>
+  <data name="Network.Wireless.NotJoined" xml:space="preserve">
+    <value>La console non si è connessa a {0}: {1}</value>
+  </data>
+  <data name="Network.Wireless.SavedCableInUse" xml:space="preserve">
+    <value>{0} è stata salvata. La console usa il cavo di rete finché è collegato; scollegalo per usare {0}.</value>
+  </data>
+  <data name="Network.Wireless.Scan.Description" xml:space="preserve">
+    <value>Cerca reti wireless</value>
+  </data>
+  <data name="Network.Wireless.ScanAgain" xml:space="preserve">
+    <value>Ripeti ricerca</value>
+  </data>
+  <data name="Network.Wireless.Scanning" xml:space="preserve">
+    <value>Ricerca delle reti wireless in corso...</value>
+  </data>
+  <data name="Network.Wireless.Unsecured" xml:space="preserve">
+    <value>Questa rete non è protetta. Chiunque nelle vicinanze può vedere ciò che invii. Connettersi comunque?</value>
+  </data>
+  <data name="Picture.CantShow" xml:space="preserve">
+    <value>Impossibile mostrare questa immagine.   {0}</value>
+  </data>
+  <data name="Picture.CantShowBecause" xml:space="preserve">
+    <value>Impossibile mostrare questa immagine: {0}   {1}</value>
+  </data>
+  <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
+    <value>{0} di {1}   SX DX successiva   A avvia presentazione   B indietro</value>
+  </data>
+  <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
+    <value>{0} di {1}   SX DX successiva   A ferma presentazione   B indietro</value>
+  </data>
+  <data name="Picture.NothingToShow" xml:space="preserve">
+    <value>Niente da mostrare.</value>
+  </data>
+  <data name="Picture.TooLarge" xml:space="preserve">
+    <value>È troppo grande per essere mostrata.   {0}</value>
+  </data>
+  <data name="Player.CantPlay" xml:space="preserve">
+    <value>Impossibile riprodurlo.</value>
+  </data>
+  <data name="Player.CantPlayBecause" xml:space="preserve">
+    <value>Impossibile riprodurlo: {0}</value>
+  </data>
+  <data name="Player.CouldNotOpen" xml:space="preserve">
+    <value>Impossibile aprirlo: {0}</value>
+  </data>
+  <data name="Player.EndOfQueue" xml:space="preserve">
+    <value>Fine della coda.   X precedente   Y successivo</value>
+  </data>
+  <data name="Player.Kind.Music" xml:space="preserve">
+    <value>musica</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="Player.NothingToPlay" xml:space="preserve">
+    <value>Niente da riprodurre.</value>
+  </data>
+  <data name="Player.Queue" xml:space="preserve">
+    <value>{0} di {1}   X precedente   Y successivo</value>
+  </data>
+  <data name="Profile.Zone.Family" xml:space="preserve">
+    <value>Famiglia</value>
+  </data>
+  <data name="Profile.Zone.Pro" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="Profile.Zone.Recreation" xml:space="preserve">
+    <value>Tempo libero</value>
+  </data>
+  <data name="Profile.Zone.Underground" xml:space="preserve">
+    <value>Alternativa</value>
+  </data>
+  <data name="Search.Heading" xml:space="preserve">
+    <value>cerca</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Digita un nome, un editore o un ID titolo</value>
+  </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Cerca</value>
+  </data>
+  <data name="Search.Legend" xml:space="preserve">
+    <value>A digita   X cancella   Y tastiera   destra risultati   B indietro</value>
+  </data>
+  <data name="Search.NothingMatches" xml:space="preserve">
+    <value>Nessun risultato per "{0}".</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} risultato</value>
+  </data>
+  <data name="Search.Results.Other" xml:space="preserve">
+    <value>{0} risultati</value>
+  </data>
+  <data name="Search.Row.App" xml:space="preserve">
+    <value>App  ·  {0}</value>
+  </data>
+  <data name="Search.Row.Game" xml:space="preserve">
+    <value>Gioco  ·  {0}</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>Informazioni su Silverdash360</value>
+  </data>
+  <data name="Settings.BuiltWith" xml:space="preserve">
+    <value>Creato con Silverlight360</value>
+  </data>
+  <data name="Settings.CheckForUpdates" xml:space="preserve">
+    <value>Cerca aggiornamenti</value>
+  </data>
+  <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
+    <value>Cerca una nuova versione su GitHub</value>
+  </data>
+  <data name="Settings.ConsoleTime" xml:space="preserve">
+    <value>Ora della console</value>
+  </data>
+  <data name="Settings.DebugServer" xml:space="preserve">
+    <value>Server di debug</value>
+  </data>
+  <data name="Settings.DebugServer.NotRunning" xml:space="preserve">
+    <value>Attivato, ma non in esecuzione: vedi il log</value>
+  </data>
+  <data name="Settings.DebugServer.Off" xml:space="preserve">
+    <value>Disattivato. Chiunque sulla rete potrebbe controllarlo</value>
+  </data>
+  <data name="Settings.DebugServer.On" xml:space="preserve">
+    <value>Attivo su {0}:{1}, senza password</value>
+  </data>
+  <data name="Settings.DebugServer.TurnedOn" xml:space="preserve">
+    <value>Server di debug attivato: chiunque sulla rete può controllare Silverdash, senza password.</value>
+  </data>
+  <data name="Settings.FileBrowser" xml:space="preserve">
+    <value>Esplora file</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail" xml:space="preserve">
+    <value>Tutti i file delle unità della console</value>
+  </data>
+  <data name="Settings.FtpAutoStart" xml:space="preserve">
+    <value>Avvia il server FTP con Silverdash</value>
+  </data>
+  <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
+    <value>Condivide le unità della console via FTP mentre Silverdash è in esecuzione</value>
+  </data>
+  <data name="Settings.FtpDidntStart" xml:space="preserve">
+    <value>Il server FTP non si è avviato: {0}</value>
+  </data>
+  <data name="Settings.FtpPassword" xml:space="preserve">
+    <value>Password FTP</value>
+  </data>
+  <data name="Settings.FtpPassword.Description" xml:space="preserve">
+    <value>La password con cui accedono i client FTP</value>
+  </data>
+  <data name="Settings.FtpPassword.Keyboard" xml:space="preserve">
+    <value>La password con cui accedono i client FTP.</value>
+  </data>
+  <data name="Settings.FtpServer" xml:space="preserve">
+    <value>Server FTP</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Disattivato. Premi A per condividere le unità della console.</value>
+  </data>
+  <data name="Settings.FtpServer.On" xml:space="preserve">
+    <value>ftp://{0}:{1}  utente {2}  password {3}</value>
+  </data>
+  <data name="Settings.FtpUserName" xml:space="preserve">
+    <value>Nome utente FTP</value>
+  </data>
+  <data name="Settings.FtpUserName.Description" xml:space="preserve">
+    <value>Il nome utente con cui accedono i client FTP</value>
+  </data>
+  <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
+    <value>Il nome utente con cui accedono i client FTP.</value>
+  </data>
+  <data name="Settings.KeyboardDidntOpen" xml:space="preserve">
+    <value>La tastiera non si è aperta: {0}</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Settings.Language.Description" xml:space="preserve">
+    <value>La lingua di Silverdash360</value>
+  </data>
+  <data name="Settings.Off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="Settings.On" xml:space="preserve">
+    <value>Attivato</value>
+  </data>
+  <data name="Settings.RefreshLibrary" xml:space="preserve">
+    <value>Aggiorna raccolta</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
+    <value>Rileggi tutti i pacchetti</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
+    <value>Lettura...</value>
+  </data>
+  <data name="Settings.ReturnToDashboard" xml:space="preserve">
+    <value>Torna a Xbox Dashboard</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Esci da Silverdash</value>
+  </data>
+  <data name="Settings.RunningAsTitle" xml:space="preserve">
+    <value>In esecuzione come titolo</value>
+  </data>
+  <data name="Settings.RunningFrom" xml:space="preserve">
+    <value>In esecuzione da</value>
+  </data>
+  <data name="Settings.RunningFrom.Unknown" xml:space="preserve">
+    <value>sconosciuto</value>
+  </data>
+  <data name="Settings.ScanFolders" xml:space="preserve">
+    <value>Cartelle di ricerca</value>
+  </data>
+  <data name="Settings.ScanFolders.Detail" xml:space="preserve">
+    <value>Altre cartelle in cui cercare giochi e app</value>
+  </data>
+  <data name="Settings.Search" xml:space="preserve">
+    <value>Cerca</value>
+  </data>
+  <data name="Settings.Search.Detail" xml:space="preserve">
+    <value>Trova un gioco o un'app</value>
+  </data>
+  <data name="Settings.SignIn" xml:space="preserve">
+    <value>Accedi</value>
+  </data>
+  <data name="Settings.SignIn.NotSignedIn" xml:space="preserve">
+    <value>Accesso non eseguito</value>
+  </data>
+  <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
+    <value>Accesso eseguito come {0}</value>
+  </data>
+  <data name="Settings.Storage" xml:space="preserve">
+    <value>Periferiche di memorizzazione</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{1} in {0} elemento</value>
+  </data>
+  <data name="Settings.Storage.Detail.Other" xml:space="preserve">
+    <value>{1} in {0} elementi</value>
+  </data>
+  <data name="Settings.SystemSettings" xml:space="preserve">
+    <value>Impostazioni di sistema</value>
+  </data>
+  <data name="Settings.SystemSettings.Detail" xml:space="preserve">
+    <value>Schermo, audio, orologio, avvio e altro</value>
+  </data>
+  <data name="Settings.SystemVersion" xml:space="preserve">
+    <value>Versione del sistema</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Settings.ThisConsole" xml:space="preserve">
+    <value>questa console</value>
+  </data>
+  <data name="Settings.Unavailable" xml:space="preserve">
+    <value>non disponibile ({0})</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Versione</value>
+  </data>
+  <data name="Settings.Version.Detail" xml:space="preserve">
+    <value>{0}, build {1} (commit {2})</value>
+  </data>
+  <data name="Settings.Version.DetailChanged" xml:space="preserve">
+    <value>{0}, build {1} (commit {2}, con modifiche)</value>
+  </data>
+  <data name="Settings.WelcomeScreen" xml:space="preserve">
+    <value>Schermata di benvenuto</value>
+  </data>
+  <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
+    <value>Le impostazioni di base, come al primo avvio</value>
+  </data>
+  <data name="Shelf.AButton.Details" xml:space="preserve">
+    <value>Mostra dettagli (START gioca)</value>
+  </data>
+  <data name="Shelf.AButton.Play" xml:space="preserve">
+    <value>Gioca (START mostra dettagli)</value>
+  </data>
+  <data name="Shelf.AllStorage" xml:space="preserve">
+    <value>Tutte le periferiche di memorizzazione</value>
+  </data>
+  <data name="Shelf.HardDrive" xml:space="preserve">
+    <value>Disco rigido</value>
+  </data>
+  <data name="Shelf.Kind.Arcade" xml:space="preserve">
+    <value>Arcade</value>
+  </data>
+  <data name="Shelf.Kind.Demos" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Shelf.Kind.Everything" xml:space="preserve">
+    <value>Tutto</value>
+  </data>
+  <data name="Shelf.Kind.Homebrew" xml:space="preserve">
+    <value>Homebrew</value>
+  </data>
+  <data name="Shelf.Kind.Indie" xml:space="preserve">
+    <value>Indipendenti e XNA</value>
+  </data>
+  <data name="Shelf.Kind.Installed" xml:space="preserve">
+    <value>Installati</value>
+  </data>
+  <data name="Shelf.Kind.NotInstalled" xml:space="preserve">
+    <value>Non installati</value>
+  </data>
+  <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
+    <value>Xbox Original</value>
+  </data>
+  <data name="Shelf.Kind.Xbox360" xml:space="preserve">
+    <value>Giochi Xbox 360</value>
+  </data>
+  <data name="Shelf.Legend" xml:space="preserve">
+    <value>A cambia   X un passo indietro   B fatto</value>
+  </data>
+  <data name="Shelf.Option.AButton" xml:space="preserve">
+    <value>Pulsante A</value>
+  </data>
+  <data name="Shelf.Option.Show" xml:space="preserve">
+    <value>Mostra</value>
+  </data>
+  <data name="Shelf.Option.SortBy" xml:space="preserve">
+    <value>Ordina per</value>
+  </data>
+  <data name="Shelf.Option.StoredOn" xml:space="preserve">
+    <value>Memorizzato su</value>
+  </data>
+  <data name="Shelf.Option.View" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="Shelf.Sort.Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Shelf.Sort.Played" xml:space="preserve">
+    <value>Ultimo Gioco</value>
+  </data>
+  <data name="Shelf.Sort.Size" xml:space="preserve">
+    <value>Dimensioni</value>
+  </data>
+  <data name="Shelf.Storage" xml:space="preserve">
+    <value>Periferica di memorizzazione {0}</value>
+  </data>
+  <data name="Shelf.TestLibrary" xml:space="preserve">
+    <value>Raccolta di prova</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} titolo</value>
+  </data>
+  <data name="Shelf.Titles.Other" xml:space="preserve">
+    <value>{0} titoli</value>
+  </data>
+  <data name="Shelf.UsbStorage" xml:space="preserve">
+    <value>Periferica USB {0}</value>
+  </data>
+  <data name="Shelf.View.Covers" xml:space="preserve">
+    <value>Copertine</value>
+  </data>
+  <data name="Shelf.View.List" xml:space="preserve">
+    <value>Elenco</value>
+  </data>
+  <data name="Storage.Empty" xml:space="preserve">
+    <value>Niente qui.</value>
+  </data>
+  <data name="Storage.Filter.AddOns" xml:space="preserve">
+    <value>estensioni</value>
+  </data>
+  <data name="Storage.Filter.All" xml:space="preserve">
+    <value>tutto</value>
+  </data>
+  <data name="Storage.Filter.Apps" xml:space="preserve">
+    <value>app</value>
+  </data>
+  <data name="Storage.Filter.Games" xml:space="preserve">
+    <value>giochi</value>
+  </data>
+  <data name="Storage.Filter.Media" xml:space="preserve">
+    <value>multimedia</value>
+  </data>
+  <data name="Storage.Filter.Saves" xml:space="preserve">
+    <value>salvataggi</value>
+  </data>
+  <data name="Storage.Filter.Updates" xml:space="preserve">
+    <value>aggiornamenti</value>
+  </data>
+  <data name="Storage.Heading" xml:space="preserve">
+    <value>periferiche di memorizzazione</value>
+  </data>
+  <data name="Storage.Legend" xml:space="preserve">
+    <value>A apri titolo   LB RB filtra   B indietro</value>
+  </data>
+  <data name="Storage.NoSize" xml:space="preserve">
+    <value>0 B</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{1} in {0} elemento</value>
+  </data>
+  <data name="Storage.Total.Other" xml:space="preserve">
+    <value>{1} in {0} elementi</value>
+  </data>
+  <data name="System.Launch.Corrupt" xml:space="preserve">
+    <value>Questo contenuto è danneggiato.</value>
+  </data>
+  <data name="System.Launch.Dashboard" xml:space="preserve">
+    <value>Impossibile avviare Xbox Dashboard.</value>
+  </data>
+  <data name="System.Launch.Error" xml:space="preserve">
+    <value>Impossibile avviarlo (errore {0}).</value>
+  </data>
+  <data name="System.Launch.Failed" xml:space="preserve">
+    <value>Impossibile avviare {0}.</value>
+  </data>
+  <data name="System.Launch.Partial" xml:space="preserve">
+    <value>Questo contenuto non è stato scaricato completamente.</value>
+  </data>
+  <data name="System.Launch.TestLibrary" xml:space="preserve">
+    <value>{0} è nella raccolta di prova: non c'è nulla da avviare.</value>
+  </data>
+  <data name="System.Size.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="System.Size.GB" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="System.Size.KB" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="System.Size.MB" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="System.Size.TB" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="SystemInfo.ConsoleId" xml:space="preserve">
+    <value>ID console</value>
+  </data>
+  <data name="SystemInfo.Copyright" xml:space="preserve">
+    <value>© 2015 Microsoft Corporation. Tutti i diritti riservati.</value>
+  </data>
+  <data name="SystemInfo.Product" xml:space="preserve">
+    <value>Sistema di videogiochi e intrattenimento Xbox 360™</value>
+  </data>
+  <data name="SystemInfo.ResetQuestion" xml:space="preserve">
+    <value>Il ripristino delle impostazioni di sistema riporta tutte le impostazioni della console ai valori predefiniti di fabbrica. Ripristinare i valori predefiniti di fabbrica?</value>
+  </data>
+  <data name="SystemInfo.ResetTitle" xml:space="preserve">
+    <value>Ripristina le impostazioni di sistema</value>
+  </data>
+  <data name="SystemInfo.SerialNumber" xml:space="preserve">
+    <value>Numero di serie della console</value>
+  </data>
+  <data name="SystemInfo.Summary" xml:space="preserve">
+    <value>Dashboard: {0}</value>
+  </data>
+  <data name="SystemSettings.CantRead" xml:space="preserve">
+    <value>Impossibile leggere le impostazioni della console: {0}</value>
+  </data>
+  <data name="SystemSettings.Changed" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="SystemSettings.ChangedNextStart" xml:space="preserve">
+    <value>{0}: {1}, dal prossimo avvio della console.</value>
+  </data>
+  <data name="SystemSettings.Current" xml:space="preserve">
+    <value>Attuale</value>
+  </data>
+  <data name="SystemSettings.DescriptionAndEffect" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="SystemSettings.DisplayDoesntTake" xml:space="preserve">
+    <value>Lo schermo non supporta {0}.</value>
+  </data>
+  <data name="SystemSettings.Effect.AtOnce" xml:space="preserve">
+    <value>Viene applicata subito.</value>
+  </data>
+  <data name="SystemSettings.Effect.NextStart" xml:space="preserve">
+    <value>Viene applicata al prossimo avvio della console.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartConsole" xml:space="preserve">
+    <value>La console si riavvia per applicarla.</value>
+  </data>
+  <data name="SystemSettings.Effect.RestartDashboard" xml:space="preserve">
+    <value>Silverdash360 si riavvia per applicarla.</value>
+  </data>
+  <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
+    <value>Silverdash360 si riavvia con essa e torna indietro se non la mantieni.</value>
+  </data>
+  <data name="SystemSettings.Intro" xml:space="preserve">
+    <value>Le impostazioni della console, come nelle Impostazioni console di Xbox Dashboard.</value>
+  </data>
+  <data name="SystemSettings.Legend" xml:space="preserve">
+    <value>A cambia   B indietro</value>
+  </data>
+  <data name="SystemSettings.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="SystemSettings.NotChanged" xml:space="preserve">
+    <value>{0} non è stato modificato: {1}</value>
+  </data>
+  <data name="SystemSettings.NotReset" xml:space="preserve">
+    <value>Le impostazioni di sistema non sono state ripristinate: {0}</value>
+  </data>
+  <data name="SystemSettings.Resetting" xml:space="preserve">
+    <value>Ripristino delle impostazioni di sistema e riavvio della console...</value>
+  </data>
+  <data name="SystemSettings.RestartingConsole" xml:space="preserve">
+    <value>Riavvio della console...</value>
+  </data>
+  <data name="SystemSettings.StartingAgain" xml:space="preserve">
+    <value>Riavvio di Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Title" xml:space="preserve">
+    <value>Impostazioni di sistema</value>
+  </data>
+  <data name="SystemSettings.Trial.GoBack" xml:space="preserve">
+    <value>No, torna indietro</value>
+  </data>
+  <data name="SystemSettings.Trial.GoingBack" xml:space="preserve">
+    <value>Ritorno indietro e riavvio di Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Trial.Keep" xml:space="preserve">
+    <value>Sì, mantieni le nuove impostazioni</value>
+  </data>
+  <data name="SystemSettings.Trial.Kept" xml:space="preserve">
+    <value>{0} mantenuto.</value>
+  </data>
+  <data name="SystemSettings.Trial.Legend" xml:space="preserve">
+    <value>A seleziona</value>
+  </data>
+  <data name="SystemSettings.Trial.Question" xml:space="preserve">
+    <value>Le impostazioni di visualizzazione sono state modificate. Mantenere le nuove impostazioni? Si torna indietro tra {0} s.</value>
+  </data>
+  <data name="SystemSettings.Trial.Retrying" xml:space="preserve">
+    <value>Tentativo con un altro modo di mostrarla, riavvio di Silverdash360...</value>
+  </data>
+  <data name="SystemSettings.Trial.Title" xml:space="preserve">
+    <value>Impostazioni dello schermo</value>
+  </data>
+  <data name="SystemSettings.Yes" xml:space="preserve">
+    <value>Sì</value>
+  </data>
+  <data name="SystemSettings.YourTvIs" xml:space="preserve">
+    <value>Il televisore è da {0}.</value>
+  </data>
+  <data name="Theme.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Integrato in Xbox Dashboard</value>
+  </data>
+  <data name="Theme.BuiltInNumbered" xml:space="preserve">
+    <value>Tema {0} di Xbox Dashboard</value>
+  </data>
+  <data name="Theme.Custom.SavedFor" xml:space="preserve">
+    <value>Quello salvato per {0}</value>
+  </data>
+  <data name="Theme.Custom.SavedForNobody" xml:space="preserve">
+    <value>Quello salvato per quando nessuno ha eseguito l'accesso</value>
+  </data>
+  <data name="Theme.CustomTheme" xml:space="preserve">
+    <value>Tema personalizzato</value>
+  </data>
+  <data name="Theme.Deleting" xml:space="preserve">
+    <value>Eliminazione di {0}...</value>
+  </data>
+  <data name="Theme.Describe.BuiltInUnreadable" xml:space="preserve">
+    <value>{0} (impossibile leggere il tema integrato di Xbox Dashboard)</value>
+  </data>
+  <data name="Theme.Describe.FromDashboard" xml:space="preserve">
+    <value>{0} (da Xbox Dashboard)</value>
+  </data>
+  <data name="Theme.Describe.NotInstalled" xml:space="preserve">
+    <value>{0} (il tema {1} di Xbox Dashboard non è installato)</value>
+  </data>
+  <data name="Theme.Edit" xml:space="preserve">
+    <value>Modifica tema attuale</value>
+  </data>
+  <data name="Theme.Edit.Subtitle" xml:space="preserve">
+    <value>Colori e sfondi, combinati da altri temi e dalle tue immagini</value>
+  </data>
+  <data name="Theme.Heading" xml:space="preserve">
+    <value>tema</value>
+  </data>
+  <data name="Theme.InUse" xml:space="preserve">
+    <value>in uso</value>
+  </data>
+  <data name="Theme.Legend" xml:space="preserve">
+    <value>A usa tema   B indietro</value>
+  </data>
+  <data name="Theme.Legend.Delete" xml:space="preserve">
+    <value>A usa tema   X elimina   B indietro</value>
+  </data>
+  <data name="Theme.Loading" xml:space="preserve">
+    <value>Caricamento di {0}...</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Premi di nuovo X per eliminare {0} per tutti.</value>
+  </data>
+  <data name="Theme.Saved.Subtitle" xml:space="preserve">
+    <value>Salvato in Silverdash per tutti su questa console</value>
+  </data>
+  <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
+    <value>Colori della prima dashboard di Xbox 360, senza sfondo</value>
+  </data>
+  <data name="Theme.Scheme.BladesCarbon" xml:space="preserve">
+    <value>Blades (Carbonio)</value>
+  </data>
+  <data name="Theme.Scheme.BladesDefault" xml:space="preserve">
+    <value>Blades (Predefinito)</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard" xml:space="preserve">
+    <value>Come Xbox Dashboard</value>
+  </data>
+  <data name="Theme.Scheme.FollowDashboard.Subtitle" xml:space="preserve">
+    <value>Il tema che vi usa il profilo che ha eseguito l'accesso</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash" xml:space="preserve">
+    <value>Silverdash</value>
+  </data>
+  <data name="Theme.Scheme.Silverdash.Subtitle" xml:space="preserve">
+    <value>Senza sfondo, i colori di sempre</value>
+  </data>
+  <data name="ThemeEditor.Colour.Accent" xml:space="preserve">
+    <value>Colore principale</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundBottomRight" xml:space="preserve">
+    <value>Sfondo, in basso a destra</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundMiddle" xml:space="preserve">
+    <value>Sfondo, al centro</value>
+  </data>
+  <data name="ThemeEditor.Colour.BackgroundTopLeft" xml:space="preserve">
+    <value>Sfondo, in alto a sinistra</value>
+  </data>
+  <data name="ThemeEditor.Colour.Panels" xml:space="preserve">
+    <value>Pannelli</value>
+  </data>
+  <data name="ThemeEditor.Colour.SecondaryText" xml:space="preserve">
+    <value>Testo secondario</value>
+  </data>
+  <data name="ThemeEditor.Colour.SelectedPanel" xml:space="preserve">
+    <value>Pannello selezionato</value>
+  </data>
+  <data name="ThemeEditor.Heading" xml:space="preserve">
+    <value>modifica tema</value>
+  </data>
+  <data name="ThemeEditor.Help" xml:space="preserve">
+    <value>Scegli un colore per cambiarlo, o uno sfondo per prenderlo da un tema o da un'immagine delle unità della console. Come le schede della prima dashboard, le sezioni condividono quattro sfondi: quelli di Xbox Live, Giochi, Multimedia e Sistema.</value>
+  </data>
+  <data name="ThemeEditor.Legend" xml:space="preserve">
+    <value>A cambia   B indietro senza salvare</value>
+  </data>
+  <data name="ThemeEditor.Legend.Picking" xml:space="preserve">
+    <value>A usa colore   B mantieni il precedente</value>
+  </data>
+  <data name="ThemeEditor.NoWallpaper" xml:space="preserve">
+    <value>nessuno</value>
+  </data>
+  <data name="ThemeEditor.Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="ThemeEditor.Save.ForGamer" xml:space="preserve">
+    <value>Usalo quando {0} ha eseguito l'accesso</value>
+  </data>
+  <data name="ThemeEditor.Save.ForNobody" xml:space="preserve">
+    <value>Usalo quando nessuno ha eseguito l'accesso</value>
+  </data>
+  <data name="ThemeEditor.SaveAs" xml:space="preserve">
+    <value>Salva con nome...</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.DefaultName" xml:space="preserve">
+    <value>Il mio tema</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Description" xml:space="preserve">
+    <value>Un nome per il tema, per tutti su questa console.</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Subtitle" xml:space="preserve">
+    <value>Conservalo con un nome in Silverdash, per tutti su questa console</value>
+  </data>
+  <data name="ThemeEditor.SaveAs.Title" xml:space="preserve">
+    <value>Salva tema con nome</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo" xml:space="preserve">
+    <value>Salva anche senza accesso</value>
+  </data>
+  <data name="ThemeEditor.SaveForNobodyToo.Subtitle" xml:space="preserve">
+    <value>Usalo per {0} e quando nessuno ha eseguito l'accesso</value>
+  </data>
+  <data name="ThemeEditor.Saving" xml:space="preserve">
+    <value>Salvataggio...</value>
+  </data>
+  <data name="ThemeEditor.SavingName" xml:space="preserve">
+    <value>Salvataggio di {0}...</value>
+  </data>
+  <data name="ThemeEditor.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="ThemeEditor.Slot.Games" xml:space="preserve">
+    <value>Giochi</value>
+  </data>
+  <data name="ThemeEditor.Slot.Live" xml:space="preserve">
+    <value>Inizio, app e io (la scheda Xbox Live)</value>
+  </data>
+  <data name="ThemeEditor.Slot.Media" xml:space="preserve">
+    <value>Multimedia</value>
+  </data>
+  <data name="ThemeEditor.Slot.System" xml:space="preserve">
+    <value>Impostazioni (la scheda Sistema)</value>
+  </data>
+  <data name="ThemeEditor.Title" xml:space="preserve">
+    <value>I tuoi colori e sfondi</value>
+  </data>
+  <data name="ThemeEditor.WallpaperSlot" xml:space="preserve">
+    <value>Sfondo {0}</value>
+  </data>
+  <data name="Title.Achievement.Gamerscore" xml:space="preserve">
+    <value>{0} G</value>
+  </data>
+  <data name="Title.Achievement.Secret" xml:space="preserve">
+    <value>Obiettivo segreto</value>
+  </data>
+  <data name="Title.Achievement.SecretHint" xml:space="preserve">
+    <value>Continua a giocare per sbloccarlo.</value>
+  </data>
+  <data name="Title.Achievement.Unlocked" xml:space="preserve">
+    <value>{0}  ·  sbloccato il {1}</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} di {0} obiettivo</value>
+  </data>
+  <data name="Title.Achievements.Other" xml:space="preserve">
+    <value>{1} di {0} obiettivi</value>
+  </data>
+  <data name="Title.Action.Achievements" xml:space="preserve">
+    <value>Obiettivi</value>
+  </data>
+  <data name="Title.Action.Play" xml:space="preserve">
+    <value>Gioca</value>
+  </data>
+  <data name="Title.Action.PlayDisc" xml:space="preserve">
+    <value>Gioca disco {0}</value>
+  </data>
+  <data name="Title.Action.PlayFromDisc" xml:space="preserve">
+    <value>Gioca dal disco</value>
+  </data>
+  <data name="Title.Action.PlayVersion" xml:space="preserve">
+    <value>Gioca versione {0}</value>
+  </data>
+  <data name="Title.Action.Rename" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="Title.Action.StoredContent" xml:space="preserve">
+    <value>Contenuto memorizzato</value>
+  </data>
+  <data name="Title.Action.UseOwnName" xml:space="preserve">
+    <value>Usa il suo nome</value>
+  </data>
+  <data name="Title.Gamerscore" xml:space="preserve">
+    <value>{0} / {1} G</value>
+  </data>
+  <data name="Title.Info.TitleId" xml:space="preserve">
+    <value>titolo {0}</value>
+  </data>
+  <data name="Title.Info.Version" xml:space="preserve">
+    <value>versione {0}</value>
+  </data>
+  <data name="Title.LastPlayed" xml:space="preserve">
+    <value>ultima partita il {0}</value>
+  </data>
+  <data name="Title.Legend" xml:space="preserve">
+    <value>A seleziona   B indietro   LB RB elenchi</value>
+  </data>
+  <data name="Title.Loading" xml:space="preserve">
+    <value>Caricamento...</value>
+  </data>
+  <data name="Title.NotFound" xml:space="preserve">
+    <value>Titolo non trovato</value>
+  </data>
+  <data name="Title.Rename.Description" xml:space="preserve">
+    <value>Il nome che la raccolta mostra per questo titolo.</value>
+  </data>
+  <data name="Title.Rename.Title" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="Title.RenameFailed" xml:space="preserve">
+    <value>Impossibile rinominarlo: {0}</value>
+  </data>
+  <data name="Title.Row.Damaged" xml:space="preserve">
+    <value>danneggiato</value>
+  </data>
+  <data name="Title.Row.Executable" xml:space="preserve">
+    <value>Eseguibile  ·  {0}</value>
+  </data>
+  <data name="Title.Row.PartlyDownloaded" xml:space="preserve">
+    <value>scaricato in parte</value>
+  </data>
+  <data name="Title.SizeOnConsole" xml:space="preserve">
+    <value>{0} su questa console</value>
+  </data>
+  <data name="Title.Source.App" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Title.Source.Disc" xml:space="preserve">
+    <value>Disco</value>
+  </data>
+  <data name="Title.Source.NotInstalled" xml:space="preserve">
+    <value>Non installato</value>
+  </data>
+  <data name="Title.Tab.Achievements" xml:space="preserve">
+    <value>obiettivi</value>
+  </data>
+  <data name="Title.Tab.Achievements.None" xml:space="preserve">
+    <value>Questo titolo non ha obiettivi.</value>
+  </data>
+  <data name="Title.Tab.Achievements.Reading" xml:space="preserve">
+    <value>Lettura degli obiettivi...</value>
+  </data>
+  <data name="Title.Tab.Content" xml:space="preserve">
+    <value>contenuti</value>
+  </data>
+  <data name="Title.Tab.Content.Empty" xml:space="preserve">
+    <value>Non c'è nulla di memorizzato per questo titolo.</value>
+  </data>
+  <data name="Title.Tab.Content.Reading" xml:space="preserve">
+    <value>Lettura...</value>
+  </data>
+  <data name="Update.Check.NotInstallable" xml:space="preserve">
+    <value>L'ultima versione non può essere installata da qui.</value>
+  </data>
+  <data name="Update.Check.Skipped" xml:space="preserve">
+    <value>{0} viene ignorata.</value>
+  </data>
+  <data name="Update.Check.Unreachable" xml:space="preserve">
+    <value>Impossibile raggiungere GitHub. Controlla che la console sia connessa a Internet.</value>
+  </data>
+  <data name="Update.Check.Unreadable" xml:space="preserve">
+    <value>La risposta di GitHub è illeggibile.</value>
+  </data>
+  <data name="Update.Check.UpToDate" xml:space="preserve">
+    <value>Silverdash360 è aggiornato ({0}).</value>
+  </data>
+  <data name="Update.DownloadFailed" xml:space="preserve">
+    <value>Download non riuscito: {0}</value>
+  </data>
+  <data name="Update.Downloading" xml:space="preserve">
+    <value>Download di {0}...</value>
+  </data>
+  <data name="Update.DownloadUnreadable" xml:space="preserve">
+    <value>Il download è illeggibile: {0}</value>
+  </data>
+  <data name="Update.FolderReadOnly" xml:space="preserve">
+    <value>Impossibile scrivere nella cartella della dashboard.</value>
+  </data>
+  <data name="Update.GitHubStatus" xml:space="preserve">
+    <value>GitHub ha risposto {0}.</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>aggiornamento</value>
+  </data>
+  <data name="Update.InstallFailed" xml:space="preserve">
+    <value>Impossibile installarlo: {0}</value>
+  </data>
+  <data name="Update.Installing" xml:space="preserve">
+    <value>Installazione di {0}...</value>
+  </data>
+  <data name="Update.IsOut" xml:space="preserve">
+    <value>È disponibile {0}</value>
+  </data>
+  <data name="Update.Later" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
+  <data name="Update.Later.Detail" xml:space="preserve">
+    <value>Chiedi di nuovo al prossimo avvio di Silverdash</value>
+  </data>
+  <data name="Update.Legend" xml:space="preserve">
+    <value>A seleziona   B più tardi</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
+    <value>e {0} altra</value>
+  </data>
+  <data name="Update.NotesMore.Other" xml:space="preserve">
+    <value>e altre {0}</value>
+  </data>
+  <data name="Update.NoUpdate" xml:space="preserve">
+    <value>Nessun aggiornamento</value>
+  </data>
+  <data name="Update.Now" xml:space="preserve">
+    <value>Aggiorna ora</value>
+  </data>
+  <data name="Update.Now.Detail" xml:space="preserve">
+    <value>Scaricalo, installalo e avvialo</value>
+  </data>
+  <data name="Update.Skip" xml:space="preserve">
+    <value>Ignora questa versione</value>
+  </data>
+  <data name="Update.Skip.Detail" xml:space="preserve">
+    <value>Non chiedere più per {0}</value>
+  </data>
+  <data name="Update.Starting" xml:space="preserve">
+    <value>Avvio di {0}...</value>
+  </data>
+  <data name="Update.WrongHash" xml:space="preserve">
+    <value>Il download non è quello della versione: il suo SHA-256 è diverso.</value>
+  </data>
+  <data name="Update.WrongSize" xml:space="preserve">
+    <value>Il download è di {0} byte, non {1}.</value>
+  </data>
+  <data name="Update.YouHave" xml:space="preserve">
+    <value>Hai {0}.</value>
+  </data>
+  <data name="Update.Zip.Damaged" xml:space="preserve">
+    <value>La sua directory è danneggiata.</value>
+  </data>
+  <data name="Update.Zip.NoDll" xml:space="preserve">
+    <value>Non contiene Silverdash360.dll.</value>
+  </data>
+  <data name="Update.Zip.NotZip" xml:space="preserve">
+    <value>Non è un file zip.</value>
+  </data>
+  <data name="Update.Zip.Outside" xml:space="preserve">
+    <value>{0} finirebbe fuori dalla cartella della dashboard.</value>
+  </data>
+  <data name="Update.Zip.Unreadable" xml:space="preserve">
+    <value>Impossibile leggerne {0}.</value>
+  </data>
+  <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
+    <value>Integrato in Xbox Dashboard</value>
+  </data>
+  <data name="Wallpaper.Heading" xml:space="preserve">
+    <value>sfondo</value>
+  </data>
+  <data name="Wallpaper.Legend" xml:space="preserve">
+    <value>A seleziona   B indietro</value>
+  </data>
+  <data name="Wallpaper.None" xml:space="preserve">
+    <value>Nessuno sfondo</value>
+  </data>
+  <data name="Wallpaper.None.Subtitle" xml:space="preserve">
+    <value>Solo i colori di sfondo</value>
+  </data>
+  <data name="Wallpaper.NoneInTheme" xml:space="preserve">
+    <value>Questo tema non ha sfondi che Silverdash possa mostrare.</value>
+  </data>
+  <data name="Wallpaper.Numbered" xml:space="preserve">
+    <value>Sfondo {0}</value>
+  </data>
+  <data name="Wallpaper.Picture" xml:space="preserve">
+    <value>Un'immagine delle unità della console</value>
+  </data>
+  <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
+    <value>JPEG o PNG, fino a {0} MB</value>
+  </data>
+  <data name="Wallpaper.PictureTooLarge" xml:space="preserve">
+    <value>L'immagine supera {0} MB.</value>
+  </data>
+  <data name="Wallpaper.Reading" xml:space="preserve">
+    <value>Lettura del tema...</value>
+  </data>
+  <data name="Wallpaper.SizeKb" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Wallpaper.Slot" xml:space="preserve">
+    <value>Sfondo {0}</value>
+  </data>
+  <data name="Wallpaper.SlotFrom" xml:space="preserve">
+    <value>sfondo {0} da</value>
+  </data>
+  <data name="Welcome.BroughtBy" xml:space="preserve">
+    <value>offerto da</value>
+  </data>
+  <data name="Welcome.Continue" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+  <data name="Welcome.Continue.Detail" xml:space="preserve">
+    <value>Vai a Silverdash360</value>
+  </data>
+  <data name="Welcome.IntroFirst" xml:space="preserve">
+    <value>Alcune impostazioni per iniziare. Sono anche in Impostazioni, per cambiarle in seguito.</value>
+  </data>
+  <data name="Welcome.IntroUpdate" xml:space="preserve">
+    <value>Questa versione ha nuove impostazioni, contrassegnate come nuove. Sono anche in Impostazioni, per cambiarle in seguito.</value>
+  </data>
+  <data name="Welcome.Legend" xml:space="preserve">
+    <value>A cambia   B continua</value>
+  </data>
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>Benvenuto in Silverdash360</value>
+  </data>
+  <data name="XConfig.CantRead" xml:space="preserve">
+    <value>Impossibile leggere l'impostazione {0}/{1:X}.</value>
+  </data>
+  <data name="XConfig.ClockNotSet" xml:space="preserve">
+    <value>L'orologio non è stato impostato ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotNamed" xml:space="preserve">
+    <value>Il nome della console non è stato impostato ({0:X8}).</value>
+  </data>
+  <data name="XConfig.NotWritten" xml:space="preserve">
+    <value>L'impostazione {0}/{1:X} non è stata scritta ({2:X8}).</value>
+  </data>
+  <data name="XConfig.SpeakersNotSet" xml:space="preserve">
+    <value>Gli altoparlanti non sono stati configurati ({0:X8}).</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>L'opzione video {0} non è stata impostata ({1:X8}).</value>
+  </data>
+</root>

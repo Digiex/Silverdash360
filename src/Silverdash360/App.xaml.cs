@@ -94,6 +94,7 @@ namespace Silverdash360
             // page transitions.
             XboxApplicationFrame frame = new XboxApplicationFrame();
             Frame = frame;
+            Languages.UseFont(frame);
             Context.Navigate = uri =>
             {
                 BackSelection.Opening(uri.OriginalString);
