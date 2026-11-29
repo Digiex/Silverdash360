@@ -18,7 +18,7 @@ The update is checked against the release on GitHub before anything is changed: 
 
 ## Updating by hand
 
-Download the zip of the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) and copy what's in it over the files in Silverdash360's folder on the console, replacing them. The runtime files stay as they are. If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one `NativeImage.txt` lists, leave `Silverdash360.ni.dll` out: Silverdash360 doesn't start with it over another runtime.
+On a PC, the base package's `install_updates.cmd` (Windows) or `install_updates.command` (macOS) puts the latest release into its `Silverdash360` folder, to copy to the console: see [Add the latest update](install.md#2-add-the-latest-update). By hand, download the zip of the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) and copy what's in it over the files in Silverdash360's folder on the console, replacing them. The runtime files stay as they are. If you installed Silverdash360 over a runtime you made yourself rather than the base package, and it isn't the same as the one `NativeImage.txt` lists, leave `Silverdash360.ni.dll` out: Silverdash360 doesn't start with it over another runtime.
 
 Version 0.1.0 doesn't look for updates, so updating from it to 0.1.1 or later is done by hand once.
 

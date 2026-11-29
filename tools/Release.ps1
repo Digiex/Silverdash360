@@ -128,6 +128,46 @@ if ($Console) {
     Copy-Item -LiteralPath (Join-Path $root 'LICENSE.md') -Destination $staging
     $zip = Join-Path $out "Silverdash360-$version-console.zip"
     Compress-Archive -Path $staging -DestinationPath $zip
+    # Beside the folder, the scripts that put the latest GitHub release over
+    # it (tools\package): Windows' with CRLF, macOS's with LF and executable,
+    # so Finder runs it with a double-click.
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $archive = [System.IO.Compression.ZipFile]::Open($zip, 'Update')
+    try {
+        foreach ($script in @(@{ Name = 'install_updates.cmd'; Line = "`r`n"; Mode = 0 },
+                              @{ Name = 'install_updates.command'; Line = "`n"; Mode = [Convert]::ToInt32('100755', 8) })) {
+            $text = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "package\$($script.Name)")) -replace "`r`n", "`n"
+            $entry = $archive.CreateEntry($script.Name)
+            if ($script.Mode) {
+                $entry.ExternalAttributes = $script.Mode -shl 16
+            }
+            $writer = New-Object IO.StreamWriter($entry.Open(), (New-Object Text.UTF8Encoding($false)))
+            try {
+                $writer.Write($text.Replace("`n", $script.Line))
+            }
+            finally {
+                $writer.Dispose()
+            }
+        }
+    }
+    finally {
+        $archive.Dispose()
+    }
+    # An entry made on Windows has its mode ignored, so the .command's says
+    # Unix (the high byte of "version made by" in the central directory).
+    $bytes = [IO.File]::ReadAllBytes($zip)
+    $name = [Text.Encoding]::ASCII.GetBytes('install_updates.command')
+    # The central directory is at the end: its last few MB.
+    for ($at = [Math]::Max(0, $bytes.Length - 4MB); $at -le $bytes.Length - 46; $at++) {
+        if ($bytes[$at] -eq 0x50 -and $bytes[$at + 1] -eq 0x4B -and $bytes[$at + 2] -eq 1 -and $bytes[$at + 3] -eq 2) {
+            $length = $bytes[$at + 28] + 256 * $bytes[$at + 29]
+            if ($length -eq $name.Length -and
+                [Text.Encoding]::ASCII.GetString($bytes, $at + 46, $length) -eq 'install_updates.command') {
+                $bytes[$at + 5] = 3
+            }
+        }
+    }
+    [IO.File]::WriteAllBytes($zip, $bytes)
     Write-Host "Silverdash360 $version (build $number), the base package: $zip"
     Write-Host 'Copy its Silverdash360 folder to the console, such as to Hdd1:\Apps, and start default.xex in it.'
     Write-Host "It has the donor app's and Microsoft's files: it goes on the Digiex thread, never on GitHub."

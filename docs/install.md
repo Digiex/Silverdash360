@@ -13,7 +13,14 @@ Download the base package, such as `Silverdash360-0.1.2-console.zip`, from the f
 
 ## 2. Add the latest update
 
-The base package isn't updated with every version, so add the newest one's files to it:
+The base package isn't updated with every version, so add the newest one's files to it. Beside its `Silverdash360` folder are two scripts that do it, which download the latest release from GitHub, check it and put its files into the folder:
+
+- **Windows 10 or later**: double-click `install_updates.cmd`.
+- **macOS 12 or later**: double-click `install_updates.command`. If macOS says it can't check it for malicious software, right-click it, choose **Open**, then **Open** again; or run `bash install_updates.command` in Terminal.
+
+They leave the native images out, as the console's own update does, when the package's runtime isn't the one they were made for. Run one again whenever there's a newer release, before copying the folder to the console.
+
+Or by hand:
 
 1. Download the zip of the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) on GitHub, such as `Silverdash360-0.1.2.zip`.
 2. Extract everything in it into the base package's `Silverdash360` folder, replacing the files that are there. `LICENSE.md`, `INSTALL.txt` and `NativeImage.txt` can be left out.

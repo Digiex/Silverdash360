@@ -1,0 +1,3 @@
+# The full package's update scripts: cmd wants CRLF, bash LF, on any checkout.
+tools/package/*.cmd text eol=crlf
+tools/package/*.command text eol=lf
