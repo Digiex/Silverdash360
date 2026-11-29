@@ -13,6 +13,7 @@
 | **Start the FTP server with Silverdash** | Starts it whenever Silverdash360 starts |
 | **FTP user name**, **FTP password** | What FTP clients log in with |
 | **Welcome screen** | The basic settings, as at the first start: see [Welcome screen](#welcome-screen) |
+| **Scan folders** | More folders to look in for games and apps, besides each drive's `Games` and `Apps`: see [Scan folders](#scan-folders) |
 | **Refresh library** | Reads every package again, add-ons, saves and videos too, for when something is missing or out of date |
 | **Sign in** | Signs a profile in |
 | **System version**, **Language**, **Console time** | The console's |
@@ -91,6 +92,22 @@ Everything stored on the console, largest first, by kind: games, apps, add-ons, 
 Every folder and file on the console's drives. A opens a folder, plays a song, video or picture, or starts a `.xex`. A content package shows its name and picture.
 
 Y on a `.xex` adds it to the library, wherever it is: pick **Games** or **Apps** for the shelf it's listed on. Y on one added before moves it to the other shelf, or **Remove from library** takes it out again; the file itself stays where it is. See [What's listed](games-and-apps.md#whats-listed).
+
+Y on a folder has the library scan it: see [Scan folders](#scan-folders).
+
+## Scan folders
+
+Silverdash360 looks for games and apps in each drive's `Games` and `Apps` folders. If you keep them elsewhere, or sorted into folders of their own such as `Games\360`, add those folders to scan:
+
+1. In the [file browser](#file-browser), go to the folder that holds the games' folders, such as `Hdd1\Games\360`.
+2. Select it (don't open it) and press Y.
+3. Pick **Scan for games** or **Scan for apps**.
+
+Each folder in it is then looked in as the ones in `Games` are: its `default.xex`, or for apps also the `.xex` named after the folder (`Aurora\Aurora.xex`), and listed with the games or the apps. Only the folders right inside it are looked in, not folders inside those. The library is read again at once, and a game already found elsewhere is listed once.
+
+**Scan folders** in settings lists the folders scanned, with **Add a folder** to go to the drives. Y on one in the list scans it for the other shelf, or **Stop scanning** takes its games out of the library; the files stay where they are. A folder on a USB drive that isn't plugged in shows as not connected and is looked in again when it's back.
+
+Original Xbox games kept as folders (`default.xbe`) aren't listed yet.
 
 ## FTP server
 

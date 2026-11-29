@@ -81,6 +81,7 @@ namespace Silverdash360.Modules
                 new Entry { Title = "File browser", Detail = "Every file on the console's drives", Run = () => Context.OpenFiles("/") },
                 new Entry { Title = "FTP server", Detail = FtpDetail(), Run = ToggleFtp },
                 new Entry { Title = "Welcome screen", Detail = "The basic settings, as at the first start", Run = Context.OpenWelcome },
+                new Entry { Title = "Scan folders", Detail = ScanFoldersDetail(), Run = Context.OpenScanFolders },
                 new Entry { Title = "Refresh library", Detail = library.IsLoading ? "Reading..." : "Read every package again", Run = () => library.Refresh(true) },
                 new Entry { Title = "Sign in", Detail = library.Gamer != null ? "Signed in as " + library.Gamer.Gamertag : "Not signed in", Run = Context.Profiles.ShowSignin },
                 new Entry { Title = "System version", Detail = Safe(() => system.SystemVersion) },
@@ -149,6 +150,13 @@ namespace Silverdash360.Modules
                 }
             }
             return nativeImage.Value;
+        }
+
+        // The folders scanned, as "Hdd1 Games\360, Hdd1 Games\OG".
+        private static string ScanFoldersDetail()
+        {
+            List<string> folders = ExecutableScanner.ScanFolders().Select(f => ExecutableScanner.LocationOf(f.Key)).ToList();
+            return folders.Count == 0 ? "More folders to look in for games and apps" : string.Join(", ", folders.ToArray());
         }
 
         private string FtpDetail()

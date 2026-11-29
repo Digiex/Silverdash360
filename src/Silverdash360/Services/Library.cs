@@ -116,12 +116,15 @@ namespace Silverdash360.Services
         /// Reads the library again in the background. A full refresh forgets
         /// the cache and reads every package header again; otherwise only new
         /// packages are read, and on the first refresh the cached library is
-        /// shown while that happens.
+        /// shown while that happens. Asked for while one is under way, as
+        /// adding folders one after another does, it's done when that ends.
         /// </summary>
         public void Refresh(bool full)
         {
             if (IsLoading)
             {
+                refreshAgain = true;
+                refreshAgainFull |= full;
                 return;
             }
             IsLoading = true;
@@ -153,7 +156,18 @@ namespace Silverdash360.Services
                     LoadProfile();
                 }
             }
+            if (refreshAgain && !IsLoading)
+            {
+                bool full = refreshAgainFull;
+                refreshAgain = false;
+                refreshAgainFull = false;
+                Refresh(full);
+            }
         }
+
+        // A refresh asked for while one was under way, and whether it's a full one.
+        private bool refreshAgain;
+        private bool refreshAgainFull;
 
         // A sign-out and a sign-in, as switching profiles is, come this far
         // apart or less; the profile is read once they're both in.

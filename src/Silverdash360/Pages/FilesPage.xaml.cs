@@ -19,8 +19,11 @@ namespace Silverdash360.Pages
     /// with the rest of their kind in the folder queued after them, starts an
     /// executable with its folder as its D: drive, and starts a content
     /// package the library knows as one that starts a title. Y on an
-    /// executable adds it to the library's games or apps, or takes it out.
-    /// Packages are listed by the name and thumbnail in their header.
+    /// executable adds it to the library's games or apps, or takes it out;
+    /// Y on a folder has the library scan it for games or apps, as a drive's
+    /// Games and Apps folders are, or stop. Opened with ?scan=1 it lists the
+    /// folders scanned instead, with one to add more. Packages are listed by
+    /// the name and thumbnail in their header.
     /// </summary>
     public partial class FilesPage : XboxApplicationPage
     {
@@ -31,6 +34,8 @@ namespace Silverdash360.Pages
             Executable,
             Package,
             Other,
+            // In the list of scanned folders: opens the drives to pick one.
+            AddFolder,
         }
 
         private sealed class Item
@@ -41,6 +46,10 @@ namespace Silverdash360.Pages
             public long Size;
             public MediaKind Media;
             public PackageHeader Package;
+            // For a folder: Games or Apps when the library scans it.
+            public string ScannedFor;
+            // In the list of scanned folders: one on a drive that isn't there.
+            public bool Missing;
 
             public override string ToString()
             {
@@ -48,7 +57,7 @@ namespace Silverdash360.Pages
             }
         }
 
-        // A choice of where to add an executable in the library.
+        // A choice of where to add an executable or folder in the library.
         private sealed class Choice
         {
             public string Text;
@@ -59,12 +68,16 @@ namespace Silverdash360.Pages
 
         private const string FolderLegend = "A open   B back";
         private const string ExecutableLegend = "A start   Y add to library   B back";
+        private const string ScanLegend = "A open   Y scan for library   B back";
         private const string ChoiceLegend = "A choose   B cancel";
 
         private string path;
         // Picking a wallpaper for the theme editor: A on a picture takes it.
         private bool picking;
-        // The executable being added to the library, while the choices show.
+        // Listing the folders the library scans rather than a folder.
+        private bool scanList;
+        // The executable or folder being added to the library, while the
+        // choices show.
         private Item adding;
         private IList<object> folderItems;
 
@@ -92,7 +105,8 @@ namespace Silverdash360.Pages
             Items.ItemButton += delegate(object sender, ItemEventArgs e)
             {
                 Item item = e.Item as Item;
-                if (e.Button == GamePadButton.Y && item != null && item.Kind == Kind.Executable && !picking)
+                if (e.Button == GamePadButton.Y && item != null && !picking &&
+                    (item.Kind == Kind.Executable || CanScan(item)))
                 {
                     ShowChoices(item);
                     e.Handled = true;
@@ -135,13 +149,27 @@ namespace Silverdash360.Pages
             {
                 StatusText.Text = "Pick a JPEG or PNG picture for the wallpaper.";
             }
+            scanList = NavigationContext.QueryString.TryGetValue("scan", out query) && query == "1";
             path = NavigationContext.QueryString.TryGetValue("path", out query) ? query : "/";
-            FolderText.Text = path == "/" ? "Drives" : path;
+            FolderText.Text = Heading();
             FocusHelper.Focus(Items);
+            Load(null);
+        }
+
+        private string Heading()
+        {
+            return scanList ? "Scan folders" : path == "/" ? "Drives" : path;
+        }
+
+        // Lists the folder, or the scanned folders, again: the one at
+        // select, when given, is selected; otherwise the one left at.
+        private void Load(string select)
+        {
             Items.EmptyText = "Loading...";
             Items.Items = null;
             string listing = path;
-            Silverdash360.Core.Background.Run(() => List(listing), delegate(List<Item> result, Exception error)
+            bool scans = scanList;
+            Silverdash360.Core.Background.Run(() => scans ? ListScanFolders() : List(listing), delegate(List<Item> result, Exception error)
             {
                 if (error != null)
                 {
@@ -150,8 +178,53 @@ namespace Silverdash360.Pages
                 }
                 Items.EmptyText = "This folder is empty.";
                 Items.Items = result.Cast<object>().ToList();
-                BackSelection.Restore(Items, ref backRow);
+                Item selected = select == null ? null
+                    : result.FirstOrDefault(i => string.Equals(i.Path, select, StringComparison.OrdinalIgnoreCase));
+                if (selected != null)
+                {
+                    Items.SelectItem(selected);
+                }
+                else
+                {
+                    BackSelection.Restore(Items, ref backRow);
+                }
+                ShowLegend();
             });
+        }
+
+        // On a background thread: the folders the library scans, after one
+        // to add more.
+        private static List<Item> ListScanFolders()
+        {
+            List<Item> items = new List<Item> { new Item { Name = "Add a folder", Path = "", Kind = Kind.AddFolder } };
+            foreach (KeyValuePair<string, string> folder in ExecutableScanner.ScanFolders())
+            {
+                Item item = new Item
+                {
+                    Name = ExecutableScanner.LocationOf(folder.Key),
+                    Path = folder.Key,
+                    Kind = Kind.Folder,
+                    ScannedFor = folder.Value,
+                };
+                try
+                {
+                    FileEntry entry = Files.Stat(folder.Key);
+                    item.Missing = entry == null || !entry.IsDirectory;
+                }
+                catch (Exception)
+                {
+                    // On a drive that isn't there.
+                    item.Missing = true;
+                }
+                items.Add(item);
+            }
+            return items;
+        }
+
+        // A folder on a drive, not the drive itself.
+        private bool CanScan(Item item)
+        {
+            return item.Kind == Kind.Folder && item.Path.LastIndexOf('/') > 0;
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
@@ -165,6 +238,7 @@ namespace Silverdash360.Pages
         private static List<Item> List(string folder)
         {
             List<Item> items = new List<Item>();
+            List<KeyValuePair<string, string>> scanned = ExecutableScanner.ScanFolders();
             foreach (FileEntry entry in Files.List(folder))
             {
                 Item item = new Item
@@ -174,6 +248,11 @@ namespace Silverdash360.Pages
                     Size = entry.Size,
                     Kind = entry.IsDirectory ? Kind.Folder : Kind.Other,
                 };
+                if (entry.IsDirectory)
+                {
+                    item.ScannedFor = scanned.Where(s => string.Equals(s.Key, item.Path, StringComparison.OrdinalIgnoreCase))
+                                             .Select(s => s.Value).FirstOrDefault();
+                }
                 if (!entry.IsDirectory)
                 {
                     MediaKind? media = MediaFormats.OfFile(entry.Name);
@@ -210,7 +289,15 @@ namespace Silverdash360.Pages
             }
             switch (item.Kind)
             {
+                case Kind.AddFolder:
+                    Context.OpenFiles("/");
+                    break;
                 case Kind.Folder:
+                    if (item.Missing)
+                    {
+                        StatusText.Text = item.Name + " isn't connected. Y stops scanning it.";
+                        break;
+                    }
                     Context.OpenFiles(item.Path);
                     break;
                 case Kind.Media:
@@ -326,15 +413,20 @@ namespace Silverdash360.Pages
         {
             Item item = Items.SelectedItem as Item;
             Legend.Text = adding != null ? ChoiceLegend
-                : item != null && item.Kind == Kind.Executable && !picking ? ExecutableLegend : FolderLegend;
+                : item == null || picking ? FolderLegend
+                : item.Kind == Kind.Executable ? ExecutableLegend
+                : CanScan(item) ? ScanLegend
+                : FolderLegend;
         }
 
-        // Where to add the executable: the games or the apps, or out of the
-        // library when it was added before.
+        // Where to add the executable or folder: the games or the apps, or
+        // out of the library when it's in it.
         private void ShowChoices(Item item)
         {
-            string executable = item.Path;
-            Silverdash360.Core.Background.Run(() => ExecutableScanner.AddedTo(executable), delegate(string addedTo, Exception error)
+            bool folder = item.Kind == Kind.Folder;
+            string itemPath = item.Path;
+            Silverdash360.Core.Background.Run(() => folder ? ExecutableScanner.ScannedFor(itemPath) : ExecutableScanner.AddedTo(itemPath),
+                                               delegate(string current, Exception error)
             {
                 if (adding != null)
                 {
@@ -342,20 +434,29 @@ namespace Silverdash360.Pages
                 }
                 adding = item;
                 folderItems = Items.Items;
-                List<object> choices = new List<object>
+                List<object> choices = folder
+                    ? new List<object>
+                    {
+                        new Choice { Text = "Scan for games", Detail = "List the games in its folders", Collection = "Games" },
+                        new Choice { Text = "Scan for apps", Detail = "List the apps in its folders", Collection = "Apps" },
+                    }
+                    : new List<object>
+                    {
+                        new Choice { Text = "Games", Detail = "List it with the games", Collection = "Games" },
+                        new Choice { Text = "Apps", Detail = "List it with the apps", Collection = "Apps" },
+                    };
+                if (current != null)
                 {
-                    new Choice { Text = "Games", Detail = "List it with the games", Collection = "Games" },
-                    new Choice { Text = "Apps", Detail = "List it with the apps", Collection = "Apps" },
-                };
-                if (addedTo != null)
-                {
-                    choices.Add(new Choice { Text = "Remove from library", Detail = "It's listed with the " + addedTo.ToLowerInvariant() + " now" });
+                    string now = current.ToLowerInvariant();
+                    choices.Add(folder
+                        ? new Choice { Text = "Stop scanning", Detail = "It's scanned for " + now + " now" }
+                        : new Choice { Text = "Remove from library", Detail = "It's listed with the " + now + " now" });
                 }
-                FolderText.Text = "Add " + item.Name + " to the library";
+                FolderText.Text = folder ? "Scan " + item.Name + " for the library" : "Add " + item.Name + " to the library";
                 Items.Items = choices;
-                if (addedTo != null)
+                if (current != null)
                 {
-                    Items.SelectItem(choices.Cast<Choice>().First(c => c.Collection == addedTo));
+                    Items.SelectItem(choices.Cast<Choice>().First(c => c.Collection == current));
                 }
                 ShowLegend();
             });
@@ -365,31 +466,49 @@ namespace Silverdash360.Pages
         {
             Item item = adding;
             adding = null;
-            FolderText.Text = path == "/" ? "Drives" : path;
+            FolderText.Text = Heading();
             Items.Items = folderItems;
             Items.SelectItem(item);
             ShowLegend();
         }
 
-        // Kept in the library's list of added executables, then the library
-        // is read again, which lists it.
+        // Kept in the library's list of added executables or scanned
+        // folders, then the library is read again, which lists what's in it.
         private void Add(Choice choice)
         {
-            string executable = adding.Path;
+            bool folder = adding.Kind == Kind.Folder;
+            string itemPath = adding.Path;
             string name = adding.Name;
             string collection = choice.Collection;
             EndChoices();
-            Silverdash360.Core.Background.Run(() => { ExecutableScanner.SetAdded(executable, collection); return true; },
-                                               delegate(bool done, Exception error)
+            Silverdash360.Core.Background.Run(() =>
+            {
+                if (folder)
+                {
+                    ExecutableScanner.SetScanFolder(itemPath, collection);
+                }
+                else
+                {
+                    ExecutableScanner.SetAdded(itemPath, collection);
+                }
+                return true;
+            }, delegate(bool done, Exception error)
             {
                 if (error != null)
                 {
                     StatusText.Text = "Couldn't change the library: " + error.Message;
                     return;
                 }
-                StatusText.Text = collection == null ? name + " is out of the library."
-                    : name + " is added to the " + collection.ToLowerInvariant() + ".";
+                string kind = collection == null ? null : collection.ToLowerInvariant();
+                StatusText.Text = folder
+                    ? (kind == null ? name + " isn't scanned any more." : name + " is scanned for " + kind + ".")
+                    : (kind == null ? name + " is out of the library." : name + " is added to the " + kind + ".");
                 Context.Library.Refresh();
+                if (folder)
+                {
+                    // Its row says whether it's scanned.
+                    Load(itemPath);
+                }
             });
         }
 
@@ -405,6 +524,14 @@ namespace Silverdash360.Pages
             {
                 case Kind.Folder:
                     row.Subtitle = item.Path.LastIndexOf('/') == 0 ? DriveMediaSource.NameOf(item.Name) : "Folder";
+                    if (item.ScannedFor != null)
+                    {
+                        row.Subtitle = (item.Missing ? "Not connected  ·  " : row.Subtitle + "  ·  ") +
+                                       "scanned for " + item.ScannedFor.ToLowerInvariant();
+                    }
+                    break;
+                case Kind.AddFolder:
+                    row.Subtitle = "Go to a folder in the drives and press Y";
                     break;
                 case Kind.Media:
                     row.Subtitle = MediaFormats.NameOf(item.Media);
@@ -423,7 +550,7 @@ namespace Silverdash360.Pages
                     row.Subtitle = "File";
                     break;
             }
-            row.Detail = item.Kind == Kind.Folder ? "" : SystemService.FormatSize(item.Size);
+            row.Detail = item.Kind == Kind.Folder || item.Kind == Kind.AddFolder ? "" : SystemService.FormatSize(item.Size);
             return row;
         }
     }

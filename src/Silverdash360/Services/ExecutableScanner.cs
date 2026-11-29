@@ -15,9 +15,11 @@ namespace Silverdash360.Services
     /// default.xex in each folder of a drive's Apps and Games folders, and
     /// .xex files directly in Apps. A folder of Apps without a default.xex
     /// is an app that starts from another, as Aurora starts from Aurora.xex:
-    /// the .xex named after the folder, or its only one. Executables added
-    /// from the file browser are listed wherever they are, in the collection
-    /// they were added to. The title ID comes from the XEX header.
+    /// the .xex named after the folder, or its only one. Folders picked in
+    /// the file browser to scan, such as Games\360, are looked in as Apps
+    /// and Games are, for the collection picked; executables added there
+    /// are listed wherever they are. An executable is listed once, from the
+    /// first of these that finds it. The title ID comes from the XEX header.
     /// </summary>
     public sealed class ExecutableScanner
     {
@@ -25,6 +27,8 @@ namespace Silverdash360.Services
         // The executables added from the file browser: a line each, the
         // collection, a tab and the path.
         private const string AddedFile = "added-executables.txt";
+        // The folders picked to scan, in the same form.
+        private const string ScanFoldersFile = "scan-folders.txt";
         private const uint XexMagic = 0x58455832; // "XEX2"
         private const uint ExecutionInfoKey = 0x00040006;
         private const int HeaderRead = 0x1000;
@@ -32,6 +36,8 @@ namespace Silverdash360.Services
         private readonly XboxFileSystem files;
         private readonly CustomArt custom;
         private Action pace;
+        // The paths a scan has listed so far.
+        private Dictionary<string, bool> listed;
 
         public ExecutableScanner(XboxFileSystem files)
         {
@@ -57,23 +63,38 @@ namespace Silverdash360.Services
         public List<ExecutableItem> Scan(IDictionary<string, ExecutableItem> known, Action pace)
         {
             this.pace = pace;
+            listed = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
             List<ExecutableItem> found = new List<ExecutableItem>();
             foreach (Drive drive in files.AvailableDrives.Where(d => !d.System))
             {
                 foreach (string collection in Collections)
                 {
-                    ScanFolder("/" + drive.Name + "/" + collection, collection, drive.Name, known, found);
+                    ScanFolder("/" + drive.Name + "/" + collection, collection, drive.Name, false, known, found);
                 }
             }
-            foreach (KeyValuePair<string, string> extra in ExtraFolders)
+            foreach (KeyValuePair<string, string> extra in ExtraFolders.Concat(ScanFolders()))
             {
-                ScanFolder(extra.Key, extra.Value, extra.Key.TrimStart('/').Split('/')[0], known, found);
+                ScanFolder(extra.Key, extra.Value, DriveOf(extra.Key), true, known, found);
             }
             ScanAdded(known, found);
             return found;
         }
 
-        private void ScanFolder(string folder, string collection, string drive,
+        private static string DriveOf(string path)
+        {
+            return path.TrimStart('/').Split('/')[0];
+        }
+
+        /// <summary>A folder for showing, such as "Hdd1 Games\360": the drive and the path in it.</summary>
+        public static string LocationOf(string folder)
+        {
+            string drive = DriveOf(folder);
+            string rest = folder.TrimStart('/').Substring(drive.Length).Trim('/').Replace('/', '\\');
+            return rest.Length > 0 ? drive + " " + rest : drive;
+        }
+
+        // picked: a folder picked to scan, whose titles show where they are.
+        private void ScanFolder(string folder, string collection, string drive, bool picked,
                                 IDictionary<string, ExecutableItem> known, List<ExecutableItem> found)
         {
             List<FileEntry> entries;
@@ -116,11 +137,17 @@ namespace Silverdash360.Services
                 {
                     continue;
                 }
-                if (file == null || file.IsDirectory)
+                if (file == null || file.IsDirectory || listed.ContainsKey(path))
                 {
                     continue;
                 }
-                found.Add(Item(path, name, entry.IsDirectory, collection, drive, file, known));
+                listed[path] = true;
+                ExecutableItem item = Item(path, name, entry.IsDirectory, collection, drive, file, known);
+                if (picked)
+                {
+                    item.Location = LocationOf(folder);
+                }
+                found.Add(item);
                 if (pace != null)
                 {
                     pace();
@@ -133,16 +160,16 @@ namespace Silverdash360.Services
         // was added to.
         private void ScanAdded(IDictionary<string, ExecutableItem> known, List<ExecutableItem> found)
         {
-            Dictionary<string, ExecutableItem> listed = new Dictionary<string, ExecutableItem>(StringComparer.OrdinalIgnoreCase);
+            Dictionary<string, ExecutableItem> byPath = new Dictionary<string, ExecutableItem>(StringComparer.OrdinalIgnoreCase);
             foreach (ExecutableItem item in found)
             {
-                listed[item.Path] = item;
+                byPath[item.Path] = item;
             }
             foreach (KeyValuePair<string, string> added in Added())
             {
                 string path = added.Key;
                 ExecutableItem already;
-                if (listed.TryGetValue(path, out already))
+                if (byPath.TryGetValue(path, out already))
                 {
                     if (already != null)
                     {
@@ -150,7 +177,7 @@ namespace Silverdash360.Services
                     }
                     continue;
                 }
-                listed[path] = null;
+                byPath[path] = null;
                 FileEntry file;
                 try
                 {
@@ -171,7 +198,9 @@ namespace Silverdash360.Services
                 string name = string.Equals(fileName, DefaultExecutable, StringComparison.OrdinalIgnoreCase)
                     ? folder.Substring(folder.LastIndexOf('/') + 1)
                     : fileName.Substring(0, fileName.Length - 4);
-                found.Add(Item(path, name, true, added.Value, path.TrimStart('/').Split('/')[0], file, known));
+                ExecutableItem item = Item(path, name, true, added.Value, DriveOf(path), file, known);
+                item.Location = LocationOf(folder);
+                found.Add(item);
             }
         }
 
@@ -217,35 +246,73 @@ namespace Silverdash360.Services
         /// </summary>
         public static List<KeyValuePair<string, string>> Added()
         {
-            List<KeyValuePair<string, string>> added = new List<KeyValuePair<string, string>>();
-            foreach (string line in (AppStorage.ReadText(AddedFile) ?? "").Split('\n'))
-            {
-                int tab = line.IndexOf('\t');
-                if (tab > 0)
-                {
-                    added.Add(new KeyValuePair<string, string>(line.Substring(tab + 1).Trim(), line.Substring(0, tab)));
-                }
-            }
-            return added;
+            return ReadList(AddedFile);
         }
 
         /// <summary>The collection an executable was added to, or null when it wasn't.</summary>
         public static string AddedTo(string path)
         {
-            return Added().Where(a => string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase))
-                          .Select(a => a.Value).FirstOrDefault();
+            return CollectionOf(Added(), path);
         }
 
         /// <summary>Adds an executable to Apps or Games, or with a null collection takes it out.</summary>
         public static void SetAdded(string path, string collection)
         {
-            List<KeyValuePair<string, string>> added = Added().Where(
+            WriteList(AddedFile, path, collection);
+        }
+
+        /// <summary>
+        /// The folders picked to scan: each one's path in the file tree, and
+        /// the collection (Apps or Games) its titles are listed in.
+        /// </summary>
+        public static List<KeyValuePair<string, string>> ScanFolders()
+        {
+            return ReadList(ScanFoldersFile);
+        }
+
+        /// <summary>The collection a folder is scanned for, or null when it isn't.</summary>
+        public static string ScannedFor(string folder)
+        {
+            return CollectionOf(ScanFolders(), folder);
+        }
+
+        /// <summary>Scans a folder for Apps or Games, or with a null collection stops scanning it.</summary>
+        public static void SetScanFolder(string folder, string collection)
+        {
+            WriteList(ScanFoldersFile, folder, collection);
+        }
+
+        // A list of paths and their collections: a line each, the
+        // collection, a tab and the path.
+        private static List<KeyValuePair<string, string>> ReadList(string fileName)
+        {
+            List<KeyValuePair<string, string>> list = new List<KeyValuePair<string, string>>();
+            foreach (string line in (AppStorage.ReadText(fileName) ?? "").Split('\n'))
+            {
+                int tab = line.IndexOf('\t');
+                if (tab > 0)
+                {
+                    list.Add(new KeyValuePair<string, string>(line.Substring(tab + 1).Trim(), line.Substring(0, tab)));
+                }
+            }
+            return list;
+        }
+
+        private static string CollectionOf(List<KeyValuePair<string, string>> list, string path)
+        {
+            return list.Where(a => string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase))
+                       .Select(a => a.Value).FirstOrDefault();
+        }
+
+        private static void WriteList(string fileName, string path, string collection)
+        {
+            List<KeyValuePair<string, string>> list = ReadList(fileName).Where(
                 a => !string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase)).ToList();
             if (collection != null)
             {
-                added.Add(new KeyValuePair<string, string>(path, collection));
+                list.Add(new KeyValuePair<string, string>(path, collection));
             }
-            AppStorage.WriteText(AddedFile, string.Join("\n", added.Select(a => a.Value + "\t" + a.Key).ToArray()));
+            AppStorage.WriteText(fileName, string.Join("\n", list.Select(a => a.Value + "\t" + a.Key).ToArray()));
         }
 
         // The .xex an app's folder starts from without a default.xex: the one

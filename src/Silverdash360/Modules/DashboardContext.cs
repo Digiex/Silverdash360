@@ -113,6 +113,12 @@ namespace Silverdash360.Modules
                              UriKind.Relative));
         }
 
+        /// <summary>The folders the library scans for games and apps, besides the drives' Games and Apps.</summary>
+        public void OpenScanFolders()
+        {
+            Navigate(new Uri("/Pages/FilesPage.xaml?scan=1", UriKind.Relative));
+        }
+
         /// <summary>Edits the theme shown, starting from it.</summary>
         public void OpenThemeEditor()
         {
