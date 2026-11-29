@@ -112,7 +112,7 @@ xenia's hard drive has only its `Content` folder, so a build run from `bin\Debug
 .\tools\Screenshots.ps1 -Languages en,es,pt
 ```
 
-English ones are `docs/images/<name>.png`, others `<name>.<language>.png`, which the docs' pages in that language show ([Translating the docs](translating.md#translating-the-docs)).
+English ones are `docs/images/<name>.webp`, others `<name>.<language>.webp`, which the docs' pages in that language show ([Translating the docs](translating.md#translating-the-docs)).
 
 ### The test library
 

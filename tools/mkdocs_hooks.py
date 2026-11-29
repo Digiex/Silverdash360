@@ -4,6 +4,7 @@ The docs link to the tests, tools and other files outside docs/ with relative
 paths, which work when reading them on GitHub. The site only contains docs/,
 so this rewrites those links to the files on GitHub.
 """
+import json
 import os
 import posixpath
 import re
@@ -32,51 +33,42 @@ def on_page_markdown(markdown, page, config, files):
     return LINK.sub(rewrite, markdown)
 
 
-# The readthedocs theme's words its own Spanish and Portuguese translations
-# leave in English, for the pages in those languages (mkdocs-static-i18n).
-THEME_WORDS = {
-    "es": [
-        ('placeholder="Search docs"', 'placeholder="Buscar en la documentación"'),
-        ('aria-label="Search docs"', 'aria-label="Buscar en la documentación"'),
-        ('title="Type search term here"', 'title="Escriba lo que busca"'),
-        ("</span> Previous</a>", "</span> Anterior</a>"),
-        (">&laquo; Previous</a>", ">&laquo; Anterior</a>"),
-        (">« Previous</a>", ">« Anterior</a>"),
-        (">Next <span", ">Siguiente <span"),
-        (">Next &raquo;</a>", ">Siguiente &raquo;</a>"),
-        (">Next »</a>", ">Siguiente »</a>"),
-        ("> Edit on ", "> Editar en "),
-        (">Edit on ", ">Editar en "),
-        ('aria-label="Navigation menu"', 'aria-label="Menú de navegación"'),
-        ('aria-label="Mobile navigation menu"', 'aria-label="Menú de navegación móvil"'),
-        ("Built with <a", "Hecho con <a"),
-        ("</a> using a <a", "</a> con un <a"),
-        (">theme</a> provided by <a", ">tema</a> de <a"),
-    ],
-    "pt": [
-        ('placeholder="Search docs"', 'placeholder="Pesquisar na documentação"'),
-        ('aria-label="Search docs"', 'aria-label="Pesquisar na documentação"'),
-        ('title="Type search term here"', 'title="Digite o que procura"'),
-        ("</span> Previous</a>", "</span> Anterior</a>"),
-        (">&laquo; Previous</a>", ">&laquo; Anterior</a>"),
-        (">« Previous</a>", ">« Anterior</a>"),
-        (">Next <span", ">Próximo <span"),
-        (">Next &raquo;</a>", ">Próximo &raquo;</a>"),
-        (">Next »</a>", ">Próximo »</a>"),
-        ("> Edit on ", "> Editar no "),
-        (">Edit on ", ">Editar no "),
-        ('aria-label="Navigation menu"', 'aria-label="Menu de navegação"'),
-        ('aria-label="Mobile navigation menu"', 'aria-label="Menu de navegação móvel"'),
-        ("Built with <a", "Feito com <a"),
-        ("</a> using a <a", "</a> usando um <a"),
-        (">theme</a> provided by <a", ">tema</a> fornecido por <a"),
-    ],
-}
+# The readthedocs theme's words, for the pages in each language
+# (mkdocs-static-i18n): its own translations leave some in English, and it
+# has none for many of the docs' languages. docs_theme_words.json has each
+# language's words, by the English ones.
+with open(os.path.join(ROOT, "tools", "docs_theme_words.json"), encoding="utf-8") as _f:
+    THEME_WORDS = json.load(_f)
+
+
+def _replacements(words):
+    """The theme's English in its HTML, and the language's in its place."""
+    w = lambda key: words.get(key, key)
+    return [
+        ('placeholder="Search docs"', 'placeholder="%s"' % w("Search docs")),
+        ('aria-label="Search docs"', 'aria-label="%s"' % w("Search docs")),
+        ('title="Type search term here"', 'title="%s"' % w("Type search term here")),
+        ("</span> Previous</a>", "</span> %s</a>" % w("Previous")),
+        (">&laquo; Previous</a>", ">&laquo; %s</a>" % w("Previous")),
+        (">« Previous</a>", ">« %s</a>" % w("Previous")),
+        (">Next <span", ">%s <span" % w("Next")),
+        (">Next &raquo;</a>", ">%s &raquo;</a>" % w("Next")),
+        (">Next »</a>", ">%s »</a>" % w("Next")),
+        ("> Edit on ", "> %s " % w("Edit on")),
+        (">Edit on ", ">%s " % w("Edit on")),
+        ('aria-label="Navigation menu"', 'aria-label="%s"' % w("Navigation menu")),
+        ('aria-label="Mobile navigation menu"', 'aria-label="%s"' % w("Mobile navigation menu")),
+        ("Built with <a", "%s <a" % w("Built with")),
+        ("</a> using a <a", "</a> %s <a" % w("using a")),
+        (">theme</a> provided by <a", ">%s</a> %s <a" % (w("theme"), w("provided by"))),
+        ('aria-label="Docs"', 'aria-label="%s"' % w("Docs")),
+    ]
 
 
 def on_post_page(output, page, config):
-    locale = getattr(page.file, "locale", None) or (config.get("theme") or {}).get("locale")
-    locale = str(locale or "").split("_")[0]
-    for english, translated in THEME_WORDS.get(locale, []):
-        output = output.replace(english, translated)
+    locale = str(getattr(page.file, "locale", None) or "")
+    words = THEME_WORDS.get(locale)
+    if words:
+        for english, translated in _replacements(words):
+            output = output.replace(english, translated)
     return output

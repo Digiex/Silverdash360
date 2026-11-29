@@ -13,8 +13,8 @@ What's on screen is the console's: its titles, the profile signed in and
 its theme. Take them in xenia with test content (tools/Run.ps1) for
 pictures to publish, or pick a theme with --theme.
 
---language takes them in a language (es, pt...) as home.es.png and so on,
-which the docs' pages in that language show in place of home.png
+--language takes them in a language (es, pt...) as home.es.webp and so on,
+which the docs' pages in that language show in place of home.webp
 (mkdocs-static-i18n): the dashboard is switched to it, starting again,
 unless it's in it already. --test-library fills the shelves with the test
 library's titles (library.test) for the pictures, and puts the setting back
@@ -37,6 +37,18 @@ from debugclient import CommandError  # noqa: E402
 
 DOCS_IMAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'images')
 WIDTH, HEIGHT = 960, 540
+
+
+# The docs' names for languages whose app code the docs can't use: the
+# site's theme takes only letters and _ (home.zh_TW.webp for zh-hant).
+DOCS_LOCALES = {'zh-hant': 'zh_TW', 'zh-hans': 'zh_CN'}
+
+
+def save_webp(shot, path):
+    """A screenshot as WebP, quality 90 (needs Pillow: pip install pillow)."""
+    from PIL import Image
+    planes = [Image.frombytes('L', (shot.width, shot.height), bytes(p)) for p in shot.planes]
+    Image.merge('RGB', planes).save(path, 'WEBP', quality=90, method=6)
 
 
 class Screens:
@@ -173,7 +185,7 @@ def main():
     parser.add_argument('--query', help="The search typed; the start of the games shelf's first title by default.")
     parser.add_argument('--theme', help='A theme to take them with, as theme.set takes it (silverdash, builtin:1, scheme:carbon...).')
     parser.add_argument('--full-size', action='store_true', help='Keep them 1280x720.')
-    parser.add_argument('--language', help='Take them in this language (es, pt-pt...), saved as <name>.<language>.png.')
+    parser.add_argument('--language', help='Take them in this language (es, pt-pt...), saved as <name>.<language>.webp.')
     parser.add_argument('--test-library', metavar='COUNT', help='Titles of each kind from the test library (library.test), for the pictures.')
     parser.add_argument('--content-root', help="xenia's content folder on this PC: the pictures are read from it, not over FTP.")
     parser.add_argument('--review', action='store_true',
@@ -253,9 +265,17 @@ def main():
                     shot = screenshot.Shot(reply, f.read())
             if not args.full_size:
                 shot = shot.scaled(WIDTH, HEIGHT)
-            path = os.path.join(args.out, name + ('.' + args.language if args.language and args.language != 'en' else '') + '.png')
-            with open(path, 'wb') as f:
-                f.write(shot.png())
+            suffix = args.language if args.review else DOCS_LOCALES.get(args.language, args.language)
+            # The docs' as WebP, a fifth of PNG's size and as sharp to the eye:
+            # every language's screenshots are in the repository. A review's
+            # stay PNG.
+            extension = '.png' if args.review else '.webp'
+            path = os.path.join(args.out, name + ('.' + suffix if args.language and args.language != 'en' else '') + extension)
+            if args.review:
+                with open(path, 'wb') as f:
+                    f.write(shot.png())
+            else:
+                save_webp(shot, path)
             print('%s: %dx%d' % (os.path.normpath(path), shot.width, shot.height), flush=True)
     finally:
         if ftp:
@@ -263,11 +283,15 @@ def main():
 
 
 def use_language(c, host, port, language):
-    """The dashboard in a language: picked and started again, unless it's in it already."""
-    if c.call('lang.state')['language'] == language:
+    """The dashboard in a language: picked and started again, unless it's in it
+    already. The console's own language is "as the console", as a console in it
+    would have it, so settings say so."""
+    state = c.call('lang.state')
+    pick = None if state.get('forConsole') == language else language
+    if state['language'] == language and state.get('picked') == pick:
         return c
     print('Switching the dashboard to %s; it starts again' % language, flush=True)
-    c.call('lang.pick', language)
+    c.call('lang.pick', pick or 'console')
     try:
         c.call('app.launch')
     except Exception:

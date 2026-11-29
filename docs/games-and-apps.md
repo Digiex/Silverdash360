@@ -6,8 +6,8 @@ The **games** and **apps** sections are shelves of everything installed on the c
 
 | | |
 |---|---|
-| ![Games as covers](images/games-covers.png) | ![Games as a list](images/games-list.png) |
-| ![Apps as covers](images/apps-covers.png) | ![Apps as a list](images/apps-list.png) |
+| ![Games as covers](images/games-covers.webp) | ![Games as a list](images/games-list.webp) |
+| ![Apps as covers](images/apps-covers.webp) | ![Apps as a list](images/apps-list.webp) |
 
 ## What's listed
 
@@ -89,7 +89,7 @@ A title's page has its backdrop, the store's description, developer, genre and r
 
 | | |
 |---|---|
-| ![Achievements](images/title-details.png) | ![Stored content](images/title-content.png) |
+| ![Achievements](images/title-details.webp) | ![Stored content](images/title-content.webp) |
 
 ## Discs
 

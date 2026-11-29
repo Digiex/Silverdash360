@@ -139,9 +139,9 @@ python tools/cjk_font.py NotoSansSC[wght].ttf
 
 ## Translating the docs
 
-These pages can be in other languages too: a translation of a page sits beside it, named for its language, as `docs/install.es.md` is `docs/install.md` in Spanish, published at `/es/install/`. Home, Installing and Updating are in Spanish and Portuguese so far. Keep a translated page's links as the English page's (`install.md`, `images/home.png`): they go to the page in the same language where there's one, and to the English page where there isn't. Name what's on screen as the app's translation does. A language the site doesn't have yet is added to the `i18n` plugin's `languages` in `mkdocs.yml`, with its navigation's names.
+These pages can be in other languages too: a translation of a page sits beside it, named for its language, as `docs/install.es.md` is `docs/install.md` in Spanish, published at `/es/install/`. Home, Installing and Updating are in every language the app is, with Spanish and Portuguese as one each (Chinese is `zh_TW` and `zh_CN` here: the site's theme takes only letters and `_` in a language's name). Keep a translated page's links as the English page's (`install.md`, `images/home.webp`): they go to the page in the same language where there's one, and to the English page where there isn't. Name what's on screen as the app's translation does. A language the site doesn't have yet is added to the `i18n` plugin's `languages` in `mkdocs.yml`, with its navigation's names, and the theme's words (Search docs, Previous, Next...) to `tools/docs_theme_words.json` for a language the theme hasn't them all in.
 
-The screenshots on a translated page are in its language: `images/home.es.png` in place of `images/home.png`. `tools/Screenshots.ps1` takes them in xenia, with the test library on the shelves, after a Debug build:
+The screenshots on a translated page are in its language: `images/home.es.webp` in place of `images/home.webp`. `tools/Screenshots.ps1` takes them in xenia, with the test library on the shelves, after a Debug build:
 
 ```powershell
 .\tools\Build.ps1 -Debug

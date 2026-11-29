@@ -4,15 +4,15 @@ Silverdash360 is a dashboard for the Xbox 360: it lists the games and apps on yo
 
 | | |
 |---|---|
-| ![Home](images/home.png) | ![Games as covers](images/games-covers.png) |
+| ![Home](images/home.webp) | ![Games as covers](images/games-covers.webp) |
 | Home: recently played and the apps | A shelf of covers, with a letter heading each letter |
-| ![Games as a list](images/games-list.png) | ![Title details](images/title-details.png) |
+| ![Games as a list](images/games-list.webp) | ![Title details](images/title-details.webp) |
 | The same shelf as a list | A title's details and achievements |
-| ![Media](images/media.png) | ![Profile](images/profile.png) |
+| ![Media](images/media.webp) | ![Profile](images/profile.webp) |
 | The drives, media servers and downloaded videos | Your profile and the titles you've played |
-| ![Search](images/search.png) | ![Settings](images/settings.png) |
+| ![Search](images/search.webp) | ![Settings](images/settings.webp) |
 | Search as you type | Settings |
-| ![Theme](images/theme.png) | ![Theme editor](images/theme-editor.png) |
+| ![Theme](images/theme.webp) | ![Theme editor](images/theme-editor.webp) |
 | Themes | The theme editor |
 
 ## What it does

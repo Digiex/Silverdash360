@@ -41,8 +41,8 @@ hooks:
   - tools/mkdocs_hooks.py
 
 # Pages in other languages beside the English ones: install.es.md is
-# install.md in Spanish, published at /es/install/, and images/home.es.png
-# is images/home.png on Spanish pages (tools/docs_screenshots.py --language).
+# install.md in Spanish, published at /es/install/, and images/home.es.webp
+# is images/home.webp on Spanish pages (tools/docs_screenshots.py --language).
 # A page or image without a translation is the English one.
 plugins:
   - search
@@ -76,6 +76,188 @@ plugins:
             Home: Início
             Installing: Instalação
             Updating: Atualização
+        - locale: de
+          name: Deutsch
+          build: true
+          site_description: "Ein Dashboard für die Xbox 360"
+          theme:
+            locale: de
+          nav_translations:
+            Home: "Startseite"
+            Installing: "Installation"
+            Updating: "Aktualisieren"
+        - locale: nl
+          name: Nederlands
+          build: true
+          site_description: "Een dashboard voor de Xbox 360"
+          theme:
+            locale: nl
+          nav_translations:
+            Home: "Home"
+            Installing: "Installeren"
+            Updating: "Bijwerken"
+        - locale: fr
+          name: français
+          build: true
+          site_description: "Un tableau de bord pour la Xbox 360"
+          theme:
+            locale: fr
+          nav_translations:
+            Home: "Accueil"
+            Installing: "Installation"
+            Updating: "Mise à jour"
+        - locale: it
+          name: italiano
+          build: true
+          site_description: "Una dashboard per Xbox 360"
+          theme:
+            locale: it
+          nav_translations:
+            Home: "Inizio"
+            Installing: "Installazione"
+            Updating: "Aggiornamento"
+        - locale: ja
+          name: 日本語
+          build: true
+          site_description: "Xbox 360 用のダッシュボード"
+          theme:
+            locale: ja
+          nav_translations:
+            Home: "ホーム"
+            Installing: "インストール"
+            Updating: "アップデート"
+        - locale: ko
+          name: 한국어
+          build: true
+          site_description: "Xbox 360용 대시보드"
+          nav_translations:
+            Home: "홈"
+            Installing: "설치"
+            Updating: "업데이트"
+        - locale: zh_TW
+          name: 中文 (繁體)
+          build: true
+          site_description: "Xbox 360 的設定畫面"
+          theme:
+            locale: zh_TW
+          nav_translations:
+            Home: "首頁"
+            Installing: "安裝"
+            Updating: "更新"
+        - locale: zh_CN
+          name: 中文 (简体)
+          build: true
+          site_description: "Xbox 360 的操作面板"
+          theme:
+            locale: zh_CN
+          nav_translations:
+            Home: "主页"
+            Installing: "安装"
+            Updating: "更新"
+        - locale: pl
+          name: polski
+          build: true
+          site_description: "Panel dla konsoli Xbox 360"
+          theme:
+            locale: pl
+          nav_translations:
+            Home: "Strona główna"
+            Installing: "Instalacja"
+            Updating: "Aktualizacja"
+        - locale: ru
+          name: русский
+          build: true
+          site_description: "Оболочка для Xbox 360"
+          theme:
+            locale: ru
+          nav_translations:
+            Home: "Главная"
+            Installing: "Установка"
+            Updating: "Обновление"
+        - locale: sv
+          name: svenska
+          build: true
+          site_description: "En dashboard för Xbox 360"
+          nav_translations:
+            Home: "Start"
+            Installing: "Installation"
+            Updating: "Uppdatering"
+        - locale: nb
+          name: norsk (bokmål)
+          build: true
+          site_description: "Et dashbord for Xbox 360"
+          nav_translations:
+            Home: "Hjem"
+            Installing: "Installering"
+            Updating: "Oppdatering"
+        - locale: tr
+          name: Türkçe
+          build: true
+          site_description: "Xbox 360 için bir pano"
+          theme:
+            locale: tr
+          nav_translations:
+            Home: "Ana sayfa"
+            Installing: "Kurulum"
+            Updating: "Güncelleştirme"
+        - locale: da
+          name: dansk
+          build: true
+          site_description: "Et dashboard til Xbox 360"
+          nav_translations:
+            Home: "Hjem"
+            Installing: "Installation"
+            Updating: "Opdatering"
+        - locale: fi
+          name: suomi
+          build: true
+          site_description: "Xbox 360:n dashboard"
+          nav_translations:
+            Home: "Etusivu"
+            Installing: "Asentaminen"
+            Updating: "Päivittäminen"
+        - locale: el
+          name: Ελληνικά
+          build: true
+          site_description: "Ένα dashboard για το Xbox 360"
+          nav_translations:
+            Home: "Αρχική"
+            Installing: "Εγκατάσταση"
+            Updating: "Ενημέρωση"
+        - locale: hu
+          name: magyar
+          build: true
+          site_description: "Irányítópult az Xbox 360-hoz"
+          nav_translations:
+            Home: "Kezdőlap"
+            Installing: "Telepítés"
+            Updating: "Frissítés"
+        - locale: sk
+          name: slovenčina
+          build: true
+          site_description: "Dashboard pre Xbox 360"
+          nav_translations:
+            Home: "Domov"
+            Installing: "Inštalácia"
+            Updating: "Aktualizácia"
+        - locale: cs
+          name: čeština
+          build: true
+          site_description: "Dashboard pro Xbox 360"
+          nav_translations:
+            Home: "Domů"
+            Installing: "Instalace"
+            Updating: "Aktualizace"
+        - locale: uk
+          name: українська
+          build: true
+          site_description: "Оболонка для Xbox 360"
+          theme:
+            locale: uk
+          nav_translations:
+            Home: "Головна"
+            Installing: "Установлення"
+            Updating: "Оновлення"
   # Click a screenshot to see it large, and step through a page's with the arrows.
   - glightbox:
       touchNavigation: true

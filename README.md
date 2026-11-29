@@ -6,11 +6,11 @@ A dashboard for the Xbox 360. It lists the games and apps on your console, with 
 
 | | |
 |---|---|
-| ![Home](docs/images/home.png) | ![Games as covers](docs/images/games-covers.png) |
+| ![Home](docs/images/home.webp) | ![Games as covers](docs/images/games-covers.webp) |
 | Home: recently played and the apps | A shelf of covers, with a letter heading each letter |
-| ![Games as a list](docs/images/games-list.png) | ![Title details](docs/images/title-details.png) |
+| ![Games as a list](docs/images/games-list.webp) | ![Title details](docs/images/title-details.webp) |
 | The same shelf as a list | A title's details and achievements |
-| ![Media](docs/images/media.png) | ![Theme](docs/images/theme.png) |
+| ![Media](docs/images/media.webp) | ![Theme](docs/images/theme.webp) |
 | The drives, media servers and downloaded videos | Themes, and a theme editor of your own |
 
 ## Features

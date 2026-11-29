@@ -2,13 +2,16 @@
 .SYNOPSIS
 Takes the docs' screenshots in xenia, in each language, with the test library.
 .DESCRIPTION
-For each language, starts the Debug build in xenia-edge (tools\Run.ps1 -Install)
-as a console set to that language and a country that speaks it, with the test
-library's titles on the shelves (Services\TestLibrary.cs), and runs
-tools\docs_screenshots.py, which saves them in docs\images: home.png for
-English, home.es.png for Spanish and so on, which the docs' pages in that
-language show (mkdocs-static-i18n). Then it stops that xenia and goes on to
-the next language.
+Starts the Debug build in xenia-edge (tools\Run.ps1 -Install), with the test
+library's titles on the shelves (Services\TestLibrary.cs), and for each
+language runs tools\docs_screenshots.py, which picks the language in the
+dashboard's settings, starts it again in it, and saves the screenshots in
+docs\images: home.webp for English, home.es.webp for Spanish and so on, which
+the docs' pages in that language show (mkdocs-static-i18n). One xenia does
+them all, as an English console in the United States (or, for one language,
+a console in it); with -ConsolePerLanguage, each language has a xenia of its
+own, as a console set to it and a country that speaks it, so settings show
+the language as the console's.
 
 Build first (.\tools\Build.ps1 -Debug). The content folder keeps the art
 xenia downloaded, so later runs are quicker. Only one xenia-edge at a time:
@@ -35,7 +38,9 @@ param(
     # For checking translations: more screens and the texts cut off on each,
     # into <ContentRoot>\review\<language>, put side by side in
     # <ContentRoot>\review\index.html (tools\review_sheet.py); not into docs\images.
-    [switch]$Review
+    [switch]$Review,
+    # A xenia for each language, as a console in it, in place of one for all.
+    [switch]$ConsolePerLanguage
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -80,47 +85,68 @@ foreach ($language in $Languages) {
     if (-not $consoles.ContainsKey($language)) {
         throw "No console settings for ${language}: add its language and country to `$consoles in Screenshots.ps1."
     }
-    # The last language's xenia, still closing.
+}
+
+# Starts xenia as a console with these settings, until its debug server answers.
+function Start-Xenia($console, $name) {
+    # The last xenia, still closing.
     for ($wait = 0; $wait -lt 20 -and (Get-Process xenia_edge -ErrorAction SilentlyContinue); $wait++) {
         Start-Sleep -Seconds 1
     }
     if (Get-Process xenia_edge -ErrorAction SilentlyContinue) {
         throw 'xenia-edge is running: close it first (one at a time).'
     }
-    $console = $consoles[$language]
-    Write-Host "== $language" -ForegroundColor Cyan
-    $output = Join-Path $ContentRoot "run-$language"
+    $output = Join-Path $ContentRoot "run-$name"
     $job = Start-Job -ScriptBlock {
         param($run, $content, $output, $testLibrary, $console)
-        & $run -ContentRoot $content -Install -TestLibrary $testLibrary -Seconds 1800 -Output $output `
+        & $run -ContentRoot $content -Install -TestLibrary $testLibrary -Seconds 7200 -Output $output `
             -ExtraArgs @('--systemlink_transport=off', '--unattended', "--user_language=$($console[0])", "--user_country=$($console[1])")
     } -ArgumentList (Join-Path $PSScriptRoot 'Run.ps1'), $ContentRoot, $output, $TestLibrary, $console
+    $end = (Get-Date).AddSeconds($StartSeconds)
+    $up = $false
+    while ((Get-Date) -lt $end -and -not $up) {
+        Start-Sleep -Seconds 3
+        $client = New-Object Net.Sockets.TcpClient
+        try { $client.Connect('127.0.0.1', 4601); $up = $true } catch { } finally { $client.Dispose() }
+    }
+    if (-not $up) {
+        Stop-Xenia $job
+        throw "The dashboard didn't answer within $StartSeconds s: see $output."
+    }
+    return $job
+}
+
+function Stop-Xenia($job) {
+    Get-Process xenia_edge -ErrorAction SilentlyContinue | Stop-Process -Force
+    Stop-Job $job -ErrorAction SilentlyContinue
+    Remove-Job $job -Force -ErrorAction SilentlyContinue
+}
+
+function Invoke-Screenshots($language) {
+    Write-Host "== $language" -ForegroundColor Cyan
+    $arguments = @((Join-Path $PSScriptRoot 'docs_screenshots.py'), '127.0.0.1', '--language', $language,
+                   '--test-library', $TestLibrary, '--content-root', $ContentRoot)
+    if ($Only) { $arguments += @('--only') + $Only }
+    if ($Review) { $arguments += @('--review', '--out', (Join-Path $ContentRoot "review\$language")) }
+    & $python @arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "docs_screenshots.py failed for $language."
+    }
+}
+
+if ($ConsolePerLanguage) {
+    foreach ($language in $Languages) {
+        $job = Start-Xenia $consoles[$language] $language
+        try { Invoke-Screenshots $language } finally { Stop-Xenia $job }
+    }
+}
+else {
+    $console = if ($Languages.Count -eq 1) { $consoles[$Languages[0]] } else { $consoles['en'] }
+    $job = Start-Xenia $console 'all'
     try {
-        # Until its debug server answers.
-        $end = (Get-Date).AddSeconds($StartSeconds)
-        $up = $false
-        while ((Get-Date) -lt $end -and -not $up) {
-            Start-Sleep -Seconds 3
-            $client = New-Object Net.Sockets.TcpClient
-            try { $client.Connect('127.0.0.1', 4601); $up = $true } catch { } finally { $client.Dispose() }
-        }
-        if (-not $up) {
-            throw "The dashboard didn't answer within $StartSeconds s: see $output."
-        }
-        $arguments = @((Join-Path $PSScriptRoot 'docs_screenshots.py'), '127.0.0.1', '--language', $language,
-                       '--test-library', $TestLibrary, '--content-root', $ContentRoot)
-        if ($Only) { $arguments += @('--only') + $Only }
-        if ($Review) { $arguments += @('--review', '--out', (Join-Path $ContentRoot "review\$language")) }
-        & $python @arguments
-        if ($LASTEXITCODE -ne 0) {
-            throw "docs_screenshots.py failed for $language."
-        }
+        foreach ($language in $Languages) { Invoke-Screenshots $language }
     }
-    finally {
-        Get-Process xenia_edge -ErrorAction SilentlyContinue | Stop-Process -Force
-        Stop-Job $job -ErrorAction SilentlyContinue
-        Remove-Job $job -Force -ErrorAction SilentlyContinue
-    }
+    finally { Stop-Xenia $job }
 }
 if ($Review) {
     & $python (Join-Path $PSScriptRoot 'review_sheet.py') (Join-Path $ContentRoot 'review')

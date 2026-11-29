@@ -4,15 +4,15 @@ Silverdash360 es un panel para la Xbox 360: muestra los juegos y aplicaciones de
 
 | | |
 |---|---|
-| ![Inicio](images/home.png) | ![Juegos como carátulas](images/games-covers.png) |
+| ![Inicio](images/home.webp) | ![Juegos como carátulas](images/games-covers.webp) |
 | Inicio: lo último que jugó y las aplicaciones | Un estante de carátulas, con un encabezado para cada letra |
-| ![Juegos como lista](images/games-list.png) | ![Detalles del título](images/title-details.png) |
+| ![Juegos como lista](images/games-list.webp) | ![Detalles del título](images/title-details.webp) |
 | El mismo estante como lista | Los detalles y logros de un título |
-| ![Multimedia](images/media.png) | ![Perfil](images/profile.png) |
+| ![Multimedia](images/media.webp) | ![Perfil](images/profile.webp) |
 | Las unidades, los servidores multimedia y los videos descargados | Su perfil y los títulos que ha jugado |
-| ![Buscar](images/search.png) | ![Configuración](images/settings.png) |
+| ![Buscar](images/search.webp) | ![Configuración](images/settings.webp) |
 | Búsqueda mientras escribe | Configuración |
-| ![Tema](images/theme.png) | ![Editor de temas](images/theme-editor.png) |
+| ![Tema](images/theme.webp) | ![Editor de temas](images/theme-editor.webp) |
 | Temas | El editor de temas |
 
 ## Qué hace

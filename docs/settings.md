@@ -1,6 +1,6 @@
 # Settings
 
-![Settings](images/settings.png)
+![Settings](images/settings.webp)
 
 | Setting | |
 |---|---|
@@ -58,13 +58,13 @@ Connected Devices isn't here yet, nor Network Settings' PC and Windows Media Cen
 
 ## Welcome screen
 
-![Welcome](images/welcome.png)
+![Welcome](images/welcome.webp)
 
 The welcome screen, **Welcome to Silverdash360**, opens at the first start with the basic settings: whether the FTP server starts with Silverdash360 and, once it does, its user name and password. It opens again after an update that adds basic settings, with those marked **new**. Continue or B goes on to Silverdash360. **Welcome screen** in settings opens it any time.
 
 ## Themes
 
-![Theme](images/theme.png)
+![Theme](images/theme.webp)
 
 The theme follows the console dashboard's own by default (**Same as the Xbox Dashboard**), so your wallpapers come with you. **Theme** lists the themes built into the console's dashboard and those installed on the console; A uses one. Each profile keeps the theme it picked, and so does nobody signed in: signing out shows the one picked with nobody signed in, or Silverdash360's own colours if none was. The built-in themes (Spectrum, Day and Night) are read from the console's own dashboard files, so they're the ones your dashboard version has; the dashboard's Xbox 360 theme isn't among those files, so Silverdash360 shows its own colours for it. A theme's four wallpapers go to the sections as they went to the first dashboard's blades: the first (Xbox Live's) to home, apps and me, the second to games, the third to media and the fourth (System's) to settings. Its colours go to Silverdash360's. **Silverdash** is Silverdash360's own colours and no wallpaper. **Blades (Default)** and **Blades (Carbon)** are colours after the two styles of the first Xbox 360 dashboard, with no wallpaper; as its blades did, each section has a colour of its own: me is Xbox Live's orange, games green, media blue, apps the Marketplace blade's and settings the System blade's. Picture themes made in the Xbox Dashboard from your own pictures work too. If the dashboard's theme for your profile is a theme package that's no longer installed, such as one from an older dashboard, Silverdash360 shows its own colours and settings names the missing theme.
 
@@ -72,7 +72,7 @@ The theme follows the console dashboard's own by default (**Same as the Xbox Das
 
 **Edit current theme**, the first row of **Theme**, makes a theme of your own, starting from the one shown:
 
-![Theme editor](images/theme-editor.png)
+![Theme editor](images/theme-editor.webp)
 
 
 - **Colours**: the accent, secondary text, panels, the selected panel and the three colours of the background. A on one opens a grid of colours; the dashboard takes each on as you move, A keeps it and B puts the old one back.
@@ -84,7 +84,7 @@ B leaves without saving and puts the colours back. Once saved, **Custom theme** 
 
 ## Storage
 
-![Storage](images/storage.png)
+![Storage](images/storage.webp)
 
 Everything stored on the console, largest first, by kind: games, apps, add-ons, title updates, saves and media. LB and RB filter it. A opens the title a package belongs to. Add-ons and saves are as Silverdash360 last read them: when you opened their title's page, or at the last **Refresh library**.
 

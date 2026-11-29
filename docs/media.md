@@ -2,7 +2,7 @@
 
 The **media** section lists where your music, videos and pictures are:
 
-![Media](images/media.png)
+![Media](images/media.webp)
 
 
 - **The drives**: the hard drive, USB drives and a data disc.

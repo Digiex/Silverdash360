@@ -2,7 +2,7 @@
 
 Silverdash360 has six sections across the top: **home**, **games**, **apps**, **media**, **me** and **settings**. LB and RB go from one to the next at once, and round from settings to home. Moving past the left or right end of a section goes to the next one too, but only as a move of its own: holding the D-pad or the stick, or pressing it again and again to run through a shelf, stops at the shelf's end, and a press after a short pause goes on. The bar at the bottom says what the buttons do where you are.
 
-![Home](images/home.png)
+![Home](images/home.webp)
 
 ## Controls
 
@@ -26,7 +26,7 @@ Silverdash360 has six sections across the top: **home**, **games**, **apps**, **
 
 Your gamertag, gamer picture, gamerscore, motto and zone, and the titles you've played with your progress in each. A shows a title's details, X your friends, and Y signs in, or signs in another profile.
 
-![Me](images/profile.png)
+![Me](images/profile.webp)
 
 Silverdash360 works with nobody signed in: the games, apps and media are the console's. Signing in or out, here or from the Guide, shows that profile's saves, theme and played titles straight away, without reading the whole console again. Each profile keeps its own, and so does nobody signed in.
 
@@ -34,7 +34,7 @@ Silverdash360 works with nobody signed in: the games, apps and media are the con
 
 X opens search from home and the shelves. Type with the on-screen keyboard (A types, X deletes), and the results update as you type: titles by name, publisher or title ID. Its keys are the language's letters. Y opens the console's own keyboard, with every letter and symbol; what you type there goes into the search. Accents don't count, so `pokemon` finds Pokémon. Move right to the results.
 
-![Search](images/search.png)
+![Search](images/search.webp)
 
 ## When things are busy
 
