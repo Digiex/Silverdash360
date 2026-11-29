@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Console.AutoPlay.Description" xml:space="preserve">
+    <value>Iniciar un disco, música o vídeo al insertarlo</value>
+  </data>
+  <data name="Console.Country.SaudiArabia" xml:space="preserve">
+    <value>Arabia Saudí</value>
+  </data>
+  <data name="Console.Page.RemoteControl" xml:space="preserve">
+    <value>Mando a distancia</value>
+  </data>
+  <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
+    <value>Elija qué mandos a distancia controlan la consola.</value>
+  </data>
+  <data name="Console.RemoteControl.Both" xml:space="preserve">
+    <value>Ambos mandos a distancia</value>
+  </data>
+  <data name="Console.RemoteControl.Description" xml:space="preserve">
+    <value>Qué mandos a distancia controlan la consola</value>
+  </data>
+  <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
+    <value>Mando a distancia multimedia Xbox 360</value>
+  </data>
+  <data name="Content.Type.GameVideo" xml:space="preserve">
+    <value>Vídeo de juego</value>
+  </data>
+  <data name="Content.Type.MusicVideo" xml:space="preserve">
+    <value>Vídeo musical</value>
+  </data>
+  <data name="Content.Type.Video" xml:space="preserve">
+    <value>Vídeo</value>
+  </data>
+  <data name="Content.Type.ViralVideo" xml:space="preserve">
+    <value>Vídeo</value>
+  </data>
+  <data name="Files.AddedApps" xml:space="preserve">
+    <value>{0} se añadió a las aplicaciones.</value>
+  </data>
+  <data name="Files.AddedGames" xml:space="preserve">
+    <value>{0} se añadió a los juegos.</value>
+  </data>
+  <data name="Files.AddFolder" xml:space="preserve">
+    <value>Añadir una carpeta</value>
+  </data>
+  <data name="Files.Heading.Add" xml:space="preserve">
+    <value>Añadir {0} a la biblioteca</value>
+  </data>
+  <data name="Files.Legend.Executable" xml:space="preserve">
+    <value>A iniciar   Y añadir a biblioteca   B atrás</value>
+  </data>
+  <data name="Files.Row.AddFolder" xml:space="preserve">
+    <value>Vaya a una carpeta de las unidades y pulse Y</value>
+  </data>
+  <data name="Language.Name" xml:space="preserve">
+    <value>Español (España)</value>
+  </data>
+  <data name="Me.PressYToSignIn" xml:space="preserve">
+    <value>Pulse Y para iniciar sesión con un perfil.</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} vídeo de Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.Other" xml:space="preserve">
+    <value>{0} vídeos de Xbox Live</value>
+  </data>
+  <data name="Media.Drive.Detail" xml:space="preserve">
+    <value>Música, vídeos e imágenes</value>
+  </data>
+  <data name="MediaPage.Empty.All" xml:space="preserve">
+    <value>No hay música, vídeos ni imágenes aquí.</value>
+  </data>
+  <data name="MediaPage.Empty.Videos" xml:space="preserve">
+    <value>No hay vídeos aquí.</value>
+  </data>
+  <data name="MediaPage.Filter.Videos" xml:space="preserve">
+    <value>vídeos</value>
+  </data>
+  <data name="MediaSource.Downloads.Description" xml:space="preserve">
+    <value>Películas, TV y vídeos de Xbox Live</value>
+  </data>
+  <data name="MediaSource.Downloads.Name" xml:space="preserve">
+    <value>Vídeos descargados</value>
+  </data>
+  <data name="MediaSource.Downloads.NotOpened" xml:space="preserve">
+    <value>No se abrió el paquete del vídeo: {0}</value>
+  </data>
+  <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
+    <value>No hay ningún vídeo que la consola reproduzca en {0}.</value>
+  </data>
+  <data name="MediaSource.Kind.Video" xml:space="preserve">
+    <value>Vídeo</value>
+  </data>
+  <data name="Player.Kind.Video" xml:space="preserve">
+    <value>vídeo</value>
+  </data>
+  <data name="Settings.FtpServer.Off" xml:space="preserve">
+    <value>Desactivado. Pulse A para compartir las unidades de la consola.</value>
+  </data>
+  <data name="Theme.PressXToDelete" xml:space="preserve">
+    <value>Pulse X otra vez para eliminar {0} para todos.</value>
+  </data>
+  <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
+    <value>No se estableció la opción de vídeo {0} ({1:X8}).</value>
+  </data>
+</root>
