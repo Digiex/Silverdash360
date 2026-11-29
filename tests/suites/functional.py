@@ -1,6 +1,7 @@
 """The dashboard's features: the library, search, the cache, the hub and pages."""
 
 import time
+import unicodedata
 from urllib.parse import quote
 
 from harness import test
@@ -93,14 +94,27 @@ def search_finds_titles(t):
     t.equal(t.call('library.search')['total'], 0, 'results for nothing')
 
 
+def fold(text):
+    """Lower case without accents, as Core/TextFold.cs does."""
+    two = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'þ': 'th', 'ð': 'd', 'đ': 'd',
+           'ħ': 'h', 'ı': 'i', 'ł': 'l', 'ø': 'o', 'ŧ': 't'}
+    out = []
+    for ch in text.lower():
+        if ch in two:
+            out.append(two[ch])
+        else:
+            out.append(unicodedata.normalize('NFD', ch)[0] if 0xC0 <= ord(ch) <= 0x17F else ch)
+    return ''.join(out)
+
+
 def reference_search(titles, query):
     """What search should find: as Library.Search is documented, in Python."""
-    words = query.lower().split()
+    words = fold(query).split()
     if not words:
         return []
     found = [x for x in titles if x['kind'] != 'Other']
     found.sort(key=lambda x: (x['name'] or '').upper())
-    texts = {x['key']: ('%s %s %s' % (x['name'] or '', x['publisher'] or '', x['titleId'])).lower() for x in found}
+    texts = {x['key']: fold('%s %s %s' % (x['name'] or '', x['publisher'] or '', x['titleId'])) for x in found}
     found = [x for x in found if all(w in texts[x['key']] for w in words)]
     return ([x for x in found if texts[x['key']].startswith(words[0])] +
             [x for x in found if not texts[x['key']].startswith(words[0])])

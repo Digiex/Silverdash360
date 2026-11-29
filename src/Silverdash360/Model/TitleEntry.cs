@@ -240,14 +240,14 @@ namespace Silverdash360.Model
             }
         }
 
-        /// <summary>The name, publisher and title ID in lower case, for search.</summary>
+        /// <summary>The name, publisher and title ID in lower case and without accents, for search (TextFold).</summary>
         public string SearchText
         {
             get
             {
                 if (searchText == null)
                 {
-                    searchText = ((Name ?? "") + " " + Publisher + " " + TitleIdText).ToLowerInvariant();
+                    searchText = TextFold.Fold((Name ?? "") + " " + Publisher + " " + TitleIdText);
                 }
                 return searchText;
             }

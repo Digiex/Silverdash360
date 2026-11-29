@@ -1326,6 +1326,10 @@ Restart now?</value>
     <value>del</value>
     <comment>On-screen keyboard key that deletes the last letter; small key, keep it very short</comment>
   </data>
+  <data name="Controls.Keyboard.Letters" xml:space="preserve">
+    <value>ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</value>
+    <comment>The search keyboard's keys, in order, ten to a row: the language's letters, then the digits. Search finds names with accents from the plain letters too</comment>
+  </data>
   <data name="Controls.Keyboard.Space" xml:space="preserve">
     <value>space</value>
     <comment>On-screen keyboard key that types a space; small key, keep it short</comment>
@@ -2711,8 +2715,12 @@ Restart now?</value>
     <value>Type a name, a publisher or a title ID</value>
     <comment>Shown in the empty search box</comment>
   </data>
+  <data name="Search.KeyboardTitle" xml:space="preserve">
+    <value>Search</value>
+    <comment>The console's own keyboard's title, when Y on the search page opens it</comment>
+  </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A type   X delete   Y space   right results   B back</value>
+    <value>A type   X delete   Y keyboard   right results   B back</value>
     <comment>Button legend; A, X, Y, B are controller buttons, "right" is the stick/d-pad direction</comment>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">

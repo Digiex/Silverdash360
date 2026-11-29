@@ -12,7 +12,7 @@ Silverdash360 can be shown in any language there's a translation for. It keeps i
 
 Picking another language starts Silverdash360 again in it. The language picked is kept with the other settings; a translation that's no longer there falls back to the console's.
 
-The controls that come with the Silverlight platform, such as the video player's bar and the search keyboard, follow the same language, from the runtime's `Microsoft.Xbox.Strings.<culture>.resources`. The runtime has them in 18 languages: Danish, Dutch, English, Finnish, French (France and Canada), German, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Russian, Spanish (Spain and Mexico), Swedish and Chinese (Hong Kong). See [The platform's strings](#the-platforms-strings) for others.
+The controls that come with the Silverlight platform, such as the video player's bar, follow the same language, from the runtime's `Microsoft.Xbox.Strings.<culture>.resources`. The runtime has them in 18 languages: Danish, Dutch, English, Finnish, French (France and Canada), German, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Russian, Spanish (Spain and Mexico), Swedish and Chinese (Hong Kong). See [The platform's strings](#the-platforms-strings) for others.
 
 ## Making a translation
 
@@ -31,6 +31,7 @@ What to keep as it is:
 
 - `{0}`, `{1}` and so on, the values put in: a name, a size, a count. They can move within the sentence.
 - In the button legends at the bottom of a page (`A select   B back`), the buttons' names: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` and `BACK`. Each item starts with its buttons, and three spaces part the items: `A valitse   B takaisin`.
+- `Controls.Keyboard.Letters` is the search keyboard's keys, in order, ten to a row: your language's letters, then the digits, such as `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` for Finnish or Swedish. Search ignores accents, so plain letters find accented names too, and Y on the search page opens the console's own keyboard for anything else.
 - `Format.Date` and `Format.DateTime` are how a date is written, in .NET's custom format: `dd.MM.yyyy` and `dd.MM.yyyy HH:mm` for Finnish. Leave the letters for the parts (`dd`, `MM`, `yyyy`, `HH`, `mm`) and change the order and what's between them.
 
 A string for a count has a key for each form the count takes: `.One` and `.Other` in English (`{0} title`, `{0} titles`). A language can have others:
@@ -78,7 +79,7 @@ To start one from the runtime's English, with your runtime profile built:
 python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
 ```
 
-It writes `Microsoft.Xbox.Strings.en-us.resx` into `src/Silverdash360/Strings/Microsoft.Xbox/base`, which git ignores. Copy it out of `base`, rename it for the culture and translate it. Leave the keys ending in `Runes`, which are the letters the search keyboard offers, as letters: add your language's to them (`abcdefghijklmnopqrstuvwxyzåäö`).
+It writes `Microsoft.Xbox.Strings.en-us.resx` into `src/Silverdash360/Strings/Microsoft.Xbox/base`, which git ignores. Copy it out of `base`, rename it for the culture and translate it. Leave the keys ending in `Runes`, the letters the platform's own keyboard control offers, as letters: add your language's to them (`abcdefghijklmnopqrstuvwxyzåäö`).
 
 The controls pick the culture of the language shown with the console's country first (`pt-br` on a Brazilian console), then the language's usual one (`fi-fi`), then `en-us`.
 

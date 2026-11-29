@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.GamerServices;
 using Silverdash360.Core;
 
 namespace Silverdash360.Controls
 {
     /// <summary>
     /// A letter grid for typing with the controller. A types the selected key,
-    /// X deletes, Y adds a space. <see cref="TextChanged"/> follows every key,
-    /// so results can update as the user types.
+    /// X deletes, and Y opens the console's own keyboard, with every letter and
+    /// symbol, to type or change the text there. <see cref="TextChanged"/>
+    /// follows every key, so results can update as the user types.
     /// </summary>
     public sealed class OnScreenKeyboard : TileGrid
     {
@@ -30,9 +33,16 @@ namespace Silverdash360.Controls
             LeadTiles = 0;
             TileTemplate = new KeyTemplate();
             List<object> keys = new List<object>();
-            foreach (char c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+            // The language's letters, as the SDK's Rune keyboard has its
+            // Rune_AlphaRunes: Finnish adds ÅÄÖ, German ÄÖÜß. Search finds
+            // accented names from plain letters too (SearchText).
+            foreach (char c in Strings.Get("Controls.Keyboard.Letters"))
             {
-                keys.Add(c.ToString());
+                string letter = c.ToString();
+                if (!char.IsWhiteSpace(c) && !keys.Contains(letter))
+                {
+                    keys.Add(letter);
+                }
             }
             keys.Add(Space);
             keys.Add(Delete);
@@ -48,13 +58,57 @@ namespace Silverdash360.Controls
                 }
                 else if (e.Button == GamePadButton.Y)
                 {
-                    Press(Space);
+                    OpenSystemKeyboard();
                     e.Handled = true;
                 }
             };
         }
 
         public event EventHandler TextChanged;
+
+        /// <summary>The console's keyboard's title and description, when Y opens it.</summary>
+        public string SystemKeyboardTitle { get; set; }
+        public string SystemKeyboardDescription { get; set; }
+
+        private bool systemKeyboardOpen;
+
+        // The console's keyboard, starting from the text typed so far; what's
+        // typed there replaces it, unless it's cancelled.
+        private void OpenSystemKeyboard()
+        {
+            if (systemKeyboardOpen)
+            {
+                return;
+            }
+            SoftwareKeyboardInput keyboard = new SoftwareKeyboardInput
+            {
+                Title = SystemKeyboardTitle ?? "",
+                Description = SystemKeyboardDescription ?? "",
+                DefaultText = text,
+            };
+            keyboard.Completed += delegate(object sender, SoftwareKeyboardInputCompletedEventArgs e)
+            {
+                string typed = e.Error == null && !e.Cancelled ? e.Result : null;
+                Core.Background.OnUi(delegate
+                {
+                    systemKeyboardOpen = false;
+                    if (typed != null)
+                    {
+                        Text = typed;
+                    }
+                });
+            };
+            try
+            {
+                systemKeyboardOpen = true;
+                keyboard.OpenAsync(PlayerIndex.One);
+            }
+            catch (Exception e)
+            {
+                systemKeyboardOpen = false;
+                Log.Write("The console's keyboard didn't open: {0}", e.Message);
+            }
+        }
 
         public string Text
         {

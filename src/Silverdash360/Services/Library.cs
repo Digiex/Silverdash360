@@ -97,11 +97,11 @@ namespace Silverdash360.Services
         /// <summary>
         /// Games and apps whose name, publisher or title ID contains every
         /// word of the query, those starting with the first word first, then
-        /// by name.
+        /// by name. Accents don't count, as in TitleEntry.SearchText.
         /// </summary>
         public List<TitleEntry> Search(string query)
         {
-            string[] words = (query ?? "").ToLowerInvariant()
+            string[] words = TextFold.Fold(query)
                 .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             return current.Search.Find(words);
         }

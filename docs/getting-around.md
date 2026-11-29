@@ -32,7 +32,7 @@ Silverdash360 works with nobody signed in: the games, apps and media are the con
 
 ## Search
 
-X opens search from home and the shelves. Type with the on-screen keyboard (A types, X deletes, Y adds a space), and the results update as you type: titles by name, publisher or title ID. Move right to the results.
+X opens search from home and the shelves. Type with the on-screen keyboard (A types, X deletes), and the results update as you type: titles by name, publisher or title ID. Its keys are the language's letters. Y opens the console's own keyboard, with every letter and symbol; what you type there goes into the search. Accents don't count, so `pokemon` finds Pokémon. Move right to the results.
 
 ![Search](images/search.png)
 

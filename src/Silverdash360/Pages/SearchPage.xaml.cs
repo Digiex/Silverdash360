@@ -52,6 +52,8 @@ namespace Silverdash360.Pages
                 }
             };
             Keyboard.TextChanged += delegate { Search(); };
+            Keyboard.SystemKeyboardTitle = Strings.Get("Search.KeyboardTitle");
+            Keyboard.SystemKeyboardDescription = Strings.Get("Search.Hint");
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)

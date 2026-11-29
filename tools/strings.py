@@ -356,6 +356,10 @@ def pseudo(folder, code='qps'):
         if name.startswith('Format.'):
             strings[name] = value
             continue
+        # The keyboard's letters stay letters, with some a translation adds.
+        if name == 'Controls.Keyboard.Letters':
+            strings[name] = value[:26] + 'ÄÖÜ' + value[26:]
+            continue
         strings[name] = pseudo_text(value)
     os.makedirs(folder, exist_ok=True)
     out = os.path.join(folder, 'Strings.%s.resources' % code)
