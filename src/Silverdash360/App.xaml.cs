@@ -165,9 +165,9 @@ namespace Silverdash360
                 // Checked each frame: three after the hub is ready, so it's
                 // drawn under the splash, then the splash fades.
                 Silverdash360.Pages.HubPage hub = frame.Content as Silverdash360.Pages.HubPage;
-                // The hub once it shows its section; another page (the
+                // The hub once it shows its section with its pictures; another page (the
                 // welcome screen, at a first start) as soon as it's there.
-                bool ready = hub != null ? hub.ShowsContent : frame.Content != null;
+                bool ready = hub != null ? hub.ShowsContent && Context.Images.Pending == 0 : frame.Content != null;
                 readyFrames = ready ? readyFrames + 1 : 0;
                 if (readyFrames < 3 && Environment.TickCount - start < SplashMostMs)
                 {

@@ -158,6 +158,7 @@ namespace Silverdash360.Pages
             Settings.Loaded -= OnSettingsLoaded;
             sliding.Stop();
             SectionHost.Content = null;
+            PrepareHost.Content = null;
             SetWallpaper(null, false);
         }
 
@@ -259,18 +260,33 @@ namespace Silverdash360.Pages
         }
 
         // Builds or refreshes one section a step; false when all are ready.
-        // Not while the library is loading: the start is when memory is
-        // tightest, and the sections would be refreshed again when it's done.
+        // A section built is laid out out of sight (PrepareHost), so its
+        // tiles are made and their pictures read before it's first shown,
+        // which slides and fades it in as one seen before. Built once the
+        // library as saved is shown; refreshed not while it's loading: the
+        // start is when memory is tightest, and they'd be refreshed again
+        // when it's done.
         private bool PrepareNext()
         {
-            if (SectionHost.Content != null && !Context.Library.IsLoading)
+            if (SectionHost.Content != null && Context.Library.IsLoaded)
             {
                 foreach (IDashboardModule module in Modules)
                 {
                     if (!built.Contains(module))
                     {
-                        Build(module);
+                        if (module != Modules[current])
+                        {
+                            Host(PrepareHost, Build(module));
+                        }
+                        else
+                        {
+                            Build(module);
+                        }
                         return true;
+                    }
+                    if (Context.Library.IsLoading)
+                    {
+                        continue;
                     }
                     if (IsStale(module) && module != Modules[current])
                     {
@@ -639,12 +655,17 @@ namespace Silverdash360.Pages
 
         private void Host(FrameworkElement view)
         {
+            Host(SectionHost, view);
+        }
+
+        private static void Host(ContentControl host, FrameworkElement view)
+        {
             ContentControl oldHost = view.Parent as ContentControl;
-            if (oldHost != null && oldHost != SectionHost)
+            if (oldHost != null && oldHost != host)
             {
                 oldHost.Content = null;
             }
-            SectionHost.Content = view;
+            host.Content = view;
         }
 
         // Builds the section on screen once the user stops on it.
@@ -664,6 +685,8 @@ namespace Silverdash360.Pages
                     Host(Build(module));
                     RefreshIfStale(module);
                     module.Activate();
+                    // Built as it's shown: faded in, as it'd have slid in.
+                    Fade();
                 }
                 return false;
             }, BuildQuietMs);
@@ -784,6 +807,23 @@ namespace Silverdash360.Pages
         // A slide and a fade in: the section is drawn into a cached picture
         // while it fades, as fading it as it is redraws every tile, blended,
         // on every frame, which the console feels (games' covers most).
+        // The section fading in, drawn as a cached picture while it does.
+        private void Fade()
+        {
+            if (!Motion.SectionFade)
+            {
+                return;
+            }
+            sectionSlide.Stop();
+            sectionSlide.Children.Clear();
+            SectionHost.CacheMode = new BitmapCache();
+            DoubleAnimation fade = new DoubleAnimation { From = 0, To = 1, Duration = TimeSpan.FromMilliseconds(Motion.SectionFadeMs) };
+            Storyboard.SetTarget(fade, SectionHost);
+            Storyboard.SetTargetProperty(fade, new PropertyPath("Opacity"));
+            sectionSlide.Children.Add(fade);
+            sectionSlide.Begin();
+        }
+
         private void Slide(int direction)
         {
             sectionSlide.Stop();

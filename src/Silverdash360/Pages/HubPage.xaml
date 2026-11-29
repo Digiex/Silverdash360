@@ -63,6 +63,10 @@
         </StackPanel>
       </Grid>
 
+      <!-- A section prepared out of sight: laid out, so its tiles and their
+           pictures are ready when it's first shown (HubPage.PrepareNext). -->
+      <ContentControl x:Name="PrepareHost" Grid.Row="1" Margin="0,22,0,10" Opacity="0" IsHitTestVisible="False"
+                      IsTabStop="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
       <ContentControl x:Name="SectionHost" Grid.Row="1" Margin="0,22,0,10"
                       HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
         <ContentControl.RenderTransform>
