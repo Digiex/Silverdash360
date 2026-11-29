@@ -47,6 +47,10 @@ namespace Silverdash360.Controls
                 case ContentType.GameDemo:
                     return new Style { Label = "DEMO", Top = Rgb(0x9A, 0xA8, 0xB6), Bottom = Rgb(0x56, 0x63, 0x70) };
             }
+            if (launch == null && title.Executable != null && title.Executable.IsOriginalXbox)
+            {
+                return new Style { Label = "XBOX", Top = Rgb(0x6C, 0xC2, 0x2E), Bottom = Rgb(0x2F, 0x7A, 0x12) };
+            }
             if (launch == null && title.Executables.Count > 0)
             {
                 return new Style { Label = "HOMEBREW", Top = Rgb(0x8A, 0x8A, 0x8A), Bottom = Rgb(0x4A, 0x4A, 0x4A) };

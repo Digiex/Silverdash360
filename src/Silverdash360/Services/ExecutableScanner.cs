@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Native;
@@ -15,7 +16,10 @@ namespace Silverdash360.Services
     /// default.xex in each folder of a drive's Apps and Games folders, and
     /// .xex files directly in Apps. A folder of Apps without a default.xex
     /// is an app that starts from another, as Aurora starts from Aurora.xex:
-    /// the .xex named after the folder, or its only one. Folders picked in
+    /// the .xex named after the folder, or its only one. A folder with a
+    /// default.xbe and no default.xex is an original Xbox game, which the
+    /// console starts in its emulator; its title ID and name are in the
+    /// XBE's certificate. Folders picked in
     /// the file browser to scan, such as Games\360, are looked in as Apps
     /// and Games are, for the collection picked; executables added there
     /// are listed wherever they are. An executable is listed once, from the
@@ -24,6 +28,8 @@ namespace Silverdash360.Services
     public sealed class ExecutableScanner
     {
         private const string DefaultExecutable = "default.xex";
+        private const string OriginalXboxExecutable = "default.xbe";
+        private const uint XbeMagic = 0x48454258; // "XBEH", little-endian
         // The executables added from the file browser: a line each, the
         // collection, a tab and the path.
         private const string AddedFile = "added-executables.txt";
@@ -119,6 +125,11 @@ namespace Silverdash360.Services
                 {
                     path = folder + "/" + entry.Name + "/" + DefaultExecutable;
                     file = files.Stat(path);
+                    if (file == null)
+                    {
+                        path = folder + "/" + entry.Name + "/" + OriginalXboxExecutable;
+                        file = files.Stat(path);
+                    }
                     if (file == null && apps)
                     {
                         file = AppExecutable(folder + "/" + entry.Name);
@@ -195,7 +206,8 @@ namespace Silverdash360.Services
                 // A default.xex is named after its folder, another after itself.
                 string folder = path.Substring(0, path.LastIndexOf('/'));
                 string fileName = path.Substring(folder.Length + 1);
-                string name = string.Equals(fileName, DefaultExecutable, StringComparison.OrdinalIgnoreCase)
+                string name = string.Equals(fileName, DefaultExecutable, StringComparison.OrdinalIgnoreCase) ||
+                              string.Equals(fileName, OriginalXboxExecutable, StringComparison.OrdinalIgnoreCase)
                     ? folder.Substring(folder.LastIndexOf('/') + 1)
                     : fileName.Substring(0, fileName.Length - 4);
                 ExecutableItem item = Item(path, name, true, added.Value, DriveOf(path), file, known);
@@ -224,6 +236,20 @@ namespace Silverdash360.Services
                 before.Modified == item.Modified)
             {
                 item.TitleId = before.TitleId;
+                if (item.IsOriginalXbox)
+                {
+                    // The name from its certificate, read before.
+                    item.Name = before.Name;
+                }
+            }
+            else if (item.IsOriginalXbox)
+            {
+                string certified;
+                item.TitleId = ReadXbe(path, out certified);
+                if (!string.IsNullOrEmpty(certified))
+                {
+                    item.Name = certified;
+                }
             }
             else
             {
@@ -351,6 +377,64 @@ namespace Silverdash360.Services
                 Log.Write("Couldn't read {0}: {1}", path, e.Message);
             }
             return 0;
+        }
+
+        // An original Xbox executable's title ID and name, from its
+        // certificate: the header's base address at 0x104 and certificate
+        // address at 0x118; in the certificate, the title ID at 8 and the
+        // name at 0xC, 40 UTF-16 characters. 0 and null when it can't be read.
+        private uint ReadXbe(string path, out string name)
+        {
+            name = null;
+            try
+            {
+                using (KernelFile file = files.OpenRead(path))
+                using (NativeBuffer header = new NativeBuffer(HeaderRead))
+                {
+                    int read = file.Read(header, header.Length, 0);
+                    if (read < 0x120 || LittleEndian(header, 0) != XbeMagic)
+                    {
+                        return 0;
+                    }
+                    uint offset = LittleEndian(header, 0x118) - LittleEndian(header, 0x104);
+                    if (offset + 0x5C > read)
+                    {
+                        if (offset > 0x100000)
+                        {
+                            return 0;
+                        }
+                        read = file.Read(header, 0x5C, offset);
+                        offset = 0;
+                        if (read < 0x5C)
+                        {
+                            return 0;
+                        }
+                    }
+                    int at = (int)offset;
+                    StringBuilder text = new StringBuilder();
+                    for (int i = 0; i < 40; i++)
+                    {
+                        char c = (char)(header.U8(at + 0xC + i * 2) | header.U8(at + 0xD + i * 2) << 8);
+                        if (c == 0)
+                        {
+                            break;
+                        }
+                        text.Append(c);
+                    }
+                    name = text.ToString().Trim();
+                    return LittleEndian(header, at + 8);
+                }
+            }
+            catch (IOException e)
+            {
+                Log.Write("Couldn't read {0}: {1}", path, e.Message);
+            }
+            return 0;
+        }
+
+        private static uint LittleEndian(NativeBuffer buffer, int at)
+        {
+            return (uint)(buffer.U8(at) | buffer.U8(at + 1) << 8 | buffer.U8(at + 2) << 16 | buffer.U8(at + 3) << 24);
         }
 
         /// <summary>The title ID in an open XEX's execution info, or 0.</summary>

@@ -12,7 +12,7 @@ The **games** and **apps** sections are shelves of everything installed on the c
 ## What's listed
 
 - **Xbox 360 games**: installed discs, Games on Demand and Arcade, Indie and XNA games and demos.
-- **Original Xbox games**, each one its own title.
+- **Original Xbox games**, each one its own title: installed ones, and ones kept as a folder with a `default.xbe` in `Games` or a [scan folder](settings.md#scan-folders), such as `Games\OG\Halo`. A folder game is named by its `default.xbe`, and starts in the console's own original Xbox emulator, as the Xbox Dashboard starts a disc: it needs the emulator installed, and runs the games the emulator supports.
 - **Apps**, such as media apps, told apart from games by their title ID.
 - **Homebrew**: a `default.xex` in each folder of a drive's `Apps` and `Games` folders (`Hdd1`, `Usb0` to `Usb2`), and `.xex` files right in `Apps`. A folder of `Apps` without a `default.xex` starts from the `.xex` named after the folder, such as `Aurora\Aurora.xex`, or else from its only `.xex`; one with several and none named after it isn't listed. Each is named after its folder, unless a package or your profile names it, or you name it with [your own art](#your-own-art-and-details).
 - **Folders you picked to scan** in [Scan folders](settings.md#scan-folders), such as `Games\360`, looked in as `Games` and `Apps` are.

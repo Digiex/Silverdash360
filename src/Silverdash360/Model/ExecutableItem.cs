@@ -39,6 +39,12 @@ namespace Silverdash360.Model
         public long Size { get; set; }
         public DateTime Modified { get; set; }
 
+        /// <summary>An original Xbox game's default.xbe, which the console starts in its emulator.</summary>
+        public bool IsOriginalXbox
+        {
+            get { return Path != null && Path.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase); }
+        }
+
         public bool IsApp
         {
             get { return string.Equals(Collection, "Apps", StringComparison.OrdinalIgnoreCase); }

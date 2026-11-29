@@ -261,8 +261,10 @@ namespace Silverdash360.Pages
                         item.Kind = Kind.Media;
                         item.Media = media.Value;
                     }
-                    else if (entry.Name.EndsWith(".xex", StringComparison.OrdinalIgnoreCase))
+                    else if (entry.Name.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
+                             entry.Name.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase))
                     {
+                        // An original Xbox one (.xbe) starts in the console's emulator.
                         item.Kind = Kind.Executable;
                     }
                     else if (entry.Name.IndexOf('.') < 0 && entry.Size >= PackageHeader.MinimumSize)
@@ -537,7 +539,8 @@ namespace Silverdash360.Pages
                     row.Subtitle = MediaFormats.NameOf(item.Media);
                     break;
                 case Kind.Executable:
-                    row.Subtitle = "Executable";
+                    row.Subtitle = item.Name.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase)
+                        ? "Original Xbox executable" : "Executable";
                     break;
                 case Kind.Package:
                     row.Title = item.Package.DisplayName.Length > 0 ? item.Package.DisplayName : item.Name;

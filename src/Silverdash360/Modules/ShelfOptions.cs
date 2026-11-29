@@ -42,8 +42,8 @@ namespace Silverdash360.Modules
             new Kind { Key = "arcade", Name = "Arcade", Matches = t => LaunchType(t) == ContentType.ArcadeTitle },
             new Kind { Key = "indie", Name = "Indie and XNA", Matches = t => LaunchType(t) == ContentType.Xna || LaunchType(t) == ContentType.CommunityGame },
             new Kind { Key = "demo", Name = "Demos", Matches = t => LaunchType(t) == ContentType.GameDemo },
-            new Kind { Key = "xbox", Name = "Original Xbox", Matches = t => t.Content.Any(c => c.Type == ContentType.XboxOriginalGame) },
-            new Kind { Key = "homebrew", Name = "Homebrew", Matches = t => t.LaunchItem == null && t.Executables.Count > 0 },
+            new Kind { Key = "xbox", Name = "Original Xbox", Matches = t => t.Content.Any(c => c.Type == ContentType.XboxOriginalGame) || IsXbe(t) },
+            new Kind { Key = "homebrew", Name = "Homebrew", Matches = t => t.LaunchItem == null && t.Executables.Count > 0 && !IsXbe(t) },
             new Kind { Key = "missing", Name = "Not installed", Matches = t => !t.IsInstalled },
         };
 
@@ -177,6 +177,12 @@ namespace Silverdash360.Modules
         {
             ContentItem launch = title.LaunchItem;
             return launch != null ? launch.Type : 0;
+        }
+
+        // An original Xbox game kept as a folder, started from its default.xbe.
+        private static bool IsXbe(TitleEntry title)
+        {
+            return title.LaunchItem == null && title.Executable != null && title.Executable.IsOriginalXbox;
         }
 
         // A package's storage device, or an executable's drive; null when it
