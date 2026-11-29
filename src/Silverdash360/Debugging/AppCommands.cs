@@ -33,7 +33,7 @@ namespace Silverdash360.Debugging
         public void Register(DebugCommandSet commands)
         {
             commands.Add("app.location", "", "Where the dashboard runs from, where it's kept otherwise, and the build's deploy ID.", r => Location());
-            commands.Add("app.launch", "[path]", "Starts the default.xex in a folder (this one by default), ending this run.", Launch);
+            commands.Add("app.launch", "[path]", "Starts the default.xex in a folder (this one by default), or a .xex or .xbe file, with its folder as the D: drive, ending this run.", Launch);
             commands.Add("xex.probe", "<name or path> [flags]", "XexGetModuleHandle of a module, then XexLoadImage of it (unloaded again if this loaded it).", Probe);
             commands.Add("net.offline", "[off|dns|noroute]",
                          "Makes requests to the internet fail as on a console without it (see Http.OfflineMode); with nothing, says which.", r =>
@@ -221,13 +221,28 @@ namespace Silverdash360.Debugging
         private object Launch(DebugRequest request)
         {
             string device;
+            string executable;
             if (request.Args.Count > 0)
             {
                 string path = XboxFileSystem.Combine("/", request.Args[0]);
-                device = Files.DevicePath(path);
-                if (Files.Stat(path + "/default.xex") == null)
+                FileEntry entry = Files.Stat(path);
+                if (entry != null && !entry.IsDirectory &&
+                    (path.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
+                     path.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase)))
                 {
-                    throw new DebugException("No default.xex in " + path + ".");
+                    // A file: xam starts an original Xbox one (.xbe) in the
+                    // console's emulator, Compatibility\xbox.xex.
+                    device = Files.DevicePath(path.Substring(0, path.LastIndexOf('/')));
+                    executable = Files.DevicePath(path);
+                }
+                else
+                {
+                    device = Files.DevicePath(path);
+                    executable = device + @"\default.xex";
+                    if (Files.Stat(path + "/default.xex") == null)
+                    {
+                        throw new DebugException("No default.xex in " + path + ".");
+                    }
                 }
             }
             else
@@ -237,15 +252,16 @@ namespace Silverdash360.Debugging
                 {
                     throw new DebugException("Where the dashboard runs from isn't known.");
                 }
+                executable = device + @"\default.xex";
             }
             // After the reply has gone: the launch ends this run.
             new Thread(delegate()
             {
                 Thread.Sleep(500);
-                Log.Write("Debug server starting {0}", device + @"\default.xex");
-                Xam.XamLoaderLaunchTitleEx(device + @"\default.xex", device, null, 0);
+                Log.Write("Debug server starting {0}", executable);
+                Xam.XamLoaderLaunchTitleEx(executable, device, null, 0);
             }) { IsBackground = true }.Start();
-            return new JsonObject { { "launching", device + @"\default.xex" } };
+            return new JsonObject { { "launching", executable }, { "dDrive", device } };
         }
 
         private object FtpStart(DebugRequest request)

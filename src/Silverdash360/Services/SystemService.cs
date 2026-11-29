@@ -11,6 +11,9 @@ namespace Silverdash360.Services
     public sealed class SystemService
     {
         private const string DefaultExecutable = "default.xex";
+        // An original Xbox game's package starts from its default.xbe, which
+        // xam runs in the console's emulator, Compatibility\xbox.xex.
+        private const string OriginalXboxExecutable = "default.xbe";
 
         /// <summary>
         /// Starts the title in a package, the way the console's dashboard does.
@@ -29,7 +32,8 @@ namespace Silverdash360.Services
             Log.Write("Launching {0}", item);
             using (NativeBuffer record = new NativeBuffer(item.Record))
             {
-                uint result = Xam.XamContentLaunchImageInternalEx(record.Address, DefaultExecutable, 0);
+                string executable = item.Type == ContentType.XboxOriginalGame ? OriginalXboxExecutable : DefaultExecutable;
+                uint result = Xam.XamContentLaunchImageInternalEx(record.Address, executable, 0);
                 Log.Write("Launch returned {0}", result);
                 return result == Xam.ErrorSuccess ? null : "Couldn't start it (error " + result + ").";
             }
