@@ -268,6 +268,13 @@ namespace Silverdash360.Pages
         // when it's done.
         private bool PrepareNext()
         {
+            // Not while pictures are waiting: the image service drops the
+            // oldest requests past a few dozen, and a prepared section's
+            // tiles asking would push out those of the section shown.
+            if (Context.Images.Pending > 0)
+            {
+                return true;
+            }
             if (SectionHost.Content != null && Context.Library.IsLoaded)
             {
                 foreach (IDashboardModule module in Modules)
