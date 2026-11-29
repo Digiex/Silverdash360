@@ -134,15 +134,24 @@ namespace Silverdash360.Model
 
         public string TypeName { get { return ContentType.NameOf(Type); } }
 
+        /// <summary>
+        /// The space the package takes. A Games on Demand or original Xbox
+        /// one keeps its data beside its file, in a .data folder: the file is
+        /// only its header, and the header says how large the data is.
+        /// </summary>
         public long BestSize
         {
             get
             {
+                if (Metadata != null && Metadata.DataSize > 0)
+                {
+                    return Math.Max(Size, Metadata.ContentSize) + Metadata.DataSize;
+                }
                 if (Size > 0 || Metadata == null)
                 {
                     return Size;
                 }
-                return Metadata.ContentSize > 0 ? Metadata.ContentSize : Metadata.DataSize;
+                return Metadata.ContentSize;
             }
         }
 
