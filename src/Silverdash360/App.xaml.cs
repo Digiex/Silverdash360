@@ -150,13 +150,15 @@ namespace Silverdash360
             Grid shell = new Grid { Background = (Brush)Current.Resources["PageBackground"] };
             shell.Children.Add(frame);
             Image splash = new Image { Stretch = Stretch.UniformToFill, IsHitTestVisible = false };
-            // The package's own, beside default.xex, which the runtime shows
-            // before: decoded now, as a picture given by its address is read
-            // later, after the frame is up.
+            // The console's splash screen as the dashboard draws it: what
+            // Silverlight draws reaches the TV in video levels, so it's the
+            // picture stretched to look the same (tools/splash_levels.py),
+            // beside default.xex. Decoded now, as a picture given by its
+            // address is read later, after the frame is up.
             try
             {
                 System.Windows.Resources.StreamResourceInfo info = GetResourceStream(
-                    new Uri("SplashScreenImage.jpg", UriKind.Relative));
+                    new Uri("SplashScreenShell.jpg", UriKind.Relative));
                 System.Windows.Media.Imaging.BitmapImage picture = new System.Windows.Media.Imaging.BitmapImage();
                 picture.SetSource(info.Stream);
                 splash.Source = picture;
