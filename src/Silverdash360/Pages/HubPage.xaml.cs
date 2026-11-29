@@ -83,6 +83,9 @@ namespace Silverdash360.Pages
         public HubPage()
         {
             InitializeComponent();
+            // The section is a cached picture while it fades, and drawn as
+            // it is again after.
+            sectionSlide.Completed += delegate { SectionHost.CacheMode = null; };
             wallpaperFade.Completed += OnWallpaperFaded;
             Motion.UsePageTransitions(this);
             clock.Tick += delegate { ShowClock(); };
@@ -764,8 +767,9 @@ namespace Silverdash360.Pages
             }, WallpaperQuietMs);
         }
 
-        // A slide alone by default: fading the whole section redraws all of
-        // it on every frame, which the console feels.
+        // A slide and a fade in: the section is drawn into a cached picture
+        // while it fades, as fading it as it is redraws every tile, blended,
+        // on every frame, which the console feels (games' covers most).
         private void Slide(int direction)
         {
             sectionSlide.Stop();
@@ -782,7 +786,8 @@ namespace Silverdash360.Pages
             sectionSlide.Children.Add(slide);
             if (Motion.SectionFade)
             {
-                DoubleAnimation fade = new DoubleAnimation { From = 0.2, To = 1, Duration = slide.Duration };
+                SectionHost.CacheMode = new BitmapCache();
+                DoubleAnimation fade = new DoubleAnimation { From = 0, To = 1, Duration = TimeSpan.FromMilliseconds(Motion.SectionFadeMs) };
                 Storyboard.SetTarget(fade, SectionHost);
                 Storyboard.SetTargetProperty(fade, new PropertyPath("Opacity"));
                 sectionSlide.Children.Add(fade);

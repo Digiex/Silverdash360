@@ -25,8 +25,12 @@ namespace Silverdash360.Controls
         public static int SectionMs = 160;
         public static double SectionDistance = 40;
 
-        /// <summary>Whether the section fades in as it slides; costly to draw.</summary>
-        public static bool SectionFade = false;
+        /// <summary>
+        /// Whether the section fades in as it slides, and how long: drawn as one
+        /// cached picture while it fades, which keeps it cheap.
+        /// </summary>
+        public static bool SectionFade = true;
+        public static int SectionFadeMs = 160;
 
         /// <summary>
         /// A hub section's wallpaper fading into the next one's: 0 swaps at

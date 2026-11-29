@@ -117,7 +117,7 @@ namespace Silverdash360
             }
             else
             {
-                RootVisual = frame;
+                RootVisual = Shell(frame);
             }
             // The FTP server's user and password are settings, and it can
             // start with the dashboard; so can the debug server.
@@ -135,6 +135,54 @@ namespace Silverdash360
 #if DEBUG_SERVER
             Heartbeat.Start();
 #endif
+        }
+
+        // The frame on the pages' background, with the splash screen over it
+        // until the hub has drawn: between the runtime's splash and the hub's
+        // first frame the frame is empty, and the runtime's background white.
+        private static Grid Shell(XboxApplicationFrame frame)
+        {
+            Grid shell = new Grid { Background = (Brush)Current.Resources["PageBackground"] };
+            shell.Children.Add(frame);
+            Image splash = new Image
+            {
+                Source = new System.Windows.Media.Imaging.BitmapImage(
+                    new Uri("/Silverdash360;component/Assets/SplashScreenImage.jpg", UriKind.Relative)),
+                Stretch = Stretch.UniformToFill,
+                IsHitTestVisible = false,
+            };
+            shell.Children.Add(splash);
+            System.Windows.Navigation.NavigatedEventHandler navigated = null;
+            navigated = delegate
+            {
+                frame.Navigated -= navigated;
+                // Two frames after the hub arrives, so it's drawn under the
+                // splash, then the splash fades.
+                int frames = 0;
+                EventHandler rendering = null;
+                rendering = delegate
+                {
+                    if (++frames < 3)
+                    {
+                        return;
+                    }
+                    System.Windows.Media.CompositionTarget.Rendering -= rendering;
+                    System.Windows.Media.Animation.DoubleAnimation fade = new System.Windows.Media.Animation.DoubleAnimation
+                    {
+                        To = 0,
+                        Duration = TimeSpan.FromMilliseconds(250),
+                    };
+                    System.Windows.Media.Animation.Storyboard.SetTarget(fade, splash);
+                    System.Windows.Media.Animation.Storyboard.SetTargetProperty(fade, new PropertyPath("Opacity"));
+                    System.Windows.Media.Animation.Storyboard story = new System.Windows.Media.Animation.Storyboard();
+                    story.Children.Add(fade);
+                    story.Completed += delegate { shell.Children.Remove(splash); };
+                    story.Begin();
+                };
+                System.Windows.Media.CompositionTarget.Rendering += rendering;
+            };
+            frame.Navigated += navigated;
+            return shell;
         }
 
         // A build tools/deploy.py staged: copies it into the app's folder and
