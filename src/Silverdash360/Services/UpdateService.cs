@@ -43,6 +43,11 @@ namespace Silverdash360.Services
         private const string OldSuffix = ".old";
         private const int BlockSize = 0x10000;
 
+        // Files an older release had that a newer one replaced, with what
+        // replaced them: deleted once the replacement is there. Silverlight360.Https
+        // 0.1.1 is https360.dll, where 0.1.0 was https360.xex.
+        private static readonly string[][] Retired = { new[] { "https360.xex", "https360.dll" } };
+
         // Files in a release's zip that aren't the dashboard's to install.
         private static readonly string[] NotInstalled = { "LICENSE.md", "INSTALL.txt" };
 
@@ -510,7 +515,8 @@ namespace Silverdash360.Services
 
         /// <summary>
         /// Deletes the files an update left (the ones it replaced, and any it
-        /// didn't finish), on a background thread.
+        /// didn't finish), and the ones an older release had that a newer one
+        /// replaced under another name, on a background thread.
         /// </summary>
         public void CleanUp()
         {
@@ -518,6 +524,7 @@ namespace Silverdash360.Services
             {
                 string folder = Folder();
                 CleanUp(folder, 0);
+                DeleteRetired(folder);
                 return 0;
             }, (r, e) =>
             {
@@ -545,6 +552,19 @@ namespace Silverdash360.Services
                 {
                     files.Delete(path, false);
                     Log.Write("Update: deleted {0}", path);
+                }
+            }
+        }
+
+        private void DeleteRetired(string folder)
+        {
+            foreach (string[] retired in Retired)
+            {
+                string old = folder + "/" + retired[0];
+                if (files.Stat(old) != null && files.Stat(folder + "/" + retired[1]) != null)
+                {
+                    files.Delete(old, false);
+                    Log.Write("Update: deleted {0}, which {1} replaced", old, retired[1]);
                 }
             }
         }
