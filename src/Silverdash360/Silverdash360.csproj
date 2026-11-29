@@ -175,7 +175,7 @@
   <ItemGroup>
     <Resource Include="Assets\Digiex.png" />
     <!-- The splash screen the dashboard shows itself, beside default.xex (App.xaml.cs Shell, tools\splash_levels.py). -->
-    <Content Include="Assets\SplashScreenShell.jpg"><Link>SplashScreenShell.jpg</Link></Content>
+    <Content Include="Assets\SplashScreenShell.png"><Link>SplashScreenShell.png</Link></Content>
     <!-- Simplified Chinese's font (Core\Languages.cs, tools\cjk_font.py), with its license beside default.xex. -->
     <Resource Include="Assets\Fonts\NotoSansSC-Silverdash360.ttf" />
     <Content Include="Assets\Fonts\NotoSansSC-OFL.txt"><Link>licenses\NotoSansSC-OFL.txt</Link></Content>

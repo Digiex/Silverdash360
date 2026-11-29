@@ -158,7 +158,7 @@ namespace Silverdash360
             try
             {
                 System.Windows.Resources.StreamResourceInfo info = GetResourceStream(
-                    new Uri("SplashScreenShell.jpg", UriKind.Relative));
+                    new Uri("SplashScreenShell.png", UriKind.Relative));
                 System.Windows.Media.Imaging.BitmapImage picture = new System.Windows.Media.Imaging.BitmapImage();
                 picture.SetSource(info.Stream);
                 splash.Source = picture;
