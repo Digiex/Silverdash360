@@ -1,26 +1,89 @@
 {% extends "base.html" %}
 
+{#- For search engines: the page in every language it's in, and English for
+    everyone else (x-default); the site's description on every page, the
+    theme puts it on the home page only. And, on an English page, the page in
+    the visitor's language: picked in the language selector before, or the
+    first of the browser's languages the site has, once, without asking.
+    Never for a page in another language, nor for search engines' bots. #}
+{%- block extrahead %}
+  {%- if page and not page.is_homepage and config.site_description %}
+  <meta name="description" content="{{ config.site_description }}">
+  {%- endif %}
+  {%- if i18n_config is defined and page %}
+    {#- A language's code as the web has it (BCP 47): the site's Chinese are
+        zh_TW and zh_CN, as its theme takes only letters and _ in a name. #}
+    {%- set web_codes = {'zh_TW': 'zh-Hant', 'zh_CN': 'zh-Hans'} %}
+    {%- set ns = namespace(path=page.url) %}
+    {%- if i18n_page_locale != 'en' and ns.path.startswith(i18n_page_locale ~ '/') %}
+      {%- set ns.path = ns.path[i18n_page_locale|length + 1:] %}
+    {%- endif %}
+    {%- for language in i18n_config.languages if language.build %}
+  <link rel="alternate" hreflang="{{ web_codes.get(language.locale, language.locale) }}" href="{{ config.site_url }}{{ '' if language.default else language.locale ~ '/' }}{{ ns.path }}">
+    {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ config.site_url }}{{ ns.path }}">
+    {%- if i18n_page_locale == 'en' %}
+  <script>
+    (function () {
+      var pages = {
+        {%- for language in i18n_config.languages if language.build and not language.default %}
+        {{ language.locale | tojson }}: {{ (base_url ~ '/' ~ language.locale ~ '/' ~ ns.path) | tojson }}{{ ',' if not loop.last }}
+        {%- endfor %}
+      };
+      var picked = null;
+      try { picked = window.localStorage.getItem('silverdash360-language'); } catch (e) { return; }
+      if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) { return; }
+      // The site's language for a browser's: Chinese by its script or
+      // region, Norwegian for nb, nn and no, else the language part.
+      function site(tag) {
+        var t = tag.toLowerCase(), main = t.split('-')[0];
+        if (main === 'zh') { return /hant|-tw|-hk|-mo/.test(t) ? 'zh_TW' : 'zh_CN'; }
+        if (main === 'no' || main === 'nn') { return 'nb'; }
+        return main;
+      }
+      var target = null;
+      if (picked) {
+        target = pages[picked] || null;
+      } else {
+        var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < wanted.length; i++) {
+          var code = site(wanted[i]);
+          if (code === 'en') { break; }
+          if (pages[code]) { target = pages[code]; break; }
+        }
+      }
+      if (target) { window.location.replace(target + window.location.hash); }
+    })();
+  </script>
+    {%- endif %}
+  {%- endif %}
+{%- endblock %}
+
 {#- The language selector, under the search box: the page in each language
     the site is built in (mkdocs-static-i18n), English where it has none.
-    Without scripts, the links in <noscript> do the same. #}
+    The language picked is remembered, so English pages go to it from then
+    on (extrahead). Without scripts, the links in <noscript> do the same. #}
 {%- block search_button %}
   {{ super() }}
   {%- if i18n_config is defined and page %}
+    {#- A language's code as the web has it (BCP 47): the site's Chinese are
+        zh_TW and zh_CN, as its theme takes only letters and _ in a name. #}
+    {%- set web_codes = {'zh_TW': 'zh-Hant', 'zh_CN': 'zh-Hans'} %}
     {%- set ns = namespace(path=page.url) %}
     {%- if i18n_page_locale != 'en' and ns.path.startswith(i18n_page_locale ~ '/') %}
       {%- set ns.path = ns.path[i18n_page_locale|length + 1:] %}
     {%- endif %}
     <div class="language-switcher">
       <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value;">
+      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
         {%- for language in i18n_config.languages if language.build %}
           {%- set target = (base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path) %}
-          <option value="{{ target }}" lang="{{ language.locale }}"{% if language.locale == i18n_page_locale %} selected{% endif %}>{{ language.name }}</option>
+          <option value="{{ target }}" lang="{{ web_codes.get(language.locale, language.locale) }}" data-locale="{{ language.locale }}"{% if language.locale == i18n_page_locale %} selected{% endif %}>{{ language.name }}</option>
         {%- endfor %}
       </select>
       <noscript>
         {%- for language in i18n_config.languages if language.build and language.locale != i18n_page_locale %}
-          <a href="{{ (base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path) }}" hreflang="{{ language.locale }}">{{ language.name }}</a>
+          <a href="{{ (base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path) }}" hreflang="{{ web_codes.get(language.locale, language.locale) }}">{{ language.name }}</a>
         {%- endfor %}
       </noscript>
     </div>

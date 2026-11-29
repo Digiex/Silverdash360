@@ -72,3 +72,28 @@ def on_post_page(output, page, config):
         for english, translated in _replacements(words):
             output = output.replace(english, translated)
     return output
+
+
+# The sitemap's language codes as the web has them (BCP 47), and English as
+# the page for everyone else (x-default): mkdocs-static-i18n writes the
+# site's own names, and the Chinese are zh_TW and zh_CN there.
+WEB_CODES = {"zh_TW": "zh-Hant", "zh_CN": "zh-Hans"}
+ENGLISH = re.compile(r'(\s*)<xhtml:link rel="alternate" hreflang="en" href="([^"]+)"/>')
+
+
+def on_post_build(config):
+    import gzip
+    path = os.path.join(config["site_dir"], "sitemap.xml")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        sitemap = f.read()
+    for name, code in WEB_CODES.items():
+        sitemap = sitemap.replace('hreflang="%s"' % name, 'hreflang="%s"' % code)
+    if 'hreflang="x-default"' not in sitemap:
+        sitemap = ENGLISH.sub(lambda m: m.group(0) + '%s<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>'
+                              % (m.group(1), m.group(2)), sitemap)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(sitemap)
+    with gzip.open(path + ".gz", "wb") as f:
+        f.write(sitemap.encode("utf-8"))
