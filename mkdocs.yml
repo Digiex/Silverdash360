@@ -36,6 +36,9 @@ markdown_extensions:
   - tables
   - fenced_code
   - admonition
+  # { #id } after a heading: a translated page's headings keep the English
+  # page's ids, so links to them work in every language.
+  - attr_list
 
 hooks:
   - tools/mkdocs_hooks.py
@@ -66,6 +69,16 @@ plugins:
             Home: Inicio
             Installing: Instalación
             Updating: Actualización
+            Using it: "Uso"
+            Getting around: "Cómo moverse"
+            Games and apps: "Juegos y aplicaciones"
+            Media: "Multimedia"
+            Settings: "Configuración"
+            Troubleshooting: "Solución de problemas"
+            Problems and ideas: "Problemas e ideas"
+            Contributing: "Contribuir"
+            Translating: "Traducción"
+            Development: "Desarrollo"
         - locale: pt
           name: português
           build: true
@@ -76,6 +89,16 @@ plugins:
             Home: Início
             Installing: Instalação
             Updating: Atualização
+            Using it: "Uso"
+            Getting around: "Navegação"
+            Games and apps: "Jogos e aplicativos"
+            Media: "Mídia"
+            Settings: "Configurações"
+            Troubleshooting: "Solução de problemas"
+            Problems and ideas: "Problemas e ideias"
+            Contributing: "Como contribuir"
+            Translating: "Tradução"
+            Development: "Desenvolvimento"
         - locale: de
           name: Deutsch
           build: true
@@ -86,6 +109,16 @@ plugins:
             Home: "Startseite"
             Installing: "Installation"
             Updating: "Aktualisieren"
+            Using it: "Benutzung"
+            Getting around: "Bedienung"
+            Games and apps: "Spiele und Apps"
+            Media: "Medien"
+            Settings: "Einstellungen"
+            Troubleshooting: "Fehlerbehebung"
+            Problems and ideas: "Probleme und Ideen"
+            Contributing: "Mitwirken"
+            Translating: "Übersetzen"
+            Development: "Entwicklung"
         - locale: nl
           name: Nederlands
           build: true
@@ -96,6 +129,16 @@ plugins:
             Home: "Home"
             Installing: "Installeren"
             Updating: "Bijwerken"
+            Using it: "Gebruik"
+            Getting around: "Rondkijken"
+            Games and apps: "Games en apps"
+            Media: "Media"
+            Settings: "Instellingen"
+            Troubleshooting: "Problemen oplossen"
+            Problems and ideas: "Problemen en ideeën"
+            Contributing: "Bijdragen"
+            Translating: "Vertalen"
+            Development: "Ontwikkeling"
         - locale: fr
           name: français
           build: true
@@ -106,6 +149,16 @@ plugins:
             Home: "Accueil"
             Installing: "Installation"
             Updating: "Mise à jour"
+            Using it: "Utilisation"
+            Getting around: "Se déplacer"
+            Games and apps: "Jeux et applications"
+            Media: "Médias"
+            Settings: "Paramètres"
+            Troubleshooting: "Dépannage"
+            Problems and ideas: "Problèmes et idées"
+            Contributing: "Contribuer"
+            Translating: "Traduire"
+            Development: "Développement"
         - locale: it
           name: italiano
           build: true
@@ -116,6 +169,16 @@ plugins:
             Home: "Inizio"
             Installing: "Installazione"
             Updating: "Aggiornamento"
+            Using it: "Uso"
+            Getting around: "Muoversi"
+            Games and apps: "Giochi e app"
+            Media: "Multimedia"
+            Settings: "Impostazioni"
+            Troubleshooting: "Risoluzione dei problemi"
+            Problems and ideas: "Problemi e idee"
+            Contributing: "Contribuire"
+            Translating: "Traduzione"
+            Development: "Sviluppo"
         - locale: ja
           name: 日本語
           build: true
@@ -126,6 +189,16 @@ plugins:
             Home: "ホーム"
             Installing: "インストール"
             Updating: "アップデート"
+            Using it: "使い方"
+            Getting around: "操作方法"
+            Games and apps: "ゲームとアプリ"
+            Media: "メディア"
+            Settings: "設定"
+            Troubleshooting: "トラブルシューティング"
+            Problems and ideas: "問題とアイデア"
+            Contributing: "コントリビュート"
+            Translating: "翻訳"
+            Development: "開発"
         - locale: ko
           name: 한국어
           build: true
@@ -134,6 +207,16 @@ plugins:
             Home: "홈"
             Installing: "설치"
             Updating: "업데이트"
+            Using it: "사용하기"
+            Getting around: "둘러보기"
+            Games and apps: "게임과 앱"
+            Media: "미디어"
+            Settings: "설정"
+            Troubleshooting: "문제 해결"
+            Problems and ideas: "문제와 아이디어"
+            Contributing: "기여하기"
+            Translating: "번역하기"
+            Development: "개발"
         - locale: zh_TW
           name: 中文 (繁體)
           build: true
@@ -144,6 +227,16 @@ plugins:
             Home: "首頁"
             Installing: "安裝"
             Updating: "更新"
+            Using it: "使用"
+            Getting around: "基本操作"
+            Games and apps: "遊戲和應用程式"
+            Media: "媒體"
+            Settings: "設定"
+            Troubleshooting: "疑難排解"
+            Problems and ideas: "問題和建議"
+            Contributing: "參與貢獻"
+            Translating: "翻譯"
+            Development: "開發"
         - locale: zh_CN
           name: 中文 (简体)
           build: true
@@ -154,6 +247,16 @@ plugins:
             Home: "主页"
             Installing: "安装"
             Updating: "更新"
+            Using it: "使用"
+            Getting around: "基本操作"
+            Games and apps: "游戏和应用程序"
+            Media: "媒体"
+            Settings: "设置"
+            Troubleshooting: "故障排除"
+            Problems and ideas: "问题和建议"
+            Contributing: "参与贡献"
+            Translating: "翻译"
+            Development: "开发"
         - locale: pl
           name: polski
           build: true
@@ -164,6 +267,16 @@ plugins:
             Home: "Strona główna"
             Installing: "Instalacja"
             Updating: "Aktualizacja"
+            Using it: "Korzystanie"
+            Getting around: "Poruszanie się"
+            Games and apps: "Gry i aplikacje"
+            Media: "Multimedia"
+            Settings: "Ustawienia"
+            Troubleshooting: "Rozwiązywanie problemów"
+            Problems and ideas: "Problemy i pomysły"
+            Contributing: "Współtworzenie"
+            Translating: "Tłumaczenie"
+            Development: "Rozwój"
         - locale: ru
           name: русский
           build: true
@@ -174,6 +287,16 @@ plugins:
             Home: "Главная"
             Installing: "Установка"
             Updating: "Обновление"
+            Using it: "Использование"
+            Getting around: "Управление"
+            Games and apps: "Игры и приложения"
+            Media: "Мультимедиа"
+            Settings: "Настройки"
+            Troubleshooting: "Устранение неполадок"
+            Problems and ideas: "Проблемы и идеи"
+            Contributing: "Участие в разработке"
+            Translating: "Перевод"
+            Development: "Разработка"
         - locale: sv
           name: svenska
           build: true
@@ -182,6 +305,16 @@ plugins:
             Home: "Start"
             Installing: "Installation"
             Updating: "Uppdatering"
+            Using it: "Användning"
+            Getting around: "Hitta runt"
+            Games and apps: "Spel och appar"
+            Media: "Media"
+            Settings: "Inställningar"
+            Troubleshooting: "Felsökning"
+            Problems and ideas: "Problem och idéer"
+            Contributing: "Bidra"
+            Translating: "Översätta"
+            Development: "Utveckling"
         - locale: nb
           name: norsk (bokmål)
           build: true
@@ -190,6 +323,16 @@ plugins:
             Home: "Hjem"
             Installing: "Installering"
             Updating: "Oppdatering"
+            Using it: "Bruk"
+            Getting around: "Finne frem"
+            Games and apps: "Spill og apper"
+            Media: "Medier"
+            Settings: "Innstillinger"
+            Troubleshooting: "Feilsøking"
+            Problems and ideas: "Problemer og ideer"
+            Contributing: "Bidra"
+            Translating: "Oversette"
+            Development: "Utvikling"
         - locale: tr
           name: Türkçe
           build: true
@@ -200,6 +343,16 @@ plugins:
             Home: "Ana sayfa"
             Installing: "Kurulum"
             Updating: "Güncelleştirme"
+            Using it: "Kullanım"
+            Getting around: "Gezinme"
+            Games and apps: "Oyunlar ve uygulamalar"
+            Media: "Medya"
+            Settings: "Ayarlar"
+            Troubleshooting: "Sorun giderme"
+            Problems and ideas: "Sorunlar ve fikirler"
+            Contributing: "Katkıda bulunma"
+            Translating: "Çeviri"
+            Development: "Geliştirme"
         - locale: da
           name: dansk
           build: true
@@ -208,6 +361,16 @@ plugins:
             Home: "Hjem"
             Installing: "Installation"
             Updating: "Opdatering"
+            Using it: "Brug"
+            Getting around: "Find rundt"
+            Games and apps: "Spil og apps"
+            Media: "Medier"
+            Settings: "Indstillinger"
+            Troubleshooting: "Fejlfinding"
+            Problems and ideas: "Problemer og idéer"
+            Contributing: "Bidrag"
+            Translating: "Oversættelse"
+            Development: "Udvikling"
         - locale: fi
           name: suomi
           build: true
@@ -216,6 +379,16 @@ plugins:
             Home: "Etusivu"
             Installing: "Asentaminen"
             Updating: "Päivittäminen"
+            Using it: "Käyttö"
+            Getting around: "Liikkuminen"
+            Games and apps: "Pelit ja sovellukset"
+            Media: "Media"
+            Settings: "Asetukset"
+            Troubleshooting: "Vianmääritys"
+            Problems and ideas: "Ongelmat ja ideat"
+            Contributing: "Osallistuminen"
+            Translating: "Kääntäminen"
+            Development: "Kehitys"
         - locale: el
           name: Ελληνικά
           build: true
@@ -224,6 +397,16 @@ plugins:
             Home: "Αρχική"
             Installing: "Εγκατάσταση"
             Updating: "Ενημέρωση"
+            Using it: "Χρήση"
+            Getting around: "Πλοήγηση"
+            Games and apps: "Παιχνίδια και εφαρμογές"
+            Media: "Πολυμέσα"
+            Settings: "Ρυθμίσεις"
+            Troubleshooting: "Αντιμετώπιση προβλημάτων"
+            Problems and ideas: "Προβλήματα και ιδέες"
+            Contributing: "Συνεισφορά"
+            Translating: "Μετάφραση"
+            Development: "Ανάπτυξη"
         - locale: hu
           name: magyar
           build: true
@@ -232,6 +415,16 @@ plugins:
             Home: "Kezdőlap"
             Installing: "Telepítés"
             Updating: "Frissítés"
+            Using it: "Használat"
+            Getting around: "Eligazodás"
+            Games and apps: "Játékok és alkalmazások"
+            Media: "Média"
+            Settings: "Beállítások"
+            Troubleshooting: "Hibaelhárítás"
+            Problems and ideas: "Hibák és ötletek"
+            Contributing: "Közreműködés"
+            Translating: "Fordítás"
+            Development: "Fejlesztés"
         - locale: sk
           name: slovenčina
           build: true
@@ -240,6 +433,16 @@ plugins:
             Home: "Domov"
             Installing: "Inštalácia"
             Updating: "Aktualizácia"
+            Using it: "Používanie"
+            Getting around: "Ovládanie"
+            Games and apps: "Hry a aplikácie"
+            Media: "Médiá"
+            Settings: "Nastavenia"
+            Troubleshooting: "Riešenie problémov"
+            Problems and ideas: "Problémy a nápady"
+            Contributing: "Prispievanie"
+            Translating: "Preklad"
+            Development: "Vývoj"
         - locale: cs
           name: čeština
           build: true
@@ -248,6 +451,16 @@ plugins:
             Home: "Domů"
             Installing: "Instalace"
             Updating: "Aktualizace"
+            Using it: "Používání"
+            Getting around: "Ovládání"
+            Games and apps: "Hry a aplikace"
+            Media: "Média"
+            Settings: "Nastavení"
+            Troubleshooting: "Řešení problémů"
+            Problems and ideas: "Problémy a nápady"
+            Contributing: "Přispívání"
+            Translating: "Překlady"
+            Development: "Vývoj"
         - locale: uk
           name: українська
           build: true
@@ -258,6 +471,16 @@ plugins:
             Home: "Головна"
             Installing: "Установлення"
             Updating: "Оновлення"
+            Using it: "Користування"
+            Getting around: "Керування"
+            Games and apps: "Ігри та застосунки"
+            Media: "Медіа"
+            Settings: "Налаштування"
+            Troubleshooting: "Усунення несправностей"
+            Problems and ideas: "Проблеми та ідеї"
+            Contributing: "Участь у розробці"
+            Translating: "Переклад"
+            Development: "Розробка"
   # Click a screenshot to see it large, and step through a page's with the arrows.
   - glightbox:
       touchNavigation: true
