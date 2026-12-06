@@ -35,12 +35,15 @@
     <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" LinkBase="Shared\Controls" />
     <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs" LinkBase="Shared\Modules" />
     <Compile Include="$(Silverdash360Src)Debugging\*.cs" Exclude="$(Silverdash360Src)Debugging\MediaCommands.cs;$(Silverdash360Src)Debugging\LayoutCommands.cs" LinkBase="Shared\Debugging" />
-    <Compile Include="$(Silverdash360Src)Pages\HubPage.cs;$(Silverdash360Src)Pages\TitlePage.cs;$(Silverdash360Src)Pages\ThemeDraft.cs" LinkBase="Shared\Pages" />
+    <!-- The pages on Avalonia, each a .cs of its own; the .xaml.cs files are the Silverlight build's. -->
+    <Compile Include="$(Silverdash360Src)Pages\*.cs" Exclude="$(Silverdash360Src)Pages\*.xaml.cs" LinkBase="Shared\Pages" />
     <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\NativeBuffer.cs" Link="Shared\Common\NativeBuffer.cs" />
     <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\DebugLog.cs" Link="Shared\Common\DebugLog.cs" />
     <!-- Silverlight360.Https's client (https360.dll's wrapper), from its source beside this repo. -->
     <Compile Include="$(Https360Dir)csharp\HttpsClient.cs" Link="Shared\Https360\HttpsClient.cs" />
     <None Include="$(Https360Dir)https360.dll" Link="https360.dll" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The pictures the pages show (PageChrome.Asset), beside default.xex in Assets\. -->
+    <None Include="$(Silverdash360Src)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- English, built in as Strings.cs reads it; translations go beside default.xex as Strings.<language>.resources. -->
