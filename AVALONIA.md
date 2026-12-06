@@ -158,7 +158,7 @@ background load"):
      ADK has no audio or video playback (Silverlight had `MediaElement` and `MediaTransport`). Pictures do show
      (`PicturePage`, fetched by HTTP and decoded off the UI thread). The debug server leaves out `MediaCommands` and
      `LayoutCommands`; `ui.press` raises the button's routed event on the focused control.
-   - Seen in xenia (2026-12-07): every page opens and goes back; the media section lists its sources; the theme
+   - Seen in xenia (2026-12-06): every page opens and goes back; the media section lists its sources; the theme
      editor's swatches preview and B puts the colour back; the files page walks the drives. System settings can't
      read the console's settings in xenia (`XConfig.DisplayDiscovery`, XAM ordinal 638, isn't there).
    - The app (`Silverdash360.Avalonia/Program.cs`) makes the services as `App.StartDashboard` did, and the pages in the
