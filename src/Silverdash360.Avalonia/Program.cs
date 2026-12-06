@@ -1,5 +1,6 @@
 // Silverdash360 on Avalonia: the dashboard's services made as App.xaml.cs's StartDashboard makes them, and the pages in
-// the kit's AppFrame, the hub first. With --native-check, NativeCheck.cs instead.
+// the kit's AppFrame, the hub first. With --native-check, or a file named native-check beside default.xex (as a devkit
+// run can't pass arguments), NativeCheck.cs instead.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ public class App : Application
 public static class Program
 {
     public static int Main(string[] args) =>
-        XboxApp.Run<App>(args.Contains("--native-check") ? NativeCheck.View : Dashboard.Start);
+        XboxApp.Run<App>(args.Contains("--native-check") || System.IO.File.Exists("native-check") ? NativeCheck.View : Dashboard.Start);
 }
 
 /// <summary>The dashboard's services and pages.</summary>
