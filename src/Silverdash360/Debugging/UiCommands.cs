@@ -1,6 +1,6 @@
 // Driving the dashboard and timing what it shows, on Avalonia: the commands and the replies of the Silverlight build's
-// UiCommands, so the same tests (tests/, tools/) measure both. A controller's button events aren't made from code, so
-// ui.press does what the focused grid, the hub or the frame does for the button.
+// UiCommands, so the same tests (tests/, tools/) measure both. ui.press raises the button's routed event on the focused
+// control, as the controller does, so the grid, the page and the frame each see it.
 //
 // Frames: Avalonia draws only when something changed, where Silverlight's Rendering came every frame. The frame times
 // here are the gaps between frames presented (XboxApp.Presented), sampled once a frame of the app's loop; "ticks" is
@@ -16,6 +16,7 @@ using Adk360.Platform;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Silverdash360.Model;
 using Silverdash360.Modules;
@@ -337,33 +338,15 @@ namespace Silverdash360.Debugging
             return result;
         }
 
-        // The focused grid first, then the hub, then the frame's B for back,
-        // as the button's event would go.
+        // The button's event, raised on the focused control as the controller's is: it goes up through the grid, the
+        // page and the frame, each doing what it does for the button.
         private bool PressOnce(GamePadButton button)
         {
             UiIdle.Input();
-            TileGrid grid = FocusedGrid();
-            if (grid != null && grid.Press(button))
-            {
-                return true;
-            }
-            HubPage hub = Frame.Page as HubPage;
-            if (hub != null && hub.Hub.Press(button))
-            {
-                return true;
-            }
-            TitlePage title = Frame.Page as TitlePage;
-            if (title != null && (button == GamePadButton.LeftShoulder || button == GamePadButton.RightShoulder))
-            {
-                title.SwitchTab(button == GamePadButton.RightShoulder ? 1 : -1);
-                return true;
-            }
-            if (button == GamePadButton.B && Frame.CanGoBack)
-            {
-                Frame.GoBack();
-                return true;
-            }
-            return false;
+            Interactive target = Focused() as Interactive ?? Frame;
+            GamePadButtonEventArgs args = new GamePadButtonEventArgs(GamePad.ButtonDownEvent, button, false);
+            target.RaiseEvent(args);
+            return args.Handled;
         }
 
         private object Fps(DebugRequest request)
