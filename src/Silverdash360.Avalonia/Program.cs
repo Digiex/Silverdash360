@@ -60,6 +60,7 @@ public static class Dashboard
 
         Frame = new AppFrame();
         Frame.Register(HubPage.Address, () => new HubPage(Context, Modules));
+        Frame.Register(TitlePage.Address, () => new TitlePage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;

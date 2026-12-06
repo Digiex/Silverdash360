@@ -1,19 +1,19 @@
 using System;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Shapes;
-using System.Windows.Threading;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
+using Avalonia.Media;
+using Avalonia.Threading;
 
 namespace Silverdash360.Controls
 {
     /// <summary>
     /// Wrapped text in at most <see cref="MaxTextHeight"/>, with a thin
     /// scrollbar at its right when it's taller, scrolled with
-    /// <see cref="Scroll"/> (the right stick, on the title page). The
-    /// runtime's ScrollViewer takes focus and draws the PC's scrollbar. It
-    /// lays its text out itself, in the layout pass: the text at its whole
-    /// height, moved up by how far it's scrolled, and clipped to its box.
+    /// <see cref="Scroll"/> (the right stick, on the title page). A
+    /// ScrollViewer would take focus and draw the PC's scrollbar. It lays its
+    /// text out itself, in the layout pass: the text at its whole height,
+    /// moved up by how far it's scrolled, and clipped to its box.
     /// </summary>
     public sealed class ScrollingText : Panel
     {
@@ -24,7 +24,7 @@ namespace Silverdash360.Controls
         private const double DeadZone = 0.25;
         private const double MinThumb = 16;
 
-        private readonly TextBlock text = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 18, Foreground = Theme.Text };
+        private readonly TextBlock text = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 18, Foreground = Silverdash360.Controls.Theme.Text };
         private readonly Rectangle track = new Rectangle { RadiusX = 2, RadiusY = 2 };
         private readonly Rectangle thumb = new Rectangle { RadiusX = 2, RadiusY = 2 };
         private readonly DispatcherTimer timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
@@ -37,8 +37,8 @@ namespace Silverdash360.Controls
         public ScrollingText()
         {
             MaxTextHeight = 96;
-            track.Fill = Theme.PanelHighlight;
-            thumb.Fill = Theme.SubText;
+            track.Fill = Silverdash360.Controls.Theme.PanelHighlight;
+            thumb.Fill = Silverdash360.Controls.Theme.SubText;
             Children.Add(text);
             Children.Add(track);
             Children.Add(thumb);
@@ -128,7 +128,7 @@ namespace Silverdash360.Controls
                 textHeight = text.DesiredSize.Height;
             }
             boxHeight = Math.Min(textHeight, MaxTextHeight);
-            track.Visibility = thumb.Visibility = CanScroll ? Visibility.Visible : Visibility.Collapsed;
+            track.IsVisible = thumb.IsVisible = CanScroll;
             track.Measure(new Size(BarWidth, boxHeight));
             thumb.Measure(new Size(BarWidth, boxHeight));
             offset = Clamp(offset);
@@ -154,7 +154,7 @@ namespace Silverdash360.Controls
                 track.Arrange(new Rect(0, 0, 0, 0));
                 thumb.Arrange(new Rect(0, 0, 0, 0));
             }
-            Clip = new RectangleGeometry { Rect = new Rect(0, 0, size.Width, boxHeight) };
+            Clip = new RectangleGeometry(new Rect(0, 0, size.Width, boxHeight));
             return new Size(size.Width, boxHeight);
         }
     }

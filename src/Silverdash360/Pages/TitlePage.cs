@@ -1,0 +1,598 @@
+// A title's page on Avalonia, from TitlePage.xaml and TitlePage.xaml.cs: its art, description, what's stored for it and
+// its achievements, with actions on the left. Opened with ?key=, the title's key.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Adk360.Controls;
+using Adk360.Input;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Silverdash360.Controls;
+using Silverdash360.Core;
+using Silverdash360.Model;
+using Silverdash360.Modules;
+using Silverdash360.Services;
+
+namespace Silverdash360.Pages
+{
+    public sealed class TitlePage : AppPage
+    {
+        public const string Address = "/Pages/TitlePage.xaml";
+
+        private static int lastTab;
+
+        // The Marketplace's backdrops are made to sit behind text; the title's
+        // own art, standing in for one, is kept fainter.
+        private const double MarketplaceBackdropOpacity = 0.3;
+        // A box front's width in the 300-pixel frame, at its 219 by 300.
+        private const double BoxFrontWidth = 219;
+
+        private readonly DashboardContext context;
+        private readonly Image backdrop = new Image { Stretch = Stretch.UniformToFill, Opacity = 0.12 };
+        private readonly Grid artFrame = new Grid { Width = 300, Height = 300 };
+        private readonly TextBlock artInitials = new TextBlock
+        {
+            FontSize = 96, Foreground = Brushes.White,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+        };
+        private readonly Image art = new Image { Stretch = Stretch.Uniform };
+        private readonly TileGrid actions = new TileGrid { Height = 300, Margin = new Thickness(0, 18, 0, 0) };
+        private readonly TextBlock nameText = new TextBlock { FontSize = 40, Foreground = Brushes.White, TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock infoText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock statsText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.Accent, Margin = new Thickness(0, 8, 0, 0) };
+        private readonly ScrollingText descriptionText = new ScrollingText { Margin = new Thickness(0, 12, 0, 0) };
+        private readonly StackPanel tabsPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 18, 0, 10) };
+        private readonly TileGrid details = new TileGrid();
+        private readonly TextBlock statusText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, VerticalAlignment = VerticalAlignment.Center };
+
+        private TitleEntry title;
+        private readonly List<TextBlock> tabHeaders = new List<TextBlock>();
+        private readonly List<Tab> tabs = new List<Tab>();
+        private int tab;
+
+        private sealed class Tab
+        {
+            // What the code knows it by: the header is translated.
+            public string Id;
+            public string Header;
+            public Func<List<object>> Items;
+            public Func<object, RowData> Row;
+            public string Empty;
+        }
+
+        private sealed class ActionEntry
+        {
+            public string Text;
+            public Action Run;
+        }
+
+        public TitlePage(DashboardContext context)
+        {
+            this.context = context;
+            Content = Layout();
+            // The right stick scrolls the description, whichever list has focus.
+            AddHandler(GamePad.ThumbStickMovedEvent, (object sender, GamePadThumbStickMovedEventArgs e) =>
+            {
+                if (e.Side == GamePadSide.Right)
+                {
+                    descriptionText.Scroll(e.YPosition);
+                    e.Handled = descriptionText.CanScroll;
+                }
+            });
+            actions.Direction = ScrollDirection.Vertical;
+            actions.Lines = 1;
+            actions.TileWidth = 300;
+            actions.TileHeight = 56;
+            actions.Spacing = 8;
+            actions.TileTemplate = new RowTemplate(o => new RowData { Title = ((ActionEntry)o).Text }) { IconSize = 0 };
+            actions.ItemInvoked += delegate(object sender, ItemEventArgs e) { ((ActionEntry)e.Item).Run(); };
+            actions.EdgeReached += delegate(object sender, EdgeEventArgs e)
+            {
+                if (e.Edge == Edge.Right && details.Items != null && details.Items.Count > 0)
+                {
+                    FocusHelper.Focus(details);
+                    e.Handled = true;
+                }
+            };
+
+            details.Direction = ScrollDirection.Vertical;
+            details.Lines = 1;
+            details.TileWidth = 0;
+            details.TileHeight = 72;
+            details.Spacing = 8;
+            details.EdgeReached += delegate(object sender, EdgeEventArgs e)
+            {
+                if (e.Edge == Edge.Left)
+                {
+                    FocusHelper.Focus(actions);
+                    e.Handled = true;
+                }
+            };
+            AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) =>
+            {
+                if (e.Button == GamePadButton.LeftShoulder || e.Button == GamePadButton.RightShoulder)
+                {
+                    SwitchTab(e.Button == GamePadButton.RightShoulder ? 1 : -1);
+                    e.Handled = true;
+                }
+            });
+            AttachedToVisualTree += (_, _) => context.Status += OnStatus;
+            DetachedFromVisualTree += (_, _) => context.Status -= OnStatus;
+        }
+
+        // TitlePage.xaml's layout.
+        private Control Layout()
+        {
+            Grid columns = new Grid
+            {
+                Margin = new Thickness(64, 40, 64, 28),
+                ColumnDefinitions = new ColumnDefinitions("300,*"),
+                RowDefinitions = new RowDefinitions("*,Auto"),
+            };
+            artFrame.Children.Add(artInitials);
+            artFrame.Children.Add(art);
+            StackPanel left = new StackPanel { Children = { artFrame, actions } };
+            columns.Children.Add(left);
+
+            Grid right = new Grid { Margin = new Thickness(40, 0, 0, 0), RowDefinitions = new RowDefinitions("Auto,Auto,*") };
+            right.Children.Add(new StackPanel { Children = { nameText, infoText, statsText, descriptionText } });
+            Grid.SetRow(tabsPanel, 1);
+            right.Children.Add(tabsPanel);
+            Grid.SetRow(details, 2);
+            right.Children.Add(details);
+            Grid.SetColumn(right, 1);
+            columns.Children.Add(right);
+
+            ButtonLegend legend = new ButtonLegend
+            {
+                Text = Strings.Get("Title.Legend"),
+                VerticalAlignment = VerticalAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Right,
+            };
+            Grid footer = new Grid { Height = 34, Children = { statusText, legend } };
+            Grid.SetRow(footer, 1);
+            Grid.SetColumnSpan(footer, 2);
+            columns.Children.Add(footer);
+
+            return new Panel { Background = Silverdash360.Controls.Theme.PageBackground, Children = { backdrop, columns } };
+        }
+
+        // Who made it, where it's from and its description, with what the
+        // Marketplace adds when it has the title.
+        private void ShowInfo(TitleDetails titleDetails)
+        {
+            ContentItem launch = title.LaunchItem;
+            List<string> info = new List<string>();
+            // The user's details come before the package's, the package's
+            // before the store's.
+            string publisher = titleDetails != null && titleDetails.IsCustom && titleDetails.Publisher.Length > 0 ? titleDetails.Publisher
+                : title.Publisher.Length > 0 ? title.Publisher : titleDetails != null ? titleDetails.Publisher : "";
+            if (publisher.Length > 0) info.Add(publisher);
+            if (titleDetails != null && titleDetails.Developer.Length > 0 && titleDetails.Developer != publisher) info.Add(titleDetails.Developer);
+            if (titleDetails != null && titleDetails.Genre.Length > 0) info.Add(titleDetails.Genre);
+            if (titleDetails != null && titleDetails.ReleaseDate.Length >= 4) info.Add(titleDetails.ReleaseDate.Substring(0, 4));
+            info.Add(title.Source);
+            if (launch != null && launch.Metadata != null) info.Add(Strings.Format("Title.Info.Version", launch.Metadata.VersionText));
+            info.Add(Strings.Format("Title.Info.TitleId", title.TitleIdText));
+            infoText.Text = string.Join("  ·  ", info.ToArray());
+            // The Marketplace's description is the store's, usually the
+            // fuller one.
+            descriptionText.Text = titleDetails != null && titleDetails.Description.Length > 0 &&
+                                   (titleDetails.IsCustom || titleDetails.Description.Length > title.Description.Length)
+                ? titleDetails.Description : title.Description;
+        }
+
+        private void OnStatus(object sender, StatusEventArgs e)
+        {
+            statusText.Text = e.Text;
+        }
+
+        protected override void OnNavigatedTo(NavigationArgs e)
+        {
+            // The frame unescapes the query already.
+            string key;
+            if (!e.Query.TryGetValue("key", out key))
+            {
+                nameText.Text = Strings.Get("Title.NotFound");
+                return;
+            }
+            waitingFor = key;
+            Open();
+        }
+
+        protected override void OnNavigatedFrom()
+        {
+            context.Library.Changed -= OnLibraryChanged;
+        }
+
+        // The key of a title the library hasn't listed yet.
+        private string waitingFor;
+
+        // A tile pressed while a start shows the saved library a section at a
+        // time can be one the library hasn't got to: it opens when it does.
+        private void Open()
+        {
+            context.Library.Changed -= OnLibraryChanged;
+            title = context.Library.Find(waitingFor);
+            if (title == null)
+            {
+                if (context.Library.IsComplete)
+                {
+                    nameText.Text = Strings.Get("Title.NotFound");
+                }
+                else
+                {
+                    context.Library.Changed += OnLibraryChanged;
+                    nameText.Text = Strings.Get("Title.Loading");
+                }
+                return;
+            }
+            waitingFor = null;
+            ShowTitle();
+            FocusHelper.Focus(actions);
+            // Its saves and add-ons as they are now: a start doesn't list them.
+            string titleKey = title.Key;
+            context.Library.RefreshTitle(title, delegate
+            {
+                TitleEntry updated = context.Library.Find(titleKey);
+                if (updated != null && updated != title)
+                {
+                    title = updated;
+                    contentItems = null;
+                    if (tabs.Count > tab && tabs[tab].Id == "content")
+                    {
+                        ShowTab(tab);
+                    }
+                    else
+                    {
+                        SortContent();
+                    }
+                }
+            });
+        }
+
+        private void OnLibraryChanged(object sender, EventArgs e)
+        {
+            // Library.Changed can come from its reading thread.
+            Core.Background.OnUi(() =>
+            {
+                if (waitingFor != null)
+                {
+                    Open();
+                }
+            });
+        }
+
+        private void ShowTitle()
+        {
+            nameText.Text = title.Name;
+            artFrame.Background = null;
+            artInitials.Text = "";
+            // The kind's cover, a box front's shape in the square frame,
+            // with the title's icon; the box front goes over it.
+            Covers.Cover cover = Covers.For(title, 1.3);
+            cover.Root.Width = BoxFrontWidth;
+            artFrame.Children.Insert(0, cover.Root);
+            bool hasBackdrop = false;
+            context.Images.TitleArt(title, context.UserIndex, source =>
+            {
+                cover.SetIcon(source);
+                if (!hasBackdrop && backdrop.Source == null)
+                {
+                    backdrop.Source = source;
+                }
+            });
+            context.Images.BoxArt(title, source =>
+            {
+                art.Source = source;
+                cover.Root.IsVisible = false;
+                if (!hasBackdrop)
+                {
+                    backdrop.Source = source;
+                }
+            });
+            context.Images.Backdrop(title, source =>
+            {
+                hasBackdrop = true;
+                backdrop.Source = source;
+                backdrop.Opacity = MarketplaceBackdropOpacity;
+            });
+            ShowInfo(null);
+            TitleEntry shown = title;
+            // The details the user gave it come first.
+            Core.Background.Run(() => context.CustomArt.Details(shown) ?? MarketplaceArt.ReadDetails(shown.ArtTitleId),
+                                delegate(TitleDetails titleDetails, Exception error)
+            {
+                if (titleDetails != null && title == shown)
+                {
+                    ShowInfo(titleDetails);
+                }
+            });
+
+            List<string> stats = new List<string>();
+            if (title.Played != null)
+            {
+                if (HasAchievements)
+                {
+                    stats.Add(Strings.Format("Title.Gamerscore", title.Played.GamerscoreEarned, title.Played.GamerscoreTotal));
+                    stats.Add(Strings.Count("Title.Achievements", title.Played.AchievementsTotal, title.Played.AchievementsUnlocked));
+                }
+                if (title.LastPlayed.HasValue) stats.Add(Strings.Format("Title.LastPlayed", Strings.Date(title.LastPlayed.Value)));
+            }
+            if (title.TotalSize > 0) stats.Add(Strings.Format("Title.SizeOnConsole", SystemService.FormatSize(title.TotalSize)));
+            statsText.Text = string.Join("  ·  ", stats.ToArray());
+
+            List<ActionEntry> entries = new List<ActionEntry>();
+            // The title's disc in the drive, whether it's installed or not.
+            TitleEntry inDrive = context.Discs.AsTitle(context.Library);
+            if (inDrive != null && inDrive.TitleId != 0 && inDrive.TitleId == title.TitleId)
+            {
+                entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.PlayFromDisc"), Run = () => context.OpenDisc(inDrive) });
+            }
+            if (title.IsInstalled)
+            {
+                entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.Play"), Run = () => context.Launch(title) });
+                foreach (ContentItem disc in title.OtherDiscs)
+                {
+                    ContentItem start = disc;
+                    entries.Add(new ActionEntry
+                    {
+                        Text = Strings.Format("Title.Action.PlayDisc", disc.Metadata.DiscNumber),
+                        Run = () => context.ShowStatus(context.System.Launch(start) ?? ""),
+                    });
+                }
+                foreach (ContentItem version in title.OlderVersions)
+                {
+                    ContentItem start = version;
+                    entries.Add(new ActionEntry
+                    {
+                        Text = Strings.Format("Title.Action.PlayVersion", version.Metadata.VersionText),
+                        Run = () => context.ShowStatus(context.System.Launch(start) ?? ""),
+                    });
+                }
+            }
+            if (HasAchievements && context.Library.Gamer != null)
+            {
+                entries.Add(new ActionEntry
+                {
+                    Text = Strings.Get("Title.Action.Achievements"),
+                    Run = () => { ShowTab(IndexOfTab("achievements")); FocusHelper.Focus(details); },
+                });
+            }
+            entries.Add(new ActionEntry
+            {
+                Text = Strings.Get("Title.Action.StoredContent"),
+                Run = () => { ShowTab(IndexOfTab("content")); FocusHelper.Focus(details); },
+            });
+            entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.Rename"), Run = Rename });
+            renamed = TitleNames.Of(title.Key) != null;
+            if (renamed)
+            {
+                entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.UseOwnName"), Run = () => SetName(null) });
+            }
+            actions.Items = entries.Cast<object>().ToList();
+
+            BuildTabs();
+        }
+
+        // Whether the user renamed the title, read when it's shown.
+        private bool renamed;
+
+        private void Rename()
+        {
+            BasicSettings.Ask(context, Strings.Get("Title.Rename.Title"), Strings.Get("Title.Rename.Description"), title.Name, SetName);
+        }
+
+        // Keeps the name, or with null takes it away, and reads the library
+        // again: the shelves and search sort by name.
+        private void SetName(string name)
+        {
+            TitleEntry renaming = title;
+            string key = renaming.Key;
+            Core.Background.Run(() => { TitleNames.Set(key, name); return true; }, delegate(bool done, Exception error)
+            {
+                if (error != null)
+                {
+                    context.ShowStatus(Strings.Format("Title.RenameFailed", error.Message));
+                    return;
+                }
+                if (name != null)
+                {
+                    renaming.Name = name;
+                }
+                context.Library.Refresh();
+                if (title == renaming)
+                {
+                    ShowTitle();
+                    // The library read again has it as it's named now.
+                    waitingFor = key;
+                    context.Library.Changed += OnLibraryChanged;
+                }
+            });
+        }
+
+        // Played, with achievements to show: original Xbox games and apps
+        // have none.
+        private bool HasAchievements
+        {
+            get { return title.Played != null && title.Played.AchievementsTotal > 0; }
+        }
+
+        private void BuildTabs()
+        {
+            tabs.Clear();
+            tabHeaders.Clear();
+            tabsPanel.Children.Clear();
+            if (HasAchievements && context.Library.Gamer != null)
+            {
+                List<Achievement> achievements = null;
+                tabs.Add(new Tab
+                {
+                    Id = "achievements",
+                    Header = Strings.Get("Title.Tab.Achievements"),
+                    Empty = Strings.Get("Title.Tab.Achievements.Reading"),
+                    Items = () => achievements != null ? achievements.Cast<object>().ToList() : LoadAchievements(a => achievements = a),
+                    Row = o => AchievementRow((Achievement)o),
+                });
+            }
+            tabs.Add(new Tab
+            {
+                Id = "content",
+                Header = Strings.Get("Title.Tab.Content"),
+                Empty = Strings.Get("Title.Tab.Content.Empty"),
+                Items = () => contentItems ?? SortContent(),
+                Row = o => o is ExecutableItem ? ExecutableRow((ExecutableItem)o) : ContentRow((ContentItem)o),
+            });
+            SortContent();
+            foreach (Tab t in tabs)
+            {
+                TextBlock header = Silverdash360.Controls.Theme.TextBlock(t.Header, 24, Silverdash360.Controls.Theme.SubText);
+                header.Margin = new Thickness(0, 0, 28, 0);
+                tabHeaders.Add(header);
+                tabsPanel.Children.Add(header);
+            }
+            ShowTab(Math.Min(lastTab, tabs.Count - 1));
+        }
+
+        private int IndexOfTab(string id)
+        {
+            return tabs.FindIndex(t => t.Id == id);
+        }
+
+        // The content tab's rows, sorted once: a game can have hundreds of
+        // add-ons, and sorting them on every visit to the tab held up the
+        // page for seconds on a console.
+        private List<object> contentItems;
+        private bool sortingContent;
+
+        // Sorts the title's packages in the background, by type and then
+        // name (ordinal: the culture's comparison is much slower), and shows
+        // them when the content tab is open; empty meanwhile.
+        private List<object> SortContent()
+        {
+            if (!sortingContent && contentItems == null)
+            {
+                sortingContent = true;
+                TitleEntry sorting = title;
+                Core.Background.Run(() =>
+                {
+                    List<object> rows = new List<object>();
+                    rows.AddRange(sorting.Executables.Cast<object>());
+                    rows.AddRange(sorting.Content.OrderBy(c => c.Type)
+                                         .ThenBy(c => c.DisplayName, StringComparer.OrdinalIgnoreCase)
+                                         .Cast<object>());
+                    return rows;
+                }, delegate(List<object> rows, Exception error)
+                {
+                    sortingContent = false;
+                    if (sorting != title)
+                    {
+                        // The title changed meanwhile: its own sort follows.
+                        SortContent();
+                        return;
+                    }
+                    contentItems = rows ?? new List<object>();
+                    if (tabs.Count > tab && tabs[tab].Id == "content")
+                    {
+                        details.EmptyText = tabs[tab].Empty;
+                        ShowTab(tab);
+                    }
+                });
+            }
+            if (tabs.Count > tab && tabs[tab].Id == "content")
+            {
+                details.EmptyText = Strings.Get("Title.Tab.Content.Reading");
+            }
+            return new List<object>();
+        }
+
+        /// <summary>The next tab (1) or the one before (-1), as RB and LB show them.</summary>
+        public void SwitchTab(int direction)
+        {
+            if (tabs.Count > 0)
+            {
+                ShowTab((tab + (direction > 0 ? 1 : tabs.Count - 1)) % tabs.Count);
+            }
+        }
+
+        private void ShowTab(int index)
+        {
+            if (index < 0)
+            {
+                return;
+            }
+            int started = Environment.TickCount;
+            tab = lastTab = index;
+            for (int i = 0; i < tabHeaders.Count; i++)
+            {
+                tabHeaders[i].Foreground = i == index ? Silverdash360.Controls.Theme.Text : Silverdash360.Controls.Theme.SubText;
+                tabHeaders[i].FontWeight = i == index ? FontWeight.Bold : FontWeight.Normal;
+            }
+            Tab t = tabs[index];
+            details.EmptyText = t.Empty;
+            details.TileTemplate = new RowTemplate(t.Row);
+            details.Items = t.Items();
+            Log.Write("Title page: the {0} tab in {1} ms", t.Id, Environment.TickCount - started);
+        }
+
+        // Reads them in the background and shows them when the tab is still open.
+        private List<object> LoadAchievements(Action<List<Achievement>> keep)
+        {
+            Gamer gamer = context.Library.Gamer;
+            uint titleId = title.TitleId;
+            Core.Background.Run(() => context.Profiles.Achievements(gamer, titleId), delegate(List<Achievement> result, Exception error)
+            {
+                keep(result ?? new List<Achievement>());
+                if (tabs[tab].Id == "achievements")
+                {
+                    details.EmptyText = Strings.Get("Title.Tab.Achievements.None");
+                    ShowTab(tab);
+                }
+            });
+            return new List<object>();
+        }
+
+        private RowData AchievementRow(Achievement a)
+        {
+            bool unlocked = a.IsUnlocked;
+            string text = unlocked ? a.Description : (a.IsSecret ? Strings.Get("Title.Achievement.SecretHint") : a.Unachieved.Length > 0 ? a.Unachieved : a.Description);
+            uint titleId = title.TitleId;
+            return new RowData
+            {
+                Title = unlocked || !a.IsSecret ? a.Label : Strings.Get("Title.Achievement.Secret"),
+                Subtitle = unlocked && a.Unlocked.HasValue ? Strings.Format("Title.Achievement.Unlocked", text, Strings.Date(a.Unlocked.Value)) : text,
+                Detail = Strings.Format("Title.Achievement.Gamerscore", a.Gamerscore),
+                ArtSeed = a.Id + titleId,
+                Art = unlocked ? (Action<Action<IImage>>)(done => context.Images.AchievementArt(titleId, a, context.UserIndex, image => done(image))) : null,
+                Locked = !unlocked,
+                Dimmed = !unlocked,
+            };
+        }
+
+        private RowData ExecutableRow(ExecutableItem item)
+        {
+            return new RowData
+            {
+                Title = item.Name,
+                Subtitle = Strings.Format("Title.Row.Executable", item.Path.TrimStart('/').Replace('/', '\\')),
+                Detail = SystemService.FormatSize(item.Size),
+                ArtSeed = item.TitleId ^ (uint)item.Path.Length,
+            };
+        }
+
+        private RowData ContentRow(ContentItem item)
+        {
+            string name = item.DisplayName.Length > 0 ? item.DisplayName : item.FileName;
+            return new RowData
+            {
+                Title = name,
+                Subtitle = item.TypeName + (item.IsPartial ? "  ·  " + Strings.Get("Title.Row.PartlyDownloaded") : "") + (item.IsCorrupt ? "  ·  " + Strings.Get("Title.Row.Damaged") : ""),
+                Detail = SystemService.FormatSize(item.BestSize),
+                ArtSeed = item.Type ^ title.TitleId,
+                Art = done => context.Images.ContentArt(item, image => done(image)),
+            };
+        }
+    }
+}

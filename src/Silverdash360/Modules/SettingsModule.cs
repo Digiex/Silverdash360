@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
+using Adk360.Controls;
+using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
+#if !AVALONIA
 using Silverdash360.Debugging;
+#endif
 using Silverdash360.Model;
 using Silverdash360.Native;
 using Silverdash360.Services;
@@ -38,7 +41,7 @@ namespace Silverdash360.Modules
             public Action Run;
         }
 
-        protected override FrameworkElement CreateView()
+        protected override Control CreateView()
         {
             list = new TileGrid
             {
@@ -54,6 +57,7 @@ namespace Silverdash360.Modules
                 }) { IconSize = 0 },
             };
             ForwardEdges(list, Edge.Left, Edge.Right);
+            Grid = list;
             list.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {
                 Entry entry = (Entry)e.Item;
@@ -120,7 +124,9 @@ namespace Silverdash360.Modules
                 new Entry { Title = "Digiex", Detail = "digiex.net" },
                 new Entry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Silverlight360" },
                 new Entry { Title = Strings.Get("Settings.ReturnToDashboard"), Detail = Strings.Get("Settings.ReturnToDashboard.Detail"), Run = system.ExitToDashboard },
+#if !AVALONIA
                 new Entry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(), Run = ToggleDebugServer },
+#endif
             };
             // XboxNGen's license asks apps with its native images to name it,
             // so it's here when the dashboard runs compiled.
@@ -164,6 +170,13 @@ namespace Silverdash360.Modules
                                   BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
         }
 
+#if AVALONIA
+        // On Avalonia it runs on .NET, AOT-compiled or not; XboxNGen's images are Silverlight's.
+        private static bool NativeImage()
+        {
+            return false;
+        }
+#else
         private static bool? nativeImage;
 
         // Whether the runtime loaded tools/Build.ps1's native image of the dashboard.
@@ -183,6 +196,7 @@ namespace Silverdash360.Modules
             }
             return nativeImage.Value;
         }
+#endif
 
         // The folders scanned, as "Hdd1 Games\360, Hdd1 Games\OG".
         private static string ScanFoldersDetail()
@@ -202,6 +216,7 @@ namespace Silverdash360.Modules
                                   ftp.ListeningPort, ftp.UserName, ftp.Password);
         }
 
+#if !AVALONIA
         // It takes no password, so the detail says what turning it on means;
         // turning it on says it again in the footer.
         private string DebugDetail()
@@ -224,6 +239,7 @@ namespace Silverdash360.Modules
             }
             Refresh();
         }
+#endif
 
         private void ToggleFtp()
         {

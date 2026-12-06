@@ -32,9 +32,9 @@
     <Compile Include="$(Silverdash360Src)Core\*.cs" LinkBase="Shared\Core" />
     <Compile Include="$(Silverdash360Src)Services\**\*.cs" LinkBase="Shared\Services" />
     <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
-    <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs" LinkBase="Shared\Controls" />
-    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\ShelfOptions.cs" LinkBase="Shared\Modules" />
-    <Compile Include="$(Silverdash360Src)Pages\HubPage.cs;$(Silverdash360Src)Pages\ThemeDraft.cs" LinkBase="Shared\Pages" />
+    <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" LinkBase="Shared\Controls" />
+    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs" LinkBase="Shared\Modules" />
+    <Compile Include="$(Silverdash360Src)Pages\HubPage.cs;$(Silverdash360Src)Pages\TitlePage.cs;$(Silverdash360Src)Pages\ThemeDraft.cs" LinkBase="Shared\Pages" />
     <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\NativeBuffer.cs" Link="Shared\Common\NativeBuffer.cs" />
     <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\DebugLog.cs" Link="Shared\Common\DebugLog.cs" />
     <!-- Silverlight360.Https's client (https360.dll's wrapper), from its source beside this repo. -->
