@@ -78,6 +78,8 @@ namespace Silverdash360.Debugging
             commands.Add("ui.timeline", "<button> [ms]",
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
             commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
+            commands.Add("ui.hide", "<wallpaper|headers|topright|footer|logo|grid> on|off",
+                "Hides a part of the hub, or shows it again, to see what drawing it costs.", HidePart);
         }
 
         private object MotionSettings(DebugRequest request)
@@ -95,6 +97,11 @@ namespace Silverdash360.Debugging
                     {
                         case "pageInMs": AppFrame.PageInMs = int.Parse(value); break;
                         case "pageDistance": AppFrame.PageDistance = double.Parse(value); break;
+                        case "scrollMs": Motion.ScrollMs = int.Parse(value); break;
+                        case "sectionMs": Motion.SectionMs = int.Parse(value); break;
+                        case "sectionFade": Motion.SectionFade = bool.Parse(value); break;
+                        case "wallpaperFadeMs": Motion.WallpaperFadeMs = int.Parse(value); break;
+                        case "cacheWhileScrolling": Motion.CacheWhileScrolling = bool.Parse(value); break;
                         default: throw new DebugException("No setting " + request.Args[i] + " on Avalonia.");
                     }
                 }
@@ -103,7 +110,46 @@ namespace Silverdash360.Debugging
             {
                 { "pageInMs", AppFrame.PageInMs },
                 { "pageDistance", AppFrame.PageDistance },
+                { "scrollMs", Motion.ScrollMs },
+                { "sectionMs", Motion.SectionMs },
+                { "sectionFade", Motion.SectionFade },
+                { "wallpaperFadeMs", Motion.WallpaperFadeMs },
+                { "cacheWhileScrolling", Motion.CacheWhileScrolling },
             };
+        }
+
+        private object HidePart(DebugRequest request)
+        {
+            string part = request.Arg(0, "part", true);
+            bool hide = request.Arg(1, "on|off", true) == "on";
+            return UiThread.Invoke(() =>
+            {
+                HubPage page = Frame.Page as HubPage;
+                if (page == null)
+                {
+                    throw new DebugException("The hub isn't shown.");
+                }
+                Hub hub = page.Hub;
+                Control control;
+                switch (part)
+                {
+                    case "wallpaper":
+                        control = (Control)typeof(Hub).GetField("wallpaper", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(hub);
+                        break;
+                    case "headers": control = hub.Headers; break;
+                    case "topright": control = hub.TopRight; break;
+                    case "footer": control = hub.Footer; break;
+                    case "logo": control = hub.Logo; break;
+                    case "grid": control = FocusedGrid(); break;
+                    default: throw new DebugException("No part " + part + ".");
+                }
+                if (control == null)
+                {
+                    throw new DebugException("The hub has no " + part + ".");
+                }
+                control.IsVisible = !hide;
+                return new JsonObject { { "part", part }, { "hidden", hide } };
+            });
         }
 
         /// <summary>What happened after one press, in milliseconds from it, on the UI thread.</summary>
