@@ -42,6 +42,8 @@
     <!-- Silverlight360.Https's client (https360.dll's wrapper), from its source beside this repo. -->
     <Compile Include="$(Https360Dir)csharp\HttpsClient.cs" Link="Shared\Https360\HttpsClient.cs" />
     <None Include="$(Https360Dir)https360.dll" Link="https360.dll" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The CAs it checks servers against (game:\cacert.pem), as the Silverlight package has it. -->
+    <None Include="..\..\lib\Silverlight360.Https\cacert.pem" Link="cacert.pem" CopyToOutputDirectory="PreserveNewest" />
     <!-- The pictures the pages show (PageChrome.Asset), beside default.xex in Assets\. -->
     <None Include="$(Silverdash360Src)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
