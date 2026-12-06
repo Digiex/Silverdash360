@@ -145,11 +145,22 @@ background load"):
      and `Tiles` with the title's cover tile and `TileKeys`. The row, letter and mixed templates and the selection
      moved to the ADK (`library/Adk360.Controls/Tiles.cs`). `TileGrid`, `FocusHelper`, `Motion`, `Marquee`,
      `ButtonLegend`, `BackSelection` and `OnScreenKeyboard` are gone: the ADK's ports replace them.
-   - `Modules`: `DashboardModule` (a module now gives the hub its `Grid`), `DashboardContext`, `ShelfOptions` and
-     `LibraryModule`, the games and apps shelves. The registry lists only those so far; Home, Media, Profile and
-     Settings are still Silverlight.
-   - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections and the status line. `HubPage.xaml.cs` stays for
-     what it has that this hasn't yet (the profile, clock, logo swap, progress bar, the modules' legend, wallpapers).
+   - `Modules`: all of them (Home, the games and apps shelves, Media, Profile, Settings), with `DashboardContext`,
+     `ShelfOptions` and `BasicSettings`. A module gives the hub its `Grid`.
+   - `Pages`: every page, each a C# file of its own (`Pages/*.cs`, built in code as the views already were; the
+     `.xaml` and `.xaml.cs` files stay beside them, unbuilt). `PageChrome` is what the pages' XAML had in common.
+   - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections, and around it the profile and clock, the logo
+     swap, the status line, the library's progress bar, the section's legend, the theme's wallpapers (decoded while the
+     user is quiet), sections redrawn when the library or theme changes, sections built ahead out of sight
+     (`Hub.Prebuild`), and the welcome, update and display-trial checks. The ADK's `Hub` has slots for these
+     (`TopRight`, `Footer`, `Logo`, brushes, `SectionShown`, `ShowWallpaper`).
+   - Not ported: **playback.** `PlayerPage` shows the queue and its entries and says the entry can't be played: the
+     ADK has no audio or video playback (Silverlight had `MediaElement` and `MediaTransport`). Pictures do show
+     (`PicturePage`, fetched by HTTP and decoded off the UI thread). The debug server leaves out `MediaCommands` and
+     `LayoutCommands`; `ui.press` raises the button's routed event on the focused control.
+   - Seen in xenia (2026-12-07): every page opens and goes back; the media section lists its sources; the theme
+     editor's swatches preview and B puts the colour back; the files page walks the drives. System settings can't
+     read the console's settings in xenia (`XConfig.DisplayDiscovery`, XAM ordinal 638, isn't there).
    - The app (`Silverdash360.Avalonia/Program.cs`) makes the services as `App.StartDashboard` did, and the pages in the
      ADK's `AppFrame`; an address with no Avalonia page yet says so on the status line. `--native-check` runs
      `NativeCheck` instead. The log has a heartbeat every 5 s (frames run and presented).
