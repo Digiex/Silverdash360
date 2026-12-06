@@ -78,7 +78,7 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
 5. **Text entry.** Its own `OnScreenKeyboard` (a TileGrid) ports with TileGrid. The system keyboard comes from XNA's
    `SoftwareKeyboardInput`; here that's `XamShowKeyboardUI` through P/Invoke.
 6. **The native layer.** 68 imports from `xam.xex` and 41 from `xboxkrnl.exe` (content enumeration, `XamReadTile`,
-   sign-in, launching titles, XConfig, display mode). They stay as they are: since dotnet-runtime-xenon d41eea0f2 a
+   sign-in, launching titles, XConfig, display mode). They stay as they are: since dotnet-runtime-xenon 1e6eb8184 a
    `[DllImport("xam.xex", EntryPoint = "#N")]` (or `xboxkrnl.exe`, or a DLL beside the title) resolves by ordinal
    through `XexGetModuleHandle` and `XexGetProcedureAddress`, loading a DLL that isn't loaded yet from `GAME:\`
    (the fork's `src/mono/xsdk/README.md`, "P/Invoke"). Also `NativeBuffer` and `DebugLog` from the workspace's
