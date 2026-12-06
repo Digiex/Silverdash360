@@ -65,6 +65,8 @@ public static class Dashboard
         Frame.Register(LanguagePage.Address, () => new LanguagePage(Context));
         Frame.Register(WelcomePage.Address, () => new WelcomePage(Context));
         Frame.Register(ShelfOptionsPage.Address, () => new ShelfOptionsPage(Modules));
+        Frame.Register(UpdatePage.Address, () => new UpdatePage(Context));
+        Frame.Register(StoragePage.Address, () => new StoragePage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
