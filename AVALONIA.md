@@ -168,3 +168,30 @@ background load"):
    Run in xenia (2026-12-06): the library reads (25 titles, 24 of them apps, as xenia has them), the games shelf
    says it has none, the apps shelf shows the one installed app (the shelf's default filter), and a change on screen
    presents. Not yet on a console.
+
+## Measured against the Silverlight build (2026-12-06)
+
+Both builds on the devkit (192.168.11.237; the title answers on 192.168.11.236), the same library (2439 packages,
+300 titles), `tests/run_tests.py --suite performance`. Silverlight: master (30d643f) built with `tools/Build.ps1 -Debug`
+and its native images; Avalonia: this branch (7f1cf58). Results: `Work/perf/silverlight-devkit-2.json` and
+`avalonia-devkit-1.json` beside the repos.
+
+| | Silverlight | Avalonia |
+|---|---|---|
+| Scrolling the games shelf: average frame, 95th percentile, frames over 50 ms | 33 ms, 89 ms, 10 | 53 ms, 94 ms, 51 |
+| Scrolling the apps shelf | 24 ms, 57 ms, 7 | 54 ms, 82 ms, 13 |
+| A move on a shelf: first frame after the press | 17 ms | 34 ms |
+| LB to the next section: handler, first frame, longest frame | 17, 30, 58 ms | 55, 89, 180 ms |
+| A on a title: first frame, its page ready | 16, 502 ms | 106, 191 ms |
+| B back to the hub: first frame, ready | 16, 432 ms | 162, 186 ms |
+| A title's page, opened and shown (`ui.titlePage.open.ms`) | 679 ms | 518 ms |
+| Reading the library again (`library.refresh.ms`) | 25.0 s | 12.2 s |
+| Managed memory after a collection | 4.7 MB | 17.6 MB |
+
+How the frames are timed differs: Silverlight's `CompositionTarget.Rendering` comes every frame, Avalonia's
+`XboxApp.Presented` only when something changed (so its idle "fps" is 0). Scrolling, both are drawing every frame.
+
+So the Avalonia build opens and leaves pages two to three times sooner, and reads the library in half the time, but
+scrolls at about 19 fps where Silverlight gets 30 to 40, and its first frame after a press comes a frame or more later.
+The scrolling is what's left to match.
+
