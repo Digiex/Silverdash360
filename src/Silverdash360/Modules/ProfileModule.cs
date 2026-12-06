@@ -1,8 +1,10 @@
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
+using Adk360.Controls;
+using Adk360.Input;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Model;
@@ -33,11 +35,9 @@ namespace Silverdash360.Modules
         public override int Order { get { return 40; } }
         public override string Legend { get { return Strings.Get("Me.Legend"); } }
 
-        protected override FrameworkElement CreateView()
+        protected override Control CreateView()
         {
-            Grid view = new Grid();
-            view.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(380) });
-            view.ColumnDefinitions.Add(new ColumnDefinition());
+            Grid view = new Grid { ColumnDefinitions = new ColumnDefinitions("380,*") };
 
             StackPanel card = new StackPanel { Margin = new Thickness(0, 0, 32, 0) };
             Grid frame = new Grid { Width = 128, Height = 128, HorizontalAlignment = HorizontalAlignment.Left, Background = Theme.Panel };
@@ -59,7 +59,7 @@ namespace Silverdash360.Modules
             card.Children.Add(details);
             motto = Theme.TextBlock("", 18, Theme.Text);
             motto.TextWrapping = TextWrapping.Wrap;
-            motto.FontStyle = FontStyles.Italic;
+            motto.FontStyle = FontStyle.Italic;
             motto.Margin = new Thickness(0, 12, 0, 0);
             card.Children.Add(motto);
             view.Children.Add(card);
@@ -73,10 +73,11 @@ namespace Silverdash360.Modules
                 Spacing = 10,
                 TileTemplate = new RowTemplate(o => Row((TitleEntry)o)),
             };
-            Grid.SetColumn(played, 1);
+            Avalonia.Controls.Grid.SetColumn(played, 1);
             view.Children.Add(played);
 
             ForwardEdges(played, Edge.Left, Edge.Right);
+            Grid = played;
             played.ItemInvoked += delegate(object sender, ItemEventArgs e) { Context.OpenTitle((TitleEntry)e.Item); };
             played.ItemButton += delegate(object sender, ItemEventArgs e)
             {
@@ -107,7 +108,7 @@ namespace Silverdash360.Modules
                 Detail = Strings.Format("Me.TitleGamerscore", p.GamerscoreEarned, p.GamerscoreTotal),
                 Progress = p.Progress,
                 ArtSeed = title.TitleId,
-                Art = done => Context.Images.TitleArt(title, Context.UserIndex, done),
+                Art = done => Context.Images.TitleArt(title, Context.UserIndex, image => done(image)),
             };
         }
 
