@@ -50,7 +50,7 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly IList<IDashboardModule> modules;
         private readonly TextBlock status;
-        private readonly StackPanel progressPanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
+        private readonly Grid progressPanel = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
         private readonly Grid progressTrack = new Grid { Width = 240, Height = 6, VerticalAlignment = VerticalAlignment.Center, ClipToBounds = true };
         private readonly Rectangle progressFill = new Rectangle { HorizontalAlignment = HorizontalAlignment.Left, Width = 0 };
         private readonly TranslateTransform progressSlide = new TranslateTransform();
@@ -168,7 +168,6 @@ namespace Silverdash360.Pages
             // The status line, the library's progress while it's read, and the section's legend.
             status = DashTheme.TextBlock("", 18, DashTheme.SubText);
             status.VerticalAlignment = VerticalAlignment.Center;
-            status.Margin = new Thickness(0, 0, 420, 0);
             status.TextTrimming = TextTrimming.CharacterEllipsis;
             progressFill.Fill = DashTheme.Accent;
             progressFill.RenderTransform = progressSlide;
@@ -177,12 +176,19 @@ namespace Silverdash360.Pages
             progressText = DashTheme.TextBlock("", 18, DashTheme.SubText);
             progressText.Margin = new Thickness(14, 0, 0, 0);
             progressText.VerticalAlignment = VerticalAlignment.Center;
+            progressText.TextTrimming = TextTrimming.CharacterEllipsis;
+            Grid.SetColumn(progressText, 1);
             progressPanel.Children.Add(progressTrack);
             progressPanel.Children.Add(progressText);
+            // Silverlight kept 420 px on the right for the legend; the legend here is wider, so the status and the
+            // progress get a column of their own, left of it, and trim to fit.
+            Grid footer = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+            Panel left = new Panel { Margin = new Thickness(0, 0, 32, 0), Children = { status, progressPanel } };
+            Grid.SetColumn(legend, 1);
+            footer.Children.Add(left);
+            footer.Children.Add(legend);
             Hub.Footer.Children.Clear();
-            Hub.Footer.Children.Add(status);
-            Hub.Footer.Children.Add(progressPanel);
-            Hub.Footer.Children.Add(legend);
+            Hub.Footer.Children.Add(footer);
 
             Content = Hub;
             Hub.SectionShown += OnSectionShown;
