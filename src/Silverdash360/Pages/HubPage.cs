@@ -18,6 +18,9 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly TextBlock status;
 
+        /// <summary>The kit's hub, for the debug server's ui commands.</summary>
+        public Hub Hub { get; private set; }
+
         public HubPage(DashboardContext context, IList<IDashboardModule> modules)
         {
             this.context = context;
@@ -46,7 +49,7 @@ namespace Silverdash360.Pages
             Content = new Panel
             {
                 Background = Silverdash360.Controls.Theme.PageBackground,
-                Children = { new Hub(sections, new List<Avalonia.Media.IImage>()), status },
+                Children = { (Hub = new Hub(sections, new List<Avalonia.Media.IImage>())), status },
             };
             AttachedToVisualTree += (_, _) => context.Status += OnStatus;
             DetachedFromVisualTree += (_, _) => context.Status -= OnStatus;

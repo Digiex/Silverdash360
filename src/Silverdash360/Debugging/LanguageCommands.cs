@@ -36,7 +36,9 @@ namespace Silverdash360.Debugging
                 { "console", Languages.ConsoleLanguage },
                 { "country", Languages.ConsoleCountry },
                 { "forConsole", Languages.ForConsole() },
+#if !AVALONIA
                 { "controls", Microsoft.Xbox.Controls.Localization.Culture != null ? Microsoft.Xbox.Controls.Localization.Culture.Name : null },
+#endif
                 { "strings", Strings.Keys.Count },
                 { "translated", Strings.TranslatedKeys.Count },
                 { "available", Languages.Available().Select(l => new JsonObject { { "code", l.Code }, { "name", l.Name } }).ToList() },

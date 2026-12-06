@@ -100,8 +100,14 @@ namespace Silverdash360.Debugging
             foreach (IDebugCommands group in new IDebugCommands[]
             {
                 new SystemCommands(server), new LibraryCommands(context), new ApiCommands(context),
+#if AVALONIA
+                // Not on Avalonia yet: MediaCommands and LayoutCommands, with the pages they look at.
+                new UiCommands(context), new BenchCommands(context), new AppCommands(context),
+                new ThemeCommands(context), new SysCacheCommands(context), new LanguageCommands(),
+#else
                 new UiCommands(context), new BenchCommands(context), new AppCommands(context), new MediaCommands(context),
                 new ThemeCommands(context), new SysCacheCommands(context), new LanguageCommands(), new LayoutCommands(),
+#endif
             })
             {
                 group.Register(server.Commands);

@@ -87,6 +87,13 @@ public static class Dashboard
             Console.WriteLine("heartbeat: {0} frames, {1} presented", XboxApp.Frames, XboxApp.Presented);
         };
         Settings.Load();
+        // A file named debug-server beside default.xex turns the debug server on, as a devkit run can't pass
+        // arguments; the setting is kept, as Settings > Debug server keeps it.
+        if (System.IO.File.Exists("debug-server"))
+        {
+            Silverdash360.Debugging.DebugServer.Enabled = true;
+        }
+        Silverdash360.Debugging.DebugServer.Apply(Context);
         library.Refresh();
         return Frame;
     }

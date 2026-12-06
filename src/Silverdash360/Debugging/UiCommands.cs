@@ -1,13 +1,22 @@
+// Driving the dashboard and timing what it shows, on Avalonia: the commands and the replies of the Silverlight build's
+// UiCommands, so the same tests (tests/, tools/) measure both. A controller's button events aren't made from code, so
+// ui.press does what the focused grid, the hub or the frame does for the button.
+//
+// Frames: Avalonia draws only when something changed, where Silverlight's Rendering came every frame. The frame times
+// here are the gaps between frames presented (XboxApp.Presented), sampled once a frame of the app's loop; "ticks" is
+// how many times the loop ran. While nothing moves, nothing is presented, so idle "fps" counts frames drawn, not
+// frames that could have been.
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using Microsoft.Xbox.Controls;
-using Silverdash360.Controls;
+using Adk360.Controls;
+using Adk360.Input;
+using Adk360.Platform;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.VisualTree;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Pages;
@@ -15,11 +24,6 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Debugging
 {
-    /// <summary>
-    /// Driving the dashboard and looking at what it shows. A controller's
-    /// button events can't be made from code, so ui.press does what the
-    /// focused grid, the hub or the frame does for the button.
-    /// </summary>
     public sealed class UiCommands : IDebugCommands
     {
         private static readonly Dictionary<string, GamePadButton> Buttons = new Dictionary<string, GamePadButton>
@@ -38,18 +42,19 @@ namespace Silverdash360.Debugging
             this.context = context;
         }
 
-        private static XboxApplicationFrame Frame { get { return App.Frame; } }
+        private static AppFrame Frame { get { return Dashboard.Frame; } }
+        private static IList<IDashboardModule> Modules { get { return Dashboard.Modules; } }
 
         public void Register(DebugCommandSet commands)
         {
             commands.Add("ui.state", "", "The page, the hub's section, and the focused control and selection.", r => UiThread.Invoke(() => State()));
             commands.Add("ui.section", "<index|header>", "Shows a hub section.", Section);
-            commands.Add("ui.navigate", "<hub|search [text]|storage|theme|theme-editor|welcome|language|system [page]|files [path] [pick]|media <source>|shelf <header>|title <key>>", "Goes to a page.", Navigate);
+            commands.Add("ui.navigate", "<hub|search|storage|theme|theme-editor|welcome|language|system|files [path] [pick]|shelf <header>|title <key>>", "Goes to a page.", Navigate);
             commands.Add("ui.tab", "<next|previous>", "On a title's page, shows another tab, as RB and LB do.", r =>
             {
                 UiThread.Invoke(() =>
                 {
-                    TitlePage page = Frame.Content as TitlePage;
+                    TitlePage page = Frame.Page as TitlePage;
                     if (page == null)
                     {
                         throw new DebugException("A title's page isn't open.");
@@ -71,55 +76,7 @@ namespace Silverdash360.Debugging
                          "Moves the focused grid's selection a step a frame and times the frames.", Scroll);
             commands.Add("ui.timeline", "<button> [ms]",
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
-            commands.Add("ui.motion", "[name value]...", "The animation settings (Controls/Motion.cs), changing any given.", MotionSettings);
-            commands.Add("ui.screenshot", "[name]",
-                         "Draws the screen into " + ScreenshotFolder + "/<name>.argb in the data folder (" + ScreenshotName +
-                         " by default), for FTP: its pixels a row at a time, four bytes each, alpha, red, green and blue " +
-                         "(tools/screenshot.py makes a PNG of it).", Screenshot);
-        }
-
-        private const string ScreenshotFolder = "Screenshots";
-        private const string ScreenshotName = "screenshot";
-
-        // Silverlight draws the page into a bitmap as it draws the screen.
-        // What it doesn't draw is missing: the Guide and the console's
-        // notifications, and video the player puts on screen itself.
-        private object Screenshot(DebugRequest request)
-        {
-            string name = request.Arg(0, ScreenshotName);
-            if (name.IndexOfAny(new[] { '/', '\\', ':', '.' }) >= 0)
-            {
-                throw new DebugException("A name is a file name, without a folder or an extension.");
-            }
-            string file = ScreenshotFolder + "/" + name + ".argb";
-            int start = Environment.TickCount;
-            int width = 0, height = 0;
-            int[] pixels = UiThread.Invoke(() =>
-            {
-                UIElement root = Application.Current.RootVisual;
-                WriteableBitmap bitmap = new WriteableBitmap(root, null);
-                width = bitmap.PixelWidth;
-                height = bitmap.PixelHeight;
-                return bitmap.Pixels;
-            });
-            int drawn = Environment.TickCount - start;
-            // An int's bytes in memory, the console being big-endian: alpha,
-            // red, green, blue. One copy, as a loop over a million pixels
-            // takes seconds here.
-            byte[] bytes = new byte[pixels.Length * 4];
-            Buffer.BlockCopy(pixels, 0, bytes, 0, bytes.Length);
-            if (!AppStorage.WriteBytes(file, bytes, null))
-            {
-                throw new DebugException("Couldn't write " + file + ".");
-            }
-            return new JsonObject
-            {
-                { "path", AppStorage.Folder + "/" + file },
-                { "width", width },
-                { "height", height },
-                { "drawMs", drawn },
-                { "ms", Environment.TickCount - start },
-            };
+            commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
         }
 
         private object MotionSettings(DebugRequest request)
@@ -135,34 +92,16 @@ namespace Silverdash360.Debugging
                     string value = request.Args[i + 1];
                     switch (request.Args[i])
                     {
-                        case "scrollMs": Motion.ScrollMs = int.Parse(value); break;
-                        case "sectionMs": Motion.SectionMs = int.Parse(value); break;
-                        case "sectionDistance": Motion.SectionDistance = double.Parse(value); break;
-                        case "sectionFade": Motion.SectionFade = bool.Parse(value); break;
-                        case "sectionFadeMs": Motion.SectionFadeMs = int.Parse(value); break;
-                        case "wallpaperFadeMs": Motion.WallpaperFadeMs = int.Parse(value); break;
-                        case "pageInMs": Motion.PageInMs = int.Parse(value); break;
-                        case "pageOutMs": Motion.PageOutMs = int.Parse(value); break;
-                        case "pageDistance": Motion.PageDistance = double.Parse(value); break;
-                        case "cacheGrids": Motion.CacheGrids = bool.Parse(value); break;
-                        case "platformPages": Motion.PlatformPages = bool.Parse(value); break;
-                        default: throw new DebugException("No setting " + request.Args[i] + ".");
+                        case "pageInMs": AppFrame.PageInMs = int.Parse(value); break;
+                        case "pageDistance": AppFrame.PageDistance = double.Parse(value); break;
+                        default: throw new DebugException("No setting " + request.Args[i] + " on Avalonia.");
                     }
                 }
             });
             return new JsonObject
             {
-                { "scrollMs", Motion.ScrollMs },
-                { "sectionMs", Motion.SectionMs },
-                { "sectionDistance", Motion.SectionDistance },
-                { "sectionFade", Motion.SectionFade },
-                { "sectionFadeMs", Motion.SectionFadeMs },
-                { "wallpaperFadeMs", Motion.WallpaperFadeMs },
-                { "pageInMs", Motion.PageInMs },
-                { "pageOutMs", Motion.PageOutMs },
-                { "pageDistance", Motion.PageDistance },
-                { "cacheGrids", Motion.CacheGrids },
-                { "platformPages", Motion.PlatformPages },
+                { "pageInMs", AppFrame.PageInMs },
+                { "pageDistance", AppFrame.PageDistance },
             };
         }
 
@@ -173,19 +112,27 @@ namespace Silverdash360.Debugging
             public int HandlerMs;
             public int NavigatedMs = -1;
             public int ReadyMs = -1;
+            public int Ticks;
+            private int presented = XboxApp.Presented;
             public readonly List<int> Frames = new List<int>();
 
-            public void OnRendering(object sender, EventArgs e)
+            public void OnFrame()
             {
-                Frames.Add(Environment.TickCount - Start);
+                Ticks++;
+                int now = XboxApp.Presented;
+                if (now != presented)
+                {
+                    presented = now;
+                    Frames.Add(Environment.TickCount - Start);
+                }
             }
 
-            public void OnNavigated(object sender, System.Windows.Navigation.NavigationEventArgs e)
+            public void OnNavigated(AppPage page)
             {
                 NavigatedMs = Environment.TickCount - Start;
             }
 
-            public void OnReady(object sender, Microsoft.Xbox.Transitions.TransitionEventArgs e)
+            public void OnReady(AppPage page)
             {
                 ReadyMs = Environment.TickCount - Start;
             }
@@ -205,9 +152,9 @@ namespace Silverdash360.Debugging
             PressTimeline timeline = new PressTimeline();
             bool handled = UiThread.Invoke(() =>
             {
-                CompositionTarget.Rendering += timeline.OnRendering;
+                XboxApp.Frame += timeline.OnFrame;
                 Frame.Navigated += timeline.OnNavigated;
-                Microsoft.Xbox.Transitions.TransitionService.TransitionInCompleted += timeline.OnReady;
+                Frame.Entered += timeline.OnReady;
                 timeline.Start = Environment.TickCount;
                 TileGrid grid = trigger != 0 ? FocusedGrid() : null;
                 bool took = trigger != 0 ? grid != null && grid.Page(trigger) : PressOnce(button);
@@ -217,9 +164,9 @@ namespace Silverdash360.Debugging
             Thread.Sleep(window);
             UiThread.Invoke(() =>
             {
-                CompositionTarget.Rendering -= timeline.OnRendering;
+                XboxApp.Frame -= timeline.OnFrame;
                 Frame.Navigated -= timeline.OnNavigated;
-                Microsoft.Xbox.Transitions.TransitionService.TransitionInCompleted -= timeline.OnReady;
+                Frame.Entered -= timeline.OnReady;
             });
             List<int> frames = timeline.Frames;
             List<int> gaps = new List<int>();
@@ -235,6 +182,7 @@ namespace Silverdash360.Debugging
             result.Add("navigatedMs", timeline.NavigatedMs);
             result.Add("readyMs", timeline.ReadyMs);
             result.Add("frames", frames.Count);
+            result.Add("ticks", timeline.Ticks);
             result.Add("frameMsMax", gaps.Count > 0 ? gaps.Max() : 0);
             result.Add("frameMsAverage", gaps.Count > 0 ? gaps.Average() : 0);
             result.Add("framesOver50ms", gaps.Count(g => g > 50));
@@ -244,29 +192,28 @@ namespace Silverdash360.Debugging
 
         private JsonObject State()
         {
+            HubPage hub = Frame.Page as HubPage;
+            int section = hub != null ? hub.Hub.Current : -1;
             JsonObject state = new JsonObject
             {
-                { "page", Frame.Content != null ? Frame.Content.GetType().Name : null },
-                { "uri", Frame.CurrentSource != null ? Frame.CurrentSource.OriginalString : null },
+                { "page", Frame.Page != null ? Frame.Page.GetType().Name : null },
+                { "uri", Frame.Page != null ? Frame.Page.Address : null },
                 { "canGoBack", Frame.CanGoBack },
-                { "section", HubPage.CurrentSection },
-                { "sectionHeader", App.Modules[HubPage.CurrentSection].Id },
-                { "sectionTitle", App.Modules[HubPage.CurrentSection].Header },
-                { "sections", App.Modules.Select(m => m.Id).ToList() },
+                { "section", section },
+                { "sectionHeader", section >= 0 ? Modules[section].Id : null },
+                { "sectionTitle", section >= 0 ? Modules[section].Header : null },
+                { "sections", Modules.Select(m => m.Id).ToList() },
             };
-            LibraryModule shelf = App.Modules[HubPage.CurrentSection] as LibraryModule;
+            LibraryModule shelf = section >= 0 ? Modules[section] as LibraryModule : null;
             if (shelf != null)
             {
                 state.Add("listView", shelf.ListView);
             }
             state.Add("imagesPending", context.Images.Pending);
-            HubPage shown = Frame.Content as HubPage;
-            if (shown != null)
-            {
-                state.Add("logoShown", shown.LogoShown);
-            }
-            object focused = FocusManager.GetFocusedElement();
+            object focused = Focused();
             state.Add("focused", focused != null ? focused.GetType().Name : null);
+            state.Add("frames", XboxApp.Frames);
+            state.Add("presented", XboxApp.Presented);
             TileGrid grid = FocusedGrid();
             if (grid != null)
             {
@@ -274,7 +221,7 @@ namespace Silverdash360.Debugging
                 TitleEntry title = item as TitleEntry;
                 state.Add("grid", new JsonObject
                 {
-                    { "items", grid.Items.Count },
+                    { "items", grid.Items != null ? grid.Items.Count : 0 },
                     { "selected", grid.SelectedIndex },
                     { "selectedItem", title != null ? (object)LibraryCommands.TitleSummary(title) : item != null ? item.ToString() : null },
                     { "tiles", grid.RealizedTiles },
@@ -295,15 +242,14 @@ namespace Silverdash360.Debugging
                 int index;
                 if (!int.TryParse(which, out index))
                 {
-                    // Silverlight 3's List has no FindIndex.
-                    IDashboardModule module = App.Modules.FirstOrDefault(m => string.Equals(m.Id, which, StringComparison.OrdinalIgnoreCase));
-                    index = module != null ? App.Modules.IndexOf(module) : -1;
+                    IDashboardModule module = Modules.FirstOrDefault(m => string.Equals(m.Id, which, StringComparison.OrdinalIgnoreCase));
+                    index = module != null ? Modules.IndexOf(module) : -1;
                 }
-                if (index < 0 || index >= App.Modules.Count)
+                if (index < 0 || index >= Modules.Count)
                 {
                     throw new DebugException("No section " + which + ".");
                 }
-                hub.ShowSection(index);
+                hub.Hub.ShowSection(index);
             });
             return Settled();
         }
@@ -315,28 +261,15 @@ namespace Silverdash360.Debugging
             {
                 switch (page)
                 {
-                    case "hub": context.Navigate(new Uri("/Pages/HubPage.xaml", UriKind.Relative)); break;
-                    case "search":
-                        if (request.Args.Count > 1)
-                        {
-                            SearchPage.Prefill(request.Arg(1, "text", true));
-                        }
-                        context.OpenSearch();
-                        break;
+                    case "hub": context.Navigate(new Uri(HubPage.Address, UriKind.Relative)); break;
+                    case "search": context.OpenSearch(); break;
                     case "storage": context.OpenStorage(); break;
                     case "theme": context.OpenThemes(); break;
                     case "theme-editor": context.OpenThemeEditor(); break;
                     case "welcome": context.OpenWelcome(); break;
                     case "language": context.OpenLanguage(); break;
-                    case "system":
-                        // A page of System settings by its place in the top list (0 = Display), or the list.
-                        int category;
-                        string group = int.TryParse(request.Arg(1, ""), out category) && category >= 0 && category < ConsoleSettings.Categories.Length
-                            ? "?group=" + Uri.EscapeDataString(ConsoleSettings.Categories[category].Key) : "";
-                        context.Navigate(new Uri("/Pages/SystemSettingsPage.xaml" + group, UriKind.Relative));
-                        break;
+                    case "system": context.OpenSystemSettings(); break;
                     case "files": context.OpenFiles(request.Arg(1, "/"), request.Arg(2, "") == "pick"); break;
-                    case "media": context.OpenMedia(context.Media.Find(request.Arg(1, "source", true)), null); break;
                     case "shelf": context.OpenShelfOptions(request.Arg(1, "shelf", true)); break;
                     case "title": context.OpenTitle(LibraryCommands.Find(context, request.Arg(1, "title", true))); break;
                     default: throw new DebugException("No page " + page + ".");
@@ -408,14 +341,21 @@ namespace Silverdash360.Debugging
         // as the button's event would go.
         private bool PressOnce(GamePadButton button)
         {
+            UiIdle.Input();
             TileGrid grid = FocusedGrid();
             if (grid != null && grid.Press(button))
             {
                 return true;
             }
-            HubPage hub = Frame.Content as HubPage;
-            if (hub != null && hub.Press(button))
+            HubPage hub = Frame.Page as HubPage;
+            if (hub != null && hub.Hub.Press(button))
             {
+                return true;
+            }
+            TitlePage title = Frame.Page as TitlePage;
+            if (title != null && (button == GamePadButton.LeftShoulder || button == GamePadButton.RightShoulder))
+            {
+                title.SwitchTab(button == GamePadButton.RightShoulder ? 1 : -1);
                 return true;
             }
             if (button == GamePadButton.B && Frame.CanGoBack)
@@ -475,7 +415,7 @@ namespace Silverdash360.Debugging
             // Navigation finishes on a later frame.
             Thread.Sleep(100);
             int start = Environment.TickCount;
-            while (UiThread.Invoke(() => Frame.Content == null) && Environment.TickCount - start < 5000)
+            while (UiThread.Invoke(() => Frame.Page == null) && Environment.TickCount - start < 5000)
             {
                 Thread.Sleep(50);
             }
@@ -493,7 +433,9 @@ namespace Silverdash360.Debugging
             {
                 Thread.Sleep(50);
                 state = UiThread.Invoke(() => State());
-                if (UiThread.Invoke(() => FocusManager.GetFocusedElement() != null) || Environment.TickCount - start > 1500)
+                // A section shown for the first time is made a few frames on, its waiting view focused meanwhile.
+                if (UiThread.Invoke(() => Focused() != null && !(Frame.Page is HubPage && ((HubPage)Frame.Page).Hub.IsBuilding)) ||
+                    Environment.TickCount - start > 5000)
                 {
                     return state;
                 }
@@ -502,7 +444,7 @@ namespace Silverdash360.Debugging
 
         private static HubPage Hub()
         {
-            HubPage hub = Frame.Content as HubPage;
+            HubPage hub = Frame.Page as HubPage;
             if (hub == null)
             {
                 throw new DebugException("The hub isn't shown.");
@@ -510,21 +452,29 @@ namespace Silverdash360.Debugging
             return hub;
         }
 
+        private static IInputElement Focused()
+        {
+            TopLevel top = TopLevel.GetTopLevel(Frame);
+            return top != null && top.FocusManager != null ? top.FocusManager.GetFocusedElement() : null;
+        }
+
         private static TileGrid FocusedGrid()
         {
-            DependencyObject element = FocusManager.GetFocusedElement() as DependencyObject;
+            Visual element = Focused() as Visual;
             while (element != null && !(element is TileGrid))
             {
-                element = VisualTreeHelper.GetParent(element);
+                element = element.GetVisualParent();
             }
             return (TileGrid)element;
         }
 
-        /// <summary>Counts frames and times the gaps between them, on the UI thread.</summary>
+        /// <summary>Counts frames presented and times the gaps between them, on the UI thread.</summary>
         private sealed class FrameTimer
         {
             private readonly List<int> gaps = new List<int>();
             private int last;
+            private int presented;
+            private int ticks;
             private int stepped;
             private int stepMs;
             private int tilesMade;
@@ -540,25 +490,33 @@ namespace Silverdash360.Debugging
             public void Start()
             {
                 last = Environment.TickCount;
+                presented = XboxApp.Presented;
                 tilesMade = TileGrid.TilesMade;
                 tileMakingMs = TileGrid.TileMakingMs;
-                CompositionTarget.Rendering += OnRendering;
+                XboxApp.Frame += OnFrame;
             }
 
             public void Stop()
             {
-                CompositionTarget.Rendering -= OnRendering;
+                XboxApp.Frame -= OnFrame;
                 finished = true;
             }
 
-            private void OnRendering(object sender, EventArgs e)
+            private void OnFrame()
             {
+                ticks++;
                 int now = Environment.TickCount;
-                gaps.Add(now - last);
-                last = now;
+                int shown = XboxApp.Presented;
+                if (shown != presented)
+                {
+                    presented = shown;
+                    gaps.Add(now - last);
+                    last = now;
+                }
                 if (Step != null && !finished)
                 {
                     int stepping = Environment.TickCount;
+                    UiIdle.Input();
                     bool more = stepped < Steps && Step();
                     stepMs += Environment.TickCount - stepping;
                     if (!more)
@@ -579,6 +537,7 @@ namespace Silverdash360.Debugging
                 {
                     { "ms", milliseconds },
                     { "frames", gaps.Count },
+                    { "ticks", ticks },
                     { "fps", milliseconds > 0 ? gaps.Count * 1000.0 / milliseconds : 0 },
                     { "steps", stepped },
                     { "frameMsAverage", gaps.Count > 0 ? gaps.Average() : 0 },

@@ -5,9 +5,7 @@ using Adk360.Controls;
 using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
-#if !AVALONIA
 using Silverdash360.Debugging;
-#endif
 using Silverdash360.Model;
 using Silverdash360.Native;
 using Silverdash360.Services;
@@ -124,9 +122,7 @@ namespace Silverdash360.Modules
                 new Entry { Title = "Digiex", Detail = "digiex.net" },
                 new Entry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Silverlight360" },
                 new Entry { Title = Strings.Get("Settings.ReturnToDashboard"), Detail = Strings.Get("Settings.ReturnToDashboard.Detail"), Run = system.ExitToDashboard },
-#if !AVALONIA
                 new Entry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(), Run = ToggleDebugServer },
-#endif
             };
             // XboxNGen's license asks apps with its native images to name it,
             // so it's here when the dashboard runs compiled.
@@ -216,7 +212,6 @@ namespace Silverdash360.Modules
                                   ftp.ListeningPort, ftp.UserName, ftp.Password);
         }
 
-#if !AVALONIA
         // It takes no password, so the detail says what turning it on means;
         // turning it on says it again in the footer.
         private string DebugDetail()
@@ -239,7 +234,6 @@ namespace Silverdash360.Modules
             }
             Refresh();
         }
-#endif
 
         private void ToggleFtp()
         {
