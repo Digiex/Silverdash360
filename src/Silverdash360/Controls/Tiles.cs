@@ -15,8 +15,22 @@ using ImageSource = System.Windows.Media.ImageSource;
 namespace Silverdash360.Controls
 {
     /// <summary>A title's box art with its name over the bottom, for the cover view.</summary>
-    public sealed class CoverTileTemplate : TileTemplateBase
+    public sealed class CoverTileTemplate : TileTemplateBase, IReusableTileTemplate
     {
+        // A tile's parts, for showing another title on it: a tile scrolled out of view is shown again for the one
+        // scrolled to (IReusableTileTemplate).
+        private sealed class Parts
+        {
+            public TitleEntry Title;
+            public Image Art;
+            public Covers.Cover Cover;
+            public TextBlock Name;
+            public TextBlock Subtitle;
+        }
+
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, Parts> parts =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Control, Parts>();
+
         private readonly ImageService images;
         private readonly Func<uint> userIndex;
 
@@ -51,31 +65,17 @@ namespace Silverdash360.Controls
         {
             TitleEntry title = (TitleEntry)item;
             Grid tile = NewTile(Theme.Panel);
-            // The box front, which comes at once when it's been shown lately.
-            // Until it's there, the kind's cover with the title's icon under
-            // it; a tile scrolled to is made in the frame that shows it, so
-            // the cover isn't made when it would never be seen.
-            Image art = new Image
+            Parts tileParts = new Parts
             {
-                Stretch = Stretch.UniformToFill,
-                VerticalAlignment = artAtTop ? VerticalAlignment.Top : VerticalAlignment.Center,
-            };
-            Covers.Cover cover = null;
-            images.BoxArt(title, delegate(ImageSource source)
-            {
-                art.Source = source;
-                if (cover != null)
+                Art = new Image
                 {
-                    cover.Root.IsVisible = false;
-                }
-            });
-            if (art.Source == null)
-            {
-                cover = Covers.For(title, 1);
-                tile.Children.Add(cover.Root);
-                images.TitleArt(title, userIndex(), cover.SetIcon);
-            }
-            tile.Children.Add(art);
+                    Stretch = Stretch.UniformToFill,
+                    VerticalAlignment = artAtTop ? VerticalAlignment.Top : VerticalAlignment.Center,
+                },
+            };
+            parts.Add(tile, tileParts);
+            tile.Children.Add(tileParts.Art);
+            ShowArt(tile, tileParts, title);
 
             Grid caption = new Grid
             {
@@ -83,8 +83,10 @@ namespace Silverdash360.Controls
                 Background = Covers.Vertical(Color.FromArgb(0x00, 0, 0, 0), Color.FromArgb(0xE0, 0, 0, 0), 0.55),
             };
             StackPanel text = new StackPanel { Margin = new Thickness(10, 22, 10, 8) };
-            text.Children.Add(Marquee.On(tile, Theme.TextBlock(title.Name, 17, Theme.Text)));
-            text.Children.Add(Theme.TextBlock(Subtitle(title), 13, Theme.SubText));
+            tileParts.Name = Theme.TextBlock(title.Name, 17, Theme.Text);
+            tileParts.Subtitle = Theme.TextBlock(Subtitle(title), 13, Theme.SubText);
+            text.Children.Add(Marquee.On(tile, tileParts.Name));
+            text.Children.Add(tileParts.Subtitle);
             caption.Children.Add(text);
             tile.Children.Add(caption);
 
@@ -97,6 +99,61 @@ namespace Silverdash360.Controls
                 tile.Opacity = 0.75;
             }
             return Finish(tile);
+        }
+
+        /// <summary>Covers with the disc's badge and covers without are of two kinds.</summary>
+        public object Kind(object item)
+        {
+            return ((TitleEntry)item).IsDisc ? "disc" : "cover";
+        }
+
+        public void Reuse(Control tile, object item)
+        {
+            TitleEntry title = (TitleEntry)item;
+            Parts tileParts;
+            if (!parts.TryGetValue(tile, out tileParts))
+            {
+                return;
+            }
+            ShowArt((Grid)tile, tileParts, title);
+            tileParts.Name.Text = title.Name;
+            tileParts.Subtitle.Text = Subtitle(title);
+            tile.Opacity = title.IsInstalled ? 1 : 0.75;
+        }
+
+        // The box front, which comes at once when it's been shown lately.
+        // Until it's there, the kind's cover with the title's icon under
+        // it, behind the art; a tile scrolled to is made in the frame that
+        // shows it, so the cover isn't made when it would never be seen. Art
+        // that comes after the tile shows another title is let go.
+        private void ShowArt(Grid tile, Parts tileParts, TitleEntry title)
+        {
+            tileParts.Title = title;
+            tileParts.Art.Source = null;
+            if (tileParts.Cover != null)
+            {
+                tile.Children.Remove(tileParts.Cover.Root);
+                tileParts.Cover = null;
+            }
+            images.BoxArt(title, delegate(ImageSource source)
+            {
+                if (tileParts.Title != title)
+                {
+                    return;
+                }
+                tileParts.Art.Source = source;
+                if (tileParts.Cover != null)
+                {
+                    tileParts.Cover.Root.IsVisible = false;
+                }
+            });
+            if (tileParts.Art.Source == null)
+            {
+                Covers.Cover cover = Covers.For(title, 1);
+                tileParts.Cover = cover;
+                tile.Children.Insert(tile.Children.IndexOf(tileParts.Art), cover.Root);
+                images.TitleArt(title, userIndex(), cover.SetIcon);
+            }
         }
 
         // A small disc in the cover's lower right corner, for the disc in

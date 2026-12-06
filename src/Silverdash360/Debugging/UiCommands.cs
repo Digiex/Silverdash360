@@ -508,6 +508,8 @@ namespace Silverdash360.Debugging
             private int stepMs;
             private int tilesMade;
             private int tileMakingMs;
+            private long uiUs, waitUs, renderUs;
+            private int tilesReused;
             private volatile bool finished;
 
             /// <summary>Done once a frame until it returns false or Steps are done.</summary>
@@ -522,6 +524,10 @@ namespace Silverdash360.Debugging
                 presented = XboxApp.Presented;
                 tilesMade = TileGrid.TilesMade;
                 tileMakingMs = TileGrid.TileMakingMs;
+                tilesReused = TileGrid.TilesReused;
+                uiUs = XboxApp.UiMicroseconds;
+                waitUs = XboxApp.WaitMicroseconds;
+                renderUs = XboxApp.RenderMicroseconds;
                 XboxApp.Frame += OnFrame;
             }
 
@@ -574,10 +580,14 @@ namespace Silverdash360.Debugging
                     { "frameMs95", sorted.Count > 0 ? sorted[Math.Min(sorted.Count - 1, sorted.Count * 95 / 100)] : 0 },
                     { "frameMsMax", sorted.Count > 0 ? sorted[sorted.Count - 1] : 0 },
                     { "framesOver50ms", gaps.Count(g => g > 50) },
+                    { "uiMsPerTick", ticks > 0 ? (XboxApp.UiMicroseconds - uiUs) / 1000.0 / ticks : 0 },
+                    { "waitMsPerTick", ticks > 0 ? (XboxApp.WaitMicroseconds - waitUs) / 1000.0 / ticks : 0 },
+                    { "renderMsPerTick", ticks > 0 ? (XboxApp.RenderMicroseconds - renderUs) / 1000.0 / ticks : 0 },
                     // The steps' own work (a press's handler), and of it the tiles made.
                     { "stepMs", stepMs },
                     { "tilesMade", TileGrid.TilesMade - tilesMade },
                     { "tileMakingMs", TileGrid.TileMakingMs - tileMakingMs },
+                    { "tilesReused", TileGrid.TilesReused - tilesReused },
                     // Each gap between frames presented, for a histogram: steps of a vertical blank mean the frames wait for it.
                     { "gaps", string.Join(",", gaps.Take(400).Select(g => g.ToString()).ToArray()) },
                 };
