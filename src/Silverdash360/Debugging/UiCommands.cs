@@ -73,11 +73,12 @@ namespace Silverdash360.Debugging
             commands.Add("ui.press", "<" + string.Join("|", Buttons.Keys.ToArray()) + "|lt|rt> [count]",
                          "Does what pressing a button does, count times a frame apart.", Press);
             commands.Add("ui.fps", "[ms]", "Frames drawn over a time (2000 ms by default).", Fps);
-            commands.Add("ui.scroll", "<steps> [up|down|left|right]",
-                         "Moves the focused grid's selection a step a frame and times the frames.", Scroll);
+            commands.Add("ui.scroll", "<steps> [up|down|left|right] [interval ms]",
+                         "Moves the focused grid's selection a step a frame, or one each interval (a held D-pad repeats each 180 ms), and times the frames.", Scroll);
             commands.Add("ui.timeline", "<button> [ms]",
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
             commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
+            commands.Add("ui.clips", "", "What clips the focused grid: its tiles' and its ancestors' bounds and clips.", r => UiThread.Invoke(() => Clips()));
             commands.Add("ui.hide", "<wallpaper|headers|topright|footer|logo|grid> on|off",
                 "Hides a part of the hub, or shows it again, to see what drawing it costs.", HidePart);
         }
@@ -116,6 +117,39 @@ namespace Silverdash360.Debugging
                 { "wallpaperFadeMs", Motion.WallpaperFadeMs },
                 { "cacheWhileScrolling", Motion.CacheWhileScrolling },
             };
+        }
+
+        private JsonObject Clips()
+        {
+            List<object> chain = new List<object>();
+            Visual visual = FocusedGrid();
+            if (visual is TileGrid grid && grid.SelectedIndex >= 0)
+            {
+                // The selected tile, the grid's deepest part that grows.
+                foreach (Visual child in grid.GetVisualDescendants())
+                {
+                    if (child is Control c && c.ZIndex == 1 && c.RenderTransform != null)
+                    {
+                        visual = c;
+                        break;
+                    }
+                }
+            }
+            for (; visual != null; visual = visual.GetVisualParent())
+            {
+                Matrix? toRoot = visual.TransformToVisual(Frame);
+                Rect bounds = toRoot.HasValue ? new Rect(visual.Bounds.Size).TransformToAABB(toRoot.Value) : visual.Bounds;
+                chain.Add(new JsonObject
+                {
+                    { "type", visual.GetType().Name },
+                    { "onScreen", bounds.ToString() },
+                    { "clipToBounds", visual.ClipToBounds },
+                    { "clip", visual.Clip != null ? visual.Clip.Bounds.ToString() : null },
+                    { "cache", visual.CacheMode != null },
+                    { "opacityMask", visual.OpacityMask != null },
+                });
+            }
+            return new JsonObject { { "chain", chain } };
         }
 
         private object HidePart(DebugRequest request)
@@ -423,7 +457,13 @@ namespace Silverdash360.Debugging
                 }
                 return grid.SelectedIndex;
             });
-            FrameTimer timer = new FrameTimer { Step = () => FocusedGrid() != null && FocusedGrid().Press(button), Steps = steps };
+            int intervalMs = Math.Max(0, request.Int(2, 0));
+            FrameTimer timer = new FrameTimer
+            {
+                Step = () => FocusedGrid() != null && FocusedGrid().Press(button),
+                Steps = steps,
+                IntervalMs = intervalMs,
+            };
             int began = Environment.TickCount;
             UiThread.Invoke(() => timer.Start());
             while (!timer.Finished && Environment.TickCount - began < 60000)
@@ -508,13 +548,17 @@ namespace Silverdash360.Debugging
             private int stepMs;
             private int tilesMade;
             private int tileMakingMs;
-            private long uiUs, waitUs, renderUs;
+            private long uiUs, waitUs, renderUs, beginUs;
+            private uint vblanks, flips, missed;
             private int tilesReused;
             private volatile bool finished;
 
             /// <summary>Done once a frame until it returns false or Steps are done.</summary>
             public Func<bool> Step;
             public int Steps;
+            /// <summary>Milliseconds from one step to the next, as a held D-pad repeats (180); 0 for every frame.</summary>
+            public int IntervalMs;
+            private int nextStep;
 
             public bool Finished { get { return finished; } }
 
@@ -526,6 +570,11 @@ namespace Silverdash360.Debugging
                 tileMakingMs = TileGrid.TileMakingMs;
                 tilesReused = TileGrid.TilesReused;
                 uiUs = XboxApp.UiMicroseconds;
+                beginUs = XboxApp.BeginMicroseconds;
+                var display = XboxApp.Gpu.DisplayStats();
+                vblanks = display.Vblanks;
+                flips = display.Flips;
+                missed = display.Missed;
                 waitUs = XboxApp.WaitMicroseconds;
                 renderUs = XboxApp.RenderMicroseconds;
                 XboxApp.Frame += OnFrame;
@@ -548,8 +597,9 @@ namespace Silverdash360.Debugging
                     gaps.Add(now - last);
                     last = now;
                 }
-                if (Step != null && !finished)
+                if (Step != null && !finished && (IntervalMs == 0 || now - nextStep >= 0))
                 {
+                    nextStep = now + IntervalMs;
                     int stepping = Environment.TickCount;
                     UiIdle.Input();
                     bool more = stepped < Steps && Step();
@@ -582,6 +632,10 @@ namespace Silverdash360.Debugging
                     { "framesOver50ms", gaps.Count(g => g > 50) },
                     { "uiMsPerTick", ticks > 0 ? (XboxApp.UiMicroseconds - uiUs) / 1000.0 / ticks : 0 },
                     { "waitMsPerTick", ticks > 0 ? (XboxApp.WaitMicroseconds - waitUs) / 1000.0 / ticks : 0 },
+                    { "beginMsPerTick", ticks > 0 ? (XboxApp.BeginMicroseconds - beginUs) / 1000.0 / ticks : 0 },
+                    { "vblanks", (long)(XboxApp.Gpu.DisplayStats().Vblanks - vblanks) },
+                    { "flips", (long)(XboxApp.Gpu.DisplayStats().Flips - flips) },
+                    { "missed", (long)(XboxApp.Gpu.DisplayStats().Missed - missed) },
                     { "renderMsPerTick", ticks > 0 ? (XboxApp.RenderMicroseconds - renderUs) / 1000.0 / ticks : 0 },
                     // The steps' own work (a press's handler), and of it the tiles made.
                     { "stepMs", stepMs },

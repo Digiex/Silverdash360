@@ -18,6 +18,8 @@ namespace Silverdash360.Services
         private static readonly Dictionary<string, string> values = new Dictionary<string, string>();
         private static bool saving;
         private static bool saveAgain;
+        // A value set before the file was read: saved once it has been, with the rest.
+        private static bool saveWhenLoaded;
 
         /// <summary>The stored values were read, on the UI thread.</summary>
         public static event EventHandler Loaded;
@@ -48,6 +50,11 @@ namespace Silverdash360.Services
                     }
                 }
                 IsLoaded = true;
+                if (saveWhenLoaded)
+                {
+                    saveWhenLoaded = false;
+                    Save();
+                }
                 if (Loaded != null)
                 {
                     Loaded(null, EventArgs.Empty);
@@ -130,6 +137,14 @@ namespace Silverdash360.Services
 
         private static void Save()
         {
+            // Writing before the file is read would leave only what was set
+            // since: the debug server's switch, set at start, dropped every
+            // stored setting, the welcome screen's seen version among them.
+            if (!IsLoaded)
+            {
+                saveWhenLoaded = true;
+                return;
+            }
             if (saving)
             {
                 saveAgain = true;
