@@ -78,9 +78,11 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
 5. **Text entry.** Its own `OnScreenKeyboard` (a TileGrid) ports with TileGrid. The system keyboard comes from XNA's
    `SoftwareKeyboardInput`; here that's `XamShowKeyboardUI` through P/Invoke.
 6. **The native layer.** 68 imports from `xam.xex` and 41 from `xboxkrnl.exe` (content enumeration, `XamReadTile`,
-   sign-in, launching titles, XConfig, display mode). Under this runtime P/Invoke resolves through the title's
-   `__Internal` table, so each import needs an entry there (xsdk links the kernel's and XAM's exports). Also
-   `NativeBuffer` and `BigEndian` from the workspace's `XboxSilverlightSdk\library\Silverlight360.Common`.
+   sign-in, launching titles, XConfig, display mode). They stay as they are: since dotnet-runtime-xenon d41eea0f2 a
+   `[DllImport("xam.xex", EntryPoint = "#N")]` (or `xboxkrnl.exe`, or a DLL beside the title) resolves by ordinal
+   through `XexGetModuleHandle` and `XexGetProcedureAddress`, loading a DLL that isn't loaded yet from `GAME:\`
+   (the fork's `src/mono/xsdk/README.md`, "P/Invoke"). Also `NativeBuffer` and `DebugLog` from the workspace's
+   `XboxSilverlightSdk\library\Silverlight360.Common`, compiled in by link.
 7. **Networking.** Raw Winsock through P/Invoke, its own HTTP client, SSDP, an FTP server and `https360.dll` for TLS.
    .NET's sockets run here (dotnet-runtime-xenon's `src/mono/xsdk/tests/Sockets.cs` and `Tls.cs`), so these can move
    to `System.Net.Sockets` and `SslStream`.
@@ -121,3 +123,18 @@ background load"):
    and the hub's sections outlive its pages as they do in Silverdash: `Hub`'s section is static, and it takes its
    sections' edges while it's shown. The pages themselves are stand-ins (a title's page, settings groups); porting
    Silverdash's own pages needs the native layer.
+5. The app itself: `src/Silverdash360.Avalonia`. It compiles the Silverlight app's `Native`, `Model`, `Core` and
+   `Services` folders by link, so both builds share them; a shared file changes for this build only under
+   `#if AVALONIA` (`Strings.Key` and the SDK's fonts and controls are left out; `Languages` reads the console's language
+   and locale from XAM, `XGetLanguage` and `XGetLocale`, where the SDK's `RuntimeHelpers` gave them). What the services
+   took from Silverlight comes from `Compat\`: `Color`, `ImageSource`, `BitmapImage` and `WriteableBitmap` (its
+   `Pixels` premultiplied ARGB as Silverlight's, turned to Avalonia's BGRA on `Invalidate`), `DispatcherTimer`,
+   `Deployment.Current.Dispatcher`, `CompositionTarget.Rendering` (the ADK's `XboxApp.Frame`) and
+   `Application.GetResourceStream` for a file in a zip. `Controls\Theme.cs` is Silverdash's `Theme` on Avalonia's
+   brushes, the page background a `Theme.PageBackground` brush instead of `App.xaml`'s; a wallpaper's colours come
+   from the image scaled down with `CreateScaledBitmap`. For now the app is `NativeCheck`, which runs only calls that
+   read (the language and strings, system info, who's signed in, the drives, every content package, where app storage
+   is) and a theme's colours from a picture, each PASS or FAIL on screen and in the log. Build it with the ADK's
+   `tools\Build-XboxApp.ps1 -Project src\Silverdash360.Avalonia\Silverdash360.Avalonia.csproj`. Not run under this
+   build yet: anything that writes (console and network settings, updates, the self-install, the FTP and debug servers,
+   launching titles), and `System.Net.Requests`, which the ADK's runtime profile lacks.

@@ -5,9 +5,11 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Resources;
+#if !AVALONIA
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+#endif
 
 namespace Silverdash360.Core
 {
@@ -252,6 +254,7 @@ namespace Silverdash360.Core
             return strings;
         }
 
+#if !AVALONIA
         /// <summary>
         /// Strings.Key="..." in XAML: the element's text from the strings, as
         /// Viaplay's Localization.Key: a TextBlock's or a Run's Text, a
@@ -305,6 +308,7 @@ namespace Silverdash360.Core
             }
             Log.Write("Strings.Key {0} is on a {1}, which has no text", key, element.GetType().Name);
         }
+#endif
     }
 
     /// <summary>Which plural form a count takes in a language (CLDR's rules, for whole numbers).</summary>

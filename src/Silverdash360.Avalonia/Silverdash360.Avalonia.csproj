@@ -1,0 +1,90 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Silverdash360 on Avalonia and .NET 10, for the Xbox 360 Homebrew App Development Kit (AVALONIA.md). It compiles
+    the Silverlight app's own sources where they don't need Silverlight (its native layer, model and services) from
+    ..\Silverdash360, so the Silverlight build stays as it is; what Silverlight gave them comes from Compat\, and the
+    UI is written here on the kit's controls.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Silverdash360</RootNamespace>
+    <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
+    <!-- Silverlight's code: obsolete calls and unused fields are its own business. -->
+    <NoWarn>$(NoWarn);CS0618;CS0649;CS0169;CS0414;CS0067;SYSLIB0001;SYSLIB0014</NoWarn>
+    <!-- The Xbox 360 ADK: the Adk360Dir property, else the ADK360 environment variable, else a clone beside this repo. -->
+    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(ADK360)</Adk360Dir>
+    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Xbox360ADK\</Adk360Dir>
+    <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
+    <!-- The Silverlight360 SDK's shared library (NativeBuffer, BigEndian, DebugLog), as the Silverlight build finds it. -->
+    <Silverlight360Dir Condition="'$(Silverlight360Dir)' == ''">$(SILVERLIGHT360)</Silverlight360Dir>
+    <Silverlight360Dir Condition="'$(Silverlight360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\XboxSilverlightSdk\</Silverlight360Dir>
+    <Silverlight360Dir Condition="!HasTrailingSlash('$(Silverlight360Dir)')">$(Silverlight360Dir)\</Silverlight360Dir>
+    <Https360Dir Condition="'$(Https360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Https360\</Https360Dir>
+    <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The Silverlight app's sources this build shares, folder by folder (never its obj\). -->
+    <Compile Include="$(Silverdash360Src)Native\*.cs" LinkBase="Shared\Native" />
+    <Compile Include="$(Silverdash360Src)Model\*.cs" LinkBase="Shared\Model" />
+    <Compile Include="$(Silverdash360Src)Core\*.cs" LinkBase="Shared\Core" />
+    <Compile Include="$(Silverdash360Src)Services\**\*.cs" LinkBase="Shared\Services" />
+    <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\NativeBuffer.cs" Link="Shared\Common\NativeBuffer.cs" />
+    <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\DebugLog.cs" Link="Shared\Common\DebugLog.cs" />
+    <!-- Silverlight360.Https's client (https360.dll's wrapper), from its source beside this repo. -->
+    <Compile Include="$(Https360Dir)csharp\HttpsClient.cs" Link="Shared\Https360\HttpsClient.cs" />
+    <None Include="$(Https360Dir)https360.dll" Link="https360.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- English, built in as Strings.cs reads it; translations go beside default.xex as Strings.<language>.resources. -->
+    <EmbeddedResource Include="$(Silverdash360Src)Strings\Strings.resx" LogicalName="Silverdash360.Strings.resources" Link="Shared\Strings\Strings.resx" />
+  </ItemGroup>
+  <!-- The version, commit and build number Settings shows, as the Silverlight build writes them. -->
+  <PropertyGroup>
+    <Silverdash360Version Condition="'$(Silverdash360Version)' == ''">0.5.0</Silverdash360Version>
+  </PropertyGroup>
+  <Target Name="WriteBuildInfo" BeforeTargets="CoreCompile">
+    <!-- Here, as the output path is set after this file is read. -->
+    <PropertyGroup>
+      <BuildInfoFile>$(IntermediateOutputPath)BuildInfo.g.cs</BuildInfoFile>
+    </PropertyGroup>
+    <Exec Command="git rev-parse --short HEAD &gt; &quot;$(IntermediateOutputPath)commit.txt&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)" ContinueOnError="true" StandardErrorImportance="low" />
+    <Exec Command="git rev-list --count HEAD &gt; &quot;$(IntermediateOutputPath)commits.txt&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)" ContinueOnError="true" StandardErrorImportance="low" />
+    <Exec Command="git status --porcelain --untracked-files=no &gt; &quot;$(IntermediateOutputPath)changes.txt&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)" ContinueOnError="true" StandardErrorImportance="low" />
+    <ReadLinesFromFile File="$(IntermediateOutputPath)commit.txt" Condition="Exists('$(IntermediateOutputPath)commit.txt')">
+      <Output TaskParameter="Lines" PropertyName="BuildCommit" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(IntermediateOutputPath)commits.txt" Condition="Exists('$(IntermediateOutputPath)commits.txt')">
+      <Output TaskParameter="Lines" PropertyName="BuildNumber" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(IntermediateOutputPath)changes.txt" Condition="Exists('$(IntermediateOutputPath)changes.txt')">
+      <Output TaskParameter="Lines" ItemName="BuildChanges" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <BuildCommit Condition="'$(BuildCommit)' == ''">unknown</BuildCommit>
+      <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+      <BuildChanged>false</BuildChanged>
+      <BuildChanged Condition="'@(BuildChanges)' != ''">true</BuildChanged>
+    </PropertyGroup>
+    <ItemGroup>
+      <BuildInfoLine Include="// Written by the build (WriteBuildInfo in Silverdash360.Avalonia.csproj)." />
+      <BuildInfoLine Include="namespace Silverdash360" />
+      <BuildInfoLine Include="{" />
+      <BuildInfoLine Include="    internal static class BuildInfo" />
+      <BuildInfoLine Include="    {" />
+      <BuildInfoLine Include="        public const string Version = &quot;$(Silverdash360Version)&quot;%3B" />
+      <BuildInfoLine Include="        public const string Commit = &quot;$(BuildCommit)&quot;%3B" />
+      <BuildInfoLine Include="        public const int Number = $(BuildNumber)%3B" />
+      <BuildInfoLine Include="        public const bool Changed = $(BuildChanged)%3B" />
+      <BuildInfoLine Include="    }" />
+      <BuildInfoLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(BuildInfoFile)" Lines="@(BuildInfoLine)" Overwrite="true" />
+    <ItemGroup>
+      <Compile Include="$(BuildInfoFile)" />
+    </ItemGroup>
+  </Target>
+  <Import Project="$(Adk360Dir)msbuild\Adk360.targets" />
+</Project>

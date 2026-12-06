@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+#if !AVALONIA
 using Microsoft.Xbox;
+#endif
 using Silverdash360.Services;
 
 namespace Silverdash360.Core
@@ -21,6 +23,15 @@ namespace Silverdash360.Core
     /// </summary>
     public static class Languages
     {
+#if AVALONIA
+        // The console's language and locale from XAM, as the SDK's RuntimeHelpers gave them.
+        private static class RuntimeHelpers
+        {
+            public static uint GetLanguage() { return Silverdash360.Native.Xam.XGetLanguage(); }
+            public static uint GetLocale() { return Silverdash360.Native.Xam.XGetLocale(); }
+        }
+
+#endif
         /// <summary>The setting: a language's code, or empty to follow the console.</summary>
         public const string Setting = "language";
 
@@ -134,6 +145,7 @@ namespace Silverdash360.Core
         // Silverdash360 Latin, cut down from Selawik (tools/latin_font.py).
         private const string LatinFont = "Segoe Xbox Regular, /Silverdash360;component/Assets/Fonts/Silverdash360Latin.ttf#Silverdash360 Latin, Xbox JK";
 
+#if !AVALONIA
         /// <summary>
         /// The font for the language, on the frame every page and its text are
         /// in, when the runtime's default doesn't have its characters.
@@ -157,6 +169,7 @@ namespace Silverdash360.Core
                 Log.Write("The font {0} wasn't used: {1}", font, e.Message);
             }
         }
+#endif
 
         /// <summary>The language shown: the picked one if it's there, else the console's.</summary>
         public static string Resolve(string picked)
@@ -292,6 +305,10 @@ namespace Silverdash360.Core
         private static string UseForControls(string language)
         {
             string culture = SdkCulture(language, SdkStrings);
+#if AVALONIA
+            // No SDK controls to tell: the kit's take their text from the app.
+            return culture;
+#else
             try
             {
                 Microsoft.Xbox.Controls.Localization.Culture = RuntimeHelpers.CreateCustomCultureInfoForResources(culture);
@@ -301,6 +318,7 @@ namespace Silverdash360.Core
                 Log.Write("The controls' language wasn't set: {0}", e.Message);
             }
             return culture;
+#endif
         }
 
         private static string SdkCulture(string language, string prefix)

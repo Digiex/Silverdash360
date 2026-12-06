@@ -174,6 +174,10 @@ namespace Silverdash360.Native
         [DllImport("xam.xex", EntryPoint = "#973")]
         public static extern uint XGetLanguage();
 
+        // 0x3CE: DWORD XGetLocale()
+        [DllImport("xam.xex", EntryPoint = "#974")]
+        public static extern uint XGetLocale();
+
     }
 
     /// <summary>The kernel (xboxkrnl.exe), by ordinal.</summary>
