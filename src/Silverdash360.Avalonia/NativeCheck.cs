@@ -100,6 +100,25 @@ static class NativeCheck
             Require(palette.Accent.R > palette.Accent.G && palette.Accent.R > palette.Accent.B, $"the accent is {palette.Accent}, not red");
             return $"accent {palette.Accent}";
         });
+        Check("a decoded picture", () =>
+        {
+            // The red picture as a PNG, decoded as ImageService decodes art: its size, its pixels and its colours.
+            WriteableBitmap picture = new WriteableBitmap(64, 36);
+            Array.Fill(picture.Pixels, unchecked((int)0xFFD02020));
+            picture.Invalidate();
+            System.IO.MemoryStream png = new System.IO.MemoryStream();
+            picture.Bitmap.Save(png);
+            png.Position = 0;
+            BitmapImage decoded = new BitmapImage();
+            decoded.SetSource(png);
+            Require(decoded.PixelWidth == 64 && decoded.PixelHeight == 36, $"{decoded.PixelWidth}x{decoded.PixelHeight}");
+            int pixel = new WriteableBitmap(decoded).Pixels[0];
+            Require(pixel == unchecked((int)0xFFD02020), $"pixel 0x{pixel:X8}");
+            Theme.Palette palette = null;
+            Dispatcher.UIThread.Invoke(() => palette = Theme.PaletteFrom(decoded));
+            Require(palette != null && palette.Accent.R > palette.Accent.G, "not a red palette");
+            return $"{png.Length} bytes of PNG, pixel 0x{pixel:X8}, accent {palette.Accent}";
+        });
 
         Show($"{passed} passed, {failed} failed", failed == 0 ? Brushes.LightGreen : Brushes.OrangeRed, 24);
         Console.WriteLine($"NativeCheck: {passed} passed, {failed} failed");

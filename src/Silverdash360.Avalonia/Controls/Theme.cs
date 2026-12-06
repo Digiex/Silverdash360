@@ -217,6 +217,19 @@ namespace Silverdash360.Controls
         {
             try
             {
+                // Made from pixels (a raw wallpaper): those, a stride apart, as Avalonia scales only decoded images.
+                WriteableBitmap made = image as WriteableBitmap;
+                if (made != null)
+                {
+                    int[] all = made.Pixels;
+                    int step = Math.Max(1, all.Length / (SampleWidth * SampleHeight));
+                    int[] picked = new int[all.Length / step];
+                    for (int i = 0; i < picked.Length; i++)
+                    {
+                        picked[i] = all[i * step];
+                    }
+                    return picked;
+                }
                 Bitmap bitmap = image != null ? image.Bitmap : null;
                 if (bitmap == null)
                 {
