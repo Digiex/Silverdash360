@@ -71,6 +71,7 @@ public static class Dashboard
         Frame.Register(WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
         Frame.Register(ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
         Frame.Register(FilesPage.Address, () => new FilesPage(Context));
+        Frame.Register(SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
