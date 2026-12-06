@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
+using Adk360.Controls;
+using Adk360.Input;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Model;
@@ -33,13 +36,9 @@ namespace Silverdash360.Modules
             get { return Strings.Format("Home.Legend", Strings.Get(Context.Discs.IsTrayOpen ? "Home.Legend.CloseTray" : "Home.Legend.OpenTray")); }
         }
 
-        protected override FrameworkElement CreateView()
+        protected override Control CreateView()
         {
-            Grid view = new Grid();
-            view.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            view.RowDefinitions.Add(new RowDefinition { Height = new GridLength(300) });
-            view.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            view.RowDefinitions.Add(new RowDefinition { Height = new GridLength(140) });
+            Grid view = new Grid { RowDefinitions = new RowDefinitions("Auto,300,Auto,140") };
 
             Grid recentHeader = new Grid { Margin = new Thickness(0, 0, 0, 10) };
             recentHeader.Children.Add(Theme.TextBlock(Strings.Get("Home.JumpBackIn"), 22, Theme.SubText));
@@ -63,12 +62,12 @@ namespace Silverdash360.Modules
                 PadOutside = 24,
                 TileTemplate = covers,
             };
-            Grid.SetRow(recent, 1);
+            Avalonia.Controls.Grid.SetRow(recent, 1);
             view.Children.Add(recent);
 
             TextBlock appsHeader = Theme.TextBlock(Strings.Get("Home.Apps"), 22, Theme.SubText);
             appsHeader.Margin = new Thickness(0, 14, 0, 10);
-            Grid.SetRow(appsHeader, 2);
+            Avalonia.Controls.Grid.SetRow(appsHeader, 2);
             view.Children.Add(appsHeader);
 
             apps = new TileGrid
@@ -83,10 +82,10 @@ namespace Silverdash360.Modules
                 {
                     Title = ((TitleEntry)o).Name,
                     ArtSeed = ((TitleEntry)o).TitleId,
-                    Art = done => Context.Images.TitleArt((TitleEntry)o, Context.UserIndex, done),
+                    Art = done => Context.Images.TitleArt((TitleEntry)o, Context.UserIndex, image => done(image)),
                 }) { IconSize = 88 },
             };
-            Grid.SetRow(apps, 3);
+            Avalonia.Controls.Grid.SetRow(apps, 3);
             view.Children.Add(apps);
 
             foreach (TileGrid grid in new[] { recent, apps })
@@ -107,7 +106,7 @@ namespace Silverdash360.Modules
                         ShowSelected((TileGrid)sender);
                     }
                 };
-                grid.GotFocus += delegate(object sender, RoutedEventArgs e) { ShowSelected((TileGrid)sender); };
+                grid.GotFocus += delegate(object sender, FocusChangedEventArgs e) { ShowSelected((TileGrid)sender); };
                 grid.ItemButton += delegate(object sender, ItemEventArgs e)
                 {
                     if (e.Button == GamePadButton.X)
@@ -144,6 +143,8 @@ namespace Silverdash360.Modules
                     e.Handled = true;
                 }
             };
+            Grid = recent;
+            MoreGrids = new[] { apps };
             Context.Discs.Changed += delegate
             {
                 Refresh();

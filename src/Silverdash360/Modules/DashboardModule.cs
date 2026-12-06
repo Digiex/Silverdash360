@@ -35,6 +35,9 @@ namespace Silverdash360.Modules
         /// <summary>The grid in the view that takes focus and whose edges move the hub; set once View is made.</summary>
         TileGrid Grid { get; }
 
+        /// <summary>More grids in the view whose left and right edges move the hub; null for none.</summary>
+        TileGrid[] MoreGrids { get; }
+
         /// <summary>What the controller buttons do, for the hub's footer.</summary>
         string Legend { get; }
 
@@ -66,6 +69,8 @@ namespace Silverdash360.Modules
         public virtual string Legend { get { return Strings.Get("Hub.Section.Legend"); } }
 
         public TileGrid Grid { get; protected set; }
+
+        public TileGrid[] MoreGrids { get; protected set; }
 
         public Control View
         {
@@ -113,11 +118,12 @@ namespace Silverdash360.Modules
         private static readonly List<Func<DashboardContext, IDashboardModule>> Factories =
             new List<Func<DashboardContext, IDashboardModule>>
             {
+                c => new HomeModule(c),
                 c => new LibraryModule(c, "games", Strings.Get("Hub.Section.Games"), "Library.Games", 20, l => l.Games,
                                        Strings.Get("Library.NoGames")),
                 c => new LibraryModule(c, "apps", Strings.Get("Hub.Section.Apps"), "Library.Apps", 30, l => l.Apps,
                                        Strings.Get("Library.NoApps")),
-                // Still to come over from Silverlight: HomeModule, MediaModule, ProfileModule, SettingsModule.
+                // Still to come over from Silverlight: MediaModule, ProfileModule, SettingsModule.
             };
 
         /// <summary>Adds a section; call before the hub is shown.</summary>

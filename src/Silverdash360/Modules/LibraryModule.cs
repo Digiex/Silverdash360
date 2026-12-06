@@ -318,7 +318,8 @@ namespace Silverdash360.Modules
             {
                 return;
             }
-            grid.EmptyText = !Context.Library.IsLoaded ? Strings.Get("Library.Loading")
+            // Still reading, with nothing for this shelf yet: loading, not empty (a first start lists every package).
+            grid.EmptyText = !Context.Library.IsLoaded || Context.Library.IsLoading ? Strings.Get("Library.Loading")
                 : options.IsFiltered ? Strings.Get("Library.NoMatch") : emptyText;
             // Showing the new items selects one, so what was selected is kept first.
             string letter = lastLetter;

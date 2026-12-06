@@ -30,11 +30,14 @@ namespace Silverdash360.Pages
                     Silverdash360.Core.Log.Write("Hub: building {0}", module.Id);
                     Control view = module.View;
                     section.Grid = module.Grid;
+                    section.MoreGrids = module.MoreGrids;
                     return view;
                 },
+                Activate = module.Activate,
                 // A section made on an earlier visit is shown at once.
                 View = module.Grid != null ? module.View : null,
                 Grid = module.Grid,
+                MoreGrids = module.MoreGrids,
             }).ToList();
             status = Silverdash360.Controls.Theme.TextBlock("", 18, Silverdash360.Controls.Theme.SubText);
             status.HorizontalAlignment = HorizontalAlignment.Left;

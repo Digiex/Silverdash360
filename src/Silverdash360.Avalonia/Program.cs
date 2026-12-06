@@ -53,6 +53,7 @@ public static class Dashboard
         Context.CustomArt = new CustomArt(files);
         Context.Images.Custom = Context.CustomArt;
         Context.Discs = new DiscService(files, media);
+        Context.Discs.Start();
         Context.Updates = new UpdateService(files);
         Modules = ModuleRegistry.CreateAll(Context);
         library.Changed += delegate { Dispatcher.UIThread.Post(RefreshModules); };

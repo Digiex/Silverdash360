@@ -72,7 +72,7 @@ static class NativeCheck
             XboxFileSystem files = new XboxFileSystem();
             List<Drive> drives = files.AvailableDrives.ToList();
             Require(drives.Any(d => d.Name == "Hdd1"), "no hard drive");
-            List<FileEntry> root = files.ListDevice(@"\Device\Harddisk0\Partition1");
+            List<FileEntry> root = files.List("/Hdd1");
             Require(root.Count > 0, "the hard drive's root is empty");
             return $"{string.Join(", ", drives.Select(d => d.Name))}; {root.Count} entries in Hdd1's root";
         });
