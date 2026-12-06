@@ -15,6 +15,7 @@ using Adk360.Input;
 using Adk360.Platform;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Rendering;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
@@ -79,8 +80,31 @@ namespace Silverdash360.Debugging
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
             commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
             commands.Add("ui.clips", "", "What clips the focused grid: its tiles' and its ancestors' bounds and clips.", r => UiThread.Invoke(() => Clips()));
-            commands.Add("ui.hide", "<wallpaper|headers|topright|footer|logo|grid> on|off",
+            commands.Add("ui.hide", "<wallpaper|headers|topright|footer|status|legend|logo|grid> on|off",
                 "Hides a part of the hub, or shows it again, to see what drawing it costs.", HidePart);
+            commands.Add("ui.overlay", "<dirty|fps|layout|none>...",
+                "Avalonia's renderer overlays: the rects redrawn each frame, the frame rate, layout and render times.", Overlay);
+        }
+
+        private object Overlay(DebugRequest request)
+        {
+            RendererDebugOverlays overlays = RendererDebugOverlays.None;
+            foreach (string name in request.Args)
+            {
+                switch (name)
+                {
+                    case "dirty": overlays |= RendererDebugOverlays.DirtyRects; break;
+                    case "fps": overlays |= RendererDebugOverlays.Fps; break;
+                    case "layout": overlays |= RendererDebugOverlays.LayoutTimeGraph | RendererDebugOverlays.RenderTimeGraph; break;
+                    case "none": break;
+                    default: throw new DebugException("No overlay " + name + ".");
+                }
+            }
+            return UiThread.Invoke(() =>
+            {
+                TopLevel.GetTopLevel(Frame).RendererDiagnostics.DebugOverlays = overlays;
+                return new JsonObject { { "overlays", overlays.ToString() } };
+            });
         }
 
         private object MotionSettings(DebugRequest request)
@@ -173,6 +197,9 @@ namespace Silverdash360.Debugging
                     case "headers": control = hub.Headers; break;
                     case "topright": control = hub.TopRight; break;
                     case "footer": control = hub.Footer; break;
+                    // The footer's own grid: the status line (with the library's progress) left, the legend right.
+                    case "status": control = (hub.Footer.Children[0] as Grid)?.Children[0] as Control; break;
+                    case "legend": control = (hub.Footer.Children[0] as Grid)?.Children[1] as Control; break;
                     case "logo": control = hub.Logo; break;
                     case "grid": control = FocusedGrid(); break;
                     default: throw new DebugException("No part " + part + ".");
@@ -291,6 +318,8 @@ namespace Silverdash360.Debugging
                 state.Add("listView", shelf.ListView);
             }
             state.Add("imagesPending", context.Images.Pending);
+            // While the library is read, the footer's progress bar runs and every frame redraws it.
+            state.Add("libraryProgress", context.Library.CurrentProgress != null ? context.Library.CurrentProgress.Text : null);
             object focused = Focused();
             state.Add("focused", focused != null ? focused.GetType().Name : null);
             state.Add("frames", XboxApp.Frames);
