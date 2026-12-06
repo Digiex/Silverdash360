@@ -69,6 +69,7 @@ public static class Dashboard
         Frame.Register(StoragePage.Address, () => new StoragePage(Context));
         Frame.Register(ThemePage.Address, () => new ThemePage(Context));
         Frame.Register(WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
+        Frame.Register(ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
