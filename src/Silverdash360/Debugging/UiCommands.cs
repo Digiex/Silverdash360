@@ -532,6 +532,8 @@ namespace Silverdash360.Debugging
                     { "stepMs", stepMs },
                     { "tilesMade", TileGrid.TilesMade - tilesMade },
                     { "tileMakingMs", TileGrid.TileMakingMs - tileMakingMs },
+                    // Each gap between frames presented, for a histogram: steps of a vertical blank mean the frames wait for it.
+                    { "gaps", string.Join(",", gaps.Take(400).Select(g => g.ToString()).ToArray()) },
                 };
             }
         }
