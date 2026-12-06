@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Adk360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Model;
 
@@ -60,12 +61,75 @@ namespace Silverdash360.Controls
             return new Style { Label = "XBOX 360", Top = Rgb(0x9B, 0xD1, 0x4B), Bottom = Rgb(0x4E, 0x8F, 0x16) };
         }
 
-        /// <summary>A cover's parts: the root to show, and where the icon goes.</summary>
+        /// <summary>
+        /// A cover's parts: the root to show, and where the icon goes. A
+        /// tile keeps its cover and shows the next title's on it (Show),
+        /// rather than making one for each: a new one is new controls to
+        /// lay out and new text to shape, on every step of a scroll.
+        /// </summary>
         public sealed class Cover
         {
             public Grid Root;
             public Image Icon;
             public TextBlock Initials;
+            private GradientFill bodyBackground;
+            private GradientFill bandBackground;
+            private TextBlock label;
+
+            /// <summary>
+            /// The cover's parts; scale sizes the band's text and the
+            /// initials, 1 for a cover about 200 pixels wide.
+            /// </summary>
+            public Cover(double scale)
+            {
+                // The gradients are bitmaps (Gradients), drawn stretched:
+                // a gradient brush makes a new shader each time it's drawn.
+                Root = new Grid { RowDefinitions = new RowDefinitions("0.15*,0.85*") };
+                bodyBackground = new GradientFill();
+                Grid.SetRowSpan(bodyBackground, 2);
+                Root.Children.Add(bodyBackground);
+                Grid band = new Grid();
+                bandBackground = new GradientFill();
+                band.Children.Add(bandBackground);
+                label = Theme.TextBlock("", 18 * scale, Theme.Text);
+                label.FontWeight = FontWeight.Bold;
+                label.VerticalAlignment = VerticalAlignment.Center;
+                label.Margin = new Thickness(12 * scale, 0, 0, 0);
+                band.Children.Add(label);
+                Root.Children.Add(band);
+
+                // The icon over the middle of the body, clear of the name the
+                // tile writes along the bottom.
+                Grid body = new Grid { Margin = new Thickness(0, 0, 0, 44 * scale) };
+                Grid.SetRow(body, 1);
+                Initials = Theme.TextBlock("", 56 * scale, Theme.Text);
+                Initials.HorizontalAlignment = HorizontalAlignment.Center;
+                Initials.VerticalAlignment = VerticalAlignment.Center;
+                Initials.Opacity = 0.85;
+                body.Children.Add(Initials);
+                Icon = new Image
+                {
+                    Stretch = Stretch.Uniform,
+                    Width = 96 * scale,
+                    Height = 96 * scale,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                };
+                body.Children.Add(Icon);
+                Root.Children.Add(body);
+            }
+
+            /// <summary>Shows a title's cover: its kind's band and its initials, until SetIcon.</summary>
+            public void Show(TitleEntry title)
+            {
+                Style style = StyleOf(title);
+                bodyBackground.Bitmap = Gradients.Vertical(Shade(style.Bottom, 0.45), Shade(style.Bottom, 0.12));
+                bandBackground.Bitmap = Gradients.Vertical(style.Top, style.Bottom);
+                label.Text = style.Label;
+                Initials.Text = Theme.Initials(title.Name);
+                Initials.IsVisible = true;
+                Icon.Source = null;
+            }
 
             /// <summary>Puts the icon in, in place of the initials.</summary>
             public void SetIcon(System.Windows.Media.ImageSource icon)
@@ -81,50 +145,9 @@ namespace Silverdash360.Controls
         /// </summary>
         public static Cover For(TitleEntry title, double scale)
         {
-            Style style = StyleOf(title);
-            Grid root = new Grid
-            {
-                Background = Vertical(Shade(style.Bottom, 0.45), Shade(style.Bottom, 0.12)),
-                RowDefinitions = new RowDefinitions("0.15*,0.85*"),
-            };
-            Grid band = new Grid { Background = Vertical(style.Top, style.Bottom) };
-            TextBlock label = Theme.TextBlock(style.Label, 18 * scale, Theme.Text);
-            label.FontWeight = FontWeight.Bold;
-            label.VerticalAlignment = VerticalAlignment.Center;
-            label.Margin = new Thickness(12 * scale, 0, 0, 0);
-            band.Children.Add(label);
-            root.Children.Add(band);
-
-            // The icon over the middle of the body, clear of the name the
-            // tile writes along the bottom.
-            Grid body = new Grid { Margin = new Thickness(0, 0, 0, 44 * scale) };
-            Grid.SetRow(body, 1);
-            TextBlock initials = Theme.TextBlock(Theme.Initials(title.Name), 56 * scale, Theme.Text);
-            initials.HorizontalAlignment = HorizontalAlignment.Center;
-            initials.VerticalAlignment = VerticalAlignment.Center;
-            initials.Opacity = 0.85;
-            body.Children.Add(initials);
-            Image icon = new Image
-            {
-                Stretch = Stretch.Uniform,
-                Width = 96 * scale,
-                Height = 96 * scale,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            };
-            body.Children.Add(icon);
-            root.Children.Add(body);
-            return new Cover { Root = root, Icon = icon, Initials = initials };
-        }
-
-        internal static LinearGradientBrush Vertical(Color top, Color bottom, double bottomOffset = 1)
-        {
-            return new LinearGradientBrush
-            {
-                StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
-                EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
-                GradientStops = { new GradientStop(top, 0), new GradientStop(bottom, bottomOffset) },
-            };
+            Cover cover = new Cover(scale);
+            cover.Show(title);
+            return cover;
         }
 
         private static Color Rgb(byte r, byte g, byte b)

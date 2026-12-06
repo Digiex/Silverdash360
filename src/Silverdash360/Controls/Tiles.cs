@@ -77,11 +77,9 @@ namespace Silverdash360.Controls
             tile.Children.Add(tileParts.Art);
             ShowArt(tile, tileParts, title);
 
-            Grid caption = new Grid
-            {
-                VerticalAlignment = VerticalAlignment.Bottom,
-                Background = Covers.Vertical(Color.FromArgb(0x00, 0, 0, 0), Color.FromArgb(0xE0, 0, 0, 0), 0.55),
-            };
+            // The shade under the name: a bitmap drawn stretched (Gradients), not a gradient brush.
+            Grid caption = new Grid { VerticalAlignment = VerticalAlignment.Bottom };
+            caption.Children.Add(Gradients.VerticalFill(Color.FromArgb(0x00, 0, 0, 0), Color.FromArgb(0xE0, 0, 0, 0), 0.55));
             StackPanel text = new StackPanel { Margin = new Thickness(10, 22, 10, 8) };
             tileParts.Name = Theme.TextBlock(title.Name, 17, Theme.Text);
             tileParts.Subtitle = Theme.TextBlock(Subtitle(title), 13, Theme.SubText);
@@ -132,8 +130,7 @@ namespace Silverdash360.Controls
             tileParts.Art.Source = null;
             if (tileParts.Cover != null)
             {
-                tile.Children.Remove(tileParts.Cover.Root);
-                tileParts.Cover = null;
+                tileParts.Cover.Root.IsVisible = false;
             }
             images.BoxArt(title, delegate(ImageSource source)
             {
@@ -149,10 +146,26 @@ namespace Silverdash360.Controls
             });
             if (tileParts.Art.Source == null)
             {
-                Covers.Cover cover = Covers.For(title, 1);
-                tileParts.Cover = cover;
-                tile.Children.Insert(tile.Children.IndexOf(tileParts.Art), cover.Root);
-                images.TitleArt(title, userIndex(), cover.SetIcon);
+                // The tile's cover, kept from the title it showed before.
+                Covers.Cover cover = tileParts.Cover;
+                if (cover == null)
+                {
+                    cover = Covers.For(title, 1);
+                    tileParts.Cover = cover;
+                    tile.Children.Insert(tile.Children.IndexOf(tileParts.Art), cover.Root);
+                }
+                else
+                {
+                    cover.Show(title);
+                    cover.Root.IsVisible = true;
+                }
+                images.TitleArt(title, userIndex(), delegate(ImageSource icon)
+                {
+                    if (tileParts.Title == title)
+                    {
+                        cover.SetIcon(icon);
+                    }
+                });
             }
         }
 
