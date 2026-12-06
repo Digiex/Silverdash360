@@ -1,9 +1,16 @@
+// Silverdash's colours on Avalonia: the palette the theme service sets, the
+// brushes the pages draw with, and a wallpaper's colours. Colours are Silverlight's (Compat\Media.cs), which the
+// shared ThemeService builds palettes from, and turn into Avalonia's where they're drawn.
 using System;
 using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Color = System.Windows.Media.Color;
+using BitmapSource = System.Windows.Media.Imaging.BitmapSource;
+using WriteableBitmap = System.Windows.Media.Imaging.WriteableBitmap;
 
 namespace Silverdash360.Controls
 {
@@ -56,11 +63,18 @@ namespace Silverdash360.Controls
         private static Palette applied;
         private static string section;
 
-        // App.xaml's PageBackground stops.
         private static double[] DefaultOffsets()
         {
             return new[] { 0, 0.6, 1 };
         }
+
+        // The kit's own brushes (Adk360.Controls.Palette), so a theme recolours the kit's controls too.
+        public static readonly SolidColorBrush Accent = Adk360.Controls.Palette.Accent;
+        public static readonly SolidColorBrush Text = Adk360.Controls.Palette.Text;
+        public static readonly SolidColorBrush SubText = Adk360.Controls.Palette.SubText;
+        public static readonly SolidColorBrush Panel = Adk360.Controls.Palette.Panel;
+        public static readonly SolidColorBrush PanelHighlight = Adk360.Controls.Palette.PanelHighlight;
+        public static readonly SolidColorBrush Success = Adk360.Controls.Palette.Success;
 
         // What a selected tile grows past its slot by: 6% of the widest
         // tiles' 214 pixels on each side, and a little more.
@@ -68,23 +82,27 @@ namespace Silverdash360.Controls
 
         /// <summary>
         /// Room beside a grid for its selected tile to grow into, so a grid at
-        /// the page's edge keeps the tile inside the safe area; televisions
-        /// can crop the 64 pixels outside it. Made each time: a static
-        /// readonly struct can read as zero on the console's runtime.
+        /// the page's edge keeps the tile inside the safe area.
         /// </summary>
         public static Thickness GrowRoom
         {
             get { return new Thickness(GrowMargin, 0, GrowMargin, 0); }
         }
 
-        public static readonly SolidColorBrush Accent = new SolidColorBrush(Color.FromArgb(0xFF, 0x3F, 0xA9, 0xF5));
-        public static readonly SolidColorBrush Text = new SolidColorBrush(Colors.White);
-        public static readonly SolidColorBrush SubText = new SolidColorBrush(Color.FromArgb(0xFF, 0x9A, 0xA8, 0xB6));
-        public static readonly SolidColorBrush Panel = new SolidColorBrush(Color.FromArgb(0xFF, 0x1A, 0x22, 0x2C));
-        public static readonly SolidColorBrush PanelHighlight = new SolidColorBrush(Color.FromArgb(0xFF, 0x24, 0x30, 0x3E));
-        public static readonly SolidColorBrush Success = new SolidColorBrush(Color.FromArgb(0xFF, 0x6C, 0xC0, 0x4A));
+        /// <summary>The pages' background, top left to bottom right, which a section or a theme recolours.</summary>
+        public static readonly LinearGradientBrush PageBackground = new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(1, 1, RelativeUnit.Relative),
+            GradientStops =
+            {
+                new GradientStop(Avalonia.Media.Color.FromArgb(0xFF, 0x16, 0x20, 0x2C), 0),
+                new GradientStop(Avalonia.Media.Color.FromArgb(0xFF, 0x0A, 0x0E, 0x13), 0.6),
+                new GradientStop(Avalonia.Media.Color.FromArgb(0xFF, 0x0B, 0x16, 0x22), 1),
+            },
+        };
 
-        /// <summary>Silverdash's own colours, App.xaml's and the brushes' above.</summary>
+        /// <summary>Silverdash's own colours.</summary>
         public static Palette DefaultPalette()
         {
             return new Palette
@@ -104,7 +122,7 @@ namespace Silverdash360.Controls
         /// <summary>Whether the colours are Silverdash's own.</summary>
         public static bool IsDefault { get; private set; }
 
-        /// <summary>Sets the colours here and App.xaml's, which the pages' markup uses.</summary>
+        /// <summary>Sets the brushes' colours, which the pages draw with.</summary>
         public static void Apply(Palette palette, bool isDefault)
         {
             IsDefault = isDefault;
@@ -112,10 +130,6 @@ namespace Silverdash360.Controls
             SubText.Color = palette.SubText;
             Panel.Color = palette.Panel;
             PanelHighlight.Color = palette.PanelHighlight;
-            ResourceDictionary resources = Application.Current.Resources;
-            SetColor(resources, "Accent", palette.Accent);
-            SetColor(resources, "SubText", palette.SubText);
-            SetColor(resources, "Panel", palette.Panel);
             applied = palette;
             ShowBackground();
         }
@@ -132,36 +146,19 @@ namespace Silverdash360.Controls
 
         private static void ShowBackground()
         {
-            LinearGradientBrush background = Application.Current.Resources["PageBackground"] as LinearGradientBrush;
-            if (background == null)
-            {
-                return;
-            }
             Color[] colors;
             if (applied.Sections == null || section == null || !applied.Sections.TryGetValue(section, out colors))
             {
                 colors = applied.Background;
             }
             double[] offsets = applied.BackgroundOffsets ?? DefaultOffsets();
-            for (int i = 0; i < background.GradientStops.Count && i < colors.Length; i++)
+            for (int i = 0; i < PageBackground.GradientStops.Count && i < colors.Length; i++)
             {
-                background.GradientStops[i].Color = colors[i];
-                background.GradientStops[i].Offset = offsets[i];
+                PageBackground.GradientStops[i].Color = colors[i];
+                PageBackground.GradientStops[i].Offset = offsets[i];
             }
         }
 
-        private static void SetColor(ResourceDictionary resources, string key, Color color)
-        {
-            SolidColorBrush brush = resources[key] as SolidColorBrush;
-            if (brush != null)
-            {
-                brush.Color = color;
-            }
-        }
-
-        // The image is drawn this small to read its colours: a few hundred
-        // pixels say enough, where the whole image's pixels would be
-        // megabytes to copy on the console.
         private const int SampleWidth = 32;
         private const int SampleHeight = 18;
         private const int HueBuckets = 24;
@@ -229,40 +226,33 @@ namespace Silverdash360.Controls
             };
         }
 
-        // The image's pixels, drawn small; null when they can't be read.
+        // The image's pixels, scaled down small; null when they can't be read.
         private static int[] Sample(BitmapSource image)
         {
             try
             {
-                Image element = new Image
+                // Made from pixels (a raw wallpaper): those, a stride apart, as Avalonia scales only decoded images.
+                WriteableBitmap made = image as WriteableBitmap;
+                if (made != null)
                 {
-                    Source = image,
-                    Width = SampleWidth,
-                    Height = SampleHeight,
-                    Stretch = Stretch.Fill,
-                };
-                element.Measure(new Size(SampleWidth, SampleHeight));
-                element.Arrange(new Rect(0, 0, SampleWidth, SampleHeight));
-                WriteableBitmap small = new WriteableBitmap(SampleWidth, SampleHeight);
-                small.Render(element, null);
-                small.Invalidate();
-                int[] pixels = small.Pixels;
-                foreach (int pixel in pixels)
-                {
-                    if (pixel != 0)
+                    int[] all = made.Pixels;
+                    int step = Math.Max(1, all.Length / (SampleWidth * SampleHeight));
+                    int[] picked = new int[all.Length / step];
+                    for (int i = 0; i < picked.Length; i++)
                     {
-                        return pixels;
+                        picked[i] = all[i * step];
                     }
+                    return picked;
                 }
-                // Nothing drawn: the whole image's pixels instead, a stride apart.
-                int[] all = new WriteableBitmap(image).Pixels;
-                int step = Math.Max(1, all.Length / (SampleWidth * SampleHeight * 4));
-                int[] picked = new int[all.Length / step];
-                for (int i = 0; i < picked.Length; i++)
+                Bitmap bitmap = image != null ? image.Bitmap : null;
+                if (bitmap == null)
                 {
-                    picked[i] = all[i * step];
+                    return null;
                 }
-                return picked;
+                using (Bitmap small = bitmap.CreateScaledBitmap(new PixelSize(SampleWidth, SampleHeight), BitmapInterpolationMode.LowQuality))
+                {
+                    return BitmapSource.ReadPixels(small);
+                }
             }
             catch (Exception e)
             {
@@ -306,123 +296,32 @@ namespace Silverdash360.Controls
             }
         }
 
-        public static TextBlock TextBlock(string text, double size, Brush brush)
+        public static TextBlock TextBlock(string text, double size, IBrush brush)
         {
             return new TextBlock
             {
                 Text = text ?? "",
                 FontSize = size,
                 Foreground = brush,
+                TextTrimming = TextTrimming.CharacterEllipsis,
             };
-        }
-
-        /// <summary>
-        /// The text, or as much of it as fits in the width with "…" after it:
-        /// cut after any letter, so as much shows as fits. The runtime's
-        /// TextBlock has no TextTrimming, so it'd be cut through a letter.
-        /// </summary>
-        public static void Ellipsize(TextBlock block, string text, double width)
-        {
-            text = text ?? "";
-            double maxWidth = block.MaxWidth;
-            block.MaxWidth = double.PositiveInfinity;
-            try
-            {
-                if (Fits(block, text, width))
-                {
-                    return;
-                }
-                // Where it can be cut: after each letter (not inside a surrogate pair).
-                List<int> cuts = new List<int>();
-                for (int i = 1; i < text.Length; i++)
-                {
-                    if (text[i] < '\uDC00' || text[i] > '\uDFFF')
-                    {
-                        cuts.Add(i);
-                    }
-                }
-                // The longest that fits, by halves.
-                int low = -1;
-                int high = cuts.Count - 1;
-                while (low < high)
-                {
-                    int middle = (low + high + 1) / 2;
-                    if (Fits(block, Shortened(text, cuts[middle]), width))
-                    {
-                        low = middle;
-                    }
-                    else
-                    {
-                        high = middle - 1;
-                    }
-                }
-                block.Text = low >= 0 ? Shortened(text, cuts[low]) : "…";
-            }
-            finally
-            {
-                block.MaxWidth = maxWidth;
-            }
-        }
-
-        private static string Shortened(string text, int length)
-        {
-            return text.Substring(0, length).TrimEnd(' ', ',', '.', ';', ':', '-', '·') + "…";
-        }
-
-        private static bool Fits(TextBlock block, string text, double width)
-        {
-            block.Text = text;
-            block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            return block.DesiredSize.Width - block.Margin.Left - block.Margin.Right <= width + 0.5;
         }
 
         /// <summary>A colour of its own for each title, for art it doesn't have.</summary>
-        public static Brush PlaceholderBrush(uint seed)
+        public static IBrush PlaceholderBrush(uint seed)
         {
-            double hue = (seed * 2654435761u) % 360;
-            return new LinearGradientBrush
-            {
-                StartPoint = new Point(0, 0),
-                EndPoint = new Point(1, 1),
-                GradientStops =
-                {
-                    new GradientStop { Color = FromHsv(hue, 0.55, 0.55), Offset = 0 },
-                    new GradientStop { Color = FromHsv((hue + 40) % 360, 0.65, 0.28), Offset = 1 },
-                },
-            };
+            return Adk360.Controls.Palette.PlaceholderBrush(seed);
         }
 
         /// <summary>Up to two initials of a name, for placeholder art.</summary>
         public static string Initials(string name)
         {
-            string initials = "";
-            foreach (string word in (name ?? "").Split(new[] { ' ', '-', ':', '.' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                if (char.IsLetterOrDigit(word[0]))
-                {
-                    initials += char.ToUpperInvariant(word[0]);
-                }
-                if (initials.Length == 2)
-                {
-                    break;
-                }
-            }
-            return initials;
+            return Adk360.Controls.Palette.Initials(name);
         }
 
         private static Color FromHsv(double h, double s, double v)
         {
-            double c = v * s;
-            double x = c * (1 - Math.Abs(h / 60 % 2 - 1));
-            double m = v - c;
-            double r = 0, g = 0, b = 0;
-            if (h < 60) { r = c; g = x; }
-            else if (h < 120) { r = x; g = c; }
-            else if (h < 180) { g = c; b = x; }
-            else if (h < 240) { g = x; b = c; }
-            else if (h < 300) { r = x; b = c; }
-            else { r = c; b = x; }
-            return Color.FromArgb(0xFF, (byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
+            return Adk360.Controls.Palette.FromHsv(h, s, v);
         }
     }
 }

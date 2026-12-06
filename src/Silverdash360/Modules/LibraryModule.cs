@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
+using Adk360.Controls;
+using Adk360.Input;
+using Avalonia;
+using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Model;
@@ -29,7 +30,7 @@ namespace Silverdash360.Modules
         private readonly Func<Library, IEnumerable<TitleEntry>> select;
         private readonly string emptyText;
         private readonly ShelfOptions options;
-        private TileGrid grid;
+        private TileGrid grid { get { return Grid; } set { Grid = value; } }
         private bool listView;
 
         /// <summary>The shelf shows rows rather than covers.</summary>
@@ -104,7 +105,7 @@ namespace Silverdash360.Modules
             }
         }
 
-        protected override FrameworkElement CreateView()
+        protected override Control CreateView()
         {
             grid = new TileGrid();
             // A refresh remakes only the tiles that changed.
@@ -233,7 +234,7 @@ namespace Silverdash360.Modules
                 Detail = SystemService.FormatSize(title.TotalSize),
                 Progress = title.Played != null && title.Played.GamerscoreTotal > 0 ? title.Played.Progress : (double?)null,
                 ArtSeed = title.TitleId,
-                Art = done => Context.Images.TitleArt(title, Context.UserIndex, done),
+                Art = done => Context.Images.TitleArt(title, Context.UserIndex, image => done(image)),
                 Dimmed = !title.IsInstalled,
             };
         }

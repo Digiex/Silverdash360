@@ -137,4 +137,23 @@ background load"):
    is) and a theme's colours from a picture, each PASS or FAIL on screen and in the log. Build it with the ADK's
    `tools\Build-XboxApp.ps1 -Project src\Silverdash360.Avalonia\Silverdash360.Avalonia.csproj`. Not run under this
    build yet: anything that writes (console and network settings, updates, the self-install, the FTP and debug servers,
-   launching titles), and `System.Net.Requests`, which the ADK's runtime profile lacks.
+   launching titles).
+6. The UI, in place. On this branch the Silverlight build is no longer kept working: a file the port reaches is
+   changed to Avalonia where it is, in `src/Silverdash360`, and `Silverdash360.Avalonia.csproj` lists it. What other
+   apps could use goes into the ADK instead. Done so far:
+   - `Controls`: `Theme` (its brushes are the ADK's `Palette`'s, so a theme recolours the kit's controls), `Covers`,
+     and `Tiles` with the title's cover tile and `TileKeys`. The row, letter and mixed templates and the selection
+     moved to the ADK (`library/Adk360.Controls/Tiles.cs`). `TileGrid`, `FocusHelper`, `Motion`, `Marquee`,
+     `ButtonLegend`, `BackSelection` and `OnScreenKeyboard` are gone: the ADK's ports replace them.
+   - `Modules`: `DashboardModule` (a module now gives the hub its `Grid`), `DashboardContext`, `ShelfOptions` and
+     `LibraryModule`, the games and apps shelves. The registry lists only those so far; Home, Media, Profile and
+     Settings are still Silverlight.
+   - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections and the status line. `HubPage.xaml.cs` stays for
+     what it has that this hasn't yet (the profile, clock, logo swap, progress bar, the modules' legend, wallpapers).
+   - The app (`Silverdash360.Avalonia/Program.cs`) makes the services as `App.StartDashboard` did, and the pages in the
+     ADK's `AppFrame`; an address with no Avalonia page yet says so on the status line. `--native-check` runs
+     `NativeCheck` instead. The log has a heartbeat every 5 s (frames run and presented).
+
+   Run in xenia (2026-12-06): the library reads (25 titles, 24 of them apps, as xenia has them), the games shelf
+   says it has none, the apps shelf shows the one installed app (the shelf's default filter), and a change on screen
+   presents. Not yet on a console.

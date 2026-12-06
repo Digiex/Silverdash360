@@ -36,10 +36,20 @@ namespace System.Windows.Media
         public static Color Transparent => Color.FromArgb(0, 0xFF, 0xFF, 0xFF);
     }
 
-    /// <summary>An image the services hand the pages; Image is what an Avalonia Image control shows.</summary>
-    public abstract class ImageSource
+    /// <summary>
+    /// An image the services hand the pages. It is an Avalonia image itself, drawing Image, so an Image control's
+    /// Source takes it as Silverlight's did.
+    /// </summary>
+    public abstract class ImageSource : Avalonia.Media.IImage
     {
         public abstract Avalonia.Media.IImage Image { get; }
+
+        public Avalonia.Size Size => Image?.Size ?? default;
+
+        public void Draw(Avalonia.Media.DrawingContext context, Avalonia.Rect sourceRect, Avalonia.Rect destRect)
+        {
+            Image?.Draw(context, sourceRect, destRect);
+        }
     }
 
     /// <summary>Once a frame, on the UI thread, before the frame renders.</summary>

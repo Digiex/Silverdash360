@@ -1,6 +1,9 @@
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
+// The cover a title gets when the Marketplace has
+// no box art for it.
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
 using Silverdash360.Core;
 using Silverdash360.Model;
 
@@ -22,8 +25,6 @@ namespace Silverdash360.Controls
             public Color Bottom;
         }
 
-        // Made each time: a static readonly struct (Color) can read as zero
-        // on the console's runtime.
         private static Style StyleOf(TitleEntry title)
         {
             if (title.IsDisc)
@@ -67,10 +68,10 @@ namespace Silverdash360.Controls
             public TextBlock Initials;
 
             /// <summary>Puts the icon in, in place of the initials.</summary>
-            public void SetIcon(ImageSource icon)
+            public void SetIcon(System.Windows.Media.ImageSource icon)
             {
                 Icon.Source = icon;
-                Initials.Visibility = Visibility.Collapsed;
+                Initials.IsVisible = false;
             }
         }
 
@@ -83,35 +84,12 @@ namespace Silverdash360.Controls
             Style style = StyleOf(title);
             Grid root = new Grid
             {
-                Background = new LinearGradientBrush
-                {
-                    StartPoint = new Point(0, 0),
-                    EndPoint = new Point(0, 1),
-                    GradientStops =
-                    {
-                        new GradientStop { Color = Shade(style.Bottom, 0.45), Offset = 0 },
-                        new GradientStop { Color = Shade(style.Bottom, 0.12), Offset = 1 },
-                    },
-                },
+                Background = Vertical(Shade(style.Bottom, 0.45), Shade(style.Bottom, 0.12)),
+                RowDefinitions = new RowDefinitions("0.15*,0.85*"),
             };
-            root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(0.15, GridUnitType.Star) });
-            root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(0.85, GridUnitType.Star) });
-
-            Grid band = new Grid
-            {
-                Background = new LinearGradientBrush
-                {
-                    StartPoint = new Point(0, 0),
-                    EndPoint = new Point(0, 1),
-                    GradientStops =
-                    {
-                        new GradientStop { Color = style.Top, Offset = 0 },
-                        new GradientStop { Color = style.Bottom, Offset = 1 },
-                    },
-                },
-            };
+            Grid band = new Grid { Background = Vertical(style.Top, style.Bottom) };
             TextBlock label = Theme.TextBlock(style.Label, 18 * scale, Theme.Text);
-            label.FontWeight = FontWeights.Bold;
+            label.FontWeight = FontWeight.Bold;
             label.VerticalAlignment = VerticalAlignment.Center;
             label.Margin = new Thickness(12 * scale, 0, 0, 0);
             band.Children.Add(label);
@@ -137,6 +115,16 @@ namespace Silverdash360.Controls
             body.Children.Add(icon);
             root.Children.Add(body);
             return new Cover { Root = root, Icon = icon, Initials = initials };
+        }
+
+        internal static LinearGradientBrush Vertical(Color top, Color bottom, double bottomOffset = 1)
+        {
+            return new LinearGradientBrush
+            {
+                StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+                EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
+                GradientStops = { new GradientStop(top, 0), new GradientStop(bottom, bottomOffset) },
+            };
         }
 
         private static Color Rgb(byte r, byte g, byte b)

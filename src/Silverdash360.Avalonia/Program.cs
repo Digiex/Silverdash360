@@ -1,9 +1,21 @@
-// Silverdash360 on Avalonia: for now, the check that Silverdash's native layer answers under .NET on the console
-// (NativeCheck.cs), before its pages come over.
+// Silverdash360 on Avalonia: the dashboard's services made as App.xaml.cs's StartDashboard makes them, and the pages in
+// the kit's AppFrame, the hub first. With --native-check, NativeCheck.cs instead.
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Adk360.Controls;
 using Adk360.Platform;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Themes.Simple;
+using Avalonia.Threading;
+using Silverdash360.Core;
+using Silverdash360.Modules;
+using Silverdash360.Pages;
+using Silverdash360.Services;
+using Silverdash360.Services.Files;
+using Silverdash360.Services.Ftp;
+using Silverdash360.Services.Media;
 
 namespace Silverdash360;
 
@@ -14,5 +26,73 @@ public class App : Application
 
 public static class Program
 {
-    public static int Main(string[] args) => XboxApp.Run<App>(NativeCheck.View);
+    public static int Main(string[] args) =>
+        XboxApp.Run<App>(args.Contains("--native-check") ? NativeCheck.View : Dashboard.Start);
+}
+
+/// <summary>The dashboard's services and pages.</summary>
+public static class Dashboard
+{
+    public static DashboardContext Context { get; private set; }
+    public static IList<IDashboardModule> Modules { get; private set; }
+    public static AppFrame Frame { get; private set; }
+
+    public static Control Start()
+    {
+        Log.Sink = line => Console.WriteLine("log: " + line);
+        Languages.Start();
+        ProfileService profiles = new ProfileService();
+        // The console's packages, and with the test library setting made-up ones too (Services/TestLibrary.cs).
+        IContentSource content = new TestLibrary(new XamContentSource());
+        XboxFileSystem files = new XboxFileSystem();
+        Library library = new Library(content, profiles, new LibraryCache(), new ExecutableScanner(files));
+        MediaService media = new MediaService(files);
+        Context = new DashboardContext(library, profiles, new ImageService(content), new SystemService(),
+                                       new FtpServer(files), media, new ThemeService(library));
+        Context.CustomArt = new CustomArt(files);
+        Context.Images.Custom = Context.CustomArt;
+        Context.Discs = new DiscService(files, media);
+        Context.Updates = new UpdateService(files);
+        Modules = ModuleRegistry.CreateAll(Context);
+        library.Changed += delegate { Dispatcher.UIThread.Post(RefreshModules); };
+
+        Frame = new AppFrame();
+        Frame.Register(HubPage.Address, () => new HubPage(Context, Modules));
+        Context.Navigate = uri =>
+        {
+            string address = uri.OriginalString;
+            if (Frame.Has(address))
+            {
+                Frame.Navigate(address);
+            }
+            else
+            {
+                Log.Write("Not on Avalonia yet: {0}", address);
+                Context.ShowStatus("Not on Avalonia yet: " + address);
+            }
+        };
+        Frame.Navigate(HubPage.Address);
+        // Every 5 s in the log: frames run and presented, as a check that the loop goes on.
+        double nextBeat = XboxApp.Now + 5000;
+        XboxApp.Frame += () =>
+        {
+            if (XboxApp.Now < nextBeat)
+            {
+                return;
+            }
+            nextBeat += 5000;
+            Console.WriteLine("heartbeat: {0} frames, {1} presented", XboxApp.Frames, XboxApp.Presented);
+        };
+        Settings.Load();
+        library.Refresh();
+        return Frame;
+    }
+
+    private static void RefreshModules()
+    {
+        foreach (IDashboardModule module in Modules)
+        {
+            module.Refresh();
+        }
+    }
 }

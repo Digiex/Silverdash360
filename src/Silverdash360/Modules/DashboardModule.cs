@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using Silverdash360.Controls;
+using Adk360.Controls;
+using Avalonia.Controls;
 using Silverdash360.Core;
 
 namespace Silverdash360.Modules
@@ -30,7 +30,10 @@ namespace Silverdash360.Modules
         int Order { get; }
 
         /// <summary>The section's content, made once.</summary>
-        FrameworkElement View { get; }
+        Control View { get; }
+
+        /// <summary>The grid in the view that takes focus and whose edges move the hub; set once View is made.</summary>
+        TileGrid Grid { get; }
 
         /// <summary>What the controller buttons do, for the hub's footer.</summary>
         string Legend { get; }
@@ -48,7 +51,7 @@ namespace Silverdash360.Modules
     /// <summary>Base for sections, with the view made on first use.</summary>
     public abstract class DashboardModule : IDashboardModule
     {
-        private FrameworkElement view;
+        private Control view;
 
         protected DashboardModule(DashboardContext context)
         {
@@ -62,7 +65,9 @@ namespace Silverdash360.Modules
         public abstract int Order { get; }
         public virtual string Legend { get { return Strings.Get("Hub.Section.Legend"); } }
 
-        public FrameworkElement View
+        public TileGrid Grid { get; protected set; }
+
+        public Control View
         {
             get
             {
@@ -77,7 +82,7 @@ namespace Silverdash360.Modules
 
         public event EventHandler<EdgeEventArgs> EdgeReached;
 
-        protected abstract FrameworkElement CreateView();
+        protected abstract Control CreateView();
         public abstract void Activate();
         public abstract void Refresh();
 
@@ -93,13 +98,9 @@ namespace Silverdash360.Modules
             };
         }
 
-        protected void Focus(UIElement element)
+        protected void Focus(Control control)
         {
-            System.Windows.Controls.Control control = element as System.Windows.Controls.Control;
-            if (control != null)
-            {
-                FocusHelper.Focus(control);
-            }
+            FocusHelper.Focus(control);
         }
     }
 
@@ -112,14 +113,11 @@ namespace Silverdash360.Modules
         private static readonly List<Func<DashboardContext, IDashboardModule>> Factories =
             new List<Func<DashboardContext, IDashboardModule>>
             {
-                c => new HomeModule(c),
                 c => new LibraryModule(c, "games", Strings.Get("Hub.Section.Games"), "Library.Games", 20, l => l.Games,
                                        Strings.Get("Library.NoGames")),
                 c => new LibraryModule(c, "apps", Strings.Get("Hub.Section.Apps"), "Library.Apps", 30, l => l.Apps,
                                        Strings.Get("Library.NoApps")),
-                c => new MediaModule(c),
-                c => new ProfileModule(c),
-                c => new SettingsModule(c),
+                // Still to come over from Silverlight: HomeModule, MediaModule, ProfileModule, SettingsModule.
             };
 
         /// <summary>Adds a section; call before the hub is shown.</summary>
