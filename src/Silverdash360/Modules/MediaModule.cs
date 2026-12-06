@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Media;
+using Adk360.Controls;
+using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Services.Media;
@@ -42,7 +42,7 @@ namespace Silverdash360.Modules
             public Action Run;
         }
 
-        protected override FrameworkElement CreateView()
+        protected override Control CreateView()
         {
             list = new TileGrid
             {
@@ -58,6 +58,7 @@ namespace Silverdash360.Modules
                 }) { IconSize = 52 },
             };
             ForwardEdges(list, Edge.Left, Edge.Right);
+            Grid = list;
             list.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {
                 Entry entry = (Entry)e.Item;
@@ -77,11 +78,11 @@ namespace Silverdash360.Modules
                 return;
             }
             waiting = true;
-            UiIdle.Run(() =>
+            Core.UiIdle.Run(() =>
             {
                 waiting = false;
                 // Still on screen: the hub lets go of a section it moved on from.
-                if (list != null && VisualTreeHelper.GetParent(list) != null)
+                if (list != null && list.Parent != null)
                 {
                     // A disc or a USB drive may have come or gone since.
                     Refresh();
@@ -98,7 +99,7 @@ namespace Silverdash360.Modules
         /// <summary>Reads the drives and the disc again, off the UI thread: a disc can take a while to spin up.</summary>
         public override void Refresh()
         {
-            Background.Run(() =>
+            Core.Background.Run(() =>
             {
                 List<IMediaSource> found = Context.Media.Drives();
                 DiscKind kind = Context.Media.Disc();

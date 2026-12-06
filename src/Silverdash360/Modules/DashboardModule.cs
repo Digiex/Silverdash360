@@ -123,9 +123,9 @@ namespace Silverdash360.Modules
                                        Strings.Get("Library.NoGames")),
                 c => new LibraryModule(c, "apps", Strings.Get("Hub.Section.Apps"), "Library.Apps", 30, l => l.Apps,
                                        Strings.Get("Library.NoApps")),
+                c => new MediaModule(c),
                 c => new ProfileModule(c),
                 c => new SettingsModule(c),
-                // Still to come over from Silverlight: MediaModule.
             };
 
         /// <summary>Adds a section; call before the hub is shown.</summary>

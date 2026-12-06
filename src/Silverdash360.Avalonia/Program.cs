@@ -72,6 +72,9 @@ public static class Dashboard
         Frame.Register(ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
         Frame.Register(FilesPage.Address, () => new FilesPage(Context));
         Frame.Register(SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
+        Frame.Register(MediaPage.Address, () => new MediaPage(Context));
+        Frame.Register(PicturePage.Address, () => new PicturePage(Context));
+        Frame.Register(PlayerPage.Address, () => new PlayerPage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
