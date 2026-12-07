@@ -2071,7 +2071,7 @@
     <value>Sobre o Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Feito com o Silverlight360</value>
+    <value>Feito com o Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Procurar atualizações</value>

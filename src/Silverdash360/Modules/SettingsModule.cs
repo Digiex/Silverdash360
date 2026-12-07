@@ -120,17 +120,10 @@ namespace Silverdash360.Modules
                 new Entry { Title = Strings.Get("Settings.CheckForUpdates"), Detail = Strings.Get("Settings.CheckForUpdates.Detail"), Run = Context.CheckForUpdate },
                 new Entry { Title = Strings.Get("Settings.About"), Detail = "github.com/Digiex/Silverdash360" },
                 new Entry { Title = "Digiex", Detail = "digiex.net" },
-                new Entry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Silverlight360" },
+                new Entry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Xbox360ADK" },
                 new Entry { Title = Strings.Get("Settings.ReturnToDashboard"), Detail = Strings.Get("Settings.ReturnToDashboard.Detail"), Run = system.ExitToDashboard },
                 new Entry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(), Run = ToggleDebugServer },
             };
-            // XboxNGen's license asks apps with its native images to name it,
-            // so it's here when the dashboard runs compiled.
-            if (NativeImage())
-            {
-                int built = entries.IndexOf(entries.First(e => e.Id == BuiltWithId)) + 1;
-                entries.Insert(built, new Entry { Title = "XboxNGen", Detail = "github.com/Digiex/Silverlight360-XboxNGen" });
-            }
             // The welcome screen's settings, after the FTP server's switch.
             int basic = entries.IndexOf(entries.First(e => e.Id == FtpServerId)) + 1;
             foreach (BasicSetting setting in BasicSettings.All(Context))
@@ -165,34 +158,6 @@ namespace Silverdash360.Modules
             return Strings.Format(BuildInfo.Changed ? "Settings.Version.DetailChanged" : "Settings.Version.Detail",
                                   BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
         }
-
-#if AVALONIA
-        // On Avalonia it runs on .NET, AOT-compiled or not; XboxNGen's images are Silverlight's.
-        private static bool NativeImage()
-        {
-            return false;
-        }
-#else
-        private static bool? nativeImage;
-
-        // Whether the runtime loaded tools/Build.ps1's native image of the dashboard.
-        private static bool NativeImage()
-        {
-            if (nativeImage == null)
-            {
-                try
-                {
-                    nativeImage = Kernel.IsModuleLoaded("Silverdash360.ni.dll");
-                }
-                catch (Exception e)
-                {
-                    Log.Write("Couldn't tell whether the native image is loaded: {0}", e.Message);
-                    nativeImage = false;
-                }
-            }
-            return nativeImage.Value;
-        }
-#endif
 
         // The folders scanned, as "Hdd1 Games\360, Hdd1 Games\OG".
         private static string ScanFoldersDetail()

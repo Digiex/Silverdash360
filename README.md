@@ -1,6 +1,6 @@
 # Silverdash360
 
-A dashboard for the Xbox 360. It lists the games and apps on your console, with their box art, and starts them; plays your music, videos and pictures from the console's drives and from media servers on your network; and shares the console's drives over FTP. It runs on the console's own Silverlight platform, built with [Silverlight360](https://github.com/Digiex/Silverlight360).
+A dashboard for the Xbox 360. It lists the games and apps on your console, with their box art, and starts them; plays your music, videos and pictures from the console's drives and from media servers on your network; and shares the console's drives over FTP. This branch, `avalonia-port`, runs it on .NET 10 and Avalonia, built with the [Xbox 360 Homebrew App Development Kit](https://github.com/Digiex/Xbox360ADK); the released version, on the console's own Silverlight platform, is on `master`. [AVALONIA.md](AVALONIA.md) tracks the port.
 
 **[Documentation](https://digiex.github.io/Silverdash360/)** · **[Download](https://github.com/Digiex/Silverdash360/releases/latest)** · **[Digiex](https://digiex.net)**
 
@@ -26,7 +26,8 @@ A dashboard for the Xbox 360. It lists the games and apps on your console, with 
 
 ## Installing
 
-You need an Xbox 360 that runs homebrew (RGH or JTAG).
+You need an Xbox 360 that runs homebrew (RGH or JTAG). The releases are still the Silverlight version (`master`); this
+branch has none yet. To try it, build it (below) and copy the package to the console.
 
 1. Download the base package from the [Silverdash360 thread on Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) and extract it.
 2. Download the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) and extract its files over the base package's `Silverdash360` folder, replacing what's there.
@@ -62,13 +63,22 @@ Contributions and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.
 
 ## Building it yourself
 
-See [Development](docs/development.md): building with Silverlight360, the debug server and tests, releases and how it works.
+Set up the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) (its getting started guide), cloned beside this
+repository or named by the `ADK360` environment variable, then, from the ADK's folder:
+
+```powershell
+.\tools\Build-XboxApp.ps1 -Project <this repository>\src\Silverdash360.Avalonia\Silverdash360.Avalonia.csproj -Aot
+```
+
+The package is `src\Silverdash360.Avalonia\bin\Release\xbox`: copy the folder to the console and start its
+`default.xex`. [AVALONIA.md](AVALONIA.md) has how it's put together, and [tests/README.md](tests/README.md) the debug
+server and tests. The Silverlight build's pages are on `master`, to port from.
 
 ## License
 
 Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0, with an additional condition: projects made with it must reference this repository. See [LICENSE.md](LICENSE.md).
 
-It's built with [Silverlight360](https://github.com/Digiex/Silverlight360), which has its own license. Its HTTPS comes from [Silverlight360.Https](https://github.com/Digiex/Silverlight360.Https) (its releases, which `tools\Configure.ps1` downloads): libcurl, under curl's license, on Mbed TLS, under Apache 2.0, with Mozilla's root certificates, under MPL 2.0. Their notices go in the package beside them.
+It's built with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK), which has its own license; its THIRD-PARTY-NOTICES.md lists what the package holds besides (.NET, Avalonia, Skia and others). Two files of the [Silverlight360](https://github.com/Digiex/Silverlight360) SDK are in `src/Silverdash360.Avalonia/Common`, under its license. The fonts are Noto Sans and Noto Sans CJK, under the SIL Open Font License 1.1 (`src/Silverdash360/Assets/Fonts`), and `src/Silverdash360.Avalonia/ssl/cert.pem` is Mozilla's root certificates, under MPL 2.0.
 
 ## Trademarks
 

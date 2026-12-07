@@ -5,11 +5,6 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Resources;
-#if !AVALONIA
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Documents;
-#endif
 
 namespace Silverdash360.Core
 {
@@ -254,61 +249,6 @@ namespace Silverdash360.Core
             return strings;
         }
 
-#if !AVALONIA
-        /// <summary>
-        /// Strings.Key="..." in XAML: the element's text from the strings, as
-        /// Viaplay's Localization.Key: a TextBlock's or a Run's Text, a
-        /// button's Content, or the Text of a control that has one, such as
-        /// ButtonLegend.
-        /// </summary>
-        public static readonly DependencyProperty KeyProperty =
-            DependencyProperty.RegisterAttached("Key", typeof(string), typeof(Strings), new PropertyMetadata(null, KeyChanged));
-
-        public static string GetKey(DependencyObject element)
-        {
-            return (string)element.GetValue(KeyProperty);
-        }
-
-        public static void SetKey(DependencyObject element, string value)
-        {
-            element.SetValue(KeyProperty, value);
-        }
-
-        private static void KeyChanged(DependencyObject element, DependencyPropertyChangedEventArgs e)
-        {
-            string key = e.NewValue as string;
-            if (string.IsNullOrEmpty(key))
-            {
-                return;
-            }
-            string text = Get(key);
-            TextBlock block = element as TextBlock;
-            if (block != null)
-            {
-                block.Text = text;
-                return;
-            }
-            Run run = element as Run;
-            if (run != null)
-            {
-                run.Text = text;
-                return;
-            }
-            ContentControl content = element as ContentControl;
-            if (content != null)
-            {
-                content.Content = text;
-                return;
-            }
-            PropertyInfo property = element.GetType().GetProperty("Text", typeof(string));
-            if (property != null && property.CanWrite)
-            {
-                property.SetValue(element, text, null);
-                return;
-            }
-            Log.Write("Strings.Key {0} is on a {1}, which has no text", key, element.GetType().Name);
-        }
-#endif
     }
 
     /// <summary>Which plural form a count takes in a language (CLDR's rules, for whole numbers).</summary>

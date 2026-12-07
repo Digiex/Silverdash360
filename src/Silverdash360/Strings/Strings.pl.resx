@@ -2134,7 +2134,7 @@ Uruchomić ponownie teraz?</value>
     <value>O Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Zbudowano z Silverlight360</value>
+    <value>Zbudowano z Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Sprawdź aktualizacje</value>

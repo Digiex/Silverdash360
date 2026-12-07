@@ -3,9 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-#if !AVALONIA
-using Microsoft.Xbox;
-#endif
 using Silverdash360.Services;
 
 namespace Silverdash360.Core
@@ -23,7 +20,6 @@ namespace Silverdash360.Core
     /// </summary>
     public static class Languages
     {
-#if AVALONIA
         // The console's language and locale from XAM, as the SDK's RuntimeHelpers gave them.
         private static class RuntimeHelpers
         {
@@ -31,7 +27,6 @@ namespace Silverdash360.Core
             public static uint GetLocale() { return Silverdash360.Native.Xam.XGetLocale(); }
         }
 
-#endif
         /// <summary>The setting: a language's code, or empty to follow the console.</summary>
         public const string Setting = "language";
 
@@ -130,46 +125,6 @@ namespace Silverdash360.Core
             Log.Write("Language {0} (picked {1}; the console's {2}, country {3}; controls {4})", language,
                       Picked ?? "none", ConsoleLanguage ?? "unknown", ConsoleCountry ?? "unknown", sdk);
         }
-
-        // The font for Simplified Chinese, which the runtime's fonts (Xbox TC,
-        // Xbox JK) lack many characters of: Noto Sans SC, cut down to the
-        // characters the strings use (tools/cjk_font.py).
-        private const string SimplifiedChineseFont = "/Silverdash360;component/Assets/Fonts/NotoSansSC-Silverdash360.ttf#Noto Sans SC";
-
-        // The font for Traditional Chinese: the runtime's default font is Segoe
-        // Xbox with Xbox JK for what it hasn't, and Xbox JK lacks some
-        // Traditional Chinese characters Xbox TC has (tools/strings.py check).
-        private const string TraditionalChineseFont = "Segoe Xbox Regular, Xbox TC";
-
-        // The font for Turkish: Segoe Xbox has no ğ, Ğ or İ, which come from
-        // Silverdash360 Latin, cut down from Selawik (tools/latin_font.py).
-        private const string LatinFont = "Segoe Xbox Regular, /Silverdash360;component/Assets/Fonts/Silverdash360Latin.ttf#Silverdash360 Latin, Xbox JK";
-
-#if !AVALONIA
-        /// <summary>
-        /// The font for the language, on the frame every page and its text are
-        /// in, when the runtime's default doesn't have its characters.
-        /// </summary>
-        public static void UseFont(System.Windows.Controls.Control frame)
-        {
-            string font = Strings.Language == "zh-hans" ? SimplifiedChineseFont
-                        : Strings.Language == "zh-hant" ? TraditionalChineseFont
-                        : Strings.Language == "tr" ? LatinFont
-                        : null;
-            if (font == null)
-            {
-                return;
-            }
-            try
-            {
-                frame.FontFamily = new System.Windows.Media.FontFamily(font);
-            }
-            catch (Exception e)
-            {
-                Log.Write("The font {0} wasn't used: {1}", font, e.Message);
-            }
-        }
-#endif
 
         /// <summary>The language shown: the picked one if it's there, else the console's.</summary>
         public static string Resolve(string picked)
@@ -305,20 +260,8 @@ namespace Silverdash360.Core
         private static string UseForControls(string language)
         {
             string culture = SdkCulture(language, SdkStrings);
-#if AVALONIA
             // No SDK controls to tell: the kit's take their text from the app.
             return culture;
-#else
-            try
-            {
-                Microsoft.Xbox.Controls.Localization.Culture = RuntimeHelpers.CreateCustomCultureInfoForResources(culture);
-            }
-            catch (Exception e)
-            {
-                Log.Write("The controls' language wasn't set: {0}", e.Message);
-            }
-            return culture;
-#endif
         }
 
         private static string SdkCulture(string language, string prefix)

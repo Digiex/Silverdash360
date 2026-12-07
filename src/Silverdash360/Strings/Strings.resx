@@ -2748,7 +2748,7 @@ Restart now?</value>
     <comment>Row in settings</comment>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Built with Silverlight360</value>
+    <value>Built with Xbox360ADK</value>
     <comment>Row in settings; Silverlight360 is a project's name</comment>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">

@@ -2074,7 +2074,7 @@ Käynnistetäänkö nyt uudelleen?</value>
     <value>Tietoja Silverdash360:sta</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Tehty Silverlight360:lla</value>
+    <value>Tehty Xbox360ADK:lla</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Etsi päivityksiä</value>

@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-#if !AVALONIA
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.GamerServices;
-#endif
 using Silverdash360.Core;
 using Silverdash360.Services;
 using Silverdash360.Services.Ftp;
@@ -157,7 +153,6 @@ namespace Silverdash360.Modules
         public static void Ask(DashboardContext context, string title, string description, string text,
                                 Action<string> changed)
         {
-#if AVALONIA
             // XAM's keyboard through the kit's Guide, whose answer comes on the UI thread's frame.
             Adk360.Platform.Guide.ShowKeyboardAsync(title, description, text ?? "").ContinueWith(task =>
             {
@@ -173,31 +168,6 @@ namespace Silverdash360.Modules
                     Background.OnUi(() => changed(typed));
                 }
             });
-#else
-            SoftwareKeyboardInput keyboard = new SoftwareKeyboardInput
-            {
-                Title = title,
-                Description = description,
-                DefaultText = text,
-            };
-            keyboard.Completed += delegate(object sender, SoftwareKeyboardInputCompletedEventArgs e)
-            {
-                string typed = e.Error == null && !e.Cancelled && e.Result != null ? e.Result.Trim() : "";
-                if (typed.Length > 0)
-                {
-                    Background.OnUi(() => changed(typed));
-                }
-            };
-            try
-            {
-                keyboard.OpenAsync(PlayerIndex.One);
-            }
-            catch (Exception e)
-            {
-                Log.Write("The keyboard didn't open: {0}", e.Message);
-                context.ShowStatus(Strings.Format("Settings.KeyboardDidntOpen", e.Message));
-            }
-#endif
         }
     }
 }

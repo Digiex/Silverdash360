@@ -2,7 +2,7 @@
 
 The dashboard has a debug server: a TCP port that takes commands while it runs, for testing and debugging on a console that has no development kit. The tests here drive it from a PC.
 
-Every build has the server (`src\Silverdash360\Debugging\`); Settings > **Debug server**, the last setting, turns it on and off at once, and the choice is kept. It's on by default in Debug builds (`.\tools\Build.ps1 -Debug`) and off in Release ones (the `DebugServer` build property, which defines `DEBUG_SERVER` and sets the default).
+Every build has the server (`src\Silverdash360\Debugging\`); Settings > **Debug server**, the last setting, turns it on and off at once, and the choice is kept. It's off by default (on in a build that defines `DEBUG_SERVER`). A file named `debug-server` beside `default.xex` turns it on at the start, and the setting is kept.
 
 **It takes no password.** While it's on, anyone on the network can read what the dashboard knows, read files on its drives and drive its UI. Use it on a network you trust, and leave it off on builds for others.
 
@@ -11,7 +11,6 @@ Every build has the server (`src\Silverdash360\Debugging\`); Settings > **Debug 
 `tools/deploy.py` updates the dashboard on the console and starts the new build, so a change can go from the PC to the console and through the tests with one command:
 
 ```bash
-.\tools\Build.ps1 -Debug
 python tools/deploy.py 192.168.1.20
 python tools/deploy.py 192.168.1.20 -- --suite functional
 ```
@@ -27,9 +26,7 @@ A running dashboard's files aren't overwritten. When the target is where it runs
 
 When the dashboard isn't running, give another FTP server with `--ftp host:port --user ... --password ...` (a homebrew dashboard's, for one); the files go straight into the target, and you start it yourself. `--no-launch` uploads without starting anything, and `--full` uploads every file.
 
-A Release build can be deployed to as well once its debug server is on (Settings > **Debug server**); pass `--package src/Silverdash360/bin/Release/xbox` to deploy a Release build. The setting is kept, so the new build starts with the server on. Staging needs the running build's debug server, since that build does the install.
-
-A build made with `-NoNGen` has no native image. deploy.py renames the one already on the console to `Silverdash360.ni.dll.old`, which the dashboard deletes at its next start, since an image beside a newer `Silverdash360.dll` stops the runtime as it starts.
+The package is the Avalonia build's, `src/Silverdash360.Avalonia/bin/Release/xbox` (README.md, "Building it yourself"); `--package` names another. Staging needs the running build's debug server, since that build does the install.
 
 `tools/screenshot.py` saves what the dashboard shows as a PNG: the dashboard draws its screen into a file (`ui.screenshot`), and the script copies it off over the dashboard's FTP server.
 
@@ -37,7 +34,7 @@ A build made with `-NoNGen` has no native image. deploy.py renames the one alrea
 python tools/screenshot.py 192.168.1.20 menu.png
 ```
 
-Only what Silverlight draws is in it: the Guide, the console's notifications and video that the player puts on screen itself are missing.
+Only what the dashboard draws is in it: the Guide, the console's notifications and video that the player puts on screen itself are missing.
 
 `tools/docs_screenshots.py` takes the screenshots in `docs/images`, which the README, the docs and the website show. It goes to each screen, waits for its covers and the Silverdash360 logo, draws them all, then copies them off and saves them at 960x540; the shelves' views and the theme are put back afterwards. `--only` takes some of them again, `--title` and `--query` pick the title page and the search shown, and `--theme` takes them with another theme.
 
@@ -80,11 +77,7 @@ Performance numbers depend on the library, so compare runs on the same console w
 
 ### In xenia
 
-Run xenia-edge with `--systemlink_transport=off`, or its System Link emulation takes the socket and nothing listens on the PC. The port is above 1024, so xenia doesn't move it:
-
-```powershell
-.\tools\Run.ps1 -Seconds 30 -ExtraArgs '--systemlink_transport=off'
-```
+Run xenia-edge with `--systemlink_transport=off`, or its System Link emulation takes the socket and nothing listens on the PC. The port is above 1024, so xenia doesn't move it.
 
 Then, while it runs, point the tests at `127.0.0.1` with `--quick`.
 
@@ -171,4 +164,4 @@ A line is a command and its arguments, separated by spaces; an argument with spa
 - **A benchmark**: `Add` it in `BenchCommands`' constructor, with a function that prepares what it needs and returns one iteration.
 - **A test**: a function in one of `tests/suites/*.py` marked with `@test('suite')`. It gets a context: `t.call(command, args...)`, `t.check(condition, message)`, `t.equal(actual, expected, what)`, `t.skip(reason)`, `t.note(text)`, `t.metric(name, value)`, and `t.library()`, which waits until a library is shown (`settled=True` also waits for a refresh to end). See `tests/harness.py`.
 
-Keep in mind that the dashboard's code is interpreted on the console (see the Silverlight360 performance guide): a command that loops over thousands of items takes far longer there than in xenia.
+Keep in mind that the console is slow next to a PC: a command that loops over thousands of items takes far longer there than in xenia.

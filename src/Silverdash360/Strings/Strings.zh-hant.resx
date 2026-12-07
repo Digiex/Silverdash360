@@ -2074,7 +2074,7 @@
     <value>關於 Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>使用 Silverlight360 建置</value>
+    <value>使用 Xbox360ADK 建置</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>檢查更新</value>

@@ -10,7 +10,7 @@ dashboard's FTP server, so its messages aren't in them, and saved as
 960x540 PNGs. The shelf view and theme are put back as they were.
 
 What's on screen is the console's: its titles, the profile signed in and
-its theme. Take them in xenia with test content (tools/Run.ps1) for
+its theme. Fill the shelves with the test library (--test-library) for
 pictures to publish, or pick a theme with --theme.
 
 --language takes them in a language (es, pt...) as home.es.webp and so on,
@@ -19,8 +19,7 @@ which the docs' pages in that language show in place of home.webp
 unless it's in it already. --test-library fills the shelves with the test
 library's titles (library.test) for the pictures, and puts the setting back
 after. --content-root reads the pictures from xenia's content folder on the
-PC rather than over FTP. tools/Screenshots.ps1 does it all in xenia, a
-language at a time.
+PC rather than over FTP.
 """
 
 import argparse

@@ -1,9 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Silverdash360 on Avalonia and .NET 10, for the Xbox 360 Homebrew App Development Kit (AVALONIA.md). It compiles
-    the Silverlight app's own sources where they don't need Silverlight (its native layer, model and services) from
-    ..\Silverdash360, so the Silverlight build stays as it is; what Silverlight gave them comes from Compat\, and the
-    UI is written here on the kit's controls.
+    Silverdash360 on Avalonia and .NET 10, for the Xbox 360 Homebrew App Development Kit (AVALONIA.md). Its sources
+    are in ..\Silverdash360, folder by folder (the native layer, model, services, controls and pages). What the
+    Silverlight runtime gave them comes from Compat\, and the Silverlight360 SDK's DebugLog and NativeBuffer from Common\.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -11,25 +10,20 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>disable</Nullable>
     <RootNamespace>Silverdash360</RootNamespace>
-    <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
     <!-- Silverlight's code: obsolete calls and unused fields are its own business. -->
     <NoWarn>$(NoWarn);CS0618;CS0649;CS0169;CS0414;CS0067;SYSLIB0001;SYSLIB0014</NoWarn>
     <!-- The Xbox 360 ADK: the Adk360Dir property, else the ADK360 environment variable, else a clone beside this repo. -->
     <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(ADK360)</Adk360Dir>
     <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Xbox360ADK\</Adk360Dir>
     <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
-    <!-- The Silverlight360 SDK's shared library (NativeBuffer, BigEndian, DebugLog), as the Silverlight build finds it. -->
-    <Silverlight360Dir Condition="'$(Silverlight360Dir)' == ''">$(SILVERLIGHT360)</Silverlight360Dir>
-    <Silverlight360Dir Condition="'$(Silverlight360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\XboxSilverlightSdk\</Silverlight360Dir>
-    <Silverlight360Dir Condition="!HasTrailingSlash('$(Silverlight360Dir)')">$(Silverlight360Dir)\</Silverlight360Dir>
     <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
-    <!-- The Silverlight build's splash screen, shown from the launch until the first frame. -->
+    <!-- The splash screen, shown from the launch until the first frame. -->
     <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.jpg</Adk360SplashScreen>
     <!-- Its own fonts, in Fonts\ (below), not the kit's Inter. -->
     <Adk360InterFont>false</Adk360InterFont>
   </PropertyGroup>
   <ItemGroup>
-    <!-- The Silverlight app's sources this build shares, folder by folder (never its obj\). -->
+    <!-- The app's sources, folder by folder. -->
     <Compile Include="$(Silverdash360Src)Native\*.cs" LinkBase="Shared\Native" />
     <Compile Include="$(Silverdash360Src)Model\*.cs" LinkBase="Shared\Model" />
     <Compile Include="$(Silverdash360Src)Core\*.cs" LinkBase="Shared\Core" />
@@ -37,14 +31,11 @@
     <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
     <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" LinkBase="Shared\Controls" />
     <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs" LinkBase="Shared\Modules" />
-    <Compile Include="$(Silverdash360Src)Debugging\*.cs" Exclude="$(Silverdash360Src)Debugging\MediaCommands.cs;$(Silverdash360Src)Debugging\LayoutCommands.cs" LinkBase="Shared\Debugging" />
-    <!-- The pages on Avalonia, each a .cs of its own; the .xaml.cs files are the Silverlight build's. -->
-    <Compile Include="$(Silverdash360Src)Pages\*.cs" Exclude="$(Silverdash360Src)Pages\*.xaml.cs" LinkBase="Shared\Pages" />
-    <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\NativeBuffer.cs" Link="Shared\Common\NativeBuffer.cs" />
-    <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\DebugLog.cs" Link="Shared\Common\DebugLog.cs" />
-    <!-- Silverlight360.Https's client is Compat\Https.cs, over HttpClient and the host's OpenSSL: no https360.dll.
-         The CAs servers are checked against go where OpenSSL looks by default, game:\ssl\cert.pem. -->
-    <None Include="..\..\lib\Silverlight360.Https\cacert.pem" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="$(Silverdash360Src)Debugging\*.cs" LinkBase="Shared\Debugging" />
+    <Compile Include="$(Silverdash360Src)Pages\*.cs" LinkBase="Shared\Pages" />
+    <!-- HTTPS is Compat\Https.cs, over HttpClient and the host's OpenSSL. The certificate authorities servers are checked
+         against (Mozilla's, from https://curl.se/docs/caextract.html) go where OpenSSL looks, game:\ssl\cert.pem. -->
+    <None Update="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" />
     <!-- The fonts (Program.UseFonts, tools\avalonia_fonts.py), beside default.xex in Fonts\, with their licenses. -->
     <None Include="$(Silverdash360Src)Assets\Fonts\Avalonia\*.ttf" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(Silverdash360Src)Assets\Fonts\NotoSansSC-OFL.txt;$(Silverdash360Src)Assets\Fonts\NotoSans-OFL.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

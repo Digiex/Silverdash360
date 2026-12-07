@@ -2134,7 +2134,7 @@
     <value>О Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Создано на Silverlight360</value>
+    <value>Создано на Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Проверить обновления</value>

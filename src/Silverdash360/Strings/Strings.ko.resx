@@ -2074,7 +2074,7 @@
     <value>Silverdash360 정보</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Silverlight360으로 제작</value>
+    <value>Xbox360ADK으로 제작</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>업데이트 확인</value>

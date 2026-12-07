@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Silverdash360's strings: checks, test translations and the SDK's templates.
+"""Silverdash360's strings: checks and test translations.
 
 The strings are in src/Silverdash360/Strings (see its README.md):
 Strings.resx is English, built into Silverdash360.dll, and
@@ -19,18 +19,7 @@ Strings.<language>.resources beside default.xex.
       Writes Strings.<code>.resources (code: qps), a test language whose
       every string is English in brackets with accents, to put beside
       default.xex on a console or in xenia: text that stays plain English
-      wasn't moved into the strings. Not a translation to ship. When the
-      folder is a built package (src/Silverdash360/bin/Debug/xbox), the
-      SDK's controls get one too, from the runtime's.
-
-  python tools/strings.py sdk <runtime-package-folder>
-      Writes the SDK's own strings, the runtime's
-      Microsoft.Xbox.Strings.en-us.resources (its controls), as a .resx in
-      Strings/Microsoft.Xbox/base, to start a translation of them from, and
-      Microsoft.Xbox.DebugStrings.resources (its exceptions' messages), to
-      read: the runtime has them in English alone, and an app can't pick
-      another language for them. They're the runtime's, from your own donor app, so they
-      aren't in the repository (base is ignored).
+      wasn't moved into the strings. Not a translation to ship.
 
   python tools/strings.py compile <file.resx> [<out-folder>]
       Makes a .resx into the .resources file Silverdash360 reads (as the
@@ -52,7 +41,6 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 PROJECT = os.path.join(ROOT, 'src', 'Silverdash360')
 STRINGS = os.path.join(PROJECT, 'Strings')
 ENGLISH = os.path.join(STRINGS, 'Strings.resx')
-SDK = os.path.join(STRINGS, 'Microsoft.Xbox')
 
 RESX_HEADER = '''<?xml version="1.0" encoding="utf-8"?>
 <root>
@@ -79,6 +67,11 @@ XAML_USE = re.compile(r'Strings\.Key="([^"]+)"')
 PREFIX_USE = re.compile(r'Strings\.(Get|Format|Count)\(\s*"([^"]+\.)"\s*\+')
 LITERAL = re.compile(r'"([A-Z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"')
 PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:[,:][^}]*)?\}(?!\})')
+# Strings of the Silverlight build's screens that the Avalonia build hasn't yet (the on-screen keyboard, the
+# player's errors, installing an update): kept, with their translations, for when they're ported.
+NOT_PORTED = {'App.InstallingUpdate', 'App.SomethingWentWrong', 'App.UpdateFailed', 'Controls.Keyboard.Clear',
+              'Controls.Keyboard.Delete', 'Controls.Keyboard.Letters', 'Controls.Keyboard.Space',
+              'Hub.ReadingContent', 'Player.CantPlayBecause', 'Player.CouldNotOpen'}
 PLURAL_FORMS = ('One', 'Few', 'Many', 'Other')
 
 
@@ -261,6 +254,8 @@ def check():
         # Strings.cs uses Format.*; every language names itself with Language.Name.
         if any(key.startswith(p) for p in prefixes) or key == 'Language.Name' or key.startswith('Format.'):
             continue
+        if key in NOT_PORTED:
+            continue
         print('%s is in English but not used' % key)
         problems += 1
     for name in sorted(os.listdir(STRINGS)):
@@ -298,67 +293,36 @@ def check():
     return 1 if problems else 0
 
 
-# The runtime's fonts, beside default.xex: its default font is Segoe Xbox
-# with Xbox JK for the characters Segoe Xbox hasn't (npctrl.dll's
-# "Portable User Interface"); Core/Languages.cs puts Traditional Chinese
-# in Segoe Xbox with Xbox TC, Turkish in Segoe Xbox with Silverdash360 Latin
-# (tools/latin_font.py), and Simplified Chinese in Noto Sans SC.
-RUNTIME_FONTS = {'segoe': 'SegoeXbox-Regular.ttf', 'tc': 'XenonCLatin.ttf', 'jk': 'XenonJKLatin.ttf'}
-FONTS_OF = {'zh-hans': ['noto'], 'zh-hant': ['segoe', 'tc'], 'tr': ['segoe', 'latin', 'jk']}
-DEFAULT_FONTS = ['segoe', 'jk']
-
-
-def runtime_fonts():
-    """The folder with the runtime's fonts: a build's, else the SDK's."""
-    places = [os.path.join(PROJECT, 'bin', c, 'xbox') for c in ('Debug', 'Release')]
-    sdk = os.environ.get('SILVERLIGHT360') or os.path.join(os.path.dirname(ROOT), 'XboxSilverlightSdk')
-    runtime = os.path.join(sdk, 'runtime')
-    if os.path.isdir(runtime):
-        places += sorted((os.path.join(runtime, d, 'package') for d in os.listdir(runtime)), reverse=True)
-    for place in places:
-        if all(os.path.exists(os.path.join(place, f)) for f in RUNTIME_FONTS.values()):
-            return place
-    return None
+# The fonts Silverdash360 shows text in (tools/avalonia_fonts.py): Noto Sans,
+# then the Noto Sans CJK fonts, each a fallback of the one before.
+FONTS = os.path.join(PROJECT, 'Assets', 'Fonts', 'Avalonia')
 
 
 def check_font():
-    # A character none of a language's fonts has is shown as a box.
+    # A character none of the fonts has is shown as a box.
     try:
         from fontTools.ttLib import TTFont
     except ImportError:
         print('fontTools is not installed, so the fonts are not checked (pip install fonttools)')
         return 0
-    cmaps = {}
-    noto = os.path.join(PROJECT, 'Assets', 'Fonts', 'NotoSansSC-Silverdash360.ttf')
-    if os.path.exists(noto):
-        cmaps['noto'] = set(TTFont(noto).getBestCmap())
-    latin = os.path.join(PROJECT, 'Assets', 'Fonts', 'Silverdash360Latin.ttf')
-    if os.path.exists(latin):
-        cmaps['latin'] = set(TTFont(latin).getBestCmap())
-    place = runtime_fonts()
-    if place:
-        for name, file in RUNTIME_FONTS.items():
-            cmaps[name] = set(TTFont(os.path.join(place, file), lazy=True).getBestCmap())
-    else:
-        print("The runtime's fonts weren't found (build first), so only zh-hans's font is checked")
+    if not os.path.isdir(FONTS):
+        print('No fonts in %s, so the fonts are not checked' % FONTS)
+        return 0
+    has = set()
+    for name in os.listdir(FONTS):
+        if name.endswith(('.ttf', '.otf')):
+            has |= set(TTFont(os.path.join(FONTS, name), lazy=True).getBestCmap())
     problems = 0
     for name in sorted(os.listdir(STRINGS)):
         match = re.match(r'Strings(?:\.(.+))?\.resx$', name)
         if not match:
             continue
         language = match.group(1) or 'en'
-        path = os.path.join(STRINGS, name)
-        fonts = FONTS_OF.get(language, DEFAULT_FONTS)
-        if not all(f in cmaps for f in fonts):
-            continue
-        has = set().union(*(cmaps[f] for f in fonts))
-        missing = sorted(set(c for _, v, _ in read_resx(path) for c in v if ord(c) not in has and not c.isspace()))
+        missing = sorted(set(c for _, v, _ in read_resx(os.path.join(STRINGS, name))
+                             for c in v if ord(c) not in has and not c.isspace()))
         if missing:
             problems += 1
-            if language == 'zh-hans':
-                print('zh-hans: the font has no %s: run tools/cjk_font.py again' % ''.join(missing))
-            else:
-                print('%s: the fonts (%s) have no %s' % (language, ', '.join(RUNTIME_FONTS.get(f, f) for f in fonts), ''.join(missing)))
+            print('%s: no font has %s: run tools/avalonia_fonts.py again' % (language, ''.join(missing)))
     return problems
 
 
@@ -440,34 +404,6 @@ def pseudo(folder, code='qps'):
     out = os.path.join(folder, 'Strings.%s.resources' % code)
     write_resources(out, strings)
     print('Wrote %s: %d strings' % (out, len(strings)))
-    # The SDK's controls too, from the runtime's English in the package, as
-    # <code>-<code>: the culture Languages picks for a language without a
-    # country of its own.
-    for source, target in (('Microsoft.Xbox.Strings.en-us.resources', 'Microsoft.Xbox.Strings.%s-%s.resources'),):
-        path = os.path.join(folder, source)
-        if os.path.exists(path):
-            sdk_strings = read_resources(path)
-            # The letters the search keyboard (Rune) offers stay letters.
-            translated = {k: (v if k.startswith('Rune_') and k.endswith('Runes') else pseudo_text(v))
-                          for k, v in sdk_strings.items()}
-            name = target % (code, code)
-            write_resources(os.path.join(folder, name), translated)
-            print('Wrote %s: %d strings' % (name, len(translated)))
-    return 0
-
-
-def sdk(package):
-    base = os.path.join(SDK, 'base')
-    os.makedirs(base, exist_ok=True)
-    for source, target in (('Microsoft.Xbox.Strings.en-us.resources', 'Microsoft.Xbox.Strings.en-us.resx'),
-                           ('Microsoft.Xbox.DebugStrings.resources', 'Microsoft.Xbox.DebugStrings.resx')):
-        path = os.path.join(package, source)
-        if not os.path.exists(path):
-            print('%s is not in %s' % (source, package))
-            return 1
-        strings = read_resources(path)
-        write_resx(os.path.join(base, target), [(k, strings[k], None) for k in sorted(strings)])
-        print('Wrote %s: %d strings' % (os.path.join(base, target), len(strings)))
     return 0
 
 
@@ -498,8 +434,6 @@ def main(args):
         return add(rest[0])
     if command == 'pseudo' and len(rest) in (1, 2):
         return pseudo(*rest)
-    if command == 'sdk' and len(rest) == 1:
-        return sdk(rest[0])
     if command == 'compile' and len(rest) in (1, 2):
         return compile_resx(*rest)
     if command == 'dump' and len(rest) == 1:

@@ -36,12 +36,8 @@ namespace Silverdash360.Core
         public static DateTime? Local(ulong fileTime)
         {
             DateTime? utc = Utc(fileTime);
-#if AVALONIA
             // .NET here has no time zone (its local time is UTC): the console's settings give it.
             return utc.HasValue ? Services.ConsoleSettings.ToLocal(utc.Value) : (DateTime?)null;
-#else
-            return utc.HasValue ? utc.Value.ToLocalTime() : (DateTime?)null;
-#endif
         }
     }
 }

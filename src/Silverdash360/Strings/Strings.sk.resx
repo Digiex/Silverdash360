@@ -2104,7 +2104,7 @@ Reštartovať teraz?</value>
     <value>O aplikácii Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Vytvorené pomocou Silverlight360</value>
+    <value>Vytvorené pomocou Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Vyhľadať aktualizácie</value>

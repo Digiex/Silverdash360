@@ -2074,7 +2074,7 @@
     <value>A Silverdash360 névjegye</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Készült a Silverlight360-nal</value>
+    <value>Készült az Xbox360ADK-val</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Frissítések keresése</value>

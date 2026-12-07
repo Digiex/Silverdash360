@@ -2074,7 +2074,7 @@ Nu opnieuw opstarten?</value>
     <value>Over Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Gemaakt met Silverlight360</value>
+    <value>Gemaakt met Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Zoeken naar updates</value>

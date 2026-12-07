@@ -2074,7 +2074,7 @@ Riavviare ora?</value>
     <value>Informazioni su Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Creato con Silverlight360</value>
+    <value>Creato con Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Cerca aggiornamenti</value>

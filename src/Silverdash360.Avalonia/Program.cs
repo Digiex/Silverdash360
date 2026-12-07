@@ -1,4 +1,4 @@
-// Silverdash360 on Avalonia: the dashboard's services made as App.xaml.cs's StartDashboard makes them, and the pages in
+// Silverdash360 on Avalonia: the dashboard's services and modules, and the pages in
 // the kit's AppFrame, the hub first. With --native-check, or a file named native-check beside default.xex (as a devkit
 // run can't pass arguments), NativeCheck.cs instead.
 using System;

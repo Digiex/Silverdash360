@@ -1,7 +1,9 @@
 # Silverdash360 on Avalonia: what its UI needs (2026-12-06)
 
-Silverdash360 (`src/Silverdash360`) is a Silverlight dashboard for the Xbox 360. This is what its UI uses, and what
-each piece maps to under Avalonia 12 on .NET 10 for the console (Digiex/dotnet-runtime-xenon) with the Xbox 360 ADK
+Silverdash360 (`src/Silverdash360`) is a Silverlight dashboard for the Xbox 360. On this branch it runs on Avalonia
+alone: the Silverlight build (its project, `App.xaml`, the pages' `.xaml` and `.xaml.cs`, `LayoutCommands`,
+`MediaCommands`, and the tools that built, ran and released it) was taken out on 2026-12-07 and is on `master`, to port
+from. This is what its UI uses, and what each piece maps to under Avalonia 12 on .NET 10 for the console (Digiex/dotnet-runtime-xenon) with the Xbox 360 ADK
 (Digiex/Xbox360ADK): staged and run on the console already, in Avalonia but not tried here yet, or missing.
 
 ## The app's size and shape
@@ -81,8 +83,8 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
    sign-in, launching titles, XConfig, display mode). They stay as they are: since dotnet-runtime-xenon 1e6eb8184 a
    `[DllImport("xam.xex", EntryPoint = "#N")]` (or `xboxkrnl.exe`, or a DLL beside the title) resolves by ordinal
    through `XexGetModuleHandle` and `XexGetProcedureAddress`, loading a DLL that isn't loaded yet from `GAME:\`
-   (the fork's `src/mono/xsdk/README.md`, "P/Invoke"). Also `NativeBuffer` and `DebugLog` from the workspace's
-   `XboxSilverlightSdk\library\Silverlight360.Common`, compiled in by link.
+   (the fork's `src/mono/xsdk/README.md`, "P/Invoke"). Also `NativeBuffer` and `DebugLog`, copied from the
+   Silverlight360 SDK's `library/Silverlight360.Common` into `src/Silverdash360.Avalonia/Common`.
 7. **Networking.** Raw Winsock through P/Invoke, its own HTTP client, SSDP, an FTP server and `https360.dll` for TLS.
    .NET's sockets run here (dotnet-runtime-xenon's `src/mono/xsdk/tests/Sockets.cs` and `Tls.cs`), so these can move
    to `System.Net.Sockets` and `SslStream`. HTTPS has moved (2026-12-07). `Compat\Https.cs` is Silverlight360.Https's
@@ -127,9 +129,9 @@ background load"):
    and the hub's sections outlive its pages as they do in Silverdash: `Hub`'s section is static, and it takes its
    sections' edges while it's shown. The pages themselves are stand-ins (a title's page, settings groups); porting
    Silverdash's own pages needs the native layer.
-5. The app itself: `src/Silverdash360.Avalonia`. It compiles the Silverlight app's `Native`, `Model`, `Core` and
-   `Services` folders by link, so both builds share them; a shared file changes for this build only under
-   `#if AVALONIA` (`Strings.Key` and the SDK's fonts and controls are left out; `Languages` reads the console's language
+5. The app itself: `src/Silverdash360.Avalonia`. It compiles the app's `Native`, `Model`, `Core` and `Services`
+   folders by link. Until the Silverlight build was taken out, a shared file changed for this build under
+   `#if AVALONIA`; those blocks are resolved now (`Strings.Key` and the SDK's fonts and controls are gone; `Languages` reads the console's language
    and locale from XAM, `XGetLanguage` and `XGetLocale`, where the SDK's `RuntimeHelpers` gave them). What the services
    took from Silverlight comes from `Compat\`: `Color`, `ImageSource`, `BitmapImage` and `WriteableBitmap` (its
    `Pixels` premultiplied ARGB as Silverlight's, turned to Avalonia's BGRA on `Invalidate`), `DispatcherTimer`,
@@ -152,7 +154,7 @@ background load"):
    - `Modules`: all of them (Home, the games and apps shelves, Media, Profile, Settings), with `DashboardContext`,
      `ShelfOptions` and `BasicSettings`. A module gives the hub its `Grid`.
    - `Pages`: every page, each a C# file of its own (`Pages/*.cs`, built in code as the views already were; the
-     `.xaml` and `.xaml.cs` files stay beside them, unbuilt). `PageChrome` is what the pages' XAML had in common.
+     `.xaml` and `.xaml.cs` files are on `master`). `PageChrome` is what the pages' XAML had in common.
    - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections, and around it the profile and clock, the logo
      swap, the status line, the library's progress bar, the section's legend, the theme's wallpapers (decoded while the
      user is quiet), sections redrawn when the library or theme changes, sections built ahead out of sight
@@ -160,12 +162,12 @@ background load"):
      (`TopRight`, `Footer`, `Logo`, brushes, `SectionShown`, `ShowWallpaper`).
    - Not ported: **playback.** `PlayerPage` shows the queue and its entries and says the entry can't be played: the
      ADK has no audio or video playback (Silverlight had `MediaElement` and `MediaTransport`). Pictures do show
-     (`PicturePage`, fetched by HTTP and decoded off the UI thread). The debug server leaves out `MediaCommands` and
-     `LayoutCommands`; `ui.press` raises the button's routed event on the focused control.
+     (`PicturePage`, fetched by HTTP and decoded off the UI thread). The debug server has no `MediaCommands` or
+     `LayoutCommands` (Silverlight's, on `master`); `ui.press` raises the button's routed event on the focused control.
    - Seen in xenia (2026-12-06): every page opens and goes back; the media section lists its sources; the theme
      editor's swatches preview and B puts the colour back; the files page walks the drives. System settings can't
      read the console's settings in xenia (`XConfig.DisplayDiscovery`, XAM ordinal 638, isn't there).
-   - The app (`Silverdash360.Avalonia/Program.cs`) makes the services as `App.StartDashboard` did, and the pages in the
+   - The app (`Silverdash360.Avalonia/Program.cs`) makes the services as the Silverlight build's `App.StartDashboard` did, and the pages in the
      ADK's `AppFrame`; an address with no Avalonia page yet says so on the status line. `--native-check` runs
      `NativeCheck` instead. The log has a heartbeat every 5 s (frames run and presented).
 

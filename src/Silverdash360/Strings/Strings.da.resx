@@ -2074,7 +2074,7 @@ Genstart nu?</value>
     <value>Om Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Bygget med Silverlight360</value>
+    <value>Bygget med Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Søg efter opdateringer</value>

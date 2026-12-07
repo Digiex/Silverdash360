@@ -2074,7 +2074,7 @@ Starta om nu?</value>
     <value>Om Silverdash360</value>
   </data>
   <data name="Settings.BuiltWith" xml:space="preserve">
-    <value>Byggt med Silverlight360</value>
+    <value>Byggt med Xbox360ADK</value>
   </data>
   <data name="Settings.CheckForUpdates" xml:space="preserve">
     <value>Sök efter uppdateringar</value>

@@ -50,10 +50,6 @@ namespace Silverdash360.Debugging
             commands.Add("net.address", "", "The console's address from XNetGetTitleXnAddr.", r => Address());
             commands.Add("net.fetch", "<url> [timeoutMs] [accept]", "A GET through the platform's HttpWebRequest (HTTPS too): the status, or the error.", Fetch);
             commands.Add("net.https", "<url> [timeoutSeconds]", "A GET through Silverlight360.Https (TLS 1.2 and 1.3): the status, TLS, size and time, or the error.", Https);
-#if !AVALONIA
-            commands.Add("net.dropin", "[http]", "Sends the platform's https:// requests (and with http, http://) through Silverlight360.Https's HttpsWebRequest, from now until the dashboard starts again; net.fetch and net.webclient then use it.",
-                         r => HttpsRequestCreator.Register(r.Arg(0, "") == "http"));
-#endif
             commands.Add("net.webclient", "<url> [timeoutMs] [body]", "A WebClient.DownloadStringAsync, or with a body UploadStringAsync (a POST): the length, the start, or the error.", WebClientGet);
             commands.Add("fs.drives", "", "The drives the dashboard knows and which are present.", r => Drives());
             commands.Add("fs.list", "<path>", "A folder's entries, such as /Hdd1/Content.", List);
