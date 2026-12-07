@@ -19,3 +19,4 @@ System.Private.Uri
 System.Net.Http
 System.Private.Xml
 System.Private.Xml.Linq
+System.Console
