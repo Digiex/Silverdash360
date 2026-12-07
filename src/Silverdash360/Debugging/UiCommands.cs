@@ -87,6 +87,8 @@ namespace Silverdash360.Debugging
                          r => { int code = r.Int(0, 0); UiThread.Invoke(() => XboxApp.Exit(code)); return new JsonObject { { "exiting", code } }; });
             commands.Add("ui.textbench", "[text] [count] [width]",
                          "Times laying a TextBlock's text out: a TextLabel measured and arranged, and a TextLayout alone, with and without trimming.", r => UiThread.Invoke(() => TextBench(r)));
+            commands.Add("ui.tilebench", "[count]",
+                         "Times making tiles for the focused grid's items, in steps: the template's Create, joining a hidden panel beside the grid (styles, templates), and measure with arrange. The tiles are taken away after.", r => UiThread.Invoke(() => TileBench(r)));
             commands.Add("ui.clips", "", "What clips the focused grid: its tiles' and its ancestors' bounds and clips.", r => UiThread.Invoke(() => Clips()));
             commands.Add("ui.hide", "<wallpaper|headers|topright|footer|status|legend|logo|grid> on|off",
                 "Hides a part of the hub, or shows it again, to see what drawing it costs.", HidePart);
@@ -548,6 +550,50 @@ namespace Silverdash360.Debugging
             Thread.Sleep(duration);
             UiThread.Invoke(() => timer.Stop());
             return timer.Result(duration);
+        }
+
+        private object TileBench(DebugRequest request)
+        {
+            TileGrid grid = FocusedGrid();
+            if (grid == null || grid.Items == null || grid.Items.Count == 0 || grid.TileTemplate == null)
+            {
+                throw new DebugException("No grid with items is focused.");
+            }
+            int count = Math.Min(Math.Max(1, request.Int(0, 20)), grid.Items.Count);
+            Panel host = grid.Parent as Panel;
+            if (host == null)
+            {
+                throw new DebugException("The grid's parent isn't a panel.");
+            }
+            Canvas canvas = new Canvas { IsHitTestVisible = false, Opacity = 0 };
+            host.Children.Add(canvas);
+            long create = 0, attach = 0, layout = 0;
+            System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
+            for (int i = 0; i < count; i++)
+            {
+                object item = grid.Items[grid.Items.Count - 1 - i];
+                watch.Restart();
+                Control tile = grid.TileTemplate.Create(item);
+                create += watch.ElapsedTicks;
+                watch.Restart();
+                canvas.Children.Add(tile);
+                attach += watch.ElapsedTicks;
+                watch.Restart();
+                tile.Measure(new Size(200, 280));
+                tile.Arrange(new Rect(0, 0, 200, 280));
+                layout += watch.ElapsedTicks;
+            }
+            canvas.Children.Clear();
+            host.Children.Remove(canvas);
+            double perTile = 1000.0 / System.Diagnostics.Stopwatch.Frequency / count;
+            return new JsonObject
+            {
+                { "tiles", count },
+                { "createMs", create * perTile },
+                { "attachMs", attach * perTile },
+                { "layoutMs", layout * perTile },
+                { "totalMs", (create + attach + layout) * perTile },
+            };
         }
 
         private object TextBench(DebugRequest request)
