@@ -33,8 +33,35 @@ public class App : Application
 
 public static class Program
 {
-    public static int Main(string[] args) =>
-        XboxApp.Run<App>(args.Contains("--native-check") || System.IO.File.Exists("native-check") ? NativeCheck.View : Dashboard.Start);
+    public static int Main(string[] args)
+    {
+        Log.Sink = line => Console.WriteLine("log: " + line);
+        // The language first: it orders the fonts.
+        Languages.Start();
+        return XboxApp.Run<App>(args.Contains("--native-check") || System.IO.File.Exists("native-check") ? NativeCheck.View : Dashboard.Start,
+                                UseFonts);
+    }
+
+    // Silverdash's fonts (tools/avalonia_fonts.py), in Fonts\ beside default.xex, in place of the kit's Inter: Noto Sans
+    // for Latin, Greek and Cyrillic, and the Noto Sans CJK fonts for Chinese, Japanese and Korean, the console language's
+    // first, as each draws the characters they share the way its own language writes them. The CJK fonts (3.1 MB) are
+    // read when a text first needs one.
+    static void UseFonts(AppBuilder builder)
+    {
+        string[] cjk = Strings.Language switch
+        {
+            "ja" => new[] { "Noto Sans JP", "Noto Sans SC", "Noto Sans KR" },
+            "ko" => new[] { "Noto Sans KR", "Noto Sans SC", "Noto Sans JP" },
+            _ => new[] { "Noto Sans SC", "Noto Sans JP", "Noto Sans KR" },
+        };
+        var later = new Dictionary<string, string>
+        {
+            ["Noto Sans SC"] = "NotoSansSC-Avalonia.ttf",
+            ["Noto Sans JP"] = "NotoSansJP-Avalonia.ttf",
+            ["Noto Sans KR"] = "NotoSansKR-Avalonia.ttf",
+        };
+        AppFonts.Use(builder, "Silverdash360", "Fonts", "Noto Sans", cjk, later);
+    }
 }
 
 /// <summary>The dashboard's services and pages.</summary>
@@ -46,7 +73,6 @@ public static class Dashboard
 
     public static Control Start()
     {
-        Log.Sink = line => Console.WriteLine("log: " + line);
         XboxApp.Mark("Dashboard.Start");
         // On the debug channel too, whose timestamps time a launch (Xbox360ADK docs/console-runs.md, "Startup").
         XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented");

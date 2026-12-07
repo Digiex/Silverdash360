@@ -25,6 +25,8 @@
     <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
     <!-- The Silverlight build's splash screen, shown from the launch until the first frame. -->
     <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.jpg</Adk360SplashScreen>
+    <!-- Its own fonts, in Fonts\ (below), not the kit's Inter. -->
+    <Adk360InterFont>false</Adk360InterFont>
   </PropertyGroup>
   <ItemGroup>
     <!-- The Silverlight app's sources this build shares, folder by folder (never its obj\). -->
@@ -43,13 +45,27 @@
     <!-- Silverlight360.Https's client is Compat\Https.cs, over HttpClient and the host's OpenSSL: no https360.dll.
          The CAs servers are checked against go where OpenSSL looks by default, game:\ssl\cert.pem. -->
     <None Include="..\..\lib\Silverlight360.Https\cacert.pem" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The fonts (Program.UseFonts, tools\avalonia_fonts.py), beside default.xex in Fonts\, with their licenses. -->
+    <None Include="$(Silverdash360Src)Assets\Fonts\Avalonia\*.ttf" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(Silverdash360Src)Assets\Fonts\NotoSansSC-OFL.txt;$(Silverdash360Src)Assets\Fonts\NotoSans-OFL.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- The pictures the pages show (PageChrome.Asset), beside default.xex in Assets\. -->
     <None Include="$(Silverdash360Src)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- English, built in as Strings.cs reads it; translations go beside default.xex as Strings.<language>.resources. -->
     <EmbeddedResource Include="$(Silverdash360Src)Strings\Strings.resx" LogicalName="Silverdash360.Strings.resources" Link="Shared\Strings\Strings.resx" />
+    <Translation Include="$(Silverdash360Src)Strings\Strings.*.resx" />
   </ItemGroup>
+  <Target Name="BuildTranslations" BeforeTargets="AssignTargetPaths" Condition="'@(Translation)' != ''">
+    <MakeDir Directories="$(IntermediateOutputPath)Strings" />
+    <GenerateResource Sources="@(Translation)" OutputResources="@(Translation->'$(IntermediateOutputPath)Strings\%(Filename).resources')"
+                      ExecuteAsTool="false">
+      <Output TaskParameter="OutputResources" ItemName="_TranslationFile" />
+    </GenerateResource>
+    <ItemGroup>
+      <None Include="@(_TranslationFile)" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
   <!-- The version, commit and build number Settings shows, as the Silverlight build writes them. -->
   <PropertyGroup>
     <Silverdash360Version Condition="'$(Silverdash360Version)' == ''">0.5.0</Silverdash360Version>

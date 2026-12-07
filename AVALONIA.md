@@ -31,7 +31,7 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
 | `BitmapImage.SetSource(MemoryStream)` of PNG and JPEG; an LRU cache of 120 images | `new Bitmap(stream)`, or `Bitmap.DecodeToWidth` to decode small; Avalonia's can decode on any thread | run (`tiles`: JPEGs decoded on a thread of their own, 6 ms each) |
 | `WriteableBitmap` built from raw RGB; `.Pixels` read for palettes | `WriteableBitmap` and `Lock()` | WriteableBitmap run (the bench's frame) |
 | `WriteableBitmap.Render(element)` (colour sampling, debug screenshots) | `RenderTargetBitmap` | not tried |
-| Custom fonts: embedded TTFs per language (Latin, Noto Sans SC), system Segoe Xbox | `FontManagerOptions`, an embedded font collection | Inter embedded and run; CJK fonts not tried |
+| Custom fonts: embedded TTFs per language (Latin, Noto Sans SC), system Segoe Xbox | the ADK's `AppFonts`: font files in `Fonts\`, CJK fonts read when needed | run: Noto Sans and Noto Sans SC/JP/KR ("Fonts" below) |
 | `GamePadButtonDown`, `GamePadThumbStickMoved`, `GamePadTriggerMoved` on the focused control | routed events of the ADK's `library/Adk360.Platform/GamePad.cs`, raised by its `GamePadInput` | run (`grid`) |
 | Hand-made ellipsis | `TextTrimming` | — |
 | The `core:Strings.Key` attached property, resx in 24 languages | an attached property of its own; resx works the same | resources not tried |
@@ -229,6 +229,34 @@ saved: the launch went from 5.1–5.3 s to 5.4–5.6 s.
 
 Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.
+
+## Fonts (2026-12-07)
+
+The Avalonia build doesn't use the ADK's Inter (the project sets `Adk360InterFont` to false). `Program.UseFonts`
+hands the ADK's `AppFonts` the fonts in `Fonts\` beside default.xex:
+
+| file | what | size |
+|---|---|---|
+| NotoSans-Regular.ttf, NotoSans-Bold.ttf | Latin, Greek, Cyrillic, every text's default | 192, 193 KB |
+| NotoSansSC-Avalonia.ttf | Chinese: the zh-hans and zh-hant strings, GB2312 level 1 | 1.3 MB |
+| NotoSansJP-Avalonia.ttf | Japanese: the ja strings, kana, JIS level 1 | 1.3 MB |
+| NotoSansKR-Avalonia.ttf | Korean: the ko strings, KS X 1001's hangul | 0.5 MB |
+
+The CJK fonts are fallbacks, the console language's first (as each draws the characters they share its own
+language's way), and each is read the first time a text needs it. Game names in other scripts come out in whichever
+font has the character.
+
+`tools/avalonia_fonts.py <folder>` makes them from Noto Sans's and Noto Sans CJK's variable fonts in `<folder>`
+(NotoSans.ttf, NotoSansSC.ttf, NotoSansJP.ttf, NotoSansKR.ttf), with fontTools. It fixes the weight and sets Noto
+Sans's width to 92.5, where its letters are as wide as Segoe's, so the hub's sections and labels fit as they do in
+the Silverlight build. It keeps only the characters the strings, the sources and the character sets above use. Run
+it again when the strings gain characters: it reports any it found in no font. The licenses (OFL 1.1) go into the
+package's `licenses\` folder.
+
+The translations' `.resources` go beside default.xex too, as the Silverlight build makes them (`BuildTranslations`
+in the project); before, only English was packaged. From the assembly opened to the hub's first frame, on the
+devkit: 3.02 s with Inter, 3.00 s with these fonts, about 0.6 s more on a Chinese, Japanese or Korean console.
+`app.aotprofile` was recorded again with the fonts in.
 
 ## The clock (2026-12-07)
 
