@@ -129,6 +129,8 @@ namespace Silverdash360.Debugging
                         case "sectionFade": Motion.SectionFade = bool.Parse(value); break;
                         case "wallpaperFadeMs": Motion.WallpaperFadeMs = int.Parse(value); break;
                         case "cacheWhileScrolling": Motion.CacheWhileScrolling = bool.Parse(value); break;
+                        case "keepDistance": TileGrid.KeepDistance = int.Parse(value); break;
+                        case "aheadLines": TileGrid.AheadLines = int.Parse(value); break;
                         default: throw new DebugException("No setting " + request.Args[i] + " on Avalonia.");
                     }
                 }
@@ -142,6 +144,8 @@ namespace Silverdash360.Debugging
                 { "sectionFade", Motion.SectionFade },
                 { "wallpaperFadeMs", Motion.WallpaperFadeMs },
                 { "cacheWhileScrolling", Motion.CacheWhileScrolling },
+                { "keepDistance", TileGrid.KeepDistance },
+                { "aheadLines", TileGrid.AheadLines },
             };
         }
 
@@ -888,6 +892,7 @@ namespace Silverdash360.Debugging
                     { "tileMakingMs", TileGrid.TileMakingMs - tileMakingMs },
                     { "tilesReused", TileGrid.TilesReused - tilesReused },
                     { "tilesKept", TileGrid.TilesKept - tilesKept },
+                    { "tilesMadeAhead", TileGrid.TilesMadeAhead },
                     // Each gap between frames presented, for a histogram: steps of a vertical blank mean the frames wait for it.
                     { "gaps", string.Join(",", gaps.Take(400).Select(g => g.ToString()).ToArray()) },
                     // Each tick: ui/wait/begin/render in tenths of a millisecond, "-" when it presented nothing.
