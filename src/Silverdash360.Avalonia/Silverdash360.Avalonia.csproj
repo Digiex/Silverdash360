@@ -24,6 +24,8 @@
     <Silverlight360Dir Condition="!HasTrailingSlash('$(Silverlight360Dir)')">$(Silverlight360Dir)\</Silverlight360Dir>
     <Https360Dir Condition="'$(Https360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Https360\</Https360Dir>
     <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
+    <!-- The Silverlight build's splash screen, shown from the launch until the first frame. -->
+    <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.jpg</Adk360SplashScreen>
   </PropertyGroup>
   <ItemGroup>
     <!-- The Silverlight app's sources this build shares, folder by folder (never its obj\). -->

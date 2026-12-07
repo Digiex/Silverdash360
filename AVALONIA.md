@@ -207,6 +207,7 @@ profile"). From the launch to the hub's first frame, on the devkit:
 |---|---|
 | JIT | 18.4 s |
 | AOT from the profile | 5.1–5.3 s |
+| AOT, Skia's unused entry points left out, Silverlight's splash | 5.4–5.6 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
@@ -215,6 +216,11 @@ SimpleTheme's ninety control themes took 0.49 s to make (XboxTheme's three take 
 
 Scrolling is the same as with the JIT once warm (games 33 ms a frame, apps 20 ms). The first pass is much smoother:
 the JIT build's first scroll of games averaged 149 ms a frame.
+
+The splash screen is the Silverlight build's `Assets\SplashScreenImage.jpg` (the project's `Adk360SplashScreen`). The
+host shows it from `main` until the first frame. Leaving out the native code nothing calls cut the loaded XEX from
+40.6 to 38.4 MB (Xbox360ADK docs\aot.md). The splash's 3.7 MB of raw pixels, read at the start, most likely cost more than that
+saved: the launch went from 5.1–5.3 s to 5.4–5.6 s.
 
 Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.
