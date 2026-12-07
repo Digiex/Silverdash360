@@ -12,6 +12,7 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - 'tools/mkdocs_hooks.py'
+      - 'tools/docs_theme_words.json'
       - 'overrides/**'
       - '.github/workflows/docs.yml'
   pull_request:
@@ -19,6 +20,7 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - 'tools/mkdocs_hooks.py'
+      - 'tools/docs_theme_words.json'
       - 'overrides/**'
       - '.github/workflows/docs.yml'
   workflow_dispatch:

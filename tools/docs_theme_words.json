@@ -10,7 +10,10 @@
   "Built with": "Hecho con",
   "using a": "con un",
   "theme": "tema",
-  "provided by": "de"
+  "provided by": "de",
+  "Automatic theme": "Tema automático",
+  "Light theme": "Tema claro",
+  "Dark theme": "Tema oscuro"
  },
  "pt": {
   "Search docs": "Pesquisar na documentação",
@@ -23,7 +26,10 @@
   "Built with": "Feito com",
   "using a": "usando um",
   "theme": "tema",
-  "provided by": "fornecido por"
+  "provided by": "fornecido por",
+  "Automatic theme": "Tema automático",
+  "Light theme": "Tema claro",
+  "Dark theme": "Tema escuro"
  },
  "de": {
   "Search docs": "Dokumentation durchsuchen",
@@ -42,7 +48,10 @@
   "Searching...": "Suche läuft...",
   "No results found": "Keine Ergebnisse gefunden",
   "Page not found": "Seite nicht gefunden",
-  "Search the Docs": "Dokumentation durchsuchen"
+  "Search the Docs": "Dokumentation durchsuchen",
+  "Automatic theme": "Automatisches Design",
+  "Light theme": "Helles Design",
+  "Dark theme": "Dunkles Design"
  },
  "nl": {
   "Search docs": "Zoeken in documentatie",
@@ -61,7 +70,10 @@
   "Searching...": "Zoeken...",
   "No results found": "Geen resultaten gevonden",
   "Page not found": "Pagina niet gevonden",
-  "Search the Docs": "Zoeken in de documentatie"
+  "Search the Docs": "Zoeken in de documentatie",
+  "Automatic theme": "Automatisch thema",
+  "Light theme": "Licht thema",
+  "Dark theme": "Donker thema"
  },
  "fr": {
   "Search docs": "Rechercher dans la documentation",
@@ -80,7 +92,10 @@
   "Searching...": "Recherche en cours...",
   "No results found": "Aucun résultat trouvé",
   "Page not found": "Page introuvable",
-  "Search the Docs": "Rechercher dans la documentation"
+  "Search the Docs": "Rechercher dans la documentation",
+  "Automatic theme": "Thème automatique",
+  "Light theme": "Thème clair",
+  "Dark theme": "Thème sombre"
  },
  "it": {
   "Search docs": "Cerca nella documentazione",
@@ -99,7 +114,10 @@
   "Searching...": "Ricerca in corso...",
   "No results found": "Nessun risultato trovato",
   "Page not found": "Pagina non trovata",
-  "Search the Docs": "Cerca nella documentazione"
+  "Search the Docs": "Cerca nella documentazione",
+  "Automatic theme": "Tema automatico",
+  "Light theme": "Tema chiaro",
+  "Dark theme": "Tema scuro"
  },
  "ja": {
   "Search docs": "ドキュメントを検索",
@@ -118,7 +136,10 @@
   "Searching...": "検索しています...",
   "No results found": "結果が見つかりません",
   "Page not found": "ページが見つかりません",
-  "Search the Docs": "ドキュメントを検索"
+  "Search the Docs": "ドキュメントを検索",
+  "Automatic theme": "自動テーマ",
+  "Light theme": "ライトテーマ",
+  "Dark theme": "ダークテーマ"
  },
  "ko": {
   "Search docs": "문서 검색",
@@ -137,7 +158,10 @@
   "Searching...": "검색 중...",
   "No results found": "결과가 없습니다",
   "Page not found": "페이지를 찾을 수 없습니다",
-  "Search the Docs": "문서 검색"
+  "Search the Docs": "문서 검색",
+  "Automatic theme": "자동 테마",
+  "Light theme": "밝은 테마",
+  "Dark theme": "어두운 테마"
  },
  "zh_TW": {
   "Search docs": "搜尋文件",
@@ -156,7 +180,10 @@
   "Searching...": "正在搜尋...",
   "No results found": "找不到結果",
   "Page not found": "找不到頁面",
-  "Search the Docs": "搜尋文件"
+  "Search the Docs": "搜尋文件",
+  "Automatic theme": "自動主題",
+  "Light theme": "淺色主題",
+  "Dark theme": "深色主題"
  },
  "zh_CN": {
   "Search docs": "搜索文档",
@@ -175,7 +202,10 @@
   "Searching...": "正在搜索...",
   "No results found": "未找到结果",
   "Page not found": "未找到页面",
-  "Search the Docs": "搜索文档"
+  "Search the Docs": "搜索文档",
+  "Automatic theme": "自动主题",
+  "Light theme": "浅色主题",
+  "Dark theme": "深色主题"
  },
  "pl": {
   "Search docs": "Szukaj w dokumentacji",
@@ -194,7 +224,10 @@
   "Searching...": "Wyszukiwanie...",
   "No results found": "Nie znaleziono wyników",
   "Page not found": "Nie znaleziono strony",
-  "Search the Docs": "Przeszukaj dokumentację"
+  "Search the Docs": "Przeszukaj dokumentację",
+  "Automatic theme": "Motyw automatyczny",
+  "Light theme": "Motyw jasny",
+  "Dark theme": "Motyw ciemny"
  },
  "ru": {
   "Search docs": "Поиск по документации",
@@ -213,7 +246,10 @@
   "Searching...": "Поиск...",
   "No results found": "Ничего не найдено",
   "Page not found": "Страница не найдена",
-  "Search the Docs": "Поиск по документации"
+  "Search the Docs": "Поиск по документации",
+  "Automatic theme": "Автоматическая тема",
+  "Light theme": "Светлая тема",
+  "Dark theme": "Тёмная тема"
  },
  "sv": {
   "Search docs": "Sök i dokumentationen",
@@ -232,7 +268,10 @@
   "Searching...": "Söker...",
   "No results found": "Inga resultat hittades",
   "Page not found": "Sidan hittades inte",
-  "Search the Docs": "Sök i dokumentationen"
+  "Search the Docs": "Sök i dokumentationen",
+  "Automatic theme": "Automatiskt tema",
+  "Light theme": "Ljust tema",
+  "Dark theme": "Mörkt tema"
  },
  "nb": {
   "Search docs": "Søk i dokumentasjonen",
@@ -251,7 +290,10 @@
   "Searching...": "Søker ...",
   "No results found": "Fant ingen resultater",
   "Page not found": "Fant ikke siden",
-  "Search the Docs": "Søk i dokumentasjonen"
+  "Search the Docs": "Søk i dokumentasjonen",
+  "Automatic theme": "Automatisk tema",
+  "Light theme": "Lyst tema",
+  "Dark theme": "Mørkt tema"
  },
  "tr": {
   "Search docs": "Belgelerde ara",
@@ -270,7 +312,10 @@
   "Searching...": "Aranıyor...",
   "No results found": "Sonuç bulunamadı",
   "Page not found": "Sayfa bulunamadı",
-  "Search the Docs": "Belgelerde Ara"
+  "Search the Docs": "Belgelerde Ara",
+  "Automatic theme": "Otomatik tema",
+  "Light theme": "Açık tema",
+  "Dark theme": "Koyu tema"
  },
  "da": {
   "Search docs": "Søg i dokumentationen",
@@ -289,7 +334,10 @@
   "Searching...": "Søger ...",
   "No results found": "Ingen resultater fundet",
   "Page not found": "Siden blev ikke fundet",
-  "Search the Docs": "Søg i dokumentationen"
+  "Search the Docs": "Søg i dokumentationen",
+  "Automatic theme": "Automatisk tema",
+  "Light theme": "Lyst tema",
+  "Dark theme": "Mørkt tema"
  },
  "fi": {
   "Search docs": "Hae ohjeista",
@@ -308,7 +356,10 @@
   "Searching...": "Haetaan...",
   "No results found": "Tuloksia ei löytynyt",
   "Page not found": "Sivua ei löytynyt",
-  "Search the Docs": "Hae ohjeista"
+  "Search the Docs": "Hae ohjeista",
+  "Automatic theme": "Automaattinen teema",
+  "Light theme": "Vaalea teema",
+  "Dark theme": "Tumma teema"
  },
  "el": {
   "Search docs": "Αναζήτηση στην τεκμηρίωση",
@@ -327,7 +378,10 @@
   "Searching...": "Αναζήτηση...",
   "No results found": "Δεν βρέθηκαν αποτελέσματα",
   "Page not found": "Η σελίδα δεν βρέθηκε",
-  "Search the Docs": "Αναζήτηση στην τεκμηρίωση"
+  "Search the Docs": "Αναζήτηση στην τεκμηρίωση",
+  "Automatic theme": "Αυτόματο θέμα",
+  "Light theme": "Φωτεινό θέμα",
+  "Dark theme": "Σκοτεινό θέμα"
  },
  "hu": {
   "Search docs": "Keresés a dokumentációban",
@@ -346,7 +400,10 @@
   "Searching...": "Keresés...",
   "No results found": "Nincs találat",
   "Page not found": "Az oldal nem található",
-  "Search the Docs": "Keresés a dokumentációban"
+  "Search the Docs": "Keresés a dokumentációban",
+  "Automatic theme": "Automatikus téma",
+  "Light theme": "Világos téma",
+  "Dark theme": "Sötét téma"
  },
  "sk": {
   "Search docs": "Hľadať v dokumentácii",
@@ -365,7 +422,10 @@
   "Searching...": "Hľadá sa...",
   "No results found": "Nič sa nenašlo",
   "Page not found": "Stránka sa nenašla",
-  "Search the Docs": "Hľadať v dokumentácii"
+  "Search the Docs": "Hľadať v dokumentácii",
+  "Automatic theme": "Automatický motív",
+  "Light theme": "Svetlý motív",
+  "Dark theme": "Tmavý motív"
  },
  "cs": {
   "Search docs": "Hledat v dokumentaci",
@@ -384,7 +444,10 @@
   "Searching...": "Hledání...",
   "No results found": "Nic nenalezeno",
   "Page not found": "Stránka nenalezena",
-  "Search the Docs": "Hledat v dokumentaci"
+  "Search the Docs": "Hledat v dokumentaci",
+  "Automatic theme": "Automatický motiv",
+  "Light theme": "Světlý motiv",
+  "Dark theme": "Tmavý motiv"
  },
  "uk": {
   "Search docs": "Пошук у документації",
@@ -403,6 +466,9 @@
   "Searching...": "Пошук...",
   "No results found": "Нічого не знайдено",
   "Page not found": "Сторінку не знайдено",
-  "Search the Docs": "Пошук у документації"
+  "Search the Docs": "Пошук у документації",
+  "Automatic theme": "Автоматична тема",
+  "Light theme": "Світла тема",
+  "Dark theme": "Темна тема"
  }
 }

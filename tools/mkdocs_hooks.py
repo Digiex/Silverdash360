@@ -62,6 +62,10 @@ def _replacements(words):
         ("</a> using a <a", "</a> %s <a" % w("using a")),
         (">theme</a> provided by <a", ">%s</a> %s <a" % (w("theme"), w("provided by"))),
         ('aria-label="Docs"', 'aria-label="%s"' % w("Docs")),
+        # The theme toggle's words (overrides/main.html).
+        ('data-auto="Automatic theme"', 'data-auto="%s"' % w("Automatic theme")),
+        ('data-light="Light theme"', 'data-light="%s"' % w("Light theme")),
+        ('data-dark="Dark theme"', 'data-dark="%s"' % w("Dark theme")),
     ]
 
 
