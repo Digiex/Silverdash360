@@ -212,6 +212,7 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | JIT | 18.4 s |
 | AOT from the profile | 5.1–5.3 s |
 | AOT, Skia's unused entry points left out, Silverlight's splash | 5.4–5.6 s |
+| and HTTPS through HttpClient, no https360.dll | 5.15–5.45 s (covers in by 5.6–5.7 s, from 5.9–10.8) |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
