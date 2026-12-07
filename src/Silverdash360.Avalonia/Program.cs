@@ -42,6 +42,8 @@ public static class Dashboard
     {
         Log.Sink = line => Console.WriteLine("log: " + line);
         XboxApp.Mark("Dashboard.Start");
+        // On the debug channel too, whose timestamps time a launch (Xbox360ADK docs/console-runs.md, "Startup").
+        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented");
         Languages.Start();
         ProfileService profiles = new ProfileService();
         // The console's packages, and with the test library setting made-up ones too (Services/TestLibrary.cs).

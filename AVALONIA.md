@@ -201,16 +201,19 @@ The scrolling is what's left to match.
 `Silverdash360.Avalonia` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1 -Aot`). `aot-assemblies.txt`
 beside the project lists the assemblies compiled, and `app.aotprofile` the methods: it was recorded on the devkit
 over a run through every section, a title's page and the hub's pages (Xbox360ADK docs\aot.md, "Compiled from a
-profile"). From the launch to the hub on screen, on the devkit:
+profile"). From the launch to the hub's first frame, on the devkit:
 
 | build | launch to hub |
 |---|---|
-| JIT | about 16 s |
-| AOT from the profile | 5.8–6.3 s |
-| Silverlight's NGen build | 5.6 s |
+| JIT | 18.4 s |
+| AOT from the profile | 6.3–6.5 s |
+| Silverlight's NGen build | 4.5 s (its hub page up) |
+
+The 2 s left against Silverlight is the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and its native
+images) and Avalonia's setup (1.9 s). The Xbox360ADK's docs/console-runs.md, "Startup", breaks it down.
 
 Scrolling is the same as with the JIT once warm (games 33 ms a frame, apps 20 ms). The first pass is much smoother:
 the JIT build's first scroll of games averaged 149 ms a frame.
 
 Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
-starts in about 16 s.
+starts in 18 s.
