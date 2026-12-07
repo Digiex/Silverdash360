@@ -201,6 +201,13 @@ So the Avalonia build opens and leaves pages two to three times sooner, and read
 scrolls at about 19 fps where Silverlight gets 30 to 40, and its first frame after a press comes a frame or more later.
 The scrolling is what's left to match.
 
+**Since then (2026-12-08, devkit, 1080p):** the shelves scroll faster than Silverlight's once warm. A 40-step
+`ui.scroll` averages 12–16 ms a frame on games and 17–18 ms on apps. The runtime now turns its resolved AOT calls into
+direct branches (the fork's CONSOLE.md, "AOT calls as direct branches"); without that, it's 13–16 and 18–19 ms. The
+first pass over a shelf is still slower, about 40 ms a frame: that's where its tiles are made, about 10 ms each.
+Memory after going through every section: 22 MB managed after a collection, 253 MB of the console's memory still
+free (`memory`).
+
 
 ## Startup (2026-12-07)
 
