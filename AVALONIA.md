@@ -217,6 +217,7 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | and HTTPS through HttpClient, no https360.dll | 5.15–5.45 s (covers in by 5.6–5.7 s, from 5.9–10.8) |
 | Noto Sans (385 KB read at the start), at 1080p | 5.82–5.89 s |
 | and the fonts read on a thread of their own (the ADK's `AppFonts`) | 5.40–5.50 s |
+| and `app.aotprofile` merged with a profile recorded on the AOT build (Xbox360ADK docs/aot.md); 198 methods left to the JIT during the start, from 2243. Measured in another devkit session, where the build before it took 5.22–5.29 s | 5.18–5.19 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
