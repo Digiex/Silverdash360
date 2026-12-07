@@ -1,0 +1,22 @@
+# The assemblies Silverdash's package has compiled ahead of time (Xbox360ADK tools\Build-XboxApp.ps1 -Aot), with
+# app.aotprofile, a run's methods recorded on the devkit (Xbox360ADK docs\aot.md, "Compiled from a profile").
+Silverdash360.Avalonia
+Adk360.Platform
+Adk360.Controls
+Avalonia.Base
+Avalonia.Controls
+Avalonia.Skia
+Avalonia.HarfBuzz
+HarfBuzzSharp
+SkiaSharp
+Avalonia.Themes.Simple
+Avalonia.Markup
+System.Private.CoreLib
+System.Linq
+System.Collections
+System.Collections.Immutable
+System.ObjectModel
+System.Private.Uri
+System.Net.Http
+System.Private.Xml
+System.Private.Xml.Linq

@@ -143,13 +143,11 @@ namespace Silverdash360.Modules
                 LetterGroup group = grid.SelectedItem as LetterGroup;
                 lastSelected = grid.SelectedItem as TitleEntry;
                 lastLetter = group != null ? group.Letter : null;
-                if (lastSelected != null)
+                // Only the shelf in view: the hub builds and refreshes the others out of sight, and their selections
+                // change as their titles are shown.
+                if (grid.IsKeyboardFocusWithin)
                 {
-                    Context.ShowStatus(Describe(lastSelected));
-                }
-                else if (group != null)
-                {
-                    Context.ShowStatus(group.Letter + "  ·  " + CountText(group.Count));
+                    ShowSelected();
                 }
                 if (wasLetter != (group != null))
                 {
@@ -310,6 +308,21 @@ namespace Silverdash360.Modules
         public override void Activate()
         {
             Focus(grid);
+            ShowSelected();
+        }
+
+        private void ShowSelected()
+        {
+            LetterGroup group = grid.SelectedItem as LetterGroup;
+            TitleEntry title = grid.SelectedItem as TitleEntry;
+            if (title != null)
+            {
+                Context.ShowStatus(Describe(title));
+            }
+            else if (group != null)
+            {
+                Context.ShowStatus(group.Letter + "  ·  " + CountText(group.Count));
+            }
         }
 
         public override void Refresh()
