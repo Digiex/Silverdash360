@@ -30,9 +30,9 @@ namespace Silverdash360.Pages
         }
 
         private readonly DashboardContext context;
-        private readonly TextBlock nameText = new TextBlock { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TextBlock currentText = new TextBlock { FontSize = 20, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 6, 0, 0) };
-        private readonly TextBlock notesText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, TextWrapping = TextWrapping.Wrap };
+        private readonly TextBlock nameText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
+        private readonly TextBlock currentText = new Adk360.Controls.TextLabel { FontSize = 20, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 6, 0, 0) };
+        private readonly TextBlock notesText = new Adk360.Controls.TextLabel { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, TextWrapping = TextWrapping.Wrap };
         private readonly TileGrid actions = PageChrome.List(72, 8);
         private readonly PageChrome chrome = new PageChrome("Auto,*,Auto", null, "Update.Legend");
         private UpdateService.Release release;

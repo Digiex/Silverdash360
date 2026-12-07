@@ -79,6 +79,8 @@ namespace Silverdash360.Debugging
             commands.Add("ui.timeline", "<button> [ms]",
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
             commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
+            commands.Add("ui.textbench", "[text] [count] [width]",
+                         "Times laying a TextBlock's text out: a TextLabel measured and arranged, and a TextLayout alone, with and without trimming.", r => UiThread.Invoke(() => TextBench(r)));
             commands.Add("ui.clips", "", "What clips the focused grid: its tiles' and its ancestors' bounds and clips.", r => UiThread.Invoke(() => Clips()));
             commands.Add("ui.hide", "<wallpaper|headers|topright|footer|status|legend|logo|grid> on|off",
                 "Hides a part of the hub, or shows it again, to see what drawing it costs.", HidePart);
@@ -468,6 +470,78 @@ namespace Silverdash360.Debugging
             return timer.Result(duration);
         }
 
+        private object TextBench(DebugRequest request)
+        {
+            string text = request.Arg(0, "Live Event Player");
+            int count = Math.Max(1, request.Int(1, 50));
+            double width = request.Int(2, 180);
+            JsonObject result = new JsonObject();
+            var typeface = new Avalonia.Media.Typeface(Avalonia.Media.FontFamily.Default);
+            Func<Avalonia.Media.TextTrimming, double> layouts = trimming =>
+            {
+                long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                for (int i = 0; i < count; i++)
+                {
+                    using (var layout = new Avalonia.Media.TextFormatting.TextLayout(text + (i & 1), typeface, 17, Avalonia.Media.Brushes.White,
+                        Avalonia.Media.TextAlignment.Left, Avalonia.Media.TextWrapping.NoWrap, trimming, null,
+                        Avalonia.Media.FlowDirection.LeftToRight, width))
+                    {
+                    }
+                }
+                return System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds / count;
+            };
+            layouts(Avalonia.Media.TextTrimming.None);
+            result.Add("layoutMs", layouts(Avalonia.Media.TextTrimming.None));
+            result.Add("layoutTrimmedMs", layouts(Avalonia.Media.TextTrimming.CharacterEllipsis));
+            var label = new Adk360.Controls.TextLabel { FontSize = 17, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis };
+            long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
+            for (int i = 0; i < count; i++)
+            {
+                label.Text = text + (i & 1);
+                label.Measure(new Size(width, double.PositiveInfinity));
+                label.Arrange(new Rect(label.DesiredSize));
+            }
+            result.Add("labelMs", System.Diagnostics.Stopwatch.GetElapsedTime(t1).TotalMilliseconds / count);
+            // Each a text not laid out before.
+            long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
+            for (int i = 0; i < count; i++)
+            {
+                label.Text = text + " " + (char)('A' + i % 26) + i;
+                label.Measure(new Size(width, double.PositiveInfinity));
+                label.Arrange(new Rect(label.DesiredSize));
+            }
+            result.Add("labelNewTextMs", System.Diagnostics.Stopwatch.GetElapsedTime(t2).TotalMilliseconds / count);
+            // In the tree: the focused grid's selected tile's caption, given new texts.
+            TileGrid grid = FocusedGrid();
+            TextLabel caption = null;
+            if (grid != null)
+            {
+                foreach (Visual v in grid.GetVisualDescendants())
+                {
+                    if (v is TextLabel l && l.FontSize == 17 && l.IsEffectivelyVisible)
+                    {
+                        caption = l;
+                        break;
+                    }
+                }
+            }
+            if (caption != null)
+            {
+                string old = caption.Text;
+                long t3 = System.Diagnostics.Stopwatch.GetTimestamp();
+                for (int i = 0; i < count; i++)
+                {
+                    caption.Text = text + " " + (char)('A' + i % 26) + i;
+                    XboxApp.Window.UpdateLayout();
+                }
+                result.Add("captionMs", System.Diagnostics.Stopwatch.GetElapsedTime(t3).TotalMilliseconds / count);
+                caption.Text = old;
+                result.Add("captionFont", caption.FontFamily.ToString());
+            }
+            result.Add("text", text);
+            return result;
+        }
+
         private object Scroll(DebugRequest request)
         {
             int steps = Math.Max(1, request.Int(0, 50));
@@ -494,15 +568,35 @@ namespace Silverdash360.Debugging
                 IntervalMs = intervalMs,
             };
             int began = Environment.TickCount;
-            UiThread.Invoke(() => timer.Start());
+            // "layout" as a fourth argument counts the layout's measures and arranges by the control's type.
+            LayoutCounter counter = request.Arg(3, "") == "layout" ? new LayoutCounter() : null;
+            UiThread.Invoke(() =>
+            {
+                if (counter != null)
+                {
+                    counter.Install();
+                }
+                timer.Start();
+            });
             while (!timer.Finished && Environment.TickCount - began < 60000)
             {
                 Thread.Sleep(20);
             }
             // Let the last animation settle into the frame times.
             Thread.Sleep(300);
-            UiThread.Invoke(() => timer.Stop());
+            UiThread.Invoke(() =>
+            {
+                timer.Stop();
+                if (counter != null)
+                {
+                    counter.Remove();
+                }
+            });
             JsonObject result = timer.Result(Environment.TickCount - began);
+            if (counter != null)
+            {
+                result.Add("layout", counter.Report());
+            }
             result.Add("from", start);
             result.Add("to", UiThread.Invoke(() => FocusedGrid() != null ? FocusedGrid().SelectedIndex : -1));
             return result;
@@ -566,6 +660,80 @@ namespace Silverdash360.Debugging
             return (TileGrid)element;
         }
 
+        /// <summary>
+        /// Counts Avalonia's layout work by the control's type, from the
+        /// Layout area's verbose log: each measure, arrange, and
+        /// invalidation of either; and the texts of the TextBlocks measured.
+        /// </summary>
+        private sealed class LayoutCounter : Avalonia.Logging.ILogSink
+        {
+            private readonly Dictionary<string, int> counts = new Dictionary<string, int>();
+            private readonly Dictionary<string, int> texts = new Dictionary<string, int>();
+            private Avalonia.Logging.ILogSink previous;
+
+            public void Install()
+            {
+                previous = Avalonia.Logging.Logger.Sink;
+                Avalonia.Logging.Logger.Sink = this;
+            }
+
+            public void Remove()
+            {
+                Avalonia.Logging.Logger.Sink = previous;
+            }
+
+            public bool IsEnabled(Avalonia.Logging.LogEventLevel level, string area)
+            {
+                return area == "Layout" || (previous != null && previous.IsEnabled(level, area));
+            }
+
+            public void Log(Avalonia.Logging.LogEventLevel level, string area, object source, string messageTemplate)
+            {
+                Log(level, area, source, messageTemplate, null);
+            }
+
+            public void Log(Avalonia.Logging.LogEventLevel level, string area, object source, string messageTemplate, params object[] propertyValues)
+            {
+                if (area != "Layout")
+                {
+                    if (previous != null && previous.IsEnabled(level, area))
+                    {
+                        previous.Log(level, area, source, messageTemplate, propertyValues);
+                    }
+                    return;
+                }
+                string what = messageTemplate.StartsWith("Measure") ? "measure" : messageTemplate.StartsWith("Arrange") ? "arrange"
+                    : messageTemplate.Contains("measure") ? "invalidateMeasure" : "invalidateArrange";
+                string key = what + " " + (source != null ? source.GetType().Name : "?");
+                int n;
+                counts.TryGetValue(key, out n);
+                counts[key] = n + 1;
+                TextBlock text = source as TextBlock;
+                if (text != null && what == "measure")
+                {
+                    string t = (text.Text ?? "").Length > 24 ? text.Text.Substring(0, 24) : text.Text ?? "";
+                    texts.TryGetValue(t, out n);
+                    texts[t] = n + 1;
+                }
+            }
+
+            public JsonObject Report()
+            {
+                JsonObject report = new JsonObject();
+                foreach (KeyValuePair<string, int> pair in counts.OrderByDescending(p => p.Value).Take(40))
+                {
+                    report.Add(pair.Key, pair.Value);
+                }
+                JsonObject measured = new JsonObject();
+                foreach (KeyValuePair<string, int> pair in texts.OrderByDescending(p => p.Value).Take(30))
+                {
+                    measured.Add(pair.Key, pair.Value);
+                }
+                report.Add("texts", measured);
+                return report;
+            }
+        }
+
         /// <summary>Counts frames presented and times the gaps between them, on the UI thread.</summary>
         private sealed class FrameTimer
         {
@@ -579,7 +747,17 @@ namespace Silverdash360.Debugging
             private int tileMakingMs;
             private long uiUs, waitUs, renderUs, beginUs;
             private uint vblanks, flips, missed;
-            private int tilesReused;
+            private int tilesReused, tilesKept;
+            // Each tick's parts, in tenths of a millisecond: the last tick's UI jobs, wait for the render, the render
+            // start, the render itself, and whether it presented.
+            private readonly List<string> trace = new List<string>();
+            private long tickUi, tickWait, tickBegin, tickRender;
+            private long textMeasure, textArrange;
+            private int textMeasures, textArranges, textCreates;
+            private long textCreate;
+            private int gen0, gen1;
+            private long allocated;
+            private TimeSpan pauses;
             private volatile bool finished;
 
             /// <summary>Done once a frame until it returns false or Steps are done.</summary>
@@ -598,6 +776,7 @@ namespace Silverdash360.Debugging
                 tilesMade = TileGrid.TilesMade;
                 tileMakingMs = TileGrid.TileMakingMs;
                 tilesReused = TileGrid.TilesReused;
+                tilesKept = TileGrid.TilesKept;
                 uiUs = XboxApp.UiMicroseconds;
                 beginUs = XboxApp.BeginMicroseconds;
                 var display = XboxApp.Gpu.DisplayStats();
@@ -606,6 +785,21 @@ namespace Silverdash360.Debugging
                 missed = display.Missed;
                 waitUs = XboxApp.WaitMicroseconds;
                 renderUs = XboxApp.RenderMicroseconds;
+                tickUi = uiUs;
+                tickWait = waitUs;
+                tickBegin = beginUs;
+                tickRender = renderUs;
+                textMeasure = TextLabel.MeasureTicks;
+                textArrange = TextLabel.ArrangeTicks;
+                textMeasures = TextLabel.Measures;
+                textArranges = TextLabel.Arranges;
+                textCreate = TextLabel.CreateTicks;
+                textCreates = TextLabel.Creates;
+                TextLabel.SlowestTicks = 0;
+                gen0 = GC.CollectionCount(0);
+                gen1 = GC.CollectionCount(1);
+                allocated = GC.GetAllocatedBytesForCurrentThread();
+                pauses = GC.GetTotalPauseDuration();
                 XboxApp.Frame += OnFrame;
             }
 
@@ -620,6 +814,17 @@ namespace Silverdash360.Debugging
                 ticks++;
                 int now = Environment.TickCount;
                 int shown = XboxApp.Presented;
+                if (trace.Count < 200)
+                {
+                    long ui = XboxApp.UiMicroseconds, wait = XboxApp.WaitMicroseconds;
+                    long begin = XboxApp.BeginMicroseconds, render = XboxApp.RenderMicroseconds;
+                    trace.Add(string.Format("{0}/{1}/{2}/{3}{4}", (ui - tickUi) / 100, (wait - tickWait) / 100,
+                        (begin - tickBegin) / 100, (render - tickRender) / 100, shown != presented ? "" : "-"));
+                    tickUi = ui;
+                    tickWait = wait;
+                    tickBegin = begin;
+                    tickRender = render;
+                }
                 if (shown != presented)
                 {
                     presented = shown;
@@ -631,8 +836,19 @@ namespace Silverdash360.Debugging
                     nextStep = now + IntervalMs;
                     int stepping = Environment.TickCount;
                     UiIdle.Input();
+                    long stepStart = System.Diagnostics.Stopwatch.GetTimestamp();
                     bool more = stepped < Steps && Step();
                     stepMs += Environment.TickCount - stepping;
+                    // The step's own work, then the layout it asks for, done here to time it (the frame's own pass
+                    // then finds nothing to do).
+                    long stepDone = System.Diagnostics.Stopwatch.GetTimestamp();
+                    XboxApp.Window.UpdateLayout();
+                    if (trace.Count > 0)
+                    {
+                        trace[trace.Count - 1] += string.Format(" s{0}l{1}",
+                            (long)System.Diagnostics.Stopwatch.GetElapsedTime(stepStart, stepDone).TotalMicroseconds / 100,
+                            (long)System.Diagnostics.Stopwatch.GetElapsedTime(stepDone).TotalMicroseconds / 100);
+                    }
                     if (!more)
                     {
                         finished = true;
@@ -671,8 +887,25 @@ namespace Silverdash360.Debugging
                     { "tilesMade", TileGrid.TilesMade - tilesMade },
                     { "tileMakingMs", TileGrid.TileMakingMs - tileMakingMs },
                     { "tilesReused", TileGrid.TilesReused - tilesReused },
+                    { "tilesKept", TileGrid.TilesKept - tilesKept },
                     // Each gap between frames presented, for a histogram: steps of a vertical blank mean the frames wait for it.
                     { "gaps", string.Join(",", gaps.Take(400).Select(g => g.ToString()).ToArray()) },
+                    // Each tick: ui/wait/begin/render in tenths of a millisecond, "-" when it presented nothing.
+                    { "trace", string.Join(" ", trace.ToArray()) },
+                    // TextLabels' measures and arranges: how many, and their milliseconds.
+                    { "textMeasures", TextLabel.Measures - textMeasures },
+                    { "textMeasureMs", (TextLabel.MeasureTicks - textMeasure) * 1000.0 / System.Diagnostics.Stopwatch.Frequency },
+                    // The garbage collector's work meanwhile: collections of the nursery and of everything, the UI
+                    // thread's allocations, and the time the collections paused the title.
+                    { "gen0", GC.CollectionCount(0) - gen0 },
+                    { "gen1", GC.CollectionCount(1) - gen1 },
+                    { "allocatedKb", (GC.GetAllocatedBytesForCurrentThread() - allocated) / 1024 },
+                    { "gcPauseMs", (GC.GetTotalPauseDuration() - pauses).TotalMilliseconds },
+                    { "textCreates", TextLabel.Creates - textCreates },
+                    { "textCreateMs", (TextLabel.CreateTicks - textCreate) * 1000.0 / System.Diagnostics.Stopwatch.Frequency },
+                    { "textSlowest", TextLabel.Slowest ?? "" },
+                    { "textArranges", TextLabel.Arranges - textArranges },
+                    { "textArrangeMs", (TextLabel.ArrangeTicks - textArrange) * 1000.0 / System.Diagnostics.Stopwatch.Frequency },
                 };
             }
         }

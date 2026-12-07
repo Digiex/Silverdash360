@@ -33,8 +33,8 @@ namespace Silverdash360.Pages
         private readonly Image picture = new Image { Stretch = Stretch.Uniform };
         // Holds focus, so the controller's buttons reach the page.
         private readonly Border holder = new Border { Focusable = true, Background = Brushes.Transparent };
-        private readonly TextBlock nameText = new TextBlock { FontSize = 24, Foreground = Brushes.White };
-        private readonly TextBlock statusText = new TextBlock
+        private readonly TextBlock nameText = new Adk360.Controls.TextLabel { FontSize = 24, Foreground = Brushes.White };
+        private readonly TextBlock statusText = new Adk360.Controls.TextLabel
         {
             FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 4, 0, 0),
         };

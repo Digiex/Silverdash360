@@ -119,8 +119,8 @@ namespace Silverdash360.Pages
                 VerticalAlignment = VerticalAlignment.Center,
                 Children =
                 {
-                    new TextBlock { Text = "silverdash", FontSize = 30, FontWeight = FontWeight.Bold, Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xCC, 0xD2)) },
-                    new TextBlock { Text = "360", FontSize = 30, FontWeight = FontWeight.Bold, Foreground = DashTheme.Accent },
+                    new Adk360.Controls.TextLabel { Text = "silverdash", FontSize = 30, FontWeight = FontWeight.Bold, Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xCC, 0xD2)) },
+                    new Adk360.Controls.TextLabel { Text = "360", FontSize = 30, FontWeight = FontWeight.Bold, Foreground = DashTheme.Accent },
                 },
             };
             digiexLogo = new StackPanel { Orientation = Orientation.Horizontal, Height = 44, Opacity = 0 };

@@ -32,20 +32,20 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly Image backdrop = new Image { Stretch = Stretch.UniformToFill, Opacity = 0.12 };
         private readonly Grid artFrame = new Grid { Width = 300, Height = 300 };
-        private readonly TextBlock artInitials = new TextBlock
+        private readonly TextBlock artInitials = new Adk360.Controls.TextLabel
         {
             FontSize = 96, Foreground = Brushes.White,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
         };
         private readonly Image art = new Image { Stretch = Stretch.Uniform };
         private readonly TileGrid actions = new TileGrid { Height = 300, Margin = new Thickness(0, 18, 0, 0) };
-        private readonly TextBlock nameText = new TextBlock { FontSize = 40, Foreground = Brushes.White, TextTrimming = TextTrimming.CharacterEllipsis };
-        private readonly TextBlock infoText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-        private readonly TextBlock statsText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.Accent, Margin = new Thickness(0, 8, 0, 0) };
+        private readonly TextBlock nameText = new Adk360.Controls.TextLabel { FontSize = 40, Foreground = Brushes.White, TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock infoText = new Adk360.Controls.TextLabel { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock statsText = new Adk360.Controls.TextLabel { FontSize = 18, Foreground = Silverdash360.Controls.Theme.Accent, Margin = new Thickness(0, 8, 0, 0) };
         private readonly ScrollingText descriptionText = new ScrollingText { Margin = new Thickness(0, 12, 0, 0) };
         private readonly StackPanel tabsPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 18, 0, 10) };
         private readonly TileGrid details = new TileGrid();
-        private readonly TextBlock statusText = new TextBlock { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, VerticalAlignment = VerticalAlignment.Center };
+        private readonly TextBlock statusText = new Adk360.Controls.TextLabel { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, VerticalAlignment = VerticalAlignment.Center };
 
         private TitleEntry title;
         private readonly List<TextBlock> tabHeaders = new List<TextBlock>();

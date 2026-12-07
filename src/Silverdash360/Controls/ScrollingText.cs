@@ -24,7 +24,7 @@ namespace Silverdash360.Controls
         private const double DeadZone = 0.25;
         private const double MinThumb = 16;
 
-        private readonly TextBlock text = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 18, Foreground = Silverdash360.Controls.Theme.Text };
+        private readonly TextBlock text = new Adk360.Controls.TextLabel { TextWrapping = TextWrapping.Wrap, FontSize = 18, Foreground = Silverdash360.Controls.Theme.Text };
         private readonly Rectangle track = new Rectangle { RadiusX = 2, RadiusY = 2 };
         private readonly Rectangle thumb = new Rectangle { RadiusX = 2, RadiusY = 2 };
         private readonly DispatcherTimer timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };

@@ -26,8 +26,8 @@ namespace Silverdash360.Pages
         public const string Address = "/Pages/MediaPage.xaml";
 
         private static DashboardContext Context;
-        private readonly TextBlock SourceText = new TextBlock { FontSize = 26, Foreground = DashTheme.SubText };
-        private readonly TextBlock FolderText = new TextBlock { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
+        private readonly TextBlock SourceText = new Adk360.Controls.TextLabel { FontSize = 26, Foreground = DashTheme.SubText };
+        private readonly TextBlock FolderText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
         private readonly StackPanel Filters = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 16, 0, 14) };
         private readonly TileGrid Items = new TileGrid();
         private readonly PageChrome chrome = new PageChrome("Auto,Auto,*", null, "MediaPage.Legend");

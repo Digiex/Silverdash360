@@ -38,7 +38,7 @@ namespace Silverdash360.Pages
         private readonly Image preview = new Image { Stretch = Stretch.UniformToFill };
         private readonly Rectangle previewShade = new Rectangle { Fill = Brushes.Black, Opacity = 0.45, IsVisible = false };
         private readonly TextBlock kindText = PageChrome.Heading("Wallpaper.Heading");
-        private readonly TextBlock titleText = new TextBlock { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
+        private readonly TextBlock titleText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
         private readonly TileGrid items = PageChrome.List(72, 8);
         private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Wallpaper.Legend");
         private string theme;

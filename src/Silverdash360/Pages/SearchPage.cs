@@ -38,12 +38,12 @@ namespace Silverdash360.Pages
         public SearchPage(DashboardContext context)
         {
             this.context = context;
-            queryHint = new TextBlock
+            queryHint = new Adk360.Controls.TextLabel
             {
                 Text = Strings.Get("Search.Hint"), FontSize = 26, Foreground = Silverdash360.Controls.Theme.SubText,
                 VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0),
             };
-            queryText = new TextBlock { FontSize = 30, Foreground = Brushes.White };
+            queryText = new Adk360.Controls.TextLabel { FontSize = 30, Foreground = Brushes.White };
             StackPanel query = new StackPanel
             {
                 Orientation = Orientation.Horizontal,

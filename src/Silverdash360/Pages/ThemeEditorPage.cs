@@ -79,9 +79,9 @@ namespace Silverdash360.Pages
         private readonly Image wallpaper = new Image { Stretch = Stretch.UniformToFill };
         private readonly Rectangle wallpaperShade = new Rectangle { Fill = Brushes.Black, Opacity = 0.45, IsVisible = false };
         private readonly TileGrid rows = PageChrome.List(60, 6);
-        private readonly TextBlock swatchTitle = new TextBlock { FontSize = 22, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 12) };
+        private readonly TextBlock swatchTitle = new Adk360.Controls.TextLabel { FontSize = 22, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 12) };
         private readonly TileGrid swatches = new TileGrid { Height = 420, IsVisible = false };
-        private readonly TextBlock helpText = new TextBlock
+        private readonly TextBlock helpText = new Adk360.Controls.TextLabel
         {
             Text = Strings.Get("ThemeEditor.Help"), FontSize = 18, Foreground = SilverTheme.SubText, TextWrapping = TextWrapping.Wrap,
         };
@@ -102,7 +102,7 @@ namespace Silverdash360.Pages
                 Children =
                 {
                     PageChrome.Heading("ThemeEditor.Heading"),
-                    new TextBlock { Text = Strings.Get("ThemeEditor.Title"), FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) },
+                    new Adk360.Controls.TextLabel { Text = Strings.Get("ThemeEditor.Title"), FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) },
                 },
             }, 0, 0, 2);
             chrome.Add(rows, 1);

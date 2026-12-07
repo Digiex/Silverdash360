@@ -31,7 +31,7 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly List<Filter> filters;
         private readonly List<TextBlock> filterHeaders = new List<TextBlock>();
-        private readonly TextBlock totalText = new TextBlock { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
+        private readonly TextBlock totalText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
         private readonly StackPanel filtersPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 16, 0, 14) };
         private readonly TileGrid items = PageChrome.List(72, 8);
         private readonly PageChrome chrome = new PageChrome("Auto,Auto,*", null, "Storage.Legend");

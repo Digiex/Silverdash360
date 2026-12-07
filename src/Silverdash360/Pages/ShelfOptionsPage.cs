@@ -28,7 +28,7 @@ namespace Silverdash360.Pages
 
         private readonly IList<IDashboardModule> modules;
         private readonly TextBlock shelfText = PageChrome.Heading(null);
-        private readonly TextBlock countText = new TextBlock { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
+        private readonly TextBlock countText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
         private readonly TileGrid items = PageChrome.List(72, 8);
         private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Shelf.Legend");
         private LibraryModule shelf;

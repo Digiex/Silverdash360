@@ -298,7 +298,7 @@ namespace Silverdash360.Controls
 
         public static TextBlock TextBlock(string text, double size, IBrush brush)
         {
-            return new TextBlock
+            return new Adk360.Controls.TextLabel
             {
                 Text = text ?? "",
                 FontSize = size,

@@ -24,11 +24,11 @@ namespace Silverdash360.Pages
 
         private readonly DashboardContext context;
         private readonly StackPanel info = new StackPanel { Margin = new Thickness(64, 40), VerticalAlignment = VerticalAlignment.Top };
-        private readonly TextBlock kindText = new TextBlock { FontSize = 22, Foreground = DashTheme.SubText };
-        private readonly TextBlock titleText = new TextBlock { FontSize = 40, Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
-        private readonly TextBlock artistText = new TextBlock { FontSize = 26, Foreground = DashTheme.SubText, Margin = new Thickness(0, 6, 0, 0) };
-        private readonly TextBlock queueText = new TextBlock { FontSize = 20, Foreground = DashTheme.SubText, Margin = new Thickness(0, 18, 0, 0) };
-        private readonly TextBlock errorText = new TextBlock
+        private readonly TextBlock kindText = new Adk360.Controls.TextLabel { FontSize = 22, Foreground = DashTheme.SubText };
+        private readonly TextBlock titleText = new Adk360.Controls.TextLabel { FontSize = 40, Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
+        private readonly TextBlock artistText = new Adk360.Controls.TextLabel { FontSize = 26, Foreground = DashTheme.SubText, Margin = new Thickness(0, 6, 0, 0) };
+        private readonly TextBlock queueText = new Adk360.Controls.TextLabel { FontSize = 20, Foreground = DashTheme.SubText, Margin = new Thickness(0, 18, 0, 0) };
+        private readonly TextBlock errorText = new Adk360.Controls.TextLabel
         {
             FontSize = 22, Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x8A, 0x80)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 18, 0, 0),
         };

@@ -29,8 +29,8 @@ namespace Silverdash360.Pages
     {
         public const string Address = "/Pages/SystemSettingsPage.xaml";
 
-        private readonly TextBlock TitleText = new TextBlock { Text = Strings.Get("SystemSettings.Title"), FontSize = 40, Foreground = Brushes.White };
-        private readonly TextBlock IntroText = new TextBlock
+        private readonly TextBlock TitleText = new Adk360.Controls.TextLabel { Text = Strings.Get("SystemSettings.Title"), FontSize = 40, Foreground = Brushes.White };
+        private readonly TextBlock IntroText = new Adk360.Controls.TextLabel
         {
             FontSize = 20, Foreground = Silverdash360.Controls.Theme.SubText, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0),
         };

@@ -32,7 +32,7 @@ namespace Silverdash360.Pages
         private const string EditSetting = "edit";
 
         private readonly DashboardContext context;
-        private readonly TextBlock currentText = new TextBlock { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
+        private readonly TextBlock currentText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
         private readonly TileGrid items = PageChrome.List(72, 8);
         private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Theme.Legend");
 

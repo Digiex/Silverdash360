@@ -34,7 +34,7 @@ namespace Silverdash360.Pages
             {
                 Body.ColumnDefinitions = new ColumnDefinitions(columns);
             }
-            Status = new TextBlock
+            Status = new Adk360.Controls.TextLabel
             {
                 FontSize = 18,
                 Foreground = Silverdash360.Controls.Theme.SubText,
@@ -81,7 +81,7 @@ namespace Silverdash360.Pages
         /// <summary>A heading as the pages have them: 26 px, the secondary text's colour.</summary>
         public static TextBlock Heading(string key)
         {
-            return new TextBlock { Text = key != null ? Strings.Get(key) : "", FontSize = 26, Foreground = Silverdash360.Controls.Theme.SubText };
+            return new Adk360.Controls.TextLabel { Text = key != null ? Strings.Get(key) : "", FontSize = 26, Foreground = Silverdash360.Controls.Theme.SubText };
         }
 
         /// <summary>A picture from Assets\ beside default.xex (the Silverlight build's /Silverdash360;component/Assets/).</summary>
