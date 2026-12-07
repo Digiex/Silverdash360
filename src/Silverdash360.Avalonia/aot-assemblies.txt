@@ -9,7 +9,6 @@ Avalonia.Skia
 Avalonia.HarfBuzz
 HarfBuzzSharp
 SkiaSharp
-Avalonia.Themes.Simple
 Avalonia.Markup
 System.Private.CoreLib
 System.Linq

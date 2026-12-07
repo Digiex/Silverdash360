@@ -8,7 +8,6 @@ using Adk360.Controls;
 using Adk360.Platform;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Themes.Simple;
 using Avalonia.Threading;
 using Silverdash360.Core;
 using Silverdash360.Modules;
@@ -25,8 +24,10 @@ public class App : Application
     public override void Initialize()
     {
         XboxApp.Mark("App.Initialize");
-        Styles.Add(new SimpleTheme());
-        XboxApp.Mark("SimpleTheme added");
+        // Silverdash draws its own controls: the ADK's theme templates the window and the content controls it uses,
+        // where SimpleTheme made all of Avalonia's (half a second of the start).
+        Styles.Add(new XboxTheme());
+        XboxApp.Mark("theme added");
     }
 }
 
