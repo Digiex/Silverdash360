@@ -206,10 +206,10 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | build | launch to hub |
 |---|---|
 | JIT | 18.4 s |
-| AOT from the profile | 5.4–5.6 s |
+| AOT from the profile | 5.1–5.3 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
-The 1 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
+The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
 its native images). The app adds the ADK's `XboxTheme`, not `SimpleTheme`: Silverdash draws its own controls, and
 SimpleTheme's ninety control themes took 0.49 s to make (XboxTheme's three take 0.11 s). The Xbox360ADK's docs/console-runs.md, "Startup", breaks it down.
 
