@@ -417,6 +417,7 @@ namespace Silverdash360.Debugging
                     { "selectedItem", title != null ? (object)LibraryCommands.TitleSummary(title) : item != null ? item.ToString() : null },
                     { "tiles", grid.RealizedTiles },
                     { "cachedTiles", grid.CachedTiles },
+                    { "ahead", grid.AheadState },
                     { "surfaceCached", grid.SurfaceCached },
                     { "scrolledTo", grid.ScrolledTo.X + "," + grid.ScrolledTo.Y },
                 });
