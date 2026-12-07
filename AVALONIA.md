@@ -32,7 +32,7 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
 | `DispatcherTimer` (9 of them), `Dispatcher.BeginInvoke` | `DispatcherTimer`, `Dispatcher.UIThread.Post` | `Post` run |
 | `BitmapImage.SetSource(MemoryStream)` of PNG and JPEG; an LRU cache of 120 images | `new Bitmap(stream)`, or `Bitmap.DecodeToWidth` to decode small; Avalonia's can decode on any thread | run (`tiles`: JPEGs decoded on a thread of their own, 6 ms each) |
 | `WriteableBitmap` built from raw RGB; `.Pixels` read for palettes | `WriteableBitmap` and `Lock()` | WriteableBitmap run (the bench's frame) |
-| `WriteableBitmap.Render(element)` (colour sampling, debug screenshots) | `RenderTargetBitmap` | not tried |
+| `WriteableBitmap.Render(element)` (colour sampling, debug screenshots) | `RenderTargetBitmap`; debug screenshots read the frame back from the GPU (`XsdkGpu.CaptureNext`) | screenshots run (`ui.screenshot`) |
 | Custom fonts: embedded TTFs per language (Latin, Noto Sans SC), system Segoe Xbox | the ADK's `AppFonts`: font files in `Fonts\`, CJK fonts read when needed | run: Noto Sans and Noto Sans SC/JP/KR ("Fonts" below) |
 | `GamePadButtonDown`, `GamePadThumbStickMoved`, `GamePadTriggerMoved` on the focused control | routed events of the ADK's `library/Adk360.Platform/GamePad.cs`, raised by its `GamePadInput` | run (`grid`) |
 | Hand-made ellipsis | `TextTrimming` | — |
@@ -270,3 +270,12 @@ the clock. The hub's clock and file dates show it in the console's time zone (`C
 local time is UTC on the console. The setting "Set the clock from the internet" turns it off. It's on by default
 and is new on the welcome screen (version 3). On the devkit after a power cycle, the clock went from 2005-11-22 to the
 right time 0.3 s after the settings loaded.
+
+## Native 1080p (2026-12-07)
+
+Silverlight draws the dashboard at 1920x1080 on a 1080p TV, and its text was sharper than ours at 1280x720, scaled by
+the console. The kit now draws at 1920x1080 where the output is 1080p and widescreen, the 1280x720 layout at a render
+scaling of 1.5 (the ADK's `docs/console-runs.md`, "Native 1080p"); nothing in the app changed. Read back with
+`ui.screenshot`, the hub's text matched the Silverlight build's. The first frame came as soon as before; scrolling the
+hub's first row cost about 30% more render time a frame (14.3 ms against 10.8 ms to the right). `env:ADK360_DISPLAY=720p`
+in `app.txt` draws at 1280x720 again, to compare.

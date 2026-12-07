@@ -79,6 +79,10 @@ namespace Silverdash360.Debugging
             commands.Add("ui.timeline", "<button> [ms]",
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
             commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
+            commands.Add("ui.screenshot", "[name]",
+                         "Reads the next frame back into " + ScreenshotFolder + "/<name>.argb in the data folder (" + ScreenshotName +
+                         " by default), for FTP: its pixels a row at a time at the size drawn, four bytes each, alpha, red, green " +
+                         "and blue (tools/screenshot.py makes a PNG of it).", Screenshot);
             commands.Add("ui.exit", "[code]", "Ends the run, as Back and Start held do: the log is written out and a devkit run's fetched.",
                          r => { int code = r.Int(0, 0); UiThread.Invoke(() => XboxApp.Exit(code)); return new JsonObject { { "exiting", code } }; });
             commands.Add("ui.textbench", "[text] [count] [width]",
@@ -109,6 +113,74 @@ namespace Silverdash360.Debugging
                 TopLevel.GetTopLevel(Frame).RendererDiagnostics.DebugOverlays = overlays;
                 return new JsonObject { { "overlays", overlays.ToString() } };
             });
+        }
+
+        private const string ScreenshotFolder = "Screenshots";
+        private const string ScreenshotName = "screenshot";
+
+        // The GPU reads the frame back before presenting it (XsdkGpu.CaptureNext): what's on screen at the size drawn,
+        // 1920x1080 on a 1080p TV, but the Guide and XAM's notifications. A pixel put in the overlay for a frame makes
+        // one draw.
+        private object Screenshot(DebugRequest request)
+        {
+            string name = request.Arg(0, ScreenshotName);
+            if (name.IndexOfAny(new[] { '/', (char)92, ':', '.' }) >= 0)
+            {
+                throw new DebugException("A name is a file name, without a folder or an extension.");
+            }
+            XsdkGpu gpu = XboxApp.Gpu;
+            if (gpu == null || !gpu.HasDisplay)
+            {
+                throw new DebugException("Nothing is drawn to read back.");
+            }
+            string file = ScreenshotFolder + "/" + name + ".argb";
+            int start = Environment.TickCount;
+            byte[] bytes = new byte[gpu.Width * gpu.Height * 4];
+            Border dot = null;
+            UiThread.Invoke(() =>
+            {
+                dot = new Border
+                {
+                    Width = 1,
+                    Height = 1,
+                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
+                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom,
+                    Background = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.FromArgb(1, 0, 0, 0)),
+                    IsHitTestVisible = false,
+                };
+                gpu.CaptureDone = false;
+                gpu.CaptureNext = bytes;
+                XboxApp.Overlay.Children.Add(dot);
+            });
+            while (!gpu.CaptureDone && Environment.TickCount - start < 5000)
+            {
+                Thread.Sleep(10);
+            }
+            UiThread.Invoke(() =>
+            {
+                XboxApp.Overlay.Children.Remove(dot);
+                gpu.CaptureNext = null;
+            });
+            if (!gpu.CaptureDone)
+            {
+                throw new DebugException("No frame was read back in 5 s.");
+            }
+            int drawn = Environment.TickCount - start;
+            // Blue, green, red and alpha in memory, read as big-endian words and turned around: alpha, red, green, blue.
+            Span<uint> words = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(bytes.AsSpan());
+            System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(words, words);
+            if (!AppStorage.WriteBytes(file, bytes, null))
+            {
+                throw new DebugException("Couldn't write " + file + ".");
+            }
+            return new JsonObject
+            {
+                { "path", AppStorage.Folder + "/" + file },
+                { "width", gpu.Width },
+                { "height", gpu.Height },
+                { "drawMs", drawn },
+                { "ms", Environment.TickCount - start },
+            };
         }
 
         private object MotionSettings(DebugRequest request)
