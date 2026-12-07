@@ -41,6 +41,7 @@ public static class Dashboard
     public static Control Start()
     {
         Log.Sink = line => Console.WriteLine("log: " + line);
+        XboxApp.Mark("Dashboard.Start");
         Languages.Start();
         ProfileService profiles = new ProfileService();
         // The console's packages, and with the test library setting made-up ones too (Services/TestLibrary.cs).
@@ -56,6 +57,7 @@ public static class Dashboard
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
         Modules = ModuleRegistry.CreateAll(Context);
+        XboxApp.Mark("services and modules made");
         library.Changed += delegate { Dispatcher.UIThread.Post(RefreshModules); };
 
         Frame = new AppFrame();
@@ -89,6 +91,7 @@ public static class Dashboard
             }
         };
         Frame.Navigate(HubPage.Address);
+        XboxApp.Mark("hub made");
         // Every 5 s in the log: frames run and presented, as a check that the loop goes on.
         double nextBeat = XboxApp.Now + 5000;
         XboxApp.Frame += () =>
@@ -109,6 +112,7 @@ public static class Dashboard
         }
         Silverdash360.Debugging.DebugServer.Apply(Context);
         library.Refresh();
+        XboxApp.Mark("Dashboard.Start done");
         return Frame;
     }
 

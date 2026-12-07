@@ -79,6 +79,8 @@ namespace Silverdash360.Debugging
             commands.Add("ui.timeline", "<button> [ms]",
                          "Presses a button and times what follows: the press's own work, the first frame, a page's arrival and the frames.", Timeline);
             commands.Add("ui.motion", "[name value]...", "The animation settings, changing any given.", MotionSettings);
+            commands.Add("ui.exit", "[code]", "Ends the run, as Back and Start held do: the log is written out and a devkit run's fetched.",
+                         r => { int code = r.Int(0, 0); UiThread.Invoke(() => XboxApp.Exit(code)); return new JsonObject { { "exiting", code } }; });
             commands.Add("ui.textbench", "[text] [count] [width]",
                          "Times laying a TextBlock's text out: a TextLabel measured and arranged, and a TextLayout alone, with and without trimming.", r => UiThread.Invoke(() => TextBench(r)));
             commands.Add("ui.clips", "", "What clips the focused grid: its tiles' and its ancestors' bounds and clips.", r => UiThread.Invoke(() => Clips()));
