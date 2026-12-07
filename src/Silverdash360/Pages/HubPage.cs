@@ -266,6 +266,9 @@ namespace Silverdash360.Pages
             return view;
         }
 
+        /// <summary>The status line's text, as shown (the debug server's ui.state).</summary>
+        public string StatusText { get { return status.Text; } }
+
         private void OnStatus(object sender, StatusEventArgs e)
         {
             status.Text = e.Text ?? "";

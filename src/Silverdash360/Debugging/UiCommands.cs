@@ -326,6 +326,7 @@ namespace Silverdash360.Debugging
                 state.Add("listView", shelf.ListView);
             }
             state.Add("imagesPending", context.Images.Pending);
+            state.Add("status", hub != null ? hub.StatusText : null);
             // While the library is read, the footer's progress bar runs and every frame redraws it.
             state.Add("libraryProgress", context.Library.CurrentProgress != null ? context.Library.CurrentProgress.Text : null);
             object focused = Focused();
