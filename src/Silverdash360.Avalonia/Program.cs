@@ -22,7 +22,12 @@ namespace Silverdash360;
 
 public class App : Application
 {
-    public override void Initialize() => Styles.Add(new SimpleTheme());
+    public override void Initialize()
+    {
+        XboxApp.Mark("App.Initialize");
+        Styles.Add(new SimpleTheme());
+        XboxApp.Mark("SimpleTheme added");
+    }
 }
 
 public static class Program

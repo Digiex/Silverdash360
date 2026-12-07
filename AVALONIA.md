@@ -206,11 +206,11 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | build | launch to hub |
 |---|---|
 | JIT | 18.4 s |
-| AOT from the profile | 6.3–6.5 s |
+| AOT from the profile | 5.6–5.8 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
-The 2 s left against Silverlight is the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and its native
-images) and Avalonia's setup (1.9 s). The Xbox360ADK's docs/console-runs.md, "Startup", breaks it down.
+The 1.2 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
+its native images); Avalonia's setup takes 1.3 s, of it 0.5 s `SimpleTheme`. The Xbox360ADK's docs/console-runs.md, "Startup", breaks it down.
 
 Scrolling is the same as with the JIT once warm (games 33 ms a frame, apps 20 ms). The first pass is much smoother:
 the JIT build's first scroll of games averaged 149 ms a frame.
