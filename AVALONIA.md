@@ -215,6 +215,8 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | AOT from the profile | 5.1–5.3 s |
 | AOT, Skia's unused entry points left out, Silverlight's splash | 5.4–5.6 s |
 | and HTTPS through HttpClient, no https360.dll | 5.15–5.45 s (covers in by 5.6–5.7 s, from 5.9–10.8) |
+| Noto Sans (385 KB read at the start), at 1080p | 5.82–5.89 s |
+| and the fonts read on a thread of their own (the ADK's `AppFonts`) | 5.40–5.50 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
