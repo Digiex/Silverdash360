@@ -111,6 +111,7 @@ public static class Dashboard
             nextBeat += 5000;
             Console.WriteLine("heartbeat: {0} frames, {1} presented", XboxApp.Frames, XboxApp.Presented);
         };
+        TimeSync.WatchSettings();
         Settings.Load();
         // A file named debug-server beside default.xex turns the debug server on, as a devkit run can't pass
         // arguments; the setting is kept, as Settings > Debug server keeps it.

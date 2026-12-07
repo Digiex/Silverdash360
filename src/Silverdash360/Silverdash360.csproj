@@ -92,6 +92,8 @@
   <ItemGroup>
     <Compile Include="Native\Xam.cs" />
     <Compile Include="Native\KernelFiles.cs" />
+    <Compile Include="Native\KernelTime.cs" />
+    <Compile Include="Services\TimeSync.cs" />
     <Compile Include="Native\KernelModules.cs" />
     <Compile Include="Native\XConfig.cs" />
     <Compile Include="Native\Net.cs" />
@@ -266,6 +268,8 @@
       <BuildInfoLine Include="        public const string Commit = &quot;$(BuildCommit)&quot;%3B" />
       <BuildInfoLine Include="        public const int Number = $(BuildNumber)%3B" />
       <BuildInfoLine Include="        public const bool Changed = $(BuildChanged)%3B" />
+      <!-- When it was built, UTC ticks: TimeSync takes a clock older than this as unset. -->
+      <BuildInfoLine Include="        public const long BuiltTicks = $([System.DateTime]::UtcNow.Ticks)L%3B" />
       <BuildInfoLine Include="    }" />
       <BuildInfoLine Include="}" />
     </ItemGroup>

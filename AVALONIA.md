@@ -85,7 +85,11 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
    `XboxSilverlightSdk\library\Silverlight360.Common`, compiled in by link.
 7. **Networking.** Raw Winsock through P/Invoke, its own HTTP client, SSDP, an FTP server and `https360.dll` for TLS.
    .NET's sockets run here (dotnet-runtime-xenon's `src/mono/xsdk/tests/Sockets.cs` and `Tls.cs`), so these can move
-   to `System.Net.Sockets` and `SslStream`.
+   to `System.Net.Sockets` and `SslStream`. HTTPS has moved (2026-12-07). `Compat\Https.cs` is Silverlight360.Https's
+   client over .NET's `HttpClient`, with TLS from the OpenSSL the host already links. The package has no
+   `https360.dll` (1.7 MB, loaded during startup), and Mozilla's roots are staged as `ssl\cert.pem`, where OpenSSL
+   looks. This needed xsdk's sockets to stop passing the console flags (xsdk docs/HARDWARE.md, "The console's recv
+   takes no flags"). On the devkit, example.com answers 200.
 
 ## Background load as Silverdash has it
 
@@ -224,3 +228,12 @@ saved: the launch went from 5.1–5.3 s to 5.4–5.6 s.
 
 Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.
+
+## The clock (2026-12-07)
+
+A console whose clock battery ran out starts in 2005, and then every HTTPS certificate looks not yet valid: art and
+update checks fail. `Services\TimeSync.cs`, shared with the Silverlight build, handles it. Once the settings are read,
+if the clock is older than the build (`BuildInfo.BuiltTicks`), it asks time.windows.com over SNTP and sets the clock
+with the kernel's `NtSetSystemTime`. The setting "Set the clock from the internet" turns it off. It's on by default
+and is new on the welcome screen (version 3). On the devkit after a power cycle, the clock went from 2005-11-22 to the
+right time 0.3 s after the settings loaded.

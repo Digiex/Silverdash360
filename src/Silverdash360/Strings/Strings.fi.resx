@@ -2106,6 +2106,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Kaikki konsolin asemien tiedostot</value>
   </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Aseta kello internetistä</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Kun konsolin kello on vanhempi kuin tämä Silverdash, asettaa sen time.windows.comista</value>
+  </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Käynnistä FTP-palvelin Silverdashin kanssa</value>
   </data>

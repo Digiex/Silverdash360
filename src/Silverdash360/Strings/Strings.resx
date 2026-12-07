@@ -2791,6 +2791,14 @@ Restart now?</value>
     <value>Every file on the console's drives</value>
     <comment>Under Settings.FileBrowser</comment>
   </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Set the clock from the internet</value>
+    <comment>Setting's name</comment>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>When the console's clock is older than this Silverdash, sets it from time.windows.com</value>
+    <comment>Under Settings.ClockSync on the welcome screen</comment>
+  </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Start the FTP server with Silverdash</value>
     <comment>Setting's name</comment>

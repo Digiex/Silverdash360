@@ -130,6 +130,7 @@ namespace Silverdash360
                 }
                 DebugServer.Apply(Context);
             };
+            TimeSync.WatchSettings();
             Settings.Load();
             Context.Library.Refresh();
 #if DEBUG_SERVER

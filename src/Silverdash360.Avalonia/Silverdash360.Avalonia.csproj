@@ -22,7 +22,6 @@
     <Silverlight360Dir Condition="'$(Silverlight360Dir)' == ''">$(SILVERLIGHT360)</Silverlight360Dir>
     <Silverlight360Dir Condition="'$(Silverlight360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\XboxSilverlightSdk\</Silverlight360Dir>
     <Silverlight360Dir Condition="!HasTrailingSlash('$(Silverlight360Dir)')">$(Silverlight360Dir)\</Silverlight360Dir>
-    <Https360Dir Condition="'$(Https360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Https360\</Https360Dir>
     <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
     <!-- The Silverlight build's splash screen, shown from the launch until the first frame. -->
     <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.jpg</Adk360SplashScreen>
@@ -41,11 +40,9 @@
     <Compile Include="$(Silverdash360Src)Pages\*.cs" Exclude="$(Silverdash360Src)Pages\*.xaml.cs" LinkBase="Shared\Pages" />
     <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\NativeBuffer.cs" Link="Shared\Common\NativeBuffer.cs" />
     <Compile Include="$(Silverlight360Dir)library\Silverlight360.Common\DebugLog.cs" Link="Shared\Common\DebugLog.cs" />
-    <!-- Silverlight360.Https's client (https360.dll's wrapper), from its source beside this repo. -->
-    <Compile Include="$(Https360Dir)csharp\HttpsClient.cs" Link="Shared\Https360\HttpsClient.cs" />
-    <None Include="$(Https360Dir)https360.dll" Link="https360.dll" CopyToOutputDirectory="PreserveNewest" />
-    <!-- The CAs it checks servers against (game:\cacert.pem), as the Silverlight package has it. -->
-    <None Include="..\..\lib\Silverlight360.Https\cacert.pem" Link="cacert.pem" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Silverlight360.Https's client is Compat\Https.cs, over HttpClient and the host's OpenSSL: no https360.dll.
+         The CAs servers are checked against go where OpenSSL looks by default, game:\ssl\cert.pem. -->
+    <None Include="..\..\lib\Silverlight360.Https\cacert.pem" Link="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" />
     <!-- The pictures the pages show (PageChrome.Asset), beside default.xex in Assets\. -->
     <None Include="$(Silverdash360Src)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
@@ -90,6 +87,8 @@
       <BuildInfoLine Include="        public const string Commit = &quot;$(BuildCommit)&quot;%3B" />
       <BuildInfoLine Include="        public const int Number = $(BuildNumber)%3B" />
       <BuildInfoLine Include="        public const bool Changed = $(BuildChanged)%3B" />
+      <!-- When it was built, UTC ticks: TimeSync takes a clock older than this as unset. -->
+      <BuildInfoLine Include="        public const long BuiltTicks = $([System.DateTime]::UtcNow.Ticks)L%3B" />
       <BuildInfoLine Include="    }" />
       <BuildInfoLine Include="}" />
     </ItemGroup>

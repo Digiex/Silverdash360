@@ -48,6 +48,19 @@ namespace Silverdash360.Modules
                 },
                 new BasicSetting
                 {
+                    Title = Strings.Get("Settings.ClockSync"),
+                    Description = Strings.Get("Settings.ClockSync.Description"),
+                    Since = 3,
+                    Value = () => Strings.Get(TimeSync.Enabled ? "Settings.On" : "Settings.Off"),
+                    Change = done =>
+                    {
+                        TimeSync.Enabled = !TimeSync.Enabled;
+                        TimeSync.CheckSoon();
+                        done();
+                    },
+                },
+                new BasicSetting
+                {
                     Title = Strings.Get("Settings.FtpAutoStart"),
                     Description = Strings.Get("Settings.FtpAutoStart.Description"),
                     Since = 1,
