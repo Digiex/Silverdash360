@@ -235,6 +235,8 @@ starts in 18 s.
 A console whose clock battery ran out starts in 2005, and then every HTTPS certificate looks not yet valid: art and
 update checks fail. `Services\TimeSync.cs`, shared with the Silverlight build, handles it. Once the settings are read,
 if the clock is older than the build (`BuildInfo.BuiltTicks`), it asks time.windows.com over SNTP and sets the clock
-with the kernel's `NtSetSystemTime`. The setting "Set the clock from the internet" turns it off. It's on by default
+as the Xbox Dashboard does (`XConfig.SetSystemTime`, then `NoteSystemTime`), in UTC; not when Xbox Live sets
+the clock. The hub's clock and file dates show it in the console's time zone (`ConsoleSettings.LocalNow`): .NET's own
+local time is UTC on the console. The setting "Set the clock from the internet" turns it off. It's on by default
 and is new on the welcome screen (version 3). On the devkit after a power cycle, the clock went from 2005-11-22 to the
 right time 0.3 s after the settings loaded.

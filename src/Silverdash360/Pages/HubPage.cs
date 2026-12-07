@@ -639,7 +639,8 @@ namespace Silverdash360.Pages
 
         private void ShowClock()
         {
-            clockText.Text = DateTime.Now.ToString("t");
+            // The console's time zone: .NET's local time is UTC on the console.
+            clockText.Text = ConsoleSettings.LocalNow().ToString("t");
         }
 
         // Fades the Silverdash360 logo out and the Digiex one in, holds it, and fades back; once the user is quiet, so

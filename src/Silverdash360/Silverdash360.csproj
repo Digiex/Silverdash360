@@ -92,7 +92,6 @@
   <ItemGroup>
     <Compile Include="Native\Xam.cs" />
     <Compile Include="Native\KernelFiles.cs" />
-    <Compile Include="Native\KernelTime.cs" />
     <Compile Include="Services\TimeSync.cs" />
     <Compile Include="Native\KernelModules.cs" />
     <Compile Include="Native\XConfig.cs" />

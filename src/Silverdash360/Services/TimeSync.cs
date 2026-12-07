@@ -9,8 +9,9 @@ namespace Silverdash360.Services
     /// <summary>
     /// Sets the console's clock from the internet when it's plainly wrong: older than this build of Silverdash, as
     /// after the clock battery ran out. A wrong clock makes every HTTPS server's certificate look not yet valid, so
-    /// art and updates fail. It asks Windows' time server over SNTP (RFC 4330) and sets the clock with the kernel's
-    /// NtSetSystemTime. A setting turns it off.
+    /// art and updates fail. It asks Windows' time server over SNTP (RFC 4330) and sets the clock as the Xbox
+    /// Dashboard does: in UTC, the time zone applied only when it's shown (ConsoleSettings.LocalNow), then telling the
+    /// network stack. Not when Xbox Live sets the clock. A setting turns it off.
     /// </summary>
     public static class TimeSync
     {
@@ -52,7 +53,7 @@ namespace Silverdash360.Services
         /// <summary>Sets the clock in the background if it's on and the clock is wrong.</summary>
         public static void CheckSoon()
         {
-            if (!Enabled || !ClockIsWrong)
+            if (!Enabled || !ClockIsWrong || XConfig.ClockSetByLive())
             {
                 return;
             }
@@ -142,15 +143,8 @@ namespace Silverdash360.Services
 
         private static void Set(DateTime utc)
         {
-            using (NativeBuffer time = new NativeBuffer(8))
-            {
-                time.SetU64(0, (ulong)utc.ToFileTimeUtc());
-                int status = Kernel.NtSetSystemTime(time.Address, 0);
-                if (status < 0)
-                {
-                    throw new InvalidOperationException("NtSetSystemTime failed: 0x" + status.ToString("X8"));
-                }
-            }
+            XConfig.SetSystemTime(utc);
+            XConfig.NoteSystemTime();
         }
     }
 }

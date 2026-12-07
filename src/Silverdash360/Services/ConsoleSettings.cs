@@ -986,7 +986,12 @@ namespace Silverdash360.Services
         /// <summary>The console's local time, by its time zone settings as the Xbox Dashboard works it out.</summary>
         public static DateTime LocalNow()
         {
-            DateTime utc = DateTime.UtcNow;
+            return ToLocal(DateTime.UtcNow);
+        }
+
+        /// <summary>A UTC time in the console's local time, by its time zone settings.</summary>
+        public static DateTime ToLocal(DateTime utc)
+        {
             return new DateTime(utc.Ticks, DateTimeKind.Unspecified).AddMinutes(-BiasAt(utc));
         }
 
