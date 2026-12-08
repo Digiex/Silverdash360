@@ -229,18 +229,9 @@ namespace Silverdash360.Debugging
         {
             List<object> chain = new List<object>();
             Visual visual = FocusedGrid();
-            if (visual is TileGrid grid && grid.SelectedIndex >= 0)
-            {
-                // The selected tile, the grid's deepest part that grows.
-                foreach (Visual child in grid.GetVisualDescendants())
-                {
-                    if (child is Control c && c.ZIndex == 1 && c.RenderTransform != null)
-                    {
-                        visual = c;
-                        break;
-                    }
-                }
-            }
+            // The selected tile, the grid's deepest part that grows.
+            if (visual is TileGrid grid && grid.SelectedTile != null)
+                visual = grid.SelectedTile;
             for (; visual != null; visual = visual.GetVisualParent())
             {
                 Matrix? toRoot = visual.TransformToVisual(Frame);
