@@ -7,6 +7,9 @@
 // - On the buttons, left and right move between them and A presses one; up goes back to the bar.
 // - Anywhere: A, while the bar isn't being moved, plays and pauses; LB and RB go back and on 10 seconds; X and Y go to
 //   the previous and next entry; B goes back.
+// - The left stick, pushed left or right, moves the bar smoothly, faster the further it's pushed; the video plays from
+//   there once it's let go. A click of the right stick shows and hides the statistics: codecs, bit rates, frame rates,
+//   the buffers, and what the decoder skips to keep up.
 // An entry plays to its end and the next one starts. Its layout is in PlayerPage.Layout.cs.
 using System;
 using System.Linq;
@@ -63,6 +66,133 @@ namespace Silverdash360.Pages
             overlay.Transitions = new Transitions { new DoubleTransition { Property = OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };
             ShowRow();
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => e.Handled = Press(e.Button, e.IsRepeat));
+            AddHandler(GamePad.ThumbStickMovedEvent, (object sender, GamePadThumbStickMovedEventArgs e) =>
+            {
+                if (e.Side == GamePadSide.Left)
+                {
+                    stickX = Math.Abs(e.XPosition) > Math.Abs(e.YPosition) ? e.XPosition : 0;
+                    e.Handled = true;
+                }
+            });
+        }
+
+        // The left stick's push along the bar, -1 to 1, and when the bar last moved with it.
+        private double stickX;
+        private double stickLast;
+        private const double StickDeadZone = 0.3;
+
+        // Moves the bar with the left stick, once a frame: at full push a 15th of the entry a second (2 minutes at
+        // least), at the edge of the dead zone a 15th of that, with the push squared in between.
+        private void StickScrub(double now)
+        {
+            double push = Math.Abs(stickX);
+            double elapsed = stickLast > 0 ? Math.Min(100, now - stickLast) : 0;
+            stickLast = now;
+            if (push < StickDeadZone || player == null)
+            {
+                return;
+            }
+            if (!scrubbing)
+            {
+                scrubbing = true;
+                scrubTo = player.Position;
+                scrubMoves = 0;
+            }
+            double full = Math.Max(120, player.Duration.HasValue ? player.Duration.Value.TotalSeconds / 15 : 0);
+            double amount = (push - StickDeadZone) / (1 - StickDeadZone);
+            double speed = full * (1.0 / 15 + 14.0 / 15 * amount * amount);
+            scrubTo = Clamp(scrubTo + TimeSpan.FromSeconds(Math.Sign(stickX) * speed * elapsed / 1000));
+            scrubLast = now;
+            row = Row.Bar;
+            ShowRow();
+            ShowControls();
+        }
+
+        // The statistics, and the counts they're worked out from at the last update, twice a second.
+        private double statsLast;
+        private MediaStats statsBefore;
+        private long readBefore;
+
+        private void ToggleStats()
+        {
+            stats.IsVisible = !stats.IsVisible;
+            statsLast = 0;
+        }
+
+        private void UpdateStats(double now)
+        {
+            if (!stats.IsVisible || now - statsLast < 500)
+            {
+                return;
+            }
+            double seconds = statsLast > 0 ? (now - statsLast) / 1000 : 0;
+            statsLast = now;
+            if (player == null)
+            {
+                statsText.Text = Error ?? "…";
+                return;
+            }
+            var d = player.Details();
+            MediaStats s = player.Stats;
+            long read = Long(d, "read_bytes");
+            var text = new System.Text.StringBuilder();
+            string Get(string key) => d.TryGetValue(key, out string value) ? value : "";
+            if (Get("video").Length > 0)
+            {
+                text.AppendLine(Get("video"));
+            }
+            else if (player.Width > 0)
+            {
+                text.AppendLine(string.Format("Video: {0}x{1}", player.Width, player.Height));
+            }
+            if (player.Width > 0)
+            {
+                text.AppendLine(string.Format("  {0:0.###} fps{1}", player.FrameRate, Rate(Long(d, "video_bitrate"), " · ")));
+            }
+            if (Get("audio").Length > 0)
+            {
+                text.AppendLine(Get("audio") + Rate(Long(d, "audio_bitrate"), " · "));
+            }
+            text.AppendLine((Get("container").Length > 0 ? Get("container") : player.Codecs) + Rate(Long(d, "bitrate"), " · ", " overall"));
+            if (seconds > 0)
+            {
+                text.AppendLine(string.Format("Read: {0} now, {1:0.0} MB so far", Rate((read - readBefore) * 8 / seconds, ""), read / 1048576.0));
+                text.AppendLine(string.Format("Frames a second: {0:0.0} decoded, {1:0.0} shown, {2:0.0} dropped ({3} dropped in all)",
+                    (s.FramesDecoded - statsBefore.FramesDecoded) / seconds, (s.FramesShown - statsBefore.FramesShown) / seconds,
+                    (s.FramesDropped - statsBefore.FramesDropped) / seconds, s.FramesDropped));
+            }
+            text.AppendLine(string.Format("Buffered: video {0} packets, {1:0.0} MB; audio {2} packets, {3:0.0} MB",
+                s.VideoPacketsQueued, Long(d, "video_queue_bytes") / 1048576.0, s.AudioPacketsQueued, Long(d, "audio_queue_bytes") / 1048576.0));
+            if (d.ContainsKey("clock_ms") && player.Width > 0)
+            {
+                text.AppendLine(string.Format("Video behind the clock: {0} ms", Long(d, "clock_ms") - Long(d, "shown_ms")));
+            }
+            if (d.ContainsKey("skip"))
+            {
+                string[] skips = { "nothing", "the loop filter", "the loop filter and non-reference frames" };
+                long skip = Math.Max(0, Math.Min(2, Long(d, "skip")));
+                text.AppendLine(string.Format("Decoder: {0} threads ({1}), {2} for the conversion; skipping {3}",
+                    Get("decoder_threads"), Get("threading"), Get("scale_threads"), skips[skip]));
+            }
+            text.Append(string.Format("Output: {0}x{1} BGRA", player.Width, player.Height));
+            statsText.Text = text.ToString();
+            statsBefore = s;
+            readBefore = read;
+        }
+
+        private static long Long(System.Collections.Generic.Dictionary<string, string> d, string key)
+        {
+            return d.TryGetValue(key, out string value) && long.TryParse(value, out long n) ? n : 0;
+        }
+
+        // A bit rate as "8.2 Mb/s" or "640 kb/s", after a separator; nothing when it isn't known.
+        private static string Rate(double bits, string before, string after = "")
+        {
+            if (bits <= 0)
+            {
+                return "";
+            }
+            return before + (bits >= 1e6 ? string.Format("{0:0.0} Mb/s", bits / 1e6) : string.Format("{0:0} kb/s", bits / 1e3)) + after;
         }
 
         /// <summary>The page while it's shown, for the debug server.</summary>
@@ -100,6 +230,11 @@ namespace Silverdash360.Pages
         // What a button does; false for one the page leaves to the frame (B goes back).
         private bool Press(GamePadButton button, bool repeat)
         {
+            if (button == GamePadButton.RightStick)
+            {
+                ToggleStats();
+                return true;
+            }
             ShowControls();
             switch (button)
             {
@@ -296,6 +431,7 @@ namespace Silverdash360.Pages
             remainingText.Text = "";
             errorText.Text = "";
             scrubbing = false;
+            statsLast = 0;
             // Music keeps its details on screen, in the middle; a video's are at the top, and fade away.
             info.VerticalAlignment = music ? VerticalAlignment.Center : VerticalAlignment.Top;
             topScrim.IsVisible = !music;
@@ -422,6 +558,8 @@ namespace Silverdash360.Pages
         private void Tick()
         {
             double now = XboxApp.Now;
+            StickScrub(now);
+            UpdateStats(now);
             if (scrubbing && now - scrubLast > ScrubSettleMs)
             {
                 CommitScrub();

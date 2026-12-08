@@ -73,6 +73,15 @@ namespace Silverdash360.Pages
             Margin = new Thickness(160, 0),
         };
 
+        // The statistics, at the top right, shown and hidden with the right stick's click.
+        private readonly Border stats = new Border
+        {
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 36, 48, 0), Padding = new Thickness(16, 12), MaxWidth = 640,
+            Background = new SolidColorBrush(Color.FromArgb(0xC0, 0, 0, 0)), CornerRadius = new CornerRadius(6), IsVisible = false,
+        };
+        private readonly TextBlock statsText = new TextLabel { FontSize = 16, Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, LineHeight = 22 };
+
         // Darken the top and the bottom of a video under the controls, so they read over a bright frame.
         private readonly Border topScrim = Scrim(260, true);
         private readonly Border bottomScrim = Scrim(300, false);
@@ -149,7 +158,8 @@ namespace Silverdash360.Pages
             overlay.Children.Add(info);
             overlay.Children.Add(controls);
             overlay.Children.Add(errorText);
-            Content = new Panel { Background = Brushes.Black, Children = { video, holder, overlay, flash } };
+            stats.Child = statsText;
+            Content = new Panel { Background = Brushes.Black, Children = { video, holder, overlay, flash, stats } };
         }
 
         // A round button with an icon, and a label under the icon (the seconds a skip goes); white on a ring when
