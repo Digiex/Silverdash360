@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Services.Media;
+using Silverdash360.Lists;
 
 namespace Silverdash360.Modules
 {
@@ -23,24 +24,17 @@ namespace Silverdash360.Modules
         // and media servers looked for, so passing it on the way to another
         // section costs nothing.
         private const int StopMs = 500;
-        private List<IMediaSource> drives = new List<IMediaSource>();
-        private DiscKind disc;
+        private readonly MediaMenu menu;
 
         public MediaModule(DashboardContext context) : base(context)
         {
-            context.Media.ServersChanged += delegate { Show(); };
+            menu = new MediaMenu(context);
+            menu.Changed += delegate { Show(); };
         }
 
         public override string Id { get { return "media"; } }
         public override string Header { get { return Strings.Get("Hub.Section.Media"); } }
         public override int Order { get { return 35; } }
-
-        private sealed class Entry
-        {
-            public string Title;
-            public string Detail;
-            public Action Run;
-        }
 
         protected override Control CreateView()
         {
@@ -53,7 +47,7 @@ namespace Silverdash360.Modules
                 Spacing = 10,
                 TileTemplate = new RowTemplate(o =>
                 {
-                    Entry e = (Entry)o;
+                    MenuEntry e = (MenuEntry)o;
                     return new RowData { Title = e.Title, Subtitle = e.Detail, ArtSeed = (uint)e.Title.GetHashCode(), Dimmed = e.Run == null };
                 }) { IconSize = 52 },
             };
@@ -61,7 +55,7 @@ namespace Silverdash360.Modules
             Grid = list;
             list.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {
-                Entry entry = (Entry)e.Item;
+                MenuEntry entry = (MenuEntry)e.Item;
                 if (entry.Run != null)
                 {
                     entry.Run();
@@ -99,20 +93,7 @@ namespace Silverdash360.Modules
         /// <summary>Reads the drives and the disc again, off the UI thread: a disc can take a while to spin up.</summary>
         public override void Refresh()
         {
-            Core.Background.Run(() =>
-            {
-                List<IMediaSource> found = Context.Media.Drives();
-                DiscKind kind = Context.Media.Disc();
-                return new KeyValuePair<List<IMediaSource>, DiscKind>(found, kind);
-            }, delegate(KeyValuePair<List<IMediaSource>, DiscKind> result, Exception error)
-            {
-                if (error == null)
-                {
-                    drives = result.Key;
-                    disc = result.Value;
-                }
-                Show();
-            });
+            menu.ReadDrives();
         }
 
         private void Show()
@@ -121,66 +102,10 @@ namespace Silverdash360.Modules
             {
                 return;
             }
-            MediaService media = Context.Media;
-            List<Entry> entries = new List<Entry>();
-            string discText = DiscText(disc);
-            if (discText != null)
-            {
-                entries.Add(new Entry { Title = Strings.Get("Media.PlayDisc"), Detail = discText, Run = PlayDisc });
-            }
-            foreach (IMediaSource drive in drives)
-            {
-                IMediaSource source = drive;
-                entries.Add(new Entry { Title = drive.Name, Detail = Strings.Get("Media.Drive.Detail"), Run = () => Context.OpenMedia(source, null) });
-            }
-            int videos = media.Downloads != null ? media.Downloads.Packages().Count : 0;
-            if (videos > 0)
-            {
-                IMediaSource source = media.Downloads;
-                entries.Add(new Entry
-                {
-                    Title = source.Name,
-                    Detail = Strings.Count("Media.Downloads.Detail", videos),
-                    Run = () => Context.OpenMedia(source, null),
-                });
-            }
-            foreach (DlnaMediaSource server in media.Servers)
-            {
-                IMediaSource source = server;
-                entries.Add(new Entry { Title = server.Name, Detail = server.Description, Run = () => Context.OpenMedia(source, null) });
-            }
-            entries.Add(media.IsSearching
-                ? new Entry { Title = Strings.Get("Media.Searching"), Detail = Strings.Get("Media.Searching.Detail") }
-                : new Entry
-                {
-                    Title = Strings.Get("Media.Search"),
-                    Detail = media.Servers.Count == 0 ? Strings.Get("Media.Search.NoneFound") : Strings.Count("Media.Search.Found", media.Servers.Count),
-                    Run = media.Search,
-                });
+            List<MenuEntry> entries = menu.Entries();
             int selected = Math.Max(0, list.SelectedIndex);
             list.Items = entries.Cast<object>().ToList();
             list.SelectedIndex = Math.Min(selected, entries.Count - 1);
-        }
-
-        private static string DiscText(DiscKind kind)
-        {
-            switch (kind)
-            {
-                case DiscKind.Video: return Strings.Get("Media.Disc.Video");
-                case DiscKind.Game: return Strings.Get("Media.Disc.Game");
-                case DiscKind.OriginalXboxGame: return Strings.Get("Media.Disc.OriginalXbox");
-                default: return null;
-            }
-        }
-
-        private void PlayDisc()
-        {
-            Context.ShowStatus(Strings.Get("Context.StartingDisc"));
-            string error = Context.Media.PlayDisc();
-            if (error != null)
-            {
-                Context.ShowStatus(error);
-            }
         }
     }
 }

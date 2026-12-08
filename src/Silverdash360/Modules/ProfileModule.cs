@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Model;
+using Silverdash360.Lists;
 
 namespace Silverdash360.Modules
 {
@@ -98,24 +99,15 @@ namespace Silverdash360.Modules
 
         private RowData Row(TitleEntry title)
         {
-            PlayedTitle p = title.Played;
             return new RowData
             {
                 Title = title.Name,
-                Subtitle = p.LastPlayed.HasValue
-                    ? Strings.Format("Me.LastPlayed", Achievements(p), Strings.Date(p.LastPlayed.Value))
-                    : Achievements(p),
-                Detail = Strings.Format("Me.TitleGamerscore", p.GamerscoreEarned, p.GamerscoreTotal),
-                Progress = p.Progress,
+                Subtitle = ProfileCard.PlayedSubtitle(title),
+                Detail = ProfileCard.PlayedDetail(title),
+                Progress = title.Played.Progress,
                 ArtSeed = title.TitleId,
                 Art = done => Context.Images.TitleArt(title, Context.UserIndex, image => done(image)),
             };
-        }
-
-        // "3 of 12 achievements".
-        private static string Achievements(PlayedTitle p)
-        {
-            return Strings.Count("Me.TitleAchievements", p.AchievementsTotal, p.AchievementsUnlocked);
         }
 
         public override void Activate()
@@ -130,36 +122,27 @@ namespace Silverdash360.Modules
                 return;
             }
             Gamer gamer = Context.Library.Gamer;
+            ProfileCard card = ProfileCard.For(gamer);
             picture.Source = null;
+            gamertag.Text = card.Gamertag;
+            gamerscore.Text = card.Gamerscore;
+            details.Text = card.Details;
+            motto.Text = card.Motto;
             if (gamer == null)
             {
                 initials.Text = "?";
-                gamertag.Text = Strings.Get("Me.NotSignedIn");
-                gamerscore.Text = "";
-                details.Text = Strings.Get("Me.PressYToSignIn");
-                motto.Text = "";
                 played.EmptyText = "";
                 played.Items = null;
                 return;
             }
             initials.Text = Theme.Initials(gamer.Gamertag);
-            gamertag.Text = gamer.Gamertag;
-            gamerscore.Text = Strings.Format("Me.Gamerscore", gamer.Gamerscore);
-            details.Text = Strings.Format("Me.Details",
-                                          Strings.Count("Me.AchievementsEarned", gamer.AchievementsEarned),
-                                          Strings.Count("Me.TitlesPlayed", gamer.TitlesPlayed),
-                                          Strings.Get(gamer.State == SigninState.SignedInToLive ? "Me.XboxLive" : "Me.Offline"),
-                                          gamer.ZoneName.Length > 0 ? "  ·  " + gamer.ZoneName : "");
-            motto.Text = gamer.Motto ?? "";
             Context.Images.GamerPicture(gamer, source =>
             {
                 picture.Source = source;
                 initials.Text = "";
             });
             played.EmptyText = Strings.Get("Me.NoPlayedTitles");
-            played.Items = Context.Library.Titles.Where(t => t.Played != null)
-                                  .OrderByDescending(t => t.LastPlayed)
-                                  .Cast<object>().ToList();
+            played.Items = ProfileCard.Played(Context.Library).Cast<object>().ToList();
         }
     }
 }

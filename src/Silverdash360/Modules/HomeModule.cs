@@ -9,6 +9,7 @@ using Avalonia.Layout;
 using Silverdash360.Controls;
 using Silverdash360.Core;
 using Silverdash360.Model;
+using Silverdash360.Lists;
 
 namespace Silverdash360.Modules
 {
@@ -18,8 +19,6 @@ namespace Silverdash360.Modules
     /// </summary>
     public sealed class HomeModule : DashboardModule
     {
-        private const int RecentCount = 12;
-
         private TileGrid recent;
         private TileGrid apps;
         private TextBlock summary;
@@ -174,22 +173,10 @@ namespace Silverdash360.Modules
                 return;
             }
             var library = Context.Library;
-            recent.EmptyText = Strings.Get(library.IsLoaded ? "Home.NothingPlayed" : "Home.Loading");
-            // The disc in the drive first, in place of its title.
-            List<object> items = new List<object>();
-            TitleEntry disc = Context.Discs.AsTitle(library);
-            if (disc != null)
-            {
-                items.Add(disc);
-            }
-            items.AddRange(library.Recent.Where(t => disc == null || disc.TitleId == 0 || t.TitleId != disc.TitleId)
-                                  .Take(RecentCount).Cast<object>());
-            recent.Items = items;
-            apps.Items = library.Apps.Where(a => a.IsInstalled).Cast<object>().ToList();
-            summary.Text = library.IsLoaded
-                ? Strings.Format("Home.Summary", Strings.Count("Home.Summary.Games", library.Games.Count()),
-                  Strings.Count("Home.Summary.Apps", library.Apps.Count()))
-                : "";
+            recent.EmptyText = HomeLists.RecentEmptyText(library);
+            recent.Items = HomeLists.Recent(Context).Cast<object>().ToList();
+            apps.Items = HomeLists.Apps(library).Cast<object>().ToList();
+            summary.Text = HomeLists.Summary(library);
         }
     }
 }
