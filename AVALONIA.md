@@ -226,7 +226,14 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | and the fonts read on a thread of their own (the ADK's `AppFonts`) | 5.40–5.50 s |
 | and `app.aotprofile` merged with a profile recorded on the AOT build (Xbox360ADK docs/aot.md); 198 methods left to the JIT during the start, from 2243. Measured in another devkit session, where the build before it took 5.22–5.29 s | 5.18–5.19 s |
 | and the host's 12 MB of `.jit` pool left out (the runtime's link_check.sh `JIT_POOL`; 12 MB more memory too). The build before it took 5.07–5.12 s in the same session | 4.81–4.86 s |
+| and a 2 MB pool in place of the runtime's 4 MB | 4.77–4.81 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
+
+Eight more assemblies compiled ahead of time (System.Collections.Concurrent, System.Net.Sockets, .Security,
+.Primitives, .NameResolution, System.Security.Cryptography, System.Formats.Asn1,
+System.Diagnostics.DiagnosticSource: about 1000 methods the JIT compiled in a run, mostly the art downloads') took
+the JIT's use from 1152 to 448 KB but the XEX from 41.7 to 44.0 MB, and the hub came 0.03 s later and the art
+0.2 s later (4.82–4.84 s, same session), so they're left to the JIT.
 
 The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
 its native images). The app adds the ADK's `XboxTheme`, not `SimpleTheme`: Silverdash draws its own controls, and
