@@ -108,7 +108,7 @@ namespace Silverdash360.Services.Media
                     }
                     mounted = entry.Id;
                 }
-                string video = FindVideo("/" + DriveName, 2);
+                string video = FindVideo("/" + DriveName, 2) ?? LargestFile("/" + DriveName, 2);
                 if (video == null)
                 {
                     Log.Write("No video in {0}", package);
@@ -145,6 +145,43 @@ namespace Silverdash360.Services.Media
                 }
             }
             return null;
+        }
+
+        // A package with no file named as a video (some keep theirs under another extension, or none): its largest
+        // file of more than a megabyte, for FFmpeg to tell by its content, after logging what's there.
+        private string LargestFile(string folder, int depth)
+        {
+            string best = null;
+            long bestSize = 1024 * 1024;
+            Largest(folder, depth, ref best, ref bestSize);
+            if (best != null)
+            {
+                Log.Write("Downloads: no file named as a video; trying {0} ({1} bytes)", best, bestSize);
+            }
+            return best;
+        }
+
+        private void Largest(string folder, int depth, ref string best, ref long bestSize)
+        {
+            foreach (FileEntry entry in files.List(folder))
+            {
+                string path = XboxFileSystem.Combine(folder, entry.Name);
+                if (entry.IsDirectory)
+                {
+                    Log.Write("Downloads: {0}/", path);
+                    if (depth > 1)
+                    {
+                        Largest(path, depth - 1, ref best, ref bestSize);
+                    }
+                    continue;
+                }
+                Log.Write("Downloads: {0}, {1} bytes", path, entry.Size);
+                if (entry.Size > bestSize)
+                {
+                    best = path;
+                    bestSize = entry.Size;
+                }
+            }
         }
     }
 }

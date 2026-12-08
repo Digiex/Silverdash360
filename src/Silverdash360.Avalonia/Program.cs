@@ -83,7 +83,9 @@ public static class Dashboard
         XboxFileSystem files = new XboxFileSystem();
         Library library = new Library(content, profiles, new LibraryCache(), new ExecutableScanner(files));
         MediaService media = new MediaService(files);
-        Context = new DashboardContext(library, profiles, new ImageService(content), new SystemService(),
+        // Videos downloaded from Xbox Live, listed first under Media as in the Silverlight build.
+        media.Downloads = new DownloadedVideoSource(library, files, media.LocalServer);
+        Context =new DashboardContext(library, profiles, new ImageService(content), new SystemService(),
                                        new FtpServer(files), media, new ThemeService(library));
         Context.CustomArt = new CustomArt(files);
         Context.Images.Custom = Context.CustomArt;
