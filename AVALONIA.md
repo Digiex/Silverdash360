@@ -225,6 +225,7 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | Noto Sans (385 KB read at the start), at 1080p | 5.82–5.89 s |
 | and the fonts read on a thread of their own (the ADK's `AppFonts`) | 5.40–5.50 s |
 | and `app.aotprofile` merged with a profile recorded on the AOT build (Xbox360ADK docs/aot.md); 198 methods left to the JIT during the start, from 2243. Measured in another devkit session, where the build before it took 5.22–5.29 s | 5.18–5.19 s |
+| and the host's 12 MB of `.jit` pool left out (the runtime's link_check.sh `JIT_POOL`; 12 MB more memory too). The build before it took 5.07–5.12 s in the same session | 4.81–4.86 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 The 0.7 s left against Silverlight is mostly the XEX's load (about 2 s for 43 MB, against Silverlight's 0.8 s and
