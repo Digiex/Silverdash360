@@ -72,6 +72,18 @@ namespace Silverdash360.Services.Media
         /// </summary>
         public Uri Locate(MediaEntry entry)
         {
+            return server.UrlFor(Mount(entry));
+        }
+
+        /// <summary>Mounts the package, as Locate does, and gives the video in it by its kernel path.</summary>
+        public string PlayerSource(MediaEntry entry)
+        {
+            return DriveMediaSource.PlayerPath(files, Mount(entry));
+        }
+
+        // Mounts the package, closing the one mounted before; the first video in it, by its path in the file tree.
+        private string Mount(MediaEntry entry)
+        {
             ContentItem package = Packages().FirstOrDefault(c => LibraryCache.KeyOf(c) == entry.Id);
             if (package == null)
             {
@@ -102,17 +114,21 @@ namespace Silverdash360.Services.Media
                     Log.Write("No video in {0}", package);
                     throw new InvalidOperationException(Strings.Format("MediaSource.Downloads.NoVideo", entry.Name));
                 }
-                return server.UrlFor(video);
+                return video;
             }
         }
 
-        // The first file the player takes, in the folder or one below it.
+        // The first video file in the folder or one below it: one the player takes, or one it doesn't (WMV), whose
+        // format the player then names.
         private string FindVideo(string folder, int depth)
         {
             List<FileEntry> entries = files.List(folder);
             foreach (FileEntry file in entries.Where(e => !e.IsDirectory))
             {
-                if (MediaFormats.OfFile(file.Name) == MediaKind.Video)
+                MediaKind kind;
+                string format;
+                if (MediaFormats.OfFile(file.Name) == MediaKind.Video ||
+                    MediaFormats.IsUnplayable(file.Name, out kind, out format) && kind == MediaKind.Video)
                 {
                     return XboxFileSystem.Combine(folder, file.Name);
                 }

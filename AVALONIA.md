@@ -2,7 +2,7 @@
 
 Silverdash360 (`src/Silverdash360`) is a Silverlight dashboard for the Xbox 360. On this branch it runs on Avalonia
 alone: the Silverlight build (its project, `App.xaml`, the pages' `.xaml` and `.xaml.cs`, `LayoutCommands`,
-`MediaCommands`, and the tools that built, ran and released it) was taken out on 2026-12-07 and is on `master`, to port
+and the tools that built, ran and released it) was taken out on 2026-12-07 and is on `master`, to port
 from. This is what its UI uses, and what each piece maps to under Avalonia 12 on .NET 10 for the console (Digiex/dotnet-runtime-xenon) with the Xbox 360 ADK
 (Digiex/Xbox360ADK): staged and run on the console already, in Avalonia but not tried here yet, or missing.
 
@@ -75,8 +75,9 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
    navigation already goes through one place (`DashboardContext.Navigate`). Under Avalonia: a ContentControl and a
    back stack of its own, page factories by path, and `TransitioningContentControl` or the existing slide and fade.
 4. **Media.** `MediaElement` inside `xbox:MediaTransport`, by URI, fed by Silverdash's own loopback HTTP server (mp3,
-   wma, m4a, wmv, asf, mp4, mov). Avalonia has no media element. This needs a native player of its own; out of scope
-   for the UI work.
+   wma, m4a, wmv, asf, mp4, mov). Avalonia has no media element. Under the ADK: `MediaPlayer` (`adkmedia.dll`, FFmpeg,
+   loaded only when the player opens) and `VideoView`, opening the file's device path or the media server's URL
+   directly; done (below).
 5. **Text entry.** Its own `OnScreenKeyboard` (a TileGrid) ports with TileGrid. The system keyboard comes from XNA's
    `SoftwareKeyboardInput`; here that's `XamShowKeyboardUI` through P/Invoke.
 6. **The native layer.** 68 imports from `xam.xex` and 41 from `xboxkrnl.exe` (content enumeration, `XamReadTile`,
@@ -164,10 +165,21 @@ background load"):
      user is quiet), sections redrawn when the library or theme changes, sections built ahead out of sight
      (`Hub.Prebuild`), and the welcome, update and display-trial checks. The ADK's `Hub` has slots for these
      (`TopRight`, `Footer`, `Logo`, brushes, `SectionShown`, `ShowWallpaper`).
-   - Not ported: **playback.** `PlayerPage` shows the queue and its entries and says the entry can't be played: the
-     ADK has no audio or video playback (Silverlight had `MediaElement` and `MediaTransport`). Pictures do show
-     (`PicturePage`, fetched by HTTP and decoded off the UI thread). The debug server has no `MediaCommands` or
-     `LayoutCommands` (Silverlight's, on `master`); `ui.press` raises the button's routed event on the focused control.
+   - **Playback** (2026-12-08): `PlayerPage` plays music and video with the ADK's `MediaPlayer` and `VideoView`
+     (`<Adk360Media>true</Adk360Media>` packages `adkmedia.dll` and its LGPL notices). It opens what
+     `IMediaSource.PlayerSource` gives: the file's device path (`/Device/Harddisk0/Partition1/...`) for the drives and
+     downloaded videos, the server's own URL for DLNA; Silverdash's loopback HTTP server is now only for pictures. A
+     plays and pauses, LB/RB and the D-pad seek 10 s, X/Y go back and on, the queue moves on at the end; the details and
+     a time bar sit on a dark gradient and fade out 4 s into a video. Formats: mp3, m4a, aac, flac, ogg, opus, wav, ac3;
+     mp4, m4v, mov, mkv, webm, avi, ts, m2ts, mpg, vob (h264, hevc, mpeg-4, mpeg-1/2, vp8/9). WMV, WMA and ASF, which
+     Silverlight played, are listed but say the Xbox 360 can't play them: FFmpeg-xenon has no wmv/vc1/wma decoders
+     yet. Pictures show in `PicturePage` (fetched by HTTP, decoded off the UI thread). `MediaCommands` is back
+     (`media.state` reports the player's state, position, codecs and frame counts; new `media.control
+     pause|play|seek <ms>`), without the disc commands. Seen in xenia: an 854x480 h264/aac mp4 from Hdd1 plays with
+     no dropped frames, moves on to the next, pauses and seeks; the same over HTTP from `tests/dlna_server.py`; a .wmv
+     shows the message; leaving the page stops it; `run_tests.py --suite media` passes (4). Not tried on a console.
+   - The debug server has no `LayoutCommands` (Silverlight's, on `master`); `ui.press` raises the button's routed
+     event on the focused control.
    - Seen in xenia (2026-12-06): every page opens and goes back; the media section lists its sources; the theme
      editor's swatches preview and B puts the colour back; the files page walks the drives. System settings can't
      read the console's settings in xenia (`XConfig.DisplayDiscovery`, XAM ordinal 638, isn't there).

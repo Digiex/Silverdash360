@@ -60,9 +60,15 @@ namespace Silverdash360.Services.Media
                     continue;
                 }
                 MediaKind? kind = MediaFormats.OfFile(entry.Name);
+                MediaKind unplayableKind;
+                string format;
                 if (kind.HasValue)
                 {
                     entries.Add(new MediaEntry { Source = this, Id = child, Name = entry.Name, Kind = kind.Value, Size = entry.Size });
+                }
+                else if (MediaFormats.IsUnplayable(entry.Name, out unplayableKind, out format))
+                {
+                    entries.Add(new MediaEntry { Source = this, Id = child, Name = entry.Name, Kind = unplayableKind, Size = entry.Size, Unplayable = format });
                 }
             }
             // Folders first, each group by name; a key sort, not a comparison lambda.
@@ -73,6 +79,18 @@ namespace Silverdash360.Services.Media
         public Uri Locate(MediaEntry entry)
         {
             return server.UrlFor(entry.Id);
+        }
+
+        /// <summary>The file itself, by its kernel path: FFmpeg reads it and seeks in it directly.</summary>
+        public string PlayerSource(MediaEntry entry)
+        {
+            return PlayerPath(files, entry.Id);
+        }
+
+        /// <summary>A path in the file tree as MediaPlayer opens it: its kernel path, with forward slashes.</summary>
+        public static string PlayerPath(XboxFileSystem files, string path)
+        {
+            return files.DevicePath(path).Replace('\\', '/');
         }
     }
 }

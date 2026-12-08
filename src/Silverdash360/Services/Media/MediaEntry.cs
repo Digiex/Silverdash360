@@ -63,31 +63,57 @@ namespace Silverdash360.Services.Media
         List<MediaEntry> List(MediaEntry folder);
 
         /// <summary>
-        /// Where the player and image decoder fetch the entry from: the
-        /// console's MediaElement plays only from a URI.
+        /// Where the image decoder fetches the entry from, as a URI (the
+        /// dashboard's own server for a file on a drive).
         /// </summary>
         Uri Locate(MediaEntry entry);
+
+        /// <summary>
+        /// What the player opens (the ADK's MediaPlayer, over FFmpeg): a file's
+        /// kernel path with forward slashes (/Device/Harddisk0/Partition1/...),
+        /// or a media server's http:// URL.
+        /// </summary>
+        string PlayerSource(MediaEntry entry);
     }
 
     /// <summary>What the console plays, by file name and by MIME type.</summary>
     public static class MediaFormats
     {
-        // What the platform's player decodes (with the console's codecs), and
-        // what Silverlight's image decoder reads.
+        // What the player decodes (the ADK's MediaPlayer, over FFmpeg-xenon's
+        // decoders and demuxers), and what the image decoder reads.
         private static readonly Dictionary<string, MediaKind> Extensions = new Dictionary<string, MediaKind>(StringComparer.OrdinalIgnoreCase)
         {
-            { ".mp3", MediaKind.Music }, { ".wma", MediaKind.Music }, { ".m4a", MediaKind.Music },
-            { ".wmv", MediaKind.Video }, { ".asf", MediaKind.Video }, { ".mp4", MediaKind.Video },
-            { ".m4v", MediaKind.Video }, { ".mov", MediaKind.Video },
+            { ".mp3", MediaKind.Music }, { ".m4a", MediaKind.Music }, { ".aac", MediaKind.Music },
+            { ".flac", MediaKind.Music }, { ".ogg", MediaKind.Music }, { ".oga", MediaKind.Music },
+            { ".opus", MediaKind.Music }, { ".wav", MediaKind.Music }, { ".ac3", MediaKind.Music },
+            { ".mp4", MediaKind.Video }, { ".m4v", MediaKind.Video }, { ".mov", MediaKind.Video },
+            { ".mkv", MediaKind.Video }, { ".webm", MediaKind.Video }, { ".avi", MediaKind.Video },
+            { ".ts", MediaKind.Video }, { ".m2ts", MediaKind.Video }, { ".mpg", MediaKind.Video },
+            { ".mpeg", MediaKind.Video }, { ".vob", MediaKind.Video },
             { ".jpg", MediaKind.Picture }, { ".jpeg", MediaKind.Picture }, { ".png", MediaKind.Picture },
+        };
+
+        // What the Silverlight build played and FFmpeg-xenon doesn't decode
+        // (no WMV, WMA or ASF): listed, dimmed, with the format's name.
+        private static readonly Dictionary<string, KeyValuePair<MediaKind, string>> Unplayables =
+            new Dictionary<string, KeyValuePair<MediaKind, string>>(StringComparer.OrdinalIgnoreCase)
+        {
+            { ".wma", new KeyValuePair<MediaKind, string>(MediaKind.Music, "WMA") },
+            { ".wmv", new KeyValuePair<MediaKind, string>(MediaKind.Video, "WMV") },
+            { ".asf", new KeyValuePair<MediaKind, string>(MediaKind.Video, "ASF") },
         };
 
         private static readonly Dictionary<string, MediaKind> Types = new Dictionary<string, MediaKind>(StringComparer.OrdinalIgnoreCase)
         {
-            { "audio/mpeg", MediaKind.Music }, { "audio/mp3", MediaKind.Music }, { "audio/x-ms-wma", MediaKind.Music },
-            { "audio/mp4", MediaKind.Music }, { "audio/x-m4a", MediaKind.Music }, { "audio/aac", MediaKind.Music },
-            { "video/x-ms-wmv", MediaKind.Video }, { "video/x-ms-asf", MediaKind.Video }, { "video/mp4", MediaKind.Video },
-            { "video/x-m4v", MediaKind.Video }, { "video/quicktime", MediaKind.Video },
+            { "audio/mpeg", MediaKind.Music }, { "audio/mp3", MediaKind.Music }, { "audio/mp4", MediaKind.Music },
+            { "audio/x-m4a", MediaKind.Music }, { "audio/aac", MediaKind.Music }, { "audio/flac", MediaKind.Music },
+            { "audio/x-flac", MediaKind.Music }, { "audio/ogg", MediaKind.Music }, { "audio/vorbis", MediaKind.Music },
+            { "audio/opus", MediaKind.Music }, { "audio/wav", MediaKind.Music }, { "audio/x-wav", MediaKind.Music },
+            { "audio/l16", MediaKind.Music }, { "audio/ac3", MediaKind.Music },
+            { "video/mp4", MediaKind.Video }, { "video/x-m4v", MediaKind.Video }, { "video/quicktime", MediaKind.Video },
+            { "video/x-matroska", MediaKind.Video }, { "video/webm", MediaKind.Video }, { "video/x-msvideo", MediaKind.Video },
+            { "video/avi", MediaKind.Video }, { "video/mp2t", MediaKind.Video }, { "video/vnd.dlna.mpeg-tts", MediaKind.Video },
+            { "video/mpeg", MediaKind.Video },
             { "image/jpeg", MediaKind.Picture }, { "image/png", MediaKind.Picture },
         };
 
@@ -97,6 +123,20 @@ namespace Silverdash360.Services.Media
             int dot = name.LastIndexOf('.');
             MediaKind kind;
             return dot >= 0 && Extensions.TryGetValue(name.Substring(dot), out kind) ? kind : (MediaKind?)null;
+        }
+
+        /// <summary>
+        /// For a file of media the player doesn't decode, its kind and the
+        /// format's name (WMV); false for any other file.
+        /// </summary>
+        public static bool IsUnplayable(string name, out MediaKind kind, out string format)
+        {
+            int dot = name.LastIndexOf('.');
+            KeyValuePair<MediaKind, string> found = default(KeyValuePair<MediaKind, string>);
+            bool unplayable = dot >= 0 && Unplayables.TryGetValue(name.Substring(dot), out found);
+            kind = unplayable ? found.Key : MediaKind.Folder;
+            format = unplayable ? found.Value : null;
+            return unplayable;
         }
 
         /// <summary>The kind of a MIME type the console plays, or null.</summary>

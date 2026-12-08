@@ -21,6 +21,9 @@
     <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.jpg</Adk360SplashScreen>
     <!-- Its own fonts, in Fonts\ (below), not the kit's Inter. -->
     <Adk360InterFont>false</Adk360InterFont>
+    <!-- Media playback: the kit's adkmedia.dll (FFmpeg) beside default.xex, which PlayerPage's MediaPlayer loads when
+         something plays; the kit's tools\Build-MediaDll.ps1 builds it. -->
+    <Adk360Media>true</Adk360Media>
   </PropertyGroup>
   <ItemGroup>
     <!-- The app's sources, folder by folder. -->

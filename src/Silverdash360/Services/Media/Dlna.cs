@@ -175,6 +175,12 @@ namespace Silverdash360.Services.Media
             return Relay != null ? Relay.RelayFor(entry.Url) : entry.Url;
         }
 
+        /// <summary>The server's own URL: FFmpeg fetches from it over HTTP, with no relay.</summary>
+        public string PlayerSource(MediaEntry entry)
+        {
+            return entry.Url.AbsoluteUri;
+        }
+
         /// <summary>The console's media server, set by the media service.</summary>
         public LocalMediaServer Relay { get; set; }
 
@@ -325,6 +331,9 @@ namespace Silverdash360.Services.Media
         {
             switch (mime.ToLowerInvariant())
             {
+                case "video/x-ms-wmv": return "WMV";
+                case "audio/x-ms-wma": return "WMA";
+                case "video/x-ms-asf": return "ASF";
                 case "video/x-matroska": return "MKV";
                 case "video/x-msvideo": case "video/avi": return "AVI";
                 case "video/mp2t": case "video/vnd.dlna.mpeg-tts": case "video/mpeg": return "MPEG";
