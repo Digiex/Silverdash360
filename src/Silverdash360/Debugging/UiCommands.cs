@@ -23,6 +23,7 @@ using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Pages;
 using Silverdash360.Services;
+using Silverdash360.Shells;
 
 namespace Silverdash360.Debugging
 {
@@ -45,7 +46,7 @@ namespace Silverdash360.Debugging
         }
 
         private static AppFrame Frame { get { return Dashboard.Frame; } }
-        private static IList<IDashboardModule> Modules { get { return Dashboard.Modules; } }
+        private static IDashboardShell Shell { get { return Dashboard.Shell; } }
 
         public void Register(DebugCommandSet commands)
         {
@@ -255,27 +256,18 @@ namespace Silverdash360.Debugging
             bool hide = request.Arg(1, "on|off", true) == "on";
             return UiThread.Invoke(() =>
             {
-                HubPage page = Frame.Page as HubPage;
-                if (page == null)
+                if (!Shell.IsHomeShown)
                 {
                     throw new DebugException("The hub isn't shown.");
                 }
-                Hub hub = page.Hub;
                 Control control;
-                switch (part)
+                if (part == "grid")
                 {
-                    case "wallpaper":
-                        control = (Control)typeof(Hub).GetField("wallpaper", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(hub);
-                        break;
-                    case "headers": control = hub.Headers; break;
-                    case "topright": control = hub.TopRight; break;
-                    case "footer": control = hub.Footer; break;
-                    // The footer's own grid: the status line (with the library's progress) left, the legend right.
-                    case "status": control = (hub.Footer.Children[0] as Grid)?.Children[0] as Control; break;
-                    case "legend": control = (hub.Footer.Children[0] as Grid)?.Children[1] as Control; break;
-                    case "logo": control = hub.Logo; break;
-                    case "grid": control = FocusedGrid(); break;
-                    default: throw new DebugException("No part " + part + ".");
+                    control = FocusedGrid();
+                }
+                else if (!Shell.TryGetPart(part, out control))
+                {
+                    throw new DebugException("No part " + part + ".");
                 }
                 if (control == null)
                 {
@@ -373,25 +365,26 @@ namespace Silverdash360.Debugging
 
         private JsonObject State()
         {
-            HubPage hub = Frame.Page as HubPage;
-            int section = hub != null ? hub.Hub.Current : -1;
+            IList<string> sections = Shell.SectionIds;
+            string shown = Shell.CurrentSection;
+            int section = shown != null ? sections.IndexOf(shown) : -1;
             JsonObject state = new JsonObject
             {
                 { "page", Frame.Page != null ? Frame.Page.GetType().Name : null },
                 { "uri", Frame.Page != null ? Frame.Page.Address : null },
                 { "canGoBack", Frame.CanGoBack },
                 { "section", section },
-                { "sectionHeader", section >= 0 ? Modules[section].Id : null },
-                { "sectionTitle", section >= 0 ? Modules[section].Header : null },
-                { "sections", Modules.Select(m => m.Id).ToList() },
+                { "sectionHeader", shown },
+                { "sectionTitle", shown != null ? Shell.SectionHeader(shown) : null },
+                { "sections", sections },
             };
-            LibraryModule shelf = section >= 0 ? Modules[section] as LibraryModule : null;
+            LibraryModule shelf = section >= 0 && Shell is HubShell ? ((HubShell)Shell).Modules[section] as LibraryModule : null;
             if (shelf != null)
             {
                 state.Add("listView", shelf.ListView);
             }
             state.Add("imagesPending", context.Images.Pending);
-            state.Add("status", hub != null ? hub.StatusText : null);
+            state.Add("status", Shell.StatusText);
             // While the library is read, the footer's progress bar runs and every frame redraws it.
             state.Add("libraryProgress", context.Library.CurrentProgress != null ? context.Library.CurrentProgress.Text : null);
             object focused = Focused();
@@ -423,18 +416,17 @@ namespace Silverdash360.Debugging
             string which = request.Arg(0, "index or header", true);
             UiThread.Invoke(() =>
             {
-                HubPage hub = Hub();
-                int index;
-                if (!int.TryParse(which, out index))
+                if (!Shell.IsHomeShown)
                 {
-                    IDashboardModule module = Modules.FirstOrDefault(m => string.Equals(m.Id, which, StringComparison.OrdinalIgnoreCase));
-                    index = module != null ? Modules.IndexOf(module) : -1;
+                    throw new DebugException("The hub isn't shown.");
                 }
-                if (index < 0 || index >= Modules.Count)
+                IList<string> sections = Shell.SectionIds;
+                int index;
+                string id = int.TryParse(which, out index) ? (index >= 0 && index < sections.Count ? sections[index] : null) : which;
+                if (id == null || !Shell.ShowSection(id))
                 {
                     throw new DebugException("No section " + which + ".");
                 }
-                hub.Hub.ShowSection(index);
             });
             return Settled();
         }
@@ -446,7 +438,7 @@ namespace Silverdash360.Debugging
             {
                 switch (page)
                 {
-                    case "hub": context.Navigate(new Uri(HubPage.Address, UriKind.Relative)); break;
+                    case "hub": context.Navigate(new Uri(Shell.HomeAddress, UriKind.Relative)); break;
                     case "search": context.OpenSearch(); break;
                     case "storage": context.OpenStorage(); break;
                     case "theme": context.OpenThemes(); break;
@@ -743,22 +735,12 @@ namespace Silverdash360.Debugging
                 Thread.Sleep(50);
                 state = UiThread.Invoke(() => State());
                 // A section shown for the first time is made a few frames on, its waiting view focused meanwhile.
-                if (UiThread.Invoke(() => Focused() != null && !(Frame.Page is HubPage && ((HubPage)Frame.Page).Hub.IsBuilding)) ||
+                if (UiThread.Invoke(() => Focused() != null && !Shell.IsBuilding) ||
                     Environment.TickCount - start > 5000)
                 {
                     return state;
                 }
             }
-        }
-
-        private static HubPage Hub()
-        {
-            HubPage hub = Frame.Page as HubPage;
-            if (hub == null)
-            {
-                throw new DebugException("The hub isn't shown.");
-            }
-            return hub;
         }
 
         private static IInputElement Focused()

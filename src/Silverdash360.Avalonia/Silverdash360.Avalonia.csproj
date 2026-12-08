@@ -34,6 +34,8 @@
     <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
     <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" LinkBase="Shared\Controls" />
     <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs" LinkBase="Shared\Modules" />
+    <Compile Include="$(Silverdash360Src)Shells\*.cs" LinkBase="Shared\Shells" />
+    <Compile Include="$(Silverdash360Src)Lists\*.cs" LinkBase="Shared\Lists" />
     <Compile Include="$(Silverdash360Src)Debugging\*.cs" LinkBase="Shared\Debugging" />
     <Compile Include="$(Silverdash360Src)Pages\*.cs" LinkBase="Shared\Pages" />
     <!-- HTTPS is Compat\Https.cs, over HttpClient and the host's OpenSSL. The certificate authorities servers are checked

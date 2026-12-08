@@ -1,6 +1,6 @@
-// Silverdash360 on Avalonia: the dashboard's services and modules, and the pages in
-// the kit's AppFrame, the hub first. With --native-check, or a file named native-check beside default.xex (as a devkit
-// run can't pass arguments), NativeCheck.cs instead.
+// Silverdash360 on Avalonia: the dashboard's services, its shell (Shells\: the hub, as the "Shell" setting has it) and
+// the pages every shell opens, in the kit's AppFrame, the shell's home first. With --native-check, or a file named
+// native-check beside default.xex (as a devkit run can't pass arguments), NativeCheck.cs instead.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +16,7 @@ using Silverdash360.Services;
 using Silverdash360.Services.Files;
 using Silverdash360.Services.Ftp;
 using Silverdash360.Services.Media;
+using Silverdash360.Shells;
 
 namespace Silverdash360;
 
@@ -68,7 +69,7 @@ public static class Program
 public static class Dashboard
 {
     public static DashboardContext Context { get; private set; }
-    public static IList<IDashboardModule> Modules { get; private set; }
+    public static IDashboardShell Shell { get; private set; }
     public static AppFrame Frame { get; private set; }
 
     public static Control Start()
@@ -92,30 +93,17 @@ public static class Dashboard
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
-        Modules = ModuleRegistry.CreateAll(Context);
+        Shell = ShellRegistry.Create(Context);
         XboxApp.Mark("services and modules made");
-        library.Changed += delegate { Dispatcher.UIThread.Post(RefreshModules); };
+        library.Changed += delegate { Dispatcher.UIThread.Post(Shell.Refresh); };
 
         Frame = new AppFrame();
-        // The hub is kept between visits: made again it took about 150 ms of B back to it, most of it the page's own
-        // parts (its sections' views outlive it anyway). It's made again after a theme change, which its parts took
-        // brushes from.
-        HubPage hub = null;
-        int hubTheme = -1;
-        Frame.Register(HubPage.Address, () =>
-        {
-            if (hub == null || hubTheme != Context.Themes.Version)
-            {
-                hub = new HubPage(Context, Modules);
-                hubTheme = Context.Themes.Version;
-            }
-            return hub;
-        });
+        Shell.Register(Frame);
         Frame.Register(TitlePage.Address, () => new TitlePage(Context));
         Frame.Register(SearchPage.Address, () => new SearchPage(Context));
         Frame.Register(LanguagePage.Address, () => new LanguagePage(Context));
         Frame.Register(WelcomePage.Address, () => new WelcomePage(Context));
-        Frame.Register(ShelfOptionsPage.Address, () => new ShelfOptionsPage(Modules));
+        Frame.Register(ShelfOptionsPage.Address, () => new ShelfOptionsPage(((HubShell)Shell).Modules));
         Frame.Register(UpdatePage.Address, () => new UpdatePage(Context));
         Frame.Register(StoragePage.Address, () => new StoragePage(Context));
         Frame.Register(ThemePage.Address, () => new ThemePage(Context));
@@ -139,7 +127,7 @@ public static class Dashboard
                 Context.ShowStatus("Not on Avalonia yet: " + address);
             }
         };
-        Frame.Navigate(HubPage.Address);
+        Frame.Navigate(Shell.HomeAddress);
         XboxApp.Mark("hub made");
         // Every 5 s in the log: frames run and presented, as a check that the loop goes on.
         double nextBeat = XboxApp.Now + 5000;
@@ -164,13 +152,5 @@ public static class Dashboard
         library.Refresh();
         XboxApp.Mark("Dashboard.Start done");
         return Frame;
-    }
-
-    private static void RefreshModules()
-    {
-        foreach (IDashboardModule module in Modules)
-        {
-            module.Refresh();
-        }
     }
 }
