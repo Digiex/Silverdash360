@@ -7,9 +7,12 @@
 // them; what a section looks like, and whether it's a grid at all, is the shell's own.
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using Adk360.Controls;
 using Avalonia.Controls;
+using Silverdash360.Core;
 using Silverdash360.Modules;
 using Silverdash360.Services;
 
@@ -54,11 +57,44 @@ namespace Silverdash360.Shells
         bool TryGetPart(string name, out Control part);
     }
 
-    /// <summary>The shells there are, and the one in use.</summary>
+    /// <summary>
+    /// Marks a shell built as its own assembly (a plugin): its id, the shell type, made with a DashboardContext, and the
+    /// ShellRegistry.ApiVersion it was built against. One per assembly.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Assembly)]
+    public sealed class DashboardShellAttribute : Attribute
+    {
+        public DashboardShellAttribute(string id, Type shell, int apiVersion)
+        {
+            Id = id;
+            Shell = shell;
+            ApiVersion = apiVersion;
+        }
+
+        public string Id { get; }
+        public Type Shell { get; }
+        public int ApiVersion { get; }
+    }
+
+    /// <summary>
+    /// The shells there are, and the one in use. The hub is built in; others are plugins, each Shells\&lt;id&gt;.dll
+    /// beside default.xex with a DashboardShellAttribute, loaded only when the "Shell" setting names it. A plugin that
+    /// can't be loaded or made, or was built against another ApiVersion, gives the hub, as does a file named shell-hub
+    /// beside default.xex (a way back that needs no UI, should a plugin's page fail once shown).
+    /// </summary>
     public static class ShellRegistry
     {
         /// <summary>The setting naming the shell, read at the start.</summary>
         public const string SettingKey = "Shell";
+
+        /// <summary>
+        /// The version of what a plugin shell is built against (this assembly's types); a plugin declaring another
+        /// isn't loaded. Raise it when IDashboardShell or what shells use of the app changes incompatibly.
+        /// </summary>
+        public const int ApiVersion = 1;
+
+        /// <summary>The folder plugins are in, beside default.xex.</summary>
+        public const string PluginFolder = "Shells";
 
         private static readonly List<KeyValuePair<string, Func<DashboardContext, IDashboardShell>>> Factories =
             new List<KeyValuePair<string, Func<DashboardContext, IDashboardShell>>>
@@ -66,8 +102,25 @@ namespace Silverdash360.Shells
                 new KeyValuePair<string, Func<DashboardContext, IDashboardShell>>(HubShell.ShellId, c => new HubShell(c)),
             };
 
-        /// <summary>The shells' ids, the hub first.</summary>
-        public static IList<string> Ids { get { return Factories.Select(f => f.Key).ToList(); } }
+        /// <summary>
+        /// The shells' ids, the hub first: those built in or registered, then the plugins in Shells\ by file name
+        /// (none loaded for it).
+        /// </summary>
+        public static IList<string> Ids
+        {
+            get
+            {
+                List<string> ids = Factories.Select(f => f.Key).ToList();
+                foreach (string id in PluginIds())
+                {
+                    if (!ids.Contains(id, StringComparer.OrdinalIgnoreCase))
+                    {
+                        ids.Add(id);
+                    }
+                }
+                return ids;
+            }
+        }
 
         /// <summary>Adds a shell by its id; call before the dashboard starts.</summary>
         public static void Register(string id, Func<DashboardContext, IDashboardShell> factory)
@@ -75,13 +128,107 @@ namespace Silverdash360.Shells
             Factories.Add(new KeyValuePair<string, Func<DashboardContext, IDashboardShell>>(id, factory));
         }
 
-        /// <summary>The shell the setting names, else the first (the hub).</summary>
+        /// <summary>The id of the shell in use, once made.</summary>
+        public static string CurrentId { get; private set; }
+
+        /// <summary>The hub, the shell to fall back on.</summary>
+        public static IDashboardShell CreateHub(DashboardContext context)
+        {
+            IDashboardShell hub = Factories[0].Value(context);
+            CurrentId = hub.Id;
+            return hub;
+        }
+
+        /// <summary>The shell the setting names, else the first (the hub); never throws for a plugin's sake.</summary>
         public static IDashboardShell Create(DashboardContext context)
         {
             string id = Settings.ReadNow(SettingKey);
+            if (string.IsNullOrEmpty(id) || File.Exists("shell-hub"))
+            {
+                return CreateHub(context);
+            }
             KeyValuePair<string, Func<DashboardContext, IDashboardShell>> chosen =
                 Factories.FirstOrDefault(f => string.Equals(f.Key, id, StringComparison.OrdinalIgnoreCase));
-            return (chosen.Value ?? Factories[0].Value)(context);
+            if (chosen.Value != null)
+            {
+                IDashboardShell made = chosen.Value(context);
+                CurrentId = made.Id;
+                return made;
+            }
+            try
+            {
+                IDashboardShell plugin = LoadPlugin(id, context);
+                if (plugin != null)
+                {
+                    Log.Write("Shell: {0} from {1}", plugin.Id, plugin.GetType().Assembly.FullName);
+                    CurrentId = id;
+                    return plugin;
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Shell: {0} failed, the hub instead: {1}", id, e);
+            }
+            return CreateHub(context);
+        }
+
+        private static IEnumerable<string> PluginIds()
+        {
+            try
+            {
+                if (!Directory.Exists(PluginFolder))
+                {
+                    return new string[0];
+                }
+                return Directory.GetFiles(PluginFolder, "*.dll").Select(Path.GetFileNameWithoutExtension).ToList();
+            }
+            catch (Exception e)
+            {
+                Log.Write("Shell: can't list {0}: {1}", PluginFolder, e.Message);
+                return new string[0];
+            }
+        }
+
+        // Shells\<id>.dll by its path, else an assembly of that name beside default.xex.
+        private static IDashboardShell LoadPlugin(string id, DashboardContext context)
+        {
+            string path = Path.GetFullPath(Path.Combine(PluginFolder, id + ".dll"));
+            Assembly assembly = null;
+            if (File.Exists(path))
+            {
+                try
+                {
+                    assembly = Assembly.LoadFrom(path);
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Shell: can't load {0}: {1}", path, e.Message);
+                }
+            }
+            if (assembly == null)
+            {
+                assembly = Assembly.Load(new AssemblyName(id));
+            }
+            DashboardShellAttribute mark = assembly.GetCustomAttribute<DashboardShellAttribute>();
+            if (mark == null)
+            {
+                Log.Write("Shell: {0} has no DashboardShell attribute", assembly.FullName);
+                return null;
+            }
+            if (mark.ApiVersion != ApiVersion)
+            {
+                Log.Write("Shell: {0} is built for version {1}, not {2}", mark.Id, mark.ApiVersion, ApiVersion);
+                return null;
+            }
+            if (!typeof(IDashboardShell).IsAssignableFrom(mark.Shell))
+            {
+                // Two copies of this assembly (the plugin brought its own) make two IDashboardShells.
+                Log.Write("Shell: {0} isn't an IDashboardShell of {1} (its references: {2})", mark.Shell.AssemblyQualifiedName,
+                          typeof(IDashboardShell).Assembly.FullName,
+                          string.Join(", ", assembly.GetReferencedAssemblies().Select(a => a.FullName)));
+                return null;
+            }
+            return (IDashboardShell)Activator.CreateInstance(mark.Shell, context);
         }
     }
 }

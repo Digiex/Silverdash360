@@ -2951,6 +2951,22 @@ Restart now?</value>
     <value>System version</value>
     <comment>Row in settings: the console's system software version</comment>
   </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Dashboard style</value>
+    <comment>Row in settings: which of the dashboard's looks (shells) is used</comment>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Press A for {1}: the dashboard starts again.</value>
+    <comment>{0} the style in use, {1} the next one</comment>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+    <comment>The built-in dashboard style, of sections side by side</comment>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Starting the dashboard again...</value>
+    <comment>Status line</comment>
+  </data>
   <data name="Settings.Theme" xml:space="preserve">
     <value>Theme</value>
     <comment>Row in settings</comment>

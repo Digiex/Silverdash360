@@ -10,6 +10,7 @@ using Silverdash360.Modules;
 using Silverdash360.Native;
 using Silverdash360.Services;
 using Silverdash360.Services.Ftp;
+using Silverdash360.Shells;
 
 namespace Silverdash360.Lists
 {
@@ -68,6 +69,12 @@ namespace Silverdash360.Lists
                 new MenuEntry { Title = Strings.Get("Settings.ReturnToDashboard"), Detail = Strings.Get("Settings.ReturnToDashboard.Detail"), Run = system.ExitToDashboard },
                 new MenuEntry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(context), Run = () => ToggleDebugServer(context, changed) },
             };
+            // The dashboard's style, after the theme, when there's more than the hub.
+            IList<string> shells = ShellRegistry.Ids;
+            if (shells.Count > 1)
+            {
+                entries.Insert(1, ShellEntry(context, shells));
+            }
             // The welcome screen's settings, after the FTP server's switch.
             int basic = entries.IndexOf(entries.First(e => e.Id == FtpServerId)) + 1;
             foreach (BasicSetting setting in BasicSettings.All(context))
@@ -99,6 +106,32 @@ namespace Silverdash360.Lists
         {
             return Strings.Format(BuildInfo.Changed ? "Settings.Version.DetailChanged" : "Settings.Version.Detail",
                                   BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
+        }
+
+        // The style in use, and A for the next: saved, then the dashboard starts again with it.
+        private static MenuEntry ShellEntry(DashboardContext context, IList<string> shells)
+        {
+            string current = ShellRegistry.CurrentId ?? shells[0];
+            int at = shells.IndexOf(shells.FirstOrDefault(s => string.Equals(s, current, StringComparison.OrdinalIgnoreCase)));
+            string next = shells[(at + 1) % shells.Count];
+            return new MenuEntry
+            {
+                Title = Strings.Get("Settings.Shell"),
+                Detail = Strings.Format("Settings.Shell.Detail", ShellName(current), ShellName(next)),
+                Run = () =>
+                {
+                    Settings.Set(ShellRegistry.SettingKey, next);
+                    Settings.SaveNow();
+                    context.ShowStatus(Strings.Get("Settings.Shell.Restarting"));
+                    SystemService.RestartDashboard();
+                },
+            };
+        }
+
+        private static string ShellName(string id)
+        {
+            return string.Equals(id, HubShell.ShellId, StringComparison.OrdinalIgnoreCase) ? Strings.Get("Settings.Shell.Hub")
+                   : id.Length > 0 ? char.ToUpperInvariant(id[0]) + id.Substring(1) : id;
         }
 
         // The folders scanned, as "Hdd1 Games\360, Hdd1 Games\OG".

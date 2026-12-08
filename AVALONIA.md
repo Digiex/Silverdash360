@@ -375,3 +375,14 @@ HubPage did besides drawing the hub (the welcome screen, the display setting on 
 titles with its letters, the home section's recent titles and apps, the settings and media menus (`MenuEntry`) and the
 profile card; the hub's modules draw them as grids. The debug server's ui commands ask the shell (`IDashboardShell`)
 for sections by id, its status line and its parts, with the same replies as before.
+
+A shell can also be a plugin, built apart from Silverdash: `Shells\<id>.dll` beside `default.xex`, with an assembly
+attribute `[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]` naming its `IDashboardShell`
+(made with a `DashboardContext`). Only the plugin the `Shell` setting names is loaded, by its path, else by its name
+from beside `default.xex`. It runs on the JIT (it has no AOT image), and references Silverdash's, the kit's and
+Avalonia's assemblies without copying them, as a second copy would give types the app doesn't know. One that can't be
+loaded or made, declares another `ApiVersion`, or fails while it registers or shows its home page gives the hub,
+logged as "Shell: ..."; so does a file named `shell-hub` beside `default.xex`, a way back that needs no UI. Settings
+lists "Dashboard style" when there's more than the hub (the plugins by file name, none loaded for it): A picks the
+next, saves it and starts the dashboard again. The first plugin is the Blades shell, in its own repo
+(Silverdash360-Blades).

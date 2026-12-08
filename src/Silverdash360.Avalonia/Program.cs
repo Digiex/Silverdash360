@@ -97,10 +97,20 @@ public static class Dashboard
         Context.Shelves = Shelves.Create(Context);
         Shell = ShellRegistry.Create(Context);
         XboxApp.Mark("services and modules made");
-        library.Changed += delegate { Dispatcher.UIThread.Post(Shell.Refresh); };
+        library.Changed += delegate { Dispatcher.UIThread.Post(() => Shell.Refresh()); };
 
         Frame = new AppFrame();
-        Shell.Register(Frame);
+        try
+        {
+            Shell.Register(Frame);
+        }
+        catch (Exception e) when (!(Shell is HubShell))
+        {
+            // A plugin shell that fails to start: the hub instead, so the dashboard still comes up.
+            Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
+            Shell = ShellRegistry.CreateHub(Context);
+            Shell.Register(Frame);
+        }
         Frame.Register(TitlePage.Address, () => new TitlePage(Context));
         Frame.Register(SearchPage.Address, () => new SearchPage(Context));
         Frame.Register(LanguagePage.Address, () => new LanguagePage(Context));
@@ -129,7 +139,17 @@ public static class Dashboard
                 Context.ShowStatus("Not on Avalonia yet: " + address);
             }
         };
-        Frame.Navigate(Shell.HomeAddress);
+        try
+        {
+            Frame.Navigate(Shell.HomeAddress);
+        }
+        catch (Exception e) when (!(Shell is HubShell))
+        {
+            Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
+            Shell = ShellRegistry.CreateHub(Context);
+            Shell.Register(Frame);
+            Frame.Navigate(Shell.HomeAddress);
+        }
         XboxApp.Mark("hub made");
         // Every 5 s in the log: frames run and presented, as a check that the loop goes on.
         double nextBeat = XboxApp.Now + 5000;
