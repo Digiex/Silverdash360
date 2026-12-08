@@ -1,7 +1,8 @@
-// The player page on Avalonia, from PlayerPage.xaml and PlayerPage.xaml.cs: what's queued in MediaService, one entry
-// after another; X and Y go to the previous and next entry, B goes back. Silverlight played it with MediaElement and
-// the console's MediaTransport; the kit has no audio or video playback yet, so this page shows the entry and says it
-// can't be played. The queue, its details and the moves through it are the same, ready for a player.
+// The player page on Avalonia, from PlayerPage.xaml.cs: what's queued in MediaService, one entry after another; X and
+// Y go to the previous and next entry, B goes back. Silverlight played it with MediaElement and the console's
+// MediaTransport; the kit has no audio or video playback yet, so this page shows the entry and says it can't be
+// played. The queue, its details and the moves through it are the same, ready for a player. Its layout, from
+// PlayerPage.xaml, is in PlayerPage.Layout.cs.
 using System;
 using System.Linq;
 using Adk360.Controls;
@@ -18,32 +19,16 @@ using DashTheme = Silverdash360.Controls.Theme;
 
 namespace Silverdash360.Pages
 {
-    public sealed class PlayerPage : AppPage
+    public sealed partial class PlayerPage : AppPage
     {
         public const string Address = "/Pages/PlayerPage.xaml";
 
         private readonly DashboardContext context;
-        private readonly StackPanel info = new StackPanel { Margin = new Thickness(64, 40), VerticalAlignment = VerticalAlignment.Top };
-        private readonly TextBlock kindText = new Adk360.Controls.TextLabel { FontSize = 22, Foreground = DashTheme.SubText };
-        private readonly TextBlock titleText = new Adk360.Controls.TextLabel { FontSize = 40, Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
-        private readonly TextBlock artistText = new Adk360.Controls.TextLabel { FontSize = 26, Foreground = DashTheme.SubText, Margin = new Thickness(0, 6, 0, 0) };
-        private readonly TextBlock queueText = new Adk360.Controls.TextLabel { FontSize = 20, Foreground = DashTheme.SubText, Margin = new Thickness(0, 18, 0, 0) };
-        private readonly TextBlock errorText = new Adk360.Controls.TextLabel
-        {
-            FontSize = 22, Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0x8A, 0x80)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 18, 0, 0),
-        };
-        // Holds focus, so the controller's buttons reach the page.
-        private readonly Border holder = new Border { Focusable = true, Background = Brushes.Transparent };
 
         public PlayerPage(DashboardContext context)
         {
             this.context = context;
-            info.Children.Add(kindText);
-            info.Children.Add(titleText);
-            info.Children.Add(artistText);
-            info.Children.Add(queueText);
-            info.Children.Add(errorText);
-            Content = new Panel { Background = Brushes.Black, Children = { holder, info } };
+            InitializeLayout();
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) =>
             {
                 if (e.Button == GamePadButton.X)

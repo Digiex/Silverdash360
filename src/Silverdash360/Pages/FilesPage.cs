@@ -1,4 +1,4 @@
-// The files page on Avalonia, from FilesPage.xaml and FilesPage.xaml.cs.
+// The files page on Avalonia, from FilesPage.xaml.cs. Its layout, from FilesPage.xaml, is in FilesPage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,16 +28,11 @@ namespace Silverdash360.Pages
     /// folders scanned instead, with one to add more. Packages are listed by
     /// the name and thumbnail in their header.
     /// </summary>
-    public sealed class FilesPage : AppPage
+    public sealed partial class FilesPage : AppPage
     {
         public const string Address = "/Pages/FilesPage.xaml";
 
         private readonly DashboardContext context;
-        private readonly TextBlock FolderText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TileGrid Items = new TileGrid();
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Files.Legend");
-        private TextBlock StatusText { get { return chrome.Status; } }
-        private ButtonLegend Legend { get { return chrome.Legend; } }
 
         private enum Kind
         {
@@ -102,14 +97,7 @@ namespace Silverdash360.Pages
         public FilesPage(DashboardContext context)
         {
             this.context = context;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 16), Children = { PageChrome.Heading("Files.Heading"), FolderText } }, 0);
-            chrome.Add(Items, 1);
-            Content = chrome.Root;
-            Items.Direction = ScrollDirection.Vertical;
-            Items.Lines = 1;
-            Items.TileWidth = 0;
-            Items.TileHeight = 72;
-            Items.Spacing = 8;
+            InitializeLayout();
             Items.TileTemplate = new RowTemplate(o => o is Choice ? ChoiceRow((Choice)o) : Row((Item)o)) { IconSize = 52 };
             Items.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {

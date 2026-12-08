@@ -1,6 +1,6 @@
-// A shelf's options on Avalonia, from ShelfOptionsPage.xaml and ShelfOptionsPage.xaml.cs: which kinds of title it shows,
-// from which storage, sorted how, as covers or a list. A steps a setting on, X back; the shelf follows at once and keeps
-// them. Opened with ?shelf=, the shelf's section id.
+// A shelf's options on Avalonia, from ShelfOptionsPage.xaml.cs: which kinds of title it shows, from which storage,
+// sorted how, as covers or a list. A steps a setting on, X back; the shelf follows at once and keeps them. Opened with
+// ?shelf=, the shelf's section id. Its layout, from ShelfOptionsPage.xaml, is in ShelfOptionsPage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,7 @@ using Silverdash360.Modules;
 
 namespace Silverdash360.Pages
 {
-    public sealed class ShelfOptionsPage : AppPage
+    public sealed partial class ShelfOptionsPage : AppPage
     {
         public const string Address = "/Pages/ShelfOptionsPage.xaml";
 
@@ -27,19 +27,13 @@ namespace Silverdash360.Pages
         }
 
         private readonly IList<IDashboardModule> modules;
-        private readonly TextBlock shelfText = PageChrome.Heading(null);
-        private readonly TextBlock countText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TileGrid items = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Shelf.Legend");
         private LibraryModule shelf;
         private List<Setting> settings = new List<Setting>();
 
         public ShelfOptionsPage(IList<IDashboardModule> modules)
         {
             this.modules = modules;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 18), Children = { shelfText, countText } }, 0);
-            chrome.Add(items, 1);
-            Content = chrome.Root;
+            InitializeLayout();
             items.TileTemplate = new RowTemplate(o => Row((Setting)o)) { IconSize = 0 };
             items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Step((Setting)e.Item, 1); };
             items.ItemButton += delegate(object sender, ItemEventArgs e)

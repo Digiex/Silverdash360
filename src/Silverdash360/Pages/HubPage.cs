@@ -3,6 +3,8 @@
 // logo that turns into Digiex's now and then, the status line, the library's progress bar and the section's legend
 // along the bottom, the theme's wallpapers (decoded while the user is quiet), sections redrawn when the library or the
 // theme changes, sections built ahead while the user is quiet, and the welcome, update and display-trial checks.
+//
+// The hub's layout, from HubPage.xaml, is in HubPage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,7 +26,7 @@ using DashTheme = Silverdash360.Controls.Theme;
 
 namespace Silverdash360.Pages
 {
-    public sealed class HubPage : AppPage
+    public sealed partial class HubPage : AppPage
     {
         public const string Address = "/Pages/HubPage.xaml";
 
@@ -49,20 +51,6 @@ namespace Silverdash360.Pages
 
         private readonly DashboardContext context;
         private readonly IList<IDashboardModule> modules;
-        private readonly TextBlock status;
-        private readonly Grid progressPanel = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
-        private readonly Grid progressTrack = new Grid { Width = 240, Height = 6, VerticalAlignment = VerticalAlignment.Center, ClipToBounds = true };
-        private readonly Rectangle progressFill = new Rectangle { HorizontalAlignment = HorizontalAlignment.Left, Width = 0 };
-        private readonly TranslateTransform progressSlide = new TranslateTransform();
-        private readonly TextBlock progressText;
-        private readonly ButtonLegend legend = new ButtonLegend { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right };
-        private readonly TextBlock gamertagText;
-        private readonly TextBlock gamerscoreText;
-        private readonly TextBlock gamerInitials;
-        private readonly Image gamerPicture = new Image { Stretch = Stretch.UniformToFill };
-        private readonly TextBlock clockText;
-        private readonly StackPanel silverdashLogo;
-        private readonly StackPanel digiexLogo;
         private readonly DispatcherTimer clock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
         private readonly DispatcherTimer brandTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(BrandEverySeconds) };
         private CancellationTokenSource branding = new CancellationTokenSource();
@@ -103,94 +91,7 @@ namespace Silverdash360.Pages
                 Grid = module.Grid,
                 MoreGrids = module.MoreGrids,
             }).ToList();
-            // The wallpapers are the page's to show: decoded in idle time, and changed with the theme.
-            Hub = new Hub(sections, null)
-            {
-                PageBackground = DashTheme.PageBackground,
-                HeaderBrush = DashTheme.SubText,
-                SelectedHeaderBrush = DashTheme.Text,
-            };
-
-            // The logo, which turns into Digiex's now and then; Digiex's on a canvas, so its width doesn't move the
-            // sections' names.
-            silverdashLogo = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                VerticalAlignment = VerticalAlignment.Center,
-                Children =
-                {
-                    new Adk360.Controls.TextLabel { Text = "silverdash", FontSize = 30, FontWeight = FontWeight.Bold, Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xCC, 0xD2)) },
-                    new Adk360.Controls.TextLabel { Text = "360", FontSize = 30, FontWeight = FontWeight.Bold, Foreground = DashTheme.Accent },
-                },
-            };
-            digiexLogo = new StackPanel { Orientation = Orientation.Horizontal, Height = 44, Opacity = 0 };
-            Avalonia.Media.Imaging.Bitmap digiex = PageChrome.Asset("Digiex.png");
-            if (digiex != null)
-            {
-                digiexLogo.Children.Add(new Image { Source = digiex, Height = 44, Stretch = Stretch.Uniform });
-            }
-            TextBlock domain = DashTheme.TextBlock("digiex.net", 20, DashTheme.Accent);
-            domain.VerticalAlignment = VerticalAlignment.Center;
-            domain.Margin = new Thickness(10, 0, 0, 0);
-            digiexLogo.Children.Add(domain);
-            Hub.Logo = new Grid
-            {
-                VerticalAlignment = VerticalAlignment.Center,
-                Children =
-                {
-                    silverdashLogo,
-                    new Canvas { Width = 0, Height = 44, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Children = { digiexLogo } },
-                },
-            };
-
-            // The profile and the clock.
-            gamertagText = DashTheme.TextBlock("", 20, DashTheme.Text);
-            gamertagText.HorizontalAlignment = HorizontalAlignment.Right;
-            gamerscoreText = DashTheme.TextBlock("", 16, DashTheme.SubText);
-            gamerscoreText.HorizontalAlignment = HorizontalAlignment.Right;
-            gamerInitials = DashTheme.TextBlock("", 20, DashTheme.Text);
-            gamerInitials.HorizontalAlignment = HorizontalAlignment.Center;
-            gamerInitials.VerticalAlignment = VerticalAlignment.Center;
-            clockText = DashTheme.TextBlock("", 24, DashTheme.Text);
-            clockText.VerticalAlignment = VerticalAlignment.Center;
-            clockText.Margin = new Thickness(22, 0, 0, 0);
-            Hub.TopRight.Children.Add(new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Children =
-                {
-                    new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0), Children = { gamertagText, gamerscoreText } },
-                    new Grid { Width = 48, Height = 48, Background = DashTheme.Panel, Children = { gamerInitials, gamerPicture } },
-                    clockText,
-                },
-            });
-
-            // The status line, the library's progress while it's read, and the section's legend.
-            status = DashTheme.TextBlock("", 18, DashTheme.SubText);
-            status.VerticalAlignment = VerticalAlignment.Center;
-            status.TextTrimming = TextTrimming.CharacterEllipsis;
-            progressFill.Fill = DashTheme.Accent;
-            progressFill.RenderTransform = progressSlide;
-            progressTrack.Background = DashTheme.Panel;
-            progressTrack.Children.Add(progressFill);
-            progressText = DashTheme.TextBlock("", 18, DashTheme.SubText);
-            progressText.Margin = new Thickness(14, 0, 0, 0);
-            progressText.VerticalAlignment = VerticalAlignment.Center;
-            progressText.TextTrimming = TextTrimming.CharacterEllipsis;
-            Grid.SetColumn(progressText, 1);
-            progressPanel.Children.Add(progressTrack);
-            progressPanel.Children.Add(progressText);
-            // Silverlight kept 420 px on the right for the legend; the legend here is wider, so the status and the
-            // progress get a column of their own, left of it, and trim to fit.
-            Grid footer = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-            Panel left = new Panel { Margin = new Thickness(0, 0, 32, 0), Children = { status, progressPanel } };
-            Grid.SetColumn(legend, 1);
-            footer.Children.Add(left);
-            footer.Children.Add(legend);
-            Hub.Footer.Children.Clear();
-            Hub.Footer.Children.Add(footer);
-
-            Content = Hub;
+            InitializeLayout(sections);
             Hub.SectionShown += OnSectionShown;
             Hub.Headers.SizeChanged += delegate { FitHeaders(); };
             Hub.TopRight.SizeChanged += delegate { FitHeaders(); };

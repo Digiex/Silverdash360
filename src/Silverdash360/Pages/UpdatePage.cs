@@ -1,6 +1,6 @@
-// The update page on Avalonia, from UpdatePage.xaml and UpdatePage.xaml.cs: offers the update a check found: update now,
-// later (B too), or skip this version, which isn't offered again. Updating downloads and installs it here and starts
-// the new version; B waits meanwhile.
+// The update page on Avalonia, from UpdatePage.xaml.cs: offers the update a check found: update now, later (B too), or
+// skip this version, which isn't offered again. Updating downloads and installs it here and starts the new version; B
+// waits meanwhile. Its layout, from UpdatePage.xaml, is in UpdatePage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +15,7 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Pages
 {
-    public sealed class UpdatePage : AppPage
+    public sealed partial class UpdatePage : AppPage
     {
         public const string Address = "/Pages/UpdatePage.xaml";
 
@@ -30,24 +30,13 @@ namespace Silverdash360.Pages
         }
 
         private readonly DashboardContext context;
-        private readonly TextBlock nameText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TextBlock currentText = new Adk360.Controls.TextLabel { FontSize = 20, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 6, 0, 0) };
-        private readonly TextBlock notesText = new Adk360.Controls.TextLabel { FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, TextWrapping = TextWrapping.Wrap };
-        private readonly TileGrid actions = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,*,Auto", null, "Update.Legend");
         private UpdateService.Release release;
         private bool installing;
 
         public UpdatePage(DashboardContext context)
         {
             this.context = context;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 18), Children = { PageChrome.Heading("Update.Heading"), nameText, currentText } }, 0);
-            chrome.Add(notesText, 1);
-            actions.Height = 236;
-            actions.Margin = new Thickness(0, 16, 0, 0);
-            chrome.Add(actions, 2);
-            chrome.Status.Margin = new Thickness(0, 0, 280, 0);
-            Content = chrome.Root;
+            InitializeLayout();
             actions.TileTemplate = new RowTemplate(o => new RowData { Title = ((Choice)o).Title, Subtitle = ((Choice)o).Detail })
             {
                 IconSize = 0,

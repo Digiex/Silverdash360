@@ -1,6 +1,6 @@
-// The theme page on Avalonia, from ThemePage.xaml and ThemePage.xaml.cs: picks the dashboard's theme: the one the
-// console's dashboard uses for the profile, Silverdash's own, one built into the console's dashboard, or any installed
-// theme package.
+// The theme page on Avalonia, from ThemePage.xaml.cs: picks the dashboard's theme: the one the console's dashboard uses
+// for the profile, Silverdash's own, one built into the console's dashboard, or any installed theme package. Its layout,
+// from ThemePage.xaml, is in ThemePage.Layout.cs.
 using System.Collections.Generic;
 using System.Linq;
 using Adk360.Controls;
@@ -15,7 +15,7 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Pages
 {
-    public sealed class ThemePage : AppPage
+    public sealed partial class ThemePage : AppPage
     {
         public const string Address = "/Pages/ThemePage.xaml";
 
@@ -32,9 +32,6 @@ namespace Silverdash360.Pages
         private const string EditSetting = "edit";
 
         private readonly DashboardContext context;
-        private readonly TextBlock currentText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TileGrid items = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Theme.Legend");
 
         // X was pressed once on this saved theme: a second press deletes it.
         private ThemeService.SavedTheme deleting;
@@ -42,9 +39,7 @@ namespace Silverdash360.Pages
         public ThemePage(DashboardContext context)
         {
             this.context = context;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 18), Children = { PageChrome.Heading("Theme.Heading"), currentText } }, 0);
-            chrome.Add(items, 1);
-            Content = chrome.Root;
+            InitializeLayout();
 
             items.TileTemplate = new RowTemplate(o => Row((Choice)o));
             items.ItemInvoked += delegate(object sender, ItemEventArgs e)

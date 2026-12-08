@@ -1,4 +1,5 @@
-// The wallpaper picker on Avalonia, from WallpaperPickerPage.xaml and WallpaperPickerPage.xaml.cs: picks a wallpaper for
+// The wallpaper picker on Avalonia, from WallpaperPickerPage.xaml.cs (its layout, from WallpaperPickerPage.xaml, is in
+// WallpaperPickerPage.Layout.cs): picks a wallpaper for
 // the slot the theme editor asked for (ThemeDraft.Slot): none, a picture on the console's drives (the files page
 // picking), or one of a theme's, the dashboard's built-in themes and the installed ones. With ?theme= it lists that
 // theme's wallpapers, each shown behind the list once the user stops.
@@ -19,7 +20,7 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Pages
 {
-    public sealed class WallpaperPickerPage : AppPage
+    public sealed partial class WallpaperPickerPage : AppPage
     {
         public const string Address = "/Pages/WallpaperPickerPage.xaml";
 
@@ -35,26 +36,13 @@ namespace Silverdash360.Pages
         }
 
         private readonly DashboardContext context;
-        private readonly Image preview = new Image { Stretch = Stretch.UniformToFill };
-        private readonly Rectangle previewShade = new Rectangle { Fill = Brushes.Black, Opacity = 0.45, IsVisible = false };
-        private readonly TextBlock kindText = PageChrome.Heading("Wallpaper.Heading");
-        private readonly TextBlock titleText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TileGrid items = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Wallpaper.Legend");
         private string theme;
         private bool previewWaiting;
 
         public WallpaperPickerPage(DashboardContext context)
         {
             this.context = context;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 18), Children = { kindText, titleText } }, 0);
-            items.Width = 572;
-            items.HorizontalAlignment = HorizontalAlignment.Left;
-            chrome.Add(items, 1);
-            // The preview goes behind the page's parts.
-            chrome.Root.Children.Insert(0, previewShade);
-            chrome.Root.Children.Insert(0, preview);
-            Content = chrome.Root;
+            InitializeLayout();
             items.TileTemplate = new RowTemplate(o => new RowData { Title = ((Choice)o).Title, Subtitle = ((Choice)o).Subtitle })
             {
                 IconSize = 0,

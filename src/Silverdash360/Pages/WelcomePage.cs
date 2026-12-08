@@ -1,6 +1,6 @@
-// The welcome page on Avalonia, from WelcomePage.xaml and WelcomePage.xaml.cs: welcomes a new install with the basic
-// settings, and comes back after an update that adds some, those marked new. Continue or B goes on to the hub; either
-// way it isn't shown again until settings are added.
+// The welcome page on Avalonia, from WelcomePage.xaml.cs: welcomes a new install with the basic settings, and comes
+// back after an update that adds some, those marked new. Continue or B goes on to the hub; either way it isn't shown
+// again until settings are added. Its layout, from WelcomePage.xaml, is in WelcomePage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,7 @@ using Silverdash360.Modules;
 
 namespace Silverdash360.Pages
 {
-    public sealed class WelcomePage : AppPage
+    public sealed partial class WelcomePage : AppPage
     {
         public const string Address = "/Pages/WelcomePage.xaml";
 
@@ -23,12 +23,6 @@ namespace Silverdash360.Pages
         }
 
         private readonly DashboardContext context;
-        private readonly TextBlock introText = new Adk360.Controls.TextLabel
-        {
-            FontSize = 20, Foreground = Silverdash360.Controls.Theme.SubText, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 24, 0, 0),
-        };
-        private readonly TileGrid rows = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Welcome.Legend");
 
         // The welcome version seen before this showing, for what's new.
         private int seen;
@@ -36,24 +30,7 @@ namespace Silverdash360.Pages
         public WelcomePage(DashboardContext context)
         {
             this.context = context;
-            StackPanel brought = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Margin = new Thickness(0, 10, 0, 0),
-                Children =
-                {
-                    new Adk360.Controls.TextLabel { Text = Strings.Get("Welcome.BroughtBy"), FontSize = 22, Foreground = Silverdash360.Controls.Theme.SubText, VerticalAlignment = VerticalAlignment.Center },
-                    new Image { Source = PageChrome.Asset("Digiex.png"), Height = 44, Margin = new Thickness(16, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center },
-                    new Adk360.Controls.TextLabel { Text = "Digiex.net", FontSize = 22, Foreground = Silverdash360.Controls.Theme.Accent, VerticalAlignment = VerticalAlignment.Center },
-                },
-            };
-            chrome.Add(new StackPanel
-            {
-                Margin = new Thickness(0, 0, 0, 24),
-                Children = { new Adk360.Controls.TextLabel { Text = Strings.Get("Welcome.Title"), FontSize = 40, Foreground = Brushes.White }, brought, introText },
-            }, 0);
-            chrome.Add(rows, 1);
-            Content = chrome.Root;
+            InitializeLayout();
             rows.TileTemplate = new RowTemplate(Describe) { IconSize = 0 };
             rows.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {

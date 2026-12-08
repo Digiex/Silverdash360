@@ -1,4 +1,5 @@
-// The theme editor on Avalonia, from ThemeEditorPage.xaml and ThemeEditorPage.xaml.cs: edits the theme shown: its
+// The theme editor on Avalonia, from ThemeEditorPage.xaml.cs (its layout, from ThemeEditorPage.xaml, is in
+// ThemeEditorPage.Layout.cs): edits the theme shown: its
 // colours, each from a grid of swatches with the dashboard taking it on as the selection moves, and four wallpapers,
 // from other themes or pictures on the console's drives (WallpaperPickerPage). Saving makes it the custom theme of the
 // profile signed in, or of nobody signed in, and can save it for nobody signed in too. B leaves without saving and puts
@@ -22,7 +23,7 @@ using SilverTheme = Silverdash360.Controls.Theme;
 
 namespace Silverdash360.Pages
 {
-    public sealed class ThemeEditorPage : AppPage
+    public sealed partial class ThemeEditorPage : AppPage
     {
         public const string Address = "/Pages/ThemeEditorPage.xaml";
 
@@ -76,16 +77,6 @@ namespace Silverdash360.Pages
         };
 
         private readonly DashboardContext context;
-        private readonly Image wallpaper = new Image { Stretch = Stretch.UniformToFill };
-        private readonly Rectangle wallpaperShade = new Rectangle { Fill = Brushes.Black, Opacity = 0.45, IsVisible = false };
-        private readonly TileGrid rows = PageChrome.List(60, 6);
-        private readonly TextBlock swatchTitle = new Adk360.Controls.TextLabel { FontSize = 22, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 12) };
-        private readonly TileGrid swatches = new TileGrid { Height = 420, IsVisible = false };
-        private readonly TextBlock helpText = new Adk360.Controls.TextLabel
-        {
-            Text = Strings.Get("ThemeEditor.Help"), FontSize = 18, Foreground = SilverTheme.SubText, TextWrapping = TextWrapping.Wrap,
-        };
-        private readonly PageChrome chrome = new PageChrome("Auto,*", "572,*", "ThemeEditor.Legend");
 
         private ColourSetting picking;
         private Color before;
@@ -96,20 +87,7 @@ namespace Silverdash360.Pages
         public ThemeEditorPage(DashboardContext context)
         {
             this.context = context;
-            chrome.Add(new StackPanel
-            {
-                Margin = new Thickness(0, 0, 0, 18),
-                Children =
-                {
-                    PageChrome.Heading("ThemeEditor.Heading"),
-                    new Adk360.Controls.TextLabel { Text = Strings.Get("ThemeEditor.Title"), FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) },
-                },
-            }, 0, 0, 2);
-            chrome.Add(rows, 1);
-            chrome.Add(new StackPanel { Margin = new Thickness(36, 0, 0, 0), Children = { swatchTitle, swatches, helpText } }, 1, 1);
-            chrome.Root.Children.Insert(0, wallpaperShade);
-            chrome.Root.Children.Insert(0, wallpaper);
-            Content = chrome.Root;
+            InitializeLayout();
 
             rows.TileTemplate = new RowTemplate(o =>
             {

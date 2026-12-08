@@ -153,8 +153,12 @@ background load"):
      `ButtonLegend`, `BackSelection` and `OnScreenKeyboard` are gone: the ADK's ports replace them.
    - `Modules`: all of them (Home, the games and apps shelves, Media, Profile, Settings), with `DashboardContext`,
      `ShelfOptions` and `BasicSettings`. A module gives the hub its `Grid`.
-   - `Pages`: every page, each a C# file of its own (`Pages/*.cs`, built in code as the views already were; the
-     `.xaml` and `.xaml.cs` files are on `master`). `PageChrome` is what the pages' XAML had in common.
+   - `Pages`: every page, built in code as the views already were, in two halves of a `partial class`, as the
+     `.xaml` and `.xaml.cs` files on `master` were: `X.Layout.cs` holds the elements `X.xaml` had (the named ones as
+     fields) and `InitializeLayout()`, which builds the tree, and `X.cs` the rest (state, handlers, navigation). The
+     constructor calls `InitializeLayout()` where `InitializeComponent()` was. `TitlePage`'s tree is its `Layout()`, in
+     `TitlePage.Layout.cs`. `PageChrome` is what the pages' XAML had in common. A layout file has no lambdas: the AOT
+     profile names a lambda by the method it's in (below, "Startup").
    - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections, and around it the profile and clock, the logo
      swap, the status line, the library's progress bar, the section's legend, the theme's wallpapers (decoded while the
      user is quiet), sections redrawn when the library or theme changes, sections built ahead out of sight
@@ -274,6 +278,15 @@ The splash screen is the Silverlight build's `Assets\SplashScreenImage.jpg` (the
 host shows it from `main` until the first frame. Leaving out the native code nothing calls cut the loaded XEX from
 40.6 to 38.4 MB (Xbox360ADK docs\aot.md). The splash's 3.7 MB of raw pixels, read at the start, most likely cost more than that
 saved: the launch went from 5.1–5.3 s to 5.4–5.6 s.
+
+Splitting the pages into `X.cs` and `X.Layout.cs` (2026-12-08) moved their members, and the compiler numbers a lambda,
+a closure class and a state machine by its method's place in the class (`<.ctor>b__46_5`): the profile's names for
+them no longer matched, and those methods would have gone back to the JIT. `app.aotprofile` was rewritten for the new
+build rather than recorded again: each such name was mapped by the method named in it (`.ctor`, `OnLibraryProgress`)
+to that method's number in the new build, and the pages' `InitializeLayout` added. Every one of the pages' methods in
+the profile is in the build; the names mapped this way also brought back 38 that earlier changes had left stale
+(seven in the debug server's commands still are). The AOT build compiled all 1310 of the app's listed methods and
+drew the hub in xenia. Not timed on the devkit since.
 
 Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.

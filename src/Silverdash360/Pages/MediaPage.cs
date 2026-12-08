@@ -1,4 +1,4 @@
-// The media page on Avalonia, from MediaPage.xaml and MediaPage.xaml.cs.
+// The media page on Avalonia, from MediaPage.xaml.cs. Its layout, from MediaPage.xaml, is in MediaPage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,17 +21,11 @@ namespace Silverdash360.Pages
     /// pictures, filtered with LB/RB. A opens a folder, or plays the media
     /// with the rest of its kind in the folder queued after it.
     /// </summary>
-    public sealed class MediaPage : AppPage
+    public sealed partial class MediaPage : AppPage
     {
         public const string Address = "/Pages/MediaPage.xaml";
 
         private static DashboardContext Context;
-        private readonly TextBlock SourceText = new Adk360.Controls.TextLabel { FontSize = 26, Foreground = DashTheme.SubText };
-        private readonly TextBlock FolderText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly StackPanel Filters = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 16, 0, 14) };
-        private readonly TileGrid Items = new TileGrid();
-        private readonly PageChrome chrome = new PageChrome("Auto,Auto,*", null, "MediaPage.Legend");
-        private TextBlock StatusText { get { return chrome.Status; } }
 
         private const int CachedFolders = 8;
 
@@ -67,10 +61,7 @@ namespace Silverdash360.Pages
         public MediaPage(DashboardContext context)
         {
             Context = context;
-            chrome.Add(new StackPanel { Children = { SourceText, FolderText } }, 0);
-            chrome.Add(Filters, 1);
-            chrome.Add(Items, 2);
-            Content = chrome.Root;
+            InitializeLayout();
             Items.Direction = ScrollDirection.Vertical;
             Items.Lines = 1;
             Items.TileWidth = 0;

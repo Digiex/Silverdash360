@@ -1,7 +1,7 @@
-// The picture page on Avalonia, from PicturePage.xaml and PicturePage.xaml.cs: shows the pictures queued in
-// MediaService. Left and right go through them, A starts or stops a slideshow, B goes back. A picture is fetched by
-// URL like the player's media (from a media server, or the dashboard's own server for a file on a drive), then
-// decoded off the UI thread to the screen's width.
+// The picture page on Avalonia, from PicturePage.xaml.cs: shows the pictures queued in MediaService. Left and right go
+// through them, A starts or stops a slideshow, B goes back. A picture is fetched by URL like the player's media (from
+// a media server, or the dashboard's own server for a file on a drive), then decoded off the UI thread to the screen's
+// width. Its layout, from PicturePage.xaml, is in PicturePage.Layout.cs.
 using System;
 using System.IO;
 using Adk360.Controls;
@@ -18,7 +18,7 @@ using Silverdash360.Services.Media;
 
 namespace Silverdash360.Pages
 {
-    public sealed class PicturePage : AppPage
+    public sealed partial class PicturePage : AppPage
     {
         public const string Address = "/Pages/PicturePage.xaml";
 
@@ -30,14 +30,6 @@ namespace Silverdash360.Pages
 
         private readonly DashboardContext context;
         private readonly DispatcherTimer slideshow = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(SlideMs) };
-        private readonly Image picture = new Image { Stretch = Stretch.Uniform };
-        // Holds focus, so the controller's buttons reach the page.
-        private readonly Border holder = new Border { Focusable = true, Background = Brushes.Transparent };
-        private readonly TextBlock nameText = new Adk360.Controls.TextLabel { FontSize = 24, Foreground = Brushes.White };
-        private readonly TextBlock statusText = new Adk360.Controls.TextLabel
-        {
-            FontSize = 18, Foreground = Silverdash360.Controls.Theme.SubText, Margin = new Thickness(0, 4, 0, 0),
-        };
         private bool retried;
         // Counts the pictures asked for, so a late one doesn't replace a newer.
         private int loads;
@@ -45,16 +37,7 @@ namespace Silverdash360.Pages
         public PicturePage(DashboardContext context)
         {
             this.context = context;
-            holder.Child = picture;
-            Content = new Panel
-            {
-                Background = Brushes.Black,
-                Children =
-                {
-                    holder,
-                    new StackPanel { Margin = new Thickness(64, 36), VerticalAlignment = VerticalAlignment.Bottom, Children = { nameText, statusText } },
-                },
-            };
+            InitializeLayout();
             slideshow.Tick += delegate { Step(1); };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => OnButtonDown(e));
         }

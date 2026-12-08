@@ -1,5 +1,6 @@
-// The storage page on Avalonia, from StoragePage.xaml and StoragePage.xaml.cs: everything stored on the console,
-// largest first, filtered by kind with LB/RB, like the console's system storage screen.
+// The storage page on Avalonia, from StoragePage.xaml.cs: everything stored on the console, largest first, filtered by
+// kind with LB/RB, like the console's system storage screen. Its layout, from StoragePage.xaml, is in
+// StoragePage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,7 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Pages
 {
-    public sealed class StoragePage : AppPage
+    public sealed partial class StoragePage : AppPage
     {
         public const string Address = "/Pages/StoragePage.xaml";
 
@@ -31,10 +32,6 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly List<Filter> filters;
         private readonly List<TextBlock> filterHeaders = new List<TextBlock>();
-        private readonly TextBlock totalText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly StackPanel filtersPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 16, 0, 14) };
-        private readonly TileGrid items = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,Auto,*", null, "Storage.Legend");
         private int filter;
 
         public StoragePage(DashboardContext context)
@@ -50,10 +47,7 @@ namespace Silverdash360.Pages
                 new Filter { Name = Strings.Get("Storage.Filter.Saves"), Matches = c => c.Type == ContentType.SavedGame },
                 new Filter { Name = Strings.Get("Storage.Filter.Media"), Matches = c => c.Type >= ContentType.Video && c.Type != ContentType.Installer && !ContentType.IsLaunchable(c.Type) },
             };
-            chrome.Add(new StackPanel { Children = { PageChrome.Heading("Storage.Heading"), totalText } }, 0);
-            chrome.Add(filtersPanel, 1);
-            chrome.Add(items, 2);
-            Content = chrome.Root;
+            InitializeLayout();
 
             items.TileTemplate = new RowTemplate(o => Row((ContentItem)o));
             items.ItemInvoked += delegate(object sender, ItemEventArgs e)

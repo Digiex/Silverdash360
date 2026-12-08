@@ -1,4 +1,5 @@
-// The system settings page on Avalonia, from SystemSettingsPage.xaml and SystemSettingsPage.xaml.cs.
+// The system settings page on Avalonia, from SystemSettingsPage.xaml.cs. Its layout, from SystemSettingsPage.xaml, is
+// in SystemSettingsPage.Layout.cs.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,18 +26,9 @@ namespace Silverdash360.Pages
     /// page of settings (<see cref="ResumeAt"/>), it goes on to that page a
     /// page at a time, so B comes back through them, then to a trial.
     /// </summary>
-    public sealed class SystemSettingsPage : AppPage, ISettingHost
+    public sealed partial class SystemSettingsPage : AppPage, ISettingHost
     {
         public const string Address = "/Pages/SystemSettingsPage.xaml";
-
-        private readonly TextBlock TitleText = new Adk360.Controls.TextLabel { Text = Strings.Get("SystemSettings.Title"), FontSize = 40, Foreground = Brushes.White };
-        private readonly TextBlock IntroText = new Adk360.Controls.TextLabel
-        {
-            FontSize = 20, Foreground = Silverdash360.Controls.Theme.SubText, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0),
-        };
-        private readonly TileGrid Rows = new TileGrid();
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "SystemSettings.Legend");
-        private ButtonLegend Legend { get { return chrome.Legend; } }
 
         private sealed class Category
         {
@@ -62,9 +54,7 @@ namespace Silverdash360.Pages
         public SystemSettingsPage(DashboardContext context)
         {
             Context = context;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 24), Children = { TitleText, IntroText } }, 0);
-            chrome.Add(Rows, 1);
-            Content = chrome.Root;
+            InitializeLayout();
             Rows.AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => { if (shown) OnResetButton(sender, e); },
                             Avalonia.Interactivity.RoutingStrategies.Bubble, true);
             Rows.AddHandler(GamePad.TriggerMovedEvent, (object sender, GamePadTriggerMovedEventArgs e) => { if (shown) OnResetTrigger(sender, e); },

@@ -1,5 +1,5 @@
-// The search page on Avalonia, from SearchPage.xaml and SearchPage.xaml.cs: finds games and apps as the user types.
-// The query is kept, so coming back from a title shows the same results.
+// The search page on Avalonia, from SearchPage.xaml.cs: finds games and apps as the user types. The query is kept, so
+// coming back from a title shows the same results. Its layout, from SearchPage.xaml, is in SearchPage.Layout.cs.
 using System.Collections.Generic;
 using System.Linq;
 using Adk360.Controls;
@@ -16,18 +16,13 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Pages
 {
-    public sealed class SearchPage : AppPage
+    public sealed partial class SearchPage : AppPage
     {
         public const string Address = "/Pages/SearchPage.xaml";
 
         private static string lastQuery = "";
 
         private readonly DashboardContext context;
-        private readonly TextBlock queryHint;
-        private readonly TextBlock queryText;
-        private readonly OnScreenKeyboard keyboard = new OnScreenKeyboard();
-        private readonly TileGrid results = PageChrome.List(80, 10);
-        private readonly PageChrome chrome = new PageChrome("Auto,*", "572,*", "Search.Legend");
 
         /// <summary>The text the page opens with, as if typed.</summary>
         public static void Prefill(string text)
@@ -38,34 +33,7 @@ namespace Silverdash360.Pages
         public SearchPage(DashboardContext context)
         {
             this.context = context;
-            queryHint = new Adk360.Controls.TextLabel
-            {
-                Text = Strings.Get("Search.Hint"), FontSize = 26, Foreground = Silverdash360.Controls.Theme.SubText,
-                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 0, 0, 0),
-            };
-            queryText = new Adk360.Controls.TextLabel { FontSize = 30, Foreground = Brushes.White };
-            StackPanel query = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                VerticalAlignment = VerticalAlignment.Center,
-                Children = { queryText, new Rectangle { Width = 3, Height = 32, Fill = Silverdash360.Controls.Theme.Accent, Margin = new Thickness(3, 0, 0, 0) } },
-            };
-            chrome.Add(new StackPanel
-            {
-                Children =
-                {
-                    PageChrome.Heading("Search.Heading"),
-                    new Border
-                    {
-                        Background = Silverdash360.Controls.Theme.Panel, Height = 64, Margin = new Thickness(0, 8, 0, 20),
-                        Padding = new Thickness(18, 0), Child = new Grid { Children = { queryHint, query } },
-                    },
-                },
-            }, 0, 0, 2);
-            chrome.Add(keyboard, 1);
-            results.Margin = new Thickness(36, 0, 0, 0);
-            chrome.Add(results, 1, 1);
-            Content = chrome.Root;
+            InitializeLayout();
 
             results.TileTemplate = new RowTemplate(o => Row((TitleEntry)o));
             results.ItemInvoked += delegate(object sender, ItemEventArgs e) { context.OpenTitle((TitleEntry)e.Item); };

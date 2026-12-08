@@ -1,6 +1,6 @@
-// The language page on Avalonia, from LanguagePage.xaml and LanguagePage.xaml.cs: picks Silverdash360's language, the
-// console's, as its own apps pick it, or one of the translations beside default.xex. Silverdash360 starts again in the
-// language picked.
+// The language page on Avalonia, from LanguagePage.xaml.cs: picks Silverdash360's language, the console's, as its own
+// apps pick it, or one of the translations beside default.xex. Silverdash360 starts again in the language picked. Its
+// layout, from LanguagePage.xaml, is in LanguagePage.Layout.cs.
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -14,7 +14,7 @@ using Silverdash360.Services;
 
 namespace Silverdash360.Pages
 {
-    public sealed class LanguagePage : AppPage
+    public sealed partial class LanguagePage : AppPage
     {
         public const string Address = "/Pages/LanguagePage.xaml";
 
@@ -27,17 +27,12 @@ namespace Silverdash360.Pages
         }
 
         private readonly DashboardContext context;
-        private readonly TextBlock currentText = new Adk360.Controls.TextLabel { FontSize = 36, Foreground = Brushes.White, Margin = new Thickness(0, 4, 0, 0) };
-        private readonly TileGrid items = PageChrome.List(72, 8);
-        private readonly PageChrome chrome = new PageChrome("Auto,*", null, "Language.Legend");
         private bool restarting;
 
         public LanguagePage(DashboardContext context)
         {
             this.context = context;
-            chrome.Add(new StackPanel { Margin = new Thickness(0, 0, 0, 18), Children = { PageChrome.Heading("Language.Header"), currentText } }, 0);
-            chrome.Add(items, 1);
-            Content = chrome.Root;
+            InitializeLayout();
             items.TileTemplate = new RowTemplate(o => Row((Choice)o)) { IconSize = 0 };
             items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Pick((Choice)e.Item); };
         }
