@@ -363,3 +363,15 @@ a frame against 31.6-33.0, with frames of 173-180 ms against at most 63 (two run
 runtime's threads spread). Likely causes, not measured: the workers then decode while the shelf scrolls, one of them beside the UI thread on its
 core, and their allocations start collections in the middle of it; the quiet-time decode waits for none of that. It
 stays on the UI thread.
+
+## Shells (2026-12-08)
+
+The hub is one shell (`Shells/HubShell.cs`) of the dashboard, so another look, such as one of blades, can sit beside it.
+`Program.cs` makes the services, the shelves (`Lists/Shelf.cs`) and the shell the `Shell` setting names, read with
+`Settings.ReadNow` before anything is shown, as the language is; the shell puts its home page in the frame, and the
+pages every shell opens (a title, search, settings, files, media, the player, themes) are registered beside it. What
+HubPage did besides drawing the hub (the welcome screen, the display setting on trial, the update check and offer) is
+`ShellFlows`, in the same order. The sections' lists are in `Lists/` with no Avalonia or kit controls in them: a shelf's
+titles with its letters, the home section's recent titles and apps, the settings and media menus (`MenuEntry`) and the
+profile card; the hub's modules draw them as grids. The debug server's ui commands ask the shell (`IDashboardShell`)
+for sections by id, its status line and its parts, with the same replies as before.

@@ -145,6 +145,8 @@ src/Silverdash360/
     Ftp/      FtpServer, FtpSession and NativeSocket
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
   Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
   Debugging/  The debug server and its commands, on by default in Debug builds
@@ -173,6 +175,7 @@ The library is read the way the console's dashboard reads it:
 
 ## Extending it
 
+- **Another look**: implement `IDashboardShell` and add it with `ShellRegistry.Register` under an id; the `Shell` setting picks it at the next start (no id it knows, and the hub starts). A shell has its home page and any pages of its own, and names its sections by id for the debug server and `ShellFlows`; it draws the lists in `Lists/` its own way and opens the shared pages through `DashboardContext`. Make a `ShellFlows` and say when the home page is shown and left, so the welcome screen, the display trial and updates are offered as in the hub.
 - **A new hub section**: implement `IDashboardModule` (or derive from `DashboardModule`) and add it to `ModuleRegistry`, or call `ModuleRegistry.Register` before the hub is shown. A section gives a view, a header, an order and a legend, and hands the D-pad's left and right edges to the hub with `ForwardEdges`.
 - **A new basic setting**: add a `BasicSetting` to `BasicSettings.All` with `Since` one higher than the newest. Settings lists it, and the welcome screen opens once after the update that brings it, with it marked new.
 - **Telling more apps from games**: add an `ITitleClassifier` to `Library.Classifiers`. Classifiers are asked in order and the first answer wins.
