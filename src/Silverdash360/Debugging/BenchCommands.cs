@@ -115,6 +115,25 @@ namespace Silverdash360.Debugging
                 List<JsonObject> titles = context.Library.Titles.Take(100).Select(t => LibraryCommands.TitleSummary(t)).ToList();
                 return () => Json.Write(titles);
             });
+            Add("text.layout", "50 titles' names laid out as tiles' labels (default font, 17 px, one line trimmed to 156 px), on the UI thread.", 4, () =>
+            {
+                List<string> names = Names();
+                Avalonia.Media.Typeface typeface = new Avalonia.Media.Typeface(Avalonia.Media.FontFamily.Default);
+                int next = 0;
+                return () => UiThread.Invoke(() =>
+                {
+                    for (int i = 0; i < 50; i++)
+                    {
+                        string name = names.Count > 0 ? names[next++ % names.Count] : "LEGO Indiana Jones 2";
+                        using (new Avalonia.Media.TextFormatting.TextLayout(name, typeface, 17, null,
+                            Avalonia.Media.TextAlignment.Left, Avalonia.Media.TextWrapping.NoWrap,
+                            Avalonia.Media.TextTrimming.CharacterEllipsis, null, Avalonia.Media.FlowDirection.LeftToRight, 156))
+                        {
+                        }
+                    }
+                    return true;
+                });
+            });
             Add("alloc.small", "Allocating 10,000 small objects.", 10, () => () =>
             {
                 object[] objects = new object[10000];
