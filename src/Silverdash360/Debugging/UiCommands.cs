@@ -378,10 +378,10 @@ namespace Silverdash360.Debugging
                 { "sectionTitle", shown != null ? Shell.SectionHeader(shown) : null },
                 { "sections", sections },
             };
-            LibraryModule shelf = section >= 0 && Shell is HubShell ? ((HubShell)Shell).Modules[section] as LibraryModule : null;
+            Lists.Shelf shelf = shown != null ? context.Shelf(shown) : null;
             if (shelf != null)
             {
-                state.Add("listView", shelf.ListView);
+                state.Add("listView", shelf.Options.ListView);
             }
             state.Add("imagesPending", context.Images.Pending);
             state.Add("status", Shell.StatusText);

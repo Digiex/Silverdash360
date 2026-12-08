@@ -17,6 +17,7 @@ using Silverdash360.Services.Files;
 using Silverdash360.Services.Ftp;
 using Silverdash360.Services.Media;
 using Silverdash360.Shells;
+using Silverdash360.Lists;
 
 namespace Silverdash360;
 
@@ -93,6 +94,7 @@ public static class Dashboard
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
+        Context.Shelves = Shelves.Create(Context);
         Shell = ShellRegistry.Create(Context);
         XboxApp.Mark("services and modules made");
         library.Changed += delegate { Dispatcher.UIThread.Post(Shell.Refresh); };
@@ -103,7 +105,7 @@ public static class Dashboard
         Frame.Register(SearchPage.Address, () => new SearchPage(Context));
         Frame.Register(LanguagePage.Address, () => new LanguagePage(Context));
         Frame.Register(WelcomePage.Address, () => new WelcomePage(Context));
-        Frame.Register(ShelfOptionsPage.Address, () => new ShelfOptionsPage(((HubShell)Shell).Modules));
+        Frame.Register(ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
         Frame.Register(UpdatePage.Address, () => new UpdatePage(Context));
         Frame.Register(StoragePage.Address, () => new StoragePage(Context));
         Frame.Register(ThemePage.Address, () => new ThemePage(Context));

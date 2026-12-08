@@ -11,6 +11,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Silverdash360.Core;
 using Silverdash360.Modules;
+using Silverdash360.Lists;
 
 namespace Silverdash360.Pages
 {
@@ -26,13 +27,13 @@ namespace Silverdash360.Pages
             public Action<string> Set;
         }
 
-        private readonly IList<IDashboardModule> modules;
-        private LibraryModule shelf;
+        private readonly DashboardContext context;
+        private Shelf shelf;
         private List<Setting> settings = new List<Setting>();
 
-        public ShelfOptionsPage(IList<IDashboardModule> modules)
+        public ShelfOptionsPage(DashboardContext context)
         {
-            this.modules = modules;
+            this.context = context;
             InitializeLayout();
             items.TileTemplate = new RowTemplate(o => Row((Setting)o)) { IconSize = 0 };
             items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Step((Setting)e.Item, 1); };
@@ -50,7 +51,7 @@ namespace Silverdash360.Pages
         {
             string name;
             e.Query.TryGetValue("shelf", out name);
-            shelf = modules.OfType<LibraryModule>().FirstOrDefault(m => m.Id == name);
+            shelf = context.Shelf(name);
             if (shelf == null)
             {
                 return;
@@ -115,7 +116,7 @@ namespace Silverdash360.Pages
             int index = chosen != null ? choices.IndexOf(chosen) : -1;
             index = ((index < 0 ? 0 : index) + direction + choices.Count) % choices.Count;
             setting.Set(choices[index].Key);
-            shelf.OptionsChanged();
+            shelf.OnOptionsChanged();
             Show(items.SelectedIndex);
         }
 

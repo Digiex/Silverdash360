@@ -13,6 +13,7 @@ using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Services;
+using Silverdash360.Lists;
 
 namespace Silverdash360.Pages
 {
@@ -81,8 +82,8 @@ namespace Silverdash360.Pages
             return new RowData
             {
                 Title = title.Name,
-                Subtitle = title.Kind == TitleKind.App ? Strings.Format("Search.Row.App", CoverTileTemplate.Subtitle(title))
-                    : Strings.Format("Search.Row.Game", CoverTileTemplate.Subtitle(title)),
+                Subtitle = title.Kind == TitleKind.App ? Strings.Format("Search.Row.App", TitleText.State(title))
+                    : Strings.Format("Search.Row.Game", TitleText.State(title)),
                 Detail = SystemService.FormatSize(title.TotalSize),
                 ArtSeed = title.TitleId,
                 Art = done => context.Images.TitleArt(title, context.UserIndex, image => done(image)),

@@ -207,15 +207,7 @@ namespace Silverdash360.Controls
 
         internal static string Subtitle(TitleEntry title)
         {
-            if (title.Played != null && title.Played.GamerscoreTotal > 0)
-            {
-                return Strings.Format("Controls.Tile.Gamerscore", title.Played.GamerscoreEarned, title.Played.GamerscoreTotal);
-            }
-            if (!title.IsInstalled)
-            {
-                return Strings.Get("Controls.Tile.NotInstalled");
-            }
-            return title.Publisher.Length > 0 ? title.Publisher : title.Source;
+            return Lists.TitleText.State(title);
         }
     }
 

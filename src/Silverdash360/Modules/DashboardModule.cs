@@ -119,10 +119,6 @@ namespace Silverdash360.Modules
             new List<Func<DashboardContext, IDashboardModule>>
             {
                 c => new HomeModule(c),
-                c => new LibraryModule(c, "games", Strings.Get("Hub.Section.Games"), "Library.Games", 20, l => l.Games,
-                                       Strings.Get("Library.NoGames")),
-                c => new LibraryModule(c, "apps", Strings.Get("Hub.Section.Apps"), "Library.Apps", 30, l => l.Apps,
-                                       Strings.Get("Library.NoApps")),
                 c => new MediaModule(c),
                 c => new ProfileModule(c),
                 c => new SettingsModule(c),
@@ -136,7 +132,9 @@ namespace Silverdash360.Modules
 
         public static List<IDashboardModule> CreateAll(DashboardContext context)
         {
-            return Factories.Select(f => f(context)).OrderBy(m => m.Order).ToList();
+            // A section for each shelf (Lists\Shelf.cs).
+            return Factories.Select(f => f(context)).Concat(context.Shelves.Select(s => (IDashboardModule)new LibraryModule(context, s)))
+                            .OrderBy(m => m.Order).ToList();
         }
     }
 }

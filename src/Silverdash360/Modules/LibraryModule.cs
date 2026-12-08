@@ -7,6 +7,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
+using Silverdash360.Lists;
 using Silverdash360.Model;
 using Silverdash360.Services;
 
@@ -23,12 +24,7 @@ namespace Silverdash360.Modules
     /// </summary>
     public sealed class LibraryModule : DashboardModule
     {
-        private readonly string id;
-        private readonly string header;
-        private readonly string countKey;
-        private readonly int order;
-        private readonly Func<Library, IEnumerable<TitleEntry>> select;
-        private readonly string emptyText;
+        private readonly Shelf shelf;
         private readonly ShelfOptions options;
         private TileGrid grid { get { return Grid; } set { Grid = value; } }
         private bool listView;
@@ -37,47 +33,18 @@ namespace Silverdash360.Modules
         public bool ListView { get { return listView; } }
         private TitleEntry lastSelected;
         private string lastLetter;
-        private bool lettersOnly;
 
-        // Letters head the titles only in a shelf at least this many screens
-        // long: in a shorter one they take room and save little scrolling.
-        private const int LetterScreens = 4;
-
-        // A letter heading the titles that start with it; "#" for digits and
-        // symbols.
-        private sealed class LetterGroup
-        {
-            public string Letter;
-            public int Count;
-        }
-
-        /// <summary>
-        /// A shelf: id names it in English and keys its settings, header is
-        /// what the hub shows, and countKey's .One and .Other count its
-        /// titles ("12 games").
-        /// </summary>
-        public LibraryModule(DashboardContext context, string id, string header, string countKey, int order,
-                             Func<Library, IEnumerable<TitleEntry>> select, string emptyText)
+        /// <summary>The hub's section for a shelf (Lists\Shelf.cs: its titles, letters and what's said of them).</summary>
+        public LibraryModule(DashboardContext context, Shelf shelf)
             : base(context)
         {
-            this.id = id;
-            this.header = header;
-            this.countKey = countKey;
-            this.order = order;
-            this.select = select;
-            this.emptyText = emptyText;
-            options = new ShelfOptions(id);
-            Settings.Loaded += delegate { OptionsChanged(); };
+            this.shelf = shelf;
+            options = shelf.Options;
+            shelf.OptionsChanged += delegate { OptionsChanged(); };
         }
 
-        /// <summary>The shelf's filters, order and view.</summary>
-        public ShelfOptions Options { get { return options; } }
-
-        /// <summary>Every title the shelf has, before its filters.</summary>
-        public IList<TitleEntry> AllTitles { get { return select(Context.Library).ToList(); } }
-
-        /// <summary>Shows the shelf again after its options changed.</summary>
-        public void OptionsChanged()
+        // Shows the shelf again after its options changed.
+        private void OptionsChanged()
         {
             if (grid == null)
             {
@@ -90,16 +57,16 @@ namespace Silverdash360.Modules
             Refresh();
         }
 
-        public override string Id { get { return id; } }
-        public override string Header { get { return header; } }
-        public override int Order { get { return order; } }
+        public override string Id { get { return shelf.Id; } }
+        public override string Header { get { return shelf.Header; } }
+        public override int Order { get { return shelf.Order; } }
 
         public override string Legend
         {
             get
             {
                 string a = grid != null && grid.SelectedItem is LetterGroup
-                    ? (lettersOnly ? Strings.Format("Library.Legend.ShowShelf", header) : Strings.Get("Library.Legend.LettersOnly"))
+                    ? (shelf.LettersOnly ? Strings.Format("Library.Legend.ShowShelf", shelf.Header) : Strings.Get("Library.Legend.LettersOnly"))
                     : Strings.Get(options.APlays ? "Library.Legend.APlays" : "Library.Legend.ADetails");
                 return Strings.Format("Library.Legend", a, Strings.Get(listView ? "Library.Legend.Covers" : "Library.Legend.List"));
             }
@@ -171,7 +138,7 @@ namespace Silverdash360.Modules
                         e.Handled = true;
                         break;
                     case GamePadButton.Back:
-                        Context.OpenShelfOptions(id);
+                        Context.OpenShelfOptions(shelf.Id);
                         e.Handled = true;
                         break;
                     case GamePadButton.Start:
@@ -218,7 +185,7 @@ namespace Silverdash360.Modules
                 grid.Margin = Theme.GrowRoom;
                 CoverTileTemplate covers = new CoverTileTemplate(Context.Images, () => Context.UserIndex);
                 LetterTileTemplate letters = new LetterTileTemplate(o => ((LetterGroup)o).Letter,
-                                                                    o => CountText(((LetterGroup)o).Count));
+                                                                    o => shelf.CountText(((LetterGroup)o).Count));
                 grid.TileTemplate = new MixedTileTemplate(o => o is LetterGroup ? (ITileTemplate)letters : covers);
             }
         }
@@ -228,7 +195,7 @@ namespace Silverdash360.Modules
             return new RowData
             {
                 Title = title.Name,
-                Subtitle = Subtitle(title),
+                Subtitle = TitleText.Subtitle(title),
                 Detail = SystemService.FormatSize(title.TotalSize),
                 Progress = title.Played != null && title.Played.GamerscoreTotal > 0 ? title.Played.Progress : (double?)null,
                 ArtSeed = title.TitleId,
@@ -239,41 +206,16 @@ namespace Silverdash360.Modules
 
         private RowData LetterRow(LetterGroup group)
         {
-            return new RowData { Title = group.Letter, Subtitle = CountText(group.Count) };
+            return new RowData { Title = group.Letter, Subtitle = shelf.CountText(group.Count) };
         }
 
-        // "12 games", "1 app".
-        private string CountText(int count)
+        // The titles as shown (Shelf.Arrange); a letter selected before goes, with the letters.
+        private List<object> Arrange()
         {
-            return Strings.Count(countKey, count);
-        }
-
-        // The letter a title goes under.
-        private static string LetterOf(string name)
-        {
-            char first = string.IsNullOrEmpty(name) ? ' ' : name[0];
-            return char.IsLetter(first) ? char.ToUpperInvariant(first).ToString() : "#";
-        }
-
-        // The titles as shown: sorted by name in a long shelf, each letter
-        // before its titles, or the letters alone.
-        private List<object> Arrange(List<TitleEntry> titles)
-        {
-            if (options.Sort != "name" || titles.Count < LetterScreens * grid.ItemsOnScreen)
+            List<object> items = shelf.Arrange(grid.ItemsOnScreen);
+            if (!shelf.Lettered)
             {
-                lettersOnly = false;
                 lastLetter = null;
-                return titles.Cast<object>().ToList();
-            }
-            List<object> items = new List<object>();
-            foreach (IGrouping<string, TitleEntry> letter in titles.GroupBy(t => LetterOf(t.Name))
-                         .OrderBy(g => g.Key == "#" ? "" : g.Key, StringComparer.Ordinal))
-            {
-                items.Add(new LetterGroup { Letter = letter.Key, Count = letter.Count() });
-                if (!lettersOnly)
-                {
-                    items.AddRange(letter.Cast<object>());
-                }
             }
             return items;
         }
@@ -283,27 +225,13 @@ namespace Silverdash360.Modules
         private void ToggleLetters(LetterGroup group)
         {
             double place = grid.PlaceOf(grid.SelectedIndex);
-            lettersOnly = !lettersOnly;
-            List<object> items = Arrange(options.Apply(select(Context.Library)));
+            shelf.LettersOnly = !shelf.LettersOnly;
+            List<object> items = Arrange();
             int at = items.IndexOf(items.OfType<LetterGroup>().FirstOrDefault(g => g.Letter == group.Letter));
             // The letters close up into a row of their own, or open out to their places among the titles.
             grid.ShowItems(items, Math.Max(0, at), place, o => o is LetterGroup letter ? letter.Letter : null);
             lastLetter = group.Letter;
             Context.RefreshLegend();
-        }
-
-        private static string Subtitle(TitleEntry title)
-        {
-            string text = title.Publisher;
-            string state = CoverTileTemplate.Subtitle(title);
-            return string.IsNullOrEmpty(text) ? state : text + "  ·  " + state;
-        }
-
-        private static string Describe(TitleEntry title)
-        {
-            return title.LastPlayed.HasValue
-                ? Strings.Format("Library.LastPlayed", title.Name, Strings.Date(title.LastPlayed.Value))
-                : title.Name;
         }
 
         public override void Activate()
@@ -314,15 +242,10 @@ namespace Silverdash360.Modules
 
         private void ShowSelected()
         {
-            LetterGroup group = grid.SelectedItem as LetterGroup;
-            TitleEntry title = grid.SelectedItem as TitleEntry;
-            if (title != null)
+            string text = shelf.Describe(grid.SelectedItem);
+            if (text != null)
             {
-                Context.ShowStatus(Describe(title));
-            }
-            else if (group != null)
-            {
-                Context.ShowStatus(group.Letter + "  ·  " + CountText(group.Count));
+                Context.ShowStatus(text);
             }
         }
 
@@ -332,13 +255,11 @@ namespace Silverdash360.Modules
             {
                 return;
             }
-            // Still reading, with nothing for this shelf yet: loading, not empty (a first start lists every package).
-            grid.EmptyText = !Context.Library.IsLoaded || Context.Library.IsLoading ? Strings.Get("Library.Loading")
-                : options.IsFiltered ? Strings.Get("Library.NoMatch") : emptyText;
+            grid.EmptyText = shelf.EmptyText;
             // Showing the new items selects one, so what was selected is kept first.
             string letter = lastLetter;
             TitleEntry selected = lastSelected;
-            List<object> items = Arrange(options.Apply(select(Context.Library)));
+            List<object> items = Arrange();
             grid.Items = items;
             if (selected != null)
             {
