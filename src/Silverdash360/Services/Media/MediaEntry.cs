@@ -91,6 +91,9 @@ namespace Silverdash360.Services.Media
             { ".ts", MediaKind.Video }, { ".m2ts", MediaKind.Video }, { ".mpg", MediaKind.Video },
             { ".mpeg", MediaKind.Video }, { ".vob", MediaKind.Video },
             { ".jpg", MediaKind.Picture }, { ".jpeg", MediaKind.Picture }, { ".png", MediaKind.Picture },
+            { ".divx", MediaKind.Video }, { ".mts", MediaKind.Video }, { ".m2v", MediaKind.Video },
+            { ".ogm", MediaKind.Video }, { ".mp2", MediaKind.Music }, { ".m4b", MediaKind.Music },
+            { ".weba", MediaKind.Music },
         };
 
         // What the Silverlight build played and FFmpeg-xenon doesn't decode
@@ -114,6 +117,16 @@ namespace Silverdash360.Services.Media
             { "video/x-matroska", MediaKind.Video }, { "video/webm", MediaKind.Video }, { "video/x-msvideo", MediaKind.Video },
             { "video/avi", MediaKind.Video }, { "video/mp2t", MediaKind.Video }, { "video/vnd.dlna.mpeg-tts", MediaKind.Video },
             { "video/mpeg", MediaKind.Video },
+            // The other names media servers give the same formats.
+            { "video/x-mkv", MediaKind.Video }, { "video/mkv", MediaKind.Video }, { "audio/x-matroska", MediaKind.Music },
+            { "video/divx", MediaKind.Video }, { "video/x-divx", MediaKind.Video }, { "video/x-xvid", MediaKind.Video },
+            { "video/x-mpeg", MediaKind.Video }, { "video/mpeg2", MediaKind.Video }, { "video/x-mpeg2", MediaKind.Video },
+            { "video/mp2p", MediaKind.Video }, { "video/x-mp2t", MediaKind.Video }, { "video/m2ts", MediaKind.Video },
+            { "video/x-m2ts", MediaKind.Video }, { "video/x-mp4", MediaKind.Video }, { "video/x-webm", MediaKind.Video },
+            { "audio/x-mpeg", MediaKind.Music }, { "audio/x-mp3", MediaKind.Music }, { "audio/mpeg3", MediaKind.Music },
+            { "audio/x-aac", MediaKind.Music }, { "audio/x-ogg", MediaKind.Music }, { "audio/webm", MediaKind.Music },
+            { "audio/x-ac3", MediaKind.Music }, { "audio/eac3", MediaKind.Music }, { "audio/wave", MediaKind.Music },
+            { "audio/vnd.wave", MediaKind.Music }, { "audio/x-opus", MediaKind.Music },
             { "image/jpeg", MediaKind.Picture }, { "image/png", MediaKind.Picture },
         };
 
@@ -137,6 +150,19 @@ namespace Silverdash360.Services.Media
             kind = unplayable ? found.Key : MediaKind.Folder;
             format = unplayable ? found.Value : null;
             return unplayable;
+        }
+
+        // MIME types of media FFmpeg-xenon doesn't decode.
+        private static readonly HashSet<string> UnplayableTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "application/vnd.rn-realmedia", "application/vnd.rn-realmedia-vbr", "audio/vnd.rn-realaudio",
+            "audio/x-pn-realaudio",
+        };
+
+        /// <summary>Whether a MIME type is of media the player doesn't decode (RealMedia).</summary>
+        public static bool IsUnplayableType(string mime)
+        {
+            return mime != null && UnplayableTypes.Contains(mime.Split(';')[0].Trim());
         }
 
         /// <summary>The kind of a MIME type the console plays, or null.</summary>

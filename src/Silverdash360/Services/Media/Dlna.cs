@@ -260,17 +260,32 @@ namespace Silverdash360.Services.Media
         private MediaEntry Item(XElement node, string id, string title)
         {
             string upnpClass = (string)node.Element(Upnp + "class") ?? "";
+            MediaKind? classKind = upnpClass.StartsWith("object.item.videoItem") ? MediaKind.Video
+                : upnpClass.StartsWith("object.item.audioItem") ? MediaKind.Music
+                : upnpClass.StartsWith("object.item.imageItem") ? MediaKind.Picture : (MediaKind?)null;
             foreach (XElement res in node.Elements(Didl + "res"))
             {
                 // protocolInfo: protocol:network:contentFormat:additionalInfo
                 string[] info = ((string)res.Attribute("protocolInfo") ?? "").Split(':');
-                if (info.Length < 3 || info[0] != "http-get")
+                Uri url;
+                if (info.Length < 3 || info[0] != "http-get" || !Uri.TryCreate(res.Value.Trim(), UriKind.Absolute, out url))
                 {
                     continue;
                 }
-                MediaKind? kind = MediaFormats.OfType(info[2]);
-                Uri url;
-                if (!kind.HasValue || !Uri.TryCreate(res.Value.Trim(), UriKind.Absolute, out url))
+                // FFmpeg finds the format in the stream itself, so the MIME
+                // type (servers name MKV video/x-matroska, video/x-mkv or
+                // video/mkv, and DivX video/divx) only rules out what it can't
+                // decode: the type, the file's extension, then any video or
+                // music item goes to the player.
+                MediaKind? kind = MediaFormats.OfType(info[2]) ?? MediaFormats.OfFile(url.AbsolutePath) ?? MediaFormats.OfFile(title);
+                MediaKind unplayableKind;
+                string unplayableFormat;
+                if (!kind.HasValue && classKind != MediaKind.Picture && !MediaFormats.IsUnplayableType(info[2])
+                    && !MediaFormats.IsUnplayable(url.AbsolutePath, out unplayableKind, out unplayableFormat))
+                {
+                    kind = classKind;
+                }
+                if (!kind.HasValue)
                 {
                     continue;
                 }
@@ -298,9 +313,6 @@ namespace Silverdash360.Services.Media
                 }
                 return entry;
             }
-            MediaKind? classKind = upnpClass.StartsWith("object.item.videoItem") ? MediaKind.Video
-                : upnpClass.StartsWith("object.item.audioItem") ? MediaKind.Music
-                : upnpClass.StartsWith("object.item.imageItem") ? MediaKind.Picture : (MediaKind?)null;
             XElement first = node.Element(Didl + "res");
             if (!classKind.HasValue || first == null)
             {
