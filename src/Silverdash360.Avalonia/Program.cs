@@ -95,7 +95,20 @@ public static class Dashboard
         library.Changed += delegate { Dispatcher.UIThread.Post(RefreshModules); };
 
         Frame = new AppFrame();
-        Frame.Register(HubPage.Address, () => new HubPage(Context, Modules));
+        // The hub is kept between visits: made again it took about 150 ms of B back to it, most of it the page's own
+        // parts (its sections' views outlive it anyway). It's made again after a theme change, which its parts took
+        // brushes from.
+        HubPage hub = null;
+        int hubTheme = -1;
+        Frame.Register(HubPage.Address, () =>
+        {
+            if (hub == null || hubTheme != Context.Themes.Version)
+            {
+                hub = new HubPage(Context, Modules);
+                hubTheme = Context.Themes.Version;
+            }
+            return hub;
+        });
         Frame.Register(TitlePage.Address, () => new TitlePage(Context));
         Frame.Register(SearchPage.Address, () => new SearchPage(Context));
         Frame.Register(LanguagePage.Address, () => new LanguagePage(Context));

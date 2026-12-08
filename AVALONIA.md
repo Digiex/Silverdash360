@@ -225,6 +225,14 @@ decodes). It now keeps 400 images and 6 Mpixels (24 MB). Four 40-step passes ove
 275, and the second and third passes 17.9 and 16.3 ms a frame instead of 20.8 and 17.5. The first pass (33.6 ms) is
 unchanged, and 264 MB of the console's memory was still free afterwards.
 
+**Pages (2026-12-08).** The hub is kept between visits: the kit's frame keeps a page marked `KeepWhenLeft`
+hidden when it's left (the ADK's `docs/console-runs.md`, "A page kept in the frame when left"), and the app's factory
+returns the same `HubPage` until the theme changes. B back to the hub: first frame 31 ms, ready about 165 (it was
+155-181 and about 200 that morning; Silverlight: 16 and 432). A on a title: first frame 93 ms (was 120; Silverlight
+16, ready 502). `PageChrome.Asset` keeps the bitmaps it loads: the hub's Digiex logo was read and decoded on each
+visit. The performance suite that day, before this: games scrolled at 25.9 ms a frame (95th percentile 63 ms) and
+apps at 27.2 (64 ms), against Silverlight's 33 (89) and 24 (57).
+
 
 ## Startup (2026-12-07)
 

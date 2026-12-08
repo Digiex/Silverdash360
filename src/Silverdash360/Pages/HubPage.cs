@@ -196,8 +196,41 @@ namespace Silverdash360.Pages
             Hub.TopRight.SizeChanged += delegate { FitHeaders(); };
             clock.Tick += delegate { ShowClock(); };
             brandTimer.Tick += delegate { SwapLogo(); };
-            AttachedToVisualTree += delegate { OnShown(); };
-            DetachedFromVisualTree += delegate { OnHidden(); };
+            // The frame keeps the page when it's left (the app gives it the same page again), hidden: putting the
+            // shelves back in the tree was most of B back to the hub. It's attached once, then shown and left.
+            KeepWhenLeft = true;
+            AttachedToVisualTree += delegate
+            {
+                if (!shown)
+                {
+                    OnShown();
+                }
+            };
+            DetachedFromVisualTree += delegate
+            {
+                if (shown)
+                {
+                    OnHidden();
+                }
+            };
+        }
+
+        protected override void OnNavigatedTo(NavigationArgs e)
+        {
+            if (!shown)
+            {
+                OnShown();
+                Hub.Returning();
+            }
+        }
+
+        protected override void OnNavigatedFrom()
+        {
+            if (shown)
+            {
+                OnHidden();
+                Hub.Leaving();
+            }
         }
 
         private IDashboardModule Shown { get { return modules[Hub.Current]; } }

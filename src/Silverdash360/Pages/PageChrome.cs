@@ -84,12 +84,24 @@ namespace Silverdash360.Pages
             return new Adk360.Controls.TextLabel { Text = key != null ? Strings.Get(key) : "", FontSize = 26, Foreground = Silverdash360.Controls.Theme.SubText };
         }
 
+        private static readonly System.Collections.Generic.Dictionary<string, Avalonia.Media.Imaging.Bitmap> assets =
+            new System.Collections.Generic.Dictionary<string, Avalonia.Media.Imaging.Bitmap>();
+
         /// <summary>A picture from Assets\ beside default.xex (the Silverlight build's /Silverdash360;component/Assets/).</summary>
         public static Avalonia.Media.Imaging.Bitmap Asset(string name)
         {
+            // Kept: a bitmap can be shown by any number of images, and the hub's logo was read and decoded again
+            // each time the hub was made.
+            Avalonia.Media.Imaging.Bitmap bitmap;
+            if (assets.TryGetValue(name, out bitmap))
+            {
+                return bitmap;
+            }
             try
             {
-                return new Avalonia.Media.Imaging.Bitmap(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Assets", name));
+                bitmap = new Avalonia.Media.Imaging.Bitmap(System.IO.Path.Combine(System.AppContext.BaseDirectory, "Assets", name));
+                assets[name] = bitmap;
+                return bitmap;
             }
             catch (System.Exception e)
             {
