@@ -208,6 +208,17 @@ first pass over a shelf is still slower, about 40 ms a frame: that's where its t
 Memory after going through every section: 22 MB managed after a collection, 253 MB of the console's memory still
 free (`memory`).
 
+**Later on 2026-12-08:** the kit's TileGrid no longer raises the selected tile with ZIndex when its growth fits the
+spacing, as on all of Silverdash's shelves. A ZIndex change made Avalonia re-add every tile's composition visual (the
+ADK's `docs/console-runs.md`, "Tiles raised only when they reach a neighbour"). Warm, games went from 21–25 to 15–17
+ms a frame and apps from 17–18 to 14–15, A/B'd in one session.
+
+Covers decoded on the image readers' threads instead of on the UI thread when it's quiet (`ImageService`, through
+`UiIdle`) were tried and left out. In a profile of a scroll through the games the decode was a fifth of the UI thread.
+Moved off it, the first pass after the section shows got slower: 40.6–40.8 ms a frame right and 32.1 left, against
+34.6–34.9 and 21.4–25.1. That's two runs each, same session. The readers' decodes compete with the UI thread for
+the CPU, and covers arriving mid-scroll are drawn then. The warm scroll didn't change.
+
 
 ## Startup (2026-12-07)
 
