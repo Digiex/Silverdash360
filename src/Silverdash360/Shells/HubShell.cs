@@ -17,11 +17,13 @@ namespace Silverdash360.Shells
         private AppFrame frame;
         private HubPage hub;
         private int hubTheme = -1;
+        private readonly ShellFlows flows;
 
         public HubShell(DashboardContext context)
         {
             this.context = context;
             Modules = ModuleRegistry.CreateAll(context);
+            flows = new ShellFlows(context, this);
         }
 
         /// <summary>The hub's sections.</summary>
@@ -41,7 +43,7 @@ namespace Silverdash360.Shells
             {
                 if (hub == null || hubTheme != context.Themes.Version)
                 {
-                    hub = new HubPage(context, Modules);
+                    hub = new HubPage(context, Modules, flows);
                     hubTheme = context.Themes.Version;
                 }
                 return hub;

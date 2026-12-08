@@ -2,7 +2,8 @@
 // the dashboard's modules, and here what HubPage.xaml.cs has around them: the profile and clock at the top right, the
 // logo that turns into Digiex's now and then, the status line, the library's progress bar and the section's legend
 // along the bottom, the theme's wallpapers (decoded while the user is quiet), sections redrawn when the library or the
-// theme changes, sections built ahead while the user is quiet, and the welcome, update and display-trial checks.
+// theme changes, and sections built ahead while the user is quiet. The welcome, update and display-trial checks are
+// every shell's (ShellFlows).
 //
 // The hub's layout, from HubPage.xaml, is in HubPage.Layout.cs.
 using System;
@@ -22,6 +23,7 @@ using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Services;
+using Silverdash360.Shells;
 using DashTheme = Silverdash360.Controls.Theme;
 
 namespace Silverdash360.Pages
@@ -34,8 +36,6 @@ namespace Silverdash360.Pages
         private const int PrepareQuietMs = 1500;
         // A wallpaper's decode waits this long after the last move, past the slide and a quick run of LB and RB.
         private const int WallpaperQuietMs = 400;
-        // A Release build looks for an update once a start, when the user has left the controller alone this long.
-        private const int UpdateCheckQuietMs = 3000;
         // Every so often the logo turns into Digiex's for a few seconds, once the user is quiet.
         private const int BrandEverySeconds = 30;
         private const int BrandFadeMs = 600;
@@ -46,11 +46,10 @@ namespace Silverdash360.Pages
         private static readonly HashSet<IDashboardModule> built = new HashSet<IDashboardModule>();
         private static readonly Dictionary<IDashboardModule, bool> stale = new Dictionary<IDashboardModule, bool>();
         private static int themeVersion = -1;
-        private static bool updateChecked;
-        private static bool trialChecked;
 
         private readonly DashboardContext context;
         private readonly IList<IDashboardModule> modules;
+        private readonly ShellFlows flows;
         private readonly DispatcherTimer clock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
         private readonly DispatcherTimer brandTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(BrandEverySeconds) };
         private CancellationTokenSource branding = new CancellationTokenSource();
@@ -69,10 +68,11 @@ namespace Silverdash360.Pages
         /// <summary>How much of the Silverdash360 logo shows, 0 to 1: less while Digiex's is in.</summary>
         public double LogoShown { get { return silverdashLogo.Opacity; } }
 
-        public HubPage(DashboardContext context, IList<IDashboardModule> modules)
+        public HubPage(DashboardContext context, IList<IDashboardModule> modules, ShellFlows flows)
         {
             this.context = context;
             this.modules = modules;
+            this.flows = flows;
             List<HubSection> sections = modules.Select(module => new HubSection
             {
                 Id = module.Id,
@@ -144,7 +144,6 @@ namespace Silverdash360.Pages
             context.Library.Progress += OnLibraryProgress;
             context.Themes.Changed += OnThemeChanged;
             context.LegendChanged += OnLegendChanged;
-            Settings.Loaded += OnSettingsLoaded;
             if (themeVersion != context.Themes.Version)
             {
                 MarkAllStale();
@@ -154,13 +153,7 @@ namespace Silverdash360.Pages
             ShowClock();
             clock.Start();
             brandTimer.Start();
-            OfferWelcome();
-            CheckDisplayTrial();
-            CheckForUpdate();
-            if (context.Updates.Offered != null)
-            {
-                OfferUpdate();
-            }
+            flows.HomeShown();
             Prepare();
         }
 
@@ -177,7 +170,7 @@ namespace Silverdash360.Pages
             context.Library.Progress -= OnLibraryProgress;
             context.Themes.Changed -= OnThemeChanged;
             context.LegendChanged -= OnLegendChanged;
-            Settings.Loaded -= OnSettingsLoaded;
+            flows.HomeHidden();
             Hub.ShowWallpaper(null, false);
             shownWallpaper = -1;
         }
@@ -455,99 +448,6 @@ namespace Silverdash360.Pages
                 wallpapersDecoding = more;
                 return more;
             }, WallpaperQuietMs);
-        }
-
-        private void CheckForUpdate()
-        {
-#if !DEBUG_SERVER
-            if (updateChecked || BuildInfo.Changed)
-            {
-                return;
-            }
-            updateChecked = true;
-            Core.UiIdle.Run(() =>
-            {
-                context.Updates.Check(UpdateService.Current, false, delegate(UpdateService.Release release, string why)
-                {
-                    if (release != null)
-                    {
-                        context.Updates.Offered = release;
-                        OfferUpdate();
-                    }
-                });
-                return false;
-            }, UpdateCheckQuietMs);
-#endif
-        }
-
-        // Started again from System settings, Silverdash360 goes back to the page it was on, from the Settings section,
-        // so B comes back the way it went. A display setting it was started again in is asked about at once, before
-        // anything else: it's put back unless kept within seconds.
-        private void CheckDisplayTrial()
-        {
-            if (trialChecked)
-            {
-                return;
-            }
-            trialChecked = true;
-            bool pending = false;
-            Core.Background.Run(() =>
-            {
-                string page = ConsoleSettings.TakeReturn();
-                ConsoleSettings.Trial trial = ConsoleSettings.PendingTrial();
-                pending = trial != null;
-                return page ?? (pending ? trial.Setting.Group : null);
-            }, delegate(string page, Exception error)
-            {
-                if (error != null)
-                {
-                    Log.Write("A display setting on trial can't be read: {0}", error.Message);
-                }
-                else if (page != null)
-                {
-                    for (int i = 0; i < modules.Count; i++)
-                    {
-                        if (modules[i] is SettingsModule && i != Hub.Current)
-                        {
-                            Hub.ShowSection(i);
-                        }
-                    }
-                    SystemSettingsPage.ResumeAt(page, pending);
-                    context.OpenSystemSettings();
-                }
-            });
-        }
-
-        private void OnSettingsLoaded(object sender, EventArgs e)
-        {
-            Core.Background.OnUi(OfferWelcome);
-        }
-
-        // On a new install, or after an update that added basic settings, the welcome screen opens once the settings
-        // are read; an update found meanwhile waits for it.
-        private void OfferWelcome()
-        {
-            Core.UiIdle.Run(() =>
-            {
-                if (shown && BasicSettings.WelcomeDue(context))
-                {
-                    context.OpenWelcome();
-                }
-                return false;
-            }, Core.UiIdle.QuietMs);
-        }
-
-        // Shows the update found once the user is quiet on the hub; on another page, the hub shows it when it's back.
-        private void OfferUpdate()
-        {
-            Core.UiIdle.Run(() =>
-            {
-                if (shown && context.Updates.Offered != null && !BasicSettings.WelcomeDue(context))
-                {
-                    context.OpenUpdate();
-                }
-                return false;
-            }, Core.UiIdle.QuietMs);
         }
 
         private void ShowGamer()
