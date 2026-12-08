@@ -343,9 +343,8 @@ namespace Silverdash360.Services.Media
         {
             switch (mime.ToLowerInvariant())
             {
-                case "video/x-ms-wmv": return "WMV";
-                case "audio/x-ms-wma": return "WMA";
-                case "video/x-ms-asf": return "ASF";
+                case "application/vnd.rn-realmedia": case "application/vnd.rn-realmedia-vbr": return "RealMedia";
+                case "audio/vnd.rn-realaudio": case "audio/x-pn-realaudio": return "RealAudio";
                 case "video/x-matroska": return "MKV";
                 case "video/x-msvideo": case "video/avi": return "AVI";
                 case "video/mp2t": case "video/vnd.dlna.mpeg-tts": case "video/mpeg": return "MPEG";

@@ -86,24 +86,28 @@ namespace Silverdash360.Services.Media
             { ".mp3", MediaKind.Music }, { ".m4a", MediaKind.Music }, { ".aac", MediaKind.Music },
             { ".flac", MediaKind.Music }, { ".ogg", MediaKind.Music }, { ".oga", MediaKind.Music },
             { ".opus", MediaKind.Music }, { ".wav", MediaKind.Music }, { ".ac3", MediaKind.Music },
+            { ".wma", MediaKind.Music }, { ".mka", MediaKind.Music }, { ".aif", MediaKind.Music },
+            { ".aiff", MediaKind.Music }, { ".caf", MediaKind.Music }, { ".dts", MediaKind.Music },
             { ".mp4", MediaKind.Video }, { ".m4v", MediaKind.Video }, { ".mov", MediaKind.Video },
             { ".mkv", MediaKind.Video }, { ".webm", MediaKind.Video }, { ".avi", MediaKind.Video },
             { ".ts", MediaKind.Video }, { ".m2ts", MediaKind.Video }, { ".mpg", MediaKind.Video },
-            { ".mpeg", MediaKind.Video }, { ".vob", MediaKind.Video },
+            { ".mpeg", MediaKind.Video }, { ".vob", MediaKind.Video }, { ".wmv", MediaKind.Video },
+            { ".asf", MediaKind.Video }, { ".flv", MediaKind.Video }, { ".ogv", MediaKind.Video },
+            { ".3gp", MediaKind.Video },
             { ".jpg", MediaKind.Picture }, { ".jpeg", MediaKind.Picture }, { ".png", MediaKind.Picture },
             { ".divx", MediaKind.Video }, { ".mts", MediaKind.Video }, { ".m2v", MediaKind.Video },
             { ".ogm", MediaKind.Video }, { ".mp2", MediaKind.Music }, { ".m4b", MediaKind.Music },
             { ".weba", MediaKind.Music },
         };
 
-        // What the Silverlight build played and FFmpeg-xenon doesn't decode
-        // (no WMV, WMA or ASF): listed, dimmed, with the format's name.
+        // Media FFmpeg-xenon doesn't decode (RealMedia): listed, dimmed, with
+        // the format's name.
         private static readonly Dictionary<string, KeyValuePair<MediaKind, string>> Unplayables =
             new Dictionary<string, KeyValuePair<MediaKind, string>>(StringComparer.OrdinalIgnoreCase)
         {
-            { ".wma", new KeyValuePair<MediaKind, string>(MediaKind.Music, "WMA") },
-            { ".wmv", new KeyValuePair<MediaKind, string>(MediaKind.Video, "WMV") },
-            { ".asf", new KeyValuePair<MediaKind, string>(MediaKind.Video, "ASF") },
+            { ".rm", new KeyValuePair<MediaKind, string>(MediaKind.Video, "RealMedia") },
+            { ".rmvb", new KeyValuePair<MediaKind, string>(MediaKind.Video, "RealMedia") },
+            { ".ra", new KeyValuePair<MediaKind, string>(MediaKind.Music, "RealAudio") },
         };
 
         private static readonly Dictionary<string, MediaKind> Types = new Dictionary<string, MediaKind>(StringComparer.OrdinalIgnoreCase)
@@ -112,7 +116,10 @@ namespace Silverdash360.Services.Media
             { "audio/x-m4a", MediaKind.Music }, { "audio/aac", MediaKind.Music }, { "audio/flac", MediaKind.Music },
             { "audio/x-flac", MediaKind.Music }, { "audio/ogg", MediaKind.Music }, { "audio/vorbis", MediaKind.Music },
             { "audio/opus", MediaKind.Music }, { "audio/wav", MediaKind.Music }, { "audio/x-wav", MediaKind.Music },
-            { "audio/l16", MediaKind.Music }, { "audio/ac3", MediaKind.Music },
+            { "audio/l16", MediaKind.Music }, { "audio/ac3", MediaKind.Music }, { "audio/x-ms-wma", MediaKind.Music },
+            { "audio/aiff", MediaKind.Music }, { "audio/x-aiff", MediaKind.Music },
+            { "video/x-ms-wmv", MediaKind.Video }, { "video/x-ms-asf", MediaKind.Video }, { "video/x-flv", MediaKind.Video },
+            { "video/ogg", MediaKind.Video }, { "video/3gpp", MediaKind.Video },
             { "video/mp4", MediaKind.Video }, { "video/x-m4v", MediaKind.Video }, { "video/quicktime", MediaKind.Video },
             { "video/x-matroska", MediaKind.Video }, { "video/webm", MediaKind.Video }, { "video/x-msvideo", MediaKind.Video },
             { "video/avi", MediaKind.Video }, { "video/mp2t", MediaKind.Video }, { "video/vnd.dlna.mpeg-tts", MediaKind.Video },
@@ -140,7 +147,7 @@ namespace Silverdash360.Services.Media
 
         /// <summary>
         /// For a file of media the player doesn't decode, its kind and the
-        /// format's name (WMV); false for any other file.
+        /// format's name (RealMedia); false for any other file.
         /// </summary>
         public static bool IsUnplayable(string name, out MediaKind kind, out string format)
         {

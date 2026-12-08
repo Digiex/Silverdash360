@@ -170,14 +170,15 @@ background load"):
      `IMediaSource.PlayerSource` gives: the file's device path (`/Device/Harddisk0/Partition1/...`) for the drives and
      downloaded videos, the server's own URL for DLNA; Silverdash's loopback HTTP server is now only for pictures. A
      plays and pauses, LB/RB and the D-pad seek 10 s, X/Y go back and on, the queue moves on at the end; the details and
-     a time bar sit on a dark gradient and fade out 4 s into a video. Formats: mp3, m4a, aac, flac, ogg, opus, wav, ac3;
-     mp4, m4v, mov, mkv, webm, avi, ts, m2ts, mpg, vob (h264, hevc, mpeg-4, mpeg-1/2, vp8/9). WMV, WMA and ASF, which
-     Silverlight played, are listed but say the Xbox 360 can't play them: FFmpeg-xenon has no wmv/vc1/wma decoders
-     yet. Pictures show in `PicturePage` (fetched by HTTP, decoded off the UI thread). `MediaCommands` is back
+     a time bar sit on a dark gradient and fade out 4 s into a video. Formats: mp3, m4a, aac, flac, ogg, opus, wav, ac3,
+     wma, mka, aif/aiff, caf, dts; mp4, m4v, mov, mkv, webm, avi, ts, m2ts, mpg, vob, wmv, asf, flv, ogv, 3gp (h264,
+     hevc, mpeg-4, mpeg-1/2, vp8/9, wmv 7/8/9, vc-1, flv, mjpeg, theora; FFmpeg-xenon 17dc4b7 added the Windows Media
+     set, so WMV, WMA and ASF play again as they did in Silverlight). RealMedia (.rm, .rmvb, .ra) is listed but says
+     the Xbox 360 can't play it. Pictures show in `PicturePage` (fetched by HTTP, decoded off the UI thread). `MediaCommands` is back
      (`media.state` reports the player's state, position, codecs and frame counts; new `media.control
      pause|play|seek <ms>`), without the disc commands. Seen in xenia: an 854x480 h264/aac mp4 from Hdd1 plays with
      no dropped frames, moves on to the next, pauses and seeks; the same over HTTP from `tests/dlna_server.py`; a .wmv
-     shows the message; leaving the page stops it; `run_tests.py --suite media` passes (4). Not tried on a console.
+     (wmv2/wmav2 in ASF) plays with no dropped frames and a .wma as music; leaving the page stops it; `run_tests.py --suite media` passes (4). Not tried on a console.
    - The debug server has no `LayoutCommands` (Silverlight's, on `master`); `ui.press` raises the button's routed
      event on the focused control.
    - Seen in xenia (2026-12-06): every page opens and goes back; the media section lists its sources; the theme

@@ -118,7 +118,7 @@ namespace Silverdash360.Services.Media
             }
         }
 
-        // The first video file in the folder or one below it: one the player takes, or one it doesn't (WMV), whose
+        // The first video file in the folder or one below it: one the player takes, or one it doesn't (RealMedia), whose
         // format the player then names.
         private string FindVideo(string folder, int depth)
         {
