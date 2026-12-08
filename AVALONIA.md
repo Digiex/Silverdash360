@@ -286,7 +286,9 @@ build rather than recorded again: each such name was mapped by the method named 
 to that method's number in the new build, and the pages' `InitializeLayout` added. Every one of the pages' methods in
 the profile is in the build; the names mapped this way also brought back 38 that earlier changes had left stale
 (seven in the debug server's commands still are). The AOT build compiled all 1310 of the app's listed methods and
-drew the hub in xenia. Not timed on the devkit since.
+drew the hub in xenia. On the devkit, one run of each build (the one before the split, with its own profile, and
+the one after) took 2.7 s from the XEX loaded to the first frame, by the debug output's 0.1 s stamps; the devkit stopped
+answering before the other runs, so that is one sample each.
 
 Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.
