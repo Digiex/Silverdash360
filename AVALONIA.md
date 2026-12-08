@@ -240,6 +240,7 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | and a 2 MB pool in place of the runtime's 4 MB | 4.77–4.81 s |
 | and the native libraries' unwind tables left out (1.9 MB; the runtime's link_check.sh) | 4.73–4.74 s |
 | and `typeof (T) == typeof (X)` folded in the AOT code (the runtime's CONSOLE.md; XEX 37.4 MB) | 4.63–4.65 s |
+| and only the generic instances the profile lists compiled, and a canonical generic inst's hash kept (the runtime's CONSOLE.md; XEX 29.3 MB). The build before it took 4.62–4.64 s in the same session. All of 2026-12-08 ran with the console's output off (640x480, no display), so frames didn't wait on the TV | 4.35–4.40 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 Eight more assemblies compiled ahead of time (System.Collections.Concurrent, System.Net.Sockets, .Security,
