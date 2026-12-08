@@ -228,6 +228,7 @@ profile"). From the launch to the hub's first frame, on the devkit:
 | and the host's 12 MB of `.jit` pool left out (the runtime's link_check.sh `JIT_POOL`; 12 MB more memory too). The build before it took 5.07–5.12 s in the same session | 4.81–4.86 s |
 | and a 2 MB pool in place of the runtime's 4 MB | 4.77–4.81 s |
 | and the native libraries' unwind tables left out (1.9 MB; the runtime's link_check.sh) | 4.73–4.74 s |
+| and `typeof (T) == typeof (X)` folded in the AOT code (the runtime's CONSOLE.md; XEX 37.4 MB) | 4.63–4.65 s |
 | Silverlight's NGen build | 4.5 s (its hub page up) |
 
 Eight more assemblies compiled ahead of time (System.Collections.Concurrent, System.Net.Sockets, .Security,
