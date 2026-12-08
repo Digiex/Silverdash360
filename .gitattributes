@@ -1,3 +1,6 @@
 # The full package's update scripts: cmd wants CRLF, bash LF, on any checkout.
 tools/package/*.cmd text eol=crlf
 tools/package/*.command text eol=lf
+
+# The AOT profiles are binary (Mono's AOTPROFILE format): no line-ending conversion, no text diffs.
+*.aotprofile binary
