@@ -30,7 +30,7 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
 | `CacheMode = BitmapCache` while grids scroll and sections fade | `Visual.CacheMode = new BitmapCache()`, the same API (Avalonia 12) | `tiles-cached` (the ADK's `docs/console-runs.md`) |
 | `CompositionTarget.Rendering` as an idle-work scheduler (`UiIdle`, 30 ms budget) | `TopLevel.RequestAnimationFrame`, or a dispatcher job at `Background` priority | not tried |
 | `DispatcherTimer` (9 of them), `Dispatcher.BeginInvoke` | `DispatcherTimer`, `Dispatcher.UIThread.Post` | `Post` run |
-| `BitmapImage.SetSource(MemoryStream)` of PNG and JPEG; an LRU cache of 120 images | `new Bitmap(stream)`, or `Bitmap.DecodeToWidth` to decode small; Avalonia's can decode on any thread | run (`tiles`: JPEGs decoded on a thread of their own, 6 ms each) |
+| `BitmapImage.SetSource(MemoryStream)` of PNG and JPEG; an LRU cache of 400 images and 6 Mpixels | `new Bitmap(stream)`, or `Bitmap.DecodeToWidth` to decode small; Avalonia's can decode on any thread | run (`tiles`: JPEGs decoded on a thread of their own, 6 ms each) |
 | `WriteableBitmap` built from raw RGB; `.Pixels` read for palettes | `WriteableBitmap` and `Lock()` | WriteableBitmap run (the bench's frame) |
 | `WriteableBitmap.Render(element)` (colour sampling, debug screenshots) | `RenderTargetBitmap`; debug screenshots read the frame back from the GPU (`XsdkGpu.CaptureNext`) | screenshots run (`ui.screenshot`) |
 | Custom fonts: embedded TTFs per language (Latin, Noto Sans SC), system Segoe Xbox | the ADK's `AppFonts`: font files in `Fonts\`, CJK fonts read when needed | run: Noto Sans and Noto Sans SC/JP/KR ("Fonts" below) |
@@ -218,6 +218,12 @@ Covers decoded on the image readers' threads instead of on the UI thread when it
 Moved off it, the first pass after the section shows got slower: 40.6–40.8 ms a frame right and 32.1 left, against
 34.6–34.9 and 21.4–25.1. That's two runs each, same session. The readers' decodes compete with the UI thread for
 the CPU, and covers arriving mid-scroll are drawn then. The warm scroll didn't change.
+
+The image cache kept 120 images. On the games shelf that was the limit, not the pixels: 120 icons and covers came
+to 3.7 Mpixels of the 4 allowed, so coming back along the shelf decoded them again (the `images` debug command counts
+decodes). It now keeps 400 images and 6 Mpixels (24 MB). Four 40-step passes over games: 243 decodes instead of
+275, and the second and third passes 17.9 and 16.3 ms a frame instead of 20.8 and 17.5. The first pass (33.6 ms) is
+unchanged, and 264 MB of the console's memory was still free afterwards.
 
 
 ## Startup (2026-12-07)

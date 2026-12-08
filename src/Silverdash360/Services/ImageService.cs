@@ -34,14 +34,18 @@ namespace Silverdash360.Services
         // The image ID of a title's own image in its achievement data.
         public const ulong TitleImageId = 0x8000;
 
-        /// <summary>Decoded images kept: a few screens of tiles, in the console's small memory.</summary>
-        public const int MaxImages = 120;
+        /// <summary>
+        /// Decoded images kept: a games row of a few hundred titles has a box
+        /// front and an icon for each, mostly small, so the pixels below are
+        /// the real limit.
+        /// </summary>
+        public const int MaxImages = 400;
 
         /// <summary>
-        /// Decoded pixels kept, at four bytes each: about 60 box fronts, or
-        /// fewer with a backdrop or two.
+        /// Decoded pixels kept, at four bytes each (24 MB): about 90 box
+        /// fronts, or fewer with a backdrop or two.
         /// </summary>
-        public const int MaxPixels = 4 * 1024 * 1024;
+        public const int MaxPixels = 6 * 1024 * 1024;
 
         // Requests waiting for the worker. Scrolling fast through thousands
         // of titles asks for far more art than can be read; the newest
@@ -108,6 +112,15 @@ namespace Silverdash360.Services
 
         /// <summary>Art the user gave titles kept as folders, which comes first; set by the app.</summary>
         public CustomArt Custom { get; set; }
+
+        /// <summary>Images decoded since the start, their pixels, and the time taken; for the debug server.</summary>
+        public int Decoded { get; private set; }
+        public long DecodedPixels { get; private set; }
+        public long DecodeTicks { get; private set; }
+
+        /// <summary>Images kept decoded and their pixels.</summary>
+        public int Kept { get { return cache.Count; } }
+        public int KeptPixels { get { return keptPixels; } }
 
         /// <summary>Images asked for and not shown yet; on the UI thread.</summary>
         public int Pending { get { return pending.Count; } }
@@ -330,7 +343,15 @@ namespace Silverdash360.Services
                 return;
             }
             pending.Remove(key);
+            long start = System.Diagnostics.Stopwatch.GetTimestamp();
             ImageSource image = Decode(key, png);
+            DecodeTicks += System.Diagnostics.Stopwatch.GetTimestamp() - start;
+            Decoded++;
+            BitmapSource decoded = image as BitmapSource;
+            if (decoded != null)
+            {
+                DecodedPixels += decoded.PixelWidth * decoded.PixelHeight;
+            }
             Keep(key, image);
             if (image != null)
             {

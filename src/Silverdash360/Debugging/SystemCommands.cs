@@ -26,6 +26,19 @@ namespace Silverdash360.Debugging
             commands.Add("echo", "<text>", "Sends the text back.", r => r.Text);
             commands.Add("info", "", "The dashboard, the console and the server.", Info);
             commands.Add("memory", "[collect]", "Managed heap and the kernel's memory counts; collect runs the GC first.", Memory);
+            commands.Add("images", "", "Images decoded so far, their pixels and time, and those kept.", r => UiThread.Invoke(() =>
+            {
+                ImageService images = server.Context.Images;
+                return (object)new JsonObject
+                {
+                    { "decoded", images.Decoded },
+                    { "decodedPixels", images.DecodedPixels },
+                    { "decodeMs", images.DecodeTicks * 1000 / System.Diagnostics.Stopwatch.Frequency },
+                    { "kept", images.Kept },
+                    { "keptPixels", images.KeptPixels },
+                    { "pending", images.Pending },
+                };
+            }));
             commands.Add("log", "[count]", "The latest lines the dashboard logged (at most " + Log.Kept + ").", r => Log.Recent(r.Int(0, 50)));
             commands.Add("status", "<text>", "Shows a message in the hub's footer.", r =>
             {
