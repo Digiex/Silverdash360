@@ -543,6 +543,11 @@ namespace Silverdash360.Pages
 
         private void OnResetButton(object sender, GamePadButtonEventArgs e)
         {
+            // A held D-pad direction repeats; the code takes each press once.
+            if (e.IsRepeat)
+            {
+                return;
+            }
             string name;
             switch (e.Button)
             {
