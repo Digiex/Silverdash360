@@ -325,3 +325,13 @@ scaling of 1.5 (the ADK's `docs/console-runs.md`, "Native 1080p"); nothing in th
 `ui.screenshot`, the hub's text matched the Silverlight build's. The first frame came as soon as before; scrolling the
 hub's first row cost about 30% more render time a frame (14.3 ms against 10.8 ms to the right). `env:ADK360_DISPLAY=720p`
 in `app.txt` draws at 1280x720 again, to compare.
+
+## Images decoded on the UI thread, still (2026-12-08)
+
+A profile of the kit's tile bench found 7% of the UI thread in `ImageService.DecodeNext`, decoding box fronts (JPEG)
+and icons (PNG) when the user is quiet, as Silverlight needed. Decoding on the readers' workers instead, and handing
+the UI thread finished images, made scrolling worse on the kit: the games shelf into new tiles averaged 34.3-34.6 ms
+a frame against 31.6-33.0, with frames of 173-180 ms against at most 63 (two runs each, alternated, with the
+runtime's threads spread). Likely causes, not measured: the workers then decode while the shelf scrolls, one of them beside the UI thread on its
+core, and their allocations start collections in the middle of it; the quiet-time decode waits for none of that. It
+stays on the UI thread.
