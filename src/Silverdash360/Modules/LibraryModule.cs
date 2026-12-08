@@ -286,7 +286,8 @@ namespace Silverdash360.Modules
             lettersOnly = !lettersOnly;
             List<object> items = Arrange(options.Apply(select(Context.Library)));
             int at = items.IndexOf(items.OfType<LetterGroup>().FirstOrDefault(g => g.Letter == group.Letter));
-            grid.ShowItems(items, Math.Max(0, at), place);
+            // The letters close up into a row of their own, or open out to their places among the titles.
+            grid.ShowItems(items, Math.Max(0, at), place, o => o is LetterGroup letter ? letter.Letter : null);
             lastLetter = group.Letter;
             Context.RefreshLegend();
         }
