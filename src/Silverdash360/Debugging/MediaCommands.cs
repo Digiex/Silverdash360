@@ -204,6 +204,14 @@ namespace Silverdash360.Debugging
                     shown.Add("framesDropped", stats.FramesDropped);
                     shown.Add("audioFramesPlayed", stats.AudioFramesPlayed);
                     shown.Add("audioFramesSilent", stats.AudioFramesSilent);
+                    shown.Add("framesDecoded", stats.FramesDecoded);
+                    // The player's own figures: its skip level, the frames decoded ahead, drops for want of a buffer.
+                    var details = new JsonObject();
+                    foreach (var pair in player.Details())
+                        if (pair.Key is "skip" or "frames_ahead" or "frames_ahead_limit" or "dropped_no_buffer" or
+                            "video_queue_bytes" or "read_bytes" or "clock_ms" or "shown_ms")
+                            details.Add(pair.Key, pair.Value);
+                    shown.Add("details", details);
                 }
                 state.Add("player", shown);
             }
