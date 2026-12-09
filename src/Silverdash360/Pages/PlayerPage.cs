@@ -174,7 +174,8 @@ namespace Silverdash360.Pages
                 text.AppendLine(string.Format("Decoder: {0} threads ({1}), {2} for the conversion; skipping {3}",
                     Get("decoder_threads"), Get("threading"), Get("scale_threads"), skips[skip]));
             }
-            text.Append(string.Format("Output: {0}x{1} BGRA", player.Width, player.Height));
+            text.Append(string.Format("Output: {0}x{1} {2}", player.Width, player.Height,
+                Get("output") == "planes" ? "8-bit 4:2:0 planes" : "BGRA"));
             statsText.Text = text.ToString();
             statsBefore = s;
             readBefore = read;
