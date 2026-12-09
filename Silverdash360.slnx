@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Silverdash360.Avalonia/Silverdash360.Avalonia.csproj" />
+  </Folder>
+  <!-- The Xbox 360 ADK's libraries, from a clone beside this repo (the project's default Adk360Dir). -->
+  <Folder Name="/Xbox360ADK/">
+    <Project Path="../Xbox360ADK/library/Adk360.Controls/Adk360.Controls.csproj" />
+    <Project Path="../Xbox360ADK/library/Adk360.Platform/Adk360.Platform.csproj" />
+  </Folder>
+</Solution>
