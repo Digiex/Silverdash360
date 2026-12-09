@@ -256,7 +256,10 @@ apps at 27.2 (64 ms), against Silverlight's 33 (89) and 24 (57).
 `Silverdash360.Avalonia` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1 -Aot`). `aot-assemblies.txt`
 beside the project lists the assemblies compiled, and `app.aotprofile` the methods: it was recorded on the devkit
 over a run through every section, a title's page and the hub's pages (Xbox360ADK docs\aot.md, "Compiled from a
-profile"). From the launch to the hub's first frame, on the devkit:
+profile"). The times below are with the images linked into `default.xex`, which `-Aot -NoDll` builds. Since
+2026-12-09, `-Aot` alone puts them in `.ni.dll` files beside the host instead, with no WSL; on the devkit those
+brought the hub about 0.15 s later (Xbox360ADK docs\aot.md, "Images in .ni.dll files"). From the launch to the hub's
+first frame, on the devkit:
 
 | build | launch to hub |
 |---|---|
