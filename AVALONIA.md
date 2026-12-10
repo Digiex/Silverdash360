@@ -477,3 +477,13 @@ logged as "Shell: ..."; so does a file named `shell-hub` beside `default.xex`, a
 lists "Dashboard style" when there's more than the hub (the plugins by file name, none loaded for it): A picks the
 next, saves it and starts the dashboard again. The first plugin is the Blades shell, in its own repo
 (Silverdash360-Blades).
+
+A shell can also give its own pages in place of Silverdash's (since 2026-12-10, `Shells/ShellPages.cs`): one that is
+also an `IShellPages` is asked, for each page `Program.cs` registers, by its address (`TitlePage.Address` and so on),
+for a page of its own (`Func<AppPage> PageFor(string address)`, null for none). Where it gives none, Silverdash's page is
+used; one that fails to be made is logged as "Shell: ..." and Silverdash's is made instead. A shell's page gets the same
+query as Silverdash's would (`NavigationArgs.Query`) and opens others by the same addresses, so the hub's links, the
+debug server's `ui.navigate` and the shell's own menus reach it alike; past that it can draw and work as it likes.
+`Program.cs` registers the pages through `ShellPages.Register` with the same lambdas in the same order as before, since
+the AOT profile names lambdas by their place. The debug server's commands that reach into Silverdash's own page
+classes (the player's and the pictures' `Current`) don't see a shell's pages.
