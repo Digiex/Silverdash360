@@ -462,8 +462,16 @@ for sections by id, its status line and its parts, with the same replies as befo
 A shell can also be a plugin, built apart from Silverdash: `Shells\<id>.dll` beside `default.xex`, with an assembly
 attribute `[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]` naming its `IDashboardShell`
 (made with a `DashboardContext`). Only the plugin the `Shell` setting names is loaded, by its path, else by its name
-from beside `default.xex`. It runs on the JIT (it has no AOT image), and references Silverdash's, the kit's and
-Avalonia's assemblies without copying them, as a second copy would give types the app doesn't know. One that can't be
+from beside `default.xex`. Since 2026-12-10 its native image is compiled on the console the first time it's used
+and loaded at every start after that (`Shells/PluginImages.cs`, the kit's `Adk360.NativeImages`; Xbox360ADK
+docs\aot.md, "Compiling on the console"): the plugin is copied beside `default.xex` as `<id>.dll`, where the host's
+compiler and the runtime's list of assemblies find it, the title starts again to compile it ("Compiling, please
+wait" over the splash) and starts the app again, which writes `aot\<id>.ni.dll` and loads it. A changed plugin is
+copied and compiled again; a compile that leaves no image isn't tried again for the same file (`aot\<id>.tried`), and
+the plugin runs on the JIT, as it does in a `-NoDll` build, whose host can't compile. On the devkit, with Blades: the
+first switch to it compiles in one extra start, writing the image took 3.8 s once, and every start after loads it in
+0.16 s; from `main` to the first frame took 7.4 s against 8.7 s on the JIT (the debug server drew it 9.6 s after the
+launch, against 10.8 s). The plugin references Silverdash's, the kit's and Avalonia's assemblies without copying them, as a second copy would give types the app doesn't know. One that can't be
 loaded or made, declares another `ApiVersion`, or fails while it registers or shows its home page gives the hub,
 logged as "Shell: ..."; so does a file named `shell-hub` beside `default.xex`, a way back that needs no UI. Settings
 lists "Dashboard style" when there's more than the hub (the plugins by file name, none loaded for it): A picks the

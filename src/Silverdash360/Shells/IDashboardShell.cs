@@ -189,7 +189,7 @@ namespace Silverdash360.Shells
             }
         }
 
-        // Shells\<id>.dll by its path, else an assembly of that name beside default.xex.
+        // Shells\<id>.dll (from its native image, PluginImages), else an assembly of that name beside default.xex.
         private static IDashboardShell LoadPlugin(string id, DashboardContext context)
         {
             string path = Path.GetFullPath(Path.Combine(PluginFolder, id + ".dll"));
@@ -198,7 +198,8 @@ namespace Silverdash360.Shells
             {
                 try
                 {
-                    assembly = Assembly.LoadFrom(path);
+                    // Its native image, compiled on the console the first time; else through the JIT.
+                    assembly = PluginImages.Load(id, path) ?? Assembly.LoadFrom(path);
                 }
                 catch (Exception e)
                 {

@@ -115,5 +115,10 @@
       <Compile Include="$(BuildInfoFile)" />
     </ItemGroup>
   </Target>
+  <!-- A shell plugin's native image, compiled on the console the first time the plugin is used (Shells/PluginImages.cs). -->
+  <ItemGroup>
+    <ProjectReference Include="$(Adk360Dir)library\Adk360.NativeImages\Adk360.NativeImages.csproj" Condition="'$(Adk360FromPackage)' != 'true'" />
+    <PackageReference Include="Adk360.NativeImages" Version="[$(Adk360Version)]" Condition="'$(Adk360FromPackage)' == 'true'" />
+  </ItemGroup>
   <Import Project="$(Adk360Dir)msbuild\Adk360.targets" />
 </Project>
