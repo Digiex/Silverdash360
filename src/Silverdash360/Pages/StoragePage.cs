@@ -1,6 +1,6 @@
 // The storage page on Avalonia, from StoragePage.xaml.cs: everything stored on the console, largest first, filtered by
-// kind with LB/RB, like the console's system storage screen. Its layout, from StoragePage.xaml, is in
-// StoragePage.Layout.cs.
+// kind with LB/RB, like the console's system storage screen. Its layout, from StoragePage.xaml, is
+// StoragePage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,7 +47,7 @@ namespace Silverdash360.Pages
                 new Filter { Name = Strings.Get("Storage.Filter.Saves"), Matches = c => c.Type == ContentType.SavedGame },
                 new Filter { Name = Strings.Get("Storage.Filter.Media"), Matches = c => c.Type >= ContentType.Video && c.Type != ContentType.Installer && !ContentType.IsLaunchable(c.Type) },
             };
-            InitializeLayout();
+            InitializeComponent();
 
             items.TileTemplate = new RowTemplate(o => Row((ContentItem)o));
             items.ItemInvoked += delegate(object sender, ItemEventArgs e)
@@ -62,7 +62,7 @@ namespace Silverdash360.Pages
             items.SelectionChanged += delegate
             {
                 ContentItem item = items.SelectedItem as ContentItem;
-                chrome.Status.Text = item != null ? item.TitleId.ToString("X8") + "  ·  " + item.FileName : "";
+                StatusText.Text = item != null ? item.TitleId.ToString("X8") + "  ·  " + item.FileName : "";
             };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) =>
             {

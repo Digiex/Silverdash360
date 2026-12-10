@@ -10,7 +10,7 @@
 // - The left stick, pushed left or right, moves the bar smoothly, faster the further it's pushed; the video plays from
 //   there once it's let go. A click of the right stick shows and hides the statistics: codecs, bit rates, frame rates,
 //   the buffers, and what the decoder skips to keep up.
-// An entry plays to its end and the next one starts. Its layout is in PlayerPage.Layout.cs.
+// An entry plays to its end and the next one starts. Its layout is PlayerPage.axaml.
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -42,6 +42,21 @@ namespace Silverdash360.Pages
         private enum Row { Bar, Buttons }
         private const int PlayButton = 2;
 
+        // Icons on a 24 by 24 grid.
+        public const string PlayIcon = "M7,4 L20,12 L7,20 Z";
+        public const string PauseIcon = "M6,4 H10 V20 H6 Z M14,4 H18 V20 H14 Z";
+        public const string PreviousIcon = "M4,4 H7 V20 H4 Z M20,4 V20 L8,12 Z";
+        public const string NextIcon = "M17,4 H20 V20 H17 Z M4,4 V20 L16,12 Z";
+        public const string BackIcon = "M11,5 V19 L2,12 Z M21,5 V19 L12,12 Z";
+        public const string ForwardIcon = "M3,5 V19 L12,12 Z M13,5 V19 L22,12 Z";
+
+        private const double BarHeight = 4;
+        private const double BarHeightFocused = 8;
+        private const double KnobSize = 20;
+
+        // The row of buttons, in order.
+        private readonly RoundButton[] buttons;
+
         private readonly DashboardContext context;
         private MediaPlayer player;
         // Counts the entries asked for, so an open that finishes after another was asked for is closed unseen.
@@ -62,8 +77,9 @@ namespace Silverdash360.Pages
         public PlayerPage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
-            overlay.Transitions = new Transitions { new DoubleTransition { Property = OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };
+            InitializeComponent();
+            buttons = new[] { previousButton, backButton, playButton, forwardButton, nextButton };
+            bar.SizeChanged += (_, _) => LayoutBar();
             ShowRow();
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => e.Handled = Press(e.Button, e.IsRepeat));
             AddHandler(GamePad.ThumbStickMovedEvent, (object sender, GamePadThumbStickMovedEventArgs e) =>

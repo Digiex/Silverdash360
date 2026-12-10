@@ -1,6 +1,6 @@
 // The theme page on Avalonia, from ThemePage.xaml.cs: picks the dashboard's theme: the one the console's dashboard uses
 // for the profile, Silverdash's own, one built into the console's dashboard, or any installed theme package. Its layout,
-// from ThemePage.xaml, is in ThemePage.Layout.cs.
+// from ThemePage.xaml, is ThemePage.axaml.
 using System.Collections.Generic;
 using System.Linq;
 using Adk360.Controls;
@@ -39,7 +39,7 @@ namespace Silverdash360.Pages
         public ThemePage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
 
             items.TileTemplate = new RowTemplate(o => Row((Choice)o));
             items.ItemInvoked += delegate(object sender, ItemEventArgs e)
@@ -50,10 +50,10 @@ namespace Silverdash360.Pages
                     context.OpenThemeEditor();
                     return;
                 }
-                chrome.Status.Text = Strings.Format("Theme.Loading", choice.Title);
+                StatusText.Text = Strings.Format("Theme.Loading", choice.Title);
                 Themes.Choose(choice.Setting, delegate
                 {
-                    chrome.Status.Text = "";
+                    StatusText.Text = "";
                     Show();
                 });
             };
@@ -68,14 +68,14 @@ namespace Silverdash360.Pages
                 if (deleting != choice.Saved)
                 {
                     deleting = choice.Saved;
-                    chrome.Status.Text = Strings.Format("Theme.PressXToDelete", choice.Saved.Name);
+                    StatusText.Text = Strings.Format("Theme.PressXToDelete", choice.Saved.Name);
                     return;
                 }
                 deleting = null;
-                chrome.Status.Text = Strings.Format("Theme.Deleting", choice.Saved.Name);
+                StatusText.Text = Strings.Format("Theme.Deleting", choice.Saved.Name);
                 Themes.DeleteSavedTheme(choice.Saved, delegate
                 {
-                    chrome.Status.Text = "";
+                    StatusText.Text = "";
                     Show();
                 });
             };
@@ -83,8 +83,8 @@ namespace Silverdash360.Pages
             {
                 deleting = null;
                 Choice selected = items.SelectedItem as Choice;
-                chrome.Legend.Text = selected != null && selected.Saved != null ? Strings.Get("Theme.Legend.Delete") : Strings.Get("Theme.Legend");
-                chrome.Status.Text = selected != null && selected.Package != null
+                Legend.Text = selected != null && selected.Saved != null ? Strings.Get("Theme.Legend.Delete") : Strings.Get("Theme.Legend");
+                StatusText.Text = selected != null && selected.Package != null
                     ? selected.Package.TitleId.ToString("X8") + "  ·  " + selected.Package.FileName : "";
             };
         }

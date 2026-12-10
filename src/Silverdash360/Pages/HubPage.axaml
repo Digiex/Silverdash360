@@ -1,0 +1,56 @@
+<!-- The hub's parts around its sections: the logo, the profile and clock at the top right, and the status line, the
+     library's progress and the legend along the bottom. HubPage.cs makes the kit's Hub with the dashboard's sections and
+     puts these in its slots (Logo, TopRight and Footer). What it does is in HubPage.cs. -->
+<adk:AppPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="using:Adk360.Controls"
+             xmlns:t="using:Silverdash360.Controls"
+             x:Class="Silverdash360.Pages.HubPage">
+  <Panel x:Name="parts">
+    <!-- The logo, which turns into Digiex's now and then; Digiex's on a canvas, so its width doesn't move the sections'
+         names. -->
+    <Grid x:Name="logo" VerticalAlignment="Center">
+      <StackPanel x:Name="silverdashLogo" Orientation="Horizontal" VerticalAlignment="Center">
+        <adk:TextLabel Text="silverdash" FontSize="30" FontWeight="Bold" Foreground="#C8CCD2" />
+        <adk:TextLabel Text="360" FontSize="30" FontWeight="Bold" Foreground="{x:Static t:Theme.Accent}" />
+      </StackPanel>
+      <Canvas Width="0" Height="44" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <StackPanel x:Name="digiexLogo" Orientation="Horizontal" Height="44" Opacity="0">
+          <Image x:Name="digiexImage" Height="44" Stretch="Uniform" />
+          <adk:TextLabel Text="digiex.net" FontSize="20" Foreground="{x:Static t:Theme.Accent}" TextTrimming="CharacterEllipsis"
+                         VerticalAlignment="Center" Margin="10,0,0,0" />
+        </StackPanel>
+      </Canvas>
+    </Grid>
+    <!-- The profile and the clock. -->
+    <StackPanel x:Name="topRight" Orientation="Horizontal">
+      <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+        <adk:TextLabel x:Name="gamertagText" Text="" FontSize="20" Foreground="{x:Static t:Theme.Text}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" />
+        <adk:TextLabel x:Name="gamerscoreText" Text="" FontSize="16" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" />
+      </StackPanel>
+      <Grid Width="48" Height="48" Background="{x:Static t:Theme.Panel}">
+        <adk:TextLabel x:Name="gamerInitials" Text="" FontSize="20" Foreground="{x:Static t:Theme.Text}" TextTrimming="CharacterEllipsis"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <Image x:Name="gamerPicture" Stretch="UniformToFill" />
+      </Grid>
+      <adk:TextLabel x:Name="clockText" Text="" FontSize="24" Foreground="{x:Static t:Theme.Text}" TextTrimming="CharacterEllipsis"
+                     VerticalAlignment="Center" Margin="22,0,0,0" />
+    </StackPanel>
+    <!-- The status line, the library's progress while it's read, and the section's legend. Silverlight kept 420 px on the
+         right for the legend; the legend here is wider, so the status and the progress get a column of their own, left
+         of it, and trim to fit. -->
+    <Grid x:Name="footer" ColumnDefinitions="*,Auto">
+      <Panel Margin="0,0,32,0">
+        <adk:TextLabel x:Name="status" Text="" FontSize="18" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        <Grid x:Name="progressPanel" ColumnDefinitions="Auto,*" VerticalAlignment="Center" IsVisible="False">
+          <Grid x:Name="progressTrack" Width="240" Height="6" VerticalAlignment="Center" ClipToBounds="True" Background="{x:Static t:Theme.Panel}">
+            <Rectangle x:Name="progressFill" HorizontalAlignment="Left" Width="0" Fill="{x:Static t:Theme.Accent}" />
+          </Grid>
+          <adk:TextLabel x:Name="progressText" Grid.Column="1" Text="" FontSize="18" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis"
+                         Margin="14,0,0,0" VerticalAlignment="Center" />
+        </Grid>
+      </Panel>
+      <adk:ButtonLegend x:Name="legend" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" />
+    </Grid>
+  </Panel>
+</adk:AppPage>

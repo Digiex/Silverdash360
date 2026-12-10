@@ -1,6 +1,6 @@
 // The language page on Avalonia, from LanguagePage.xaml.cs: picks Silverdash360's language, the console's, as its own
 // apps pick it, or one of the translations beside default.xex. Silverdash360 starts again in the language picked. Its
-// layout, from LanguagePage.xaml, is in LanguagePage.Layout.cs.
+// layout, from LanguagePage.xaml, is LanguagePage.axaml.
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -32,7 +32,7 @@ namespace Silverdash360.Pages
         public LanguagePage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
             items.TileTemplate = new RowTemplate(o => Row((Choice)o)) { IconSize = 0 };
             items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Pick((Choice)e.Item); };
         }
@@ -92,7 +92,7 @@ namespace Silverdash360.Pages
             // Starts again in the language, as the display settings do.
             restarting = true;
             string text = Strings.Get("Language.Restarting");
-            chrome.Status.Text = text;
+            StatusText.Text = text;
             context.ShowStatus(text);
             Log.Write("Language picked: {0}; starting again", choice.Code ?? "the console's");
             new Thread(delegate()
@@ -103,7 +103,7 @@ namespace Silverdash360.Pages
                 Core.Background.OnUi(delegate
                 {
                     restarting = false;
-                    chrome.Status.Text = Strings.Get("Language.StartAgainYourself");
+                    StatusText.Text = Strings.Get("Language.StartAgainYourself");
                 });
             }) { IsBackground = true, Name = "Restart" }.Start();
         }

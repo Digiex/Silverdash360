@@ -24,13 +24,10 @@ namespace Silverdash360.Modules
 
         protected override Control CreateView()
         {
-            list = new TileGrid
+            // The list's layout is MenuList.axaml.
+            list = new MenuList
             {
-                Direction = ScrollDirection.Vertical,
-                Lines = 2,
-                TileWidth = 566,
                 TileHeight = 64,
-                Spacing = 10,
                 TileTemplate = new RowTemplate(o =>
                 {
                     MenuEntry e = (MenuEntry)o;

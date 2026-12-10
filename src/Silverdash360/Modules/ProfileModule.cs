@@ -38,44 +38,16 @@ namespace Silverdash360.Modules
 
         protected override Control CreateView()
         {
-            Grid view = new Grid { ColumnDefinitions = new ColumnDefinitions("380,*") };
-
-            StackPanel card = new StackPanel { Margin = new Thickness(0, 0, 32, 0) };
-            Grid frame = new Grid { Width = 128, Height = 128, HorizontalAlignment = HorizontalAlignment.Left, Background = Theme.Panel };
-            initials = Theme.TextBlock("", 52, Theme.Text);
-            initials.HorizontalAlignment = HorizontalAlignment.Center;
-            initials.VerticalAlignment = VerticalAlignment.Center;
-            frame.Children.Add(initials);
-            picture = new Image { Stretch = Stretch.UniformToFill };
-            frame.Children.Add(picture);
-            card.Children.Add(frame);
-            gamertag = Theme.TextBlock("", 38, Theme.Text);
-            gamertag.Margin = new Thickness(0, 16, 0, 0);
-            card.Children.Add(gamertag);
-            gamerscore = Theme.TextBlock("", 26, Theme.Accent);
-            card.Children.Add(gamerscore);
-            details = Theme.TextBlock("", 18, Theme.SubText);
-            details.TextWrapping = TextWrapping.Wrap;
-            details.Margin = new Thickness(0, 12, 0, 0);
-            card.Children.Add(details);
-            motto = Theme.TextBlock("", 18, Theme.Text);
-            motto.TextWrapping = TextWrapping.Wrap;
-            motto.FontStyle = FontStyle.Italic;
-            motto.Margin = new Thickness(0, 12, 0, 0);
-            card.Children.Add(motto);
-            view.Children.Add(card);
-
-            played = new TileGrid
-            {
-                Direction = ScrollDirection.Vertical,
-                Lines = 1,
-                TileWidth = 760,
-                TileHeight = 76,
-                Spacing = 10,
-                TileTemplate = new RowTemplate(o => Row((TitleEntry)o)),
-            };
-            Avalonia.Controls.Grid.SetColumn(played, 1);
-            view.Children.Add(played);
+            // The layout is ProfileView.axaml.
+            ProfileView view = new ProfileView();
+            picture = view.picture;
+            initials = view.initials;
+            gamertag = view.gamertag;
+            gamerscore = view.gamerscore;
+            details = view.details;
+            motto = view.motto;
+            played = view.played;
+            played.TileTemplate = new RowTemplate(o => Row((TitleEntry)o));
 
             ForwardEdges(played, Edge.Left, Edge.Right);
             Grid = played;

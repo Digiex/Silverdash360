@@ -1,5 +1,5 @@
-// The wallpaper picker on Avalonia, from WallpaperPickerPage.xaml.cs (its layout, from WallpaperPickerPage.xaml, is in
-// WallpaperPickerPage.Layout.cs): picks a wallpaper for
+// The wallpaper picker on Avalonia, from WallpaperPickerPage.xaml.cs (its layout, from WallpaperPickerPage.xaml, is
+// WallpaperPickerPage.axaml): picks a wallpaper for
 // the slot the theme editor asked for (ThemeDraft.Slot): none, a picture on the console's drives (the files page
 // picking), or one of a theme's, the dashboard's built-in themes and the installed ones. With ?theme= it lists that
 // theme's wallpapers, each shown behind the list once the user stops.
@@ -42,7 +42,7 @@ namespace Silverdash360.Pages
         public WallpaperPickerPage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
             items.TileTemplate = new RowTemplate(o => new RowData { Title = ((Choice)o).Title, Subtitle = ((Choice)o).Subtitle })
             {
                 IconSize = 0,

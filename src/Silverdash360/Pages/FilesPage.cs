@@ -1,4 +1,4 @@
-// The files page on Avalonia, from FilesPage.xaml.cs. Its layout, from FilesPage.xaml, is in FilesPage.Layout.cs.
+// The files page on Avalonia, from FilesPage.xaml.cs. Its layout, from FilesPage.xaml, is FilesPage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -97,7 +97,7 @@ namespace Silverdash360.Pages
         public FilesPage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
             Items.TileTemplate = new RowTemplate(o => o is Choice ? ChoiceRow((Choice)o) : Row((Item)o)) { IconSize = 52 };
             Items.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {

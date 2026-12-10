@@ -1,4 +1,4 @@
-// The media page on Avalonia, from MediaPage.xaml.cs. Its layout, from MediaPage.xaml, is in MediaPage.Layout.cs.
+// The media page on Avalonia, from MediaPage.xaml.cs. Its layout, from MediaPage.xaml, is MediaPage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -61,12 +61,7 @@ namespace Silverdash360.Pages
         public MediaPage(DashboardContext context)
         {
             Context = context;
-            InitializeLayout();
-            Items.Direction = ScrollDirection.Vertical;
-            Items.Lines = 1;
-            Items.TileWidth = 0;
-            Items.TileHeight = 72;
-            Items.Spacing = 8;
+            InitializeComponent();
             Items.TileTemplate = new RowTemplate(o => Row((MediaEntry)o)) { IconSize = 52 };
             Items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Open((MediaEntry)e.Item); };
             Items.SelectionChanged += delegate

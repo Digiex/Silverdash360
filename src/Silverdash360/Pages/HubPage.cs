@@ -5,7 +5,7 @@
 // theme changes, and sections built ahead while the user is quiet. The welcome, update and display-trial checks are
 // every shell's (ShellFlows).
 //
-// The hub's layout, from HubPage.xaml, is in HubPage.Layout.cs.
+// The hub's layout, from HubPage.xaml, is HubPage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,6 +65,28 @@ namespace Silverdash360.Pages
         /// <summary>The kit's hub, for the debug server's ui commands.</summary>
         public Hub Hub { get; private set; }
 
+        private readonly TranslateTransform progressSlide = new TranslateTransform();
+
+        // Makes the kit's Hub with the sections, and puts the parts HubPage.axaml lays out in its slots.
+        private void PlaceParts(List<HubSection> sections)
+        {
+            // The wallpapers are the page's to show: decoded in idle time, and changed with the theme.
+            Hub = new Hub(sections, null)
+            {
+                PageBackground = DashTheme.PageBackground,
+                HeaderBrush = DashTheme.SubText,
+                SelectedHeaderBrush = DashTheme.Text,
+            };
+            digiexImage.Source = PageChrome.Asset("Digiex.png");
+            progressFill.RenderTransform = progressSlide;
+            parts.Children.Clear();
+            Hub.Logo = logo;
+            Hub.TopRight.Children.Add(topRight);
+            Hub.Footer.Children.Clear();
+            Hub.Footer.Children.Add(footer);
+            Content = Hub;
+        }
+
         /// <summary>How much of the Silverdash360 logo shows, 0 to 1: less while Digiex's is in.</summary>
         public double LogoShown { get { return silverdashLogo.Opacity; } }
 
@@ -91,7 +113,8 @@ namespace Silverdash360.Pages
                 Grid = module.Grid,
                 MoreGrids = module.MoreGrids,
             }).ToList();
-            InitializeLayout(sections);
+            InitializeComponent();
+            PlaceParts(sections);
             Hub.SectionShown += OnSectionShown;
             Hub.Headers.SizeChanged += delegate { FitHeaders(); };
             Hub.TopRight.SizeChanged += delegate { FitHeaders(); };

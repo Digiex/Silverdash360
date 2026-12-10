@@ -1,6 +1,6 @@
 // The welcome page on Avalonia, from WelcomePage.xaml.cs: welcomes a new install with the basic settings, and comes
 // back after an update that adds some, those marked new. Continue or B goes on to the hub; either way it isn't shown
-// again until settings are added. Its layout, from WelcomePage.xaml, is in WelcomePage.Layout.cs.
+// again until settings are added. Its layout, from WelcomePage.xaml, is WelcomePage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,7 +30,8 @@ namespace Silverdash360.Pages
         public WelcomePage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
+            digiexImage.Source = PageChrome.Asset("Digiex.png");
             rows.TileTemplate = new RowTemplate(Describe) { IconSize = 0 };
             rows.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {

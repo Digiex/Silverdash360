@@ -37,55 +37,22 @@ namespace Silverdash360.Modules
 
         protected override Control CreateView()
         {
-            Grid view = new Grid { RowDefinitions = new RowDefinitions("Auto,300,Auto,140") };
+            // The layout is HomeView.axaml.
+            HomeView view = new HomeView();
+            summary = view.summary;
+            recent = view.recent;
+            apps = view.apps;
 
-            Grid recentHeader = new Grid { Margin = new Thickness(0, 0, 0, 10) };
-            recentHeader.Children.Add(Theme.TextBlock(Strings.Get("Home.JumpBackIn"), 22, Theme.SubText));
-            summary = Theme.TextBlock("", 18, Theme.SubText);
-            summary.HorizontalAlignment = HorizontalAlignment.Right;
-            recentHeader.Children.Add(summary);
-            view.Children.Add(recentHeader);
-
-            // Covers the box front's shape (219 by 300) and a little smaller,
-            // so the selected one, grown about 6%, shows it at its own size.
-            // The spacing keeps five across.
+            // The selected cover grows to the art's own size (HomeView.axaml).
             CoverTileTemplate covers = new CoverTileTemplate(Context.Images, () => Context.UserIndex);
             covers.GrowToArtSize(207, 283);
-            recent = new TileGrid
+            recent.TileTemplate = covers;
+            apps.TileTemplate = new RowTemplate(o => new RowData
             {
-                Lines = 1,
-                TileWidth = 207,
-                Margin = Theme.GrowRoom,
-                TileHeight = 283,
-                Spacing = 28,
-                PadOutside = 24,
-                TileTemplate = covers,
-            };
-            Avalonia.Controls.Grid.SetRow(recent, 1);
-            view.Children.Add(recent);
-
-            TextBlock appsHeader = Theme.TextBlock(Strings.Get("Home.Apps"), 22, Theme.SubText);
-            appsHeader.Margin = new Thickness(0, 14, 0, 10);
-            Avalonia.Controls.Grid.SetRow(appsHeader, 2);
-            view.Children.Add(appsHeader);
-
-            apps = new TileGrid
-            {
-                Lines = 1,
-                TileWidth = 104,
-                Margin = Theme.GrowRoom,
-                TileHeight = 104,
-                Spacing = 14,
-                PadOutside = 12,
-                TileTemplate = new RowTemplate(o => new RowData
-                {
-                    Title = ((TitleEntry)o).Name,
-                    ArtSeed = ((TitleEntry)o).TitleId,
-                    Art = done => Context.Images.TitleArt((TitleEntry)o, Context.UserIndex, image => done(image)),
-                }) { IconSize = 88 },
-            };
-            Avalonia.Controls.Grid.SetRow(apps, 3);
-            view.Children.Add(apps);
+                Title = ((TitleEntry)o).Name,
+                ArtSeed = ((TitleEntry)o).TitleId,
+                Art = done => Context.Images.TitleArt((TitleEntry)o, Context.UserIndex, image => done(image)),
+            }) { IconSize = 88 };
 
             foreach (TileGrid grid in new[] { recent, apps })
             {

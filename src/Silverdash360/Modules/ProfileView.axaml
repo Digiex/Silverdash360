@@ -1,0 +1,23 @@
+<!-- The Me section: the signed-in profile's gamer card on the left, the titles it played on the right. ProfileModule.cs
+     fills them and says what they do. -->
+<Grid xmlns="https://github.com/avaloniaui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:adk="using:Adk360.Controls"
+      xmlns:t="using:Silverdash360.Controls"
+      x:Class="Silverdash360.Modules.ProfileView"
+      ColumnDefinitions="380,*">
+  <StackPanel Margin="0,0,32,0">
+    <Grid Width="128" Height="128" HorizontalAlignment="Left" Background="{x:Static t:Theme.Panel}">
+      <adk:TextLabel x:Name="initials" Text="" FontSize="52" Foreground="{x:Static t:Theme.Text}" TextTrimming="CharacterEllipsis"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+      <Image x:Name="picture" Stretch="UniformToFill" />
+    </Grid>
+    <adk:TextLabel x:Name="gamertag" Text="" FontSize="38" Foreground="{x:Static t:Theme.Text}" TextTrimming="CharacterEllipsis" Margin="0,16,0,0" />
+    <adk:TextLabel x:Name="gamerscore" Text="" FontSize="26" Foreground="{x:Static t:Theme.Accent}" TextTrimming="CharacterEllipsis" />
+    <adk:TextLabel x:Name="details" Text="" FontSize="18" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis"
+                   TextWrapping="Wrap" Margin="0,12,0,0" />
+    <adk:TextLabel x:Name="motto" Text="" FontSize="18" Foreground="{x:Static t:Theme.Text}" TextTrimming="CharacterEllipsis"
+                   TextWrapping="Wrap" FontStyle="Italic" Margin="0,12,0,0" />
+  </StackPanel>
+  <adk:TileGrid x:Name="played" Grid.Column="1" Direction="Vertical" Lines="1" TileWidth="760" TileHeight="76" Spacing="10" />
+</Grid>

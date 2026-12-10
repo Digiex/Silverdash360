@@ -1,0 +1,22 @@
+<!-- The language page: the heading and the language in use above the list of languages. What it does is in
+     LanguagePage.cs. -->
+<adk:AppPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="using:Adk360.Controls"
+             xmlns:p="using:Silverdash360.Pages"
+             xmlns:t="using:Silverdash360.Controls"
+             x:Class="Silverdash360.Pages.LanguagePage">
+  <Panel Background="{x:Static t:Theme.PageBackground}">
+    <Grid Margin="64,40,64,28" RowDefinitions="Auto,*,Auto">
+      <Grid Grid.Row="2" Height="34">
+        <adk:TextLabel x:Name="StatusText" FontSize="18" Foreground="{x:Static t:Theme.SubText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <adk:ButtonLegend x:Name="Legend" Text="{p:Str Language.Legend}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+      </Grid>
+      <StackPanel Margin="0,0,0,18">
+        <adk:TextLabel Text="{p:Str Language.Header}" FontSize="26" Foreground="{x:Static t:Theme.SubText}" />
+        <adk:TextLabel x:Name="currentText" FontSize="36" Foreground="White" Margin="0,4,0,0" />
+      </StackPanel>
+      <adk:TileGrid x:Name="items" Grid.Row="1" Direction="Vertical" Lines="1" TileWidth="0" TileHeight="72" Spacing="8" />
+    </Grid>
+  </Panel>
+</adk:AppPage>

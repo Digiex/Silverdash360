@@ -1,0 +1,35 @@
+<!-- The title page: the art and actions on the left, the name, details and tabs on the right, over the title's
+     backdrop. What it does is in TitlePage.cs. -->
+<adk:AppPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="using:Adk360.Controls"
+             xmlns:p="using:Silverdash360.Pages"
+             xmlns:t="using:Silverdash360.Controls"
+             x:Class="Silverdash360.Pages.TitlePage">
+  <Panel Background="{x:Static t:Theme.PageBackground}">
+    <Image x:Name="backdrop" Stretch="UniformToFill" Opacity="0.12" />
+    <Grid Margin="64,40,64,28" ColumnDefinitions="300,*" RowDefinitions="*,Auto">
+      <StackPanel>
+        <Grid x:Name="artFrame" Width="300" Height="300">
+          <adk:TextLabel x:Name="artInitials" FontSize="96" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Image x:Name="art" Stretch="Uniform" />
+        </Grid>
+        <adk:TileGrid x:Name="actions" Height="300" Margin="0,18,0,0" />
+      </StackPanel>
+      <Grid Grid.Column="1" Margin="40,0,0,0" RowDefinitions="Auto,Auto,*">
+        <StackPanel>
+          <adk:TextLabel x:Name="nameText" FontSize="40" Foreground="White" TextTrimming="CharacterEllipsis" />
+          <adk:TextLabel x:Name="infoText" FontSize="18" Foreground="{x:Static t:Theme.SubText}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+          <adk:TextLabel x:Name="statsText" FontSize="18" Foreground="{x:Static t:Theme.Accent}" Margin="0,8,0,0" />
+          <t:ScrollingText x:Name="descriptionText" Margin="0,12,0,0" />
+        </StackPanel>
+        <StackPanel x:Name="tabsPanel" Grid.Row="1" Orientation="Horizontal" Margin="0,18,0,10" />
+        <adk:TileGrid x:Name="details" Grid.Row="2" />
+      </Grid>
+      <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="34">
+        <adk:TextLabel x:Name="statusText" FontSize="18" Foreground="{x:Static t:Theme.SubText}" VerticalAlignment="Center" />
+        <adk:ButtonLegend Text="{p:Str Title.Legend}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+      </Grid>
+    </Grid>
+  </Panel>
+</adk:AppPage>

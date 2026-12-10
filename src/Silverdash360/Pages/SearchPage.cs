@@ -1,5 +1,5 @@
 // The search page on Avalonia, from SearchPage.xaml.cs: finds games and apps as the user types. The query is kept, so
-// coming back from a title shows the same results. Its layout, from SearchPage.xaml, is in SearchPage.Layout.cs.
+// coming back from a title shows the same results. Its layout, from SearchPage.xaml, is SearchPage.axaml.
 using System.Collections.Generic;
 using System.Linq;
 using Adk360.Controls;
@@ -34,7 +34,7 @@ namespace Silverdash360.Pages
         public SearchPage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
 
             results.TileTemplate = new RowTemplate(o => Row((TitleEntry)o));
             results.ItemInvoked += delegate(object sender, ItemEventArgs e) { context.OpenTitle((TitleEntry)e.Item); };
@@ -74,7 +74,7 @@ namespace Silverdash360.Pages
             List<TitleEntry> found = context.Library.Search(lastQuery);
             results.EmptyText = lastQuery.Trim().Length == 0 ? "" : Strings.Format("Search.NothingMatches", lastQuery.Trim());
             results.Items = found.Cast<object>().ToList();
-            chrome.Status.Text = lastQuery.Trim().Length == 0 ? "" : Strings.Count("Search.Results", found.Count);
+            StatusText.Text = lastQuery.Trim().Length == 0 ? "" : Strings.Count("Search.Results", found.Count);
         }
 
         private RowData Row(TitleEntry title)

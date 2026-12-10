@@ -1,0 +1,98 @@
+<!-- The player page: the video over black and, over it, controls laid out as a streaming service's are. At the top, on
+     a scrim, the entry's kind and place in the queue, its title and artist; at the bottom, on another, a bar as wide as
+     the screen with the time played and the time left under it, and a row of round buttons (previous, back 10 s, play
+     or pause, on 10 s, next); in the middle, the icon of what a press just did, and the error. What it does is in
+     PlayerPage.cs. -->
+<adk:AppPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="using:Adk360.Controls"
+             xmlns:p="using:Silverdash360.Pages"
+             xmlns:t="using:Silverdash360.Controls"
+             x:Class="Silverdash360.Pages.PlayerPage">
+  <Panel Background="Black">
+    <!-- The video, at its shape, as large as the screen allows (black for music). -->
+    <adk:VideoView x:Name="video" />
+    <!-- Holds focus, so the controller's buttons reach the page. -->
+    <Border x:Name="holder" Focusable="True" Background="Transparent" />
+    <!-- Everything below, which fades as one. -->
+    <Panel x:Name="overlay">
+      <Panel.Transitions>
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.4" />
+        </Transitions>
+      </Panel.Transitions>
+      <!-- Darken the top and the bottom of a video under the controls, so they read over a bright frame. -->
+      <Border x:Name="topScrim" Height="260" VerticalAlignment="Top" IsHitTestVisible="False">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#C8000000" Offset="0" />
+            <GradientStop Color="#60000000" Offset="0.55" />
+            <GradientStop Color="#00000000" Offset="1" />
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+      <Border x:Name="bottomScrim" Height="300" VerticalAlignment="Bottom" IsHitTestVisible="False">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,100%" EndPoint="0%,0%">
+            <GradientStop Color="#C8000000" Offset="0" />
+            <GradientStop Color="#60000000" Offset="0.55" />
+            <GradientStop Color="#00000000" Offset="1" />
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+      <!-- The top: kind and place in the queue, title, artist. -->
+      <StackPanel x:Name="info" Margin="80,44,80,0" VerticalAlignment="Top">
+        <StackPanel Orientation="Horizontal" Spacing="14">
+          <adk:TextLabel x:Name="kindText" FontSize="20" Foreground="{x:Static t:Theme.SubText}" />
+          <adk:TextLabel x:Name="queueText" FontSize="20" Foreground="{x:Static t:Theme.SubText}" />
+        </StackPanel>
+        <adk:TextLabel x:Name="titleText" FontSize="40" Foreground="White" TextWrapping="Wrap" Margin="0,4,0,0" />
+        <adk:TextLabel x:Name="artistText" FontSize="24" Foreground="{x:Static t:Theme.SubText}" Margin="0,4,0,0" />
+      </StackPanel>
+      <!-- The bottom: the bar, the times and the buttons. -->
+      <StackPanel x:Name="controls" Margin="80,0,80,40" VerticalAlignment="Bottom">
+        <Canvas x:Name="bar" Height="36" ClipToBounds="False">
+          <Border x:Name="barTrack" Background="#50FFFFFF" CornerRadius="4" />
+          <Border x:Name="barFill" CornerRadius="4" Background="{x:Static t:Theme.Accent}" />
+          <Ellipse x:Name="barKnob" Width="20" Height="20" Fill="White" />
+          <!-- Over the knob while the bar is moved: the time it will play from. -->
+          <Border x:Name="scrubBubble" Background="#E0101010" CornerRadius="6" Padding="12,4" IsVisible="False">
+            <adk:TextLabel x:Name="scrubText" FontSize="22" Foreground="White" />
+          </Border>
+        </Canvas>
+        <Grid ColumnDefinitions="*,*" Margin="0,2,0,0">
+          <adk:TextLabel x:Name="elapsedText" FontSize="20" Foreground="White" />
+          <adk:TextLabel x:Name="remainingText" Grid.Column="1" FontSize="20" Foreground="{x:Static t:Theme.SubText}" HorizontalAlignment="Right" />
+        </Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="28" Margin="0,14,0,0">
+          <p:RoundButton x:Name="previousButton" Icon="{x:Static p:PlayerPage.PreviousIcon}" Diameter="56" />
+          <p:RoundButton x:Name="backButton" Icon="{x:Static p:PlayerPage.BackIcon}" Diameter="56" Label="10" />
+          <p:RoundButton x:Name="playButton" Icon="{x:Static p:PlayerPage.PauseIcon}" Diameter="72" />
+          <p:RoundButton x:Name="forwardButton" Icon="{x:Static p:PlayerPage.ForwardIcon}" Diameter="56" Label="10" />
+          <p:RoundButton x:Name="nextButton" Icon="{x:Static p:PlayerPage.NextIcon}" Diameter="56" />
+        </StackPanel>
+      </StackPanel>
+      <!-- Why an entry didn't play. -->
+      <adk:TextLabel x:Name="errorText" FontSize="24" Foreground="#FF8A80" TextWrapping="Wrap" TextAlignment="Center"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" Margin="160,0" />
+    </Panel>
+    <!-- In the middle: what a press just did. -->
+    <Border x:Name="flash" Width="112" Height="112" CornerRadius="56" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Background="#90000000" Opacity="0">
+      <Border.Transitions>
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.22" />
+        </Transitions>
+      </Border.Transitions>
+      <StackPanel VerticalAlignment="Center">
+        <Path x:Name="flashIcon" Width="48" Height="48" Fill="White" Stretch="Uniform" />
+        <adk:TextLabel x:Name="flashText" FontSize="20" Foreground="White" HorizontalAlignment="Center" />
+      </StackPanel>
+    </Border>
+    <!-- The statistics, at the top right, shown and hidden with the right stick's click. -->
+    <Border x:Name="stats" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,36,48,0" Padding="16,12" MaxWidth="640"
+            Background="#C0000000" CornerRadius="6" IsVisible="False">
+      <adk:TextLabel x:Name="statsText" FontSize="16" Foreground="White" TextWrapping="Wrap" LineHeight="22" />
+    </Border>
+  </Panel>
+</adk:AppPage>

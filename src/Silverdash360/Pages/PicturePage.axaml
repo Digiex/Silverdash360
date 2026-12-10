@@ -1,0 +1,18 @@
+<!-- The picture page: the picture over black, with its name and status along the bottom. What it does is in
+     PicturePage.cs. -->
+<adk:AppPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="using:Adk360.Controls"
+             xmlns:t="using:Silverdash360.Controls"
+             x:Class="Silverdash360.Pages.PicturePage">
+  <Panel Background="Black">
+    <!-- Holds focus, so the controller's buttons reach the page. -->
+    <Border x:Name="holder" Focusable="True" Background="Transparent">
+      <Image x:Name="picture" Stretch="Uniform" />
+    </Border>
+    <StackPanel Margin="64,36" VerticalAlignment="Bottom">
+      <adk:TextLabel x:Name="nameText" FontSize="24" Foreground="White" />
+      <adk:TextLabel x:Name="statusText" FontSize="18" Foreground="{x:Static t:Theme.SubText}" Margin="0,4,0,0" />
+    </StackPanel>
+  </Panel>
+</adk:AppPage>

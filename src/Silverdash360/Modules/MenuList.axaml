@@ -1,0 +1,7 @@
+<!-- The media and settings sections: a list in two columns of rows. MediaModule.cs and SettingsModule.cs fill it, with
+     their rows' height. -->
+<adk:TileGrid xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:adk="using:Adk360.Controls"
+              x:Class="Silverdash360.Modules.MenuList"
+              Direction="Vertical" Lines="2" TileWidth="566" Spacing="10" />

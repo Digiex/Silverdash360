@@ -1,0 +1,27 @@
+<!-- The welcome page: the title, who brought it, and the introduction above the list of basic settings.
+     What it does is in WelcomePage.cs. -->
+<adk:AppPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adk="using:Adk360.Controls"
+             xmlns:p="using:Silverdash360.Pages"
+             xmlns:t="using:Silverdash360.Controls"
+             x:Class="Silverdash360.Pages.WelcomePage">
+  <Panel Background="{x:Static t:Theme.PageBackground}">
+    <Grid Margin="64,40,64,28" RowDefinitions="Auto,*,Auto">
+      <Grid Grid.Row="2" Height="34">
+        <adk:TextLabel x:Name="StatusText" FontSize="18" Foreground="{x:Static t:Theme.SubText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <adk:ButtonLegend x:Name="Legend" Text="{p:Str Welcome.Legend}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+      </Grid>
+      <StackPanel Margin="0,0,0,24">
+        <adk:TextLabel Text="{p:Str Welcome.Title}" FontSize="40" Foreground="White" />
+        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+          <adk:TextLabel Text="{p:Str Welcome.BroughtBy}" FontSize="22" Foreground="{x:Static t:Theme.SubText}" VerticalAlignment="Center" />
+          <Image x:Name="digiexImage" Height="44" Margin="16,0,12,0" VerticalAlignment="Center" />
+          <adk:TextLabel Text="Digiex.net" FontSize="22" Foreground="{x:Static t:Theme.Accent}" VerticalAlignment="Center" />
+        </StackPanel>
+        <adk:TextLabel x:Name="introText" FontSize="20" Foreground="{x:Static t:Theme.SubText}" TextWrapping="Wrap" Margin="0,24,0,0" />
+      </StackPanel>
+      <adk:TileGrid x:Name="rows" Grid.Row="1" Direction="Vertical" Lines="1" TileWidth="0" TileHeight="72" Spacing="8" />
+    </Grid>
+  </Panel>
+</adk:AppPage>

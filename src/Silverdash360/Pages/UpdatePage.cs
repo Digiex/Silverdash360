@@ -1,6 +1,6 @@
 // The update page on Avalonia, from UpdatePage.xaml.cs: offers the update a check found: update now, later (B too), or
 // skip this version, which isn't offered again. Updating downloads and installs it here and starts the new version; B
-// waits meanwhile. Its layout, from UpdatePage.xaml, is in UpdatePage.Layout.cs.
+// waits meanwhile. Its layout, from UpdatePage.xaml, is UpdatePage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -36,7 +36,7 @@ namespace Silverdash360.Pages
         public UpdatePage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
             actions.TileTemplate = new RowTemplate(o => new RowData { Title = ((Choice)o).Title, Subtitle = ((Choice)o).Detail })
             {
                 IconSize = 0,
@@ -98,14 +98,14 @@ namespace Silverdash360.Pages
         private void Update()
         {
             installing = true;
-            chrome.Legend.Text = "";
+            Legend.Text = "";
             Updates.Install(release,
-                            text => chrome.Status.Text = text,
+                            text => StatusText.Text = text,
                             problem =>
                             {
                                 installing = false;
-                                chrome.Legend.Text = Strings.Get("Update.Legend");
-                                chrome.Status.Text = problem;
+                                Legend.Text = Strings.Get("Update.Legend");
+                                StatusText.Text = problem;
                             });
         }
 

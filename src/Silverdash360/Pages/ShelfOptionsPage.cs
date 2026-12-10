@@ -1,6 +1,6 @@
 // A shelf's options on Avalonia, from ShelfOptionsPage.xaml.cs: which kinds of title it shows, from which storage,
 // sorted how, as covers or a list. A steps a setting on, X back; the shelf follows at once and keeps them. Opened with
-// ?shelf=, the shelf's section id. Its layout, from ShelfOptionsPage.xaml, is in ShelfOptionsPage.Layout.cs.
+// ?shelf=, the shelf's section id. Its layout, from ShelfOptionsPage.xaml, is ShelfOptionsPage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,7 +34,7 @@ namespace Silverdash360.Pages
         public ShelfOptionsPage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
             items.TileTemplate = new RowTemplate(o => Row((Setting)o)) { IconSize = 0 };
             items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Step((Setting)e.Item, 1); };
             items.ItemButton += delegate(object sender, ItemEventArgs e)

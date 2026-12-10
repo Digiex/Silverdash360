@@ -1,5 +1,5 @@
 // The system settings page on Avalonia, from SystemSettingsPage.xaml.cs. Its layout, from SystemSettingsPage.xaml, is
-// in SystemSettingsPage.Layout.cs.
+// SystemSettingsPage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,16 +54,11 @@ namespace Silverdash360.Pages
         public SystemSettingsPage(DashboardContext context)
         {
             Context = context;
-            InitializeLayout();
+            InitializeComponent();
             Rows.AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => { if (shown) OnResetButton(sender, e); },
                             Avalonia.Interactivity.RoutingStrategies.Bubble, true);
             Rows.AddHandler(GamePad.TriggerMovedEvent, (object sender, GamePadTriggerMovedEventArgs e) => { if (shown) OnResetTrigger(sender, e); },
                             Avalonia.Interactivity.RoutingStrategies.Bubble, true);
-            Rows.Direction = ScrollDirection.Vertical;
-            Rows.Lines = 1;
-            Rows.TileWidth = 0;
-            Rows.TileHeight = 72;
-            Rows.Spacing = 8;
             Rows.TileTemplate = new RowTemplate(Describe) { IconSize = 0 };
             Rows.ItemInvoked += delegate(object sender, ItemEventArgs e) { Invoke(e.Item); };
         }

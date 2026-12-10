@@ -1,6 +1,6 @@
 // A title's page on Avalonia, from TitlePage.xaml.cs: its art, description, what's stored for it and its achievements,
-// with actions on the left. Opened with ?key=, the title's key. Its layout, from TitlePage.xaml, is in
-// TitlePage.Layout.cs.
+// with actions on the left. Opened with ?key=, the title's key. Its layout, from TitlePage.xaml, is
+// TitlePage.axaml.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -56,7 +56,7 @@ namespace Silverdash360.Pages
         public TitlePage(DashboardContext context)
         {
             this.context = context;
-            Content = Layout();
+            InitializeComponent();
             // The right stick scrolls the description, whichever list has focus.
             AddHandler(GamePad.ThumbStickMovedEvent, (object sender, GamePadThumbStickMovedEventArgs e) =>
             {

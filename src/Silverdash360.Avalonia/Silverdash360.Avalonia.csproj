@@ -24,6 +24,8 @@
     <!-- Media playback: the kit's adkmedia.dll (FFmpeg) beside default.xex, which PlayerPage's MediaPlayer loads when
          something plays; the kit's tools\Build-MediaDll.ps1 builds it. -->
     <Adk360Media>true</Adk360Media>
+    <!-- Bindings in the views' XAML compiled to code, checked at build time (x:DataType). -->
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
     <!-- The app's sources, folder by folder. -->
@@ -33,11 +35,15 @@
     <Compile Include="$(Silverdash360Src)Services\**\*.cs" LinkBase="Shared\Services" />
     <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
     <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" LinkBase="Shared\Controls" />
-    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs" LinkBase="Shared\Modules" />
+    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs;$(Silverdash360Src)Modules\HomeView.cs;$(Silverdash360Src)Modules\ProfileView.cs;$(Silverdash360Src)Modules\MenuList.cs" LinkBase="Shared\Modules" />
     <Compile Include="$(Silverdash360Src)Shells\*.cs" LinkBase="Shared\Shells" />
     <Compile Include="$(Silverdash360Src)Lists\*.cs" LinkBase="Shared\Lists" />
     <Compile Include="$(Silverdash360Src)Debugging\*.cs" LinkBase="Shared\Debugging" />
     <Compile Include="$(Silverdash360Src)Pages\*.cs" LinkBase="Shared\Pages" />
+    <!-- The views' layouts: each X.axaml with its code-behind X.cs, compiled to IL when the app builds (Avalonia's
+         XAML compiler; nothing is parsed on the console). -->
+    <AvaloniaXaml Include="$(Silverdash360Src)Pages\*.axaml" Link="Shared\Pages\%(Filename)%(Extension)" />
+    <AvaloniaXaml Include="$(Silverdash360Src)Modules\*.axaml" Link="Shared\Modules\%(Filename)%(Extension)" />
     <!-- HTTPS is Compat\Https.cs, over HttpClient and the host's OpenSSL. The certificate authorities servers are checked
          against (Mozilla's, from https://curl.se/docs/caextract.html) go where OpenSSL looks, game:\ssl\cert.pem. -->
     <None Update="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" />

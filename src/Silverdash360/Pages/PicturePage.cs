@@ -1,7 +1,7 @@
 // The picture page on Avalonia, from PicturePage.xaml.cs: shows the pictures queued in MediaService. Left and right go
 // through them, A starts or stops a slideshow, B goes back. A picture is fetched by URL like the player's media (from
 // a media server, or the dashboard's own server for a file on a drive), then decoded off the UI thread to the screen's
-// width. Its layout, from PicturePage.xaml, is in PicturePage.Layout.cs.
+// width. Its layout, from PicturePage.xaml, is PicturePage.axaml.
 using System;
 using System.IO;
 using Adk360.Controls;
@@ -37,7 +37,7 @@ namespace Silverdash360.Pages
         public PicturePage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
             slideshow.Tick += delegate { Step(1); };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => OnButtonDown(e));
         }

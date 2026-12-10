@@ -1,5 +1,5 @@
-// The theme editor on Avalonia, from ThemeEditorPage.xaml.cs (its layout, from ThemeEditorPage.xaml, is in
-// ThemeEditorPage.Layout.cs): edits the theme shown: its
+// The theme editor on Avalonia, from ThemeEditorPage.xaml.cs (its layout, from ThemeEditorPage.xaml, is
+// ThemeEditorPage.axaml): edits the theme shown: its
 // colours, each from a grid of swatches with the dashboard taking it on as the selection moves, and four wallpapers,
 // from other themes or pictures on the console's drives (WallpaperPickerPage). Saving makes it the custom theme of the
 // profile signed in, or of nobody signed in, and can save it for nobody signed in too. B leaves without saving and puts
@@ -87,7 +87,7 @@ namespace Silverdash360.Pages
         public ThemeEditorPage(DashboardContext context)
         {
             this.context = context;
-            InitializeLayout();
+            InitializeComponent();
 
             rows.TileTemplate = new RowTemplate(o =>
             {
@@ -253,7 +253,7 @@ namespace Silverdash360.Pages
             swatchTitle.Text = setting.Name;
             helpText.IsVisible = false;
             swatches.IsVisible = true;
-            chrome.Legend.Text = Strings.Get("ThemeEditor.Legend.Picking");
+            Legend.Text = Strings.Get("ThemeEditor.Legend.Picking");
             // The swatch nearest the colour it has.
             IList<object> colours = swatches.Items;
             int nearest = 0;
@@ -281,7 +281,7 @@ namespace Silverdash360.Pages
             swatchTitle.Text = "";
             swatches.IsVisible = false;
             helpText.IsVisible = true;
-            chrome.Legend.Text = Strings.Get("ThemeEditor.Legend");
+            Legend.Text = Strings.Get("ThemeEditor.Legend");
             ShowRows();
             FocusHelper.Focus(rows);
         }
@@ -296,12 +296,12 @@ namespace Silverdash360.Pages
         private void Save(bool forNobodyToo)
         {
             saving = true;
-            chrome.Status.Text = Strings.Get("ThemeEditor.Saving");
+            StatusText.Text = Strings.Get("ThemeEditor.Saving");
             context.Themes.SaveCustomTheme(ThemeDraft.Palette.Copy(), ThemeDraft.SetWallpapers(), forNobodyToo, delegate
             {
                 saving = false;
                 saved = true;
-                chrome.Status.Text = "";
+                StatusText.Text = "";
                 Frame?.GoBack();
             });
         }
@@ -314,12 +314,12 @@ namespace Silverdash360.Pages
                               delegate(string name)
                               {
                                   saving = true;
-                                  chrome.Status.Text = Strings.Format("ThemeEditor.SavingName", name);
+                                  StatusText.Text = Strings.Format("ThemeEditor.SavingName", name);
                                   context.Themes.SaveThemeAs(name, ThemeDraft.Palette.Copy(), ThemeDraft.SetWallpapers(), delegate
                                   {
                                       saving = false;
                                       saved = true;
-                                      chrome.Status.Text = "";
+                                      StatusText.Text = "";
                                       Frame?.GoBack();
                                   });
                               });
