@@ -154,12 +154,14 @@ background load"):
      `ButtonLegend`, `BackSelection` and `OnScreenKeyboard` are gone: the ADK's ports replace them.
    - `Modules`: all of them (Home, the games and apps shelves, Media, Profile, Settings), with `DashboardContext`,
      `ShelfOptions` and `BasicSettings`. A module gives the hub its `Grid`.
-   - `Pages`: every page, built in code as the views already were, in two halves of a `partial class`, as the
-     `.xaml` and `.xaml.cs` files on `master` were: `X.Layout.cs` holds the elements `X.xaml` had (the named ones as
-     fields) and `InitializeLayout()`, which builds the tree, and `X.cs` the rest (state, handlers, navigation). The
-     constructor calls `InitializeLayout()` where `InitializeComponent()` was. `TitlePage`'s tree is its `Layout()`, in
-     `TitlePage.Layout.cs`. `PageChrome` is what the pages' XAML had in common. A layout file has no lambdas: the AOT
-     profile names a lambda by the method it's in (below, "Startup").
+   - `Pages`: every page, its layout in `X.axaml` and the rest (state, handlers, navigation) in `X.cs`, as the
+     `.xaml` and `.xaml.cs` files on `master` were; Avalonia compiles the XAML to IL at build time (XamlIl), and the
+     constructor calls `InitializeComponent()`. Until 2026-12-10 the layouts were code (`X.Layout.cs`, an
+     `InitializeLayout()` building the tree); below, "XAML layouts", has what changed and the measurements. The hub's
+     home, profile, media and settings views are XAML too (`Modules/HomeView`, `ProfileView`, `MenuList`). What stays
+     code is what a setting or the data shapes: the library's grid (its tile size and lines follow the view setting),
+     the tiles the grids make (`Tiles`) and the rows a page fills from a list. `PageChrome.Asset` reads a picture of
+     the package's `Assets`.
    - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections, and around it the profile and clock, the logo
      swap, the status line, the library's progress bar, the section's legend, the theme's wallpapers (decoded while the
      user is quiet), sections redrawn when the library or theme changes, sections built ahead out of sight
@@ -306,8 +308,62 @@ drew the hub in xenia. On the devkit, one run of each build (the one before the 
 the one after) took 2.7 s from the XEX loaded to the first frame, by the debug output's 0.1 s stamps; the devkit stopped
 answering before the other runs, so that is one sample each.
 
-Record the profile again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
+The layouts are XAML since 2026-12-10 ("XAML layouts", below), and the profile was recorded again then. Record it
+again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.
+
+## XAML layouts (2026-12-10)
+
+The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the
+Silverlight build had them; so did the hub's home, profile, media and settings views. The look is the same: the
+names, sizes, margins and brushes are those the code set (the theme's brushes through `{x:Static t:Theme...}`, the
+strings through `{p:Str Key}`, `Pages/StrExtension.cs`). The player's round buttons are a control of their own,
+`RoundButton`. `AvaloniaUseCompiledBindingsByDefault` is on, so a binding added to a page is compiled (it needs the
+page's `x:DataType`); the pages have none yet, and the code sets their text as before. The `.axaml` files sit beside
+the shared `.cs` files under `src/Silverdash360` and the Avalonia project links them (`AvaloniaXaml` items).
+
+`app.aotprofile` was recorded again (the ADK's docs/aot.md): on the devkit on the JIT build, then on the AOT build
+made from that, merged with each other and with the profile before (whose art downloads, title details and the like a
+session doesn't always reach): 13598 methods, 440 more than before, the pages' compiled XAML among them. The XEX
+grew from 29.8 to 30.1 MB. A run with the profiler on stops answering a while after it writes the profile (with
+the profiler off the same session exits normally), so take the profile once the run has ended, after a reboot.
+
+Measured on the devkit (no display, so frames don't wait on a TV), the builds before (efaf97f) and after
+sent and run in turn in one session: before, after, before, after, three launches each, each from a reboot
+(the startup marks; `host: main` is zero). Medians, with the range:
+
+| build | launch to hub drawn | main to first frame | first frame begun to presented | `Dashboard.Start` to hub made |
+|---|---|---|---|---|
+| JIT, code layouts | 18.52 s (18.19–18.62) | 16.84 s (16.66–17.03) | 4.42 s | 1.88 s |
+| JIT, XAML | 17.29 s (17.27–17.37) | 15.98 s (15.93–16.03) | 2.85 s | 1.95 s |
+| AOT, code layouts | 4.44 s (4.42–4.45; one run 9.56, its first frame on time) | 3.19 s (3.17–3.21) | 0.38 s | 0.437 s |
+| AOT, XAML | 4.30 s (4.15–4.36) | 3.08 s (2.89–3.12) | 0.37 s | 0.400 s |
+
+"Launch to hub drawn" is from the magicboot command to `ui.state` answering with the hub and a frame presented, so it
+includes the XEX's load. With the JIT, building the hub takes 0.07 s more but its first frame 1.6 s less (not
+broken down further); with AOT, both are a little shorter. The covers' arrival (6–23 s) depends on the
+network more than on the build and isn't compared. Managed memory at the hub was 24–27 MB in all four builds.
+
+Then, from one launch each, the app's performance suite (`tests/run_tests.py --suite performance`) and a tour of the
+hub's sections (RB and LB through all of them twice, `ui.timeline`; each section's grid scrolled 20 steps each way):
+
+| | AOT before | AOT after | JIT before | JIT after |
+|---|---|---|---|---|
+| games scroll, average / 95th (suite) | 16.3 / 23 ms | 16.4 / 25 ms | 16.3 / 31 ms | 16.3 / 26 ms |
+| apps scroll, average / 95th (suite) | 17.0 / 23 ms | 15.9 / 23 ms | 16.6 / 23 ms | 16.9 / 25 ms |
+| next section (RB): first frame, worst frame (tour) | 27 / 215 ms | 29 / 209 ms | 27 / 207 ms | 27 / 206 ms |
+| previous section (LB): first frame, worst frame | 20 / 216 ms | 20 / 218 ms | 19 / 219 ms | 19 / 240 ms |
+| section press: handler, first frame (suite) | 14 / 60 ms | 16 / 56 ms | 16 / 62 ms | 16 / 61 ms |
+| scrolling home / games / apps / settings, average (tour) | 11.9 / 14.3 / 15.3 / 10.0 ms | 7.6 / 14.6 / 16.1 / 9.6 ms | 7.5 / 14.4 / 15.5 / 9.1 ms | 7.6 / 14.3 / 15.6 / 9.1 ms |
+| a title's page open (suite, one sample) | 439 ms | 496 ms | 544 ms | 584 ms |
+| managed memory after a collect (tour) | 24.0 MB | 24.1 MB | 24.5 MB | 24.3 MB |
+
+Scrolling and moving between sections are the same within a run's noise (the AOT build's home scroll before had one
+249 ms frame). A title's page opened 40–57 ms later in the one sample of each; that is the one number that may have
+moved and wants more samples. The functional suite passes on both XAML builds (14 passed, the one skipped as before),
+and every page and section compared pixel for pixel in xenia (`--hid=nop`, else xenia turns the PC's keys into pad
+presses and the pages move on their own) matched but for the clock, the logo's swap and the drives' letter tile,
+whose colour comes from `string.GetHashCode`, different in every run.
 
 ## Fonts (2026-12-07)
 
