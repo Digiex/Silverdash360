@@ -18,7 +18,7 @@
     <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
     <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
     <!-- The splash screen, shown from the launch until the first frame. -->
-    <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.jpg</Adk360SplashScreen>
+    <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.png</Adk360SplashScreen>
     <!-- Its own fonts, in Fonts\ (below), not the kit's Inter. -->
     <Adk360InterFont>false</Adk360InterFont>
     <!-- Media playback: the kit's adkmedia.dll (FFmpeg) beside default.xex, which PlayerPage's MediaPlayer loads when

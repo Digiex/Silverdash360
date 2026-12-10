@@ -290,7 +290,7 @@ SimpleTheme's ninety control themes took 0.49 s to make (XboxTheme's three take 
 Scrolling is the same as with the JIT once warm (games 33 ms a frame, apps 20 ms). The first pass is much smoother:
 the JIT build's first scroll of games averaged 149 ms a frame.
 
-The splash screen is the Silverlight build's `Assets\SplashScreenImage.jpg` (the project's `Adk360SplashScreen`). The
+The splash screen is `Assets\SplashScreenImage.png` (the project's `Adk360SplashScreen`: the Silverlight build's JPEG, saved as a PNG, which the kit needs). The
 host shows it from `main` until the first frame. Leaving out the native code nothing calls cut the loaded XEX from
 40.6 to 38.4 MB (Xbox360ADK docs\aot.md). The splash's 3.7 MB of raw pixels, read at the start, most likely cost more than that
 saved: the launch went from 5.1–5.3 s to 5.4–5.6 s.
