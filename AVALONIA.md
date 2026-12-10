@@ -258,9 +258,14 @@ apps at 27.2 (64 ms), against Silverlight's 33 (89) and 24 (57).
 `Silverdash360.Avalonia` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1 -Aot`). `aot-assemblies.txt`
 beside the project lists the assemblies compiled, and `app.aotprofile` the methods: it was recorded on the devkit
 over a run through every section, a title's page and the hub's pages (Xbox360ADK docs\aot.md, "Compiled from a
-profile"). The times below are with the images linked into `default.xex`, which `-Aot -NoDll` builds. Since
-2026-12-09, `-Aot` alone puts them in `.ni.dll` files beside the host instead, with no WSL; on the devkit those
-brought the hub about 0.15 s later (Xbox360ADK docs\aot.md, "Images in .ni.dll files"). From the launch to the hub's
+profile").
+
+**The build is `-Aot`, its images in `.ni.dll` files beside the host** (since 2026-12-10): it needs no WSL, only the
+kit and xenia (or a devkit) to compile in, and its host can load native images made later, such as a shell plugin's
+compiled on the console (Xbox360ADK docs\aot.md, "Compiling on the console"; Silverdash doesn't do that yet, so
+plugins still run on the JIT). `-Aot -NoDll` links the images into
+`default.xex` instead, in WSL against the runtime built from source; it reaches the hub about 0.3 s sooner ("XAML layouts",
+below, has both) and is what the table below was measured with, before 2026-12-10. From the launch to the hub's
 first frame, on the devkit:
 
 | build | launch to hub |
@@ -323,47 +328,66 @@ page's `x:DataType`); the pages have none yet, and the code sets their text as b
 the shared `.cs` files under `src/Silverdash360` and the Avalonia project links them (`AvaloniaXaml` items).
 
 `app.aotprofile` was recorded again (the ADK's docs/aot.md): on the devkit on the JIT build, then on the AOT build
-made from that, merged with each other and with the profile before (whose art downloads, title details and the like a
-session doesn't always reach): 13598 methods, 440 more than before, the pages' compiled XAML among them. The XEX
-grew from 29.8 to 30.1 MB. A run with the profiler on stops answering a while after it writes the profile (with
-the profiler off the same session exits normally), so take the profile once the run has ended, after a reboot.
+made from that, and once more on the JIT build through every page (the debug server's `ui.navigate` reaches them
+all now: `media`, `wallpaper`, `update`, `player` and `picture` were added for it), all merged with the profile
+before, whose art downloads, title details and the like a session doesn't always reach: 14041 methods, 883 more,
+every page's compiled XAML (`!XamlIlPopulate`) among them. A run with the profiler on stops answering a while after
+it writes the profile (with the profiler off the same session exits normally), so fetch the profile after the run,
+from a reboot.
 
-Measured on the devkit (no display, so frames don't wait on a TV), the builds before (efaf97f) and after
-sent and run in turn in one session: before, after, before, after, three launches each, each from a reboot
-(the startup marks; `host: main` is zero). Medians, with the range:
+### Measured
 
-| build | launch to hub drawn | main to first frame | first frame begun to presented | `Dashboard.Start` to hub made |
-|---|---|---|---|---|
-| JIT, code layouts | 18.52 s (18.19–18.62) | 16.84 s (16.66–17.03) | 4.42 s | 1.88 s |
-| JIT, XAML | 17.29 s (17.27–17.37) | 15.98 s (15.93–16.03) | 2.85 s | 1.95 s |
-| AOT, code layouts | 4.44 s (4.42–4.45; one run 9.56, its first frame on time) | 3.19 s (3.17–3.21) | 0.38 s | 0.437 s |
-| AOT, XAML | 4.30 s (4.15–4.36) | 3.08 s (2.89–3.12) | 0.37 s | 0.400 s |
+On the devkit (no display, so frames don't wait on a TV), the builds before (efaf97f, with its own profile) and after
+(with the new one) were sent and run in turn: before, after, before, after, three launches a turn, each from a
+reboot, timed by the startup marks (`host: main` is zero) and by the debug server. Medians, with the range; the
+`.ni.dll` build is Silverdash's ("Startup", above), the linked one `-NoDll`:
+
+| build | launches | launch to hub drawn | main to first frame | first frame begun to presented | `Dashboard.Start` to hub made |
+|---|---|---|---|---|---|
+| `.ni.dll`, code layouts | 4 | 5.89 s (5.87–5.90) | 3.71 s | 0.40 s | 0.443 s |
+| `.ni.dll`, XAML | 6 | 5.75 s (5.60–5.83) | 3.59 s | 0.37 s | 0.404 s |
+| linked, code layouts | 6 | 5.58 s (5.56–5.68) | 3.27 s | 0.40 s | 0.440 s |
+| linked, XAML | 6 | 5.45 s (5.36–5.51) | 3.13 s | 0.38 s | 0.403 s |
+| JIT, code layouts | 6 | 18.52 s (18.19–18.62) | 16.84 s | 4.42 s | 1.88 s |
+| JIT, XAML | 6 | 17.29 s (17.27–17.37) | 15.98 s | 2.85 s | 1.95 s |
 
 "Launch to hub drawn" is from the magicboot command to `ui.state` answering with the hub and a frame presented, so it
-includes the XEX's load. With the JIT, building the hub takes 0.07 s more but its first frame 1.6 s less (not
-broken down further); with AOT, both are a little shorter. The covers' arrival (6–23 s) depends on the
-network more than on the build and isn't compared. Managed memory at the hub was 24–27 MB in all four builds.
+includes the XEX's load. With AOT the XAML build reaches the hub 0.13–0.14 s sooner, in either layout: building the
+hub takes 0.04 s less and the window's first frame starts sooner. With the JIT, building the hub takes 0.07 s more,
+but the first frame 1.6 s less (not broken down further). The `.ni.dll` images cost 0.3 s against the linked ones
+here. An earlier session the same day had the linked builds 1.1 s sooner from the launch (4.44 and 4.30 s, the same
+0.14 s apart), all of it before `main`; the app's folder on the console still held another build's `.ni.dll` files
+then, and the time from `main` on was the same. The covers' arrival (6–24 s) depends on the network more than on the
+build and isn't compared. Managed memory at the hub was 24–28 MB in every build.
 
-Then, from one launch each, the app's performance suite (`tests/run_tests.py --suite performance`) and a tour of the
-hub's sections (RB and LB through all of them twice, `ui.timeline`; each section's grid scrolled 20 steps each way):
+Two of about 50 launches didn't come up and left no error the scripts kept: one of the linked XAML build (its log
+ends two seconds after the hub was built) and, most likely, one of the `.ni.dll` build before XAML. Both builds have
+it, then; it wasn't looked into further.
 
-| | AOT before | AOT after | JIT before | JIT after |
-|---|---|---|---|---|
-| games scroll, average / 95th (suite) | 16.3 / 23 ms | 16.4 / 25 ms | 16.3 / 31 ms | 16.3 / 26 ms |
-| apps scroll, average / 95th (suite) | 17.0 / 23 ms | 15.9 / 23 ms | 16.6 / 23 ms | 16.9 / 25 ms |
-| next section (RB): first frame, worst frame (tour) | 27 / 215 ms | 29 / 209 ms | 27 / 207 ms | 27 / 206 ms |
-| previous section (LB): first frame, worst frame | 20 / 216 ms | 20 / 218 ms | 19 / 219 ms | 19 / 240 ms |
-| section press: handler, first frame (suite) | 14 / 60 ms | 16 / 56 ms | 16 / 62 ms | 16 / 61 ms |
-| scrolling home / games / apps / settings, average (tour) | 11.9 / 14.3 / 15.3 / 10.0 ms | 7.6 / 14.6 / 16.1 / 9.6 ms | 7.5 / 14.4 / 15.5 / 9.1 ms | 7.6 / 14.3 / 15.6 / 9.1 ms |
-| a title's page open (suite, one sample) | 439 ms | 496 ms | 544 ms | 584 ms |
-| managed memory after a collect (tour) | 24.0 MB | 24.1 MB | 24.5 MB | 24.3 MB |
+Then the app's performance suite (`tests/run_tests.py --suite performance`), a tour of the hub's sections (RB and LB
+through all of them twice, `ui.timeline`; each section's grid scrolled 20 steps each way) and title pages opened 15
+times (the first three titles five times each, `ui.navigate`, which waits 400 ms for the page to settle), one launch
+each:
 
-Scrolling and moving between sections are the same within a run's noise (the AOT build's home scroll before had one
-249 ms frame). A title's page opened 40–57 ms later in the one sample of each; that is the one number that may have
-moved and wants more samples. The functional suite passes on both XAML builds (14 passed, the one skipped as before),
-and every page and section compared pixel for pixel in xenia (`--hid=nop`, else xenia turns the PC's keys into pad
-presses and the pages move on their own) matched but for the clock, the logo's swap and the drives' letter tile,
-whose colour comes from `string.GetHashCode`, different in every run.
+| | `.ni.dll` before | `.ni.dll` after | linked before | linked after | JIT before | JIT after |
+|---|---|---|---|---|---|---|
+| games scroll, average / 95th (suite) | 19.6 / 32 ms | 19.4 / 31 ms | 16.3 / 23 ms | 16.4 / 25 ms | 16.3 / 31 ms | 16.3 / 26 ms |
+| apps scroll, average / 95th (suite) | 19.6 / 33 ms | 20.5 / 30 ms | 17.0 / 23 ms | 15.9 / 23 ms | 16.6 / 23 ms | 16.9 / 25 ms |
+| next section (RB): first frame, worst frame (tour) | 39 / 189 ms | 38 / 350 ms | 27 / 215 ms | 29 / 209 ms | 27 / 207 ms | 27 / 206 ms |
+| previous section (LB): first frame, worst frame | 32 / 189 ms | 33 / 205 ms | 20 / 216 ms | 20 / 218 ms | 19 / 219 ms | 19 / 240 ms |
+| section press: handler, first frame (suite) | 15 / 64 ms | 16 / 64 ms | 14 / 60 ms | 16 / 56 ms | 16 / 62 ms | 16 / 61 ms |
+| games / apps / settings scroll, average (tour) | 19.4 / 19.4 / 18.2 ms | 19.4 / 19.4 / 18.3 ms | 14.3 / 15.3 / 10.0 ms | 14.6 / 16.1 / 9.6 ms | 14.4 / 15.5 / 9.1 ms | 14.3 / 15.6 / 9.1 ms |
+| a title's page, 15 opens, median | 473 ms (suite, 3) | 417 ms | 388, 384 ms | 387 ms | 544 ms (suite, 3) | 584 ms (suite, 3) |
+| managed memory after a collect (tour) | 25.4 MB | 24.1 MB | 24.0 MB | 24.1 MB | 24.5 MB | 24.3 MB |
+
+The linked and JIT columns are from the session before the profile took in every page and the console's folder was
+cleared, but for the title pages (15 opens, after both). Scrolling, moving between sections and opening a title's
+page are the same before and after within the runs' noise (a single worst frame moves by 100–150 ms from run to run);
+the `.ni.dll` build's frames are a few milliseconds longer than the linked one's in both. The functional suite passes
+on the XAML builds, JIT, linked and `.ni.dll` (14 passed, the one skipped as before), and a walk through every page
+on the devkit finds each and no exception. Every page and section compared pixel for pixel in xenia (`--hid=nop`,
+else xenia turns the PC's keys into pad presses and the pages move on their own) matched but for the clock, the
+logo's swap and the letter tiles, whose colour comes from `string.GetHashCode`, different in every run.
 
 ## Fonts (2026-12-07)
 
