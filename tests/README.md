@@ -103,6 +103,7 @@ python tests/debugclient.py 192.168.1.20
 | Command | |
 |---|---|
 | `info`, `memory [collect]`, `log [count] [text]` | The console, memory (managed and the kernel's counts), the latest log lines (the last 1000 are kept), or the latest with the text in them. |
+| `time` | The runtime's local time and zone (`TimeZoneInfo.Local`, its offsets in January and July, `TZ`) beside the console's local time by its settings, which should agree. |
 | `log.write <text>` | Writes `Marker: <text>` to the log, to find a moment by in it later. |
 | `log.file [count] [text]` | The latest lines of `default.log`, the console output since the start (the runtime's lines too), which XBDM can't read while the dashboard runs; with text, only lines with it. |
 | `library`, `library.titles`, `library.title`, `library.content`, `library.search` | What the library holds. |

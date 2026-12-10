@@ -975,6 +975,8 @@ namespace Silverdash360.Services
         {
             DateTime local = LocalNow();
             change();
+            // The runtime's local zone (TimeZoneInfo.Local, DateTime.Now) is read once and kept: read it again.
+            TimeZoneInfo.ClearCachedData();
             if (!XConfig.ClockSetByLive())
             {
                 SetLocalTime(local);

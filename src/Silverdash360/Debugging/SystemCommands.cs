@@ -42,7 +42,8 @@ namespace Silverdash360.Debugging
             }));
             commands.Add("log", "[count] [text]", "The latest lines the dashboard logged (kept: " + Log.Kept + "), or the latest with text in them.",
                          r => Matching(Log.Recent(Log.Kept), r.Int(0, 50), r.Arg(1, null)));
-            commands.Add("log.write", "<text>", "Writes a line to the log (\"Marker: <text>\"), to find a moment by later.", r =>
+            commands.Add("time", "", "The runtime's local time and zone (TimeZoneInfo.Local) beside the console's by its settings.", Time);
+            commands.Add("log.write","<text>", "Writes a line to the log (\"Marker: <text>\"), to find a moment by later.", r =>
             {
                 r.Arg(0, "text", true);
                 Log.Write("Marker: " + r.Text);
@@ -90,6 +91,28 @@ namespace Silverdash360.Debugging
             {
                 throw new DebugException(OutputLog + " can't be read: " + e.Message);
             }
+        }
+
+        // The runtime's local time and zone beside the console's, by its time zone settings, which should agree.
+        private static object Time(DebugRequest request)
+        {
+            DateTime utc = DateTime.UtcNow;
+            TimeZoneInfo local = TimeZoneInfo.Local;
+            return new JsonObject
+            {
+                { "utc", utc.ToString("s", System.Globalization.CultureInfo.InvariantCulture) },
+                { "now", DateTime.Now.ToString("s", System.Globalization.CultureInfo.InvariantCulture) },
+                { "consoleLocal", ConsoleSettings.LocalNow().ToString("s", System.Globalization.CultureInfo.InvariantCulture) },
+                { "zoneId", local.Id },
+                { "standardName", local.StandardName },
+                { "daylightName", local.DaylightName },
+                { "baseOffset", local.BaseUtcOffset.ToString() },
+                { "offsetNow", local.GetUtcOffset(utc).ToString() },
+                { "offsetJanuary", local.GetUtcOffset(new DateTime(utc.Year, 1, 15, 12, 0, 0, DateTimeKind.Utc)).ToString() },
+                { "offsetJuly", local.GetUtcOffset(new DateTime(utc.Year, 7, 15, 12, 0, 0, DateTimeKind.Utc)).ToString() },
+                { "daylightSaving", local.SupportsDaylightSavingTime },
+                { "tz", Environment.GetEnvironmentVariable("TZ") },
+            };
         }
 
         private object Help(DebugRequest request)
