@@ -118,6 +118,13 @@ namespace Silverdash360.Modules
             return choices;
         }
 
+        /// <summary>The titles of one kind (a <see cref="ShowChoices"/> key); all of them for a key that isn't a kind.</summary>
+        public static IEnumerable<TitleEntry> OfKind(IEnumerable<TitleEntry> titles, string key)
+        {
+            Kind kind = Kinds.FirstOrDefault(k => k.Key == key);
+            return kind != null ? titles.Where(kind.Matches) : titles;
+        }
+
         /// <summary>The storage the shelf's titles are on, after "all".</summary>
         public List<Choice> LocationChoices(IEnumerable<TitleEntry> titles)
         {

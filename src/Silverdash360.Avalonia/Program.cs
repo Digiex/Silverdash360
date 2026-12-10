@@ -111,21 +111,21 @@ public static class Dashboard
             Shell = ShellRegistry.CreateHub(Context);
             Shell.Register(Frame);
         }
-        Frame.Register(TitlePage.Address, () => new TitlePage(Context));
-        Frame.Register(SearchPage.Address, () => new SearchPage(Context));
-        Frame.Register(LanguagePage.Address, () => new LanguagePage(Context));
-        Frame.Register(WelcomePage.Address, () => new WelcomePage(Context));
-        Frame.Register(ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
-        Frame.Register(UpdatePage.Address, () => new UpdatePage(Context));
-        Frame.Register(StoragePage.Address, () => new StoragePage(Context));
-        Frame.Register(ThemePage.Address, () => new ThemePage(Context));
-        Frame.Register(WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
-        Frame.Register(ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
-        Frame.Register(FilesPage.Address, () => new FilesPage(Context));
-        Frame.Register(SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
-        Frame.Register(MediaPage.Address, () => new MediaPage(Context));
-        Frame.Register(PicturePage.Address, () => new PicturePage(Context));
-        Frame.Register(PlayerPage.Address, () => new PlayerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, TitlePage.Address, () => new TitlePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SearchPage.Address, () => new SearchPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, LanguagePage.Address, () => new LanguagePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WelcomePage.Address, () => new WelcomePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, UpdatePage.Address, () => new UpdatePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, StoragePage.Address, () => new StoragePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemePage.Address, () => new ThemePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, FilesPage.Address, () => new FilesPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, MediaPage.Address, () => new MediaPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PicturePage.Address, () => new PicturePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PlayerPage.Address, () => new PlayerPage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
