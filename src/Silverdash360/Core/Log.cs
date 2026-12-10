@@ -15,7 +15,7 @@ namespace Silverdash360.Core
     /// </summary>
     public static class Log
     {
-        public const int Kept = 200;
+        public const int Kept = 1000;
 
         private static readonly Queue<string> recent = new Queue<string>();
 

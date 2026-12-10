@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Silverdash360.Core;
 using Silverdash360.Native;
 using Silverdash360.Services;
@@ -39,12 +40,56 @@ namespace Silverdash360.Debugging
                     { "pending", images.Pending },
                 };
             }));
-            commands.Add("log", "[count]", "The latest lines the dashboard logged (at most " + Log.Kept + ").", r => Log.Recent(r.Int(0, 50)));
+            commands.Add("log", "[count] [text]", "The latest lines the dashboard logged (kept: " + Log.Kept + "), or the latest with text in them.",
+                         r => Matching(Log.Recent(Log.Kept), r.Int(0, 50), r.Arg(1, null)));
+            commands.Add("log.write", "<text>", "Writes a line to the log (\"Marker: <text>\"), to find a moment by later.", r =>
+            {
+                r.Arg(0, "text", true);
+                Log.Write("Marker: " + r.Text);
+                return Log.Recent(1);
+            });
+            commands.Add("log.file", "[count] [text]", "The latest lines of " + OutputLog + ", the console output since the start (the " +
+                         "runtime's lines too), or the latest with text in them.", r => Matching(ReadOutputLog(), r.Int(0, 100), r.Arg(1, null)));
             commands.Add("status", "<text>", "Shows a message in the hub's footer.", r =>
             {
                 UiThread.Invoke(() => server.Context.ShowStatus(r.Text));
                 return null;
             });
+        }
+
+        // The console output beside default.xex, open for writing while the dashboard runs.
+        private const string OutputLog = "default.log";
+
+        private static List<string> Matching(List<string> lines, int count, string text)
+        {
+            if (!string.IsNullOrEmpty(text))
+            {
+                lines = lines.FindAll(l => l.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0);
+            }
+            count = Math.Max(0, Math.Min(count, lines.Count));
+            return lines.GetRange(lines.Count - count, count);
+        }
+
+        private static List<string> ReadOutputLog()
+        {
+            try
+            {
+                using (FileStream stream = new FileStream(OutputLog, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (StreamReader reader = new StreamReader(stream))
+                {
+                    List<string> lines = new List<string>();
+                    string line;
+                    while ((line = reader.ReadLine()) != null)
+                    {
+                        lines.Add(line);
+                    }
+                    return lines;
+                }
+            }
+            catch (Exception e)
+            {
+                throw new DebugException(OutputLog + " can't be read: " + e.Message);
+            }
         }
 
         private object Help(DebugRequest request)
