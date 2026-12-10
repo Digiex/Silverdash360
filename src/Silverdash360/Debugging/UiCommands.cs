@@ -23,6 +23,7 @@ using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Pages;
 using Silverdash360.Services;
+using Silverdash360.Services.Media;
 using Silverdash360.Shells;
 
 namespace Silverdash360.Debugging
@@ -52,7 +53,7 @@ namespace Silverdash360.Debugging
         {
             commands.Add("ui.state", "", "The page, the hub's section, and the focused control and selection.", r => UiThread.Invoke(() => State()));
             commands.Add("ui.section", "<index|header>", "Shows a hub section.", Section);
-            commands.Add("ui.navigate", "<hub|search|storage|theme|theme-editor|welcome|language|system|files [path] [pick]|shelf <header>|title <key>>", "Goes to a page.", Navigate);
+            commands.Add("ui.navigate", "<hub|search|storage|theme|theme-editor|welcome|language|system|files [path] [pick]|shelf <header>|title <key>|media [source]|wallpaper|update|player|picture>", "Goes to a page.", Navigate);
             commands.Add("ui.tab", "<next|previous>", "On a title's page, shows another tab, as RB and LB do.", r =>
             {
                 UiThread.Invoke(() =>
@@ -449,6 +450,21 @@ namespace Silverdash360.Debugging
                     case "files": context.OpenFiles(request.Arg(1, "/"), request.Arg(2, "") == "pick"); break;
                     case "shelf": context.OpenShelfOptions(request.Arg(1, "shelf", true)); break;
                     case "title": context.OpenTitle(LibraryCommands.Find(context, request.Arg(1, "title", true))); break;
+                    case "media":
+                        // A media source's top level: the one named (its key), else the first drive.
+                        string key = request.Arg(1, "");
+                        IMediaSource source = key.Length > 0 ? context.Media.Find(key) : context.Media.Drives().FirstOrDefault();
+                        if (source == null)
+                        {
+                            throw new DebugException("No media source " + key + ".");
+                        }
+                        context.OpenMedia(source, null);
+                        break;
+                    case "wallpaper": context.OpenWallpaperPicker(null); break;
+                    case "update": context.OpenUpdate(); break;
+                    // The player and picture pages show what's queued (nothing, unless something was played).
+                    case "player": context.Navigate(new Uri(PlayerPage.Address, UriKind.Relative)); break;
+                    case "picture": context.Navigate(new Uri(PicturePage.Address, UriKind.Relative)); break;
                     default: throw new DebugException("No page " + page + ".");
                 }
             });
