@@ -486,4 +486,7 @@ query as Silverdash's would (`NavigationArgs.Query`) and opens others by the sam
 debug server's `ui.navigate` and the shell's own menus reach it alike; past that it can draw and work as it likes.
 `Program.cs` registers the pages through `ShellPages.Register` with the same lambdas in the same order as before, since
 the AOT profile names lambdas by their place. The debug server's commands that reach into Silverdash's own page
-classes (the player's and the pictures' `Current`) don't see a shell's pages.
+classes (the player's and the pictures' `Current`) don't see a shell's pages. A shell's own System settings page goes
+back to the page Silverdash was started again from (`ShellFlows` opens it at the categories) by asking
+`SystemSettingsPage.TakeResumeStep(group, settings, out next)` on each page it shows: the next page's `?group=`, or
+null for the display setting on trial (`?trial=1`), as Silverdash's own page does.

@@ -115,21 +115,8 @@ namespace Silverdash360.Pages
         // again from, or the trial once there; going back later goes nowhere.
         private void Resume()
         {
-            if (resumePage == null)
-            {
-                return;
-            }
-            List<string> path = PathTo(resumePage);
-            int at = group == null ? 0 : path.IndexOf(group) + 1;
-            string next = at > 0 || group == null ? (at < path.Count ? path[at] : null) : null;
-            bool trialNext = false;
-            if (next == null)
-            {
-                trialNext = resumeTrial && (group == null ? path.Count == 0 : at > 0);
-                resumePage = null;
-                resumeTrial = false;
-            }
-            if (next == null && !trialNext)
+            string next;
+            if (!TakeResumeStep(group, settings ?? Load(), out next))
             {
                 return;
             }
@@ -146,12 +133,40 @@ namespace Silverdash360.Pages
             Dispatcher.UIThread.Post(() => { Open(next != null ? "group=" + Uri.EscapeDataString(next) : "trial=1"); });
         }
 
+        /// <summary>
+        /// The next step on the way back to the page <see cref="ResumeAt"/>
+        /// names, for a page of settings showing <paramref name="group"/> (null
+        /// for the categories), so a shell's own settings page can go back as
+        /// this one does: true with <paramref name="next"/> the page to open
+        /// next (its ?group=), or with null for the display setting on trial
+        /// (?trial=1); false when there's nowhere to go on to. The way is
+        /// forgotten once its last step is taken, or once a page off it asks.
+        /// </summary>
+        public static bool TakeResumeStep(string group, IList<ConsoleSetting> settings, out string next)
+        {
+            next = null;
+            if (resumePage == null)
+            {
+                return false;
+            }
+            List<string> path = PathTo(resumePage, settings);
+            int at = group == null ? 0 : path.IndexOf(group) + 1;
+            next = at > 0 || group == null ? (at < path.Count ? path[at] : null) : null;
+            if (next != null)
+            {
+                return true;
+            }
+            bool trialNext = resumeTrial && (group == null ? path.Count == 0 : at > 0);
+            resumePage = null;
+            resumeTrial = false;
+            return trialNext;
+        }
+
         // The pages from the categories down to a page: its category, then
         // each page an item on the one before opens.
-        private List<string> PathTo(string page)
+        private static List<string> PathTo(string page, IList<ConsoleSetting> all)
         {
             List<string> path = new List<string>();
-            List<ConsoleSetting> all = settings ?? Load();
             while (!string.IsNullOrEmpty(page) && path.Count < 8)
             {
                 path.Insert(0, page);
