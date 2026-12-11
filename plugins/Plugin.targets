@@ -1,0 +1,38 @@
+<Project>
+  <!--
+    What a Silverdash360 plugin's project imports (PLUGINS.md), after setting PluginId and AssemblyName: built against
+    Silverdash's own build (Silverdash360Bin, the Avalonia build of this repo by default), with Avalonia for compiling
+    its XAML and nothing copied, as the app has every assembly at run time. The build lays the plugin out as it goes
+    beside default.xex, in bin\<configuration>\Plugins\<PluginId>\: plugin.dll, plugin.json and Assets\.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Silverdash360Bin Condition="'$(Silverdash360Bin)' == ''">$(MSBuildThisFileDirectory)..\src\Silverdash360.Avalonia\bin\$(Configuration)\net10.0\</Silverdash360Bin>
+    <Silverdash360Bin Condition="!HasTrailingSlash('$(Silverdash360Bin)')">$(Silverdash360Bin)\</Silverdash360Bin>
+    <PluginLayout>$(MSBuildProjectDirectory)\bin\$(Configuration)\Plugins\$(PluginId)\</PluginLayout>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Avalonia's XAML compiler and reference assemblies, the version the ADK pins; its assemblies come from the app. -->
+    <PackageReference Include="Avalonia" Version="[12.2.1]" ExcludeAssets="runtime" PrivateAssets="all" />
+    <Reference Include="Silverdash360.Avalonia" HintPath="$(Silverdash360Bin)Silverdash360.Avalonia.dll" Private="false" />
+    <Reference Include="Adk360.Controls" HintPath="$(Silverdash360Bin)Adk360.Controls.dll" Private="false" />
+    <Reference Include="Adk360.Platform" HintPath="$(Silverdash360Bin)Adk360.Platform.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckSilverdash" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Silverdash360Bin)Silverdash360.Avalonia.dll')">
+    <Error Text="Silverdash360.Avalonia.dll isn't in $(Silverdash360Bin): build Silverdash360 first (dotnet build -c $(Configuration) src\Silverdash360.Avalonia), or set Silverdash360Bin." />
+  </Target>
+  <Target Name="LayOutPlugin" AfterTargets="Build">
+    <ItemGroup>
+      <_PluginAsset Include="$(MSBuildProjectDirectory)\Assets\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(PluginLayout)plugin.dll" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\plugin.json" DestinationFolder="$(PluginLayout)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_PluginAsset)" DestinationFolder="$(PluginLayout)Assets\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

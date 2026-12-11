@@ -115,14 +115,77 @@ namespace Silverdash360.Modules
             };
             choices.AddRange(Kinds.Where(k => k.Key != Installed && list.Any(k.Matches))
                                   .Select(k => new Choice { Key = k.Key, Name = k.Name }));
+            choices.AddRange(SourceChoices(list));
             return choices;
+        }
+
+        // Where titles come from, when plugins add some (PLUGINS.md, "Shelf options"): the console's, then each
+        // plugin's, then each plugin's collections where it has more than one.
+        private const string ConsoleKey = "console";
+        private const string PluginPrefix = "plugin:";
+        private const string CollectionPrefix = "collection:";
+
+        private static IEnumerable<Choice> SourceChoices(List<TitleEntry> list)
+        {
+            List<TitleEntry> fromPlugins = list.Where(t => t.Plugin != null).ToList();
+            if (fromPlugins.Count == 0)
+            {
+                yield break;
+            }
+            if (fromPlugins.Count < list.Count)
+            {
+                yield return new Choice { Key = ConsoleKey, Name = Strings.Get("Shelf.Kind.Console") };
+            }
+            foreach (IGrouping<string, TitleEntry> plugin in fromPlugins.GroupBy(t => t.Plugin.Host.Id))
+            {
+                yield return new Choice { Key = PluginPrefix + plugin.Key, Name = plugin.First().Plugin.Host.Name };
+                List<string> collections = plugin.Select(t => t.Plugin.Title.Collection).Where(c => !string.IsNullOrEmpty(c))
+                                                 .Distinct().OrderBy(c => c, StringComparer.OrdinalIgnoreCase).ToList();
+                if (collections.Count > 1)
+                {
+                    foreach (string collection in collections)
+                    {
+                        yield return new Choice { Key = CollectionPrefix + plugin.Key + ":" + collection, Name = collection };
+                    }
+                }
+            }
+        }
+
+        // What a show key keeps; null for every title.
+        private static Func<TitleEntry, bool> MatcherFor(string key)
+        {
+            Kind kind = Kinds.FirstOrDefault(k => k.Key == key);
+            if (kind != null)
+            {
+                return kind.Matches;
+            }
+            if (key == ConsoleKey)
+            {
+                return t => t.Plugin == null;
+            }
+            if (key.StartsWith(PluginPrefix))
+            {
+                string plugin = key.Substring(PluginPrefix.Length);
+                return t => t.Plugin != null && t.Plugin.Host.Id == plugin;
+            }
+            if (key.StartsWith(CollectionPrefix))
+            {
+                string rest = key.Substring(CollectionPrefix.Length);
+                int colon = rest.IndexOf(':');
+                if (colon > 0)
+                {
+                    string plugin = rest.Substring(0, colon), collection = rest.Substring(colon + 1);
+                    return t => t.Plugin != null && t.Plugin.Host.Id == plugin && t.Plugin.Title.Collection == collection;
+                }
+            }
+            return null;
         }
 
         /// <summary>The titles of one kind (a <see cref="ShowChoices"/> key); all of them for a key that isn't a kind.</summary>
         public static IEnumerable<TitleEntry> OfKind(IEnumerable<TitleEntry> titles, string key)
         {
-            Kind kind = Kinds.FirstOrDefault(k => k.Key == key);
-            return kind != null ? titles.Where(kind.Matches) : titles;
+            Func<TitleEntry, bool> matches = MatcherFor(key);
+            return matches != null ? titles.Where(matches) : titles;
         }
 
         /// <summary>The storage the shelf's titles are on, after "all".</summary>
@@ -139,10 +202,10 @@ namespace Silverdash360.Modules
         public List<TitleEntry> Apply(IEnumerable<TitleEntry> titles)
         {
             IEnumerable<TitleEntry> shown = titles;
-            Kind kind = Kinds.FirstOrDefault(k => k.Key == Show);
-            if (kind != null)
+            Func<TitleEntry, bool> matches = MatcherFor(Show);
+            if (matches != null)
             {
-                shown = shown.Where(kind.Matches);
+                shown = shown.Where(matches);
             }
             string location = Location;
             if (location != All)

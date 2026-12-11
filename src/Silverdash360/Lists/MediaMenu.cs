@@ -19,6 +19,7 @@ namespace Silverdash360.Lists
         {
             this.context = context;
             context.Media.ServersChanged += delegate { OnChanged(); };
+            Plugins.PluginRegistry.MediaChanged += delegate { Background.OnUi(OnChanged); };
         }
 
         /// <summary>The entries changed: the drives were read, or a media server came or went.</summary>
@@ -82,6 +83,11 @@ namespace Silverdash360.Lists
                 IMediaSource source = server;
                 entries.Add(new MenuEntry { Title = server.Name, Detail = server.Description, Run = () => context.OpenMedia(source, null) });
             }
+            // The plugins' sources (PLUGINS.md, "Media").
+            foreach (IMediaSource plugin in Plugins.PluginRegistry.MediaSources)
+            {
+                entries.Add(PluginEntry(plugin));
+            }
             entries.Add(media.IsSearching
                 ? new MenuEntry { Title = Strings.Get("Media.Searching"), Detail = Strings.Get("Media.Searching.Detail") }
                 : new MenuEntry
@@ -91,6 +97,33 @@ namespace Silverdash360.Lists
                     Run = media.Search,
                 });
             return entries;
+        }
+
+        private MenuEntry PluginEntry(IMediaSource source)
+        {
+            Plugins.IMediaSourceState state = source as Plugins.IMediaSourceState;
+            string detail = source.Description;
+            bool opens = true;
+            Action open = null;
+            try
+            {
+                if (state != null)
+                {
+                    detail = state.Detail ?? detail;
+                    opens = state.CanOpen;
+                    open = state.Open;
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Plugins: {0}'s state: {1}", source.Name, e.Message);
+            }
+            return new MenuEntry
+            {
+                Title = source.Name,
+                Detail = detail,
+                Run = opens ? () => context.OpenMedia(source, null) : open,
+            };
         }
 
         private static string DiscText(DiscKind kind)

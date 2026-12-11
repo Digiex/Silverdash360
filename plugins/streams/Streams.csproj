@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Streams plugin: public test streams under Media, played through Silverdash's player and its relay. -->
+  <PropertyGroup>
+    <PluginId>streams</PluginId>
+    <AssemblyName>Silverdash360.Plugin.Streams</AssemblyName>
+    <RootNamespace>StreamsPlugin</RootNamespace>
+  </PropertyGroup>
+  <Import Project="..\Plugin.targets" />
+</Project>

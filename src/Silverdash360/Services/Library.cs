@@ -33,6 +33,9 @@ namespace Silverdash360.Services
         private const int RecentFirst = 12;
 
         private LoadResult current = LoadResult.Empty;
+        // What's shown: the console's titles as read (current), with the plugins' (PLUGINS.md, "Games and apps").
+        private LoadResult withPlugins = LoadResult.Empty;
+        private List<TitleEntry> pluginTitles = new List<TitleEntry>();
 
         public Library(IContentSource source, ProfileService profiles, LibraryCache cache, ExecutableScanner executables)
         {
@@ -72,26 +75,26 @@ namespace Silverdash360.Services
 
         // The lists are sorted once, in the background, when the library is
         // read: with thousands of titles, sorting on every look slowed the UI.
-        public IList<TitleEntry> Titles { get { return current.Titles; } }
-        public IList<TitleEntry> Games { get { return current.Games; } }
-        public IList<TitleEntry> Apps { get { return current.Apps; } }
+        public IList<TitleEntry> Titles { get { return withPlugins.Titles; } }
+        public IList<TitleEntry> Games { get { return withPlugins.Games; } }
+        public IList<TitleEntry> Apps { get { return withPlugins.Apps; } }
 
         /// <summary>Played titles, most recent first, then installed ones.</summary>
-        public IList<TitleEntry> Recent { get { return current.Recent; } }
+        public IList<TitleEntry> Recent { get { return withPlugins.Recent; } }
 
-        public IList<ContentItem> AllContent { get { return current.Content; } }
+        public IList<ContentItem> AllContent { get { return withPlugins.Content; } }
 
         public TitleEntry Find(uint titleId)
         {
             TitleEntry title;
-            return current.ById.TryGetValue(titleId, out title) ? title : null;
+            return withPlugins.ById.TryGetValue(titleId, out title) ? title : null;
         }
 
         /// <summary>The title with a <see cref="TitleEntry.Key"/>.</summary>
         public TitleEntry Find(string key)
         {
             TitleEntry title;
-            return current.ByKey.TryGetValue(key, out title) ? title : null;
+            return withPlugins.ByKey.TryGetValue(key, out title) ? title : null;
         }
 
         /// <summary>
@@ -103,7 +106,7 @@ namespace Silverdash360.Services
         {
             string[] words = TextFold.Fold(query)
                 .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            return current.Search.Find(words);
+            return withPlugins.Search.Find(words);
         }
 
         /// <summary>Reads the library again in the background, using the cache.</summary>
@@ -478,6 +481,7 @@ namespace Silverdash360.Services
                 return;
             }
             current = result;
+            withPlugins = WithPlugins(result, pluginTitles);
             Gamer = result.Gamer;
             IsLoaded = true;
             IsComplete = result.Complete;
@@ -485,6 +489,57 @@ namespace Silverdash360.Services
             {
                 Changed(this, EventArgs.Empty);
             }
+        }
+
+        /// <summary>The plugins' titles, all of them, on the UI thread: shown with the console's from now on.</summary>
+        public void SetPluginTitles(List<TitleEntry> titles)
+        {
+            pluginTitles = titles ?? new List<TitleEntry>();
+            withPlugins = WithPlugins(current, pluginTitles);
+            OnChanged();
+        }
+
+        /// <summary>Says Changed, as for something shown with the library that changed (the recent list), on the UI thread.</summary>
+        public void OnChanged()
+        {
+            if (Changed != null)
+            {
+                Changed(this, EventArgs.Empty);
+            }
+        }
+
+        // The console's titles with the plugins': games and apps merged in their order (a title on a plugin's own shelf
+        // on neither), found by key, and searched.
+        private static LoadResult WithPlugins(LoadResult result, List<TitleEntry> plugins)
+        {
+            if (plugins.Count == 0)
+            {
+                return result;
+            }
+            List<TitleEntry> games = Sorted(plugins.Where(t => t.Kind == TitleKind.Game && t.Plugin.Title.Shelf == null));
+            List<TitleEntry> apps = Sorted(plugins.Where(t => t.Kind == TitleKind.App && t.Plugin.Title.Shelf == null));
+            LoadResult shown = new LoadResult
+            {
+                Titles = result.Titles.Concat(plugins).ToList(),
+                Games = Merge(result.Games, games, ByShelf),
+                Apps = Merge(result.Apps, apps, ByShelf),
+                Recent = result.Recent,
+                Content = result.Content,
+                Shared = result.Shared,
+                Own = result.Own,
+                ById = result.ById,
+                ByKey = new Dictionary<string, TitleEntry>(result.ByKey),
+                Gamer = result.Gamer,
+                Complete = result.Complete,
+                Executables = result.Executables,
+            };
+            foreach (TitleEntry title in plugins)
+            {
+                shown.ByKey[title.Key] = title;
+            }
+            shown.Search = new SearchIndex(shown.Games.Concat(shown.Apps).Concat(plugins.Where(t => t.Plugin.Title.Shelf != null))
+                                                     .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase));
+            return shown;
         }
 
         // On the UI thread; null when the refresh is over.

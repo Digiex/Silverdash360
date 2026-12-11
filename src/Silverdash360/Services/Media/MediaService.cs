@@ -76,7 +76,8 @@ namespace Silverdash360.Services.Media
             {
                 return Downloads;
             }
-            return servers.FirstOrDefault(s => s.Key == key);
+            return servers.FirstOrDefault(s => s.Key == key) ??
+                   Plugins.PluginRegistry.MediaSources.FirstOrDefault(s => s.Key == key);
         }
 
         /// <summary>Looks for media servers in the background, unless a search is running.</summary>

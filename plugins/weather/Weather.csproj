@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Weather plugin: the ADK's WeatherApp sample as an app in Silverdash's Apps, its page a view the plugin draws. -->
+  <PropertyGroup>
+    <PluginId>weather</PluginId>
+    <AssemblyName>Silverdash360.Plugin.Weather</AssemblyName>
+    <RootNamespace>WeatherPlugin</RootNamespace>
+  </PropertyGroup>
+  <Import Project="..\Plugin.targets" />
+</Project>

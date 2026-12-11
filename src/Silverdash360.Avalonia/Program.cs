@@ -96,7 +96,12 @@ public static class Dashboard
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
+        // The plugins (PLUGINS.md): their plugin.json read before the shelves (a plugin may declare one), their
+        // assemblies loaded before the shell, and started once the first frame is up.
+        Silverdash360.Plugins.PluginRegistry.Discover(Context);
         Context.Shelves = Shelves.Create(Context);
+        Silverdash360.Plugins.PluginRegistry.LoadAssemblies();
+        XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
         Shell = ShellRegistry.Create(Context);
         XboxApp.Mark("services and modules made");
         library.Changed += delegate { Dispatcher.UIThread.Post(() => Shell.Refresh()); };
@@ -128,6 +133,7 @@ public static class Dashboard
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, MediaPage.Address, () => new MediaPage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, PicturePage.Address, () => new PicturePage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, PlayerPage.Address, () => new PlayerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, Silverdash360.Plugins.PluginPage.Address, () => new Silverdash360.Plugins.PluginPage(Context));
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;

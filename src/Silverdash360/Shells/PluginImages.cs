@@ -33,14 +33,14 @@ namespace Silverdash360.Shells
             }
             catch (Exception e)
             {
-                Log.Write("Shell: can't copy {0} beside default.xex, so no native image: {1}", path, e.Message);
+                Log.Write("Plugin images: can't copy {0} beside default.xex, so no native image: {1}", path, e.Message);
                 return null;
             }
             long started = Environment.TickCount64;
             // A copy made just now isn't in the runtime's list of assemblies until the next start; nor its image.
             if (!copied && NativeImages.Load(id))
             {
-                Log.Write("Shell: {0}'s native image loaded in {1} ms", id, Environment.TickCount64 - started);
+                Log.Write("Plugin images: {0}'s native image loaded in {1} ms", id, Environment.TickCount64 - started);
                 if (File.Exists(TriedFile(id)))
                 {
                     File.Delete(TriedFile(id));
@@ -51,7 +51,7 @@ namespace Silverdash360.Shells
             if (File.Exists(TriedFile(id)) && File.ReadAllText(TriedFile(id)) == stamp)
             {
                 string log = NativeImages.LastCompileLog;
-                Log.Write("Shell: {0} was compiled once and has no image, so through the JIT{1}", id,
+                Log.Write("Plugin images: {0} was compiled once and has no image, so through the JIT{1}", id,
                           log.Length > 0 ? ": " + log.Trim() : "");
                 return null;
             }
@@ -59,19 +59,19 @@ namespace Silverdash360.Shells
             {
                 Directory.CreateDirectory(AotFolder);
                 File.WriteAllText(TriedFile(id), stamp);
-                Log.Write("Shell: compiling {0}'s native image on the console; the dashboard starts again", id);
+                Log.Write("Plugin images: compiling {0}'s native image on the console; the dashboard starts again", id);
                 Console.Out.Flush();
                 NativeImages.CompileAndRestart(id);
             }
             catch (NotSupportedException)
             {
                 // A -NoDll build: the copy would only be a second assembly of the same name.
-                Log.Write("Shell: this build can't compile on the console, so {0} runs through the JIT", id);
+                Log.Write("Plugin images: this build can't compile on the console, so {0} runs through the JIT", id);
                 File.Delete(copy);
             }
             catch (Exception e)
             {
-                Log.Write("Shell: can't compile {0}: {1}", id, e.Message);
+                Log.Write("Plugin images: can't compile {0}: {1}", id, e.Message);
             }
             return null;
         }

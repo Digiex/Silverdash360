@@ -96,6 +96,14 @@ namespace Silverdash360.Modules
         /// <summary>A media source's folder; null for its top level.</summary>
         public void OpenMedia(IMediaSource source, MediaEntry folder)
         {
+            // A plugin's source with a page of its own opens that (PLUGINS.md, "Media").
+            Plugins.IMediaSourcePage own = source as Plugins.IMediaSourcePage;
+            Plugins.PluginHost host = own != null ? Plugins.PluginRegistry.HostOf(source) : null;
+            if (host != null && folder == null)
+            {
+                host.Navigate(own.PageName, null);
+                return;
+            }
             string uri = "/Pages/MediaPage.xaml?source=" + Uri.EscapeDataString(source.Key);
             if (folder != null)
             {
@@ -294,6 +302,11 @@ namespace Silverdash360.Modules
         /// <summary>Starts an installed title, or says why it can't.</summary>
         public void Launch(TitleEntry title)
         {
+            if (title.Plugin != null)
+            {
+                Plugins.PluginRegistry.Start(title);
+                return;
+            }
             ContentItem item = title.LaunchItem;
             ExecutableItem executable = title.Executable;
             if (item == null && executable == null)

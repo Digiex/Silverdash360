@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Starfall plugin: the ADK's StarfallApp sample as a game among the console's in Silverdash's Games. -->
+  <PropertyGroup>
+    <PluginId>starfall</PluginId>
+    <AssemblyName>Silverdash360.Plugin.Starfall</AssemblyName>
+    <RootNamespace>StarfallPlugin</RootNamespace>
+  </PropertyGroup>
+  <Import Project="..\Plugin.targets" />
+</Project>

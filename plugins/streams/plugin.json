@@ -1,0 +1,8 @@
+{
+  "id": "streams",
+  "name": "Test streams",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "Digiex",
+  "description": "Public test streams under Media, over https and HLS: a sample of a media source in a plugin."
+}

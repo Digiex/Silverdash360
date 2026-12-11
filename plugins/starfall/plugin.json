@@ -1,0 +1,8 @@
+{
+  "id": "starfall",
+  "name": "Starfall",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "Digiex",
+  "description": "Catch the falling stars, dodge the rocks: the ADK's StarfallApp sample as a plugin."
+}

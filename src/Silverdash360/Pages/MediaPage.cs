@@ -234,8 +234,21 @@ namespace Silverdash360.Pages
                 ArtSeed = (uint)entry.Name.GetHashCode(),
                 Dimmed = entry.Unplayable != null,
                 // A downloaded video's own thumbnail, as the console's dashboard shows it.
-                Art = entry.Package != null ? (Action<Action<IImage>>)(done => Context.Images.ContentArt(entry.Package, image => done(image))) : null,
+                Art = entry.Package != null ? (Action<Action<IImage>>)(done => Context.Images.ContentArt(entry.Package, image => done(image)))
+                    : PluginArt(entry),
             };
+        }
+
+        // A plugin source's picture for the entry (PLUGINS.md, "Media"); null for none.
+        private static Action<Action<IImage>> PluginArt(MediaEntry entry)
+        {
+            Plugins.IMediaSourceArt art = entry.Source as Plugins.IMediaSourceArt;
+            Plugins.PluginHost host = art != null ? Plugins.PluginRegistry.HostOf(entry.Source) : null;
+            if (host == null)
+            {
+                return null;
+            }
+            return done => host.Picture("media:" + entry.Source.Key + ":" + entry.Id, () => art.Art(entry), done);
         }
 
         public static string FormatTime(TimeSpan time)

@@ -24,8 +24,9 @@ namespace Silverdash360.Lists
             {
                 items.Add(disc);
             }
-            items.AddRange(library.Recent.Where(t => disc == null || disc.TitleId == 0 || t.TitleId != disc.TitleId)
-                                  .Take(RecentCount));
+            // The profile's played titles with Silverdash's own recent list, which has the plugins' (PLUGINS.md, "Recents").
+            items.AddRange(Plugins.RecentStore.Merge(library.Recent.Where(t => disc == null || disc.TitleId == 0 || t.TitleId != disc.TitleId),
+                                                     RecentCount));
             return items;
         }
 

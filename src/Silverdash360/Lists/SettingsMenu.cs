@@ -71,9 +71,20 @@ namespace Silverdash360.Lists
             };
             // The dashboard's style, after the theme, when there's more than the hub.
             IList<string> shells = ShellRegistry.Ids;
+            int afterStyle = 1;
             if (shells.Count > 1)
             {
-                entries.Insert(1, ShellEntry(context, shells));
+                entries.Insert(afterStyle++, ShellEntry(context, shells));
+            }
+            // The plugins' own entries, then the plugins page, when there are plugins (PLUGINS.md, "Settings").
+            foreach (MenuEntry entry in Plugins.PluginRegistry.MainSettings())
+            {
+                entries.Insert(afterStyle++, entry);
+            }
+            MenuEntry plugins = Plugins.PluginsPage.Entry(context);
+            if (plugins != null)
+            {
+                entries.Insert(afterStyle, plugins);
             }
             // The welcome screen's settings, after the FTP server's switch.
             int basic = entries.IndexOf(entries.First(e => e.Id == FtpServerId)) + 1;

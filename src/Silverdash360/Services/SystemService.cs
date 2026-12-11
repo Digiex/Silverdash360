@@ -34,6 +34,7 @@ namespace Silverdash360.Services
                 return Strings.Get("System.Launch.Corrupt");
             }
             Log.Write("Launching {0}", item);
+            Plugins.PluginRegistry.StopAll();
             using (NativeBuffer record = new NativeBuffer(item.Record))
             {
                 string executable = item.Type == ContentType.XboxOriginalGame ? OriginalXboxExecutable : DefaultExecutable;
@@ -55,6 +56,7 @@ namespace Silverdash360.Services
                 return Strings.Get("System.Launch.Dashboard");
             }
             Log.Write("Launching {0}", executable.DevicePath);
+            Plugins.PluginRegistry.StopAll();
             Xam.XamLoaderLaunchTitleEx(executable.DevicePath, executable.DeviceFolder, null, 0);
             return Strings.Format("System.Launch.Failed", executable.Name);
         }
@@ -68,6 +70,7 @@ namespace Silverdash360.Services
                 Log.Write("Where the dashboard runs from is unknown, so it isn't started again");
                 return;
             }
+            Plugins.PluginRegistry.StopAll();
             // Let the log line and the screen out first.
             System.Threading.Thread.Sleep(300);
             Xam.XamLoaderLaunchTitleEx(device + @"\default.xex", device, null, 0);
@@ -91,6 +94,7 @@ namespace Silverdash360.Services
         {
             ExecutableItem dash = Library.XboxDashboard;
             Log.Write("Returning to the console's dashboard, {0}", dash.DevicePath);
+            Plugins.PluginRegistry.StopAll();
             using (ObjectName link = new ObjectName(SystemLaunchLink))
             using (ObjectName folder = new ObjectName(dash.DeviceFolder))
             {

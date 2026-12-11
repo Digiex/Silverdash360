@@ -12,6 +12,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Silverdash360.Controls;
 using Silverdash360.Core;
+using Silverdash360.Lists;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Services;
@@ -250,7 +251,7 @@ namespace Silverdash360.Pages
             ShowInfo(null);
             TitleEntry shown = title;
             // The details the user gave it come first.
-            Core.Background.Run(() => context.CustomArt.Details(shown) ?? MarketplaceArt.ReadDetails(shown.ArtTitleId),
+            Core.Background.Run(() => shown.Plugin != null ? null : context.CustomArt.Details(shown) ?? MarketplaceArt.ReadDetails(shown.ArtTitleId),
                                 delegate(TitleDetails titleDetails, Exception error)
             {
                 if (titleDetails != null && title == shown)
@@ -309,6 +310,18 @@ namespace Silverdash360.Pages
                     Run = () => { ShowTab(IndexOfTab("achievements")); FocusHelper.Focus(details); },
                 });
             }
+            if (title.Plugin != null)
+            {
+                // A plugin's title: its own actions after Play, and nothing stored on the console (PLUGINS.md).
+                foreach (MenuEntry action in title.Plugin.Title.Actions ?? new List<MenuEntry>())
+                {
+                    MenuEntry run = action;
+                    entries.Add(new ActionEntry { Text = run.Title, Run = () => RunPluginAction(run) });
+                }
+                actions.Items = entries.Cast<object>().ToList();
+                BuildTabs();
+                return;
+            }
             entries.Add(new ActionEntry
             {
                 Text = Strings.Get("Title.Action.StoredContent"),
@@ -323,6 +336,23 @@ namespace Silverdash360.Pages
             actions.Items = entries.Cast<object>().ToList();
 
             BuildTabs();
+        }
+
+        private void RunPluginAction(MenuEntry action)
+        {
+            if (action.Run == null)
+            {
+                return;
+            }
+            try
+            {
+                action.Run();
+            }
+            catch (Exception e)
+            {
+                title.Plugin.Host.Log("action {0}: {1}", action.Title, e);
+                context.ShowStatus(e.Message);
+            }
         }
 
         // Whether the user renamed the title, read when it's shown.

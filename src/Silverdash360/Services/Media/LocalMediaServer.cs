@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Net.Http;
 using System.Text;
 using System.Threading;
 using Silverdash360.Core;
@@ -90,6 +91,246 @@ namespace Silverdash360.Services.Media
         }
 
         private const string RelayPrefix = "/relay/";
+        private const string FetchPrefix = "/fetch/";
+        // Request headers a relay sends, by number in its URLs: a plugin's token, say (PLUGINS.md, "Media").
+        private readonly List<IDictionary<string, string>> headerSets = new List<IDictionary<string, string>>();
+        private const int HeaderSetsKept = 64;
+        private static HttpClient fetcher;
+
+        /// <summary>
+        /// A URL the player can open for media anywhere, https too, fetched with these request headers. An HLS
+        /// playlist it fetches has its variants, segments and keys turned into such URLs too, with the same headers.
+        /// </summary>
+        public Uri RelayFor(Uri remote, IDictionary<string, string> headers)
+        {
+            Start();
+            int set;
+            lock (sync)
+            {
+                headerSets.Add(headers != null ? new Dictionary<string, string>(headers) : new Dictionary<string, string>());
+                if (headerSets.Count > HeaderSetsKept)
+                {
+                    headerSets[headerSets.Count - HeaderSetsKept - 1] = null;
+                }
+                set = headerSets.Count - 1;
+            }
+            return FetchUrl(remote, set);
+        }
+
+        private Uri FetchUrl(Uri remote, int set)
+        {
+            string name = remote.AbsolutePath.Substring(remote.AbsolutePath.LastIndexOf('/') + 1);
+            StringBuilder hex = new StringBuilder();
+            foreach (byte b in Encoding.UTF8.GetBytes(remote.ToString()))
+            {
+                hex.Append(b.ToString("x2"));
+            }
+            return new Uri("http://" + Host + ":" + Port + "/" + token + FetchPrefix + set + "/" + hex + "/" +
+                           Uri.EscapeDataString(name.Length > 0 ? name : "media"), UriKind.Absolute);
+        }
+
+        // Fetches it over HttpClient (https too) with the set's headers and the player's range, and hands the answer
+        // over as it comes; a playlist's URLs are turned into the relay's first.
+        private void Fetch(NativeSocket client, string rest, string method, string range)
+        {
+            string[] parts = rest.Split('/');
+            int set;
+            IDictionary<string, string> headers = null;
+            if (parts.Length < 2 || !int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out set))
+            {
+                Reply(client, "404 Not Found", null);
+                return;
+            }
+            lock (sync)
+            {
+                headers = set >= 0 && set < headerSets.Count ? headerSets[set] : null;
+            }
+            if (headers == null)
+            {
+                Reply(client, "404 Not Found", null);
+                return;
+            }
+            Uri remote = new Uri(FromHex(parts[1]), UriKind.Absolute);
+            lock (sync)
+            {
+                if (fetcher == null)
+                {
+                    // Few connections, soon closed: a title has 32 TCP sockets in all, the player's and this server's
+                    // included, and a closed one is held for a while yet.
+                    fetcher = new HttpClient(new SocketsHttpHandler
+                    {
+                        AllowAutoRedirect = true,
+                        MaxConnectionsPerServer = 4,
+                        PooledConnectionIdleTimeout = TimeSpan.FromSeconds(10),
+                    })
+                    { Timeout = TimeSpan.FromSeconds(30) };
+                }
+            }
+            using (HttpRequestMessage request = new HttpRequestMessage(method == "HEAD" ? HttpMethod.Head : HttpMethod.Get, remote))
+            {
+                foreach (KeyValuePair<string, string> header in headers)
+                {
+                    request.Headers.TryAddWithoutValidation(header.Key, header.Value);
+                }
+                if (range != null)
+                {
+                    request.Headers.TryAddWithoutValidation("Range", range);
+                }
+                using (HttpResponseMessage response = fetcher.SendAsync(request, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult())
+                {
+                    string type = response.Content.Headers.ContentType != null ? response.Content.Headers.ContentType.MediaType ?? "" : "";
+                    bool playlist = type.IndexOf("mpegurl", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    remote.AbsolutePath.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase);
+                    int status = (int)response.StatusCode;
+                    StringBuilder header = new StringBuilder();
+                    header.Append("HTTP/1.1 ").Append(status).Append(' ').Append(StatusText(status)).Append("\r\n");
+                    if (playlist && response.IsSuccessStatusCode)
+                    {
+                        string text = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+                        byte[] body = Encoding.UTF8.GetBytes(RewritePlaylist(text, response.RequestMessage.RequestUri ?? remote, set));
+                        header.Append("Content-Type: application/vnd.apple.mpegurl\r\nContent-Length: ").Append(body.Length).Append("\r\nConnection: close\r\n\r\n");
+                        client.Send(header.ToString());
+                        if (method != "HEAD")
+                        {
+                            SendBytes(client, body);
+                        }
+                        return;
+                    }
+                    if (type.Length > 0)
+                    {
+                        header.Append("Content-Type: ").Append(type).Append("\r\n");
+                    }
+                    long? length = response.Content.Headers.ContentLength;
+                    if (length.HasValue)
+                    {
+                        header.Append("Content-Length: ").Append(length.Value).Append("\r\n");
+                    }
+                    if (response.Content.Headers.ContentRange != null)
+                    {
+                        header.Append("Content-Range: ").Append(response.Content.Headers.ContentRange).Append("\r\n");
+                    }
+                    if (response.Headers.AcceptRanges.Count > 0)
+                    {
+                        header.Append("Accept-Ranges: ").Append(string.Join(", ", response.Headers.AcceptRanges)).Append("\r\n");
+                    }
+                    header.Append("Connection: close\r\n\r\n");
+                    client.Send(header.ToString());
+                    if (method == "HEAD")
+                    {
+                        return;
+                    }
+                    using (Stream stream = response.Content.ReadAsStreamAsync().GetAwaiter().GetResult())
+                    using (NativeBuffer block = new NativeBuffer(BlockSize))
+                    {
+                        int got;
+                        while ((got = stream.Read(block.Bytes, 0, BlockSize)) > 0)
+                        {
+                            client.Send(block, got);
+                        }
+                    }
+                }
+            }
+        }
+
+        private static void SendBytes(NativeSocket client, byte[] body)
+        {
+            using (NativeBuffer block = new NativeBuffer(BlockSize))
+            {
+                for (int at = 0; at < body.Length; at += BlockSize)
+                {
+                    int count = Math.Min(BlockSize, body.Length - at);
+                    Buffer.BlockCopy(body, at, block.Bytes, 0, count);
+                    client.Send(block, count);
+                }
+            }
+        }
+
+        // Variants up to this bandwidth are kept, the best of them; the player decodes in software.
+        private const long MostBandwidth = 3000000;
+
+        // An HLS playlist with each URL (a variant, a segment, a key or a map: a line of its own, or URI="...") made
+        // absolute and turned into the relay's, with the same headers. A master playlist keeps one variant: the
+        // player opens every variant listed at once, a connection each.
+        private string RewritePlaylist(string text, Uri playlist, int set)
+        {
+            StringBuilder written = new StringBuilder();
+            string[] lines = text.Replace("\r\n", "\n").Split('\n');
+            int keep = ChooseVariant(lines);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (keep >= 0 && line.StartsWith("#EXT-X-STREAM-INF", StringComparison.Ordinal) && i != keep)
+                {
+                    // Another variant: this line and its URL, the next line that isn't a comment.
+                    while (i + 1 < lines.Length && (lines[i + 1].Trim().Length == 0 || lines[i + 1].Trim().StartsWith("#")))
+                    {
+                        i++;
+                    }
+                    i++;
+                    continue;
+                }
+                if (line.Length == 0)
+                {
+                    written.Append('\n');
+                    continue;
+                }
+                if (line.StartsWith("#"))
+                {
+                    int at = line.IndexOf("URI=\"", StringComparison.Ordinal);
+                    if (at >= 0)
+                    {
+                        int end = line.IndexOf('"', at + 5);
+                        if (end > at)
+                        {
+                            string uri = line.Substring(at + 5, end - at - 5);
+                            line = line.Substring(0, at + 5) + FetchUrl(new Uri(playlist, uri), set) + line.Substring(end);
+                        }
+                    }
+                    written.Append(line).Append('\n');
+                    continue;
+                }
+                written.Append(FetchUrl(new Uri(playlist, line), set)).Append('\n');
+            }
+            return written.ToString();
+        }
+
+        // The #EXT-X-STREAM-INF line of the variant to keep: the highest bandwidth up to MostBandwidth, else the lowest;
+        // -1 in a playlist with no variants.
+        private static int ChooseVariant(string[] lines)
+        {
+            int best = -1, lowest = -1;
+            long bestRate = -1, lowestRate = long.MaxValue;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (!line.StartsWith("#EXT-X-STREAM-INF", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+                long rate = 0;
+                int at = line.IndexOf("BANDWIDTH=", StringComparison.Ordinal);
+                if (at >= 0)
+                {
+                    int end = at + 10;
+                    while (end < line.Length && char.IsDigit(line[end]))
+                    {
+                        end++;
+                    }
+                    long.TryParse(line.Substring(at + 10, end - at - 10), NumberStyles.Integer, CultureInfo.InvariantCulture, out rate);
+                }
+                if (rate <= MostBandwidth && rate > bestRate)
+                {
+                    best = i;
+                    bestRate = rate;
+                }
+                if (rate < lowestRate)
+                {
+                    lowest = i;
+                    lowestRate = rate;
+                }
+            }
+            return best >= 0 ? best : lowest;
+        }
 
         private static string FromHex(string hex)
         {
@@ -158,6 +399,13 @@ namespace Silverdash360.Services.Media
                 if (parts.Length < 2 || (parts[0] != "GET" && parts[0] != "HEAD"))
                 {
                     Reply(client, "405 Method Not Allowed", null);
+                    return;
+                }
+                if (parts[1].StartsWith("/" + token + FetchPrefix))
+                {
+                    string asked;
+                    headers.TryGetValue("Range", out asked);
+                    Fetch(client, parts[1].Substring(token.Length + 1 + FetchPrefix.Length), parts[0], asked);
                     return;
                 }
                 if (parts[1].StartsWith("/" + token + RelayPrefix))

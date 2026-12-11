@@ -12,6 +12,8 @@ namespace Silverdash360.Model
         App,
         /// <summary>Content of a title that isn't installed, such as saves.</summary>
         Other,
+        /// <summary>A plugin's item in the recent list, such as a video to go on watching: on no shelf.</summary>
+        Media,
     }
 
     /// <summary>
@@ -104,6 +106,9 @@ namespace Silverdash360.Model
 
         public string Name { get; set; }
         public TitleKind Kind { get; set; }
+
+        /// <summary>The plugin's title this is made from (PLUGINS.md); null for the console's.</summary>
+        public Plugins.PluginItem Plugin { get; set; }
         public List<ContentItem> Content { get; private set; }
 
         /// <summary>Executables of the title in a drive's Apps or Games folder.</summary>
@@ -120,6 +125,10 @@ namespace Silverdash360.Model
         {
             get
             {
+                if (Plugin != null)
+                {
+                    return Plugin.Title.Collection ?? Plugin.Host.Name;
+                }
                 if (IsDisc)
                 {
                     return Strings.Get("Title.Source.Disc");
@@ -253,7 +262,7 @@ namespace Silverdash360.Model
             }
         }
 
-        public bool IsInstalled { get { return IsDisc || LaunchItem != null || Executables.Count > 0; } }
+        public bool IsInstalled { get { return Plugin != null || IsDisc || LaunchItem != null || Executables.Count > 0; } }
 
         public long TotalSize { get { return Content.Sum(c => c.BestSize); } }
 
@@ -263,6 +272,10 @@ namespace Silverdash360.Model
         {
             get
             {
+                if (Plugin != null)
+                {
+                    return Plugin.Title.Publisher ?? "";
+                }
                 ContentItem item = LaunchItem ?? Content.FirstOrDefault(c => c.Metadata != null);
                 return item != null && item.Metadata != null ? item.Metadata.Publisher : "";
             }
@@ -272,12 +285,16 @@ namespace Silverdash360.Model
         {
             get
             {
+                if (Plugin != null)
+                {
+                    return Plugin.Title.Description ?? "";
+                }
                 ContentItem item = LaunchItem;
                 return item != null && item.Metadata != null ? item.Metadata.Description : "";
             }
         }
 
-        public string TitleIdText { get { return TitleId.ToString("X8"); } }
+        public string TitleIdText { get { return Plugin != null ? "" : TitleId.ToString("X8"); } }
 
         // A package of a later version than the one picked so far, as an
         // arcade game's newer package is.

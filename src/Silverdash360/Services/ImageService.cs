@@ -128,7 +128,26 @@ namespace Silverdash360.Services
         /// <summary>The title's art; the callback isn't called when there is none.</summary>
         public void TitleArt(TitleEntry title, uint userIndex, Action<ImageSource> done)
         {
+            if (title.Plugin != null)
+            {
+                PluginArt("title:", title, CustomArt.Icon, title.Plugin.Title.Icon, done);
+                return;
+            }
             Get("title:" + title.Key, () => TitlePng(title, userIndex), done);
+        }
+
+        /// <summary>A picture someone else reads, such as a plugin's, kept decoded by its key; the callback isn't called for none.</summary>
+        public void Picture(string key, Func<byte[]> read, Action<ImageSource> done)
+        {
+            Get(key, read, done);
+        }
+
+        // A plugin's title: the art the user gave it, else the plugin's (PLUGINS.md, "Games and apps").
+        private void PluginArt(string kind, TitleEntry title, string customFile, Func<byte[]> plugin, Action<ImageSource> done)
+        {
+            Func<byte[]> read = title.Plugin.Host.GuardRead(plugin);
+            Get(kind + title.Key, () => (Custom != null && CustomArt.FolderOf(title) != null ? Custom.Image(title, customFile) : null) ??
+                                       (read != null ? read() : null), done);
         }
 
         /// <summary>
@@ -137,6 +156,11 @@ namespace Silverdash360.Services
         /// </summary>
         public void BoxArt(TitleEntry title, Action<ImageSource> done)
         {
+            if (title.Plugin != null)
+            {
+                PluginArt("boxart:", title, CustomArt.BoxArt, title.Plugin.Title.BoxArt, done);
+                return;
+            }
             ArtImage("boxart:", title, CustomArt.BoxArt, MarketplaceArt.BoxArt, done);
         }
 
@@ -146,6 +170,11 @@ namespace Silverdash360.Services
         /// </summary>
         public void Backdrop(TitleEntry title, Action<ImageSource> done)
         {
+            if (title.Plugin != null)
+            {
+                PluginArt("backdrop:", title, CustomArt.Background, title.Plugin.Title.Backdrop, done);
+                return;
+            }
             ArtImage("backdrop:", title, CustomArt.Background, MarketplaceArt.Background, done);
         }
 

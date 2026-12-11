@@ -28,6 +28,7 @@ namespace Silverdash360.Lists
         private readonly string countKey;
         private readonly Func<Library, IEnumerable<TitleEntry>> select;
         private readonly string emptyText;
+        private readonly Func<int, string> countText;
 
         /// <summary>
         /// A shelf: id names it in English and keys its settings, header is what's shown, and countKey's .One and
@@ -45,6 +46,14 @@ namespace Silverdash360.Lists
             this.emptyText = emptyText;
             Options = new ShelfOptions(id);
             Settings.Loaded += delegate { OnOptionsChanged(); };
+        }
+
+        /// <summary>A plugin's shelf (PLUGINS.md, "A shelf of its own"): its count said as countText says it.</summary>
+        public Shelf(DashboardContext context, string id, string header, Func<int, string> countText, int order,
+                     Func<Library, IEnumerable<TitleEntry>> select, string emptyText)
+            : this(context, id, header, (string)null, order, select, emptyText)
+        {
+            this.countText = countText;
         }
 
         public string Id { get; private set; }
@@ -114,7 +123,7 @@ namespace Silverdash360.Lists
         /// <summary>"12 games", "1 app".</summary>
         public string CountText(int count)
         {
-            return Strings.Count(countKey, count);
+            return countText != null ? countText(count) : Strings.Count(countKey, count);
         }
 
         /// <summary>What an empty shelf says: still reading, nothing through the filters, or none at all.</summary>
@@ -174,13 +183,27 @@ namespace Silverdash360.Lists
     {
         public static List<Shelf> Create(DashboardContext context)
         {
-            return new List<Shelf>
+            List<Shelf> shelves = new List<Shelf>
             {
                 new Shelf(context, "games", Strings.Get("Hub.Section.Games"), "Library.Games", 20, l => l.Games,
                           Strings.Get("Library.NoGames")),
                 new Shelf(context, "apps", Strings.Get("Hub.Section.Apps"), "Library.Apps", 30, l => l.Apps,
                           Strings.Get("Library.NoApps")),
             };
+            // The shelves plugins declare in their plugin.json, an id taken once.
+            foreach (KeyValuePair<Plugins.PluginInfo, Plugins.PluginShelf> declared in Plugins.PluginRegistry.DeclaredShelves)
+            {
+                string plugin = declared.Key.Id, shelf = declared.Value.Id;
+                if (shelves.Any(s => string.Equals(s.Id, shelf, StringComparison.OrdinalIgnoreCase)) ||
+                    new[] { "home", "media", "me", "settings" }.Contains(shelf, StringComparer.OrdinalIgnoreCase))
+                {
+                    Log.Write("Plugins: {0}'s shelf {1} has an id already taken", plugin, shelf);
+                    continue;
+                }
+                shelves.Add(new Shelf(context, shelf, declared.Value.Name, n => Strings.Count("Library.Titles", n), declared.Value.Order,
+                                      l => Plugins.PluginRegistry.ShelfTitles(l, plugin, shelf), Strings.Get("Library.NoTitles")));
+            }
+            return shelves;
         }
     }
 }

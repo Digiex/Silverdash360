@@ -1854,6 +1854,10 @@ Restart now?</value>
     <value>Nothing here matches the filter. BACK changes it.</value>
     <comment>Shown when the shelf's filter leaves nothing</comment>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>No titles found.</value>
+    <comment>Shown when a plugin's shelf is empty</comment>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>Built into the console</value>
     <comment>Where the Xbox Dashboard is, shown as its location</comment>
@@ -1905,6 +1909,14 @@ Restart now?</value>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Title {0}</value>
     <comment>Name of a title that has no name; {0} is its title ID in hex</comment>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} title</value>
+    <comment>Count of titles on a plugin's shelf</comment>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} titles</value>
+    <comment>Count of titles on a plugin's shelf</comment>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} achievement</value>
@@ -2691,6 +2703,86 @@ Restart now?</value>
     <value>{0} of {1}   X previous   Y next</value>
     <comment>Player queue line; {0} is the position, {1} the number queued; X and Y are controller buttons</comment>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Every plugin is off: a file named plugins-off is beside default.xex.</value>
+    <comment>Plugins page, when that file is there</comment>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Its titles couldn't be listed</value>
+    <comment>A plugin's page, when listing failed</comment>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>No plugins are installed.</value>
+    <comment>Plugins page, empty</comment>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Turned on</value>
+    <comment>A plugin's on/off setting</comment>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>Takes effect the next time Silverdash starts.</value>
+    <comment>Under a plugin's on/off setting</comment>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B back</value>
+    <comment>Legend of a page that only says something</comment>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>The page failed: {0}</value>
+    <comment>A plugin page that threw; {0} the error</comment>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A select   B back</value>
+    <comment>Legend of a plugin's list page</comment>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>This page isn't there.</value>
+    <comment>A plugin page that doesn't exist</comment>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>The plugin isn't running.</value>
+    <comment>A plugin page whose plugin is off or failed</comment>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} didn't start: {1}</value>
+    <comment>Status; {0} a title, {1} the error</comment>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>Built for plugin version {0}; this Silverdash takes version {1}.</value>
+    <comment>Why a plugin is off; {0} its version, {1} Silverdash's</comment>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Failed</value>
+    <comment>A plugin's state</comment>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>Its assembly's name, {0}, is already taken.</value>
+    <comment>Why a plugin is off; {0} an assembly name</comment>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>A plugin's state</comment>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Off at the next start</value>
+    <comment>A plugin's state, turned off this run</comment>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>On</value>
+    <comment>A plugin's state</comment>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>On at the next start</value>
+    <comment>A plugin's state, turned on this run</comment>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Starting</value>
+    <comment>A plugin's state</comment>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Version</value>
+    <comment>A plugin's version row</comment>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Family</value>
     <comment>A gamer zone on Xbox Live, as the Xbox 360 dashboard names it</comment>
@@ -2759,6 +2851,14 @@ Restart now?</value>
     <value>Look for a new version on GitHub</value>
     <comment>Under Settings.CheckForUpdates</comment>
   </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Set the clock from the internet</value>
+    <comment>Setting's name</comment>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>When the console's clock is older than this Silverdash, sets it from time.windows.com</value>
+    <comment>Under Settings.ClockSync on the welcome screen</comment>
+  </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Console time</value>
     <comment>Row in settings: the console's clock</comment>
@@ -2790,14 +2890,6 @@ Restart now?</value>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Every file on the console's drives</value>
     <comment>Under Settings.FileBrowser</comment>
-  </data>
-  <data name="Settings.ClockSync" xml:space="preserve">
-    <value>Set the clock from the internet</value>
-    <comment>Setting's name</comment>
-  </data>
-  <data name="Settings.ClockSync.Description" xml:space="preserve">
-    <value>When the console's clock is older than this Silverdash, sets it from time.windows.com</value>
-    <comment>Under Settings.ClockSync on the welcome screen</comment>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Start the FTP server with Silverdash</value>
@@ -2867,6 +2959,18 @@ Restart now?</value>
     <value>On</value>
     <comment>A setting's value</comment>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Plugins</value>
+    <comment>Settings entry for the plugins page</comment>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>{0} plugin running</value>
+    <comment>Detail of the plugins entry; {0} count</comment>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>{0} plugins running</value>
+    <comment>Detail of the plugins entry; {0} count</comment>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Refresh library</value>
     <comment>Row in settings</comment>
@@ -2915,6 +3019,22 @@ Restart now?</value>
     <value>Find a game or app</value>
     <comment>Under Settings.Search</comment>
   </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Dashboard style</value>
+    <comment>Row in settings: which of the dashboard's looks (shells) is used</comment>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Press A for {1}: the dashboard starts again.</value>
+    <comment>{0} the style in use, {1} the next one</comment>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+    <comment>The built-in dashboard style, of sections side by side</comment>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Starting the dashboard again...</value>
+    <comment>Status line</comment>
+  </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Sign in</value>
     <comment>Row in settings</comment>
@@ -2950,22 +3070,6 @@ Restart now?</value>
   <data name="Settings.SystemVersion" xml:space="preserve">
     <value>System version</value>
     <comment>Row in settings: the console's system software version</comment>
-  </data>
-  <data name="Settings.Shell" xml:space="preserve">
-    <value>Dashboard style</value>
-    <comment>Row in settings: which of the dashboard's looks (shells) is used</comment>
-  </data>
-  <data name="Settings.Shell.Detail" xml:space="preserve">
-    <value>{0}. Press A for {1}: the dashboard starts again.</value>
-    <comment>{0} the style in use, {1} the next one</comment>
-  </data>
-  <data name="Settings.Shell.Hub" xml:space="preserve">
-    <value>Hub</value>
-    <comment>The built-in dashboard style, of sections side by side</comment>
-  </data>
-  <data name="Settings.Shell.Restarting" xml:space="preserve">
-    <value>Starting the dashboard again...</value>
-    <comment>Status line</comment>
   </data>
   <data name="Settings.Theme" xml:space="preserve">
     <value>Theme</value>
@@ -3018,6 +3122,10 @@ Restart now?</value>
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
     <comment>Shelf filter: Xbox LIVE Arcade titles</comment>
+  </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>The console's</value>
+    <comment>Shelf filter: titles that aren't from a plugin</comment>
   </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demos</value>
