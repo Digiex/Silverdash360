@@ -192,6 +192,33 @@ namespace Silverdash360.Native
             }
         }
 
+        // 0x1CA: VOID VdQueryVideoMode(VIDEO_MODE* mode): the output's width,
+        // height, interlaced, widescreen and hi-def words, the refresh rate as
+        // a float, then the video standard, 48 bytes in all.
+        [DllImport("xboxkrnl.exe", EntryPoint = "#458")]
+        private static extern void VdQueryVideoMode(uint mode);
+
+        /// <summary>The mode the console's output is in now.</summary>
+        public static VideoMode CurrentVideoMode(out bool hiDef, out uint standard)
+        {
+            using (NativeBuffer buffer = new NativeBuffer(48))
+            {
+                VdQueryVideoMode(buffer.Address);
+                hiDef = buffer.U32(16) != 0;
+                standard = buffer.U32(24);
+                byte[] refresh = buffer.Slice(20, 4);
+                if (BitConverter.IsLittleEndian)
+                {
+                    Array.Reverse(refresh);
+                }
+                return new VideoMode
+                {
+                    Width = (int)buffer.U32(0), Height = (int)buffer.U32(4), Interlaced = buffer.U32(8) != 0,
+                    Widescreen = buffer.U32(12) != 0, Refresh = BitConverter.ToSingle(refresh, 0),
+                };
+            }
+        }
+
         /// <summary>The AV cable: 3 component HD, 4 HDMI with audio, 6 VGA, 8 HDMI or DVI, and so on.</summary>
         public static uint AVPack()
         {
@@ -362,14 +389,25 @@ namespace Silverdash360.Native
         /// kernel's timings for it (the Xbox Dashboard's 59.94 Hz); false when
         /// it has no such timing.
         /// </summary>
-        public static bool OverrideDisplayMode(int width, int height, bool interlaced, int timing)
+        public static bool OverrideDisplayMode(int width, int height, bool interlaced, int timing, float refresh = 59.94f)
         {
             using (NativeBuffer options = new NativeBuffer(16))
             {
                 options.SetU32(0, 0x10);
                 options.Bytes[0x0C] = (byte)timing;
-                return VdSetDisplayModeOverride((uint)width, (uint)height, 59.94f, interlaced ? 1u : 2u, options.Address) != 0;
+                return VdSetDisplayModeOverride((uint)width, (uint)height, refresh, interlaced ? 1u : 2u, options.Address) != 0;
             }
+        }
+
+        // 0x1D3: DWORD VdSetDisplayMode(DWORD flags): sets the output to the
+        // mode the settings and the override give now; flags 0.
+        [DllImport("xboxkrnl.exe", EntryPoint = "#467")]
+        private static extern uint VdSetDisplayMode(uint flags);
+
+        /// <summary>Sets the output to the mode the settings and any override give now.</summary>
+        public static uint ApplyDisplayMode()
+        {
+            return VdSetDisplayMode(0);
         }
 
         public static void ClearDisplayModeOverride()

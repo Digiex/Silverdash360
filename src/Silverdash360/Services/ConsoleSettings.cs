@@ -1103,6 +1103,7 @@ namespace Silverdash360.Services
             setting.Write(choice.Value);
             SaveTrial(new Trial { Setting = setting, Old = old, New = choice.Value, Interlaced = choice.Interlaced, Timing = 0 });
             Log.Write("Console setting {0} on trial: {1:X8}, was {2:X8}", setting.Title, choice.Value, old);
+            ApplyDisplay();
         }
 
         private static bool Override(uint mode, bool interlaced, int timing)
@@ -1171,13 +1172,24 @@ namespace Silverdash360.Services
                     trial.Setting.Write(trial.New);
                     SaveTrial(trial);
                     Log.Write("Console setting {0}: trying timing {1}", trial.Setting.Title, trial.Timing);
+                    ApplyDisplay();
                     return true;
                 }
                 XConfig.ClearDisplayModeOverride();
             }
             AppStorage.Delete(TrialFile);
             Log.Write("Console setting {0} put back: {1:X8}", trial.Setting.Title, trial.Old);
+            ApplyDisplay();
             return false;
+        }
+
+        // A new start alone keeps the output's mode: the kernel takes the
+        // settings and the override now (VdSetDisplayMode), and Silverdash360
+        // then opens its display again
+        // at the new size.
+        private static void ApplyDisplay()
+        {
+            Log.Write("VdSetDisplayMode: {0:X8}", XConfig.ApplyDisplayMode());
         }
 
         public sealed class Trial
