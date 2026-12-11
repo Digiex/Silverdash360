@@ -312,18 +312,13 @@ namespace Silverdash360.Plugins
             return null;
         }
 
-        // An assembly's name from its metadata, without loading it (AssemblyName.GetAssemblyName isn't on the console).
-        // Null when it can't be read: the plugin then runs through the JIT.
+        // An assembly's name from its file, without loading it. Null when it can't be read: the plugin then runs through
+        // the JIT.
         private static string AssemblyNameOf(PluginInfo info, string path)
         {
             try
             {
-                using (FileStream stream = File.OpenRead(path))
-                using (System.Reflection.PortableExecutable.PEReader pe = new System.Reflection.PortableExecutable.PEReader(stream, System.Reflection.PortableExecutable.PEStreamOptions.PrefetchEntireImage))
-                {
-                    System.Reflection.Metadata.MetadataReader metadata = System.Reflection.Metadata.PEReaderExtensions.GetMetadataReader(pe);
-                    return metadata.GetString(metadata.GetAssemblyDefinition().Name);
-                }
+                return AssemblyName.GetAssemblyName(path).Name;
             }
             catch (Exception e)
             {

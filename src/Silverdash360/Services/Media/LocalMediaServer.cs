@@ -162,8 +162,9 @@ namespace Silverdash360.Services.Media
                         AllowAutoRedirect = true,
                         MaxConnectionsPerServer = 4,
                         PooledConnectionIdleTimeout = TimeSpan.FromSeconds(10),
+                        ConnectCallback = ConnectWideAsync,
                     })
-                    { Timeout = TimeSpan.FromSeconds(30) };
+                    { Timeout = TimeSpan.FromSeconds(15) };
                 }
             }
             using (HttpRequestMessage request = new HttpRequestMessage(method == "HEAD" ? HttpMethod.Head : HttpMethod.Get, remote))
@@ -176,7 +177,20 @@ namespace Silverdash360.Services.Media
                 {
                     request.Headers.TryAddWithoutValidation("Range", range);
                 }
-                using (HttpResponseMessage response = fetcher.SendAsync(request, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult())
+                // A connection each: one kept for the next segment hung when reused, the server having dropped it
+                // unseen (on the devkit, a segment's request had no answer for 30 s, its retry a reset).
+                request.Headers.ConnectionClose = true;
+                HttpResponseMessage sent;
+                try
+                {
+                    sent = fetcher.SendAsync(request, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Media server: {0} {1}{2} failed: {3}", method, remote, range != null ? " " + range : "", e.GetBaseException().Message);
+                    throw;
+                }
+                using (HttpResponseMessage response = sent)
                 {
                     string type = response.Content.Headers.ContentType != null ? response.Content.Headers.ContentType.MediaType ?? "" : "";
                     bool playlist = type.IndexOf("mpegurl", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -194,6 +208,7 @@ namespace Silverdash360.Services.Media
                         {
                             SendBytes(client, body);
                         }
+                        Log.Write("Media server: {0} {1}: {2}, a playlist of {3} bytes", method, remote, status, body.Length);
                         return;
                     }
                     if (type.Length > 0)
@@ -219,16 +234,57 @@ namespace Silverdash360.Services.Media
                     {
                         return;
                     }
-                    using (Stream stream = response.Content.ReadAsStreamAsync().GetAwaiter().GetResult())
-                    using (NativeBuffer block = new NativeBuffer(BlockSize))
+                    long sentBytes = 0;
+                    long started = Environment.TickCount64;
+                    string ended = "done";
+                    try
                     {
-                        int got;
-                        while ((got = stream.Read(block.Bytes, 0, BlockSize)) > 0)
+                        using (Stream stream = response.Content.ReadAsStreamAsync().GetAwaiter().GetResult())
+                        using (NativeBuffer block = new NativeBuffer(BlockSize))
                         {
-                            client.Send(block, got);
+                            int got;
+                            while ((got = stream.Read(block.Bytes, 0, BlockSize)) > 0)
+                            {
+                                client.Send(block, got);
+                                sentBytes += got;
+                            }
                         }
                     }
+                    catch (Exception e)
+                    {
+                        ended = e.GetBaseException().Message;
+                        throw;
+                    }
+                    finally
+                    {
+                        Log.Write("Media server: {0} {1}{2}: {3}, {4} of {5} bytes in {6} ms, {7}", method, remote,
+                                  range != null ? " " + range : "", status, sentBytes, length.HasValue ? length.Value.ToString() : "?",
+                                  Environment.TickCount64 - started, ended);
+                    }
                 }
+            }
+        }
+
+        // A connection with the largest receive buffer the console gives a socket, 255 KB: the TCP window, which bounds
+        // a download per round trip. From a host 15 ms away 16 KB gave 1.15 MB/s, the host's 63 KB 4.2 and 255 KB
+        // 10.4, the 100 Mbit/s link (dotnet-runtime-xenon's CONSOLE.md, "Sockets").
+        private static async System.Threading.Tasks.ValueTask<Stream> ConnectWideAsync(SocketsHttpConnectionContext context,
+                                                                                     System.Threading.CancellationToken cancel)
+        {
+            System.Net.Sockets.Socket socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetwork, System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Tcp)
+            {
+                NoDelay = true,
+            };
+            try
+            {
+                socket.ReceiveBufferSize = 255 * 1024;
+                await socket.ConnectAsync(context.DnsEndPoint, cancel).ConfigureAwait(false);
+                return new System.Net.Sockets.NetworkStream(socket, true);
+            }
+            catch
+            {
+                socket.Dispose();
+                throw;
             }
         }
 
