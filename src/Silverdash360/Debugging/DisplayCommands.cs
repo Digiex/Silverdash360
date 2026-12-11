@@ -25,6 +25,7 @@ namespace Silverdash360.Debugging
         private const ushort VgaSize = 0x15;
         private const uint Widescreen = 0x10000;
         private const uint Letterbox = 0x100000;
+        private const ushort Timings = 0x2B;
         private const uint Pal60 = 0x400000;
 
         public void Register(DebugCommandSet commands)
@@ -36,9 +37,10 @@ namespace Silverdash360.Debugging
                          "Sizes are progressive unless i is given. With test, only asks the kernel whether it has a timing for the mode.", Set);
             commands.Add("display.regs", "<index> [count]", "Display controller registers by index (in hex, as 1964 for the scaler's enable), read " +
                          "straight from the GPU's registers.", Registers);
-            commands.Add("display.clear", "", "Clears the mode override, so the next start takes the cable's resolution setting.", r =>
+            commands.Add("display.clear", "", "Clears the mode override and the mode Silverdash360 takes again at a start, so the next console start takes the display's own.", r =>
             {
                 XConfig.ClearDisplayModeOverride();
+                DisplayModes.Clear();
                 return null;
             });
         }
@@ -68,6 +70,7 @@ namespace Silverdash360.Debugging
             return new JsonObject
             {
                 { "output", output },
+                { "override", Describe(XConfig.DisplayModeOverride()) },
                 { "avPack", pack },
                 { "videoFlags", XConfig.GetU32(User, VideoFlags).ToString("X8") },
                 { "sizeSetting", size == 0 ? null : XConfig.GetU32(User, size).ToString("X8") },
@@ -77,6 +80,10 @@ namespace Silverdash360.Debugging
 
         private static JsonObject Describe(XConfig.VideoMode mode)
         {
+            if (mode == null)
+            {
+                return null;
+            }
             return new JsonObject
             {
                 { "width", mode.Width },
@@ -154,21 +161,43 @@ namespace Silverdash360.Debugging
                     default: throw new DebugException("Not an option: " + r.Args[i]);
                 }
             }
-            if (!XConfig.OverrideDisplayMode(width, height, interlaced, 0, palFlag == 0 ? 50f : 59.94f))
+            // The kernel's timings for the size, as the Xbox Dashboard tries them (0x2B, the cable's alternate timing):
+            // the one at the refresh rate asked for, read back with VdQueryVideoMode as the override gives it.
+            float wanted = palFlag == 0 ? 50f : palFlag == Pal60 ? 60f : 0f;
+            // The kernel matches the override's refresh rate first, then its timing among those.
+            float asked = wanted == 50f ? 50f : 59.94f;
+            int timing = -1;
+            float refresh = 0f;
+            for (int t = 0; t < 4 && XConfig.OverrideDisplayMode(width, height, interlaced, t, asked); t++)
+            {
+                bool hiDef;
+                uint standard;
+                refresh = XConfig.CurrentVideoMode(out hiDef, out standard).Refresh;
+                if (wanted == 0f || Math.Abs(refresh - wanted) < 1f)
+                {
+                    timing = t;
+                    break;
+                }
+            }
+            if (timing < 0)
             {
                 XConfig.ClearDisplayModeOverride();
-                throw new DebugException("The kernel has no timing for " + text + ".");
+                throw new DebugException("The kernel has no timing for " + text + (wanted == 0f ? "" : " at " + wanted + " Hz") + ".");
             }
             if (test)
             {
                 XConfig.ClearDisplayModeOverride();
-                return "The kernel has a timing for " + text;
+                return string.Format(CultureInfo.InvariantCulture, "The kernel has a timing for {0}: {1}, at {2} Hz", text, timing, refresh);
             }
-            ushort size = SizeSetting(XConfig.AVPack());
+            uint pack = XConfig.AVPack();
+            ushort size = SizeSetting(pack);
             if (size != 0)
             {
                 int stored = height == 1080 && !interlaced ? -1080 : height;
                 XConfig.SetU32(User, size, ((uint)width << 16) | (ushort)(short)stored);
+                // Two bits a cable, HDMI's in the fifth pair, as the Display settings keep a timing.
+                int shift = 2 * (int)(pack == 8 ? 4 : pack);
+                XConfig.SetBits(User, Timings, 3u << shift, (uint)timing << shift);
             }
             if (flags != uint.MaxValue)
             {
@@ -178,6 +207,25 @@ namespace Silverdash360.Debugging
             {
                 XConfig.SetBits(User, VideoFlags, Pal60, palFlag);
             }
+            // What the settings give alone, as the kernel works the mode out for the next title: the override is
+            // forgotten then. Where they don't give it, DisplayModes sets it again at each start.
+            XConfig.ClearDisplayModeOverride();
+            bool hd;
+            uint std;
+            XConfig.VideoMode alone = XConfig.CurrentVideoMode(out hd, out std);
+            bool settingsGiveIt = alone.Width == width && alone.Height == height && alone.Interlaced == interlaced &&
+                                  Math.Abs(alone.Refresh - refresh) < 0.5f;
+            XConfig.OverrideDisplayMode(width, height, interlaced, timing, asked);
+            if (settingsGiveIt)
+            {
+                DisplayModes.Clear();
+            }
+            else
+            {
+                DisplayModes.Save(width, height, interlaced, timing, asked);
+            }
+            Log.Write("Display mode {0}: timing {1} at {2} Hz; the settings alone give {3}x{4}{5} at {6} Hz", text, timing,
+                refresh, alone.Width, alone.Height, alone.Interlaced ? "i" : "", alone.Refresh);
             Log.Write("Display mode set to {0} ({1}), starting again", text, r.Text);
             new Thread(delegate()
             {
@@ -187,7 +235,8 @@ namespace Silverdash360.Debugging
                 Log.Write("VdSetDisplayMode: {0:X8}", XConfig.ApplyDisplayMode());
                 SystemService.RestartDashboard();
             }) { IsBackground = true, Name = "Restart" }.Start();
-            return "Starting again at " + text;
+            return string.Format(CultureInfo.InvariantCulture, "Starting again at {0}, timing {1}, {2} Hz; the settings alone give {3}x{4}{5} at {6} Hz",
+                text, timing, refresh, alone.Width, alone.Height, alone.Interlaced ? "i" : "", alone.Refresh);
         }
     }
 }

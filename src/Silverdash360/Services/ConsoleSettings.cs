@@ -1101,9 +1101,21 @@ namespace Silverdash360.Services
                 throw new InvalidOperationException(Strings.Format("Console.Resolution.CantShow", choice.Name));
             }
             setting.Write(choice.Value);
-            SaveTrial(new Trial { Setting = setting, Old = old, New = choice.Value, Interlaced = choice.Interlaced, Timing = 0 });
+            Trial trial = new Trial { Setting = setting, Old = old, New = choice.Value, Interlaced = choice.Interlaced, Timing = 0,
+                                      OldMode = DisplayModes.Saved() };
+            if (setting.ResolutionPack != uint.MaxValue)
+            {
+                SaveMode(trial);
+            }
+            SaveTrial(trial);
             Log.Write("Console setting {0} on trial: {1:X8}, was {2:X8}", setting.Title, choice.Value, old);
             ApplyDisplay();
+        }
+
+        // The mode on trial, taken again at each start (DisplayModes).
+        private static void SaveMode(Trial trial)
+        {
+            DisplayModes.Save((int)(trial.New >> 16), Math.Abs((short)trial.New), trial.Interlaced, trial.Timing, 59.94f);
         }
 
         private static bool Override(uint mode, bool interlaced, int timing)
@@ -1115,7 +1127,7 @@ namespace Silverdash360.Services
         private static void SaveTrial(Trial trial)
         {
             AppStorage.WriteText(TrialFile, (trial.Setting.Id ?? trial.Setting.Title) + "\n" + trial.Old.ToString("X8") + "\n" + trial.New.ToString("X8") +
-                                            "\n" + trial.Timing + "\n" + (trial.Interlaced ? 1 : 0));
+                                            "\n" + trial.Timing + "\n" + (trial.Interlaced ? 1 : 0) + "\n" + (trial.OldMode == null ? "-" : trial.OldMode.Trim()));
         }
 
         /// <summary>The setting on trial and its old value, or null.</summary>
@@ -1137,6 +1149,7 @@ namespace Silverdash360.Services
             {
                 Setting = setting, Old = Convert.ToUInt32(lines[1], 16), New = Convert.ToUInt32(lines[2], 16),
                 Timing = int.Parse(lines[3]), Interlaced = lines[4].Trim() == "1",
+                OldMode = lines.Length >= 6 && lines[5].Trim() != "-" && lines[5].Trim() != "" ? lines[5].Trim() : null,
             };
         }
 
@@ -1149,6 +1162,7 @@ namespace Silverdash360.Services
                 // Two bits a cable, HDMI's in the fifth pair (0x9227E858).
                 int shift = 2 * (int)(pack == PackHdmi ? 4 : pack);
                 XConfig.SetBits(User, Timings, 3u << shift, (uint)trial.Timing << shift);
+                DisplayModes.ClearIfSettingsGiveIt();
             }
             AppStorage.Delete(TrialFile);
         }
@@ -1170,12 +1184,19 @@ namespace Silverdash360.Services
                 {
                     trial.Timing++;
                     trial.Setting.Write(trial.New);
+                    SaveMode(trial);
                     SaveTrial(trial);
                     Log.Write("Console setting {0}: trying timing {1}", trial.Setting.Title, trial.Timing);
                     ApplyDisplay();
                     return true;
                 }
                 XConfig.ClearDisplayModeOverride();
+                // The mode before the trial, as the kernel forgets the override at the next start.
+                DisplayModes.PutBack(trial.OldMode);
+                if (trial.OldMode != null)
+                {
+                    DisplayModes.Restore(false);
+                }
             }
             AppStorage.Delete(TrialFile);
             Log.Write("Console setting {0} put back: {1:X8}", trial.Setting.Title, trial.Old);
@@ -1199,6 +1220,8 @@ namespace Silverdash360.Services
             public uint New;
             public bool Interlaced;
             public int Timing;
+            // The mode DisplayModes held before the trial, or null.
+            public string OldMode;
         }
     }
 }

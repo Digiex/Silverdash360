@@ -38,6 +38,8 @@ public static class Program
     public static int Main(string[] args)
     {
         Log.Sink = line => Console.WriteLine("log: " + line);
+        // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.
+        Silverdash360.Services.DisplayModes.Restore();
         // The language first: it orders the fonts.
         Languages.Start();
         return XboxApp.Run<App>(args.Contains("--native-check") || System.IO.File.Exists("native-check") ? NativeCheck.View : Dashboard.Start,

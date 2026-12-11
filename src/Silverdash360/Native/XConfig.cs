@@ -410,6 +410,34 @@ namespace Silverdash360.Native
             return VdSetDisplayMode(0);
         }
 
+        // 0x1BB: BOOL VdGetDisplayModeOverride(DWORD* width, DWORD* height,
+        // FLOAT* refresh, DWORD* scan, options*): the override in force, if
+        // any; each pointer may be null.
+        [DllImport("xboxkrnl.exe", EntryPoint = "#443")]
+        private static extern int VdGetDisplayModeOverride(uint width, uint height, uint refresh, uint scan, uint options);
+
+        /// <summary>The mode override in force, or null.</summary>
+        public static VideoMode DisplayModeOverride()
+        {
+            using (NativeBuffer buffer = new NativeBuffer(16))
+            {
+                if (VdGetDisplayModeOverride(buffer[0], buffer[4], buffer[8], buffer[12], 0) == 0)
+                {
+                    return null;
+                }
+                byte[] refresh = buffer.Slice(8, 4);
+                if (BitConverter.IsLittleEndian)
+                {
+                    Array.Reverse(refresh);
+                }
+                return new VideoMode
+                {
+                    Width = (int)buffer.U32(0), Height = (int)buffer.U32(4), Interlaced = buffer.U32(12) == 1,
+                    Refresh = BitConverter.ToSingle(refresh, 0),
+                };
+            }
+        }
+
         public static void ClearDisplayModeOverride()
         {
             VdSetDisplayModeOverride(0, 0, 0f, 0, 0);
