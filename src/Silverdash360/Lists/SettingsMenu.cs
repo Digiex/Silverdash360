@@ -119,23 +119,39 @@ namespace Silverdash360.Lists
                                   BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
         }
 
-        // The style in use, and A for the next: saved, then the dashboard starts again with it.
+        // The style in use; A shows the styles as a menu. Another picked is saved, then the dashboard starts again with
+        // it.
         private static MenuEntry ShellEntry(DashboardContext context, IList<string> shells)
         {
-            string current = ShellRegistry.CurrentId ?? shells[0];
-            int at = shells.IndexOf(shells.FirstOrDefault(s => string.Equals(s, current, StringComparison.OrdinalIgnoreCase)));
-            string next = shells[(at + 1) % shells.Count];
+            string current = shells.FirstOrDefault(s => string.Equals(s, ShellRegistry.CurrentId, StringComparison.OrdinalIgnoreCase)) ?? shells[0];
             return new MenuEntry
             {
                 Title = Strings.Get("Settings.Shell"),
-                Detail = Strings.Format("Settings.Shell.Detail", ShellName(current), ShellName(next)),
-                Run = () =>
+                Detail = Strings.Format("Settings.Shell.Detail", ShellName(current)),
+                Run = () => context.OpenChoice(new ChoiceMenu
                 {
-                    Settings.Set(ShellRegistry.SettingKey, next);
-                    Settings.SaveNow();
-                    context.ShowStatus(Strings.Get("Settings.Shell.Restarting"));
-                    SystemService.RestartDashboard();
-                },
+                    Title = Strings.Get("Settings.Shell"),
+                    Items = shells.Select(s => new ChoiceMenu.Item { Key = s, Name = ShellName(s) }).ToList(),
+                    Current = current,
+                    Pick = picked =>
+                    {
+                        if (picked == current)
+                        {
+                            return null;
+                        }
+                        Settings.Set(ShellRegistry.SettingKey, picked);
+                        Settings.SaveNow();
+                        string restarting = Strings.Get("Settings.Shell.Restarting");
+                        context.ShowStatus(restarting);
+                        // After the page has said so, as the language page starts again.
+                        new System.Threading.Thread(delegate()
+                        {
+                            System.Threading.Thread.Sleep(500);
+                            SystemService.RestartDashboard();
+                        }) { IsBackground = true, Name = "Restart" }.Start();
+                        return restarting;
+                    },
+                }),
             };
         }
 

@@ -1,5 +1,6 @@
 // A shelf's options on Avalonia, from ShelfOptionsPage.xaml.cs: which kinds of title it shows, from which storage,
-// sorted how, as covers or a list. A steps a setting on, X back; the shelf follows at once and keeps them. Opened with
+// sorted how, as covers or a list. A steps a setting on (or shows its choices, when it has more than two), X back; the
+// shelf follows at once and keeps them. Opened with
 // ?shelf=, the shelf's section id. Its layout, from ShelfOptionsPage.xaml, is ShelfOptionsPage.axaml.
 using System;
 using System.Collections.Generic;
@@ -36,7 +37,7 @@ namespace Silverdash360.Pages
             this.context = context;
             InitializeComponent();
             items.TileTemplate = new RowTemplate(o => Row((Setting)o)) { IconSize = 0 };
-            items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Step((Setting)e.Item, 1); };
+            items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Invoke((Setting)e.Item); };
             items.ItemButton += delegate(object sender, ItemEventArgs e)
             {
                 if (e.Button == GamePadButton.X && e.Item != null)
@@ -103,8 +104,24 @@ namespace Silverdash360.Pages
                     Set = v => options.APlays = v == "play",
                 },
             };
-            Show(0);
+            Show(e.Back ? items.SelectedIndex : 0);
             FocusHelper.Focus(items);
+        }
+
+        // More than two choices are a menu of them; two step.
+        private void Invoke(Setting setting)
+        {
+            List<ShelfOptions.Choice> choices = setting.Choices();
+            if (choices.Count <= 2)
+            {
+                Step(setting, 1);
+                return;
+            }
+            context.OpenChoice(ChoiceMenu.Of(setting.Title, choices, setting.Get(), v =>
+            {
+                setting.Set(v);
+                shelf.OnOptionsChanged();
+            }));
         }
 
         // Moves a setting to the next or previous of its choices.

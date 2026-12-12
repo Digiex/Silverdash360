@@ -160,6 +160,13 @@ namespace Silverdash360.Modules
             Navigate(new Uri("/Pages/WallpaperPickerPage.xaml" + query, UriKind.Relative));
         }
 
+        /// <summary>A setting's choices as a menu of them (ChoiceMenu).</summary>
+        public void OpenChoice(Lists.ChoiceMenu menu)
+        {
+            Lists.ChoiceMenu.Show(menu);
+            Navigate(new Uri("/Pages/ChoicePage.xaml", UriKind.Relative));
+        }
+
         public void OpenStorage()
         {
             Navigate(new Uri("/Pages/StoragePage.xaml", UriKind.Relative));

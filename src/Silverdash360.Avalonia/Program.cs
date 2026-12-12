@@ -121,6 +121,7 @@ public static class Dashboard
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, TitlePage.Address, () => new TitlePage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, SearchPage.Address, () => new SearchPage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, LanguagePage.Address, () => new LanguagePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ChoicePage.Address, () => new ChoicePage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, WelcomePage.Address, () => new WelcomePage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
         Silverdash360.Shells.ShellPages.Register(Frame, Shell, UpdatePage.Address, () => new UpdatePage(Context));

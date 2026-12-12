@@ -119,13 +119,23 @@ namespace Silverdash360.Modules
             return choices;
         }
 
-        // Where titles come from, when plugins add some (PLUGINS.md, "Shelf options"): the console's, then each
-        // plugin's, then each plugin's collections where it has more than one.
+        // Where titles come from, when plugins add some (PLUGINS.md, "Shelf options"): the console's, then Silverdash's
+        // (every plugin's), then each plugin's, then each plugin's collections where it has more than one.
         private const string ConsoleKey = "console";
+        public const string PluginsKey = "plugins";
         private const string PluginPrefix = "plugin:";
         private const string CollectionPrefix = "collection:";
 
-        private static IEnumerable<Choice> SourceChoices(List<TitleEntry> list)
+        /// <summary>
+        /// Whether a show key is one plugin's or one of its collections: the shells' sections list Silverdash's titles
+        /// together (<see cref="PluginsKey"/>) instead.
+        /// </summary>
+        public static bool IsOnePlugins(string key)
+        {
+            return key.StartsWith(PluginPrefix) || key.StartsWith(CollectionPrefix);
+        }
+
+        private IEnumerable<Choice> SourceChoices(List<TitleEntry> list)
         {
             List<TitleEntry> fromPlugins = list.Where(t => t.Plugin != null).ToList();
             if (fromPlugins.Count == 0)
@@ -135,6 +145,7 @@ namespace Silverdash360.Modules
             if (fromPlugins.Count < list.Count)
             {
                 yield return new Choice { Key = ConsoleKey, Name = Strings.Get("Shelf.Kind.Console") };
+                yield return new Choice { Key = PluginsKey, Name = Strings.Get(shelf == "apps" ? "Shelf.Kind.SilverdashApps" : "Shelf.Kind.SilverdashGames") };
             }
             foreach (IGrouping<string, TitleEntry> plugin in fromPlugins.GroupBy(t => t.Plugin.Host.Id))
             {
@@ -162,6 +173,10 @@ namespace Silverdash360.Modules
             if (key == ConsoleKey)
             {
                 return t => t.Plugin == null;
+            }
+            if (key == PluginsKey)
+            {
+                return t => t.Plugin != null;
             }
             if (key.StartsWith(PluginPrefix))
             {

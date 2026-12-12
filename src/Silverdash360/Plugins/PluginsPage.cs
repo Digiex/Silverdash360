@@ -175,9 +175,29 @@ namespace Silverdash360.Plugins
                             {
                                 return;
                             }
-                            int now = choices.IndexOf(values.Get(setting.Key, setting.Default));
-                            values.Set(setting.Key, choices[(now + 1) % choices.Count]);
-                            changed();
+                            string now = values.Get(setting.Key, setting.Default);
+                            // Two choices step, as a switch does; more are a menu of them.
+                            if (choices.Count <= 2)
+                            {
+                                values.Set(setting.Key, choices[(choices.IndexOf(now) + 1) % choices.Count]);
+                                changed();
+                                return;
+                            }
+                            context.OpenChoice(new ChoiceMenu
+                            {
+                                Title = setting.Title,
+                                Items = choices.Select((c, i) => new ChoiceMenu.Item { Key = c, Name = NameOf(setting, i, c) }).ToList(),
+                                Current = now,
+                                Pick = picked =>
+                                {
+                                    if (picked != now)
+                                    {
+                                        values.Set(setting.Key, picked);
+                                        changed();
+                                    }
+                                    return null;
+                                },
+                            });
                         },
                     };
                 }

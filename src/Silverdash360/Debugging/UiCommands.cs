@@ -75,6 +75,8 @@ namespace Silverdash360.Debugging
             });
             commands.Add("ui.press", "<" + string.Join("|", Buttons.Keys.ToArray()) + "|lt|rt> [count]",
                          "Does what pressing a button does, count times a frame apart.", Press);
+            commands.Add("ui.stick", "<x> <y> [ms]",
+                         "Holds the left stick at x, y (-1 to 1, up positive) for a time (300 ms by default), its event raised each frame on the focused control as the controller's is, then lets it go.", Stick);
             commands.Add("ui.fps", "[ms]", "Frames drawn over a time (2000 ms by default).", Fps);
             commands.Add("ui.scroll", "<steps> [up|down|left|right] [interval ms]",
                          "Moves the focused grid's selection a step a frame, or one each interval (a held D-pad repeats each 180 ms), and times the frames.", Scroll);
@@ -506,6 +508,38 @@ namespace Silverdash360.Debugging
             JsonObject result = Settled();
             result.Add("handled", handled);
             return result;
+        }
+
+        private object Stick(DebugRequest request)
+        {
+            double x = double.Parse(request.Arg(0, "x", true), System.Globalization.CultureInfo.InvariantCulture);
+            double y = double.Parse(request.Arg(1, "y", true), System.Globalization.CultureInfo.InvariantCulture);
+            int duration = Math.Max(0, request.Int(2, 300));
+            int start = Environment.TickCount, frames = 0, handled = 0;
+            do
+            {
+                if (UiThread.Invoke(() => StickOnce(x, y)))
+                {
+                    handled++;
+                }
+                frames++;
+                Thread.Sleep(16);
+            }
+            while (Environment.TickCount - start < duration);
+            UiThread.Invoke(() => StickOnce(0, 0));
+            JsonObject result = Settled();
+            result.Add("frames", frames);
+            result.Add("handled", handled);
+            return result;
+        }
+
+        private bool StickOnce(double x, double y)
+        {
+            UiIdle.Input();
+            Interactive target = Focused() as Interactive ?? Frame;
+            GamePadThumbStickMovedEventArgs args = new GamePadThumbStickMovedEventArgs(GamePadSide.Left, x, y);
+            target.RaiseEvent(args);
+            return args.Handled;
         }
 
         // A trigger pulled and let go: the focused grid pages, as the trigger's

@@ -3024,8 +3024,8 @@ Restart now?</value>
     <comment>Row in settings: which of the dashboard's looks (shells) is used</comment>
   </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
-    <value>{0}. Press A for {1}: the dashboard starts again.</value>
-    <comment>{0} the style in use, {1} the next one</comment>
+    <value>{0}. Press A to pick another: the dashboard starts again with it.</value>
+    <comment>{0} the style in use</comment>
   </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>Hub</value>
@@ -3126,6 +3126,18 @@ Restart now?</value>
   <data name="Shelf.Kind.Console" xml:space="preserve">
     <value>The console's</value>
     <comment>Shelf filter: titles that aren't from a plugin</comment>
+  </data>
+  <data name="Shell.More" xml:space="preserve">
+    <value>More</value>
+    <comment>A dashboard style's last tile when a page has more than fits on the screen: opens the rest as a list</comment>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash games</value>
+    <comment>Shelf filter and category: the games plugins add, such as Starfall</comment>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash apps</value>
+    <comment>Shelf filter and category: the apps plugins add</comment>
   </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demos</value>

@@ -1,0 +1,73 @@
+// A setting's choices as a list (ChoiceMenu), in place of a toggle stepping through them: the setting's name and the
+// choice in use above, the choices below with the one in use marked. A picks one; the page goes back unless picking
+// says something to show instead (the dashboard starting again). Its layout is ChoicePage.axaml.
+using System.Linq;
+using Adk360.Controls;
+using Silverdash360.Core;
+using Silverdash360.Lists;
+using Silverdash360.Modules;
+
+namespace Silverdash360.Pages
+{
+    public sealed partial class ChoicePage : AppPage
+    {
+        public const string Address = "/Pages/ChoicePage.xaml";
+
+        private readonly DashboardContext context;
+        private ChoiceMenu menu;
+        private bool picked;
+
+        public ChoicePage(DashboardContext context)
+        {
+            this.context = context;
+            InitializeComponent();
+            items.TileTemplate = new RowTemplate(o => Row((ChoiceMenu.Item)o)) { IconSize = 0 };
+            items.ItemInvoked += delegate(object sender, ItemEventArgs e) { Pick((ChoiceMenu.Item)e.Item); };
+        }
+
+        protected override void OnNavigatedTo(NavigationArgs e)
+        {
+            menu = ChoiceMenu.Shown;
+            if (menu == null)
+            {
+                Frame?.GoBack();
+                return;
+            }
+            picked = false;
+            StatusText.Text = "";
+            titleText.Text = menu.Title;
+            currentText.Text = menu.NameOf(menu.Current);
+            items.Items = menu.Items.Cast<object>().ToList();
+            ChoiceMenu.Item current = menu.Items.FirstOrDefault(i => i.Key == menu.Current);
+            items.SelectedIndex = current != null ? menu.Items.IndexOf(current) : 0;
+            FocusHelper.Focus(items);
+        }
+
+        private RowData Row(ChoiceMenu.Item item)
+        {
+            return new RowData
+            {
+                Title = item.Name,
+                Subtitle = item.Subtitle,
+                Detail = item.Key == menu.Current ? Strings.Get("SystemSettings.Current") : null,
+            };
+        }
+
+        private void Pick(ChoiceMenu.Item item)
+        {
+            if (picked)
+            {
+                return;
+            }
+            string said = menu.Pick != null ? menu.Pick(item.Key) : null;
+            if (said == null)
+            {
+                Frame?.GoBack();
+                return;
+            }
+            picked = true;
+            StatusText.Text = said;
+            context.ShowStatus(said);
+        }
+    }
+}

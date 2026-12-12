@@ -193,9 +193,11 @@ How Silverdash takes them:
   - It counts as installed.
   - Its page: `TitlePage` has Play, then its `Actions`. It has no stored content, rename or Marketplace details.
 - **Shelf options.** When a shelf has plugin titles, its Show filter gains these choices:
-  - "The console's" (titles from no plugin);
+  - "The console's" (titles from no plugin), and "Silverdash games" or "Silverdash apps" (every plugin's titles);
   - each plugin by name;
   - each of a plugin's collections, when it has more than one.
+
+  A shell's games or apps section lists the console's and Silverdash's as entries, but not each plugin or collection.
 - **A shelf of its own.** A shelf declared in plugin.json is made with the others (`Shelves.Create`), so every shell
   shows it as a section. It holds the plugin's titles whose `Shelf` is its id.
 
