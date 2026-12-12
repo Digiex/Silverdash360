@@ -131,7 +131,10 @@ namespace Silverdash360.Lists
                 Run = () => context.OpenChoice(new ChoiceMenu
                 {
                     Title = Strings.Get("Settings.Shell"),
-                    Items = shells.Select(s => new ChoiceMenu.Item { Key = s, Name = ShellName(s) }).ToList(),
+                    // The hub first, the rest by name.
+                    Items = shells.OrderBy(s => string.Equals(s, HubShell.ShellId, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+                                  .ThenBy(s => ShellName(s), StringComparer.CurrentCultureIgnoreCase)
+                                  .Select(s => new ChoiceMenu.Item { Key = s, Name = ShellName(s) }).ToList(),
                     Current = current,
                     Pick = picked =>
                     {
