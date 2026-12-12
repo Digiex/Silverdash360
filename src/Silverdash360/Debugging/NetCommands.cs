@@ -36,8 +36,9 @@ namespace Silverdash360.Debugging
             commands.Add("net.receive", "<port> <path> [receiveBuffer] [timeoutS] [offset]",
                          "Takes one connection on port and writes what comes to path as the FTP server writes an upload " +
                          "(from offset, keeping what's before it, as after REST or APPE): the bytes, the time and the longest receive.", Receive);
-            commands.Add("net.get", "<host> <port> <path> [receiveBuffer]",
-                         "A plain HTTP GET over a blocking Socket, no HttpClient and no async: the bytes, time and rate.", Get);
+            commands.Add("net.get", "<host> <port> <path> [receiveBuffer] [raw]",
+                         "A plain HTTP GET over a blocking Socket, no HttpClient and no async (raw: over XAM's recv " +
+                         "called directly, as the FTP server reads): the bytes, time and rate.", Get);
         }
 
         private static object Download(DebugRequest request)
@@ -167,6 +168,10 @@ namespace Silverdash360.Debugging
             int port = request.Int(1, 80);
             string path = request.Arg(2, "path", true);
             int buffer = request.Int(3, 0);
+            if (request.Arg(4, "") == "raw")
+            {
+                return GetRaw(host, port, path, buffer);
+            }
             using (var socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetwork,
                                                               System.Net.Sockets.SocketType.Stream,
                                                               System.Net.Sockets.ProtocolType.Tcp))
@@ -189,6 +194,35 @@ namespace Silverdash360.Debugging
                 return new JsonObject
                 {
                     { "receiveBuffer", buffer },
+                    { "bytes", bytes },
+                    { "ms", ms },
+                    { "mbPerS", Math.Round(bytes / 1048576.0 / Math.Max(1, ms) * 1000, 2) },
+                };
+            }
+        }
+
+        private static object GetRaw(string host, int port, string path, int buffer)
+        {
+            NativeSocket.StartNetworking();
+            using (NativeSocket socket = NativeSocket.Connect(NativeSocket.Resolve(host), port))
+            using (NativeBuffer block = new NativeBuffer(Block))
+            {
+                if (buffer > 0)
+                {
+                    socket.SetReceiveBuffer(buffer);
+                }
+                socket.Send("GET " + path + " HTTP/1.0\r\nHost: " + host + "\r\n\r\n");
+                long started = Environment.TickCount64, bytes = 0;
+                int read;
+                while ((read = socket.Receive(block, Block)) > 0)
+                {
+                    bytes += read;
+                }
+                long ms = Environment.TickCount64 - started;
+                return new JsonObject
+                {
+                    { "receiveBuffer", buffer },
+                    { "raw", true },
                     { "bytes", bytes },
                     { "ms", ms },
                     { "mbPerS", Math.Round(bytes / 1048576.0 / Math.Max(1, ms) * 1000, 2) },
