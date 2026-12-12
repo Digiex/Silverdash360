@@ -163,7 +163,8 @@ namespace Silverdash360.Debugging
             int ms = request.Int(1, 0);
             UiThread.Invoke(() =>
             {
-                MediaPlayer player = PlayerPage.Current != null ? PlayerPage.Current.Player : null;
+                // A shell's own player screen isn't a PlayerPage: then the kit's one open player.
+                MediaPlayer player = PlayerPage.Current != null ? PlayerPage.Current.Player : OpenPlayer();
                 if (player == null)
                 {
                     throw new DebugException("Nothing is playing.");

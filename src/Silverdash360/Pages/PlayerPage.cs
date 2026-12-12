@@ -474,7 +474,7 @@ namespace Silverdash360.Pages
                     {
                         throw new NotSupportedException(Strings.Format("MediaPage.CantPlayFiles", format));
                     }
-                    return MediaPlayer.Open(source);
+                    return Media.Open(source);
                 });
             }
             catch (NotSupportedException e)

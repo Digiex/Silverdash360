@@ -5,6 +5,7 @@ using System.IO;
 using System.Net.Http;
 using System.Text;
 using System.Threading;
+using Adk360.Platform;
 using Silverdash360.Core;
 using Silverdash360.Native;
 using Silverdash360.Services.Files;
@@ -131,7 +132,7 @@ namespace Silverdash360.Services.Media
 
         // Fetches it over HttpClient (https too) with the set's headers and the player's range, and hands the answer
         // over as it comes; a playlist's URLs are turned into the relay's first.
-        private void Fetch(NativeSocket client, string rest, string method, string range)
+        private void Fetch(Answer client, string rest, string method, string range)
         {
             string[] parts = rest.Split('/');
             int set;
@@ -205,7 +206,7 @@ namespace Silverdash360.Services.Media
                         {
                             SendBytes(client, body);
                         }
-                        Log.Write("Media server: {0} {1}: {2}, a playlist of {3} bytes", method, remote, status, body.Length);
+                        Log.Write("Media server: {0} {1}: {2}, a playlist of {3} bytes{4}", method, remote, status, body.Length, client.Via);
                         return;
                     }
                     if (type.Length > 0)
@@ -254,9 +255,9 @@ namespace Silverdash360.Services.Media
                     }
                     finally
                     {
-                        Log.Write("Media server: {0} {1}{2}: {3}, {4} of {5} bytes in {6} ms, {7}", method, remote,
+                        Log.Write("Media server: {0} {1}{2}: {3}, {4} of {5} bytes in {6} ms, {7}{8}", method, remote,
                                   range != null ? " " + range : "", status, sentBytes, length.HasValue ? length.Value.ToString() : "?",
-                                  Environment.TickCount64 - started, ended);
+                                  Environment.TickCount64 - started, ended, client.Via);
                     }
                 }
             }
@@ -269,6 +270,9 @@ namespace Silverdash360.Services.Media
         // about 270 KB for all the title's sockets, so the segments to the player on loopback were dropped while the
         // relay, stuck sending, never read upstream.
         // Mux's test stream froze each time with 255 KB and played each time with 63 KB on the devkit (2026-12-12).
+        // The player now takes the server's answers through its callback I/O (Fetch(MediaFetch)), with no loopback,
+        // but several sockets above 64 KB still stall each other once their readers fall behind (the ADK's
+        // docs/media.md, "Network memory"), so the title's buffer stays.
         /// <summary>The receive buffer the relay asks for on its connections, 0 for the title's; media.relaybuffer sets it.</summary>
         public static int UpstreamReceiveBuffer { get; set; }
 
@@ -295,7 +299,7 @@ namespace Silverdash360.Services.Media
             }
         }
 
-        private static void SendBytes(NativeSocket client, byte[] body)
+        private static void SendBytes(Answer client, byte[] body)
         {
             using (NativeBuffer block = new NativeBuffer(BlockSize))
             {
@@ -461,35 +465,12 @@ namespace Silverdash360.Services.Media
                 string[] parts = request.Split(' ');
                 if (parts.Length < 2 || (parts[0] != "GET" && parts[0] != "HEAD"))
                 {
-                    Reply(client, "405 Method Not Allowed", null);
-                    return;
-                }
-                if (parts[1].StartsWith("/" + token + FetchPrefix))
-                {
-                    string asked;
-                    headers.TryGetValue("Range", out asked);
-                    Fetch(client, parts[1].Substring(token.Length + 1 + FetchPrefix.Length), parts[0], asked);
-                    return;
-                }
-                if (parts[1].StartsWith("/" + token + RelayPrefix))
-                {
-                    string asked;
-                    headers.TryGetValue("Range", out asked);
-                    string hex = parts[1].Substring(token.Length + 1 + RelayPrefix.Length);
-                    int slash = hex.IndexOf('/');
-                    Relay(client, new Uri(FromHex(slash >= 0 ? hex.Substring(0, slash) : hex), UriKind.Absolute), parts[0], asked);
-                    return;
-                }
-                string path = PathOf(parts[1]);
-                FileEntry entry = path != null ? files.Stat(path) : null;
-                if (entry == null || entry.IsDirectory)
-                {
-                    Reply(client, "404 Not Found", null);
+                    Reply(new SocketAnswer(client), "405 Method Not Allowed", null);
                     return;
                 }
                 string range;
                 headers.TryGetValue("Range", out range);
-                Send(client, path, entry.Size, range, parts[0] == "HEAD");
+                Route(new SocketAnswer(client), parts[1], parts[0], range);
             }
             catch (Exception e)
             {
@@ -499,6 +480,162 @@ namespace Silverdash360.Services.Media
             finally
             {
                 reader.Dispose();
+            }
+        }
+
+        // Answers a GET or HEAD of target (the path and query) with the Range asked for, if any.
+        private void Route(Answer client, string target, string method, string range)
+        {
+            if (target.StartsWith("/" + token + FetchPrefix))
+            {
+                Fetch(client, target.Substring(token.Length + 1 + FetchPrefix.Length), method, range);
+                return;
+            }
+            if (target.StartsWith("/" + token + RelayPrefix))
+            {
+                string hex = target.Substring(token.Length + 1 + RelayPrefix.Length);
+                int slash = hex.IndexOf('/');
+                Relay(client, new Uri(FromHex(slash >= 0 ? hex.Substring(0, slash) : hex), UriKind.Absolute), method, range);
+                return;
+            }
+            string path = PathOf(target);
+            FileEntry entry = path != null ? files.Stat(path) : null;
+            if (entry == null || entry.IsDirectory)
+            {
+                Reply(client, "404 Not Found", null);
+                return;
+            }
+            Send(client, path, entry.Size, range, method == "HEAD");
+        }
+
+        /// <summary>
+        /// Whether source is one of this server's URLs, which <see cref="Fetch(MediaFetch)"/> serves to the player
+        /// without a socket.
+        /// </summary>
+        public bool Serves(string source)
+        {
+            return source != null && source.StartsWith("http://" + Host + ":" + Port + "/" + token + "/", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// Serves one of this server's URLs to the player through its callback I/O (MediaPlayer.Open(url, fetch)):
+        /// the same answer a request over loopback gets, written into the fetch, with no socket between them. A
+        /// playlist's URLs are this server's too, so its segments come this way as well.
+        /// </summary>
+        public void Fetch(MediaFetch request)
+        {
+            Uri url = new Uri(request.Url, UriKind.Absolute);
+            string range = request.Offset > 0 || request.End > 0
+                ? "bytes=" + request.Offset.ToString(CultureInfo.InvariantCulture) + "-" +
+                  (request.End > 0 ? (request.End - 1).ToString(CultureInfo.InvariantCulture) : "")
+                : null;
+            Route(new FetchAnswer(request), url.PathAndQuery, "GET", range);
+        }
+
+        // Where a handler's answer goes: an HTTP response over a socket, or the player's fetch.
+        private abstract class Answer
+        {
+            // How the answer goes, for the log: empty over a socket.
+            public virtual string Via { get { return ""; } }
+
+            // The status line and headers, as HTTP has them, ending in a blank line.
+            public abstract void Send(string header);
+
+            public abstract void Send(NativeBuffer block, int count);
+        }
+
+        private sealed class SocketAnswer : Answer
+        {
+            private readonly NativeSocket socket;
+
+            public SocketAnswer(NativeSocket socket)
+            {
+                this.socket = socket;
+            }
+
+            public override void Send(string header)
+            {
+                socket.Send(header);
+            }
+
+            public override void Send(NativeBuffer block, int count)
+            {
+                socket.Send(block, count);
+            }
+        }
+
+        // Reads the status and the range from the header; a body from byte 0 where the fetch asked for more (a server
+        // that ignored the Range) is skipped up to the offset asked.
+        private sealed class FetchAnswer : Answer
+        {
+            private readonly MediaFetch fetch;
+            private long skip;
+
+            public FetchAnswer(MediaFetch fetch)
+            {
+                this.fetch = fetch;
+            }
+
+            public override string Via { get { return ", to the player directly"; } }
+
+            public override void Send(string header)
+            {
+                string[] lines = header.Split(new[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                string[] status = lines.Length > 0 ? lines[0].Split(' ') : new string[0];
+                int code;
+                if (status.Length < 2 || !int.TryParse(status[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out code))
+                {
+                    throw new IOException("no status in the answer");
+                }
+                if (code == 404)
+                {
+                    throw new FileNotFoundException(fetch.Url);
+                }
+                if (code >= 400)
+                {
+                    throw new IOException("status " + code);
+                }
+                long length = -1, total = -1;
+                foreach (string line in lines)
+                {
+                    int colon = line.IndexOf(':');
+                    if (colon <= 0)
+                    {
+                        continue;
+                    }
+                    string name = line.Substring(0, colon).Trim();
+                    string value = line.Substring(colon + 1).Trim();
+                    long number;
+                    if (name.Equals("Content-Length", StringComparison.OrdinalIgnoreCase) &&
+                        long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out number))
+                    {
+                        length = number;
+                    }
+                    else if (name.Equals("Content-Range", StringComparison.OrdinalIgnoreCase))
+                    {
+                        int slash = value.LastIndexOf('/');
+                        if (slash >= 0 && long.TryParse(value.Substring(slash + 1), NumberStyles.Integer, CultureInfo.InvariantCulture, out number))
+                        {
+                            total = number;
+                        }
+                    }
+                }
+                if (code == 200)
+                {
+                    total = length;
+                    skip = fetch.Offset;
+                }
+                fetch.Start(total);
+            }
+
+            public override void Send(NativeBuffer block, int count)
+            {
+                int from = (int)Math.Min(skip, count);
+                skip -= from;
+                if (count > from)
+                {
+                    fetch.Write(new ReadOnlySpan<byte>(block.Bytes, from, count - from));
+                }
             }
         }
 
@@ -523,7 +660,7 @@ namespace Silverdash360.Services.Media
             return path.Length > 0 ? path.ToString() : null;
         }
 
-        private void Send(NativeSocket client, string path, long size, string range, bool headOnly)
+        private void Send(Answer client, string path, long size, string range, bool headOnly)
         {
             long start = 0, end = size - 1;
             bool partial = false;
@@ -592,7 +729,7 @@ namespace Silverdash360.Services.Media
 
         // Fetches the remote media with the player's range and hands the
         // answer over as it comes.
-        private static void Relay(NativeSocket client, Uri remote, string method, string range)
+        private static void Relay(Answer client, Uri remote, string method, string range)
         {
             Dictionary<string, string> asked = new Dictionary<string, string>();
             if (range != null)
@@ -655,7 +792,7 @@ namespace Silverdash360.Services.Media
             }
         }
 
-        private static void Reply(NativeSocket client, string status, string headers)
+        private static void Reply(Answer client, string status, string headers)
         {
             client.Send("HTTP/1.1 " + status + "\r\n" + (headers ?? "") + "Content-Length: 0\r\nConnection: close\r\n\r\n");
         }

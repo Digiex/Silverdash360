@@ -42,6 +42,19 @@ namespace Silverdash360.Services.Media
         /// <summary>Serves files on the drives to the player.</summary>
         public LocalMediaServer LocalServer { get; private set; }
 
+        /// <summary>
+        /// Opens a player on what PlayerSource gave: the media server's own URLs (files, relayed streams and their
+        /// playlists) through the player's callback I/O, with no socket on loopback; anything else as it is.
+        /// </summary>
+        public Adk360.Platform.MediaPlayer Open(string source)
+        {
+            if (LocalServer.Serves(source))
+            {
+                return Adk360.Platform.MediaPlayer.Open(source, LocalServer.Fetch);
+            }
+            return Adk360.Platform.MediaPlayer.Open(source);
+        }
+
         /// <summary>The servers found changed, or a search started or ended; on the UI thread.</summary>
         public event EventHandler ServersChanged;
 
