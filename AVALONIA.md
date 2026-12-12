@@ -474,8 +474,8 @@ first switch to it compiles in one extra start, writing the image took 3.8 s onc
 launch, against 10.8 s). The plugin references Silverdash's, the kit's and Avalonia's assemblies without copying them, as a second copy would give types the app doesn't know. One that can't be
 loaded or made, declares another `ApiVersion`, or fails while it registers or shows its home page gives the hub,
 logged as "Shell: ..."; so does a file named `shell-hub` beside `default.xex`, a way back that needs no UI. Settings
-lists "Dashboard style" when there's more than the hub (the plugins by file name, none loaded for it): A picks the
-next, saves it and starts the dashboard again. The first plugin is the Blades shell, in its own repo
+lists "Dashboard style" when there's more than the hub (the plugins by file name, none loaded for it): A shows the
+styles as a menu (ChoiceMenu, since 2026-12-12), and the one picked is saved and the dashboard starts again with it. The first plugin is the Blades shell, in its own repo
 (Silverdash360-Blades).
 
 A shell can also give its own pages in place of Silverdash's (since 2026-12-10, `Shells/ShellPages.cs`): one that is

@@ -249,7 +249,8 @@ rows:
   Silverdash's settings. An off plugin isn't loaded at all.
 - **The settings the plugin declares.** Each shell draws them; the values go in the plugin's `Settings`:
   - `PluginSetting.Switch(key, title, on)`: A turns it on and off.
-  - `PluginSetting.Choice(key, title, values, names)`: A goes to the next value.
+  - `PluginSetting.Choice(key, title, values, names)`: with two values A goes to the other; with more, A shows them
+    as a menu, the one in use marked.
   - `PluginSetting.Text(key, title, description)`: typed on the console's keyboard.
   - `PluginSetting.Action(title, run)`: A runs it.
 
