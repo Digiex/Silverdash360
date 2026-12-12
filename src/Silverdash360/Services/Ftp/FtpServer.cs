@@ -26,7 +26,7 @@ namespace Silverdash360.Services.Ftp
         private readonly object sync = new object();
         private readonly List<FtpSession> sessions = new List<FtpSession>();
         private readonly Random random = new Random();
-        private NativeSocket listener;
+        private System.Net.Sockets.Socket listener;
 
         public FtpServer(XboxFileSystem files)
         {
@@ -109,7 +109,7 @@ namespace Silverdash360.Services.Ftp
             get
             {
                 uint ip = IpAddress;
-                return ip != 0 ? NativeSocket.FormatAddress(ip) : null;
+                return ip != 0 ? NetSockets.FromNumber(ip).ToString() : null;
             }
         }
 
@@ -147,10 +147,8 @@ namespace Silverdash360.Services.Ftp
                     // the one kept isn't replaced.
                     password = NewPassword();
                 }
-                listener = NativeSocket.Listen(Port, 4);
-                uint ignored;
-                int port;
-                listener.LocalEndPoint(out ignored, out port);
+                listener = NetSockets.Listen(Port, 4);
+                int port = listener.LocalPort();
                 ListeningPort = port != 0 ? port : Port;
             }
             Thread thread = new Thread(AcceptLoop) { IsBackground = true, Name = "FTP" };
@@ -162,7 +160,7 @@ namespace Silverdash360.Services.Ftp
 
         public void Stop()
         {
-            NativeSocket closing;
+            System.Net.Sockets.Socket closing;
             List<FtpSession> open;
             lock (sync)
             {
@@ -185,13 +183,13 @@ namespace Silverdash360.Services.Ftp
 
         private void AcceptLoop(object state)
         {
-            NativeSocket socket = (NativeSocket)state;
+            System.Net.Sockets.Socket socket = (System.Net.Sockets.Socket)state;
             while (true)
             {
-                NativeSocket client;
+                System.Net.Sockets.Socket client;
                 try
                 {
-                    client = socket.Accept();
+                    client = socket.AcceptWaiting(null);
                 }
                 catch (Exception e)
                 {

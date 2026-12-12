@@ -86,7 +86,7 @@ namespace Silverdash360.Services
         // The server's time, then the clock set to it; on a worker thread.
         private static DateTime Sync()
         {
-            uint ip = NativeSocket.Resolve(Server);
+            System.Net.IPAddress ip = NetSockets.Resolve(Server);
             Exception last = null;
             for (int attempt = 0; attempt < Attempts; attempt++)
             {
@@ -108,27 +108,26 @@ namespace Silverdash360.Services
             throw last;
         }
 
-        private static DateTime Ask(uint ip)
+        private static DateTime Ask(System.Net.IPAddress ip)
         {
-            using (NativeSocket socket = NativeSocket.Udp())
-            using (NativeBuffer reply = new NativeBuffer(48))
+            using (System.Net.Sockets.Socket socket = NetSockets.Udp())
             {
+                byte[] reply = new byte[48];
                 // A client's request: no leap warning, version 3, mode 3 (client); the rest zero.
                 byte[] request = new byte[48];
                 request[0] = 0x1B;
                 int sent = Environment.TickCount;
-                socket.SendTo(request, ip, Port);
+                socket.SendTo(request, new System.Net.IPEndPoint(ip, Port));
                 if (!socket.WaitReadable(ReplyWaitMs))
                 {
                     throw new TimeoutException("no answer in " + ReplyWaitMs + " ms");
                 }
-                uint from;
-                int port;
-                int length = socket.ReceiveFrom(reply, out from, out port);
+                System.Net.EndPoint from = new System.Net.IPEndPoint(System.Net.IPAddress.Any, 0);
+                int length = socket.ReceiveFrom(reply, ref from);
                 int roundTrip = Environment.TickCount - sent;
-                byte mode = (byte)(reply.Bytes[0] & 7), stratum = reply.Bytes[1];
+                byte mode = (byte)(reply[0] & 7), stratum = reply[1];
                 // The transmit time: seconds from 1900, then a 32-bit fraction.
-                uint seconds = reply.U32(40), fraction = reply.U32(44);
+                uint seconds = BigEndian.U32(reply, 40), fraction = BigEndian.U32(reply, 44);
                 if (length < 48 || mode != 4 || stratum == 0 || stratum > 15 || seconds == 0)
                 {
                     throw new InvalidOperationException(string.Format(

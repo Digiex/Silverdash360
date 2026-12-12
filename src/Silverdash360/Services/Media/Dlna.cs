@@ -44,9 +44,10 @@ namespace Silverdash360.Services.Media
         public static List<string> Ask(string target, int milliseconds, Action<uint, int> from)
         {
             List<string> answers = new List<string>();
-            using (NativeSocket socket = NativeSocket.Udp())
-            using (NativeBuffer buffer = new NativeBuffer(0x2000))
+            using (System.Net.Sockets.Socket socket = NetSockets.Udp())
             {
+                byte[] buffer = new byte[0x2000];
+                System.Net.IPEndPoint group = new System.Net.IPEndPoint(NetSockets.FromNumber(Group), Port);
                 byte[] search = Encoding.UTF8.GetBytes(
                     "M-SEARCH * HTTP/1.1\r\n" +
                     "HOST: 239.255.255.250:1900\r\n" +
@@ -55,8 +56,8 @@ namespace Silverdash360.Services.Media
                     "ST: " + target + "\r\n" +
                     "USER-AGENT: Silverdash360 UPnP/1.0 DLNADOC/1.50\r\n\r\n");
                 // Twice: a datagram can go missing.
-                socket.SendTo(search, Group, Port);
-                socket.SendTo(search, Group, Port);
+                socket.SendTo(search, group);
+                socket.SendTo(search, group);
                 int deadline = Environment.TickCount + milliseconds;
                 while (true)
                 {
@@ -65,14 +66,14 @@ namespace Silverdash360.Services.Media
                     {
                         break;
                     }
-                    uint ip;
-                    int port;
-                    int received = socket.ReceiveFrom(buffer, out ip, out port);
+                    System.Net.EndPoint sender = new System.Net.IPEndPoint(System.Net.IPAddress.Any, 0);
+                    int received = socket.ReceiveFrom(buffer, ref sender);
                     if (from != null)
                     {
-                        from(ip, port);
+                        System.Net.IPEndPoint answered = (System.Net.IPEndPoint)sender;
+                        from(NetSockets.ToNumber(answered.Address), answered.Port);
                     }
-                    answers.Add(Encoding.UTF8.GetString(buffer.Bytes, 0, received));
+                    answers.Add(Encoding.UTF8.GetString(buffer, 0, received));
                 }
             }
             return answers;

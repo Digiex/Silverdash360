@@ -142,7 +142,7 @@ src/Silverdash360/
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
   Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
   Modules/    The hub's sections and the registry they're listed in
@@ -157,7 +157,7 @@ tests/        The tests that run over the debug server, and a client for it
 2. **中繼資料**：對每個套件使用 `XamContentGetMetaDataInternal`，取得名稱、說明、發行商、版本、大小和縮圖。
 3. **設定檔**：`XamUserGetSigninInfo`、用於玩家卡的 `XamUserReadProfileSettings`、`XamUserCreateTitlesPlayedEnumerator` 和 `XamUserCreateAchievementEnumerator`，以及用於遊戲圖示和玩家圖示的 `XamReadTile`。
 4. **啟動**：在確認套件沒有部分下載或損毀後，以套件的記錄呼叫 `XamContentLaunchImageInternalEx`。來自 Apps 或 Games 資料夾的執行檔，以 `XamLoaderLaunchTitleEx` 和旗標 0 啟動，並以其資料夾作為 D: 磁碟機。
-5. **FTP**：主機的 Winsock（`NetDll_socket`、`bind`、`listen`、`accept`...）在專屬的執行緒上執行，並在磁碟機的裝置路徑上使用核心的檔案呼叫。
+5. **FTP**：主機的 Winsock（`Socket`: `Services/NetSockets.cs`）在專屬的執行緒上執行，並在磁碟機的裝置路徑上使用核心的檔案呼叫。
 
 `LibraryCache` 會將記錄和標頭中繼資料保存在儀表板安裝資料夾的 `Data` 資料夾中：主機的套件以及 Apps 和 Games 的執行檔，不論誰登入都相同，保存在 `library.bin` 中；每個設定檔自己的套件（其存檔和主題）則保存在 `Profiles\<offline XUID>.bin` 中。只要設定檔的列舉找到了某個套件，它就屬於該設定檔，不論其記錄中的 XUID 為何。啟動時會先顯示已儲存的收藏庫，即主機的套件加上已登入設定檔的套件。接著只重新列出會啟動遊戲和應用程式的類型，以及光碟安裝和主題：在主機上，每列出一種類型就要花費超過 2 秒，不論它有多少套件，另外每個套件約 16 毫秒，而這些類型的套件只佔數千個中的幾百個。這九種類型會同時列出，每種一個執行緒，因為主機的列舉可以重疊：依序進行要 25 秒，同時進行只要 13 秒（偵錯伺服器的 `library.types` 會為兩者計時）。附加功能、存檔、虛擬人偶項目、影片等則維持已儲存的狀態；項目的頁面會重新列出該項目的套件（包含應用程式的附加功能，例如 Air Band，會保留在其中找到的內容），而設定中的 **重新整理收藏庫** 會列出所有內容。只有檔案中沒有記錄的套件才會讀取其標頭。沒有人登入時，只會顯示主機的套件。從指南登入或登出設定檔時，只會變更設定檔的部分：讀取新設定檔的檔案和列舉，重新建立它和舊設定檔涉及的項目（只有遊玩統計和存檔變更時則複製），主機的套件則保持不變。在重新整理期間登入，會暫停重新整理，直到顯示設定檔為止。偵錯伺服器的 `library.profile` 會逐步為該過程計時，並與完整建立的結果比對。讀取收藏庫、圖片和 Marketplace 會在使用者移動時暫停 (`UiIdle`)，而儲存時會先寫入新檔案再取代舊檔案，因此在中途啟動遊戲也不會遺失資料。
 

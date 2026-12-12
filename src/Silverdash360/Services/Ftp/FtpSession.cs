@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using Silverdash360.Native;
@@ -25,10 +26,10 @@ namespace Silverdash360.Services.Ftp
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 
         private readonly FtpServer server;
-        private readonly NativeSocket control;
-        private readonly NativeBuffer input = new NativeBuffer(1024);
+        private readonly Socket control;
+        private readonly byte[] input = new byte[1024];
         private readonly StringBuilder pending = new StringBuilder();
-        private NativeSocket passive;
+        private Socket passive;
         private uint activeAddress;
         private int activePort;
         private string directory = "/";
@@ -36,9 +37,9 @@ namespace Silverdash360.Services.Ftp
         private bool loggedIn;
         private long restartAt;
         private string renameFrom;
-        private bool closed;
+        private volatile bool closed;
 
-        public FtpSession(FtpServer server, NativeSocket control)
+        public FtpSession(FtpServer server, Socket control)
         {
             this.server = server;
             this.control = control;
@@ -79,7 +80,6 @@ namespace Silverdash360.Services.Ftp
             finally
             {
                 Close();
-                input.Dispose();
                 server.Report("FTP client disconnected");
             }
         }
@@ -273,13 +273,11 @@ namespace Silverdash360.Services.Ftp
         private void EnterPassive(bool extended)
         {
             ClosePassive();
-            passive = NativeSocket.Listen(0, 1);
-            uint ignored, ip;
-            int port, controlPort;
-            passive.LocalEndPoint(out ignored, out port);
+            passive = NetSockets.Listen(0, 1);
+            int port = passive.LocalPort();
             // Clients connect back to the address they reached us on. The
             // console reports 0.0.0.0 for it, so take its own address then.
-            control.LocalEndPoint(out ip, out controlPort);
+            uint ip = control.LocalAddress();
             if (ip == 0)
             {
                 ip = server.IpAddress;
@@ -347,7 +345,7 @@ namespace Silverdash360.Services.Ftp
         // The data connection: the client connects to the passive port, or
         // in active mode we connect to the client. Either gives up after a
         // while, so a client that can't connect doesn't hold the session.
-        private NativeSocket OpenData()
+        private Socket OpenData()
         {
             if (passive == null && activePort == 0)
             {
@@ -359,14 +357,14 @@ namespace Silverdash360.Services.Ftp
             {
                 if (passive != null)
                 {
-                    if (!passive.WaitReadable(DataTimeout))
+                    if (!passive.WaitReadable(DataTimeout, () => closed))
                     {
                         Reply(425, "The data connection didn't arrive.");
                         return null;
                     }
-                    return passive.Accept();
+                    return passive.AcceptWaiting(() => closed);
                 }
-                return NativeSocket.Connect(activeAddress, activePort);
+                return NetSockets.Connect(NetSockets.FromNumber(activeAddress), activePort);
             }
             catch (IOException e)
             {
@@ -400,14 +398,14 @@ namespace Silverdash360.Services.Ftp
                 text.AppendFormat(Invariant, "{0} 1 xbox xbox {1,12} {2} {3}\r\n",
                                   entry.IsDirectory ? "drwxr-xr-x" : "-rw-r--r--", entry.Size, when, entry.Name);
             }
-            NativeSocket data = OpenData();
+            Socket data = OpenData();
             if (data == null)
             {
                 return;
             }
             using (data)
             {
-                data.Send(text.ToString());
+                data.SendText(text.ToString());
             }
             Reply(226, entries.Count + " entries.");
         }
@@ -418,7 +416,7 @@ namespace Silverdash360.Services.Ftp
             restartAt = 0;
             using (KernelFile file = Files.OpenRead(path))
             {
-                NativeSocket data = OpenData();
+                Socket data = OpenData();
                 if (data == null)
                 {
                     return;
@@ -430,7 +428,7 @@ namespace Silverdash360.Services.Ftp
                     int read;
                     while (!closed && (read = file.Read(buffer, buffer.Length, offset)) > 0)
                     {
-                        data.Send(buffer, read);
+                        data.SendAll(buffer.Bytes, 0, read);
                         offset += read;
                         sent += read;
                     }
@@ -453,7 +451,7 @@ namespace Silverdash360.Services.Ftp
             }
             using (KernelFile file = Files.OpenWrite(path, start > 0))
             {
-                NativeSocket data = OpenData();
+                Socket data = OpenData();
                 if (data == null)
                 {
                     return;
@@ -477,7 +475,7 @@ namespace Silverdash360.Services.Ftp
         /// receive gives one window, the title's 63 KB, and a window not read while a write ran stopped the sender
         /// (one upload 10.0 MB/s with the writes in line, 11.3 without; the devkit, 2026-12-12).
         /// </summary>
-        internal static long Receive(NativeSocket data, KernelFile file, long offset, Func<bool> stop, out int longestWait)
+        internal static long Receive(Socket data, KernelFile file, long offset, Func<bool> stop, out int longestWait)
         {
             longestWait = 0;
             object sync = new object();
@@ -547,7 +545,7 @@ namespace Silverdash360.Services.Ftp
                     if (!stop())
                     {
                         long asked = Environment.TickCount64;
-                        received = data.Receive(buffers[current], filled, WriteSize - filled);
+                        received = data.ReceiveWaiting(buffers[current].Bytes, filled, WriteSize - filled, stop);
                         longestWait = (int)Math.Max(longestWait, Environment.TickCount64 - asked);
                     }
                     ended = received <= 0;
@@ -581,7 +579,7 @@ namespace Silverdash360.Services.Ftp
 
         private void Send(string text)
         {
-            control.Send(text);
+            control.SendText(text);
         }
 
         // A command line, or null when the client has gone.
@@ -600,12 +598,12 @@ namespace Silverdash360.Services.Ftp
                 {
                     return null;
                 }
-                int received = control.Receive(input, input.Length);
+                int received = control.ReceiveWaiting(input, 0, input.Length, () => closed);
                 if (received == 0)
                 {
                     return null;
                 }
-                pending.Append(Encoding.UTF8.GetString(input.Bytes, 0, received));
+                pending.Append(Encoding.UTF8.GetString(input, 0, received));
             }
         }
     }

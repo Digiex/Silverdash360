@@ -142,7 +142,7 @@ src/Silverdash360/
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
   Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
   Modules/    The hub's sections and the registry they're listed in
@@ -157,7 +157,7 @@ tests/        The tests that run over the debug server, and a client for it
 2. **元数据**：对每个内容包使用 `XamContentGetMetaDataInternal`，获取名称、说明、发行商、版本、大小和缩略图。
 3. **档案**：`XamUserGetSigninInfo`、用于玩家名片的 `XamUserReadProfileSettings`、`XamUserCreateTitlesPlayedEnumerator` 和 `XamUserCreateAchievementEnumerator`，以及用于游戏图标和玩家图片的 `XamReadTile`。
 4. **启动**：在确认内容包没有部分下载或损坏后，用内容包的记录调用 `XamContentLaunchImageInternalEx`。来自 Apps 或 Games 文件夹的可执行文件，用 `XamLoaderLaunchTitleEx` 和标志 0 启动，并以其文件夹作为 D: 驱动器。
-5. **FTP**：主机的 Winsock（`NetDll_socket`、`bind`、`listen`、`accept`...）在专用的线程上运行，并在驱动器的设备路径上使用内核的文件调用。
+5. **FTP**：主机的 Winsock（`Socket`: `Services/NetSockets.cs`）在专用的线程上运行，并在驱动器的设备路径上使用内核的文件调用。
 
 `LibraryCache` 会把记录和标头元数据保存在仪表板安装文件夹的 `Data` 文件夹中：主机的内容包以及 Apps 和 Games 的可执行文件，无论谁登录都相同，保存在 `library.bin` 中；每个档案自己的内容包（其存档和主题）则保存在 `Profiles\<offline XUID>.bin` 中。只要档案的枚举找到了某个内容包，它就属于该档案，无论其记录中的 XUID 是什么。启动时会先显示已保存的收藏库，即主机的内容包加上已登录档案的内容包。接着只重新列出会启动游戏和应用程序的类型，以及光盘安装和主题：在主机上，每列出一种类型就要花费超过 2 秒，无论它有多少内容包，另外每个内容包约 16 毫秒，而这些类型的内容包只占数千个中的几百个。这九种类型会同时列出，每种一个线程，因为主机的枚举可以重叠：依次进行要 25 秒，同时进行只要 13 秒（调试服务器的 `library.types` 会为两者计时）。附加内容、存档、虚拟形象物品、视频等则保持已保存的状态；项目的页面会重新列出该项目的内容包（包含应用程序的附加内容，例如 Air Band，会保留在其中找到的内容），而设置中的 **刷新收藏库** 会列出所有内容。只有文件中没有记录的内容包才会读取其标头。没有人登录时，只会显示主机的内容包。从指南登录或注销档案时，只会更改档案的部分：读取新档案的文件和枚举，重新构建它和旧档案涉及的项目（只有游玩统计和存档更改时则复制），主机的内容包则保持不变。在刷新期间登录，会暂停刷新，直到显示档案为止。调试服务器的 `library.profile` 会逐步为该过程计时，并与完整构建的结果比对。读取收藏库、图片和 Marketplace 会在用户移动时暂停 (`UiIdle`)，而保存时会先写入新文件再替换旧文件，因此在中途启动游戏也不会丢失数据。
 

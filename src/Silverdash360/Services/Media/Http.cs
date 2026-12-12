@@ -2,22 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Net;
+using System.Net.Http;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using Silverdash360.Core;
-using Silverdash360.Native;
-using Silverdash360.Services.Ftp;
 using Silverlight360;
 
 namespace Silverdash360.Services.Media
 {
     /// <summary>
-    /// A small HTTP/1.1 client on the console's plain sockets, for media
-    /// servers on the local network (their descriptions and their SOAP
-    /// actions) and the Xbox Marketplace's images and catalog. Servers are
-    /// named by IPv4 address, as DLNA servers name themselves, or by a host
-    /// name the console's DNS looks up. It runs on the calling thread only:
-    /// the platform's own HttpWebRequest works on the UI thread, which a
-    /// slow server then holds up.
+    /// Plain HTTP for media servers on the local network (their descriptions and their SOAP actions), the relay of
+    /// their streams and the Xbox Marketplace's images and catalog, over .NET's HttpClient. Each call blocks its
+    /// thread until the status and headers are in; the body is read as it's asked for. Redirects are left to the
+    /// caller, and the body comes as the server sent it, without the chunked framing.
     /// </summary>
     public static class Http
     {
@@ -43,7 +42,8 @@ namespace Silverdash360.Services.Media
         public static Uri Offline(Uri url)
         {
             string mode = OfflineMode;
-            if (mode == null || NativeSocket.ParseAddress(url.Host) != 0)
+            IPAddress address;
+            if (mode == null || IPAddress.TryParse(url.Host, out address))
             {
                 return url;
             }
@@ -53,10 +53,26 @@ namespace Silverdash360.Services.Media
 
         public sealed class Response : IDisposable
         {
-            internal SocketReader Reader;
+            private HttpResponseMessage message;
+            private Stream body;
 
             public int Status;
             public Dictionary<string, string> Headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            internal Response(HttpResponseMessage message, Stream body)
+            {
+                this.message = message;
+                this.body = body;
+                Status = (int)message.StatusCode;
+                foreach (KeyValuePair<string, IEnumerable<string>> header in message.Headers)
+                {
+                    Headers[header.Key] = string.Join(", ", header.Value);
+                }
+                foreach (KeyValuePair<string, IEnumerable<string>> header in message.Content.Headers)
+                {
+                    Headers[header.Key] = string.Join(", ", header.Value);
+                }
+            }
 
             public string Header(string name)
             {
@@ -75,70 +91,89 @@ namespace Silverdash360.Services.Media
                 }
             }
 
-            /// <summary>The whole body as text, chunked or not.</summary>
+            /// <summary>Up to count bytes of the body; 0 at its end. Throws when the server sends nothing for a while.</summary>
+            public int Read(byte[] target, int offset, int count)
+            {
+                using (CancellationTokenSource wait = new CancellationTokenSource(Timeout))
+                {
+                    try
+                    {
+                        return body.ReadAsync(target, offset, count, wait.Token).GetAwaiter().GetResult();
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        throw new IOException(Strings.Get("MediaSource.Http.NoAnswer"));
+                    }
+                }
+            }
+
+            /// <summary>The whole body as text.</summary>
             public string ReadText()
             {
                 byte[] bytes = ReadBytes();
                 return Encoding.UTF8.GetString(bytes, 0, bytes.Length);
             }
 
-            /// <summary>The whole body, chunked or not.</summary>
+            /// <summary>The whole body.</summary>
             public byte[] ReadBytes()
             {
-                MemoryStream body = new MemoryStream();
+                long length = ContentLength;
+                MemoryStream all = new MemoryStream(length > 0 && length < int.MaxValue ? (int)length : 0x4000);
                 byte[] block = new byte[0x4000];
-                if (string.Equals(Header("Transfer-Encoding"), "chunked", StringComparison.OrdinalIgnoreCase))
+                int got;
+                while ((got = Read(block, 0, block.Length)) > 0)
                 {
-                    while (true)
-                    {
-                        string size = Reader.ReadLine();
-                        int semicolon = size.IndexOf(';');
-                        int chunk = int.Parse(semicolon < 0 ? size.Trim() : size.Substring(0, semicolon).Trim(),
-                                              NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-                        if (chunk == 0)
-                        {
-                            break;
-                        }
-                        Copy(body, block, chunk);
-                        Reader.ReadLine();
-                    }
+                    all.Write(block, 0, got);
                 }
-                else
+                if (length >= 0 && all.Length < length)
                 {
-                    long length = ContentLength;
-                    if (length >= 0)
-                    {
-                        Copy(body, block, length);
-                    }
-                    else
-                    {
-                        int got;
-                        while ((got = Reader.Read(block, 0, block.Length)) > 0)
-                        {
-                            body.Write(block, 0, got);
-                        }
-                    }
+                    throw new IOException(Strings.Get("MediaSource.Http.ClosedEarly"));
                 }
-                return body.ToArray();
-            }
-
-            private void Copy(MemoryStream body, byte[] block, long count)
-            {
-                while (count > 0)
-                {
-                    int got = Reader.Read(block, 0, (int)Math.Min(block.Length, count));
-                    if (got <= 0)
-                    {
-                        throw new IOException(Strings.Get("MediaSource.Http.ClosedEarly"));
-                    }
-                    body.Write(block, 0, got);
-                    count -= got;
-                }
+                return all.ToArray();
             }
 
             public void Dispose()
             {
-                Reader.Dispose();
+                if (body != null)
+                {
+                    body.Dispose();
+                    body = null;
+                }
+                if (message != null)
+                {
+                    message.Dispose();
+                    message = null;
+                }
+            }
+        }
+
+        private static readonly object ClientLock = new object();
+        private static HttpClient client;
+
+        // One client for every server: few connections, soon closed, as a title has 32 TCP sockets in all.
+        private static HttpClient Client
+        {
+            get
+            {
+                lock (ClientLock)
+                {
+                    if (client == null)
+                    {
+                        client = new HttpClient(new SocketsHttpHandler
+                        {
+                            AllowAutoRedirect = false,
+                            AutomaticDecompression = DecompressionMethods.None,
+                            UseCookies = false,
+                            UseProxy = false,
+                            ConnectTimeout = TimeSpan.FromMilliseconds(Timeout),
+                            MaxConnectionsPerServer = 4,
+                            PooledConnectionIdleTimeout = TimeSpan.FromSeconds(10),
+                        })
+                        { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
+                        client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "Silverdash360 UPnP/1.0 DLNADOC/1.50");
+                    }
+                    return client;
+                }
             }
         }
 
@@ -146,67 +181,63 @@ namespace Silverdash360.Services.Media
         public static Response Send(string method, Uri url, IDictionary<string, string> headers, byte[] body)
         {
             url = Offline(url);
-            uint ip = NativeSocket.Resolve(url.Host);
             Activity.Art = "connecting to " + url.Host;
-            NativeSocket socket = NativeSocket.Connect(ip, url.Port);
-            SocketReader reader = new SocketReader(socket);
-            try
+            using (HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(method), url))
             {
-                StringBuilder request = new StringBuilder();
-                // Silverlight 3's Uri has no PathAndQuery.
-                request.Append(method).Append(' ').Append(url.AbsolutePath).Append(url.Query).Append(" HTTP/1.1\r\n");
-                // Without the default port: content delivery networks can
-                // refuse a host they don't know with it.
-                request.Append("Host: ").Append(url.Host);
-                if (url.Port != 80)
-                {
-                    request.Append(':').Append(url.Port);
-                }
-                request.Append("\r\n");
-                request.Append("User-Agent: Silverdash360 UPnP/1.0 DLNADOC/1.50\r\n");
-                request.Append("Connection: close\r\n");
+                string type = null;
                 if (headers != null)
                 {
                     foreach (KeyValuePair<string, string> header in headers)
                     {
-                        request.Append(header.Key).Append(": ").Append(header.Value).Append("\r\n");
+                        if (string.Equals(header.Key, "Content-Type", StringComparison.OrdinalIgnoreCase))
+                        {
+                            type = header.Value;
+                        }
+                        else
+                        {
+                            request.Headers.TryAddWithoutValidation(header.Key, header.Value);
+                        }
                     }
                 }
                 if (body != null)
                 {
-                    request.Append("Content-Length: ").Append(body.Length).Append("\r\n");
-                }
-                request.Append("\r\n");
-                socket.Send(request.ToString());
-                if (body != null && body.Length > 0)
-                {
-                    using (NativeBuffer buffer = new NativeBuffer(body))
+                    request.Content = new ByteArrayContent(body);
+                    if (type != null)
                     {
-                        socket.Send(buffer, body.Length);
+                        request.Content.Headers.TryAddWithoutValidation("Content-Type", type);
                     }
                 }
-                Response response = new Response { Reader = reader };
-                string status = reader.ReadLine();
-                string[] parts = status.Split(' ');
-                if (parts.Length < 2 || !parts[0].StartsWith("HTTP/") || !int.TryParse(parts[1], out response.Status))
+                HttpResponseMessage message = null;
+                Stream stream = null;
+                using (CancellationTokenSource wait = new CancellationTokenSource(Timeout * 2))
                 {
-                    throw new IOException(Strings.Format("MediaSource.Http.NotHttp", status));
-                }
-                string line;
-                while ((line = reader.ReadLine()).Length > 0)
-                {
-                    int colon = line.IndexOf(':');
-                    if (colon > 0)
+                    try
                     {
-                        response.Headers[line.Substring(0, colon).Trim()] = line.Substring(colon + 1).Trim();
+                        message = Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, wait.Token).GetAwaiter().GetResult();
+                        stream = message.Content.ReadAsStreamAsync(wait.Token).GetAwaiter().GetResult();
+                        return new Response(message, stream);
+                    }
+                    catch (Exception e)
+                    {
+                        if (stream != null)
+                        {
+                            stream.Dispose();
+                        }
+                        if (message != null)
+                        {
+                            message.Dispose();
+                        }
+                        if (e is OperationCanceledException)
+                        {
+                            throw new IOException(Strings.Get("MediaSource.Http.NoAnswer"));
+                        }
+                        if (e is HttpRequestException)
+                        {
+                            throw new IOException(e.GetBaseException().Message, e);
+                        }
+                        throw;
                     }
                 }
-                return response;
-            }
-            catch
-            {
-                reader.Dispose();
-                throw;
             }
         }
 
@@ -221,72 +252,6 @@ namespace Silverdash360.Services.Media
                 }
                 return response.ReadText();
             }
-        }
-    }
-
-    /// <summary>Reads lines and bytes from a socket through a buffer.</summary>
-    internal sealed class SocketReader : IDisposable
-    {
-        private readonly NativeSocket socket;
-        private readonly NativeBuffer buffer = new NativeBuffer(0x10000);
-        private int start;
-        private int end;
-
-        public SocketReader(NativeSocket socket)
-        {
-            this.socket = socket;
-        }
-
-        private bool Fill()
-        {
-            if (!socket.WaitReadable(Http.Timeout))
-            {
-                throw new IOException(Strings.Get("MediaSource.Http.NoAnswer"));
-            }
-            start = 0;
-            end = socket.Receive(buffer, buffer.Length);
-            return end > 0;
-        }
-
-        /// <summary>A line without its CRLF; throws at the end of the stream.</summary>
-        public string ReadLine()
-        {
-            StringBuilder line = new StringBuilder();
-            while (true)
-            {
-                if (start == end && !Fill())
-                {
-                    throw new IOException(Strings.Get("MediaSource.Http.Closed"));
-                }
-                int newline = Array.IndexOf(buffer.Bytes, (byte)'\n', start, end - start);
-                int stop = newline < 0 ? end : newline;
-                line.Append(Encoding.UTF8.GetString(buffer.Bytes, start, stop - start));
-                if (newline >= 0)
-                {
-                    start = newline + 1;
-                    return line.ToString().TrimEnd('\r');
-                }
-                start = end;
-            }
-        }
-
-        /// <summary>Up to count bytes; 0 at the end of the stream.</summary>
-        public int Read(byte[] target, int offset, int count)
-        {
-            if (start == end && !Fill())
-            {
-                return 0;
-            }
-            int take = Math.Min(count, end - start);
-            Buffer.BlockCopy(buffer.Bytes, start, target, offset, take);
-            start += take;
-            return take;
-        }
-
-        public void Dispose()
-        {
-            socket.Dispose();
-            buffer.Dispose();
         }
     }
 }

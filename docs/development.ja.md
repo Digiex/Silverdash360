@@ -142,7 +142,7 @@ src/Silverdash360/
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
   Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
   Modules/    The hub's sections and the registry they're listed in
@@ -157,7 +157,7 @@ tests/        The tests that run over the debug server, and a client for it
 2. **メタデータ**: パッケージごとの `XamContentGetMetaDataInternal` で、名前、説明、発売元、バージョン、サイズ、サムネイルを取得します。
 3. **プロフィール**: `XamUserGetSigninInfo`、ゲーマー カード用の `XamUserReadProfileSettings`、`XamUserCreateTitlesPlayedEnumerator` と `XamUserCreateAchievementEnumerator`、ゲームのタイルとゲーマー アイコン用の `XamReadTile`。
 4. **起動**: パッケージのレコードで `XamContentLaunchImageInternalEx` を使います。その前に、ダウンロードが途中でないか、壊れていないかを確認します。Apps フォルダーや Games フォルダーの実行ファイルは、`XamLoaderLaunchTitleEx` とフラグ 0 で、そのフォルダーを D: ドライブにして起動します。
-5. **FTP**: 本体の Winsock (`NetDll_socket`、`bind`、`listen`、`accept`、...) を専用のスレッドで使い、ドライブのデバイス パスに対してカーネルのファイル呼び出しを使います。
+5. **FTP**: 本体の Winsock (`Socket`: `Services/NetSockets.cs`) を専用のスレッドで使い、ドライブのデバイス パスに対してカーネルのファイル呼び出しを使います。
 
 `LibraryCache` は、レコードとヘッダーのメタデータを、ダッシュボードがインストールされているフォルダーの `Data` フォルダーに保存します: 本体のパッケージと Apps と Games の実行ファイル (誰がサインインしていても同じもの) は `library.bin` に、各プロフィールのパッケージ (そのセーブ データとテーマ) は `Profiles\<offline XUID>.bin` に保存します。パッケージは、レコードの XUID が何であれ、プロフィールの列挙で見つかればそのプロフィールのものです。起動時にはまず保存したライブラリを、本体のパッケージとサインインしているプロフィールのものを合わせて表示します。その後、ゲームとアプリを起動する種類だけを、ディスクのインストールとテーマと一緒に、もう一度列挙します: 本体では、列挙する種類ごとに、パッケージがいくつであっても 2 秒以上かかり、さらにパッケージ 1 つにつき約 16 ミリ秒かかります。そしてこれらは数千のうちの数百です。9 つの種類は、本体の列挙が重なり合うので、それぞれ 1 スレッドで同時に列挙します: 順番に行うと 25 秒、同時なら 13 秒です (デバッグ サーバーの `library.types` で両方を計れます)。追加コンテンツ、セーブ データ、アバター アイテム、ビデオなどは保存したままです。タイトルのページはそのタイトルのパッケージをもう一度列挙し (Air Band のようにアプリを含む追加コンテンツは、その中で見つかったものを保持します)、設定の **ライブラリを更新** はすべてを列挙します。ヘッダーを読むのは、ファイルが知らないパッケージだけです。誰もサインインしていないときは、本体のものだけを表示します。ガイドからプロフィールがサインインやサインアウトをすると、プロフィールの部分だけが変わります: 新しいプロフィールのファイルと列挙を読み、そのプロフィールと前のプロフィールに関わるタイトルを作り直し (プレイの統計とセーブ データだけが変わる場合はコピーし)、本体のパッケージはそのままです。更新中のサインインでは、プロフィールが表示されるまで更新を一時停止します。デバッグ サーバーの `library.profile` で、その処理を段階ごとに計り、全体を作り直した場合と照合します。ライブラリ、アート、マーケットプレースの読み込みは、ユーザーが操作している間は一時停止し (`UiIdle`)、保存は古いファイルを置き換える前に新しいファイルに書くので、途中でゲームを起動しても失われません。
 

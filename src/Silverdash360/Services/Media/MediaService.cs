@@ -246,7 +246,7 @@ namespace Silverdash360.Services.Media
                 {
                     return false;
                 }
-                LocalServer.Host = Ftp.NativeSocket.FormatAddress(ip);
+                LocalServer.Host = NetSockets.FromNumber(ip).ToString();
             }
             Log.Write("Media server: the player uses {0}", LocalServer.Host);
             return true;

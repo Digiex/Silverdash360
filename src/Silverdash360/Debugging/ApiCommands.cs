@@ -356,7 +356,7 @@ namespace Silverdash360.Debugging
                 return new JsonObject
                 {
                     { "status", status.ToString("X8") },
-                    { "address", ip != 0 ? NativeSocket.FormatAddress(ip) : null },
+                    { "address", ip != 0 ? NetSockets.FromNumber(ip).ToString() : null },
                 };
             }
         }

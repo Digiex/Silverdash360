@@ -38,7 +38,7 @@ namespace Silverdash360.Services.Media
         private readonly XboxFileSystem files;
         private readonly object sync = new object();
         private readonly string token;
-        private NativeSocket listener;
+        private System.Net.Sockets.Socket listener;
 
         public LocalMediaServer(XboxFileSystem files)
         {
@@ -417,7 +417,7 @@ namespace Silverdash360.Services.Media
                 {
                     return;
                 }
-                listener = NativeSocket.Listen(Port, 4);
+                listener = NetSockets.Listen(Port, 4);
             }
             new Thread(Accept) { IsBackground = true, Name = "Media server" }.Start();
             Log.Write("Media server listening on port {0}", Port);
@@ -427,10 +427,10 @@ namespace Silverdash360.Services.Media
         {
             while (true)
             {
-                NativeSocket client;
+                System.Net.Sockets.Socket client;
                 try
                 {
-                    client = listener.Accept();
+                    client = listener.AcceptWaiting(null);
                 }
                 catch (Exception e)
                 {
@@ -447,8 +447,8 @@ namespace Silverdash360.Services.Media
 
         private void Serve(object state)
         {
-            NativeSocket client = (NativeSocket)state;
-            SocketReader reader = new SocketReader(client);
+            System.Net.Sockets.Socket client = (System.Net.Sockets.Socket)state;
+            SocketReader reader = new SocketReader(client, Http.Timeout);
             try
             {
                 string request = reader.ReadLine();
@@ -546,21 +546,21 @@ namespace Silverdash360.Services.Media
 
         private sealed class SocketAnswer : Answer
         {
-            private readonly NativeSocket socket;
+            private readonly System.Net.Sockets.Socket socket;
 
-            public SocketAnswer(NativeSocket socket)
+            public SocketAnswer(System.Net.Sockets.Socket socket)
             {
                 this.socket = socket;
             }
 
             public override void Send(string header)
             {
-                socket.Send(header);
+                socket.SendText(header);
             }
 
             public override void Send(NativeBuffer block, int count)
             {
-                socket.Send(block, count);
+                socket.SendAll(block.Bytes, 0, count);
             }
         }
 
@@ -760,7 +760,7 @@ namespace Silverdash360.Services.Media
                     while (left != 0)
                     {
                         int want = left < 0 ? BlockSize : (int)Math.Min(BlockSize, left);
-                        int got = response.Reader.Read(block.Bytes, 0, want);
+                        int got = response.Read(block.Bytes, 0, want);
                         if (got <= 0)
                         {
                             break;
@@ -777,7 +777,8 @@ namespace Silverdash360.Services.Media
 
         private static readonly string[] RelayedHeaders =
         {
-            "Content-Type", "Content-Length", "Content-Range", "Accept-Ranges", "Transfer-Encoding",
+            // Not Transfer-Encoding: Http gives the body without the chunked framing, and the answer ends at the close.
+            "Content-Type", "Content-Length", "Content-Range", "Accept-Ranges",
         };
 
         private static string StatusText(int status)

@@ -142,7 +142,7 @@ src/Silverdash360/
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
   Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
   Modules/    The hub's sections and the registry they're listed in
@@ -157,7 +157,7 @@ tests/        The tests that run over the debug server, and a client for it
 2. **메타데이터**: 패키지마다 `XamContentGetMetaDataInternal`로 이름, 설명, 배급사, 버전, 크기, 썸네일을 읽습니다.
 3. **프로필**: `XamUserGetSigninInfo`, 게이머 카드용 `XamUserReadProfileSettings`, `XamUserCreateTitlesPlayedEnumerator`와 `XamUserCreateAchievementEnumerator`, 게임 타일과 게이머 사진용 `XamReadTile`.
 4. **실행**: 일부만 다운로드되었거나 손상되지 않았는지 확인한 뒤 패키지의 레코드로 `XamContentLaunchImageInternalEx`를 호출합니다. Apps나 Games 폴더의 실행 파일은 `XamLoaderLaunchTitleEx`와 플래그 0으로, 그 폴더를 D: 드라이브로 해서 시작합니다.
-5. **FTP**: 별도 스레드에서 본체의 Winsock(`NetDll_socket`, `bind`, `listen`, `accept`, ...)과, 드라이브의 장치 경로에 대한 커널의 파일 호출을 씁니다.
+5. **FTP**: 별도 스레드에서 본체의 Winsock(`Socket`: `Services/NetSockets.cs`)과, 드라이브의 장치 경로에 대한 커널의 파일 호출을 씁니다.
 
 `LibraryCache`는 레코드와 헤더 메타데이터를 대시보드가 설치된 폴더의 `Data` 폴더에 보관합니다. 누가 로그인하든 같은 본체의 패키지와 Apps 및 Games 실행 파일은 `library.bin`에, 각 프로필 자체의 패키지(저장된 게임과 테마)는 `Profiles\<offline XUID>.bin`에 보관합니다. 패키지는 레코드의 XUID와 상관없이 프로필의 열거가 찾은 것이면 그 프로필의 것입니다. 시작할 때는 저장한 라이브러리, 즉 본체의 패키지와 로그인한 프로필의 패키지를 먼저 보여 줍니다. 그다음 게임과 앱을 시작하는 유형만 디스크 설치와 테마와 함께 다시 나열합니다. 본체에서는 나열하는 유형마다 패키지가 아무리 적어도 2초 넘게 걸리고, 패키지마다 약 16ms가 더 걸리는데, 이 유형들은 수천 개 중 수백 개에 불과합니다. 본체의 나열은 겹쳐서 실행되므로 아홉 유형을 동시에, 각각 스레드 하나로 나열합니다. 하나씩 하면 25초, 동시에 하면 13초입니다(디버그 서버의 `library.types`가 둘 다 측정합니다). 추가 콘텐츠, 저장된 게임, 아바타 아이템, 비디오 등은 저장한 그대로 둡니다. 타이틀의 페이지는 그 타이틀의 패키지를 다시 나열하며(Air Band처럼 앱을 담은 추가 콘텐츠는 그 안에서 찾은 것을 유지합니다), 설정의 **라이브러리 새로 고침**은 모든 것을 나열합니다. 파일이 모르는 패키지만 헤더를 읽습니다. 아무도 로그인하지 않았으면 본체의 것만 보여 줍니다. 가이드에서 프로필이 로그인하거나 로그아웃하면 프로필 부분만 바뀝니다. 새 프로필의 파일과 열거를 읽고, 그 프로필과 이전 프로필이 관련된 타이틀을 다시 만들며(플레이 통계와 저장된 게임만 바뀌면 복사), 본체의 패키지는 그대로 둡니다. 새로 고침 중에 로그인하면 그 프로필이 표시될 때까지 새로 고침이 일시 중지됩니다. 디버그 서버의 `library.profile`은 그 단계를 하나씩 측정하고 전체 빌드와 비교해 확인합니다. 라이브러리, 아트, 마켓플레이스 읽기는 사용자가 움직이는 동안 일시 중지되며(`UiIdle`), 저장은 이전 파일을 바꾸기 전에 새 파일에 쓰므로 도중에 게임을 시작해도 잃지 않습니다.
 

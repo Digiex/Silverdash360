@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using Silverdash360.Core;
@@ -38,8 +39,8 @@ namespace Silverdash360.Debugging
 #endif
 
         private readonly object sync = new object();
-        private readonly List<NativeSocket> open = new List<NativeSocket>();
-        private NativeSocket listener;
+        private readonly List<Socket> open = new List<Socket>();
+        private Socket listener;
         private int clients;
 
         public DebugServer(DashboardContext context)
@@ -129,7 +130,7 @@ namespace Silverdash360.Debugging
                     }
                     try
                     {
-                        listener = NativeSocket.Listen(Port + attempt, 2);
+                        listener = NetSockets.Listen(Port + attempt, 2);
                     }
                     catch (System.IO.IOException)
                     {
@@ -139,9 +140,7 @@ namespace Silverdash360.Debugging
                         }
                     }
                 }
-                uint ignored;
-                int port;
-                listener.LocalEndPoint(out ignored, out port);
+                int port = listener.LocalPort();
                 ListeningPort = port != 0 ? port : Port;
             }
             new Thread(AcceptLoop) { IsBackground = true, Name = "Debug server" }.Start(listener);
@@ -151,13 +150,13 @@ namespace Silverdash360.Debugging
         /// <summary>Stops listening and drops the clients connected.</summary>
         public void Stop()
         {
-            NativeSocket closing;
-            List<NativeSocket> connected;
+            Socket closing;
+            List<Socket> connected;
             lock (sync)
             {
                 closing = listener;
                 listener = null;
-                connected = new List<NativeSocket>(open);
+                connected = new List<Socket>(open);
             }
             if (closing == null)
             {
@@ -165,7 +164,7 @@ namespace Silverdash360.Debugging
             }
             // Closing the socket ends the accept loop.
             closing.Dispose();
-            foreach (NativeSocket client in connected)
+            foreach (Socket client in connected)
             {
                 client.Dispose();
             }
@@ -174,13 +173,13 @@ namespace Silverdash360.Debugging
 
         private void AcceptLoop(object state)
         {
-            NativeSocket socket = (NativeSocket)state;
+            Socket socket = (Socket)state;
             while (true)
             {
-                NativeSocket client;
+                Socket client;
                 try
                 {
-                    client = socket.Accept();
+                    client = socket.AcceptWaiting(null);
                 }
                 catch (Exception e)
                 {
@@ -200,14 +199,14 @@ namespace Silverdash360.Debugging
 
         private void Serve(object state)
         {
-            NativeSocket client = (NativeSocket)state;
+            Socket client = (Socket)state;
             Interlocked.Increment(ref clients);
             Log.Write("Debug client connected");
-            using (NativeBuffer input = new NativeBuffer(4096))
+            byte[] input = new byte[4096];
             {
                 try
                 {
-                    client.Send(Json.Write(new JsonObject
+                    client.SendText(Json.Write(new JsonObject
                     {
                         { "ok", true },
                         { "command", "hello" },
@@ -230,13 +229,13 @@ namespace Silverdash360.Debugging
                         DebugRequest request = new DebugRequest(line);
                         if (request.Command == "quit" || request.Command == "exit")
                         {
-                            client.Send(Json.Write(new JsonObject { { "ok", true }, { "command", request.Command } }) + "\n");
+                            client.SendText(Json.Write(new JsonObject { { "ok", true }, { "command", request.Command } }) + "\n");
                             break;
                         }
                         Activity.Debug = request.Command + " (handling)";
                         string reply = Handle(request);
                         Activity.Debug = request.Command + " (sending " + reply.Length + " chars)";
-                        client.Send(reply + "\n");
+                        client.SendText(reply + "\n");
                         Activity.Debug = request.Command + " (done)";
                     }
                 }
@@ -292,7 +291,7 @@ namespace Silverdash360.Debugging
             return Json.Write(reply);
         }
 
-        private static string ReadLine(NativeSocket client, NativeBuffer input, StringBuilder pending)
+        private static string ReadLine(Socket client, byte[] input, StringBuilder pending)
         {
             while (true)
             {
@@ -307,12 +306,12 @@ namespace Silverdash360.Debugging
                 {
                     return null;
                 }
-                int received = client.Receive(input, input.Length);
+                int received = client.ReceiveWaiting(input, 0, input.Length);
                 if (received == 0)
                 {
                     return null;
                 }
-                pending.Append(Encoding.UTF8.GetString(input.Bytes, 0, received));
+                pending.Append(Encoding.UTF8.GetString(input, 0, received));
             }
         }
     }

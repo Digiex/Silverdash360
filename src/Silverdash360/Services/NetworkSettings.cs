@@ -1006,14 +1006,15 @@ namespace Silverdash360.Services
         private static bool MeasureLatency(out int latency, out int loss)
         {
             latency = loss = 0;
-            uint server = NativeSocket.Resolve("x1ds.xboxlive.com");
+            System.Net.IPAddress server = NetSockets.Resolve("x1ds.xboxlive.com");
             int[] sent = new int[EchoCount];
             bool[] answered = new bool[EchoCount];
             int accepted = 0;
             long total = 0;
-            using (NativeSocket socket = NativeSocket.Udp())
-            using (NativeBuffer reply = new NativeBuffer(256))
+            using (System.Net.Sockets.Socket socket = NetSockets.Udp())
             {
+                byte[] reply = new byte[256];
+                System.Net.IPEndPoint echo = new System.Net.IPEndPoint(server, 3074);
                 byte[] request = new byte[12 + EchoText.Length];
                 ushort[] header = { 1, 0, 59, 23 };
                 for (int i = 0; i < header.Length; i++)
@@ -1032,17 +1033,16 @@ namespace Silverdash360.Services
                         request[9] = (byte)(next >> 8);
                         request[10] = request[11] = 0;
                         sent[next] = Environment.TickCount;
-                        socket.SendTo(request, server, 3074);
+                        socket.SendTo(request, echo);
                         next++;
                     }
                     while (socket.WaitReadable(10))
                     {
-                        uint from;
-                        int port;
-                        int length = socket.ReceiveFrom(reply, out from, out port);
+                        System.Net.EndPoint from = new System.Net.IPEndPoint(System.Net.IPAddress.Any, 0);
+                        int length = socket.ReceiveFrom(reply, ref from);
                         int now = Environment.TickCount;
-                        int sequence = EchoSequence(reply.Bytes, length);
-                        if (length != 59 || from != server || sequence < 0 || sequence >= next || answered[sequence])
+                        int sequence = EchoSequence(reply, length);
+                        if (length != 59 || !((System.Net.IPEndPoint)from).Address.Equals(server) || sequence < 0 || sequence >= next || answered[sequence])
                         {
                             continue;
                         }
@@ -1083,19 +1083,16 @@ namespace Silverdash360.Services
         // 16358-byte chunks for 10 s or 100 MB.
         private static double MeasureUpload()
         {
-            using (NativeSocket socket = NativeSocket.Connect(NativeSocket.Resolve("networktest.xboxlive.com"), 80))
-            using (NativeBuffer chunk = new NativeBuffer(16358))
+            using (System.Net.Sockets.Socket socket = NetSockets.Connect(NetSockets.Resolve("networktest.xboxlive.com"), 80))
             {
-                using (NativeBuffer preamble = new NativeBuffer(new byte[] { 0x02, 0x2C, 0x6E, 0x15, 0x42 }))
-                {
-                    socket.Send(preamble, preamble.Length);
-                }
+                byte[] chunk = new byte[16358];
+                socket.SendAll(new byte[] { 0x02, 0x2C, 0x6E, 0x15, 0x42 }, 0, 5);
                 long bytes = 0;
                 int start = Environment.TickCount;
                 int elapsed = 0;
                 while (elapsed < TestMilliseconds && bytes < 100000000)
                 {
-                    socket.Send(chunk, chunk.Length);
+                    socket.SendAll(chunk, 0, chunk.Length);
                     bytes += chunk.Length;
                     elapsed = Environment.TickCount - start;
                 }
@@ -1109,10 +1106,10 @@ namespace Silverdash360.Services
         private static double MeasureDownload()
         {
             const string host = "speedtest.xboxlive.com";
-            using (NativeSocket socket = NativeSocket.Connect(NativeSocket.Resolve(host), 80))
-            using (NativeBuffer buffer = new NativeBuffer(16358))
+            using (System.Net.Sockets.Socket socket = NetSockets.Connect(NetSockets.Resolve(host), 80))
             {
-                socket.Send("GET /speedtest/extraextralarge.txt HTTP/1.1\r\nHost: " + host +
+                byte[] buffer = new byte[16358];
+                socket.SendText("GET /speedtest/extraextralarge.txt HTTP/1.1\r\nHost: " + host +
                             "\r\nUser-Agent: Xbox 360 Network Statistics\r\nConnection: close\r\n\r\n");
                 long bytes = 0;
                 int start = Environment.TickCount;
@@ -1125,7 +1122,7 @@ namespace Silverdash360.Services
                     {
                         break;
                     }
-                    int received = socket.Receive(buffer, buffer.Length);
+                    int received = socket.ReceiveWaiting(buffer, 0, buffer.Length);
                     if (received == 0)
                     {
                         break;
@@ -1136,7 +1133,7 @@ namespace Silverdash360.Services
                         bytes += received;
                         continue;
                     }
-                    head.Append(Encoding.UTF8.GetString(buffer.Bytes, 0, received));
+                    head.Append(Encoding.UTF8.GetString(buffer, 0, received));
                     string text = head.ToString();
                     int end = text.IndexOf("\r\n\r\n", StringComparison.Ordinal);
                     if (end < 0)
