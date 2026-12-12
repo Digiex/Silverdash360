@@ -229,10 +229,10 @@ What the player can play limits what a streaming plugin can do (the ADK's `docs/
   - `PlayerSource` returns that address.
 - **Sockets.** The ADK's host gives the app 128 TCP sockets (XAM's own default is 32), shared by the player, the
   media server, the debug server and every fetch, and a closed socket stays held for a while. The relay uses at most
-  4 connections per server, a new one for each request: a kept connection the server had dropped hung when it was
-  used again. Each asks for a 255 KB receive buffer, the TCP window. From a server 15 ms away, a 63 KB window gave
-  4.2 MB/s and 255 KB gave 10.4, the link's speed. A plugin should keep its own connections few too: one
-  `HttpClient`, kept.
+  4 connections per server, kept between requests, each with the title's 63 KB receive buffer (4.2 MB/s from a server
+  15 ms away, where a stream needs under 1). With 255 KB, the most a socket gets, the relay stalled: what it hadn't
+  read yet seemingly filled the console's network memory, and its sends to the player were dropped. A plugin should
+  keep its own connections few too: one `HttpClient`, kept.
 - **No DRM.** A service whose streams have DRM can't play.
 
 ## Settings

@@ -55,6 +55,14 @@ namespace Silverdash360.Debugging
             commands.Add("media.list", "<source> [id]", "A folder of a source (its top level without an ID).", List);
             commands.Add("media.play", "<source> <folderId|-> <index>", "Plays or shows an entry of a folder, as A on it does.", Play);
             commands.Add("media.state", "", "What the player or picture viewer is doing.", r => UiThread.Invoke(() => State()));
+            commands.Add("media.relaybuffer", "[bytes]", "The receive buffer of the relay's connections (0: the title's).", r =>
+            {
+                if (r.Args.Count > 0)
+                {
+                    LocalMediaServer.UpstreamReceiveBuffer = int.Parse(r.Args[0]);
+                }
+                return LocalMediaServer.UpstreamReceiveBuffer;
+            });
             commands.Add("media.next", "[step]", "Moves along the queue, as Y and X do.", Next);
             commands.Add("media.control", "<pause|play|seek> [ms]", "Pauses, plays, or seeks the player to ms, as its buttons do.", Control);
         }
@@ -172,6 +180,12 @@ namespace Silverdash360.Debugging
             return UiThread.Invoke(() => State());
         }
 
+        private static MediaPlayer OpenPlayer()
+        {
+            var field = typeof(MediaPlayer).GetField("open", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            return field != null ? field.GetValue(null) as MediaPlayer : null;
+        }
+
         private JsonObject State()
         {
             MediaEntry current = Media.Current;
@@ -183,16 +197,18 @@ namespace Silverdash360.Debugging
                 { "queue", Media.Queue != null ? Media.Queue.Count : 0 },
             };
             PlayerPage page = PlayerPage.Current;
-            if (page != null)
+            // A shell's own player screen isn't a PlayerPage: then the kit's one open player, which it doesn't name.
+            MediaPlayer openPlayer = page == null ? OpenPlayer() : null;
+            if (page != null || openPlayer != null)
             {
-                MediaPlayer player = page.Player;
+                MediaPlayer player = page != null ? page.Player : openPlayer;
                 JsonObject shown = new JsonObject
                 {
                     // Opening until the player is there (Silverlight's MediaElement said Opening too).
                     { "state", player != null ? player.State.ToString() : page.Error != null ? "Failed" : "Opening" },
                     { "positionMs", player != null ? (long)player.Position.TotalMilliseconds : 0 },
                     { "durationMs", player != null && player.Duration.HasValue ? (long?)player.Duration.Value.TotalMilliseconds : null },
-                    { "error", page.Error },
+                    { "error", page != null ? page.Error : null },
                 };
                 if (player != null)
                 {

@@ -177,9 +177,6 @@ namespace Silverdash360.Services.Media
                 {
                     request.Headers.TryAddWithoutValidation("Range", range);
                 }
-                // A connection each: one kept for the next segment hung when reused, the server having dropped it
-                // unseen (on the devkit, a segment's request had no answer for 30 s, its retry a reset).
-                request.Headers.ConnectionClose = true;
                 HttpResponseMessage sent;
                 try
                 {
@@ -265,9 +262,15 @@ namespace Silverdash360.Services.Media
             }
         }
 
-        // A connection with the largest receive buffer the console gives a socket, 255 KB: the TCP window, which bounds
-        // a download per round trip. From a host 15 ms away 16 KB gave 1.15 MB/s, the host's 63 KB 4.2 and 255 KB
-        // 10.4, the 100 Mbit/s link (dotnet-runtime-xenon's CONSOLE.md, "Sockets").
+        // The relay's connections keep the title's receive buffer, 63 KB (4.2 MB/s from a host 15 ms away, where a
+        // stream needs under 1). With 255 KB, the most a socket gets, the relay stalled: a segment went to the player
+        // for a second, then the relay's send to it failed after 21 s (10060, XAM giving up on data never acknowledged)
+        // and the picture froze. Seemingly the upstream data the relay hadn't read yet filled XAM's network memory, so
+        // the segments to the player on loopback were dropped while the relay, stuck sending, never read upstream.
+        // Mux's test stream froze each time with 255 KB and played each time with 63 KB on the devkit (2026-12-12).
+        /// <summary>The receive buffer the relay asks for on its connections, 0 for the title's; media.relaybuffer sets it.</summary>
+        public static int UpstreamReceiveBuffer { get; set; }
+
         private static async System.Threading.Tasks.ValueTask<Stream> ConnectWideAsync(SocketsHttpConnectionContext context,
                                                                                      System.Threading.CancellationToken cancel)
         {
@@ -277,7 +280,10 @@ namespace Silverdash360.Services.Media
             };
             try
             {
-                socket.ReceiveBufferSize = 255 * 1024;
+                if (UpstreamReceiveBuffer > 0)
+                {
+                    socket.ReceiveBufferSize = UpstreamReceiveBuffer;
+                }
                 await socket.ConnectAsync(context.DnsEndPoint, cancel).ConfigureAwait(false);
                 return new System.Net.Sockets.NetworkStream(socket, true);
             }
