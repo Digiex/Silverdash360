@@ -35,7 +35,7 @@
     <Compile Include="$(Silverdash360Src)Services\**\*.cs" LinkBase="Shared\Services" />
     <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
     <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" LinkBase="Shared\Controls" />
-    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs;$(Silverdash360Src)Modules\HomeView.cs;$(Silverdash360Src)Modules\ProfileView.cs;$(Silverdash360Src)Modules\MenuList.cs" LinkBase="Shared\Modules" />
+    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\StoreModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs;$(Silverdash360Src)Modules\HomeView.cs;$(Silverdash360Src)Modules\ProfileView.cs;$(Silverdash360Src)Modules\MenuList.cs" LinkBase="Shared\Modules" />
     <Compile Include="$(Silverdash360Src)Shells\*.cs" LinkBase="Shared\Shells" />
     <Compile Include="$(Silverdash360Src)Plugins\*.cs" LinkBase="Shared\Plugins" />
     <Compile Include="$(Silverdash360Src)Lists\*.cs" LinkBase="Shared\Lists" />
@@ -117,6 +117,11 @@
     </ItemGroup>
   </Target>
   <!-- A shell plugin's native image, compiled on the console the first time the plugin is used (Shells/PluginImages.cs). -->
+  <!-- The store's zip and 7z packages (Services/Store/StoreInstaller.cs): MIT, no dependencies. Not 1.0.0, which
+       decodes a solid 7z block again from its start for each file in it (30 times slower on 360sweeper's 208 files). -->
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(Adk360Dir)library\Adk360.NativeImages\Adk360.NativeImages.csproj" Condition="'$(Adk360FromPackage)' != 'true'" />
     <PackageReference Include="Adk360.NativeImages" Version="[$(Adk360Version)]" Condition="'$(Adk360FromPackage)' == 'true'" />

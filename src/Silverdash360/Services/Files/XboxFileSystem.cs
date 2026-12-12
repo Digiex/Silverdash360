@@ -276,6 +276,29 @@ namespace Silverdash360.Services.Files
             }
         }
 
+        /// <summary>Sets a file's last write time. The file system sets it as a written file is closed, so this opens
+        /// the file again after that.</summary>
+        public void SetModified(string path, DateTime time)
+        {
+            Drive drive;
+            string device = Resolve(path, out drive);
+            Writable(drive, path);
+            using (KernelFile file = KernelFile.Open(device, Kernel.FileWriteAttributes | Kernel.Synchronize,
+                                                     Kernel.FileShareRead | Kernel.FileShareWrite, Kernel.FileOpen,
+                                                     Kernel.FileNonDirectoryFile))
+            {
+                // FILE_BASIC_INFORMATION: creation, last access, last write and change times, then the attributes; a
+                // zero leaves one as it is.
+                byte[] information = new byte[0x28];
+                ulong fileTime = (ulong)time.ToFileTimeUtc();
+                for (int i = 0; i < 8; i++)
+                {
+                    information[0x10 + i] = (byte)(fileTime >> (56 - 8 * i));
+                }
+                file.SetInformation(information, Kernel.FileBasicInformation, path);
+            }
+        }
+
         public void Rename(string from, string to)
         {
             Drive fromDrive, toDrive;

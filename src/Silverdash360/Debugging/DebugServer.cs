@@ -104,7 +104,7 @@ namespace Silverdash360.Debugging
                 // Not on Avalonia yet: LayoutCommands, with the pages it looks at.
                 new UiCommands(context), new BenchCommands(context), new AppCommands(context),
                 new ThemeCommands(context), new SysCacheCommands(context), new LanguageCommands(), new DisplayCommands(),
-                new PluginCommands(context),
+                new PluginCommands(context), new StoreCommands(context),
             })
             {
                 group.Register(server.Commands);

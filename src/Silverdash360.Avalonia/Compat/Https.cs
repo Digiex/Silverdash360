@@ -68,10 +68,15 @@ namespace Silverlight360.Https
             Send("POST", url, new[] { "Content-Type: " + contentType }, body);
 
         public HttpsResponse Send(string method, string url, string[] headers, byte[] body) =>
-            Perform(method, url, headers, body, null, false);
+            Perform(method, url, headers, body, null, false, null);
 
         public HttpsResponse Download(string url, string path, bool resume) =>
-            Perform("GET", url, null, null, path, resume);
+            Perform("GET", url, null, null, path, resume, null);
+
+        /// <summary>Downloads into a stream (a file on any drive, through KernelStream), with headers such as a
+        /// User-Agent; the body isn't kept. BytesReceived and BytesTotal say how far it has got.</summary>
+        public HttpsResponse Download(string url, string[] headers, Stream target) =>
+            Perform("GET", url, headers, null, null, false, target);
 
         public void Cancel() => cancel.Cancel();
 
@@ -100,7 +105,7 @@ namespace Silverlight360.Https
             return client;
         }
 
-        private HttpsResponse Perform(string method, string url, string[] headers, byte[] body, string path, bool resume)
+        private HttpsResponse Perform(string method, string url, string[] headers, byte[] body, string path, bool resume, Stream target)
         {
             if (cancel.IsCancellationRequested)
                 cancel = new CancellationTokenSource();
@@ -166,7 +171,13 @@ namespace Silverlight360.Https
                     };
                     long? length = response.Content.Headers.ContentLength;
                     using Stream stream = response.Content.ReadAsStream(limit.Token);
-                    if (path != null)
+                    if (target != null)
+                    {
+                        Interlocked.Exchange(ref total, length ?? -1);
+                        if (status >= 200 && status < 300)
+                            Copy(stream, target, long.MaxValue, limit.Token);
+                    }
+                    else if (path != null)
                     {
                         // A server that sends the whole file again starts it over.
                         bool append = have > 0 && status == 206;

@@ -21,6 +21,7 @@ A dashboard for the Xbox 360. It lists the games and apps on your console, with 
 - **Media**: music, videos and pictures from the drives, data discs and DLNA media servers such as Plex, and the videos you downloaded from Xbox LIVE.
 - **Your profile**, gamerscore and achievements. Each profile has its own saves, theme and played titles, and it works with nobody signed in too.
 - **Themes**: the console dashboard's themes with their wallpapers, its built-in Spectrum, Day and Night, the first dashboard's Blades colours, and a theme editor to mix your own.
+- **The store**: install homebrew apps, games and plugins on the drive you pick, from the Silverdash360 store and ConsoleMods.org's Homebrew Store, and keep them up to date.
 - **Search**, **storage**, a **file browser** and an **FTP server**.
 - **Updates itself** when there's a new version.
 

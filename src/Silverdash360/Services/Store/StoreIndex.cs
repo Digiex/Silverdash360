@@ -1,0 +1,268 @@
+// The store's index (Digiex/Silverdash360-Store, FORMAT.md): its sections and apps, read from index.json. Each app keeps
+// its JSON object as it came, which is what an install saves beside the app (StoreInstaller.ManifestName), so the
+// version installed is known later.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Silverdash360.Core;
+
+namespace Silverdash360.Services.Store
+{
+    /// <summary>A file of a package: the first is the package, the rest its parts.</summary>
+    public sealed class StoreFile
+    {
+        public string Url;
+        /// <summary>Where a feed item's file goes, with \ separators ("DashLaunch\"); null for a release's zip.</summary>
+        public string Path;
+        /// <summary>"7z" for a feed item's archive to extract; null for a zip (a release's) or a file copied as it is.</summary>
+        public string Archive;
+        public string UserAgent;
+        public string Sha256;
+        public long Size = -1;
+        public long Unpacked = -1;
+
+        internal static StoreFile Parse(IDictionary<string, object> json)
+        {
+            if (json == null)
+            {
+                return null;
+            }
+            return new StoreFile
+            {
+                Url = JsonReader.String(json, "url"),
+                Path = JsonReader.String(json, "path"),
+                Archive = JsonReader.String(json, "archive"),
+                UserAgent = JsonReader.String(json, "userAgent"),
+                Sha256 = JsonReader.String(json, "sha256"),
+                Size = (long)JsonReader.Number(json, "size", -1),
+                Unpacked = (long)JsonReader.Number(json, "unpacked", -1),
+            };
+        }
+    }
+
+    public sealed class StoreApp
+    {
+        public const string Apps = "apps";
+        public const string Games = "games";
+        public const string Plugins = "plugins";
+        public const string Shells = "shells";
+
+        public string Id;
+        /// <summary>GitHub's number for the repository (negative for a feed's item), the same after a rename.</summary>
+        public long RepoId;
+        public string Name;
+        /// <summary>"-" for a feed item that names none.</summary>
+        public string Version;
+        public string Category;
+        /// <summary>xex, plugin, shell or files.</summary>
+        public string Format;
+        public string Summary;
+        public string Description;
+        public string Author;
+        public string License;
+        public string Source;
+        /// <summary>The section's id (StoreIndex.Sections) for a feed's item; null for the store's own.</summary>
+        public string Section;
+        /// <summary>Where it goes, "Apps/<folder>" or "Plugins/<id>"; null when Silverdash can't place it.</summary>
+        public string Install;
+        public string Launch;
+        public string PluginId;
+        public string Assembly;
+        public string Icon;
+        public string SizeText;
+        public string Needs;
+        public string Via;
+        public bool Attested;
+        public StoreFile Package;
+        public List<StoreFile> Parts = new List<StoreFile>();
+        /// <summary>The entry as index.json has it.</summary>
+        public IDictionary<string, object> Json;
+
+        /// <summary>The folder it's installed as: the last part of Install.</summary>
+        public string Folder
+        {
+            get { return Install == null ? null : Install.Substring(Install.LastIndexOf('/') + 1); }
+        }
+
+        public bool IsPlugin
+        {
+            get { return Format == "plugin"; }
+        }
+
+        /// <summary>Whether it states a version an update can be told by.</summary>
+        public bool HasVersion
+        {
+            get { return !string.IsNullOrEmpty(Version) && Version != "-"; }
+        }
+
+        /// <summary>Why Silverdash can't install it; null when it can.</summary>
+        public string CantInstall
+        {
+            get
+            {
+                if (Package == null || string.IsNullOrEmpty(Package.Url))
+                {
+                    return Strings.Get("Store.NoPackage");
+                }
+                if (Format == "shell")
+                {
+                    return Strings.Get("Store.NoShells");
+                }
+                if (Parts.Count > 0)
+                {
+                    return Strings.Get("Store.NoParts");
+                }
+                if (Install == null)
+                {
+                    return Strings.Get("Store.NoPlace");
+                }
+                return null;
+            }
+        }
+
+        /// <summary>A size to show: the package's, or what the feed says.</summary>
+        public string SizeShown
+        {
+            get
+            {
+                if (Package != null && Package.Size > 0)
+                {
+                    return Package.Size >= 1 << 20
+                        ? (Package.Size / 1048576.0).ToString("0.0") + " MB"
+                        : Math.Max(1, Package.Size / 1024) + " KB";
+                }
+                return SizeText;
+            }
+        }
+
+        internal static StoreApp Parse(IDictionary<string, object> json)
+        {
+            StoreApp app = new StoreApp
+            {
+                Json = json,
+                Id = JsonReader.String(json, "id"),
+                RepoId = (long)JsonReader.Number(json, "repoId", 0),
+                Name = JsonReader.String(json, "name"),
+                Version = JsonReader.String(json, "version") ?? "-",
+                Category = JsonReader.String(json, "category") ?? Apps,
+                Format = JsonReader.String(json, "format") ?? "xex",
+                Summary = JsonReader.String(json, "summary") ?? "",
+                Description = JsonReader.String(json, "description"),
+                Author = JsonReader.String(json, "author") ?? "",
+                License = JsonReader.String(json, "license"),
+                Source = JsonReader.String(json, "source"),
+                Section = JsonReader.String(json, "section"),
+                Install = JsonReader.String(json, "install"),
+                Launch = JsonReader.String(json, "launch"),
+                PluginId = JsonReader.String(json, "pluginId"),
+                Assembly = JsonReader.String(json, "assembly"),
+                Icon = JsonReader.String(json, "icon"),
+                SizeText = JsonReader.String(json, "sizeText"),
+                Needs = JsonReader.String(json, "needs"),
+                Package = StoreFile.Parse(Member(json, "package")),
+            };
+            object attested;
+            app.Attested = json.TryGetValue("attested", out attested) && attested is bool && (bool)attested;
+            IDictionary<string, object> via = Member(json, "via");
+            app.Via = via != null ? JsonReader.String(via, "name") : null;
+            object parts;
+            if (json.TryGetValue("parts", out parts) && parts is List<object>)
+            {
+                foreach (object part in (List<object>)parts)
+                {
+                    StoreFile file = StoreFile.Parse(part as IDictionary<string, object>);
+                    if (file != null)
+                    {
+                        app.Parts.Add(file);
+                    }
+                }
+            }
+            if (app.Id == null || app.Name == null)
+            {
+                return null;
+            }
+            // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep.
+            if (app.Install != null && !ValidInstall(app.Install))
+            {
+                app.Install = null;
+            }
+            return app;
+        }
+
+        private static bool ValidInstall(string install)
+        {
+            string[] parts = install.Split('/');
+            return parts.Length == 2 && (parts[0] == "Apps" || parts[0] == "Plugins") &&
+                   StoreInstaller.ValidName(parts[1]);
+        }
+
+        internal static IDictionary<string, object> Member(IDictionary<string, object> json, string name)
+        {
+            object value;
+            return json != null && json.TryGetValue(name, out value) ? value as IDictionary<string, object> : null;
+        }
+    }
+
+    /// <summary>A part of the store with its own heading: a feed's items, such as ConsoleMods.org's.</summary>
+    public sealed class StoreSection
+    {
+        public string Id;
+        public string Name;
+        public string Credit;
+        public string Url;
+    }
+
+    public sealed class StoreIndex
+    {
+        public DateTime Generated;
+        public List<StoreSection> Sections = new List<StoreSection>();
+        public List<StoreApp> Apps = new List<StoreApp>();
+
+        public StoreApp Find(string id)
+        {
+            return Apps.FirstOrDefault(a => string.Equals(a.Id, id, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public static StoreIndex Parse(string text)
+        {
+            IDictionary<string, object> json = JsonReader.Parse(text) as IDictionary<string, object>;
+            if (json == null || JsonReader.Number(json, "schema", 0) != 1)
+            {
+                throw new FormatException(Strings.Get("Store.BadIndex"));
+            }
+            StoreIndex index = new StoreIndex();
+            DateTime generated;
+            if (DateTime.TryParse(JsonReader.String(json, "generated"), System.Globalization.CultureInfo.InvariantCulture,
+                                  System.Globalization.DateTimeStyles.AdjustToUniversal, out generated))
+            {
+                index.Generated = generated;
+            }
+            object list;
+            if (json.TryGetValue("sections", out list) && list is List<object>)
+            {
+                foreach (IDictionary<string, object> s in ((List<object>)list).OfType<IDictionary<string, object>>())
+                {
+                    index.Sections.Add(new StoreSection
+                    {
+                        Id = JsonReader.String(s, "id"),
+                        Name = JsonReader.String(s, "name"),
+                        Credit = JsonReader.String(s, "credit"),
+                        Url = JsonReader.String(s, "url"),
+                    });
+                }
+            }
+            if (json.TryGetValue("apps", out list) && list is List<object>)
+            {
+                foreach (IDictionary<string, object> a in ((List<object>)list).OfType<IDictionary<string, object>>())
+                {
+                    StoreApp app = StoreApp.Parse(a);
+                    if (app != null)
+                    {
+                        index.Apps.Add(app);
+                    }
+                }
+            }
+            return index;
+        }
+    }
+}

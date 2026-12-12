@@ -96,6 +96,9 @@ public static class Dashboard
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
+        // The store (Services/Store): plugins it installed or removed last time are put in place before they're read.
+        Context.Store = new Silverdash360.Services.Store.StoreService(files);
+        Context.Store.Installer.ApplyPending();
         // The plugins (PLUGINS.md): their plugin.json read before the shelves (a plugin may declare one), their
         // assemblies loaded before the shell, and started once the first frame is up.
         Silverdash360.Plugins.PluginRegistry.Discover(Context);

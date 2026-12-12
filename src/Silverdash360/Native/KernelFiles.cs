@@ -13,6 +13,7 @@ namespace Silverdash360.Native
         public const uint GenericRead = 0x80000000;
         public const uint GenericWrite = 0x40000000;
         public const uint Delete = 0x00010000;
+        public const uint FileWriteAttributes = 0x00000100;
         public const uint Synchronize = 0x00100000;
         public const uint FileListDirectory = 0x0001;
         public const uint FileReadAttributes = 0x0080;
@@ -37,6 +38,7 @@ namespace Silverdash360.Native
         public const uint FileAttributeNormal = 0x80;
 
         // Information classes.
+        public const uint FileBasicInformation = 4;
         public const uint FileRenameInformation = 10;
         public const uint FileDispositionInformation = 13;
 

@@ -72,7 +72,7 @@ and say why it is off, without loading it:
   - It must be a name no other assembly in the app uses, such as `<Author>.<Plugin>`. The native image is compiled
     from a copy beside `default.xex`, where names are flat, so a plugin whose name is taken is left off.
 - **`shelves`** (optional) are sections of the plugin's own, made with the games and apps shelves, before any plugin
-  code runs. Their ids must not be taken (`games`, `apps`, `home`, `media`, `me`, `settings`). The `order` places a
+  code runs. Their ids must not be taken (`games`, `apps`, `home`, `media`, `store`, `me`, `settings`). The `order` places a
   shelf among the sections: games are 20, apps 30.
 
 ## Writing one

@@ -28,6 +28,30 @@ namespace Silverdash360.Lists
         /// </summary>
         public Func<string, string> Pick;
 
+        /// <summary>What leaving the page without picking (B) does, on the UI thread; null for nothing.</summary>
+        public Action Cancelled;
+
+        private bool answered;
+
+        /// <summary>For the page showing it: picks a key, as Pick, and returns what Pick says.</summary>
+        public string Choose(string key)
+        {
+            answered = true;
+            return Pick != null ? Pick(key) : null;
+        }
+
+        /// <summary>For the page showing it, when it's left: Cancelled, once, unless a key was picked.</summary>
+        public void Left()
+        {
+            if (answered || Cancelled == null)
+            {
+                return;
+            }
+            Action cancelled = Cancelled;
+            Cancelled = null;
+            cancelled();
+        }
+
         /// <summary>The menu last opened, for the page that shows it.</summary>
         public static ChoiceMenu Shown { get; private set; }
 

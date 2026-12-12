@@ -60,6 +60,9 @@ namespace Silverdash360.Modules
         /// <summary>The disc drive; set by the app once the media service exists.</summary>
         public DiscService Discs { get; set; }
 
+        /// <summary>The store's index, installs and updates (Services/Store).</summary>
+        public Services.Store.StoreService Store { get; set; }
+
         /// <summary>Updates from GitHub; set by the app.</summary>
         public UpdateService Updates { get; set; }
 

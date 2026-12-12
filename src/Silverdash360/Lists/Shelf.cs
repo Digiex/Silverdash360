@@ -195,7 +195,7 @@ namespace Silverdash360.Lists
             {
                 string plugin = declared.Key.Id, shelf = declared.Value.Id;
                 if (shelves.Any(s => string.Equals(s.Id, shelf, StringComparison.OrdinalIgnoreCase)) ||
-                    new[] { "home", "media", "me", "settings" }.Contains(shelf, StringComparer.OrdinalIgnoreCase))
+                    new[] { "home", "media", "store", "me", "settings" }.Contains(shelf, StringComparer.OrdinalIgnoreCase))
                 {
                     Log.Write("Plugins: {0}'s shelf {1} has an id already taken", plugin, shelf);
                     continue;

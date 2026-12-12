@@ -53,13 +53,19 @@ namespace Silverdash360.Pages
             };
         }
 
+        protected override void OnNavigatedFrom()
+        {
+            base.OnNavigatedFrom();
+            menu?.Left();
+        }
+
         private void Pick(ChoiceMenu.Item item)
         {
             if (picked)
             {
                 return;
             }
-            string said = menu.Pick != null ? menu.Pick(item.Key) : null;
+            string said = menu.Choose(item.Key);
             if (said == null)
             {
                 Frame?.GoBack();

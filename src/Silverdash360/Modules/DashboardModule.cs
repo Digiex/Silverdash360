@@ -120,6 +120,7 @@ namespace Silverdash360.Modules
             {
                 c => new HomeModule(c),
                 c => new MediaModule(c),
+                c => new StoreModule(c),
                 c => new ProfileModule(c),
                 c => new SettingsModule(c),
             };

@@ -1760,6 +1760,10 @@ Restart now?</value>
     <value>settings</value>
     <comment>Hub section name</comment>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>store</value>
+    <comment>The hub's store section header (lowercase like the other section headers)</comment>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, as the console</value>
     <comment>The language setting's value when it follows the console; {0} is the language</comment>
@@ -3127,18 +3131,6 @@ Restart now?</value>
     <value>The console's</value>
     <comment>Shelf filter: titles that aren't from a plugin</comment>
   </data>
-  <data name="Shell.More" xml:space="preserve">
-    <value>More</value>
-    <comment>A dashboard style's last tile when a page has more than fits on the screen: opens the rest as a list</comment>
-  </data>
-  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
-    <value>Silverdash games</value>
-    <comment>Shelf filter and category: the games plugins add, such as Starfall</comment>
-  </data>
-  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
-    <value>Silverdash apps</value>
-    <comment>Shelf filter and category: the apps plugins add</comment>
-  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demos</value>
     <comment>Shelf filter</comment>
@@ -3166,6 +3158,14 @@ Restart now?</value>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Original Xbox</value>
     <comment>Shelf filter</comment>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash apps</value>
+    <comment>Shelf filter and category: the apps plugins add</comment>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash games</value>
+    <comment>Shelf filter and category: the games plugins add, such as Starfall</comment>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360 games</value>
@@ -3235,6 +3235,10 @@ Restart now?</value>
     <value>List</value>
     <comment>Value of Shelf.Option.View</comment>
   </data>
+  <data name="Shell.More" xml:space="preserve">
+    <value>More</value>
+    <comment>A dashboard style's last tile when a page has more than fits on the screen: opens the rest as a list</comment>
+  </data>
   <data name="Storage.Empty" xml:space="preserve">
     <value>Nothing here.</value>
     <comment>Shown when no stored content matches the filter</comment>
@@ -3286,6 +3290,378 @@ Restart now?</value>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1} in {0} items</value>
     <comment>Heading of the Storage page; {1} is the total size such as 4.2 GB, {0} the number of items</comment>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Everything is up to date</value>
+    <comment>Shown after updating all</comment>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Apps</value>
+    <comment>Store category</comment>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>the store's list is in a format this Silverdash doesn't read</value>
+    <comment>Error reading the store's list</comment>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>the package has a file outside its folder ({0})</value>
+    <comment>Install error</comment>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Another install is still going</value>
+    <comment>Only one install runs at a time</comment>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} item</value>
+    <comment>Count of items in a store list</comment>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} items</value>
+    <comment>Count of items in a store list</comment>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>the package is damaged ({0} doesn't match its checksum)</value>
+    <comment>Install error; {0} is a file in the package</comment>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>the download failed ({0})</value>
+    <comment>Install error; {0} is the error</comment>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>Downloading {0}: {1} of {2} MB</value>
+    <comment>Progress; {0} the app, {1} and {2} megabytes</comment>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>the server answered {0}</value>
+    <comment>Install error; {0} is the HTTP status</comment>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>the download is empty</value>
+    <comment>Install error</comment>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Nothing here yet</value>
+    <comment>Empty store list</comment>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>the archive needs a password</value>
+    <comment>Install error</comment>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>Unpacking {0}…</value>
+    <comment>Progress; {0} is the app's name</comment>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} wasn't installed: {1}</value>
+    <comment>Status when an install fails; {1} is why</comment>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} file</value>
+    <comment>Count of files in a folder.</comment>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} files</value>
+    <comment>Count of files in a folder.</comment>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Games</value>
+    <comment>Store category</comment>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>the store answered {0}</value>
+    <comment>Error reading the store's list; {0} is the HTTP status</comment>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>Built by GitHub from its source</value>
+    <comment>An attested release</comment>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>by {0}</value>
+    <comment>On an app's store page; {0} is who made it</comment>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Details</value>
+    <comment>A row on an app's store page: its version, maker and size</comment>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>From {0}</value>
+    <comment>On an app's store page; {0} is the feed it's listed from</comment>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Needs</value>
+    <comment>Label on an app's store page: what else it needs</comment>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Uploaded by its developer</value>
+    <comment>A release without a build attestation</comment>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>{0} download</value>
+    <comment>On an app's store page; {0} is the download's size</comment>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Source</value>
+    <comment>Label on an app's store page: where its source code is</comment>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>On an app's store page; {0} is the version</comment>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Install</value>
+    <comment>Action on an app's store page</comment>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Installed</value>
+    <comment>Store section entry listing what the store installed</comment>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} is installed</value>
+    <comment>Status after installing</comment>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} is installed. It has no program to list</value>
+    <comment>Status after installing files with no executable</comment>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} is installed: restart Silverdash to use it</value>
+    <comment>Status after installing a plugin</comment>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Version {0} on {1}</value>
+    <comment>The installed version and where it is; {1} is a drive and folder</comment>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>Install {0} on</value>
+    <comment>Heading of the drive menu; {0} is the app's name</comment>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Install over it</value>
+    <comment>Action on an app that's already on the console without the store's details</comment>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>It's on the console, but its version isn't known. The store's release replaces its files.</value>
+    <comment>Explains installing over an app that's already there</comment>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Keep it</value>
+    <comment>Choice that cancels uninstalling</comment>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Keep the one that's there</value>
+    <comment>Menu item: cancel the install and leave the app on the drive as it is.</comment>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} is kept as it was</value>
+    <comment>Status after choosing not to replace an app that was already on the drive. {0} app name.</comment>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (larger)</value>
+    <comment>A size that is larger than the other install's. {0} is like 47.1 MB.</comment>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Start</value>
+    <comment>Action that starts an installed app or game</comment>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (newer)</value>
+    <comment>The newest-file date when it is later than the other install's. {0} is like: newest 10/12/2026</comment>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>newest {0}</value>
+    <comment>The date of the newest file in a folder. {0} is a date.</comment>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>There's no drive to install on</value>
+    <comment>No writable drive is connected</comment>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Nothing from the store is installed</value>
+    <comment>Empty installed list</comment>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>The store has no package for it</value>
+    <comment>Why an item can't be installed</comment>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>It comes in several downloads, which Silverdash can't install yet</value>
+    <comment>Why an item can't be installed</comment>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>It goes outside the Apps and Games folders, which Silverdash can't install yet</value>
+    <comment>Why an item can't be installed</comment>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Shells can't be installed from the store yet</value>
+    <comment>Why an item can't be installed</comment>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} is a file, not a folder</value>
+    <comment>Install error</comment>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>the package isn't a Silverdash plugin</value>
+    <comment>Install error</comment>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>the package has no {0} folder</value>
+    <comment>Install error; {0} is a folder name</comment>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>No longer in the store</value>
+    <comment>An installed app the store's list doesn't have any more</comment>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Everything is up to date</value>
+    <comment>No updates available</comment>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>Showing the copy read before: {0}</value>
+    <comment>Why the store's list wasn't read now; {0} is the error</comment>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Store section entry to read the list again after it failed</comment>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Choose the drive it goes on</value>
+    <comment>Under Install for an app or game</comment>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>Putting {0} in place…</value>
+    <comment>Progress; {0} is the app's name</comment>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Goes in Silverdash's plugins, in use after a restart</value>
+    <comment>Under Install for a plugin</comment>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Plugins</value>
+    <comment>Store category</comment>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Reading the store…</value>
+    <comment>Shown in the store section while its list is downloaded</comment>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Install again</value>
+    <comment>Action that reinstalls the same version</comment>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Uninstall, deleting its folder</value>
+    <comment>Choice that confirms uninstalling, including the app's own files such as saves</comment>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} is uninstalled</value>
+    <comment>Status after uninstalling</comment>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>It goes when Silverdash restarts</value>
+    <comment>Under Restart for a plugin being removed</comment>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} goes when Silverdash restarts</value>
+    <comment>Status after uninstalling a plugin</comment>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Uninstalling…</value>
+    <comment>Progress</comment>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Replace it</value>
+    <comment>Menu item: put the new release in place of the one on the drive. Files the new release doesn't have, such as saves, stay.</comment>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>New: {0}</value>
+    <comment>Under Replace it: what the new release holds. {0} is like: Version 1.2 · 88 files · 47.1 MB · newest 10/12/2026</comment>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>There now: {0}</value>
+    <comment>Under Keep the one that's there: what the folder holds now. {0} is like: Version 1.0 · 85 files · 45.0 MB · newest 2/11/2026</comment>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} is already in {1}. Replace it?</value>
+    <comment>Heading of the menu asked before an install replaces the app's folder. {0} app name, {1} folder, such as Hard drive \\Apps\\Aurora.</comment>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Restart Silverdash</value>
+    <comment>Action that restarts the dashboard to finish a plugin's install</comment>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>The plugin is put in place when Silverdash starts again</value>
+    <comment>Under Restart Silverdash</comment>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Shells</value>
+    <comment>Store category: dashboard looks</comment>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>Starting {0}…</value>
+    <comment>Progress; {0} is the app's name</comment>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Installed</value>
+    <comment>State of an app in a store list</comment>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Restart to finish</value>
+    <comment>State of a plugin installed until Silverdash restarts</comment>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Already here</value>
+    <comment>State of an app that's on the console but wasn't installed by the store</comment>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Update: {0}</value>
+    <comment>State of an app with an update; {0} is the new version</comment>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>The store can't be reached</value>
+    <comment>Store section entry when its list couldn't be read; choosing it tries again</comment>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+    <comment>Action that removes an installed app</comment>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>Uninstall {0}?</value>
+    <comment>Heading of the confirmation menu; {0} is the app's name</comment>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Taken off when Silverdash restarts</value>
+    <comment>Under Uninstall for a plugin</comment>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Update all</value>
+    <comment>Row that installs every update in turn</comment>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Updates</value>
+    <comment>Store section entry listing installed apps with newer releases</comment>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} update</value>
+    <comment>Count of updates available</comment>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} updates</value>
+    <comment>Count of updates available</comment>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Update to {0}</value>
+    <comment>Action; {0} is the new version</comment>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>Which of {0}'s programs is listed?</value>
+    <comment>Heading of the menu of an app's executables</comment>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>the download isn't the release the store checked</value>
+    <comment>Install error: SHA-256 mismatch</comment>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>the download is {0} bytes, not {1}</value>
+    <comment>Install error</comment>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>This content is damaged.</value>
