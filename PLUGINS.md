@@ -233,8 +233,8 @@ What the player can play limits what a streaming plugin can do (the ADK's `docs/
   fetches, the debug server, the FTP server and every plugin's, and a closed socket stays held for a while. The relay
   uses at most 4 connections per server, kept between requests, each with the title's 63 KB receive buffer (4.2 MB/s
   from a server 15 ms away, where a stream needs under 1). XAM keeps what all the app's sockets have received and not
-  read in one pool of about 270 KB: several sockets with buffers above 64 KB stall each other, and XAM resets them,
-  as soon as their readers fall behind (the ADK's `docs/media.md`, "Network memory"). A plugin should keep the title's
+  read in one pool of about 270 KB: several sockets with buffers above 64 KB stall each other, or get reset, as soon
+  as their readers fall behind (the ADK's `docs/media.md`, "Network memory"). A plugin should keep the title's
   buffer, and its connections few: one `HttpClient`, kept.
 - **No DRM.** A service whose streams have DRM can't play.
 

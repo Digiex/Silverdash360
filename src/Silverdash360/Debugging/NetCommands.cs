@@ -33,9 +33,11 @@ namespace Silverdash360.Debugging
                          "count GETs of url at once over HttpClient (the receive buffer asked for on each, 0 the title's; " +
                          "pauseMs after each 64 KB read, as a slow disk would; only the first big of them if given): each one's bytes, time and longest wait.",
                          Download);
-            commands.Add("net.receive", "<port> <path> [receiveBuffer] [timeoutS]",
-                         "Takes one connection on port and writes what comes to path as the FTP server writes an upload: " +
-                         "the bytes, the time and the longest receive.", Receive);
+            commands.Add("net.receive", "<port> <path> [receiveBuffer] [timeoutS] [offset]",
+                         "Takes one connection on port and writes what comes to path as the FTP server writes an upload " +
+                         "(from offset, keeping what's before it, as after REST or APPE): the bytes, the time and the longest receive.", Receive);
+            commands.Add("net.get", "<host> <port> <path> [receiveBuffer]",
+                         "A plain HTTP GET over a blocking Socket, no HttpClient and no async: the bytes, time and rate.", Get);
         }
 
         private static object Download(DebugRequest request)
@@ -159,12 +161,48 @@ namespace Silverdash360.Debugging
             return result;
         }
 
+        private static object Get(DebugRequest request)
+        {
+            string host = request.Arg(0, "host", true);
+            int port = request.Int(1, 80);
+            string path = request.Arg(2, "path", true);
+            int buffer = request.Int(3, 0);
+            using (var socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetwork,
+                                                              System.Net.Sockets.SocketType.Stream,
+                                                              System.Net.Sockets.ProtocolType.Tcp))
+            {
+                if (buffer > 0)
+                {
+                    socket.ReceiveBufferSize = buffer;
+                }
+                socket.ReceiveTimeout = 30000;
+                socket.Connect(host, port);
+                socket.Send(System.Text.Encoding.ASCII.GetBytes("GET " + path + " HTTP/1.0\r\nHost: " + host + "\r\n\r\n"));
+                byte[] block = new byte[Block];
+                long started = Environment.TickCount64, bytes = 0;
+                int read;
+                while ((read = socket.Receive(block)) > 0)
+                {
+                    bytes += read;
+                }
+                long ms = Environment.TickCount64 - started;
+                return new JsonObject
+                {
+                    { "receiveBuffer", buffer },
+                    { "bytes", bytes },
+                    { "ms", ms },
+                    { "mbPerS", Math.Round(bytes / 1048576.0 / Math.Max(1, ms) * 1000, 2) },
+                };
+            }
+        }
+
         private object Receive(DebugRequest request)
         {
             int port = request.Int(0, 0);
             string path = request.Arg(1, "path", true);
             int buffer = request.Int(2, 0);
             int timeout = request.Int(3, 60);
+            long offset = request.Int(4, 0);
             XboxFileSystem files = context.Ftp.Files;
             NativeSocket.StartNetworking();
             using (NativeSocket listener = NativeSocket.Listen(port, 1))
@@ -174,7 +212,7 @@ namespace Silverdash360.Debugging
                     throw new DebugException("No connection came.");
                 }
                 using (NativeSocket data = listener.Accept())
-                using (KernelFile file = files.OpenWrite(path))
+                using (KernelFile file = files.OpenWrite(path, offset > 0))
                 {
                     if (buffer > 0)
                     {
@@ -182,7 +220,7 @@ namespace Silverdash360.Debugging
                     }
                     long started = Environment.TickCount64;
                     int longest;
-                    long bytes = FtpSession.Receive(data, file, 0, () => false, out longest);
+                    long bytes = FtpSession.Receive(data, file, offset, () => false, out longest);
                     long ms = Environment.TickCount64 - started;
                     return new JsonObject
                     {

@@ -65,6 +65,9 @@ namespace Silverdash360.Debugging
             });
             commands.Add("media.next", "[step]", "Moves along the queue, as Y and X do.", Next);
             commands.Add("media.control", "<pause|play|seek> [ms]", "Pauses, plays, or seeks the player to ms, as its buttons do.", Control);
+            commands.Add("media.open", "<drivePath|url> [playMs] [seekMs]",
+                         "Opens a drive file or a URL through the media server as the player page does (MediaService.Open), " +
+                         "without a page: the time the open took, or its error, then the position after playMs (from seekMs).", OpenDirect);
         }
 
         private JsonObject Sources()
@@ -179,6 +182,55 @@ namespace Silverdash360.Debugging
             });
             Thread.Sleep(300);
             return UiThread.Invoke(() => State());
+        }
+
+        private object OpenDirect(DebugRequest request)
+        {
+            string what = request.Arg(0, "drivePath|url", true);
+            int playMs = request.Int(1, 5000);
+            int seekMs = request.Int(2, -1);
+            if (OpenPlayer() != null)
+            {
+                throw new DebugException("A player is open: close it first (ui.back).");
+            }
+            // A drive path %-escaped, as the debug server's arguments can't hold spaces.
+            string source = what.StartsWith("/")
+                ? Media.LocalServer.UrlFor(Uri.UnescapeDataString(what)).ToString()
+                : Media.LocalServer.RelayFor(new Uri(what, UriKind.Absolute)).ToString();
+            JsonObject result = new JsonObject();
+            long started = Environment.TickCount64;
+            MediaPlayer player;
+            try
+            {
+                player = Media.Open(source);
+            }
+            catch (Exception e)
+            {
+                result.Add("openMs", Environment.TickCount64 - started);
+                result.Add("error", e.GetType().Name + ": " + e.Message);
+                return result;
+            }
+            using (player)
+            {
+                result.Add("openMs", Environment.TickCount64 - started);
+                result.Add("durationMs", player.Duration.HasValue ? (long)player.Duration.Value.TotalMilliseconds : -1);
+                result.Add("codecs", player.Codecs);
+                UiThread.Invoke(() =>
+                {
+                    if (seekMs >= 0)
+                    {
+                        player.Seek(TimeSpan.FromMilliseconds(seekMs));
+                    }
+                    player.Play();
+                });
+                Thread.Sleep(playMs);
+                UiThread.Invoke(() =>
+                {
+                    result.Add("state", player.State.ToString());
+                    result.Add("positionMs", (long)player.Position.TotalMilliseconds);
+                });
+            }
+            return result;
         }
 
         private static MediaPlayer OpenPlayer()
