@@ -96,6 +96,8 @@ public static class Dashboard
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
+        // What the last update left (.old and .new files) and files a newer release replaced under another name.
+        Context.Updates.CleanUp();
         // The store (Services/Store): plugins it installed or removed last time are put in place before they're read.
         Context.Store = new Silverdash360.Services.Store.StoreService(files);
         Context.Store.Installer.ApplyPending();

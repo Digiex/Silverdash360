@@ -20,12 +20,12 @@
   <ItemGroup>
     <!-- Avalonia's XAML compiler and reference assemblies, the version the ADK pins; its assemblies come from the app. -->
     <PackageReference Include="Avalonia" Version="[12.2.1]" ExcludeAssets="runtime" PrivateAssets="all" />
-    <Reference Include="Silverdash360.Avalonia" HintPath="$(Silverdash360Bin)Silverdash360.Avalonia.dll" Private="false" />
+    <Reference Include="Silverdash360" HintPath="$(Silverdash360Bin)Silverdash360.dll" Private="false" />
     <Reference Include="Adk360.Controls" HintPath="$(Silverdash360Bin)Adk360.Controls.dll" Private="false" />
     <Reference Include="Adk360.Platform" HintPath="$(Silverdash360Bin)Adk360.Platform.dll" Private="false" />
   </ItemGroup>
-  <Target Name="CheckSilverdash" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Silverdash360Bin)Silverdash360.Avalonia.dll')">
-    <Error Text="Silverdash360.Avalonia.dll isn't in $(Silverdash360Bin): build Silverdash360 first (dotnet build -c $(Configuration) src\Silverdash360.Avalonia), or set Silverdash360Bin." />
+  <Target Name="CheckSilverdash" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Silverdash360Bin)Silverdash360.dll')">
+    <Error Text="Silverdash360.dll isn't in $(Silverdash360Bin): build Silverdash360 first (dotnet build -c $(Configuration) src\Silverdash360.Avalonia), or set Silverdash360Bin." />
   </Target>
   <Target Name="LayOutPlugin" AfterTargets="Build">
     <ItemGroup>

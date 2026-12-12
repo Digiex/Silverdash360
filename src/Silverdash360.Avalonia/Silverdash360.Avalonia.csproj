@@ -10,6 +10,9 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>disable</Nullable>
     <RootNamespace>Silverdash360</RootNamespace>
+    <!-- The project is the Avalonia one, but the assembly is the dashboard's: Silverdash360.dll, the name releases have
+         always had (the Silverlight build's updater takes only a zip with it), and the one plugins reference. -->
+    <AssemblyName>Silverdash360</AssemblyName>
     <!-- Silverlight's code: obsolete calls and unused fields are its own business. -->
     <NoWarn>$(NoWarn);CS0618;CS0649;CS0169;CS0414;CS0067;SYSLIB0001;SYSLIB0014</NoWarn>
     <!-- The Xbox 360 ADK: the Adk360Dir property, else the ADK360 environment variable, else a clone beside this repo. -->

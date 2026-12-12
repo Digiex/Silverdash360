@@ -1,6 +1,6 @@
 # The assemblies Silverdash's package has compiled ahead of time (Xbox360ADK tools\Build-XboxApp.ps1 -Aot), with
 # app.aotprofile, a run's methods recorded on the devkit (Xbox360ADK docs\aot.md, "Compiled from a profile").
-Silverdash360.Avalonia
+Silverdash360
 Adk360.Platform
 Adk360.Controls
 Avalonia.Base

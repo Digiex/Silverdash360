@@ -91,7 +91,7 @@ project sets `PluginId` and `AssemblyName`, then imports the targets:
 ```
 
 The targets give the project these references, and copy none of them:
-- `Silverdash360.Avalonia`;
+- `Silverdash360` (Silverdash360.dll, which the project in `src/Silverdash360.Avalonia` builds);
 - the ADK's `Adk360.Controls` and `Adk360.Platform`;
 - Avalonia 12.2.1, for its XAML compiler.
 

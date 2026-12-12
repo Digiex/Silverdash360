@@ -130,7 +130,8 @@ background load"):
    and the hub's sections outlive its pages as they do in Silverdash: `Hub`'s section is static, and it takes its
    sections' edges while it's shown. The pages themselves are stand-ins (a title's page, settings groups); porting
    Silverdash's own pages needs the native layer.
-5. The app itself: `src/Silverdash360.Avalonia`. It compiles the app's `Native`, `Model`, `Core` and `Services`
+5. The app itself: `src/Silverdash360.Avalonia`, which builds `Silverdash360.dll` (the assembly releases have always
+   had: the Silverlight build's updater installs only a zip with it, and plugins reference it). It compiles the app's `Native`, `Model`, `Core` and `Services`
    folders by link. Until the Silverlight build was taken out, a shared file changed for this build under
    `#if AVALONIA`; those blocks are resolved now (`Strings.Key` and the SDK's fonts and controls are gone; `Languages` reads the console's language
    and locale from XAM, `XGetLanguage` and `XGetLocale`, where the SDK's `RuntimeHelpers` gave them). What the services
@@ -255,7 +256,7 @@ apps at 27.2 (64 ms), against Silverlight's 33 (89) and 24 (57).
 
 ## Startup (2026-12-07)
 
-`Silverdash360.Avalonia` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1 -Aot`). `aot-assemblies.txt`
+`Silverdash360` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1 -Aot`). `aot-assemblies.txt`
 beside the project lists the assemblies compiled, and `app.aotprofile` the methods: it was recorded on the devkit
 over a run through every section, a title's page and the hub's pages (Xbox360ADK docs\aot.md, "Compiled from a
 profile").

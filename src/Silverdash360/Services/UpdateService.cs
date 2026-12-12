@@ -45,8 +45,17 @@ namespace Silverdash360.Services
 
         // Files an older release had that a newer one replaced, with what
         // replaced them: deleted once the replacement is there. Silverlight360.Https
-        // 0.1.1 is https360.dll, where 0.1.0 was https360.xex.
-        private static readonly string[][] Retired = { new[] { "https360.xex", "https360.dll" } };
+        // 0.1.1 is https360.dll, where 0.1.0 was https360.xex. The Avalonia
+        // build's assembly was Silverdash360.Avalonia.dll until 2026-12-13, and
+        // is Silverdash360.dll since: the host loads every DLL in the folder, so
+        // the old one, and its native image, must go.
+        private static readonly string[][] Retired =
+        {
+            new[] { "https360.xex", "https360.dll" },
+            new[] { "Silverdash360.Avalonia.dll", "Silverdash360.dll" },
+            new[] { "aot/Silverdash360.Avalonia.ni.dll", "Silverdash360.dll" },
+            new[] { "aot/Silverdash360.Avalonia.tried", "Silverdash360.dll" },
+        };
 
         // Files in a release's zip that aren't the dashboard's to install.
         private static readonly string[] NotInstalled = { "LICENSE.md", "INSTALL.txt" };
@@ -522,7 +531,12 @@ namespace Silverdash360.Services
         {
             Background.Run(() =>
             {
-                string folder = Folder();
+                // Nothing to tidy where the folder can't be written (a run in an emulator, from a disc).
+                string folder = AppFolder.Path(files);
+                if (folder == null || files.IsReadOnly(folder))
+                {
+                    return 0;
+                }
                 CleanUp(folder, 0);
                 DeleteRetired(folder);
                 return 0;
