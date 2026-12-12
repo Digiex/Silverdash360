@@ -193,10 +193,11 @@ namespace Silverdash360.Debugging
             {
                 throw new DebugException("A player is open: close it first (ui.back).");
             }
-            // A drive path %-escaped, as the debug server's arguments can't hold spaces.
+            // A drive path %-escaped, as the debug server's arguments can't hold spaces. A URL goes as a plugin's
+            // stream does (/fetch/, over HttpClient: https and HLS too); /relay/ is plain HTTP, for DLNA servers.
             string source = what.StartsWith("/")
                 ? Media.LocalServer.UrlFor(Uri.UnescapeDataString(what)).ToString()
-                : Media.LocalServer.RelayFor(new Uri(what, UriKind.Absolute)).ToString();
+                : Media.LocalServer.RelayFor(new Uri(what, UriKind.Absolute), null).ToString();
             JsonObject result = new JsonObject();
             long started = Environment.TickCount64;
             MediaPlayer player;
