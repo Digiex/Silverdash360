@@ -24,6 +24,7 @@ namespace Silverdash360.Native
         // Creation dispositions.
         public const uint FileOpen = 1;
         public const uint FileCreate = 2;
+        public const uint FileOpenIf = 3;
         public const uint FileOverwriteIf = 5;
 
         // Create options.

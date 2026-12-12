@@ -232,11 +232,17 @@ namespace Silverdash360.Services.Files
 
         public KernelFile OpenWrite(string path)
         {
+            return OpenWrite(path, false);
+        }
+
+        /// <summary>Opens a file to write, made if it isn't there; emptied first unless keep is set.</summary>
+        public KernelFile OpenWrite(string path, bool keep)
+        {
             Drive drive;
             string device = Resolve(path, out drive);
             Writable(drive, path);
             return KernelFile.Open(device, Kernel.GenericWrite | Kernel.Synchronize, 0,
-                                   Kernel.FileOverwriteIf, Kernel.FileNonDirectoryFile);
+                                   keep ? Kernel.FileOpenIf : Kernel.FileOverwriteIf, Kernel.FileNonDirectoryFile);
         }
 
         public void CreateDirectory(string path)

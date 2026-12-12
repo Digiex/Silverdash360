@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using Silverdash360.Native;
 using Silverdash360.Services.Files;
 using Silverlight360;
@@ -17,6 +18,8 @@ namespace Silverdash360.Services.Ftp
     internal sealed class FtpSession
     {
         private const int TransferSize = 0x10000;
+        // What an upload writes at a time.
+        private const int WriteSize = 0x40000;
         /// <summary>How long to wait for a data connection, in milliseconds.</summary>
         private const int DataTimeout = 30000;
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
@@ -196,7 +199,10 @@ namespace Silverdash360.Services.Ftp
                     SendFile(PathOf(argument));
                     break;
                 case "STOR":
-                    ReceiveFile(PathOf(argument));
+                    ReceiveFile(PathOf(argument), false);
+                    break;
+                case "APPE":
+                    ReceiveFile(PathOf(argument), true);
                     break;
                 case "DELE":
                     Files.Delete(PathOf(argument), false);
@@ -434,30 +440,138 @@ namespace Silverdash360.Services.Ftp
             Reply(226, "Sent.");
         }
 
-        private void ReceiveFile(string path)
+        // STOR, from the start or from where REST said (a client resuming an upload that broke off), or APPE, from the
+        // file's end.
+        private void ReceiveFile(string path, bool append)
         {
+            long start = restartAt;
             restartAt = 0;
-            using (KernelFile file = Files.OpenWrite(path))
+            if (append)
+            {
+                FileEntry entry = Files.Stat(path);
+                start = entry != null && !entry.IsDirectory ? entry.Size : 0;
+            }
+            using (KernelFile file = Files.OpenWrite(path, start > 0))
             {
                 NativeSocket data = OpenData();
                 if (data == null)
                 {
                     return;
                 }
-                long offset = 0;
+                long received;
+                int longestWait;
                 using (data)
-                using (NativeBuffer buffer = new NativeBuffer(TransferSize))
                 {
-                    int received;
-                    while (!closed && (received = data.Receive(buffer, buffer.Length)) > 0)
-                    {
-                        file.Write(buffer, received, offset);
-                        offset += received;
-                    }
+                    received = Receive(data, file, start, () => closed, out longestWait);
                 }
-                server.Report("FTP received {0} ({1} bytes)", path, offset);
+                server.Report("FTP received {0} ({1} bytes)", path, received);
             }
             Reply(226, "Received.");
+        }
+
+        /// <summary>
+        /// Writes what comes on data to file from offset on until the sender closes it or stop says so: the bytes
+        /// written, and the longest a receive waited (ms). Also net.receive's, which measures it. The disk takes
+        /// WriteSize at a time, so two uploads at once seek between their files less often (9.4 MB/s together with
+        /// 64 KB writes, 11.3, the link, with 256 KB), and on a thread of its own, so receiving goes on meanwhile: a
+        /// receive gives one window, the title's 63 KB, and a window not read while a write ran stopped the sender
+        /// (one upload 10.0 MB/s with the writes in line, 11.3 without; the devkit, 2026-12-12).
+        /// </summary>
+        internal static long Receive(NativeSocket data, KernelFile file, long offset, Func<bool> stop, out int longestWait)
+        {
+            longestWait = 0;
+            object sync = new object();
+            NativeBuffer[] buffers = { new NativeBuffer(WriteSize), new NativeBuffer(WriteSize) };
+            // The buffer handed to the writer and its length, -1 for none; 0 tells it to end.
+            int handed = -1, handedLength = 0;
+            long written = 0;
+            Exception failed = null;
+            Thread writer = new Thread(delegate()
+            {
+                while (true)
+                {
+                    int index, length;
+                    lock (sync)
+                    {
+                        while (handed < 0)
+                        {
+                            Monitor.Wait(sync);
+                        }
+                        index = handed;
+                        length = handedLength;
+                    }
+                    if (length == 0)
+                    {
+                        return;
+                    }
+                    try
+                    {
+                        if (failed == null)
+                        {
+                            file.Write(buffers[index], length, offset + written);
+                            written += length;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        failed = e;
+                    }
+                    lock (sync)
+                    {
+                        handed = -1;
+                        Monitor.PulseAll(sync);
+                    }
+                }
+            }) { IsBackground = true, Name = "FTP write" };
+            writer.Start();
+            Action<int, int> hand = (index, length) =>
+            {
+                lock (sync)
+                {
+                    while (handed >= 0)
+                    {
+                        Monitor.Wait(sync);
+                    }
+                    handed = index;
+                    handedLength = length;
+                    Monitor.PulseAll(sync);
+                }
+            };
+            try
+            {
+                int current = 0, filled = 0;
+                bool ended = false;
+                while (!ended && failed == null)
+                {
+                    int received = 0;
+                    if (!stop())
+                    {
+                        long asked = Environment.TickCount64;
+                        received = data.Receive(buffers[current], filled, WriteSize - filled);
+                        longestWait = (int)Math.Max(longestWait, Environment.TickCount64 - asked);
+                    }
+                    ended = received <= 0;
+                    filled += Math.Max(0, received);
+                    if (filled == WriteSize || (ended && filled > 0))
+                    {
+                        hand(current, filled);
+                        current = 1 - current;
+                        filled = 0;
+                    }
+                }
+            }
+            finally
+            {
+                hand(0, 0);
+                writer.Join();
+                buffers[0].Dispose();
+                buffers[1].Dispose();
+            }
+            if (failed != null)
+            {
+                throw failed is IOException ? failed : new IOException(failed.Message, failed);
+            }
+            return written;
         }
 
         private void Reply(int code, string text)

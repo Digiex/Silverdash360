@@ -24,6 +24,7 @@ namespace Silverdash360.Native
         /// </summary>
         public const int SoMarkInsecure = 0x5801;
         public const int SoReuseAddr = 0x0004;
+        public const int SoRcvBuf = 0x1002;
         public const int ShutdownBoth = 2;
         public const int SocketError = -1;
         public const uint InvalidSocket = 0xFFFFFFFF;

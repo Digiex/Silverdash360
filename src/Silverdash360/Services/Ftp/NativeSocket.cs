@@ -199,6 +199,15 @@ namespace Silverdash360.Services.Ftp
             }
         }
 
+        /// <summary>
+        /// Asks for a receive buffer (SO_RCVBUF), the TCP window: XAM takes up to 255 KB, but keeps what every socket
+        /// of the title has received and not read in one pool of about 270 KB (LocalMediaServer's notes).
+        /// </summary>
+        public void SetReceiveBuffer(int bytes)
+        {
+            Check(SetOption(Net.SoRcvBuf, bytes), "setsockopt");
+        }
+
         /// <summary>Waits for a connection; throws when the socket is closed.</summary>
         public NativeSocket Accept()
         {
@@ -226,7 +235,13 @@ namespace Silverdash360.Services.Ftp
         /// <summary>Receives up to count bytes into a pinned buffer; 0 when the peer closed.</summary>
         public int Receive(NativeBuffer buffer, int count)
         {
-            int received = Net.recv(Net.CallerTitle, handle, buffer.Address, count, 0);
+            return Receive(buffer, 0, count);
+        }
+
+        /// <summary>Receives up to count bytes into buffer from offset on: 0 once the other side has closed.</summary>
+        public int Receive(NativeBuffer buffer, int offset, int count)
+        {
+            int received = Net.recv(Net.CallerTitle, handle, buffer[offset], count, 0);
             if (received < 0)
             {
                 throw new IOException("recv failed: " + Net.WSAGetLastError() + ".");

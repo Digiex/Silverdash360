@@ -99,7 +99,7 @@ namespace Silverdash360.Debugging
             DebugServer server = new DebugServer(context);
             foreach (IDebugCommands group in new IDebugCommands[]
             {
-                new SystemCommands(server), new LibraryCommands(context), new ApiCommands(context), new MediaCommands(context),
+                new SystemCommands(server), new LibraryCommands(context), new ApiCommands(context), new NetCommands(context), new MediaCommands(context),
                 // Not on Avalonia yet: LayoutCommands, with the pages it looks at.
                 new UiCommands(context), new BenchCommands(context), new AppCommands(context),
                 new ThemeCommands(context), new SysCacheCommands(context), new LanguageCommands(), new DisplayCommands(),
