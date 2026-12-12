@@ -69,6 +69,18 @@ namespace Silverdash360.Debugging
             commands.Add("media.open", "<drivePath|url> [playMs] [seekMs]",
                          "Opens a drive file or a URL through the media server as the player page does (MediaService.Open), " +
                          "without a page: the time the open took, or its error, then the position after playMs (from seekMs).", OpenDirect);
+            commands.Add("media.url", "<drivePath|url> [relay]",
+                         "The media server's URL for a drive file (%-escaped) or a URL, for a client on the network: /fetch/ " +
+                         "(HttpClient, https too), or /relay/ (plain HTTP, as DLNA's) with relay.", r =>
+            {
+                string what = r.Arg(0, "what", true);
+                Uri url = what.StartsWith("/")
+                    ? Media.LocalServer.UrlFor(Uri.UnescapeDataString(what))
+                    : r.Arg(1, "") == "relay"
+                        ? Media.LocalServer.RelayFor(new Uri(what, UriKind.Absolute))
+                        : Media.LocalServer.RelayFor(new Uri(what, UriKind.Absolute), null);
+                return url.ToString();
+            });
         }
 
         private JsonObject Sources()
