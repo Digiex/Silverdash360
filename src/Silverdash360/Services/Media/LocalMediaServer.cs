@@ -265,8 +265,9 @@ namespace Silverdash360.Services.Media
         // The relay's connections keep the title's receive buffer, 63 KB (4.2 MB/s from a host 15 ms away, where a
         // stream needs under 1). With 255 KB, the most a socket gets, the relay stalled: a segment went to the player
         // for a second, then the relay's send to it failed after 21 s (10060, XAM giving up on data never acknowledged)
-        // and the picture froze. Seemingly the upstream data the relay hadn't read yet filled XAM's network memory, so
-        // the segments to the player on loopback were dropped while the relay, stuck sending, never read upstream.
+        // and the picture froze. The upstream data the relay hadn't read yet filled XAM's network memory, one pool of
+        // about 270 KB for all the title's sockets, so the segments to the player on loopback were dropped while the
+        // relay, stuck sending, never read upstream.
         // Mux's test stream froze each time with 255 KB and played each time with 63 KB on the devkit (2026-12-12).
         /// <summary>The receive buffer the relay asks for on its connections, 0 for the title's; media.relaybuffer sets it.</summary>
         public static int UpstreamReceiveBuffer { get; set; }

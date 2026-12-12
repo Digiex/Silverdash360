@@ -231,7 +231,8 @@ What the player can play limits what a streaming plugin can do (the ADK's `docs/
   media server, the debug server and every fetch, and a closed socket stays held for a while. The relay uses at most
   4 connections per server, kept between requests, each with the title's 63 KB receive buffer (4.2 MB/s from a server
   15 ms away, where a stream needs under 1). With 255 KB, the most a socket gets, the relay stalled: what it hadn't
-  read yet seemingly filled the console's network memory, and its sends to the player were dropped. A plugin should
+  read yet filled the console's network memory, one pool of about 270 KB for all the app's sockets, and its sends to the
+  player were dropped. A plugin should
   keep its own connections few too: one `HttpClient`, kept.
 - **No DRM.** A service whose streams have DRM can't play.
 
