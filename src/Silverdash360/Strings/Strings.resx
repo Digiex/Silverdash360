@@ -3551,6 +3551,10 @@ Restart now?</value>
     <value>Uninstall, deleting its folder</value>
     <comment>Choice that confirms uninstalling, including the app's own files such as saves</comment>
   </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Deletes {0}, with any saves and settings in it</value>
+    <comment>Under the choice that confirms uninstalling; {0} is the app's folder, such as "Hard drive: Apps\Starfall"</comment>
+  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>{0} is uninstalled</value>
     <comment>Status after uninstalling</comment>

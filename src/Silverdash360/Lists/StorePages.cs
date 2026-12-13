@@ -246,7 +246,8 @@ namespace Silverdash360.Lists
                 Title = name,
                 Subtitle = Strings.Get("Store.NotListed"),
                 Detail = installed.Version,
-                Run = () => context.Store.Uninstall(installed, problem => context.ShowStatus(problem ?? Strings.Format("Store.Removed", name))),
+                // Asked first, as for a listed app: the folder goes, with any saves in it.
+                Run = () => ConfirmUninstall(context, name, installed),
             };
         }
 
@@ -692,7 +693,8 @@ namespace Silverdash360.Lists
                 },
             };
             menu.Items.Add(new ChoiceMenu.Item { Key = "keep", Name = Strings.Get("Store.Keep") });
-            menu.Items.Add(new ChoiceMenu.Item { Key = "remove", Name = Strings.Get("Store.Remove"), Subtitle = PlaceOf(installed.Folder) });
+            menu.Items.Add(new ChoiceMenu.Item { Key = "remove", Name = Strings.Get("Store.Remove"),
+                                                     Subtitle = Strings.Format("Store.RemoveDeletes", PlaceOf(installed.Folder)) });
             context.OpenChoice(menu);
         }
     }

@@ -1015,6 +1015,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-uninstall"></a>
 **4.2 The store removes an installed app the index no longer lists with one press of A, deleting its whole folder and saves without asking**
 
+- **Status:** Fixed (2026-12-14), not yet run on a console: `InstalledRow` now goes through `ConfirmUninstall`, as listed apps do. The confirming choice now says "Deletes {folder}, with any saves and settings in it" (new key `Store.RemoveDeletes`, English only until the strings are translated). Builds clean. xenia can't show it: its hard drive has no Apps folder, and the store finds no home folder there, so it lists no plugins.
 - **Severity:** High
 - **Who it affects:** Store users whose app was delisted or blocklisted.
 - **What happens:**
