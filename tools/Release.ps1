@@ -93,6 +93,24 @@ $versionPattern = '(<Silverdash360Version[^>]*>)([^<]*)(</Silverdash360Version>)
 
 # UTF-8 without the byte order mark Windows PowerShell's writes, which
 # GitHub shows in release notes.
+# Zips a folder's files with / between folders, as the zip format has it: Windows PowerShell's Compress-Archive
+# writes \, and the Silverlight builds' updater (0.5.0 and older) finds no file in a folder of such a zip
+# (licenses/NotoSansSC-OFL.txt).
+function New-Zip([string]$Folder, [string]$Zip, [string]$Prefix = '') {
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $base = (Resolve-Path -LiteralPath $Folder).Path.TrimEnd('\')
+    $archive = [System.IO.Compression.ZipFile]::Open($Zip, 'Create')
+    try {
+        foreach ($file in (Get-ChildItem -LiteralPath $base -Recurse -File | Sort-Object FullName)) {
+            $name = $Prefix + $file.FullName.Substring($base.Length + 1).Replace('\', '/')
+            [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $name, 'Optimal')
+        }
+    }
+    finally {
+        $archive.Dispose()
+    }
+}
+
 function Write-Utf8([string]$path, [string[]]$lines) {
     [System.IO.File]::WriteAllLines($path, $lines, (New-Object System.Text.UTF8Encoding $false))
 }
@@ -127,7 +145,7 @@ if ($Console) {
     # Its license goes with every copy, as it asks.
     Copy-Item -LiteralPath (Join-Path $root 'LICENSE.md') -Destination $staging
     $zip = Join-Path $out "Silverdash360-$version-console.zip"
-    Compress-Archive -Path $staging -DestinationPath $zip
+    New-Zip $staging $zip 'Silverdash360/'
     # Beside the folder, the scripts that put the latest GitHub release over
     # it (tools\package): Windows' with CRLF, macOS's with LF and executable,
     # so Finder runs it with a double-click; and README.txt, which is the
@@ -351,7 +369,7 @@ itself.
 "@
 Write-Utf8 (Join-Path $staging 'INSTALL.txt') ($install -split "`r?`n")
 $zip = Join-Path $out "Silverdash360-$version.zip"
-Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $zip
+New-Zip $staging $zip
 
 # The notes: the commits since the last release before this commit, without
 # the version commits.
