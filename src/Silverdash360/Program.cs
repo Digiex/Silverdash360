@@ -181,16 +181,37 @@ public static class Dashboard
             Console.WriteLine("heartbeat: {0} frames, {1} presented", XboxApp.Frames, XboxApp.Presented);
         };
         TimeSync.WatchSettings();
+        // FTP's user, password and start, and the debug server's setting, once settings are read (Settings.Load reads
+        // them in the background), as 0.5.0 did.
+        Settings.Loaded += ApplyLoadedSettings;
+        Context.Ftp.Message += ShowFtpMessage;
         Settings.Load();
-        // A file named debug-server beside default.xex turns the debug server on, as a devkit run can't pass
-        // arguments; the setting is kept, as Settings > Debug server keeps it.
+        // A file named debug-server beside default.xex turns the debug server on for this run, as a devkit run can't
+        // pass arguments; at once, so a test can reach it before the settings are read.
         if (System.IO.File.Exists("debug-server"))
         {
-            Silverdash360.Debugging.DebugServer.Enabled = true;
+            Silverdash360.Debugging.DebugServer.OnThisRun = true;
+            Silverdash360.Debugging.DebugServer.Apply(Context);
         }
-        Silverdash360.Debugging.DebugServer.Apply(Context);
         library.Refresh();
         XboxApp.Mark("Dashboard.Start done");
         return Frame;
+    }
+
+    // Settings.Loaded, on the UI thread.
+    private static void ApplyLoadedSettings(object sender, EventArgs e)
+    {
+        Context.Ftp.LoadSettings();
+        if (Context.Ftp.AutoStart)
+        {
+            Silverdash360.Modules.BasicSettings.StartFtp(Context);
+        }
+        Silverdash360.Debugging.DebugServer.Apply(Context);
+    }
+
+    // The FTP server's connections and errors, from its threads, in the footer.
+    private static void ShowFtpMessage(string text)
+    {
+        Background.OnUi(() => Context.ShowStatus(text));
     }
 }

@@ -196,7 +196,10 @@ namespace Silverdash360.Lists
 
         private static void ToggleDebugServer(DashboardContext context, Action changed)
         {
-            DebugServer.Enabled = !DebugServer.Enabled;
+            // On for this run alone (the debug-server file) counts as on, so a press turns it off.
+            bool turnOn = !DebugServer.Enabled && !DebugServer.OnThisRun;
+            DebugServer.OnThisRun = false;
+            DebugServer.Enabled = turnOn;
             DebugServer.Apply(context);
             if (DebugServer.Enabled)
             {

@@ -2,7 +2,7 @@
 
 The dashboard has a debug server: a TCP port that takes commands while it runs, for testing and debugging on a console that has no development kit. The tests here drive it from a PC.
 
-Every build has the server (`src\Silverdash360\Debugging\`); Settings > **Debug server**, the last setting, turns it on and off at once, and the choice is kept. It's off by default (on in a build that defines `DEBUG_SERVER`). A file named `debug-server` beside `default.xex` turns it on at the start, and the setting is kept.
+Every build has the server (`src\Silverdash360\Debugging\`); Settings > **Debug server**, the last setting, turns it on and off at once, and the choice is kept. It's off by default (on in a build that defines `DEBUG_SERVER`). A file named `debug-server` beside `default.xex` turns it on for that run, from the start, without changing the setting.
 
 **It takes no password.** While it's on, anyone on the network can read what the dashboard knows, read files on its drives and drive its UI. Use it on a network you trust, and leave it off on builds for others.
 

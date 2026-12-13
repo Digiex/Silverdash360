@@ -142,6 +142,7 @@ namespace Silverdash360.Modules
             }
             catch (Exception e)
             {
+                Log.Write("FTP server didn't start: {0}", e);
                 context.ShowStatus(Strings.Format("Settings.FtpDidntStart", e.Message));
             }
         }

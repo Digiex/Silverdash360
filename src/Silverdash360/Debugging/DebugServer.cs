@@ -69,10 +69,13 @@ namespace Silverdash360.Debugging
             set { Settings.SetBool(EnabledSetting, value); }
         }
 
-        /// <summary>Starts or stops the server to match <see cref="Enabled"/>; a failure is logged, not thrown.</summary>
+        /// <summary>
+        /// Starts or stops the server to match <see cref="Enabled"/> or <see cref="OnThisRun"/>; a failure is logged,
+        /// not thrown.
+        /// </summary>
         public static void Apply(DashboardContext context)
         {
-            if (!Enabled)
+            if (!Enabled && !OnThisRun)
             {
                 if (Current != null)
                 {
@@ -314,5 +317,11 @@ namespace Silverdash360.Debugging
                 pending.Append(Encoding.UTF8.GetString(input, 0, received));
             }
         }
+
+        /// <summary>
+        /// On for this run only, whatever the setting says: a file named debug-server beside default.xex turns it on,
+        /// as a devkit run can't pass arguments. Turning the server off in Settings clears it.
+        /// </summary>
+        public static bool OnThisRun { get; set; }
     }
 }

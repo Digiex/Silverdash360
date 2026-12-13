@@ -48,6 +48,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-ftp"></a>
 **1.1 FTP no longer starts with the dashboard, and the saved FTP user name and password are ignored**
 
+- **Status:** Fixed (2026-12-13): `Dashboard.Start` handles `Settings.Loaded` as 0.5.0 did: `Ftp.LoadSettings`, then `StartFtp` when auto-start is on, then `DebugServer.Apply`. `Ftp.Message` shows in the footer again, and a failed start is also logged. Checked in xenia with saved `ftp.autoStart=1`, `ftp.user=tester` and `ftp.password`: FTP listened on its own and the saved login worked.
 - **Severity:** High
 - **Who it affects:** Every user who had "Start with the dashboard" on, or who set their own FTP login. This includes anyone following the docs, which use FTP to fetch logs and to delete Data files during recovery.
 - **What happens:**
@@ -826,6 +827,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-debugserver"></a>
 **3.8 The debug server: the saved "on" setting is ignored at boot, a file now turns it on for good, and it has new commands that change state**
 
+- **Status:** Fixed (2026-12-13): the setting is applied after settings load (with [1.1](#up-ftp)), so a server turned on in Settings is on after a restart (checked in xenia, without the file). The `debug-server` file now turns it on for that run only (`DebugServer.OnThisRun`) and no longer saves the setting; turning it off in Settings clears that. The Settings detail already says it takes no password. The new commands are unchanged.
 - **Severity:** Low
 - **Who it affects:** Users and helpers diagnosing retail problems, and LAN security.
 - **What happens:**
