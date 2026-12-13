@@ -465,10 +465,12 @@ namespace Silverdash360.Services
                 return;
             }
             HashSet<string> images = ReadLines(folder + "/" + ImageList);
+            HashSet<string> plugins = PluginCopies(folder);
             foreach (FileEntry entry in files.List(folder))
             {
                 if (entry.IsDirectory || !entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
-                    listed.Contains(entry.Name) || (images != null && images.Contains(entry.Name)))
+                    listed.Contains(entry.Name) || (images != null && images.Contains(entry.Name)) ||
+                    plugins.Contains(BaseName(entry.Name)))
                 {
                     continue;
                 }
@@ -602,6 +604,50 @@ namespace Silverdash360.Services
                     return response.Body;
                 }
             }, done);
+        }
+
+        // The names (without .dll) of the plugin and shell copies PluginImages keeps beside the host
+        // (Shells/PluginImages.cs): each has its native image (aot\<id>.ni.dll), a compile tried
+        // (aot\<id>.tried) or a line in aot\images.txt. Not this build's, but not an old build's either.
+        private HashSet<string> PluginCopies(string folder)
+        {
+            var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            string aot = folder + "/aot";
+            if (files.Stat(aot) == null)
+            {
+                return names;
+            }
+            foreach (FileEntry entry in files.List(aot))
+            {
+                if (!entry.IsDirectory && (entry.Name.EndsWith(".tried", StringComparison.OrdinalIgnoreCase) ||
+                                           entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)))
+                {
+                    names.Add(BaseName(entry.Name));
+                }
+            }
+            HashSet<string> recorded = ReadLines(aot + "/images.txt");
+            if (recorded != null)
+            {
+                foreach (string name in recorded)
+                {
+                    names.Add(BaseName(name));
+                }
+            }
+            return names;
+        }
+
+        // A file's name without .ni.dll, .dll or .tried.
+        private static string BaseName(string name)
+        {
+            name = name.Substring(name.LastIndexOfAny(new[] { '/', '\\', ':' }) + 1);
+            foreach (string suffix in new[] { ".ni.dll", ".dll", ".tried" })
+            {
+                if (name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                {
+                    return name.Substring(0, name.Length - suffix.Length);
+                }
+            }
+            return name;
         }
     }
 }

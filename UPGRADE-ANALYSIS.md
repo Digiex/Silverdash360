@@ -989,6 +989,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-retire"></a>
 **4.1 The start-up tidy-up moves plugin and shell DLL copies into `bak` at every start, so their native images are lost, causing a recompile and restart or a fall-back to the JIT (inferred)**
 
+- **Status:** Fixed (2026-12-13): seen on the devkit first, where it made a loop: each start moved the Starfall plugin copy into `bak`, so it was copied, compiled and restarted again. `RetireUnlisted` now spares DLLs that have a native image or a tried compile in `aot\`, or a line in `aot\images.txt`.
 - **Severity:** High
 - **Who it affects:** Users of store plugins and of the Blades shell, and plugin authors.
 - **What happens:**
