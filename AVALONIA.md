@@ -61,8 +61,10 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
    `EdgeReached`), which suits Avalonia's `Focus()`. **Done:** the ADK's `library/Adk360.Platform/GamePad.cs` has the
    four events (`GamePad.ButtonDownEvent`, `ButtonUpEvent`, `ThumbStickMovedEvent`, `TriggerMovedEvent`), taken with
    `AddHandler`, with Silverlight's argument names. Its `GamePadInput` turns a state polled once a frame into them on
-   the focused element. Polled from the console's controller, the state comes from `xenon_pad_state`
-   (dotnet-runtime-xenon's `src/mono/xsdk/tests/xenon_display.c`). A held D-pad direction repeats its down after 350
+   the focused element. Polled from the console's controllers, the state came at first from `xenon_pad_state`
+   (dotnet-runtime-xenon's `src/mono/xsdk/tests/xenon_display.c`), controller 0 only; the ADK now reads all four
+   through XAM's `XamInputGetState` (`GamePadInputs`), each event's `UserIndex` saying which, so any controller drives
+   the dashboard as on Silverlight, which never filtered on `PlayerIndex`. A held D-pad direction repeats its down after 350
    ms, then every 180 ms. Silverlight's runtime repeated it too; Silverdash has no repeat of its own. Its hub's edge
    cooldown (`HubPage.OnModuleEdge`) is there so that "holding the D-pad" runs to a shelf's end and stops, and its
    debug server presses a button again and again "as a held button repeats" (`UiCommands`). The runtime's own timings

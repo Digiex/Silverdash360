@@ -330,6 +330,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-pads"></a>
 **2.3 Only the controller in slot 1 drives the dashboard; Silverlight took input from all four**
 
+- **Status:** Fixed (2026-12-13) in the ADK: `XboxApp` reads all four controllers each frame through XAM's `XamInputGetState`, P/Invoked by ordinal (no host change), each with its own `GamePadInput`, Guide hold (`padHeld`) and BACK and START timer (`GamePadInputs`); the chord counts only on one controller. Events carry `UserIndex` (0-3; -1 when raised by code), `XboxApp.GamePads.LastUserIndex` is the controller that last pressed, and `XboxApp.GamePadUserIndex` (-1, all four, by default) limits input to one. Silverdash reads no controller itself, so it needs no change for the 0.5.0 behaviour. Checked with a headless unit-style check of the per-controller logic (the Guide hold included), in xenia (InputApp's check; Silverdash starts and its functional suite's pages open, its pad tests skipped for want of titles) and on the devkit with a probe app, slot 1 idle and XBDM autoinput driving slots 2 and 4: every event arrived with its slot, a split BACK+START didn't exit, one on slot 2 did. Not yet checked: Silverdash itself driven from slots 2-4, slot 1 empty, real second controllers, and the Guide hold on a console.
 - **Severity:** High
 - **Who it affects:** Any user with more than one controller, or whose controller is not in slot 1.
 - **What happens:**
