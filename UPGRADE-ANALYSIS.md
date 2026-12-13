@@ -354,6 +354,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-interlaced"></a>
 **2.4 On 480i, 576i and 1080i outputs the Guide and XAM screens don't appear**
 
+- **Status:** Fixed in xsdk (2026-12-14), not yet checked in Silverdash on a console. xsdk 323a4eb shows XAM's surface on the kernel's mode, so the Guide shows at 1080i. f933f90 scales every output to 1280x720, 480i and 576i included, and its guide_check passed 8/8 at 480i, widescreen and 4:3, over composite on the devkit. The ADK's runtime profile is rebuilt on xsdk f933f90 and vulkan4xenon 4a0f222. Still open: the Guide at 576i, which needs a console whose region boots at 576i, and a rerun of the HDMI modes, 1080i especially, since the interleave change. No known-issue note in the docs until something is found to fail.
 - **Severity:** High
 - **Who it affects:** Composite users (always 480i or 576i), SD component users, and TVs set to 1080i.
 - **What happens:**
