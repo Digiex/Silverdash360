@@ -17,6 +17,8 @@ namespace Silverdash360.Services.Store
         /// <summary>"7z" for a feed item's archive to extract; null for a zip (a release's) or a file copied as it is.</summary>
         public string Archive;
         public string UserAgent;
+        /// <summary>The request's Accept header; */* when null. Not in a catalogue: the updater's.</summary>
+        public string Accept;
         public string Sha256;
         public long Size = -1;
         public long Unpacked = -1;

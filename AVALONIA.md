@@ -491,3 +491,41 @@ classes (the player's and the pictures' `Current`) don't see a shell's pages. A 
 back to the page Silverdash was started again from (`ShellFlows` opens it at the categories) by asking
 `SystemSettingsPage.TakeResumeStep(group, settings, out next)` on each page it shows: the next page's `?group=`, or
 null for the display setting on trial (`?trial=1`), as Silverdash's own page does.
+
+## Releases and updates (2026-12-13)
+
+A release carries two zips of the same package (the ADK's `package` or `aot` output, rooted at the zip's root):
+
+- `Silverdash360-Xbox360-<version>.zip`, the one this build's updater takes (`UpdateService.ZipPrefix`). Other
+  platforms' zips can sit beside it.
+- `Silverdash360-<version>.zip`, for the Silverlight build's updater (0.5.0 and older), which takes the release's first
+  zip by name. GitHub lists assets by name, and this name sorts before every `Silverdash360-<platform>-...` one.
+
+The Silverlight build installs the Avalonia package as it is: it needs `Silverdash360.dll`, which the package has, and
+it keeps `.ni.dll` images only when its runtime matches `NativeImage.txt`, which the package hasn't: an `aot`
+package would lose its images while `ni.txt` still names them (not tried; the package tested had no images). Its
+updater swaps each file through `<name>.new` and `<name>.old`, so every name in the package must stay within 38
+characters (the drive's 42 less four); the ADK cuts assemblies and images to 38 since 2026-12-13
+(`System.ComponentModel.EventBased~1.dll`).
+
+On the Avalonia build's first start, `UpdateService.CleanUp` reads the package's `files.txt` (the ADK writes it,
+every file of the package) and `ni.txt`, and moves each DLL beside `default.xex` that neither names into `bak`: the
+host loads every DLL in its folder, and the Silverlight build left about 70 (mscorlib, System, agcore, its `.ni.dll`
+images). A folder, not a `.bak` suffix: `Microsoft.Web.Media.SmoothStreaming.dll.bak` is 44 characters. Settings and
+the library in `Data` carry over.
+
+This build's own updater downloads the zip to `_release` in the dashboard's folder (the store's download, checked
+against the release's size and SHA-256), unpacks it there with SharpCompress, and renames each file into place, the
+old one to `.old` (deleted at the next start). Nothing of the zip is held in memory.
+
+Measured on the devkit (512 MB, retail memory):
+
+| | took | managed at most | free at least |
+|---|---|---|---|
+| Silverlight 0.5.0 → this package, from the hub (336 titles, art) | about 20 s | 260 MB | 2 MB |
+| Silverlight 0.5.0 → this package, from the welcome page | about 20 s | 249 MB | 41 MB |
+| This build → this package | about 7 s | 21 MB | 284 MB |
+
+The Silverlight build's updater holds the zip (27 MB), every unpacked file (65 MB) and its reader's copies, so the
+first update to the Avalonia build only just fits; a larger package would not. The old in-memory updater in this
+build took over eight minutes and 170 MB without finishing, which is why it now unpacks to the drive.

@@ -174,9 +174,9 @@ namespace Silverdash360.Debugging
                         return;
                     }
                     result.Add("release", release.Tag);
-                    context.Updates.Download(release, delegate(byte[] zip, string problem)
+                    context.Updates.Verify(release, delegate(long bytes, string problem)
                     {
-                        result.Add("bytes", zip != null ? zip.Length : -1);
+                        result.Add("bytes", bytes);
                         result.Add("problem", problem);
                         result.Add("ms", Environment.TickCount - start);
                         done = true;
@@ -184,7 +184,7 @@ namespace Silverdash360.Debugging
                 });
                 return 0;
             });
-            while (!done && Environment.TickCount - start < 60000)
+            while (!done && Environment.TickCount - start < 300000)
             {
                 Thread.Sleep(50);
             }
@@ -197,25 +197,23 @@ namespace Silverdash360.Debugging
         private object UpdateInstall(DebugRequest request)
         {
             string path = XboxFileSystem.Combine("/", request.Arg(0, "zipPath", true));
-            byte[] zip;
-            using (KernelFile file = Files.OpenRead(path))
-            using (NativeBuffer buffer = new NativeBuffer((int)Files.Stat(path).Size))
+            FileEntry entry = Files.Stat(path);
+            if (entry == null)
             {
-                int read = file.Read(buffer, buffer.Length, 0);
-                zip = buffer.Slice(0, read);
+                throw new System.IO.FileNotFoundException(path);
             }
             UpdateService.Release release = new UpdateService.Release
             {
-                Version = UpdateService.Current, Tag = "test", Name = "the test build", ZipSize = zip.Length,
+                Version = UpdateService.Current, Tag = "test", Name = "the test build", ZipSize = entry.Size,
             };
             UiThread.Invoke(() =>
             {
-                context.Updates.InstallZip(release, zip,
+                context.Updates.InstallZip(release, path,
                                            text => Log.Write("Update: {0}", text),
                                            problem => Log.Write("Update failed: {0}", problem));
                 return 0;
             });
-            return new JsonObject { { "installing", path }, { "bytes", zip.Length } };
+            return new JsonObject { { "installing", path }, { "bytes", entry.Size } };
         }
 
         private object Launch(DebugRequest request)

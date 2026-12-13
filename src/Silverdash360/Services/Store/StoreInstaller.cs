@@ -551,7 +551,7 @@ namespace Silverdash360.Services.Store
             DeleteIfThere(home + "/aot/" + assembly + ".tried");
         }
 
-        private long Download(StoreFile file, string path, string name, Action<string, double> progress)
+        internal long Download(StoreFile file, string path, string name, Action<string, double> progress)
         {
             string agent = file.UserAgent ?? "Silverdash360/" + BuildInfo.Version;
             string url = Silverdash360.Services.Media.Http.Offline(new Uri(file.Url)).ToString();
@@ -565,7 +565,7 @@ namespace Silverdash360.Services.Store
                 {
                     try
                     {
-                        response = client.Download(url, new[] { "User-Agent: " + agent, "Accept: */*" }, hashed);
+                        response = client.Download(url, new[] { "User-Agent: " + agent, "Accept: " + (file.Accept ?? "*/*") }, hashed);
                     }
                     catch (Exception e)
                     {
@@ -677,7 +677,7 @@ namespace Silverdash360.Services.Store
 
         // A zip or 7z archive's files into a folder, keeping its folders. Entry names are made safe: no "..", no drive,
         // and each name cut to the console's 42 characters.
-        private void Extract(string archivePath, string folder, Action<string, double> progress, string name)
+        internal void Extract(string archivePath, string folder, Action<string, double> progress, string name)
         {
             HashSet<string> made = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { folder };
             using (KernelStream input = KernelStream.OpenRead(files, archivePath))
