@@ -8,6 +8,7 @@ License 1.1:
 
     NotoSans.ttf              Noto Sans, NotoSans[wdth,wght].ttf (github.com/google/fonts, ofl/notosans)
     NotoSansSC.ttf            Noto Sans SC, NotoSansSC[wght].ttf (ofl/notosanssc)
+    NotoSansTC.ttf            Noto Sans TC, NotoSansTC[wght].ttf (ofl/notosanstc)
     NotoSansJP.ttf            Noto Sans JP (ofl/notosansjp)
     NotoSansKR.ttf            Noto Sans KR (ofl/notosanskr)
 
@@ -20,11 +21,12 @@ puts into the app's Fonts folder and Program.UseFonts hands to Avalonia:
         Noto Sans's regular and bold weights, a little narrowed (WIDTH), cut to Latin (Basic, Latin-1,
         Extended-A and -B), Greek, Cyrillic, punctuation, currency and the
         symbols the strings use. Every language's text starts here.
-    NotoSansSC-Avalonia.ttf, NotoSansJP-Avalonia.ttf, NotoSansKR-Avalonia.ttf
+    NotoSansSC-Avalonia.ttf, NotoSansTC-Avalonia.ttf, NotoSansJP-Avalonia.ttf, NotoSansKR-Avalonia.ttf
         The Noto Sans CJK fonts' regular weight, cut to the characters the
         strings of their languages and the code use, CJK punctuation, and the
         characters most text uses, for the names of games and files:
-        GB 2312's first level (3,755 hanzi), JIS X 0208's first level
+        GB 2312's first level (3,755 hanzi), Big5's common characters
+        (5,401 hanzi, for Traditional Chinese), JIS X 0208's first level
         (2,965 kanji) and the kana, and KS X 1001's 2,350 hangul. Text in
         rarer characters shows boxes. They're read when a text first needs
         them, not as the app starts.
@@ -72,6 +74,18 @@ def two_byte(codec, rows):
         for cell in range(0xA1, 0xFF):
             try:
                 chars.add(bytes([row, cell]).decode(codec))
+            except UnicodeDecodeError:
+                pass
+    return chars
+
+
+def big5_common():
+    """Big5's common characters, its lead bytes A4 to C6 (5,401 hanzi, as Traditional Chinese text uses them)."""
+    chars = set()
+    for lead in range(0xA4, 0xC7):
+        for trail in list(range(0x40, 0x7F)) + list(range(0xA1, 0xFF)):
+            try:
+                chars.add(bytes([lead, trail]).decode('big5'))
             except UnicodeDecodeError:
                 pass
     return chars
@@ -159,7 +173,10 @@ def main(folder):
         return set(c for c in strings_of(*languages) if ord(c) >= 0x2E80) | code | chars_in(CJK_PUNCTUATION)
 
     covered |= cut(source('NotoSansSC.ttf'), 'NotoSansSC-Avalonia.ttf', 'Noto Sans SC', 'Regular',
-                   cjk('zh-hans', 'zh-hant') | two_byte('gb2312', range(0xB0, 0xD8)))
+                   cjk('zh-hans') | two_byte('gb2312', range(0xB0, 0xD8)))
+    # Traditional Chinese in its own shapes, first for zh-hant (0.5.0 had the runtime's Xbox TC font).
+    covered |= cut(source('NotoSansTC.ttf'), 'NotoSansTC-Avalonia.ttf', 'Noto Sans TC', 'Regular',
+                   cjk('zh-hant') | big5_common())
     covered |= cut(source('NotoSansJP.ttf'), 'NotoSansJP-Avalonia.ttf', 'Noto Sans JP', 'Regular',
                    cjk('ja') | chars_in(KANA) | two_byte('euc_jp', range(0xB0, 0xD0)))
     covered |= cut(source('NotoSansKR.ttf'), 'NotoSansKR-Avalonia.ttf', 'Noto Sans KR', 'Regular',

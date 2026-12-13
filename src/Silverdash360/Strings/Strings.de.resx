@@ -1331,6 +1331,9 @@ Jetzt neu starten?</value>
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>einstellungen</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>store</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, wie die Konsole</value>
   </data>
@@ -1403,6 +1406,9 @@ Jetzt neu starten?</value>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Nichts entspricht dem Filter. BACK ändert ihn.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>Keine Titel gefunden.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>In die Konsole integriert</value>
   </data>
@@ -1441,6 +1447,12 @@ Jetzt neu starten?</value>
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Titel {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} Titel</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} Titel</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} Erfolg</value>
@@ -1620,17 +1632,11 @@ Jetzt neu starten?</value>
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} antwortete {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>Der Server hat die Verbindung getrennt.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>Der Server hat die Verbindung zu früh getrennt.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>Der Server hat nicht geantwortet.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Keine HTTP-Antwort: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Ordner</value>
@@ -2031,6 +2037,66 @@ Jetzt neu starten?</value>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} von {1}   X zurück   Y weiter</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Alle Plug-ins sind aus: Neben default.xex liegt eine Datei namens plugins-off.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Die Titel konnten nicht aufgelistet werden</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>Es sind keine Plug-ins installiert.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Eingeschaltet</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>Wirkt beim nächsten Start von Silverdash.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B zurück</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>Die Seite ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A auswählen   B zurück</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>Diese Seite gibt es nicht.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>Das Plug-in läuft nicht.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} wurde nicht gestartet: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>Für Plug-in-Version {0} erstellt; dieses Silverdash erwartet Version {1}.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>Der Name seiner Assembly, {0}, ist bereits vergeben.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Aus beim nächsten Start</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Ein beim nächsten Start</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Wird gestartet</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Familie</value>
   </data>
@@ -2081,6 +2147,12 @@ Jetzt neu starten?</value>
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>Auf GitHub nach einer neuen Version suchen</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Uhr über das Internet stellen</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Stellt die Uhr über time.windows.com, wenn die Uhrzeit der Konsole älter als dieses Silverdash ist</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Konsolenzeit</value>
@@ -2157,6 +2229,15 @@ Jetzt neu starten?</value>
   <data name="Settings.On" xml:space="preserve">
     <value>Ein</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Plug-ins</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>{0} Plug-in aktiv</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>{0} Plug-ins aktiv</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Bibliothek aktualisieren</value>
   </data>
@@ -2192,6 +2273,18 @@ Jetzt neu starten?</value>
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Ein Spiel oder eine App finden</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Dashboard-Stil</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. A drücken, um einen anderen zu wählen: Das Dashboard startet damit neu.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Dashboard wird neu gestartet...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Anmelden</value>
@@ -2259,6 +2352,9 @@ Jetzt neu starten?</value>
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>Von der Konsole</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demos</value>
   </data>
@@ -2279,6 +2375,12 @@ Jetzt neu starten?</value>
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Original-Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash-Apps</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash-Spiele</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360-Spiele</value>
@@ -2369,6 +2471,288 @@ Jetzt neu starten?</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1} in {0} Elementen</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Alles ist auf dem neuesten Stand</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>die Liste des Stores hat ein Format, das dieses Silverdash nicht liest</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>das Paket enthält eine Datei außerhalb seines Ordners ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Eine andere Installation läuft noch</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} Element</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} Elemente</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>das Paket ist beschädigt ({0} passt nicht zu seiner Prüfsumme)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>der Download ist fehlgeschlagen ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>{0} wird heruntergeladen: {1} von {2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>der Server antwortete {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>der Download ist leer</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Hier ist noch nichts</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>das Archiv braucht ein Passwort</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>{0} wird entpackt…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} wurde nicht installiert: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} Datei</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} Dateien</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>der Store antwortete {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>Von GitHub aus dem Quellcode erstellt</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>von {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>Aus {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Benötigt</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Vom Entwickler hochgeladen</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>{0} Download</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Quellcode</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} ist installiert</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} ist installiert. Es enthält kein Programm zum Auflisten</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} ist installiert: Silverdash neu starten, um es zu verwenden</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Version {0} auf {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>{0} installieren auf</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Darüber installieren</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Es ist auf der Konsole, aber seine Version ist unbekannt. Die Version aus dem Store ersetzt seine Dateien.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Das vorhandene behalten</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} bleibt, wie es war</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (größer)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (neuer)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>neueste {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>Es gibt kein Laufwerk zum Installieren</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Nichts aus dem Store ist installiert</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>Der Store hat kein Paket dafür</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Es besteht aus mehreren Downloads, die Silverdash noch nicht installieren kann</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Es gehört außerhalb der Ordner Apps und Games, wohin Silverdash noch nicht installieren kann</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Dashboard-Stile können noch nicht aus dem Store installiert werden</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} ist eine Datei, kein Ordner</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>das Paket ist kein Silverdash-Plug-in</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>das Paket hat keinen Ordner {0}</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Nicht mehr im Store</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Alles ist auf dem neuesten Stand</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>Die zuvor gelesene Kopie wird gezeigt: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Das Laufwerk dafür wählen</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>{0} wird eingerichtet…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Kommt zu den Plug-ins von Silverdash, nutzbar nach einem Neustart</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Plug-ins</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Store wird gelesen…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Erneut installieren</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Deinstallieren und Ordner löschen</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Löscht {0} mit allen Spielständen und Einstellungen darin</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} ist deinstalliert</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Es wird beim Neustart von Silverdash entfernt</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} wird beim Neustart von Silverdash entfernt</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Wird deinstalliert…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>Neu: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>Jetzt vorhanden: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} ist bereits in {1}. Ersetzen?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Silverdash neu starten</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>Das Plug-in wird beim nächsten Start von Silverdash eingerichtet</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Stile</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>{0} wird gestartet…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Neustart zum Abschließen</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Bereits vorhanden</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Update: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Der Store ist nicht erreichbar</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Deinstallieren</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>{0} deinstallieren?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Wird beim Neustart von Silverdash entfernt</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Alle aktualisieren</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} Update</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} Updates</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Auf {0} aktualisieren</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>Welches Programm von {0} wird aufgeführt?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>der Download ist nicht die Version, die der Store geprüft hat</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>der Download hat {0} Byte, nicht {1}</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>Dieser Inhalt ist beschädigt.</value>
@@ -2808,14 +3192,8 @@ Jetzt neu starten?</value>
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360 ist auf dem neuesten Stand ({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>Der Download ist fehlgeschlagen: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>{0} wird heruntergeladen...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>Der Download ist nicht lesbar: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>In den Ordner des Dashboards kann nicht geschrieben werden.</value>
@@ -2868,29 +3246,11 @@ Jetzt neu starten?</value>
   <data name="Update.Starting" xml:space="preserve">
     <value>{0} wird gestartet...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>Der Download stammt nicht aus der Version: sein SHA-256 weicht ab.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>Der Download hat {0} Byte, nicht {1}.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Sie haben {0}.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>Sein Verzeichnis ist beschädigt.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Es enthält keine Silverdash360.dll.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>Es ist keine ZIP-Datei.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} würde außerhalb des Dashboard-Ordners landen.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0} kann daraus nicht gelesen werden.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>In der Xbox Steuerung integriert</value>

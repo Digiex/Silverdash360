@@ -1331,6 +1331,9 @@
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>설정</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>스토어</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}(본체와 같음)</value>
   </data>
@@ -1403,6 +1406,9 @@
   <data name="Library.NoMatch" xml:space="preserve">
     <value>필터에 맞는 항목이 없습니다. BACK으로 바꿀 수 있습니다.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>타이틀을 찾을 수 없습니다.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>본체에 내장</value>
   </data>
@@ -1441,6 +1447,12 @@
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>타이틀 {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>타이틀 {0}개</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>타이틀 {0}개</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>도전 과제 {0}개</value>
@@ -1620,17 +1632,11 @@
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0}의 응답: {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>서버가 연결을 닫았습니다.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>서버가 연결을 일찍 닫았습니다.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>서버가 응답하지 않았습니다.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>HTTP 응답이 아닙니다: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>폴더</value>
@@ -2031,6 +2037,66 @@
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X 이전   Y 다음</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>모든 플러그인이 꺼져 있습니다: default.xex 옆에 plugins-off라는 파일이 있습니다.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>타이틀 목록을 가져오지 못했습니다</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>설치된 플러그인이 없습니다.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>다음에 Silverdash를 시작할 때 적용됩니다.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B 뒤로</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>페이지에서 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A 선택   B 뒤로</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>이 페이지가 없습니다.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>플러그인이 실행되고 있지 않습니다.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0}을(를) 시작하지 못했습니다: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>플러그인 버전 {0}용으로 빌드되었습니다. 이 Silverdash는 버전 {1}을(를) 지원합니다.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>어셈블리 이름 {0}이(가) 이미 사용 중입니다.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>다음 시작 시 꺼짐</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>다음 시작 시 켜짐</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>시작하는 중</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>버전</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>패밀리</value>
   </data>
@@ -2081,6 +2147,12 @@
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>GitHub에서 새 버전 찾기</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>인터넷에서 시계 맞추기</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>본체 시계가 이 Silverdash의 날짜보다 이전이면 time.windows.com에서 맞춥니다</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>본체 시간</value>
@@ -2157,6 +2229,15 @@
   <data name="Settings.On" xml:space="preserve">
     <value>켜짐</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>플러그인</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>실행 중인 플러그인 {0}개</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>실행 중인 플러그인 {0}개</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>라이브러리 새로 고침</value>
   </data>
@@ -2192,6 +2273,18 @@
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>게임 또는 앱 찾기</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>대시보드 스타일</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. A를 눌러 다른 스타일을 고르면 대시보드가 그 스타일로 다시 시작됩니다.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>허브</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>대시보드를 다시 시작하는 중...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>로그인</value>
@@ -2259,6 +2352,9 @@
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>아케이드</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>본체의 항목</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>데모</value>
   </data>
@@ -2279,6 +2375,12 @@
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Xbox 1</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash 앱</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash 게임</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360 게임</value>
@@ -2369,6 +2471,288 @@
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>항목 {0}개, {1}</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>모두 최신 상태입니다</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>스토어 목록이 이 Silverdash에서 읽을 수 없는 형식입니다</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>패키지의 폴더 밖에 파일이 있습니다({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>다른 설치가 아직 진행 중입니다</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0}개 항목</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0}개 항목</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>패키지가 손상되었습니다({0}이(가) 체크섬과 일치하지 않음)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>다운로드에 실패했습니다({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>{0} 다운로드 중: {1}/{2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>서버 응답: {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>다운로드가 비어 있습니다</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>아직 아무것도 없습니다</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>압축 파일에 암호가 필요합니다</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>{0} 압축을 푸는 중…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0}을(를) 설치하지 못했습니다: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>파일 {0}개</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>파일 {0}개</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>스토어 응답: {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>GitHub이 소스에서 빌드함</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>제작: {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>세부 정보</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>출처: {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>필요한 항목</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>개발자가 업로드함</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>다운로드 {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>소스</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>설치</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>설치됨</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0}을(를) 설치했습니다</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0}을(를) 설치했습니다. 목록에 표시할 프로그램이 없습니다</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0}을(를) 설치했습니다: 사용하려면 Silverdash를 다시 시작하세요</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>버전 {0}({1})</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>{0} 설치 위치</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>덮어쓰기 설치</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>본체에 있지만 버전을 알 수 없습니다. 스토어의 릴리스로 파일을 바꿉니다.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>유지</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>지금 있는 것 유지</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0}을(를) 그대로 유지했습니다</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0}(더 큼)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0}(더 최신)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>최신 {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>설치할 드라이브가 없습니다</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>스토어에서 설치한 항목이 없습니다</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>스토어에 패키지가 없습니다</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>여러 다운로드로 나뉘어 있어 Silverdash에서 아직 설치할 수 없습니다</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Apps 및 Games 폴더 밖에 설치되므로 Silverdash에서 아직 설치할 수 없습니다</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>셸은 아직 스토어에서 설치할 수 없습니다</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0}은(는) 폴더가 아니라 파일입니다</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>패키지가 Silverdash 플러그인이 아닙니다</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>패키지에 {0} 폴더가 없습니다</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>더 이상 스토어에 없음</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>모두 최신 상태입니다</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>이전에 읽은 목록을 표시합니다: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>설치할 드라이브 선택</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>{0}을(를) 배치하는 중…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Silverdash 플러그인에 설치되며 다시 시작한 후 사용할 수 있습니다</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>플러그인</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>스토어를 읽는 중…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>다시 설치</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>제거하고 폴더 삭제</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>{0}을(를) 그 안의 저장 데이터 및 설정과 함께 삭제합니다</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0}을(를) 제거했습니다</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Silverdash를 다시 시작하면 제거됩니다</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>Silverdash를 다시 시작하면 {0}이(가) 제거됩니다</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>제거하는 중…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>바꾸기</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>새 항목: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>현재 항목: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0}이(가) 이미 {1}에 있습니다. 바꾸시겠습니까?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Silverdash 다시 시작</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>플러그인은 Silverdash를 다시 시작할 때 배치됩니다</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>셸</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>{0} 시작하는 중…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>설치됨</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>다시 시작하여 완료</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>이미 있음</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>업데이트: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>스토어에 연결할 수 없습니다</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>{0}을(를) 제거하시겠습니까?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Silverdash를 다시 시작하면 제거됩니다</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>모두 업데이트</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>업데이트 {0}개</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>업데이트 {0}개</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>{0}(으)로 업데이트</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>{0}의 어떤 프로그램을 목록에 표시할까요?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>다운로드가 스토어에서 확인한 릴리스와 다릅니다</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>다운로드가 {1}바이트가 아니라 {0}바이트입니다</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>이 콘텐츠는 손상되었습니다.</value>
@@ -2808,14 +3192,8 @@
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360이 최신 버전입니다({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>다운로드 실패: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>{0} 다운로드하는 중...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>다운로드한 파일을 읽을 수 없습니다: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>대시보드 폴더에 쓸 수 없습니다.</value>
@@ -2868,29 +3246,11 @@
   <data name="Update.Starting" xml:space="preserve">
     <value>{0} 시작하는 중...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>다운로드한 파일이 릴리스와 다릅니다: SHA-256이 일치하지 않습니다.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>다운로드한 파일은 {1}바이트가 아니라 {0}바이트입니다.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>현재 버전은 {0}입니다.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>디렉터리가 손상되었습니다.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Silverdash360.dll이 없습니다.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>zip 파일이 아닙니다.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0}은(는) 대시보드 폴더 밖으로 나가게 됩니다.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0}을(를) 읽을 수 없습니다.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Xbox 대시보드에 내장</value>

@@ -1331,6 +1331,9 @@
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>设置</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>商店</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}，与主机相同</value>
   </data>
@@ -1403,6 +1406,9 @@
   <data name="Library.NoMatch" xml:space="preserve">
     <value>这里没有符合筛选条件的项目。按 BACK 更改。</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>找不到任何项目。</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>内置于主机</value>
   </data>
@@ -1441,6 +1447,12 @@
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>项目 {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} 个项目</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} 个项目</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} 项成就</value>
@@ -1620,17 +1632,11 @@
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} 返回了 {1}。</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>服务器已关闭连接。</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>服务器提前关闭了连接。</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>服务器没有响应。</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>不是 HTTP 响应：{0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>文件夹</value>
@@ -2031,6 +2037,66 @@
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X 上一个   Y 下一个</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>所有插件均已关闭：default.xex 旁有一个名为 plugins-off 的文件。</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>无法列出其项目</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>未安装任何插件。</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>下次启动 Silverdash 时生效。</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B 返回</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>页面出错：{0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A 选择   B 返回</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>此页面不存在。</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>插件未在运行。</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} 未能启动：{1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>为插件版本 {0} 构建；此 Silverdash 支持版本 {1}。</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>其程序集名称 {0} 已被占用。</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>下次启动时关闭</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>下次启动时开启</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>正在启动</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>版本</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>家庭区</value>
   </data>
@@ -2081,6 +2147,12 @@
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>在 GitHub 上查找新版本</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>从 Internet 设置时钟</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>当主机时钟早于此版 Silverdash 的日期时，从 time.windows.com 设置时间</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>主机时间</value>
@@ -2157,6 +2229,15 @@
   <data name="Settings.On" xml:space="preserve">
     <value>打开</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>{0} 个插件正在运行</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>{0} 个插件正在运行</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>刷新收藏库</value>
   </data>
@@ -2192,6 +2273,18 @@
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>查找游戏或应用程序</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>仪表板样式</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}。按 A 选择其他样式：仪表板将以该样式重新启动。</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>中心</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>正在重新启动仪表板...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>登录</value>
@@ -2259,6 +2352,9 @@
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>主机内容</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>演示</value>
   </data>
@@ -2279,6 +2375,12 @@
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>第一代 Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash 应用程序</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash 游戏</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360 游戏</value>
@@ -2369,6 +2471,288 @@
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{0} 个项目，共 {1}</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>全部为最新</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>应用程序</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>商店的列表格式此 Silverdash 无法读取</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>内容包中有文件位于其文件夹之外 ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>另一项安装仍在进行</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} 个项目</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} 个项目</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>内容包已损坏 ({0} 与校验和不符)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>下载失败 ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>正在下载 {0}：{1}/{2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>服务器响应 {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>下载内容为空</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>这里还没有内容</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>压缩包需要密码</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>正在解压缩 {0}…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} 未安装：{1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} 个文件</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} 个文件</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>商店响应 {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>由 GitHub 从源代码构建</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>作者：{0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>来自 {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>需要</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>由开发者上传</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>下载大小 {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>源代码</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} 已安装</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} 已安装。没有可列出的程序</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} 已安装：重新启动 Silverdash 后即可使用</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>版本 {0}，位于 {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>将 {0} 安装到</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>覆盖安装</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>它已在主机上，但版本未知。商店的版本会替换其文件。</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>保留现有的</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} 已保持原样</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (较大)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (较新)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>最新 {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>没有可安装的驱动器</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>没有从商店安装的内容</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>商店没有它的内容包</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>它分为多个下载，Silverdash 暂时无法安装</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>它安装在 Apps 和 Games 文件夹之外，Silverdash 暂时无法安装</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>暂时无法从商店安装外壳</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} 是文件，不是文件夹</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>内容包不是 Silverdash 插件</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>内容包中没有 {0} 文件夹</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>已不在商店中</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>全部为最新</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>正在显示之前读取的列表：{0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>选择安装到的驱动器</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>正在放置 {0}…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>安装到 Silverdash 的插件中，重新启动后可用</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>正在读取商店…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>重新安装</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>卸载并删除其文件夹</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>删除 {0}，包括其中的存档和设置</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} 已卸载</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Silverdash 重新启动时移除</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} 将在 Silverdash 重新启动时移除</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>正在卸载…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>新的：{0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>现有的：{0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{1} 中已有 {0}。要替换吗？</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>重新启动 Silverdash</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>插件会在 Silverdash 重新启动时放置到位</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>外壳</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>正在启动 {0}…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>重新启动以完成</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>已存在</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>更新：{0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>无法连接商店</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>要卸载 {0} 吗？</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Silverdash 重新启动时移除</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>全部更新</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} 个更新</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} 个更新</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>更新到 {0}</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>要列出 {0} 的哪个程序？</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>下载内容不是商店检查过的版本</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>下载内容为 {0} 字节，而不是 {1} 字节</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>此内容已损坏。</value>
@@ -2808,14 +3192,8 @@
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360 已是最新版本 ({0})。</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>下载失败：{0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>正在下载 {0}...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>无法读取下载的文件：{0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>无法写入仪表板的文件夹。</value>
@@ -2868,29 +3246,11 @@
   <data name="Update.Starting" xml:space="preserve">
     <value>正在启动 {0}...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>下载的文件不是该版本的文件：SHA-256 不符。</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>下载的文件为 {0} 字节，而不是 {1}。</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>你当前的版本是 {0}。</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>其目录已损坏。</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>其中没有 Silverdash360.dll。</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>这不是 zip 文件。</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} 会被放到仪表板的文件夹之外。</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>无法从中读取 {0}。</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>内置于 Xbox 操作面板</value>

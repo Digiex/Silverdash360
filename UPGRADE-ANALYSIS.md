@@ -373,6 +373,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-strings"></a>
 **2.5 130 new strings are in English in every translation, including the hub's store header, and update errors are no longer translated**
 
+- **Status:** Fixed (2026-12-14): the 130 new keys are machine-translated into all 23 languages, matching each file's existing terms; es-es and pt-pt got only what differs. Plurals have each language's forms (Few and Many for pl, ru and uk; Few for cs and sk). The dead keys are pruned: `Shell.More`, `MediaSource.Http.Closed`/`NotHttp` and the eight `Update.*` errors; `App.InstallingUpdate` and `App.UpdateFailed` were already gone. The updater keeps the shared downloader's `Store.*` messages, which are now translated. `tools/strings.py` now also reads `{p:Str key}` in `.axaml`, which had made 23 used keys look unused. It reports no problems. Checked in xenia: the store section in Russian (plural forms right) and in Traditional Chinese. A native speaker's eye is still wanted, as for the earlier translations.
 - **Severity:** High
 - **Who it affects:** Every non-English user.
 - **What happens:**
@@ -393,6 +394,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-tc-font"></a>
 **2.6 Traditional Chinese has no Traditional font: the UI uses Simplified glyph shapes, and about 38% of common Big5 characters show as boxes**
 
+- **Status:** Fixed (2026-12-14): `NotoSansTC-Avalonia.ttf` (Noto Sans TC, OFL, 2.0 MB) has the zh-hant strings and Big5's 5,401 common characters, and comes first for zh-hant. It is read lazily like the others, and its licence is in `licenses\`. The SC subset now holds only the zh-hans strings. Checked in xenia: zh-hant opened only the TC font, and the store section drew with it.
 - **Severity:** High
 - **Who it affects:** zh-hant users, and anyone with Traditional Chinese titles or file names.
 - **What happens:**

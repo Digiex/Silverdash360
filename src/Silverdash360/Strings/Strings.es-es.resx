@@ -24,6 +24,9 @@
   <data name="Console.Page.RemoteControl.Description" xml:space="preserve">
     <value>Elija qué mandos a distancia controlan la consola.</value>
   </data>
+  <data name="Console.Page.TvSize" xml:space="preserve">
+    <value>Tamaño de la tele</value>
+  </data>
   <data name="Console.RemoteControl.Both" xml:space="preserve">
     <value>Los dos mandos</value>
   </data>
@@ -32,6 +35,9 @@
   </data>
   <data name="Console.RemoteControl.MediaRemote" xml:space="preserve">
     <value>Mando multimedia Xbox 360</value>
+  </data>
+  <data name="Console.TvSize.Enter" xml:space="preserve">
+    <value>Introducir el tamaño de la tele</value>
   </data>
   <data name="Content.Type.GameVideo" xml:space="preserve">
     <value>Vídeo de juego</value>
@@ -108,16 +114,13 @@
   <data name="Settings.FtpServer.Off" xml:space="preserve">
     <value>Desactivado. Pulse A para compartir las unidades de la consola.</value>
   </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Pulse A para elegir otro: el panel se reinicia con él.</value>
+  </data>
   <data name="Theme.PressXToDelete" xml:space="preserve">
     <value>Pulse X otra vez para eliminar {0} para todos.</value>
   </data>
   <data name="XConfig.VideoOptionNotSet" xml:space="preserve">
     <value>No se estableció la opción de vídeo {0} ({1:X8}).</value>
-  </data>
-  <data name="Console.Page.TvSize" xml:space="preserve">
-    <value>Tamaño de la tele</value>
-  </data>
-  <data name="Console.TvSize.Enter" xml:space="preserve">
-    <value>Introducir el tamaño de la tele</value>
   </data>
 </root>

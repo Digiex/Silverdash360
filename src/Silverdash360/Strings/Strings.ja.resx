@@ -1331,6 +1331,9 @@
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>設定</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>ストア</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0} (本体と同じ)</value>
   </data>
@@ -1403,6 +1406,9 @@
   <data name="Library.NoMatch" xml:space="preserve">
     <value>フィルターに一致するものがありません。BACK で変更できます。</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>タイトルが見つかりません。</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>本体に内蔵</value>
   </data>
@@ -1440,6 +1446,12 @@
     <value>ライブラリを保存しています...</value>
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
+    <value>タイトル {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>タイトル {0}</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
     <value>タイトル {0}</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
@@ -1620,17 +1632,11 @@
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} の応答: {1}。</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>サーバーが接続を閉じました。</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>サーバーが途中で接続を閉じました。</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>サーバーが応答しませんでした。</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>HTTP の応答ではありません: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>フォルダー</value>
@@ -2031,6 +2037,66 @@
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X 前へ   Y 次へ</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>すべてのプラグインがオフです: default.xex と同じ場所に plugins-off という名前のファイルがあります。</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>タイトルの一覧を取得できませんでした</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>プラグインはインストールされていません。</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>次回 Silverdash の起動時に反映されます。</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B 戻る</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>ページでエラーが発生しました: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A 選ぶ   B 戻る</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>このページはありません。</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>プラグインは実行されていません。</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} を起動できませんでした: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>プラグイン バージョン {0} 用にビルドされています。この Silverdash はバージョン {1} に対応しています。</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>アセンブリ名 {0} は既に使われています。</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>次回の起動からオフ</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>次回の起動からオン</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>起動中</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>ファミリー</value>
   </data>
@@ -2081,6 +2147,12 @@
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>GitHub で新しいバージョンを探す</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>インターネットから時計を設定</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>本体の時計がこの Silverdash の日付より古いとき、time.windows.com から設定します</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>本体の時刻</value>
@@ -2157,6 +2229,15 @@
   <data name="Settings.On" xml:space="preserve">
     <value>オン</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>プラグイン</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>実行中のプラグイン {0}</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>実行中のプラグイン {0}</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>ライブラリを更新</value>
   </data>
@@ -2192,6 +2273,18 @@
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>ゲームやアプリを探す</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>ダッシュボードのスタイル</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}。A を押して別のスタイルを選ぶと、ダッシュボードがそのスタイルで再起動します。</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>ハブ</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>ダッシュボードを再起動しています...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>サインイン</value>
@@ -2259,6 +2352,9 @@
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>アーケード</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>本体のもの</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>体験版</value>
   </data>
@@ -2279,6 +2375,12 @@
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>初代 Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash アプリ</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash ゲーム</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360 ゲーム</value>
@@ -2369,6 +2471,288 @@
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{0} 個のアイテム、{1}</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>すべて最新の状態です</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>ストアの一覧が、この Silverdash で読み取れない形式です</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>パッケージのフォルダーの外にファイルがあります ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>別のインストールがまだ実行中です</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} 件</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} 件</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>パッケージが破損しています ({0} がチェックサムと一致しません)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>ダウンロードに失敗しました ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>{0} をダウンロードしています: {1}/{2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>サーバーの応答: {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>ダウンロードが空です</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>まだ何もありません</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>アーカイブにパスワードが必要です</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>{0} を展開しています…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} をインストールできませんでした: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>ファイル {0}</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>ファイル {0}</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>ストアの応答: {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>GitHub がソースからビルド</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>作成: {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>提供元: {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>必要なもの</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>開発者がアップロード</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>ダウンロード {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} をインストールしました</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} をインストールしました。一覧に表示するプログラムはありません</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} をインストールしました: 使うには Silverdash を再起動してください</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>バージョン {0} ({1})</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>{0} のインストール先</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>上書きしてインストール</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>本体にありますが、バージョンが不明です。ストアのリリースでファイルを置き換えます。</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>残す</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>今あるものを残す</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} はそのまま残しました</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (大きい)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>起動</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (新しい)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>最新 {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>インストールできるドライブがありません</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>ストアからインストールしたものはありません</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>ストアにパッケージがありません</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>複数のダウンロードに分かれており、Silverdash ではまだインストールできません</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Apps と Games フォルダーの外に入るもので、Silverdash ではまだインストールできません</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>シェルはまだストアからインストールできません</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} はフォルダーではなくファイルです</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>パッケージは Silverdash のプラグインではありません</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>パッケージに {0} フォルダーがありません</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>ストアから削除されました</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>すべて最新の状態です</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>前回読み込んだ一覧を表示しています: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>もう一度試す</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>インストール先のドライブを選ぶ</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>{0} を配置しています…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Silverdash のプラグインに入り、再起動後に使えます</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>プラグイン</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>ストアを読み込んでいます…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>もう一度インストール</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>アンインストールしてフォルダーを削除</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>{0} を、中のセーブ データや設定ごと削除します</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} をアンインストールしました</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Silverdash の再起動時に削除されます</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} は Silverdash の再起動時に削除されます</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>アンインストールしています…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>置き換える</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>新しいもの: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>今あるもの: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} は既に {1} にあります。置き換えますか?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Silverdash を再起動</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>プラグインは Silverdash の次回の起動時に配置されます</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>シェル</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>{0} を起動しています…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>インストール済み</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>再起動して完了</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>既にあり</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>アップデート: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>ストアに接続できません</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>{0} をアンインストールしますか?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Silverdash の再起動時に削除されます</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>すべてアップデート</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>アップデート {0} 件</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>アップデート {0} 件</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>{0} にアップデート</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>{0} のどのプログラムを一覧に表示しますか?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>ダウンロードがストアで確認したリリースと一致しません</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>ダウンロードが {1} バイトではなく {0} バイトです</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>このコンテンツは破損しています。</value>
@@ -2808,14 +3192,8 @@
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360 は最新です ({0})。</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>ダウンロードに失敗しました: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>{0} をダウンロードしています...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>ダウンロードしたファイルを読み取れません: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>ダッシュボードのフォルダーに書き込めません。</value>
@@ -2868,29 +3246,11 @@
   <data name="Update.Starting" xml:space="preserve">
     <value>{0} を起動しています...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>ダウンロードしたファイルはリリースのものではありません: SHA-256 が一致しません。</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>ダウンロードしたファイルは {0} バイトで、{1} バイトではありません。</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>現在のバージョンは {0} です。</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>ディレクトリが破損しています。</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Silverdash360.dll が含まれていません。</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>zip ファイルではありません。</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} はダッシュボードのフォルダーの外に出てしまいます。</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0} を読み取れません。</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Xbox ダッシュボードに内蔵</value>

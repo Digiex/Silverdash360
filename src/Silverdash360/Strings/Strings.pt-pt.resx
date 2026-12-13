@@ -615,9 +615,6 @@
   <data name="MediaSource.Downloads.NoVideo" xml:space="preserve">
     <value>Nenhum vídeo que a consola reproduza em {0}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>O servidor fechou a ligação.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>O servidor fechou a ligação antes do tempo.</value>
   </data>
@@ -843,6 +840,21 @@
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Nada a reproduzir.</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Todos os plugins estão desativados: há um ficheiro chamado plugins-off ao lado do default.xex.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Não foi possível listar os seus títulos</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Desativado no próximo arranque</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Ativado no próximo arranque</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>A iniciar</value>
+  </data>
   <data name="Search.Hint" xml:space="preserve">
     <value>Escreva um nome, uma editora ou um ID de título</value>
   </data>
@@ -854,6 +866,12 @@
   </data>
   <data name="Settings.About" xml:space="preserve">
     <value>Acerca do Silverdash360</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Acertar o relógio pela Internet</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Se o relógio da consola estiver antes da data deste Silverdash, acerta-o pelo time.windows.com</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Hora da consola</value>
@@ -915,6 +933,12 @@
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Encontrar um jogo ou aplicação</value>
   </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Prima A para escolher outro: o painel reinicia com ele.</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>A reiniciar o painel...</value>
+  </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Iniciar sessão</value>
   </data>
@@ -939,6 +963,12 @@
   <data name="Settings.WelcomeScreen.Detail" xml:space="preserve">
     <value>As definições básicas, como no primeiro arranque</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>Da consola</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Aplicações do Silverdash</value>
+  </data>
   <data name="Shelf.Option.View" xml:space="preserve">
     <value>Vista</value>
   </data>
@@ -950,6 +980,102 @@
   </data>
   <data name="Storage.Filter.Saves" xml:space="preserve">
     <value>jogos guardados</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Aplicações</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>a lista da loja está num formato que este Silverdash não lê</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>o pacote tem um ficheiro fora da sua pasta ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Outra instalação ainda está em curso</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>a transferência falhou ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>A transferir {0}: {1} de {2} MB</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>a transferência está vazia</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Ainda não há nada aqui</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>o arquivo comprimido pede uma palavra-passe</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>A descomprimir {0}…</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} ficheiro</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} ficheiros</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Carregado pelo programador</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>Transferência de {0}</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} está instalado: reinicie o Silverdash para o usar</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Está na consola, mas a versão não é conhecida. A versão da loja substitui os ficheiros.</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Manter o que já lá está</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>ficheiro mais recente: {0}</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Vem em várias transferências, que o Silverdash ainda não consegue instalar</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} é um ficheiro, não uma pasta</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Já não está na loja</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>A mostrar a cópia lida antes: {0}</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>A colocar {0} no lugar…</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>A ler a loja…</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Desinstalar e eliminar a pasta</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Elimina {0}, com os jogos guardados e as definições que houver nela</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>A desinstalar…</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>A iniciar {0}…</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Não é possível aceder à loja</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>Que programa de {0} listar?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>a transferência não é a versão verificada pela loja</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>a transferência tem {0} bytes, não {1}</value>
   </data>
   <data name="System.Launch.Partial" xml:space="preserve">
     <value>Este conteúdo não foi transferido por completo.</value>
@@ -1155,14 +1281,8 @@
   <data name="Update.Check.Unreachable" xml:space="preserve">
     <value>Não foi possível aceder ao GitHub. Verifique se a consola está ligada à Internet.</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>Falha na transferência: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>A transferir {0}...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>A transferência não pode ser lida: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>Não é possível escrever na pasta do painel.</value>
@@ -1175,12 +1295,6 @@
   </data>
   <data name="Update.Starting" xml:space="preserve">
     <value>A iniciar {0}...</value>
-  </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>A transferência não é a da versão: o SHA-256 é diferente.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>A transferência tem {0} bytes, não {1}.</value>
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Tem a {0}.</value>

@@ -2159,10 +2159,6 @@ Restart now?</value>
     <value>{0} answered {1}.</value>
     <comment>Error reading from a media server; {0} is the address asked, {1} the HTTP status number</comment>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>The server closed the connection.</value>
-    <comment>Error reading from a media server</comment>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>The server closed the connection early.</value>
     <comment>Error reading from a media server</comment>
@@ -2170,10 +2166,6 @@ Restart now?</value>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>The server didn't answer.</value>
     <comment>Error reading from a media server</comment>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Not an HTTP response: {0}</value>
-    <comment>Error reading from a media server; {0} is the first line of what it sent</comment>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Folder</value>
@@ -3235,10 +3227,6 @@ Restart now?</value>
     <value>List</value>
     <comment>Value of Shelf.Option.View</comment>
   </data>
-  <data name="Shell.More" xml:space="preserve">
-    <value>More</value>
-    <comment>A dashboard style's last tile when a page has more than fits on the screen: opens the rest as a list</comment>
-  </data>
   <data name="Storage.Empty" xml:space="preserve">
     <value>Nothing here.</value>
     <comment>Shown when no stored content matches the filter</comment>
@@ -4247,17 +4235,9 @@ Restart now?</value>
     <value>Silverdash360 is up to date ({0}).</value>
     <comment>Status line after an update check; {0} is the version installed</comment>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>The download failed: {0}</value>
-    <comment>Update error; {0} is why (an error message)</comment>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>Downloading {0}...</value>
     <comment>Update progress; {0} is the release's name</comment>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>The download is unreadable: {0}</value>
-    <comment>Update error; {0} is why (often one of the Update.Zip messages)</comment>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>The dashboard's folder can't be written.</value>
@@ -4327,37 +4307,13 @@ Restart now?</value>
     <value>Starting {0}...</value>
     <comment>Update progress; {0} is the release's name</comment>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>The download isn't the release's: its SHA-256 differs.</value>
-    <comment>Update error</comment>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>The download is {0} bytes, not {1}.</value>
-    <comment>Update error; {0} and {1} are sizes in bytes</comment>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>You have {0}.</value>
     <comment>{0} is the version installed</comment>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>Its directory is damaged.</value>
-    <comment>Update error about the downloaded zip file's directory</comment>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>It has no Silverdash360.dll.</value>
     <comment>Update error about the downloaded zip file</comment>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>It isn't a zip.</value>
-    <comment>Update error about the downloaded zip file</comment>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} would go outside the dashboard's folder.</value>
-    <comment>Update error; {0} is a file's path in the zip</comment>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0} can't be read from it.</value>
-    <comment>Update error; {0} is a file's path in the zip</comment>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Built into the Xbox Dashboard</value>

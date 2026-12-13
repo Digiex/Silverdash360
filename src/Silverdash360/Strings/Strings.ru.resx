@@ -1343,6 +1343,9 @@
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>настройки</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>магазин</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, как на консоли</value>
   </data>
@@ -1427,6 +1430,9 @@
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Ничего не подходит под фильтр. BACK меняет его.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>Ничего не найдено.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>Встроено в консоль</value>
   </data>
@@ -1465,6 +1471,18 @@
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Игра {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Library.Titles.Few" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Library.Titles.Many" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>Показано: {0}</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} достижение</value>
@@ -1674,17 +1692,11 @@
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} ответил {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>Сервер закрыл подключение.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>Сервер закрыл подключение раньше времени.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>Сервер не ответил.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Это не ответ HTTP: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Папка</value>
@@ -2085,6 +2097,66 @@
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} из {1}   X предыдущее   Y следующее</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Все плагины выключены: рядом с default.xex лежит файл plugins-off.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Не удалось получить список его игр и приложений</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>Плагины не установлены.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Включен</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>Вступит в силу при следующем запуске Silverdash.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B назад</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>Ошибка страницы: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A выбрать   B назад</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>Такой страницы нет.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>Плагин не запущен.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>Не удалось запустить {0}: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>Создан для версии плагинов {0}; этот Silverdash поддерживает версию {1}.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>Имя его сборки, {0}, уже занято.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Выключится при следующем запуске</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Включится при следующем запуске</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Запуск</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Версия</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Семейная</value>
   </data>
@@ -2141,6 +2213,12 @@
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>Искать новую версию на GitHub</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Устанавливать время из Интернета</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Если часы консоли отстают от даты этого Silverdash, устанавливает время по time.windows.com</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Время консоли</value>
@@ -2217,6 +2295,21 @@
   <data name="Settings.On" xml:space="preserve">
     <value>Вкл.</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Плагины</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>Работает {0} плагин</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Few" xml:space="preserve">
+    <value>Работают {0} плагина</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Many" xml:space="preserve">
+    <value>Работает {0} плагинов</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>Работает {0} плагинов</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Обновить библиотеку</value>
   </data>
@@ -2252,6 +2345,18 @@
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Найти игру или приложение</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Стиль оболочки</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Нажмите A, чтобы выбрать другой: оболочка перезапустится с ним.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Перезапуск оболочки...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Войти</value>
@@ -2325,6 +2430,9 @@
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Аркадные игры</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>С консоли</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Демоверсии</value>
   </data>
@@ -2345,6 +2453,12 @@
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Оригинальная Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Приложения Silverdash</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Игры Silverdash</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Игры Xbox 360</value>
@@ -2447,6 +2561,306 @@
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{0} элементов, {1}</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Все обновлено</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Приложения</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>список магазина в формате, который этот Silverdash не читает</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>в пакете есть файл вне его папки ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Еще идет другая установка</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} элемент</value>
+  </data>
+  <data name="Store.Count.Few" xml:space="preserve">
+    <value>{0} элемента</value>
+  </data>
+  <data name="Store.Count.Many" xml:space="preserve">
+    <value>{0} элементов</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} элементов</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>пакет поврежден ({0} не совпадает с контрольной суммой)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>загрузка не удалась ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>Загрузка: {0}, {1} из {2} МБ</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>сервер ответил {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>загруженный файл пуст</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Здесь пока ничего нет</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>архив защищен паролем</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>Распаковка: {0}…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>Не удалось установить {0}: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} файл</value>
+  </data>
+  <data name="Store.Files.Few" xml:space="preserve">
+    <value>{0} файла</value>
+  </data>
+  <data name="Store.Files.Many" xml:space="preserve">
+    <value>{0} файлов</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} файлов</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Игры</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>магазин ответил {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>Собрано GitHub из исходного кода</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>автор: {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Сведения</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>Источник: {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Требуется</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Загружено разработчиком</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>Размер загрузки: {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Исходный код</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Установить</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Установленные</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>Установлено: {0}</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>Установлено: {0}. Программы для списка в нем нет</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>Установлено: {0}. Перезапустите Silverdash, чтобы его использовать</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Версия {0}, {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>Установить {0} на:</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Установить поверх</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Оно уже есть на консоли, но его версия неизвестна. Выпуск из магазина заменит его файлы.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Оставить</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Оставить имеющееся</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>Оставлено без изменений: {0}</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (больше)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (новее)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>изменено {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>Нет диска для установки</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Из магазина ничего не установлено</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>В магазине нет пакета для него</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Оно состоит из нескольких загрузок, а их Silverdash пока не умеет устанавливать</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Оно ставится вне папок Apps и Games, а туда Silverdash пока не умеет устанавливать</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Оболочки пока нельзя установить из магазина</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} — это файл, а не папка</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>пакет не является плагином Silverdash</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>в пакете нет папки {0}</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Больше нет в магазине</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Все обновлено</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>Показана ранее прочитанная копия: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Выберите диск для установки</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>Размещение: {0}…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Устанавливается в плагины Silverdash, работает после перезапуска</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Плагины</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Чтение магазина…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Установить заново</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Удалить вместе с папкой</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Удаляет {0} со всеми сохранениями и настройками внутри</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>Удалено: {0}</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Удалится при перезапуске Silverdash</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} удалится при перезапуске Silverdash</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Удаление…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>Новое: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>Сейчас: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} уже есть в {1}. Заменить?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Перезапустить Silverdash</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>Плагин будет размещен при следующем запуске Silverdash</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Оболочки</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>Запуск: {0}…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Установлено</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Нужен перезапуск</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Уже есть</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Обновление: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Магазин недоступен</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>Удалить {0}?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Удалится при перезапуске Silverdash</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Обновить все</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} обновление</value>
+  </data>
+  <data name="Store.UpdatesCount.Few" xml:space="preserve">
+    <value>{0} обновления</value>
+  </data>
+  <data name="Store.UpdatesCount.Many" xml:space="preserve">
+    <value>{0} обновлений</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} обновлений</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Обновить до {0}</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>Какую программу {0} показывать в списке?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>загруженный файл не совпадает с выпуском, проверенным магазином</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>размер загрузки {0} байт, а не {1}</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>Это содержимое повреждено.</value>
@@ -2892,14 +3306,8 @@
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Установлена последняя версия Silverdash360 ({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>Ошибка загрузки: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>Загрузка: {0}...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>Загруженный файл не читается: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>В папку оболочки нельзя записывать.</value>
@@ -2958,29 +3366,11 @@
   <data name="Update.Starting" xml:space="preserve">
     <value>Запуск: {0}...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>Загруженный файл не из этого выпуска: его SHA-256 отличается.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>Размер загруженного файла {0} байт, а не {1}.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>У вас {0}.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>Его каталог поврежден.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>В нем нет Silverdash360.dll.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>Это не zip-архив.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} оказался бы вне папки оболочки.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>Не удается прочитать из него {0}.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Встроена в панель управления Xbox</value>

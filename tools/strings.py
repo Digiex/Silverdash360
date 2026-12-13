@@ -59,9 +59,9 @@ RESX_HEADER = '''<?xml version="1.0" encoding="utf-8"?>
 '''
 
 # What the code looks strings up with: Strings.Get("key"), Strings.Format("key", ...),
-# Strings.Count("key", n) (key.One, key.Other...), and Strings.Key="key" in XAML.
+# Strings.Count("key", n) (key.One, key.Other...), and Strings.Key="key" or {p:Str key} in XAML.
 USE = re.compile(r'Strings\.(Get|Format|Count|InEnglish)\(\s*"([^"]+)"')
-XAML_USE = re.compile(r'Strings\.Key="([^"]+)"')
+XAML_USE = re.compile(r'Strings\.Key="([^"]+)"|\{p:Str ([A-Za-z0-9.]+)\}')
 # A key built from parts, such as Strings.Get("Shelf.Sort." + key): its prefix
 # marks every key under it as used.
 PREFIX_USE = re.compile(r'Strings\.(Get|Format|Count)\(\s*"([^"]+\.)"\s*\+')
@@ -204,7 +204,7 @@ def used_keys():
         dirs[:] = [d for d in dirs if d not in ('bin', 'obj')]
         for name in files:
             # Strings.cs is the lookup itself, its examples no keys.
-            if not name.endswith(('.cs', '.xaml')) or name == 'Strings.cs':
+            if not name.endswith(('.cs', '.xaml', '.axaml')) or name in ('Strings.cs', 'StrExtension.cs'):
                 continue
             path = os.path.join(folder, name)
             with open(path, encoding='utf-8-sig') as f:
@@ -217,7 +217,8 @@ def used_keys():
                 else:
                     keys.add(key)
                     where.setdefault(key, path)
-            for key in XAML_USE.findall(text):
+            for found in XAML_USE.findall(text):
+                key = found[0] or found[1]
                 keys.add(key)
                 where.setdefault(key, path)
             for _, prefix in PREFIX_USE.findall(text):

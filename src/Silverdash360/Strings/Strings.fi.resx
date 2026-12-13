@@ -1331,6 +1331,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>asetukset</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>kauppa</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, kuten konsoli</value>
   </data>
@@ -1403,6 +1406,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Mikään ei vastaa suodatinta. BACK muuttaa sitä.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>Nimikkeitä ei löytynyt.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>Konsolin sisäänrakennettu</value>
   </data>
@@ -1441,6 +1447,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Nimike {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} nimike</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} nimikettä</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} saavutus</value>
@@ -1620,17 +1632,11 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} vastasi {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>Palvelin sulki yhteyden.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>Palvelin sulki yhteyden liian aikaisin.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>Palvelin ei vastannut.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Ei HTTP-vastaus: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Kansio</value>
@@ -2031,6 +2037,66 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X edellinen   Y seuraava</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Kaikki liitännäiset ovat pois käytöstä: default.xex-tiedoston vieressä on tiedosto plugins-off.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Sen nimikkeitä ei voitu listata</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>Liitännäisiä ei ole asennettu.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>Tulee voimaan, kun Silverdash käynnistyy seuraavan kerran.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B takaisin</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>Sivulla tapahtui virhe: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A valitse   B takaisin</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>Tätä sivua ei ole.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>Liitännäinen ei ole käynnissä.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} ei käynnistynyt: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>Tehty liitännäisversiolle {0}; tämä Silverdash tukee versiota {1}.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Epäonnistui</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>Sen kokoonpanon nimi, {0}, on jo varattu.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Pois seuraavasta käynnistyksestä</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Käytössä seuraavasta käynnistyksestä</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Käynnistyy</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Versio</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Perhe</value>
   </data>
@@ -2082,6 +2148,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>Etsi uutta versiota GitHubista</value>
   </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Aseta kello internetistä</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Kun konsolin kello on vanhempi kuin tämä Silverdash, asettaa sen time.windows.comista</value>
+  </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Konsolin aika</value>
   </data>
@@ -2105,12 +2177,6 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Kaikki konsolin asemien tiedostot</value>
-  </data>
-  <data name="Settings.ClockSync" xml:space="preserve">
-    <value>Aseta kello internetistä</value>
-  </data>
-  <data name="Settings.ClockSync.Description" xml:space="preserve">
-    <value>Kun konsolin kello on vanhempi kuin tämä Silverdash, asettaa sen time.windows.comista</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Käynnistä FTP-palvelin Silverdashin kanssa</value>
@@ -2163,6 +2229,15 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Settings.On" xml:space="preserve">
     <value>Käytössä</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Liitännäiset</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>{0} liitännäinen käynnissä</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>{0} liitännäistä käynnissä</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Päivitä kirjasto</value>
   </data>
@@ -2198,6 +2273,18 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Etsi peli tai sovellus</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Dashboardin tyyli</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Valitse toinen painamalla A: dashboard käynnistyy uudelleen sillä.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Käynnistetään dashboard uudelleen...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Kirjaudu sisään</value>
@@ -2265,6 +2352,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>Konsolin omat</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demot</value>
   </data>
@@ -2285,6 +2375,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Alkuperäinen Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash-sovellukset</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash-pelit</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360 -pelit</value>
@@ -2375,6 +2471,288 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1}, {0} kohdetta</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Kaikki on ajan tasalla</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Sovellukset</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>kaupan luettelo on muodossa, jota tämä Silverdash ei osaa lukea</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>paketissa on tiedosto sen kansion ulkopuolella ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Toinen asennus on vielä käynnissä</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} kohde</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} kohdetta</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>paketti on vioittunut ({0} ei vastaa tarkistussummaansa)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>lataus epäonnistui ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>Ladataan: {0} ({1}/{2} Mt)</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>palvelin vastasi {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>lataus on tyhjä</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Täällä ei ole vielä mitään</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>arkisto vaatii salasanan</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>Puretaan: {0}…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} jäi asentamatta: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} tiedosto</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} tiedostoa</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Pelit</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>kauppa vastasi {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>GitHubin lähdekoodista kokoama</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>tekijä: {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>Luettelo: {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Tarvitsee</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Kehittäjän lataama</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>Latauksen koko: {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Lähdekoodi</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Versio {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Asenna</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Asennetut</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} on asennettu</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} on asennettu. Siinä ei ole listattavaa ohjelmaa</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} on asennettu: käynnistä Silverdash uudelleen käyttääksesi sitä</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Versio {0}, sijainti: {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>Asenna {0} asemalle</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Asenna sen päälle</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Se on konsolissa, mutta sen versiota ei tiedetä. Kaupan julkaisu korvaa sen tiedostot.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Säilytä</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Säilytä nykyinen</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} säilytettiin ennallaan</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (suurempi)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Käynnistä</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (uudempi)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>uusin tiedosto {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>Asennukseen ei ole asemaa</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Kaupasta ei ole asennettu mitään</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>Kaupassa ei ole sille pakettia</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Se koostuu useasta latauksesta, joita Silverdash ei vielä osaa asentaa</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Se asentuu Apps- ja Games-kansioiden ulkopuolelle, mitä Silverdash ei vielä osaa</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Dashboard-tyylejä ei voi vielä asentaa kaupasta</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} on tiedosto, ei kansio</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>paketti ei ole Silverdash-liitännäinen</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>paketissa ei ole kansiota {0}</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Ei enää kaupassa</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Kaikki on ajan tasalla</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>Näytetään aiemmin luettu kopio: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Valitse asema, jolle se asennetaan</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>Siirretään paikalleen: {0}…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Menee Silverdashin liitännäisiin, käytössä uudelleenkäynnistyksen jälkeen</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Liitännäiset</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Luetaan kauppaa…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Asenna uudelleen</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Poista asennus ja sen kansio</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Poistaa kohteen {0} ja siinä olevat tallennukset ja asetukset</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} on poistettu</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Poistuu, kun Silverdash käynnistyy uudelleen</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} poistuu, kun Silverdash käynnistyy uudelleen</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Poistetaan asennusta…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Korvaa</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>Uusi: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>Nyt: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} on jo kohteessa {1}. Korvataanko?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Käynnistä Silverdash uudelleen</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>Liitännäinen siirretään paikalleen, kun Silverdash käynnistyy uudelleen</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Dashboard-tyylit</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>Käynnistetään: {0}…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Asennettu</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Viimeistele käynnistämällä uudelleen</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Jo konsolissa</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Päivitys: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Kauppaan ei saada yhteyttä</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Poista asennus</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>Poistetaanko {0}?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Poistuu, kun Silverdash käynnistyy uudelleen</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Päivitä kaikki</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Päivitykset</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} päivitys</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} päivitystä</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Päivitä versioon {0}</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>{0}: mikä ohjelma listataan?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>lataus ei ole kaupan tarkistama julkaisu</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>lataus on {0} tavua, ei {1}</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>Tämä sisältö on vioittunut.</value>
@@ -2814,14 +3192,8 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360 on ajan tasalla ({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>Lataus epäonnistui: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>Ladataan: {0}...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>Latausta ei voi lukea: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>Dashboardin kansioon ei voi kirjoittaa.</value>
@@ -2874,29 +3246,11 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Update.Starting" xml:space="preserve">
     <value>Käynnistetään: {0}...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>Lataus ei ole julkaisun oma: sen SHA-256 on eri.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>Latauksen koko on {0} tavua, ei {1}.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Sinulla on {0}.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>Sen hakemisto on vioittunut.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Siinä ei ole tiedostoa Silverdash360.dll.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>Se ei ole zip-tiedosto.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} menisi dashboardin kansion ulkopuolelle.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>Tiedostoa {0} ei voi lukea siitä.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Xbox Dashboardin sisäänrakennettu</value>

@@ -1337,6 +1337,9 @@ Restartovat nyní?</value>
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>nastavení</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>obchod</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, jako konzole</value>
   </data>
@@ -1415,6 +1418,9 @@ Restartovat nyní?</value>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Filtru tu nic neodpovídá. BACK ho změní.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>Nebyly nalezeny žádné tituly.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>Součást konzole</value>
   </data>
@@ -1453,6 +1459,15 @@ Restartovat nyní?</value>
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Titul {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} titul</value>
+  </data>
+  <data name="Library.Titles.Few" xml:space="preserve">
+    <value>{0} tituly</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} titulů</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} úspěch</value>
@@ -1647,17 +1662,11 @@ Restartovat nyní?</value>
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} odpověděl {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>Server ukončil připojení.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>Server ukončil připojení předčasně.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>Server neodpověděl.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Není to odpověď HTTP: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Složka</value>
@@ -2058,6 +2067,66 @@ Restartovat nyní?</value>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} z {1}   X předchozí   Y další</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Všechny pluginy jsou vypnuté: vedle default.xex je soubor plugins-off.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Jeho tituly se nepodařilo vypsat</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>Nejsou nainstalovány žádné pluginy.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Zapnuto</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>Projeví se při příštím spuštění Silverdash.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B zpět</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>Stránka selhala: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A vybrat   B zpět</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>Tato stránka neexistuje.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>Plugin neběží.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>Nepodařilo se spustit {0}: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>Vytvořen pro verzi pluginů {0}; tento Silverdash podporuje verzi {1}.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Selhal</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>Název jeho sestavení, {0}, je už obsazený.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Vypnuto od příštího spuštění</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>Zapnuto</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Zapnuto od příštího spuštění</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Spouští se</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Verze</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Rodina</value>
   </data>
@@ -2111,6 +2180,12 @@ Restartovat nyní?</value>
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>Hledat novou verzi na GitHubu</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Nastavit hodiny z internetu</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Když jsou hodiny konzole starší než tento Silverdash, nastaví je podle time.windows.com</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Čas konzole</value>
@@ -2187,6 +2262,18 @@ Restartovat nyní?</value>
   <data name="Settings.On" xml:space="preserve">
     <value>Zapnuto</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Pluginy</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>Běží {0} plugin</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Few" xml:space="preserve">
+    <value>Běží {0} pluginy</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>Běží {0} pluginů</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Obnovit knihovnu</value>
   </data>
@@ -2222,6 +2309,18 @@ Restartovat nyní?</value>
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Najít hru nebo aplikaci</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Styl panelu</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Stisknutím A vyberete jiný: panel se s ním spustí znovu.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Panel se znovu spouští...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Přihlásit se</value>
@@ -2292,6 +2391,9 @@ Restartovat nyní?</value>
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>Z konzole</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Dema</value>
   </data>
@@ -2312,6 +2414,12 @@ Restartovat nyní?</value>
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Původní Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Aplikace Silverdash</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Hry Silverdash</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Hry pro Xbox 360</value>
@@ -2408,6 +2516,297 @@ Restartovat nyní?</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1} v {0} položkách</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Vše je aktuální</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Aplikace</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>seznam obchodu má formát, který tento Silverdash neumí přečíst</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>balíček obsahuje soubor mimo svou složku ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Ještě probíhá jiná instalace</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} položka</value>
+  </data>
+  <data name="Store.Count.Few" xml:space="preserve">
+    <value>{0} položky</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} položek</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>balíček je poškozený ({0} neodpovídá kontrolnímu součtu)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>stahování selhalo ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>Stahuje se {0}: {1} z {2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>server odpověděl {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>stažený soubor je prázdný</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Zatím tu nic není</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>archiv vyžaduje heslo</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>Rozbaluje se {0}…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>Nepodařilo se nainstalovat {0}: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} soubor</value>
+  </data>
+  <data name="Store.Files.Few" xml:space="preserve">
+    <value>{0} soubory</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} souborů</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Hry</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>obchod odpověděl {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>Sestaveno GitHubem ze zdrojového kódu</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>autor: {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Podrobnosti</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>Katalog: {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Vyžaduje</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Nahráno vývojářem</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>Ke stažení: {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Zdrojový kód</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Verze {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Nainstalovat</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Nainstalované</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>Nainstalováno: {0}</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>Nainstalováno: {0}. Nemá žádný program k zobrazení</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>Nainstalováno: {0}. Pro použití restartujte Silverdash</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Verze {0}, umístění: {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>Kam nainstalovat {0}</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Nainstalovat přes stávající</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Je na konzoli, ale jeho verze není známá. Vydání z obchodu nahradí jeho soubory.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Ponechat</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Ponechat stávající</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>Ponecháno beze změny: {0}</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (více)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Spustit</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (novější)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>nejnovější soubor {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>Není k dispozici jednotka pro instalaci</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Z obchodu není nic nainstalováno</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>Obchod pro tuto položku nemá balíček</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Skládá se z více stažení, která Silverdash zatím neumí nainstalovat</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Instaluje se mimo složky Apps a Games, což Silverdash zatím neumí</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Styly panelu zatím nelze instalovat z obchodu</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} je soubor, ne složka</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>balíček není plugin Silverdash</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>balíček nemá složku {0}</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Už není v obchodě</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Vše je aktuální</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>Zobrazuje se dříve načtená kopie: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Zkusit znovu</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Zvolte jednotku pro instalaci</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>Umísťuje se {0}…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Přidá se k pluginům Silverdash, funguje po restartu</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Pluginy</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Načítá se obchod…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Nainstalovat znovu</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Odinstalovat a smazat složku</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Smaže {0} včetně uložených her a nastavení v ní</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>Odinstalováno: {0}</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Odebere se při restartu Silverdash</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} se odebere při restartu Silverdash</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Odinstalovává se…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Nahradit</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>Nové: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>Nyní: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>Umístění {1} už obsahuje {0}. Nahradit?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Restartovat Silverdash</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>Plugin se umístí při dalším spuštění Silverdash</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Styly panelu</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>Spouští se {0}…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Nainstalováno</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Dokončit restartem</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Už je tu</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Aktualizace: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Obchod není dostupný</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Odinstalovat</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>Odinstalovat {0}?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Odebere se při restartu Silverdash</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Aktualizovat vše</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Aktualizace</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} aktualizace</value>
+  </data>
+  <data name="Store.UpdatesCount.Few" xml:space="preserve">
+    <value>{0} aktualizace</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} aktualizací</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Aktualizovat na {0}</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>{0}: který program zobrazit?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>stažený soubor není vydání, které obchod ověřil</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>stažený soubor má {0} bajtů, ne {1}</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>Tento obsah je poškozený.</value>
@@ -2850,14 +3249,8 @@ Restartovat nyní?</value>
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360 je aktuální ({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>Stahování selhalo: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>Stahuje se {0}...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>Stažený soubor nelze přečíst: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>Do složky panelu nelze zapisovat.</value>
@@ -2913,29 +3306,11 @@ Restartovat nyní?</value>
   <data name="Update.Starting" xml:space="preserve">
     <value>Spouští se {0}...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>Stažený soubor není z vydání: jeho SHA-256 se liší.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>Stažený soubor má {0} bajtů, ne {1}.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Máte {0}.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>Jeho adresář je poškozený.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Neobsahuje Silverdash360.dll.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>Není to zip.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} by se ocitl mimo složku panelu.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0} z něj nelze přečíst.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Součást Panelu Xbox</value>

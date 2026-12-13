@@ -411,7 +411,8 @@ hands the ADK's `AppFonts` the fonts in `Fonts\` beside default.xex:
 | file | what | size |
 |---|---|---|
 | NotoSans-Regular.ttf, NotoSans-Bold.ttf | Latin, Greek, Cyrillic, every text's default | 192, 193 KB |
-| NotoSansSC-Avalonia.ttf | Chinese: the zh-hans and zh-hant strings, GB2312 level 1 | 1.3 MB |
+| NotoSansSC-Avalonia.ttf | Simplified Chinese: the zh-hans strings, GB2312 level 1 | 1.2 MB |
+| NotoSansTC-Avalonia.ttf | Traditional Chinese: the zh-hant strings, Big5's common characters; first for zh-hant | 2.0 MB |
 | NotoSansJP-Avalonia.ttf | Japanese: the ja strings, kana, JIS level 1 | 1.3 MB |
 | NotoSansKR-Avalonia.ttf | Korean: the ko strings, KS X 1001's hangul | 0.5 MB |
 

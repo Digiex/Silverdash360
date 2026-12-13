@@ -1331,6 +1331,9 @@
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>beállítások</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>áruház</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, mint a konzolon</value>
   </data>
@@ -1403,6 +1406,9 @@
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Semmi sem felel meg a szűrőnek. A BACK gombbal módosíthatod.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>Nem található cím.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>A konzolba építve</value>
   </data>
@@ -1441,6 +1447,12 @@
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Cím {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} cím</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} cím</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} teljesítmény</value>
@@ -1620,17 +1632,11 @@
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} válasza: {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>A kiszolgáló bontotta a kapcsolatot.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>A kiszolgáló idő előtt bontotta a kapcsolatot.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>A kiszolgáló nem válaszolt.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Nem HTTP-válasz: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Mappa</value>
@@ -2031,6 +2037,66 @@
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X előző   Y következő</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Minden beépülő modul ki van kapcsolva: a default.xex mellett van egy plugins-off nevű fájl.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>A címeit nem sikerült listázni</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>Nincs telepítve beépülő modul.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Bekapcsolva</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>A Silverdash következő indításakor lép érvénybe.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B vissza</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>Hiba az oldalon: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A kiválasztás   B vissza</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>Ez az oldal nem létezik.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>A beépülő modul nem fut.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} nem indult el: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>A(z) {0} beépülőmodul-verzióhoz készült; ez a Silverdash a(z) {1} verziót fogadja el.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Hiba</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>A szerelvénye neve ({0}) már foglalt.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Ki a következő indítástól</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Be a következő indítástól</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Verzió</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Családi</value>
   </data>
@@ -2081,6 +2147,12 @@
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>Új verzió keresése a GitHubon</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Óra beállítása az internetről</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Ha a konzol órája régebbi, mint ez a Silverdash, beállítja a time.windows.com alapján</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Konzol ideje</value>
@@ -2157,6 +2229,15 @@
   <data name="Settings.On" xml:space="preserve">
     <value>Be</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Beépülő modulok</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>{0} beépülő modul fut</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>{0} beépülő modul fut</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Könyvtár frissítése</value>
   </data>
@@ -2192,6 +2273,18 @@
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Játék vagy alkalmazás keresése</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Irányítópult stílusa</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Nyomd meg az A gombot egy másik választásához: az irányítópult újraindul vele.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Az irányítópult újraindítása...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Bejelentkezés</value>
@@ -2259,6 +2352,9 @@
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>A konzolé</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demók</value>
   </data>
@@ -2279,6 +2375,12 @@
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Eredeti Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash-alkalmazások</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash-játékok</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360-játékok</value>
@@ -2369,6 +2471,288 @@
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1}, {0} elem</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Minden naprakész</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Alkalmazások</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>az áruház listája olyan formátumú, amelyet ez a Silverdash nem tud olvasni</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>a csomagban a mappáján kívüli fájl van ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>Még folyik egy másik telepítés</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} elem</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} elem</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>a csomag sérült ({0} nem egyezik az ellenőrzőösszegével)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>a letöltés nem sikerült ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>{0} letöltése: {1}/{2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>a kiszolgáló válasza: {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>a letöltés üres</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Itt még nincs semmi</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>az archívumhoz jelszó kell</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>{0} kicsomagolása…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} telepítése nem sikerült: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} fájl</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} fájl</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Játékok</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>az áruház válasza: {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>A GitHub építette a forráskódjából</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>készítő: {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Részletek</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>Katalógus: {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Szükséges</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>A fejlesztője töltötte fel</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>Letöltési méret: {0}</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Forráskód</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Verzió: {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Telepítve</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} telepítve</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} telepítve. Nincs listázható programja</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} telepítve: a használatához indítsd újra a Silverdasht</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Verzió: {0}, helye: {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>{0} telepítése ide:</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Telepítés a meglévőre</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Már a konzolon van, de a verziója ismeretlen. Az áruház kiadása lecseréli a fájljait.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Megtartás</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>A meglévő megtartása</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} változatlan maradt</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (nagyobb)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (újabb)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>legújabb fájl: {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>Nincs meghajtó, amelyre telepíteni lehetne</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Az áruházból semmi sincs telepítve</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>Az áruházban nincs hozzá csomag</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Több letöltésből áll, ezt a Silverdash még nem tudja telepíteni</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Az Apps és Games mappákon kívülre kerül, ezt a Silverdash még nem tudja telepíteni</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Irányítópult-stílusokat még nem lehet telepíteni az áruházból</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} fájl, nem mappa</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>a csomag nem Silverdash beépülő modul</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>a csomagban nincs {0} mappa</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Már nincs az áruházban</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Minden naprakész</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>A korábban beolvasott példány látható: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Újrapróbálás</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Válaszd ki a cél meghajtót</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>{0} elhelyezése…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>A Silverdash beépülő moduljai közé kerül, újraindítás után használható</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Beépülő modulok</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Az áruház beolvasása…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Újratelepítés</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Eltávolítás a mappájával együtt</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Törli ezt: {0}, a benne lévő mentésekkel és beállításokkal együtt</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} eltávolítva</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>A Silverdash újraindításakor törlődik</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} a Silverdash újraindításakor törlődik</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Eltávolítás…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Csere</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>Új: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>Jelenleg: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} már megvan itt: {1}. Lecseréled?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>A Silverdash újraindítása</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>A beépülő modul a Silverdash következő indításakor kerül a helyére</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Irányítópult-stílusok</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>{0} indítása…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Telepítve</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Újraindítás a befejezéshez</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Már megvan</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Frissítés: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Az áruház nem érhető el</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>Eltávolítod: {0}?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>A Silverdash újraindításakor törlődik</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Összes frissítése</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Frissítések</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} frissítés</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} frissítés</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Frissítés erre: {0}</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>{0}: melyik program legyen a listában?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>a letöltés nem az a kiadás, amelyet az áruház ellenőrzött</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>a letöltés {0} bájt, nem {1}</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>Ez a tartalom sérült.</value>
@@ -2808,14 +3192,8 @@
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>A Silverdash360 naprakész ({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>A letöltés nem sikerült: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>{0} letöltése...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>A letöltés olvashatatlan: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>Az irányítópult mappája nem írható.</value>
@@ -2868,29 +3246,11 @@
   <data name="Update.Starting" xml:space="preserve">
     <value>{0} indítása...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>A letöltés nem a kiadásé: eltér az SHA-256 értéke.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>A letöltés {0} bájt, nem {1}.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Telepítve: {0}.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>A könyvtárszerkezete sérült.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Nincs benne Silverdash360.dll.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>Nem zip-fájl.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} az irányítópult mappáján kívülre kerülne.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0} nem olvasható belőle.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Az Xbox irányítópultba építve</value>

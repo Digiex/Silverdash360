@@ -1331,6 +1331,9 @@ Genstart nu?</value>
   <data name="Hub.Section.Settings" xml:space="preserve">
     <value>indstillinger</value>
   </data>
+  <data name="Hub.Section.Store" xml:space="preserve">
+    <value>butik</value>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, som konsollen</value>
   </data>
@@ -1403,6 +1406,9 @@ Genstart nu?</value>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Intet her passer til filteret. BACK ændrer det.</value>
   </data>
+  <data name="Library.NoTitles" xml:space="preserve">
+    <value>Ingen titler fundet.</value>
+  </data>
   <data name="Library.Service.BuiltIntoConsole" xml:space="preserve">
     <value>Indbygget i konsollen</value>
   </data>
@@ -1441,6 +1447,12 @@ Genstart nu?</value>
   </data>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Titel {0}</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} titel</value>
+  </data>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>{0} titler</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} præstation</value>
@@ -1620,17 +1632,11 @@ Genstart nu?</value>
   <data name="MediaSource.Http.Answered" xml:space="preserve">
     <value>{0} svarede {1}.</value>
   </data>
-  <data name="MediaSource.Http.Closed" xml:space="preserve">
-    <value>Serveren lukkede forbindelsen.</value>
-  </data>
   <data name="MediaSource.Http.ClosedEarly" xml:space="preserve">
     <value>Serveren lukkede forbindelsen for tidligt.</value>
   </data>
   <data name="MediaSource.Http.NoAnswer" xml:space="preserve">
     <value>Serveren svarede ikke.</value>
-  </data>
-  <data name="MediaSource.Http.NotHttp" xml:space="preserve">
-    <value>Ikke et HTTP-svar: {0}</value>
   </data>
   <data name="MediaSource.Kind.Folder" xml:space="preserve">
     <value>Mappe</value>
@@ -2031,6 +2037,66 @@ Genstart nu?</value>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} af {1}   X forrige   Y næste</value>
   </data>
+  <data name="Plugins.AllOff" xml:space="preserve">
+    <value>Alle plugins er slået fra: en fil med navnet plugins-off ligger ved siden af default.xex.</value>
+  </data>
+  <data name="Plugins.ListError" xml:space="preserve">
+    <value>Dets titler kunne ikke vises</value>
+  </data>
+  <data name="Plugins.None" xml:space="preserve">
+    <value>Der er ingen plugins installeret.</value>
+  </data>
+  <data name="Plugins.On" xml:space="preserve">
+    <value>Slået til</value>
+  </data>
+  <data name="Plugins.On.Detail" xml:space="preserve">
+    <value>Træder i kraft, næste gang Silverdash starter.</value>
+  </data>
+  <data name="Plugins.Page.BackLegend" xml:space="preserve">
+    <value>B tilbage</value>
+  </data>
+  <data name="Plugins.Page.Failed" xml:space="preserve">
+    <value>Siden mislykkedes: {0}</value>
+  </data>
+  <data name="Plugins.Page.Legend" xml:space="preserve">
+    <value>A vælg   B tilbage</value>
+  </data>
+  <data name="Plugins.Page.Missing" xml:space="preserve">
+    <value>Denne side findes ikke.</value>
+  </data>
+  <data name="Plugins.Page.NotRunning" xml:space="preserve">
+    <value>Pluginnet kører ikke.</value>
+  </data>
+  <data name="Plugins.StartFailed" xml:space="preserve">
+    <value>{0} startede ikke: {1}</value>
+  </data>
+  <data name="Plugins.State.Api" xml:space="preserve">
+    <value>Bygget til pluginversion {0}; denne Silverdash bruger version {1}.</value>
+  </data>
+  <data name="Plugins.State.Failed" xml:space="preserve">
+    <value>Mislykkedes</value>
+  </data>
+  <data name="Plugins.State.NameTaken" xml:space="preserve">
+    <value>Navnet på dets assembly, {0}, er allerede taget.</value>
+  </data>
+  <data name="Plugins.State.Off" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="Plugins.State.OffNextStart" xml:space="preserve">
+    <value>Fra ved næste start</value>
+  </data>
+  <data name="Plugins.State.On" xml:space="preserve">
+    <value>Til</value>
+  </data>
+  <data name="Plugins.State.OnNextStart" xml:space="preserve">
+    <value>Til ved næste start</value>
+  </data>
+  <data name="Plugins.State.Starting" xml:space="preserve">
+    <value>Starter</value>
+  </data>
+  <data name="Plugins.Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
   <data name="Profile.Zone.Family" xml:space="preserve">
     <value>Familie</value>
   </data>
@@ -2081,6 +2147,12 @@ Genstart nu?</value>
   </data>
   <data name="Settings.CheckForUpdates.Detail" xml:space="preserve">
     <value>Søg efter en ny version på GitHub</value>
+  </data>
+  <data name="Settings.ClockSync" xml:space="preserve">
+    <value>Indstil uret fra internettet</value>
+  </data>
+  <data name="Settings.ClockSync.Description" xml:space="preserve">
+    <value>Indstiller uret fra time.windows.com, når konsollens ur er ældre end denne Silverdash</value>
   </data>
   <data name="Settings.ConsoleTime" xml:space="preserve">
     <value>Konsollens tid</value>
@@ -2157,6 +2229,15 @@ Genstart nu?</value>
   <data name="Settings.On" xml:space="preserve">
     <value>Til</value>
   </data>
+  <data name="Settings.Plugins" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>{0} plugin kører</value>
+  </data>
+  <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
+    <value>{0} plugins kører</value>
+  </data>
   <data name="Settings.RefreshLibrary" xml:space="preserve">
     <value>Opdater bibliotek</value>
   </data>
@@ -2192,6 +2273,18 @@ Genstart nu?</value>
   </data>
   <data name="Settings.Search.Detail" xml:space="preserve">
     <value>Find et spil eller en app</value>
+  </data>
+  <data name="Settings.Shell" xml:space="preserve">
+    <value>Dashboardstil</value>
+  </data>
+  <data name="Settings.Shell.Detail" xml:space="preserve">
+    <value>{0}. Tryk på A for at vælge en anden: dashboardet starter igen med den.</value>
+  </data>
+  <data name="Settings.Shell.Hub" xml:space="preserve">
+    <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.Restarting" xml:space="preserve">
+    <value>Starter dashboardet igen...</value>
   </data>
   <data name="Settings.SignIn" xml:space="preserve">
     <value>Log på</value>
@@ -2259,6 +2352,9 @@ Genstart nu?</value>
   <data name="Shelf.Kind.Arcade" xml:space="preserve">
     <value>Arcade</value>
   </data>
+  <data name="Shelf.Kind.Console" xml:space="preserve">
+    <value>Konsollens</value>
+  </data>
   <data name="Shelf.Kind.Demos" xml:space="preserve">
     <value>Demoer</value>
   </data>
@@ -2279,6 +2375,12 @@ Genstart nu?</value>
   </data>
   <data name="Shelf.Kind.OriginalXbox" xml:space="preserve">
     <value>Original Xbox</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashApps" xml:space="preserve">
+    <value>Silverdash-apps</value>
+  </data>
+  <data name="Shelf.Kind.SilverdashGames" xml:space="preserve">
+    <value>Silverdash-spil</value>
   </data>
   <data name="Shelf.Kind.Xbox360" xml:space="preserve">
     <value>Xbox 360-spil</value>
@@ -2369,6 +2471,288 @@ Genstart nu?</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1} i {0} elementer</value>
+  </data>
+  <data name="Store.AllUpdated" xml:space="preserve">
+    <value>Alt er opdateret</value>
+  </data>
+  <data name="Store.Apps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Store.BadIndex" xml:space="preserve">
+    <value>butikkens liste har et format, som denne Silverdash ikke kan læse</value>
+  </data>
+  <data name="Store.BadPath" xml:space="preserve">
+    <value>pakken har en fil uden for sin mappe ({0})</value>
+  </data>
+  <data name="Store.Busy" xml:space="preserve">
+    <value>En anden installation er stadig i gang</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} element</value>
+  </data>
+  <data name="Store.Count.Other" xml:space="preserve">
+    <value>{0} elementer</value>
+  </data>
+  <data name="Store.Damaged" xml:space="preserve">
+    <value>pakken er beskadiget ({0} passer ikke med sin kontrolsum)</value>
+  </data>
+  <data name="Store.DownloadFailed" xml:space="preserve">
+    <value>downloaden mislykkedes ({0})</value>
+  </data>
+  <data name="Store.Downloading" xml:space="preserve">
+    <value>Downloader {0}: {1} af {2} MB</value>
+  </data>
+  <data name="Store.DownloadStatus" xml:space="preserve">
+    <value>serveren svarede {0}</value>
+  </data>
+  <data name="Store.Empty" xml:space="preserve">
+    <value>downloaden er tom</value>
+  </data>
+  <data name="Store.Empty.List" xml:space="preserve">
+    <value>Intet her endnu</value>
+  </data>
+  <data name="Store.Encrypted" xml:space="preserve">
+    <value>arkivet kræver en adgangskode</value>
+  </data>
+  <data name="Store.Extracting" xml:space="preserve">
+    <value>Pakker {0} ud…</value>
+  </data>
+  <data name="Store.Failed" xml:space="preserve">
+    <value>{0} blev ikke installeret: {1}</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} fil</value>
+  </data>
+  <data name="Store.Files.Other" xml:space="preserve">
+    <value>{0} filer</value>
+  </data>
+  <data name="Store.Games" xml:space="preserve">
+    <value>Spil</value>
+  </data>
+  <data name="Store.IndexStatus" xml:space="preserve">
+    <value>butikken svarede {0}</value>
+  </data>
+  <data name="Store.Info.Attested" xml:space="preserve">
+    <value>Bygget af GitHub fra kildekoden</value>
+  </data>
+  <data name="Store.Info.Author" xml:space="preserve">
+    <value>af {0}</value>
+  </data>
+  <data name="Store.Info.Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="Store.Info.From" xml:space="preserve">
+    <value>Fra {0}</value>
+  </data>
+  <data name="Store.Info.Needs" xml:space="preserve">
+    <value>Kræver</value>
+  </data>
+  <data name="Store.Info.NotAttested" xml:space="preserve">
+    <value>Uploadet af udvikleren</value>
+  </data>
+  <data name="Store.Info.Size" xml:space="preserve">
+    <value>{0} download</value>
+  </data>
+  <data name="Store.Info.Source" xml:space="preserve">
+    <value>Kildekode</value>
+  </data>
+  <data name="Store.Info.Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Store.Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="Store.Installed" xml:space="preserve">
+    <value>Installeret</value>
+  </data>
+  <data name="Store.InstalledApp" xml:space="preserve">
+    <value>{0} er installeret</value>
+  </data>
+  <data name="Store.InstalledNoExecutable" xml:space="preserve">
+    <value>{0} er installeret. Den har intet program at vise</value>
+  </data>
+  <data name="Store.InstalledRestart" xml:space="preserve">
+    <value>{0} er installeret: genstart Silverdash for at bruge det</value>
+  </data>
+  <data name="Store.InstalledVersion" xml:space="preserve">
+    <value>Version {0} på {1}</value>
+  </data>
+  <data name="Store.InstallOn" xml:space="preserve">
+    <value>Installer {0} på</value>
+  </data>
+  <data name="Store.InstallOver" xml:space="preserve">
+    <value>Installer oven i den</value>
+  </data>
+  <data name="Store.InstallOverWhy" xml:space="preserve">
+    <value>Den er på konsollen, men dens version kendes ikke. Butikkens udgivelse erstatter dens filer.</value>
+  </data>
+  <data name="Store.Keep" xml:space="preserve">
+    <value>Behold den</value>
+  </data>
+  <data name="Store.KeepPrevious" xml:space="preserve">
+    <value>Behold den, der er der</value>
+  </data>
+  <data name="Store.KeptPrevious" xml:space="preserve">
+    <value>{0} er bevaret, som den var</value>
+  </data>
+  <data name="Store.Larger" xml:space="preserve">
+    <value>{0} (større)</value>
+  </data>
+  <data name="Store.Launch" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Store.Newer" xml:space="preserve">
+    <value>{0} (nyere)</value>
+  </data>
+  <data name="Store.Newest" xml:space="preserve">
+    <value>nyeste {0}</value>
+  </data>
+  <data name="Store.NoDrive" xml:space="preserve">
+    <value>Der er intet drev at installere på</value>
+  </data>
+  <data name="Store.NoneInstalled" xml:space="preserve">
+    <value>Intet fra butikken er installeret</value>
+  </data>
+  <data name="Store.NoPackage" xml:space="preserve">
+    <value>Butikken har ingen pakke til den</value>
+  </data>
+  <data name="Store.NoParts" xml:space="preserve">
+    <value>Den består af flere downloads, som Silverdash endnu ikke kan installere</value>
+  </data>
+  <data name="Store.NoPlace" xml:space="preserve">
+    <value>Den skal ligge uden for mapperne Apps og Games, og det kan Silverdash endnu ikke installere</value>
+  </data>
+  <data name="Store.NoShells" xml:space="preserve">
+    <value>Dashboardstile kan endnu ikke installeres fra butikken</value>
+  </data>
+  <data name="Store.NotAFolder" xml:space="preserve">
+    <value>{0} er en fil, ikke en mappe</value>
+  </data>
+  <data name="Store.NotAPlugin" xml:space="preserve">
+    <value>pakken er ikke et Silverdash-plugin</value>
+  </data>
+  <data name="Store.NotInPackage" xml:space="preserve">
+    <value>pakken har ingen mappe {0}</value>
+  </data>
+  <data name="Store.NotListed" xml:space="preserve">
+    <value>Ikke længere i butikken</value>
+  </data>
+  <data name="Store.NoUpdates" xml:space="preserve">
+    <value>Alt er opdateret</value>
+  </data>
+  <data name="Store.Offline" xml:space="preserve">
+    <value>Viser den tidligere læste kopi: {0}</value>
+  </data>
+  <data name="Store.OfflineCopy" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="Store.PickDrive" xml:space="preserve">
+    <value>Vælg det drev, den skal på</value>
+  </data>
+  <data name="Store.Placing" xml:space="preserve">
+    <value>Sætter {0} på plads…</value>
+  </data>
+  <data name="Store.PluginGoes" xml:space="preserve">
+    <value>Kommer blandt Silverdashs plugins, i brug efter en genstart</value>
+  </data>
+  <data name="Store.Plugins" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
+  <data name="Store.Reading" xml:space="preserve">
+    <value>Læser butikken…</value>
+  </data>
+  <data name="Store.Reinstall" xml:space="preserve">
+    <value>Installer igen</value>
+  </data>
+  <data name="Store.Remove" xml:space="preserve">
+    <value>Afinstaller, og slet dens mappe</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Sletter {0} med alle gemte spil og indstillinger i den</value>
+  </data>
+  <data name="Store.Removed" xml:space="preserve">
+    <value>{0} er afinstalleret</value>
+  </data>
+  <data name="Store.RemovedAfterRestart" xml:space="preserve">
+    <value>Det fjernes, når Silverdash genstarter</value>
+  </data>
+  <data name="Store.RemovedRestart" xml:space="preserve">
+    <value>{0} fjernes, når Silverdash genstarter</value>
+  </data>
+  <data name="Store.Removing" xml:space="preserve">
+    <value>Afinstallerer…</value>
+  </data>
+  <data name="Store.Replace" xml:space="preserve">
+    <value>Erstat den</value>
+  </data>
+  <data name="Store.ReplaceNew" xml:space="preserve">
+    <value>Ny: {0}</value>
+  </data>
+  <data name="Store.ReplaceOld" xml:space="preserve">
+    <value>Der nu: {0}</value>
+  </data>
+  <data name="Store.ReplaceTitle" xml:space="preserve">
+    <value>{0} er allerede i {1}. Erstat den?</value>
+  </data>
+  <data name="Store.RestartNow" xml:space="preserve">
+    <value>Genstart Silverdash</value>
+  </data>
+  <data name="Store.RestartWhy" xml:space="preserve">
+    <value>Pluginnet sættes på plads, når Silverdash starter igen</value>
+  </data>
+  <data name="Store.Shells" xml:space="preserve">
+    <value>Stile</value>
+  </data>
+  <data name="Store.Starting" xml:space="preserve">
+    <value>Starter {0}…</value>
+  </data>
+  <data name="Store.State.Installed" xml:space="preserve">
+    <value>Installeret</value>
+  </data>
+  <data name="Store.State.Restart" xml:space="preserve">
+    <value>Genstart for at fuldføre</value>
+  </data>
+  <data name="Store.State.Unknown" xml:space="preserve">
+    <value>Allerede her</value>
+  </data>
+  <data name="Store.State.Update" xml:space="preserve">
+    <value>Opdatering: {0}</value>
+  </data>
+  <data name="Store.Unavailable" xml:space="preserve">
+    <value>Butikken kan ikke nås</value>
+  </data>
+  <data name="Store.Uninstall" xml:space="preserve">
+    <value>Afinstaller</value>
+  </data>
+  <data name="Store.UninstallConfirm" xml:space="preserve">
+    <value>Afinstaller {0}?</value>
+  </data>
+  <data name="Store.UninstallPlugin" xml:space="preserve">
+    <value>Fjernes, når Silverdash genstarter</value>
+  </data>
+  <data name="Store.UpdateAll" xml:space="preserve">
+    <value>Opdater alle</value>
+  </data>
+  <data name="Store.Updates" xml:space="preserve">
+    <value>Opdateringer</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} opdatering</value>
+  </data>
+  <data name="Store.UpdatesCount.Other" xml:space="preserve">
+    <value>{0} opdateringer</value>
+  </data>
+  <data name="Store.UpdateTo" xml:space="preserve">
+    <value>Opdater til {0}</value>
+  </data>
+  <data name="Store.WhichExecutable" xml:space="preserve">
+    <value>Hvilket program fra {0} skal vises?</value>
+  </data>
+  <data name="Store.WrongHash" xml:space="preserve">
+    <value>downloaden er ikke den udgivelse, butikken kontrollerede</value>
+  </data>
+  <data name="Store.WrongSize" xml:space="preserve">
+    <value>downloaden er på {0} byte, ikke {1}</value>
   </data>
   <data name="System.Launch.Corrupt" xml:space="preserve">
     <value>Dette indhold er beskadiget.</value>
@@ -2808,14 +3192,8 @@ Genstart nu?</value>
   <data name="Update.Check.UpToDate" xml:space="preserve">
     <value>Silverdash360 er opdateret ({0}).</value>
   </data>
-  <data name="Update.DownloadFailed" xml:space="preserve">
-    <value>Downloaden mislykkedes: {0}</value>
-  </data>
   <data name="Update.Downloading" xml:space="preserve">
     <value>Downloader {0}...</value>
-  </data>
-  <data name="Update.DownloadUnreadable" xml:space="preserve">
-    <value>Downloaden kan ikke læses: {0}</value>
   </data>
   <data name="Update.FolderReadOnly" xml:space="preserve">
     <value>Der kan ikke skrives til dashboardets mappe.</value>
@@ -2868,29 +3246,11 @@ Genstart nu?</value>
   <data name="Update.Starting" xml:space="preserve">
     <value>Starter {0}...</value>
   </data>
-  <data name="Update.WrongHash" xml:space="preserve">
-    <value>Downloaden er ikke udgivelsens: dens SHA-256 er anderledes.</value>
-  </data>
-  <data name="Update.WrongSize" xml:space="preserve">
-    <value>Downloaden er {0} byte, ikke {1}.</value>
-  </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Du har {0}.</value>
   </data>
-  <data name="Update.Zip.Damaged" xml:space="preserve">
-    <value>Dens indholdsfortegnelse er beskadiget.</value>
-  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Den har ingen Silverdash360.dll.</value>
-  </data>
-  <data name="Update.Zip.NotZip" xml:space="preserve">
-    <value>Den er ikke en zip-fil.</value>
-  </data>
-  <data name="Update.Zip.Outside" xml:space="preserve">
-    <value>{0} ville havne uden for dashboardets mappe.</value>
-  </data>
-  <data name="Update.Zip.Unreadable" xml:space="preserve">
-    <value>{0} kan ikke læses fra den.</value>
   </data>
   <data name="Wallpaper.BuiltIn.Subtitle" xml:space="preserve">
     <value>Indbygget i Xbox Dashboard</value>
