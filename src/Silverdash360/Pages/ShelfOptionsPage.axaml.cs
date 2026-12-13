@@ -151,5 +151,13 @@ namespace Silverdash360.Pages
             ShelfOptions.Choice choice = setting.Choices().FirstOrDefault(c => c.Key == setting.Get());
             return new RowData { Title = setting.Title, Detail = choice != null ? choice.Name : setting.Get() };
         }
+
+        /// <summary>For the XAML previewer only: the layout, with no dashboard behind it. Code that calls it doesn't build.</summary>
+        [System.Obsolete("For the XAML previewer only: give the page its DashboardContext.", true)]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public ShelfOptionsPage()
+        {
+            InitializeComponent();
+        }
     }
 }

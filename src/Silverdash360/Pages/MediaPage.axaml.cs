@@ -257,5 +257,13 @@ namespace Silverdash360.Pages
                 ? string.Format("{0}:{1:00}:{2:00}", (int)time.TotalHours, time.Minutes, time.Seconds)
                 : string.Format("{0}:{1:00}", time.Minutes, time.Seconds);
         }
+
+        /// <summary>For the XAML previewer only: the layout, with no dashboard behind it. Code that calls it doesn't build.</summary>
+        [System.Obsolete("For the XAML previewer only: give the page its DashboardContext.", true)]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public MediaPage()
+        {
+            InitializeComponent();
+        }
     }
 }

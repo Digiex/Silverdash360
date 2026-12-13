@@ -326,7 +326,12 @@ names, sizes, margins and brushes are those the code set (the theme's brushes th
 strings through `{p:Str Key}`, `Pages/StrExtension.cs`). The player's round buttons are a control of their own,
 `RoundButton`. `AvaloniaUseCompiledBindingsByDefault` is on, so a binding added to a page is compiled (it needs the
 page's `x:DataType`); the pages have none yet, and the code sets their text as before. The `.axaml` files sit beside
-the shared `.cs` files under `src/Silverdash360` and the Avalonia project links them (`AvaloniaXaml` items).
+each one's code, `X.axaml.cs` (`X.cs` until 2026-12-13), in `src/Silverdash360`, the project's folder since
+2026-12-13 (the Avalonia previewer in VS Code takes the first project file above an `.axaml` file). The previewer
+makes a page with a constructor without parameters, so each page has one at its end that only calls
+`InitializeComponent()`: `[Obsolete(..., true)]`, so code that calls it doesn't build (the XAML compiler checks
+`Obsolete` on types and properties, not constructors). At the end, so the methods before it keep their numbers and
+the lambdas their names in `app.aotprofile`.
 
 `app.aotprofile` was recorded again (the ADK's docs/aot.md): on the devkit on the JIT build, then on the AOT build
 made from that, and once more on the JIT build through every page (the debug server's `ui.navigate` reaches them

@@ -75,5 +75,13 @@ namespace Silverdash360.Pages
             StatusText.Text = said;
             context.ShowStatus(said);
         }
+
+        /// <summary>For the XAML previewer only: the layout, with no dashboard behind it. Code that calls it doesn't build.</summary>
+        [System.Obsolete("For the XAML previewer only: give the page its DashboardContext.", true)]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public ChoicePage()
+        {
+            InitializeComponent();
+        }
     }
 }
