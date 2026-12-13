@@ -2,8 +2,7 @@
 
 ## It doesn't start, or goes back to the console's dashboard
 
-- Check the folder has everything from the base package (`default.xex`, `xcoreclr.dll`, `agcore.dll` and the rest) and the update's files over them (`Silverdash360.dll`, `AppManifest.xaml`, `XboxAppManifest.xml`). See [Installing](install.md).
-- A runtime you made yourself has to come from Plex v0.0.0.7: see [The runtime](development.md#the-runtime).
+- Check the folder has every file from `Silverdash360-Xbox360-<version>.zip`, such as `default.xex`, `Silverdash360.dll`, the `Fonts` folder and the `aot` folder. Copying the whole zip's contents again over the folder fixes a file that went missing. See [Installing](install.md).
 - The console has to run homebrew.
 
 ## A game or app is missing

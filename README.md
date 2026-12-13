@@ -27,15 +27,13 @@ A dashboard for the Xbox 360. It lists the games and apps on your console, with 
 
 ## Installing
 
-You need an Xbox 360 that runs homebrew (RGH or JTAG). The releases are still the Silverlight version (`master`); this
-branch has none yet. To try it, build it (below) and copy the package to the console.
+You need an Xbox 360 that runs homebrew (RGH or JTAG).
 
-1. Download the base package from the [Silverdash360 thread on Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) and extract it.
-2. Download the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) and extract its files over the base package's `Silverdash360` folder, replacing what's there.
-3. Copy the `Silverdash360` folder to the console, such as to `Hdd1:\Apps\Silverdash360`.
-4. Start its `default.xex`.
+1. Download `Silverdash360-Xbox360-<version>.zip` from the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) and extract it into a folder called `Silverdash360`.
+2. Copy the folder to the console, such as to `Hdd1:\Apps\Silverdash360`.
+3. Start its `default.xex`.
 
-The [installation guide](https://digiex.github.io/Silverdash360/install/) has each step. After that, Silverdash360 offers each new version itself.
+The [installation guide](https://digiex.github.io/Silverdash360/install/) has each step and says what the release's other zips are for. After that, Silverdash360 offers each new version itself; a console still on 0.5.0 or older moves to it [in two steps](https://digiex.github.io/Silverdash360/updating/#from-050-or-older), by itself.
 
 ## Controls
 

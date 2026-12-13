@@ -1,37 +1,29 @@
 # Installing
 
-Silverdash360 comes in two parts: a base package with everything it needs to run, from the [Silverdash360 thread on Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), and the latest update's files from [GitHub](https://github.com/Digiex/Silverdash360/releases/latest), which go over it.
+Silverdash360 is one download from [GitHub](https://github.com/Digiex/Silverdash360/releases/latest): a folder with everything it needs, which you copy to the console.
 
 ## What you need
 
 - **An Xbox 360 that runs homebrew** (RGH or JTAG). Silverdash360 isn't signed for a retail console, so it won't start on one.
 - **A way to copy files to the console**, such as an FTP client or a USB drive.
 
-## 1. Download the base package
+## 1. Download it
 
-Download the base package, such as `Silverdash360-0.5.0-console.zip`, from the first post of the [Silverdash360 thread on Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), and extract it. It has a `Silverdash360` folder with everything Silverdash360 needs.
+On the [latest release](https://github.com/Digiex/Silverdash360/releases/latest), download **`Silverdash360-Xbox360-<version>.zip`**, such as `Silverdash360-Xbox360-1.0.0.zip`, and extract it into a new folder called `Silverdash360`.
 
-## 2. Add the latest update
+!!! note "Which file?"
+    A release has three zips. For a new install, or to update by hand, you want only `Silverdash360-Xbox360-<version>.zip`.
 
-The base package isn't updated with every version, so add the newest one's files to it. Beside its `Silverdash360` folder are two scripts that do it, which download the latest release from GitHub, check it and put its files into the folder:
+    - `AutoUpdate.zip` is for consoles that still run Silverdash360 0.5.0 or older: their updater takes it by itself and moves on to the new version (see [Updating](updating.md#from-050-or-older)). Don't install it by hand.
+    - `Silverdash360-<version>.zip` is the same files for the old base package's `install_updates` scripts. You don't need it.
 
-- **Windows 10 or later**: double-click `install_updates.cmd`.
-- **macOS 12 or later**: double-click `install_updates.command`. If macOS says it can't check it for malicious software, right-click it, choose **Open**, then **Open** again; or run `bash install_updates.command` in Terminal.
+    The base package from Digiex isn't needed any more: the zip has everything.
 
-They leave the native images out, as the console's own update does, when the package's runtime isn't the one they were made for. Run one again whenever there's a newer release, before copying the folder to the console.
-
-Or by hand:
-
-1. Download the zip of the [latest release](https://github.com/Digiex/Silverdash360/releases/latest) on GitHub, such as `Silverdash360-0.5.0.zip`.
-2. Extract everything in it into the base package's `Silverdash360` folder, replacing the files that are there. `LICENSE.md`, `INSTALL.txt` and `NativeImage.txt` can be left out.
-
-If the latest release has the same version as the base package, there's nothing to add.
-
-## 3. Copy it to the console
+## 2. Copy it to the console
 
 Copy the `Silverdash360` folder to the console's hard drive, such as to `Hdd1:\Apps\Silverdash360`, over FTP or from a USB drive.
 
-## 4. Start it
+## 3. Start it
 
 Start `default.xex` in that folder with your file manager or launcher. The first start welcomes you with a few basic settings, such as starting the FTP server with Silverdash360 (see [Welcome screen](settings.md#welcome-screen)), and reads every package on the console, which takes a minute or two with a large collection; the games and apps fill in as it goes, and later starts are quick.
 
@@ -41,4 +33,5 @@ Silverdash360 keeps its settings, the library it read and the box art it downloa
 
 - New versions install themselves when you say so: see [Updating](updating.md).
 - To find your way around, see [Getting around](getting-around.md).
-- To build Silverdash360 yourself, or make the base package from the app it runs on, see [Development](development.md).
+- If something isn't right, see [Troubleshooting](troubleshooting.md).
+- To build Silverdash360 yourself, see [Development](development.md).
