@@ -556,15 +556,10 @@ namespace Silverdash360.Pages
             double[][] steps = { new[] { 26.0, 30 }, new[] { 26.0, 20 }, new[] { 24.0, 18 }, new[] { 22.0, 14 }, new[] { 20.0, 12 } };
             foreach (double[] step in steps)
             {
-                double width = 0;
-                foreach (TextBlock header in headers.Children.OfType<TextBlock>())
-                {
-                    header.FontSize = step[0];
-                    header.Margin = new Thickness(0, 0, step[1], 0);
-                    header.Measure(Size.Infinity);
-                    width += header.DesiredSize.Width + step[1];
-                }
-                if (width <= room)
+                // Each name as wide as its bold form, the selected one's (the hub sizes them so).
+                Hub.HeaderFontSize = step[0];
+                Hub.HeaderSpacing = step[1];
+                if (Hub.MeasureHeaders() <= room)
                 {
                     return;
                 }
