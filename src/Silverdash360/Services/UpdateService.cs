@@ -57,8 +57,9 @@ namespace Silverdash360.Services
         };
 
         // The release's zip for the console, among its files: Silverdash360-Xbox360-<version>.zip. The Silverlight
-        // build's updater (0.5.0 and older) takes the release's first zip by name instead, which a release keeps as
-        // Silverdash360-<version>.zip, sorting before every Silverdash360-<platform>-... one.
+        // builds' updater (0.5.0 and older) takes the release's first zip by name instead: AutoUpdate.zip, the same
+        // in every release, the last Silverlight build (the Silverdash360 repository's autoupdate branch), which
+        // takes this zip in turn.
         private const string ZipPrefix = "Silverdash360-Xbox360-";
 
         // The host, which an Avalonia build's zip has.

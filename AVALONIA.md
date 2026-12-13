@@ -494,14 +494,18 @@ null for the display setting on trial (`?trial=1`), as Silverdash's own page doe
 
 ## Releases and updates (2026-12-13)
 
-A release carries two zips of the same package (the ADK's `package` or `aot` output, rooted at the zip's root):
+A release carries two zips:
 
-- `Silverdash360-Xbox360-<version>.zip`, the one this build's updater takes (`UpdateService.ZipPrefix`). Other
-  platforms' zips can sit beside it.
-- `Silverdash360-<version>.zip`, for the Silverlight build's updater (0.5.0 and older), which takes the release's first
-  zip by name. GitHub lists assets by name, and this name sorts before every `Silverdash360-<platform>-...` one.
+- `Silverdash360-Xbox360-<version>.zip`, the package (the ADK's `package` or `aot` output, rooted at the zip's root),
+  which this build's updater takes (`UpdateService.ZipPrefix`). Other platforms' zips can sit beside it.
+- `AutoUpdate.zip`, the same file in every release: the last Silverlight build, 0.5.1, from the `autoupdate` branch
+  (its `AUTOUPDATE.md`). The Silverlight builds' updater (0.5.0 and older) takes a release's first zip by name, which
+  this is (GitHub lists assets by name). It installs that like any update; the AutoUpdate build then takes the
+  release's Xbox360 zip, downloads it to the drive, unpacks it a file at a time and starts the Avalonia build. On the
+  devkit it did so from the hub with a 31 MB AOT package: 32 MB managed at most, 264 MB free at least, images kept.
 
-The Silverlight build installs the Avalonia package as it is: it needs `Silverdash360.dll`, which the package has, and
+The rest of this section is what happens when a Silverlight build installs the Avalonia package itself, without the
+AutoUpdate build (as tried before it existed). It installs the package as it is: it needs `Silverdash360.dll`, which the package has, and
 it keeps `.ni.dll` images only when its runtime matches `NativeImage.txt`, which the package hasn't: an `aot`
 package would lose its images while `ni.txt` still names them (not tried; the package tested had no images). Its
 updater swaps each file through `<name>.new` and `<name>.old`, so every name in the package must stay within 38
