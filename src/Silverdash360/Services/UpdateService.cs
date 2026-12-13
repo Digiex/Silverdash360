@@ -17,23 +17,23 @@ using Silverlight360.Https;
 namespace Silverdash360.Services
 {
     /// <summary>
-    /// Updates from the GitHub releases tools/Release.ps1 publishes. A check
-    /// asks GitHub's API for the latest release; one with a higher version
-    /// than this build's, and not skipped, is offered. An update downloads
-    /// the release's zip through the API (github.com itself doesn't answer
-    /// the console, api.github.com and the file storage do), checks its size
-    /// and SHA-256 against the release's, and puts its files in the
-    /// dashboard's folder: each written beside its file as .new, then the
-    /// running file renamed to .old (the system lets a file in use be
-    /// renamed) and the new one into its place. A release's native images
-    /// (.ni.dll) go in only when the folder has the runtime they were made
-    /// against, as NativeImage.txt in the zip records it; otherwise they're
-    /// left out and the dashboard runs interpreted. An installed image of an
-    /// assembly the update replaces without one goes to .old too: an image
-    /// left beside a new assembly, or over another runtime, stops the
-    /// runtime at the next start. A failure part way puts the old files back.
-    /// The dashboard then starts again from its folder, and the next start
-    /// deletes the .old files.
+    /// The AutoUpdate build's updater: the last Silverlight build, which moves
+    /// a console to the Avalonia build. Every release carries it as
+    /// AutoUpdate.zip, the same file each time; older Silverlight builds
+    /// (0.5.0 and before) take a release's first zip by name, which is that
+    /// one, and install it as they would any update. At its start, this build
+    /// asks GitHub for the latest release, takes its
+    /// Silverdash360-Xbox360-*.zip (never AutoUpdate.zip, nor a version
+    /// compared with its own, which never changes) and installs it at once,
+    /// on the update screen. The zip is downloaded to the drive
+    /// (_release in the dashboard's folder), checked against the release's
+    /// size and SHA-256, and unpacked there a file at a time; each file is
+    /// then renamed into place, the one there to .old (the system lets a file
+    /// in use be renamed), and the dashboard starts again as the Avalonia
+    /// build, which moves the Silverlight files it doesn't list aside. The
+    /// older builds held the whole zip and every file in memory, which the
+    /// Avalonia package, 65 MB unpacked, only just fits. A failure part way
+    /// puts the old files back and the dashboard carries on as it is.
     /// </summary>
     public sealed class UpdateService
     {
@@ -43,6 +43,22 @@ namespace Silverdash360.Services
         private const string OldSuffix = ".old";
         private const int BlockSize = 0x10000;
 
+        // The release's zip for the console: the Avalonia build's package.
+        private const string ZipPrefix = "Silverdash360-Xbox360-";
+
+        // What the package must have: the host and the dashboard's assembly.
+        private static readonly string[] Required = { "default.xex", "Silverdash360.dll" };
+
+        // Where an update is downloaded and unpacked, in the dashboard's folder; xsdk's game: drive (https360's
+        // downloads) is that folder.
+        private const string StageFolder = "_release";
+        private const string ZipName = "release.zip";
+        private const string UnpackedFolder = "files";
+
+        /// <summary>Another URL for the latest release, as GitHub's API answers it (the debug server's update.url, to
+        /// try the update against a server on the PC); null for GitHub's.</summary>
+        public static string LatestOverride { get; set; }
+
         // Files an older release had that a newer one replaced, with what
         // replaced them: deleted once the replacement is there. Silverlight360.Https
         // 0.1.1 is https360.dll, where 0.1.0 was https360.xex.
@@ -50,10 +66,6 @@ namespace Silverdash360.Services
 
         // Files in a release's zip that aren't the dashboard's to install.
         private static readonly string[] NotInstalled = { "LICENSE.md", "INSTALL.txt" };
-
-        // The runtime a release's native images were made against: each of
-        // its files with its size, a line each (tools/Release.ps1).
-        private const string RuntimeRecord = "NativeImage.txt";
 
         private readonly XboxFileSystem files;
 
@@ -75,6 +87,8 @@ namespace Silverdash360.Services
             public long ZipSize;
             /// <summary>The zip's SHA-256 in hex, or null when GitHub gives none.</summary>
             public string ZipSha256;
+            /// <summary>Installed as the update screen opens, without asking (the check at the start).</summary>
+            public bool Automatic;
         }
 
         /// <summary>This build's version.</summary>
@@ -94,7 +108,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void Check(Version than, bool offerSkipped, Action<Release, string> done)
         {
-            Get(new Uri(LatestUrl), null, delegate(byte[] body, Exception error)
+            Get(new Uri(LatestOverride ?? LatestUrl), null, delegate(byte[] body, Exception error)
             {
                 Release release = null;
                 string why = null;
@@ -121,13 +135,9 @@ namespace Silverdash360.Services
                         why = Strings.Get("Update.Check.Unreadable");
                     }
                 }
-                if (release != null && release.Version <= than)
-                {
-                    Log.Write("Update check: {0} is the latest", release.Tag);
-                    why = Strings.Format("Update.Check.UpToDate", BuildInfo.Version);
-                    release = null;
-                }
-                else if (release != null && !offerSkipped && release.Tag == Settings.Get(SkipSetting, ""))
+                // No version is compared: this build's never changes, and any release with the console's zip is
+                // the Avalonia build, where it's going.
+                if (release != null && !offerSkipped && release.Tag == Settings.Get(SkipSetting, ""))
                 {
                     Log.Write("Update check: {0} is out, and skipped", release.Tag);
                     why = Strings.Format("Update.Check.Skipped", release.Version);
@@ -175,7 +185,8 @@ namespace Silverdash360.Services
                 {
                     IDictionary<string, object> asset = item as IDictionary<string, object>;
                     string name = asset != null ? JsonReader.String(asset, "name") : null;
-                    if (name != null && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                    if (name != null && name.StartsWith(ZipPrefix, StringComparison.OrdinalIgnoreCase) &&
+                        name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                     {
                         release.ZipUrl = JsonReader.String(asset, "url");
                         release.ZipSize = (long)JsonReader.Number(asset, "size", -1);
@@ -190,7 +201,7 @@ namespace Silverdash360.Services
             }
             if (release.ZipUrl == null)
             {
-                Log.Write("Update check: {0} has no zip", tag);
+                Log.Write("Update check: {0} has no {1}*.zip", tag, ZipPrefix);
                 return null;
             }
             return release;
@@ -204,42 +215,76 @@ namespace Silverdash360.Services
         /// </summary>
         public void Install(Release release, Action<string> progress, Action<string> failed)
         {
-            progress(Strings.Format("Update.Downloading", release.Name));
-            Download(release, delegate(byte[] zip, string problem)
-            {
-                if (problem != null)
-                {
-                    Log.Write("Update {0} not installed: {1}", release.Tag, problem);
-                    failed(problem);
-                    return;
-                }
-                InstallZip(release, zip, progress, failed);
-            });
+            Run(release, progress, failed, stage => Download(release, stage));
         }
 
-        /// <summary>Installs a release's zip that's been read, on the UI thread; see Install.</summary>
-        public void InstallZip(Release release, byte[] zip, Action<string> progress, Action<string> failed)
+        /// <summary>Installs a release's zip from the console's drives, as Install does once it's downloaded (the
+        /// debug server's update.install).</summary>
+        public void InstallZip(Release release, string zipPath, Action<string> progress, Action<string> failed)
         {
-            // The zip's files, read on the UI thread, as the application's
-            // resource reader is.
-            Dictionary<string, byte[]> contents;
-            try
+            Run(release, progress, failed, stage => zipPath);
+        }
+
+        /// <summary>Downloads the release and checks it, without installing it; done gets its size, or what went
+        /// wrong, on the UI thread.</summary>
+        public void Verify(Release release, Action<long, string> done)
+        {
+            Background.Run(() =>
             {
-                contents = Unzip(zip);
-            }
-            catch (Exception e)
-            {
-                Log.Write("Update {0}: the zip is unreadable: {1}", release.Tag, e);
-                failed(Strings.Format("Update.DownloadUnreadable", e.Message));
-                return;
-            }
-            progress(Strings.Format("Update.Installing", release.Name));
-            Background.Run(() => Put(contents), delegate(int count, Exception putError)
-            {
-                if (putError != null)
+                string stage = Stage(Folder());
+                try
                 {
-                    Log.Write("Update {0} not installed: {1}", release.Tag, putError);
-                    failed(Strings.Format("Update.InstallFailed", putError.Message));
+                    return files.Stat(Download(release, stage)).Size;
+                }
+                finally
+                {
+                    DeleteTree(stage);
+                }
+            }, (size, error) => done(error == null ? size : -1, error != null ? error.Message : null));
+        }
+
+        // The download, the unpacking and the swap, on a worker thread (each file is inflated on the UI thread, as
+        // the application's resource reader is), through the staging folder; zipOf puts the zip there.
+        private void Run(Release release, Action<string> progress, Action<string> failed, Func<string, string> zipOf)
+        {
+            progress(Strings.Format("Update.Downloading", release.Name));
+            Background.Run(() =>
+            {
+                string folder = Folder();
+                string stage = Stage(folder);
+                try
+                {
+                    string zip = zipOf(stage);
+                    Background.OnUi(() => progress(Strings.Format("Update.Installing", release.Name)));
+                    string unpacked = stage + "/" + UnpackedFolder;
+                    files.CreateDirectory(unpacked);
+                    Unzip(zip, unpacked);
+                    foreach (string required in Required)
+                    {
+                        if (files.Stat(unpacked + "/" + required) == null)
+                        {
+                            throw new InvalidOperationException(Strings.Get("Update.Zip.NoDll"));
+                        }
+                    }
+                    return Swap(folder, unpacked);
+                }
+                finally
+                {
+                    try
+                    {
+                        DeleteTree(stage);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("Update: {0} not deleted: {1}", stage, e.Message);
+                    }
+                }
+            }, delegate(int count, Exception error)
+            {
+                if (error != null)
+                {
+                    Log.Write("Update {0} not installed: {1}", release.Tag, error);
+                    failed(Strings.Format("Update.InstallFailed", error.Message));
                     return;
                 }
                 Log.Write("Installed {0}: {1} files; starting it", release.Tag, count);
@@ -248,183 +293,446 @@ namespace Silverdash360.Services
             });
         }
 
-        /// <summary>
-        /// The release's zip, checked against its size and SHA-256, or why
-        /// there's none; on the UI thread.
-        /// </summary>
-        public void Download(Release release, Action<byte[], string> done)
+        // Downloads the release's zip into the staging folder through https360, straight to the drive, and checks
+        // its size and SHA-256; its path. GitHub's API answers the asset's URL, asked for application/octet-stream,
+        // with a redirect to its file storage, which Download (which sends no headers of its own) then fetches.
+        private string Download(Release release, string stage)
         {
-            Get(new Uri(release.ZipUrl), "application/octet-stream", delegate(byte[] zip, Exception error)
+            string url = Http.Offline(new Uri(release.ZipUrl)).ToString();
+            using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 600, FollowRedirects = false })
             {
-                if (error != null)
+                HttpsResponse asked = client.Send("GET", url,
+                    new[] { "Accept: application/octet-stream", "User-Agent: Silverdash360/" + BuildInfo.Version }, null);
+                string location = asked.Status >= 300 && asked.Status < 400 ? Header(asked, "Location") : null;
+                if (location == null)
                 {
-                    done(null, Strings.Format("Update.DownloadFailed", error.Message));
-                    return;
+                    throw new IOException(Strings.Format("Update.GitHubStatus", asked.Status));
                 }
-                Background.Run(() => Verify(release, zip), delegate(string problem, Exception verifyError)
+                url = Http.Offline(new Uri(new Uri(url), location)).ToString();
+            }
+            string path = stage + "/" + ZipName;
+            using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 600 })
+            {
+                HttpsResponse response = client.Download(url, @"game:\" + StageFolder + @"\" + ZipName, false);
+                if (response.Status != 200)
                 {
-                    problem = problem ?? (verifyError != null ? verifyError.Message : null);
-                    done(problem == null ? zip : null, problem);
-                });
-            });
+                    throw new IOException(Strings.Format("Update.DownloadFailed", response.Status));
+                }
+            }
+            FileEntry zip = files.Stat(path);
+            if (zip == null)
+            {
+                // game: isn't the dashboard's folder after all.
+                throw new IOException(Strings.Format("Update.DownloadFailed", path));
+            }
+            if (release.ZipSize >= 0 && zip.Size != release.ZipSize)
+            {
+                throw new IOException(Strings.Format("Update.WrongSize", zip.Size, release.ZipSize));
+            }
+            if (release.ZipSha256 != null && Sha256(path) != release.ZipSha256)
+            {
+                throw new IOException(Strings.Get("Update.WrongHash"));
+            }
+            return path;
         }
 
-        // Null when the download is the release's zip.
-        private static string Verify(Release release, byte[] zip)
+        private static string Header(HttpsResponse response, string name)
         {
-            if (release.ZipSize >= 0 && zip.Length != release.ZipSize)
+            foreach (string line in (response.Headers ?? "").Split('\n'))
             {
-                return Strings.Format("Update.WrongSize", zip.Length, release.ZipSize);
-            }
-            if (release.ZipSha256 != null)
-            {
-                byte[] digest = new SHA256Managed().ComputeHash(zip);
-                StringBuilder hex = new StringBuilder(64);
-                foreach (byte b in digest)
+                int colon = line.IndexOf(':');
+                if (colon > 0 && string.Equals(line.Substring(0, colon).Trim(), name, StringComparison.OrdinalIgnoreCase))
                 {
-                    hex.Append(b.ToString("x2"));
-                }
-                if (hex.ToString() != release.ZipSha256)
-                {
-                    return Strings.Get("Update.WrongHash");
+                    return line.Substring(colon + 1).Trim();
                 }
             }
             return null;
         }
 
-        // The files in a zip by their paths in it, without the ones not
-        // installed. Stored files are copied out; compressed ones go through
-        // the application's resource reader, which reads zips.
-        private static Dictionary<string, byte[]> Unzip(byte[] zip)
+        private string Sha256(string path)
         {
-            int end = -1;
-            for (int i = zip.Length - 22; i >= 0 && i >= zip.Length - 22 - 0xFFFF; i--)
+            SHA256Managed sha = new SHA256Managed();
+            long size = files.Stat(path).Size;
+            using (KernelFile file = files.OpenRead(path))
+            using (NativeBuffer buffer = new NativeBuffer(BlockSize))
             {
-                if (U32(zip, i) == 0x06054b50)
+                for (long at = 0; at < size; )
                 {
-                    end = i;
+                    int read = file.Read(buffer, (int)Math.Min(BlockSize, size - at), at);
+                    if (read <= 0)
+                    {
+                        throw new IOException(Strings.Get("Update.WrongHash"));
+                    }
+                    sha.TransformBlock(buffer.Bytes, 0, read, buffer.Bytes, 0);
+                    at += read;
+                }
+            }
+            sha.TransformFinalBlock(new byte[0], 0, 0);
+            StringBuilder hex = new StringBuilder(64);
+            foreach (byte b in sha.Hash)
+            {
+                hex.Append(b.ToString("x2"));
+            }
+            return hex.ToString();
+        }
+
+        // A zip's entry, from its central directory.
+        private sealed class Entry
+        {
+            public string Name;
+            public byte[] NameBytes;
+            public int Flags, Method, Time, Date;
+            public uint Crc;
+            public int Compressed, Size;
+            public long Local;
+        }
+
+        // Unpacks the zip into a folder, a file at a time, each checked against its CRC. A stored file is copied; a
+        // compressed one goes through the application's resource reader, which reads zips, as a zip of that one
+        // file, so no more than one file is in memory at a time.
+        private void Unzip(string zipPath, string folder)
+        {
+            using (KernelFile zip = files.OpenRead(zipPath))
+            using (NativeBuffer buffer = new NativeBuffer(BlockSize))
+            {
+                long length = files.Stat(zipPath).Size;
+                foreach (Entry entry in ReadDirectory(zip, length, buffer))
+                {
+                    string path = folder + "/" + entry.Name;
+                    CreateFolders(path.Substring(0, path.LastIndexOf('/')));
+                    byte[] header = ReadAt(zip, buffer, entry.Local, 30);
+                    if (U32(header, 0) != 0x04034b50)
+                    {
+                        throw new InvalidOperationException(Strings.Get("Update.Zip.Damaged"));
+                    }
+                    long data = entry.Local + 30 + U16(header, 26) + U16(header, 28);
+                    uint crc;
+                    if (entry.Method == 0)
+                    {
+                        crc = Copy(zip, buffer, data, entry.Size, path);
+                    }
+                    else
+                    {
+                        byte[] single = SingleFileZip(entry, ReadAt(zip, buffer, data, entry.Compressed));
+                        byte[] bytes = OnUi(() => Inflate(single, entry.Name));
+                        single = null;
+                        crc = WriteFile(path, bytes, buffer);
+                    }
+                    if (crc != entry.Crc)
+                    {
+                        throw new InvalidOperationException(Strings.Format("Update.Zip.Unreadable", entry.Name));
+                    }
+                }
+            }
+        }
+
+        // The central directory's files, without folders and the ones not installed.
+        private List<Entry> ReadDirectory(KernelFile zip, long length, NativeBuffer buffer)
+        {
+            int tail = (int)Math.Min(length, 22 + 0xFFFF);
+            byte[] end = ReadAt(zip, buffer, length - tail, tail);
+            int at = -1;
+            for (int i = tail - 22; i >= 0; i--)
+            {
+                if (U32(end, i) == 0x06054b50)
+                {
+                    at = i;
                     break;
                 }
             }
-            if (end < 0)
+            if (at < 0)
             {
                 throw new InvalidOperationException(Strings.Get("Update.Zip.NotZip"));
             }
-            int count = U16(zip, end + 10);
-            int at = (int)U32(zip, end + 16);
-            Dictionary<string, byte[]> contents = new Dictionary<string, byte[]>();
+            int count = U16(end, at + 10);
+            byte[] directory = ReadAt(zip, buffer, U32(end, at + 16), (int)U32(end, at + 12));
+            List<Entry> entries = new List<Entry>();
+            int p = 0;
             for (int n = 0; n < count; n++)
             {
-                if (U32(zip, at) != 0x02014b50)
+                if (U32(directory, p) != 0x02014b50)
                 {
                     throw new InvalidOperationException(Strings.Get("Update.Zip.Damaged"));
                 }
-                int method = U16(zip, at + 10);
-                int compressed = (int)U32(zip, at + 20);
-                int nameLength = U16(zip, at + 28);
-                int skip = nameLength + U16(zip, at + 30) + U16(zip, at + 32);
-                int local = (int)U32(zip, at + 42);
-                string name = Encoding.UTF8.GetString(zip, at + 46, nameLength).Replace('\\', '/');
-                at += 46 + skip;
-                if (name.EndsWith("/") || Array.IndexOf(NotInstalled, name) >= 0)
+                int nameLength = U16(directory, p + 28);
+                Entry entry = new Entry
+                {
+                    Flags = U16(directory, p + 8),
+                    Method = U16(directory, p + 10),
+                    Time = U16(directory, p + 12),
+                    Date = U16(directory, p + 14),
+                    Crc = U32(directory, p + 16),
+                    Compressed = (int)U32(directory, p + 20),
+                    Size = (int)U32(directory, p + 24),
+                    Local = U32(directory, p + 42),
+                    NameBytes = new byte[nameLength],
+                };
+                Buffer.BlockCopy(directory, p + 46, entry.NameBytes, 0, nameLength);
+                entry.Name = Encoding.UTF8.GetString(entry.NameBytes, 0, nameLength).Replace('\\', '/');
+                p += 46 + nameLength + U16(directory, p + 30) + U16(directory, p + 32);
+                if (entry.Name.EndsWith("/") || Array.IndexOf(NotInstalled, entry.Name) >= 0)
                 {
                     continue;
                 }
-                if (name.StartsWith("/") || name.Contains("..") || name.Contains(":"))
+                if (entry.Name.StartsWith("/") || entry.Name.Contains("..") || entry.Name.Contains(":") ||
+                    entry.Name.StartsWith(StageFolder + "/", StringComparison.OrdinalIgnoreCase))
                 {
-                    throw new InvalidOperationException(Strings.Format("Update.Zip.Outside", name));
+                    throw new InvalidOperationException(Strings.Format("Update.Zip.Outside", entry.Name));
                 }
-                if (method == 0)
+                if ((entry.Flags & 1) != 0 || (entry.Method != 0 && entry.Method != 8))
                 {
-                    int data = local + 30 + U16(zip, local + 26) + U16(zip, local + 28);
-                    byte[] bytes = new byte[compressed];
-                    Buffer.BlockCopy(zip, data, bytes, 0, compressed);
-                    contents[name] = bytes;
+                    throw new InvalidOperationException(Strings.Format("Update.Zip.Unreadable", entry.Name));
                 }
-                else
-                {
-                    StreamResourceInfo file = Application.GetResourceStream(
-                        new StreamResourceInfo(new MemoryStream(zip), null), new Uri(name, UriKind.Relative));
-                    if (file == null)
-                    {
-                        throw new InvalidOperationException(Strings.Format("Update.Zip.Unreadable", name));
-                    }
-                    using (Stream stream = file.Stream)
-                    using (MemoryStream bytes = new MemoryStream())
-                    {
-                        byte[] block = new byte[BlockSize];
-                        int read;
-                        while ((read = stream.Read(block, 0, block.Length)) > 0)
-                        {
-                            bytes.Write(block, 0, read);
-                        }
-                        contents[name] = bytes.ToArray();
-                    }
-                }
+                entries.Add(entry);
             }
-            if (!contents.ContainsKey("Silverdash360.dll"))
+            return entries;
+        }
+
+        // A zip of the one file, its compressed data as it is.
+        private static byte[] SingleFileZip(Entry entry, byte[] data)
+        {
+            int name = entry.NameBytes.Length;
+            byte[] zip = new byte[30 + name + data.Length + 46 + name + 22];
+            int at = 0;
+            Put32(zip, at, 0x04034b50);
+            Put16(zip, at + 4, 20);
+            Put16(zip, at + 6, entry.Flags & ~8);
+            Put16(zip, at + 8, entry.Method);
+            Put16(zip, at + 10, entry.Time);
+            Put16(zip, at + 12, entry.Date);
+            Put32(zip, at + 14, entry.Crc);
+            Put32(zip, at + 18, (uint)data.Length);
+            Put32(zip, at + 22, (uint)entry.Size);
+            Put16(zip, at + 26, name);
+            Buffer.BlockCopy(entry.NameBytes, 0, zip, at + 30, name);
+            Buffer.BlockCopy(data, 0, zip, at + 30 + name, data.Length);
+            int central = 30 + name + data.Length;
+            at = central;
+            Put32(zip, at, 0x02014b50);
+            Put16(zip, at + 4, 20);
+            Put16(zip, at + 6, 20);
+            Put16(zip, at + 8, entry.Flags & ~8);
+            Put16(zip, at + 10, entry.Method);
+            Put16(zip, at + 12, entry.Time);
+            Put16(zip, at + 14, entry.Date);
+            Put32(zip, at + 16, entry.Crc);
+            Put32(zip, at + 20, (uint)data.Length);
+            Put32(zip, at + 24, (uint)entry.Size);
+            Put16(zip, at + 28, name);
+            Buffer.BlockCopy(entry.NameBytes, 0, zip, at + 46, name);
+            at = central + 46 + name;
+            Put32(zip, at, 0x06054b50);
+            Put16(zip, at + 8, 1);
+            Put16(zip, at + 10, 1);
+            Put32(zip, at + 12, (uint)(46 + name));
+            Put32(zip, at + 16, (uint)central);
+            return zip;
+        }
+
+        // The file inflated by the application's resource reader; on the UI thread.
+        private static byte[] Inflate(byte[] zip, string name)
+        {
+            StreamResourceInfo file = Application.GetResourceStream(
+                new StreamResourceInfo(new MemoryStream(zip), null), new Uri(name, UriKind.Relative));
+            if (file == null)
             {
-                throw new InvalidOperationException(Strings.Get("Update.Zip.NoDll"));
+                throw new InvalidOperationException(Strings.Format("Update.Zip.Unreadable", name));
             }
-            return contents;
+            using (Stream stream = file.Stream)
+            {
+                byte[] bytes = new byte[stream.Length];
+                int at = 0;
+                int read;
+                while (at < bytes.Length && (read = stream.Read(bytes, at, bytes.Length - at)) > 0)
+                {
+                    at += read;
+                }
+                if (at != bytes.Length)
+                {
+                    throw new InvalidOperationException(Strings.Format("Update.Zip.Unreadable", name));
+                }
+                return bytes;
+            }
+        }
+
+        // Runs work on the UI thread and waits for it.
+        private static T OnUi<T>(Func<T> work)
+        {
+            T result = default(T);
+            Exception error = null;
+            ManualResetEvent done = new ManualResetEvent(false);
+            Background.OnUi(() =>
+            {
+                try
+                {
+                    result = work();
+                }
+                catch (Exception e)
+                {
+                    error = e;
+                }
+                done.Set();
+            });
+            // Polled: WaitOne with a timeout isn't dependable on this runtime.
+            while (!done.WaitOne(0))
+            {
+                Thread.Sleep(20);
+            }
+            if (error != null)
+            {
+                throw error;
+            }
+            return result;
+        }
+
+        private static byte[] ReadAt(KernelFile file, NativeBuffer buffer, long offset, int count)
+        {
+            byte[] bytes = new byte[count];
+            for (int at = 0; at < count; )
+            {
+                int read = file.Read(buffer, Math.Min(BlockSize, count - at), offset + at);
+                if (read <= 0)
+                {
+                    throw new InvalidOperationException(Strings.Get("Update.Zip.Damaged"));
+                }
+                Buffer.BlockCopy(buffer.Bytes, 0, bytes, at, read);
+                at += read;
+            }
+            return bytes;
+        }
+
+        // Copies a stored file out of the zip; its CRC.
+        private uint Copy(KernelFile zip, NativeBuffer buffer, long offset, int count, string path)
+        {
+            uint crc = 0xFFFFFFFF;
+            DeleteIfThere(path);
+            using (KernelFile file = files.OpenWrite(path))
+            {
+                for (int at = 0; at < count; )
+                {
+                    int read = zip.Read(buffer, Math.Min(BlockSize, count - at), offset + at);
+                    if (read <= 0)
+                    {
+                        throw new InvalidOperationException(Strings.Get("Update.Zip.Damaged"));
+                    }
+                    crc = Crc32(crc, buffer.Bytes, 0, read);
+                    file.Write(buffer, read, at);
+                    at += read;
+                }
+            }
+            return ~crc;
+        }
+
+        // Writes a file; its CRC.
+        private uint WriteFile(string path, byte[] bytes, NativeBuffer buffer)
+        {
+            DeleteIfThere(path);
+            using (KernelFile file = files.OpenWrite(path))
+            {
+                for (int at = 0; at < bytes.Length; at += BlockSize)
+                {
+                    int count = Math.Min(BlockSize, bytes.Length - at);
+                    Buffer.BlockCopy(bytes, at, buffer.Bytes, 0, count);
+                    file.Write(buffer, count, at);
+                }
+            }
+            return ~Crc32(0xFFFFFFFF, bytes, 0, bytes.Length);
+        }
+
+        private static uint[] crcTable;
+
+        private static uint Crc32(uint crc, byte[] bytes, int offset, int count)
+        {
+            uint[] table = crcTable;
+            if (table == null)
+            {
+                table = new uint[256];
+                for (uint n = 0; n < 256; n++)
+                {
+                    uint c = n;
+                    for (int k = 0; k < 8; k++)
+                    {
+                        c = (c & 1) != 0 ? 0xEDB88320 ^ (c >> 1) : c >> 1;
+                    }
+                    table[n] = c;
+                }
+                crcTable = table;
+            }
+            for (int i = offset; i < offset + count; i++)
+            {
+                crc = table[(crc ^ bytes[i]) & 0xFF] ^ (crc >> 8);
+            }
+            return crc;
         }
 
         private static int U16(byte[] bytes, int at)
         {
-            return bytes[at] | (bytes[at + 1] << 8);
+            return bytes[at] | bytes[at + 1] << 8;
         }
 
         private static uint U32(byte[] bytes, int at)
         {
-            return (uint)(bytes[at] | (bytes[at + 1] << 8) | (bytes[at + 2] << 16) | (bytes[at + 3] << 24));
+            return (uint)(bytes[at] | bytes[at + 1] << 8 | bytes[at + 2] << 16 | bytes[at + 3] << 24);
         }
 
-        // Writes every file as .new first, then swaps each in; a failure puts
-        // back what was swapped. The number of files.
-        private int Put(Dictionary<string, byte[]> contents)
+        private static void Put16(byte[] bytes, int at, int value)
         {
-            string folder = Folder();
-            byte[] record;
-            if (contents.TryGetValue(RuntimeRecord, out record))
+            bytes[at] = (byte)value;
+            bytes[at + 1] = (byte)(value >> 8);
+        }
+
+        private static void Put32(byte[] bytes, int at, uint value)
+        {
+            Put16(bytes, at, (int)(value & 0xFFFF));
+            Put16(bytes, at + 2, (int)(value >> 16));
+        }
+
+        // A new, empty staging folder.
+        private string Stage(string folder)
+        {
+            string stage = folder + "/" + StageFolder;
+            DeleteTree(stage);
+            files.CreateDirectory(stage);
+            return stage;
+        }
+
+        private void DeleteTree(string path)
+        {
+            FileEntry entry = files.Stat(path);
+            if (entry == null)
             {
-                contents.Remove(RuntimeRecord);
+                return;
             }
-            if (!RuntimeMatches(folder, record))
+            if (entry.IsDirectory)
             {
-                foreach (string image in contents.Keys.Where(IsImage).ToList())
+                foreach (FileEntry child in files.List(path))
                 {
-                    contents.Remove(image);
+                    DeleteTree(path + "/" + child.Name);
                 }
             }
+            files.Delete(path, entry.IsDirectory);
+        }
+
+        // Puts every unpacked file in place: the one there renamed .old (the next start deletes it), the new one
+        // renamed in. A failure part way puts back what was swapped. The number of files.
+        private int Swap(string folder, string unpacked)
+        {
             List<string> paths = new List<string>();
-            using (NativeBuffer buffer = new NativeBuffer(BlockSize))
-            {
-                foreach (KeyValuePair<string, byte[]> file in contents)
-                {
-                    string path = folder + "/" + file.Key;
-                    CreateFolders(path.Substring(0, path.LastIndexOf('/')));
-                    Write(path + NewSuffix, file.Value, buffer);
-                    paths.Add(path);
-                }
-            }
+            Collect(unpacked, "", paths);
             List<string> swapped = new List<string>();
             try
             {
-                foreach (string path in paths)
+                foreach (string relative in paths)
                 {
+                    string path = folder + "/" + relative;
+                    CreateFolders(path.Substring(0, path.LastIndexOf('/')));
                     DeleteIfThere(path + OldSuffix);
                     if (files.Stat(path) != null)
                     {
                         files.Rename(path, path + OldSuffix);
                     }
                     swapped.Add(path);
-                    files.Rename(path + NewSuffix, path);
-                }
-                foreach (string path in StaleImages(folder, contents))
-                {
-                    DeleteIfThere(path + OldSuffix);
-                    files.Rename(path, path + OldSuffix);
-                    swapped.Add(path);
+                    files.Rename(unpacked + "/" + relative, path);
                 }
             }
             catch (Exception)
@@ -444,73 +752,25 @@ namespace Silverdash360.Services
                         Log.Write("Update: couldn't put back {0}: {1}", path, e.Message);
                     }
                 }
-                foreach (string path in paths)
-                {
-                    DeleteIfThere(path + NewSuffix);
-                }
                 throw;
             }
             return paths.Count;
         }
 
-        private static bool IsImage(string name)
+        // The files under a folder, as paths from it.
+        private void Collect(string folder, string prefix, List<string> paths)
         {
-            return name.EndsWith(".ni.dll", StringComparison.OrdinalIgnoreCase);
-        }
-
-        // Whether the folder has the runtime the release's native images were
-        // made against, by its record. An image over another runtime stops it
-        // as it starts; without one the dashboard runs interpreted.
-        private bool RuntimeMatches(string folder, byte[] record)
-        {
-            if (record == null)
+            foreach (FileEntry entry in files.List(folder))
             {
-                return false;
-            }
-            foreach (string line in Encoding.UTF8.GetString(record, 0, record.Length).Split('\n'))
-            {
-                string entry = line.Trim();
-                if (entry.Length == 0 || entry.StartsWith("#"))
+                if (entry.IsDirectory)
                 {
-                    continue;
+                    Collect(folder + "/" + entry.Name, prefix + entry.Name + "/", paths);
                 }
-                int space = entry.LastIndexOf(' ');
-                long size;
-                if (space <= 0 || !long.TryParse(entry.Substring(space + 1), out size))
+                else
                 {
-                    Log.Write("Update: {0} has a line it doesn't know: {1}", RuntimeRecord, entry);
-                    return false;
-                }
-                string name = entry.Substring(0, space);
-                FileEntry file = files.Stat(folder + "/" + name);
-                if (file == null || file.Size != size)
-                {
-                    Log.Write("Update: {0} isn't the runtime's the native images were made against ({1}, not {2} bytes); " +
-                              "running interpreted", name, file == null ? "missing" : file.Size + " bytes", size);
-                    return false;
+                    paths.Add(prefix + entry.Name);
                 }
             }
-            return true;
-        }
-
-        // The native images in the folder of assemblies the update replaces
-        // without one.
-        private List<string> StaleImages(string folder, Dictionary<string, byte[]> contents)
-        {
-            List<string> stale = new List<string>();
-            foreach (string name in contents.Keys)
-            {
-                if (!name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || IsImage(name))
-                {
-                    continue;
-                }
-                string image = name.Substring(0, name.Length - 4) + ".ni.dll";
-                if (!contents.ContainsKey(image) && files.Stat(folder + "/" + image) != null)
-                {
-                    stale.Add(folder + "/" + image);
-                }
-            }
-            return stale;
         }
 
         /// <summary>
@@ -523,6 +783,7 @@ namespace Silverdash360.Services
             Background.Run(() =>
             {
                 string folder = Folder();
+                DeleteTree(folder + "/" + StageFolder);
                 CleanUp(folder, 0);
                 DeleteRetired(folder);
                 return 0;
@@ -577,20 +838,6 @@ namespace Silverdash360.Services
                 throw new IOException(Strings.Get("Update.FolderReadOnly"));
             }
             return folder;
-        }
-
-        private void Write(string path, byte[] bytes, NativeBuffer buffer)
-        {
-            DeleteIfThere(path);
-            using (KernelFile file = files.OpenWrite(path))
-            {
-                for (int at = 0; at < bytes.Length; at += BlockSize)
-                {
-                    int count = Math.Min(BlockSize, bytes.Length - at);
-                    Buffer.BlockCopy(bytes, at, buffer.Bytes, 0, count);
-                    file.Write(buffer, count, at);
-                }
-            }
         }
 
         private void DeleteIfThere(string path)

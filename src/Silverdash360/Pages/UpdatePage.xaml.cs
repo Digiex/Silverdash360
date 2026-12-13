@@ -87,6 +87,10 @@ namespace Silverdash360.Pages
                 },
             };
             FocusHelper.Focus(Actions);
+            if (release.Automatic)
+            {
+                Update();
+            }
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)

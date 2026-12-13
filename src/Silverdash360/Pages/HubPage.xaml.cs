@@ -488,10 +488,13 @@ namespace Silverdash360.Pages
             updateChecked = true;
             UiIdle.Run(() =>
             {
-                Context.Updates.Check(UpdateService.Current, false, delegate(UpdateService.Release release, string why)
+                // This build only moves the console on to the Avalonia build: what it finds it installs at once, a
+                // version once skipped too.
+                Context.Updates.Check(UpdateService.Current, true, delegate(UpdateService.Release release, string why)
                 {
                     if (release != null)
                     {
+                        release.Automatic = true;
                         Context.Updates.Offered = release;
                         OfferUpdate();
                     }
