@@ -57,6 +57,12 @@ namespace Silverdash360.Pages
             keyboard.TextChanged += delegate { Search(); };
             keyboard.SystemKeyboardTitle = Strings.Get("Search.KeyboardTitle");
             keyboard.SystemKeyboardDescription = Strings.Get("Search.Hint");
+            // The language's letters (Finnish adds ÅÄÖ, Russian is Cyrillic) and key names, as 0.5.0's keyboard had them;
+            // search finds accented names from the plain letters too.
+            keyboard.SpaceText = Strings.Get("Controls.Keyboard.Space");
+            keyboard.DeleteText = Strings.Get("Controls.Keyboard.Delete");
+            keyboard.ClearText = Strings.Get("Controls.Keyboard.Clear");
+            keyboard.Letters = Strings.Get("Controls.Keyboard.Letters");
         }
 
         protected override void OnNavigatedTo(NavigationArgs e)

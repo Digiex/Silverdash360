@@ -428,6 +428,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-keyboard"></a>
 **2.8 The search keyboard lost each language's letters (ÅÄÖ, ÄÖÜß, Cyrillic, Greek) and shows English key names**
 
+- **Status:** Fixed (2026-12-13): SearchPage sets the keyboard's `Letters`, `SpaceText`, `DeleteText` and `ClearText` from `Controls.Keyboard.*`. The legend was already the translated `Search.Legend`. In the ADK, long key names are now shrunk to fit. Checked in xenia in Russian: the Latin and Cyrillic letters (72 keys), "пробел", "удал." and "очистить", and the Russian legend.
 - **Severity:** Medium
 - **Who it affects:** Every non-English user of Search. Russian, Ukrainian and Greek users cannot type titles in their own script.
 - **What happens:**
