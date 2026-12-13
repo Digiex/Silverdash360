@@ -91,7 +91,7 @@ project sets `PluginId` and `AssemblyName`, then imports the targets:
 ```
 
 The targets give the project these references, and copy none of them:
-- `Silverdash360` (Silverdash360.dll, which the project in `src/Silverdash360.Avalonia` builds);
+- `Silverdash360` (Silverdash360.dll, which the project in `src/Silverdash360` builds);
 - the ADK's `Adk360.Controls` and `Adk360.Platform`;
 - Avalonia 12.2.1, for its XAML compiler.
 
@@ -102,11 +102,11 @@ Weather sample reads its JSON with Silverdash's `JsonReader` (`Silverdash360.Cor
 goes in its folder as `<assembly name>.dll`, where Silverdash finds it when the plugin asks for it. It runs through
 the JIT.
 
-`Silverdash360Bin` is where Silverdash's build is: `src\Silverdash360.Avalonia\bin\<configuration>\net10.0\` by
+`Silverdash360Bin` is where Silverdash's build is: `src\Silverdash360\bin\<configuration>\net10.0\` by
 default. Build Silverdash first, then the plugin:
 
 ```
-dotnet build -c Release src\Silverdash360.Avalonia
+dotnet build -c Release src\Silverdash360
 dotnet build -c Release plugins\weather\Weather.csproj
 ```
 

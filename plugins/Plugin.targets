@@ -13,7 +13,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <Silverdash360Bin Condition="'$(Silverdash360Bin)' == ''">$(MSBuildThisFileDirectory)..\src\Silverdash360.Avalonia\bin\$(Configuration)\net10.0\</Silverdash360Bin>
+    <Silverdash360Bin Condition="'$(Silverdash360Bin)' == ''">$(MSBuildThisFileDirectory)..\src\Silverdash360\bin\$(Configuration)\net10.0\</Silverdash360Bin>
     <Silverdash360Bin Condition="!HasTrailingSlash('$(Silverdash360Bin)')">$(Silverdash360Bin)\</Silverdash360Bin>
     <PluginLayout>$(MSBuildProjectDirectory)\bin\$(Configuration)\Plugins\$(PluginId)\</PluginLayout>
   </PropertyGroup>
@@ -25,7 +25,7 @@
     <Reference Include="Adk360.Platform" HintPath="$(Silverdash360Bin)Adk360.Platform.dll" Private="false" />
   </ItemGroup>
   <Target Name="CheckSilverdash" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Silverdash360Bin)Silverdash360.dll')">
-    <Error Text="Silverdash360.dll isn't in $(Silverdash360Bin): build Silverdash360 first (dotnet build -c $(Configuration) src\Silverdash360.Avalonia), or set Silverdash360Bin." />
+    <Error Text="Silverdash360.dll isn't in $(Silverdash360Bin): build Silverdash360 first (dotnet build -c $(Configuration) src\Silverdash360), or set Silverdash360Bin." />
   </Target>
   <Target Name="LayOutPlugin" AfterTargets="Build">
     <ItemGroup>

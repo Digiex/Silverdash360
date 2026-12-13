@@ -68,10 +68,10 @@ Set up the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) (its getting start
 repository or named by the `ADK360` environment variable, then, from the ADK's folder:
 
 ```powershell
-.\tools\Build-XboxApp.ps1 -Project <this repository>\src\Silverdash360.Avalonia\Silverdash360.Avalonia.csproj -Aot
+.\tools\Build-XboxApp.ps1 -Project <this repository>\src\Silverdash360\Silverdash360.csproj -Aot
 ```
 
-The package is `src\Silverdash360.Avalonia\bin\Release\xbox`: copy the folder to the console and start its
+The package is `src\Silverdash360\bin\Release\xbox`: copy the folder to the console and start its
 `default.xex`. [AVALONIA.md](AVALONIA.md) has how it's put together, and [tests/README.md](tests/README.md) the debug
 server and tests. The Silverlight build's pages are on `master`, to port from.
 
@@ -79,7 +79,7 @@ server and tests. The Silverlight build's pages are on `master`, to port from.
 
 Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0, with an additional condition: projects made with it must reference this repository. See [LICENSE.md](LICENSE.md).
 
-It's built with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK), which has its own license; its THIRD-PARTY-NOTICES.md lists what the package holds besides (.NET, Avalonia, Skia and others). Two files of the [Silverlight360](https://github.com/Digiex/Silverlight360) SDK are in `src/Silverdash360.Avalonia/Common`, under its license. The fonts are Noto Sans and Noto Sans CJK, under the SIL Open Font License 1.1 (`src/Silverdash360/Assets/Fonts`), and `src/Silverdash360.Avalonia/ssl/cert.pem` is Mozilla's root certificates, under MPL 2.0.
+It's built with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK), which has its own license; its THIRD-PARTY-NOTICES.md lists what the package holds besides (.NET, Avalonia, Skia and others). Two files of the [Silverlight360](https://github.com/Digiex/Silverlight360) SDK are in `src/Silverdash360/Common`, under its license. The fonts are Noto Sans and Noto Sans CJK, under the SIL Open Font License 1.1 (`src/Silverdash360/Assets/Fonts`), and `src/Silverdash360/ssl/cert.pem` is Mozilla's root certificates, under MPL 2.0.
 
 ## Trademarks
 

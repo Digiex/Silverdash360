@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tests'))
 from debugclient import DEFAULT_PORT, CommandError, DebugClient, parse_address  # noqa: E402
 
 # The Debug build, whose debug server (which deploying needs) starts on.
-PACKAGE = os.path.join(ROOT, 'src', 'Silverdash360.Avalonia', 'bin', 'Release', 'xbox')
+PACKAGE = os.path.join(ROOT, 'src', 'Silverdash360', 'bin', 'Release', 'xbox')
 FALLBACK_TARGET = '/Hdd1/Apps/Silverdash360'
 STAGING = '_update'
 MANIFEST = '.deploy-manifest.json'

@@ -85,7 +85,7 @@ raise plain C# events. The tiles come from C# factories (`ITileTemplate`) that r
    `[DllImport("xam.xex", EntryPoint = "#N")]` (or `xboxkrnl.exe`, or a DLL beside the title) resolves by ordinal
    through `XexGetModuleHandle` and `XexGetProcedureAddress`, loading a DLL that isn't loaded yet from `GAME:\`
    (the fork's `src/mono/xsdk/README.md`, "P/Invoke"). Also `NativeBuffer` and `DebugLog`, copied from the
-   Silverlight360 SDK's `library/Silverlight360.Common` into `src/Silverdash360.Avalonia/Common`.
+   Silverlight360 SDK's `library/Silverlight360.Common` into `src/Silverdash360/Common`.
 7. **Networking.** Raw Winsock through P/Invoke, its own HTTP client, SSDP, an FTP server and `https360.dll` for TLS.
    .NET's sockets run here (dotnet-runtime-xenon's `src/mono/xsdk/tests/Sockets.cs` and `Tls.cs`), so these can move
    to `System.Net.Sockets` and `SslStream`. HTTPS has moved (2026-12-07). `Compat\Https.cs` is Silverlight360.Https's
@@ -130,9 +130,9 @@ background load"):
    and the hub's sections outlive its pages as they do in Silverdash: `Hub`'s section is static, and it takes its
    sections' edges while it's shown. The pages themselves are stand-ins (a title's page, settings groups); porting
    Silverdash's own pages needs the native layer.
-5. The app itself: `src/Silverdash360.Avalonia`, which builds `Silverdash360.dll` (the assembly releases have always
+5. The app itself: `src/Silverdash360`, which builds `Silverdash360.dll` (the assembly releases have always
    had: the Silverlight build's updater installs only a zip with it, and plugins reference it). It compiles the app's `Native`, `Model`, `Core` and `Services`
-   folders by link. Until the Silverlight build was taken out, a shared file changed for this build under
+   folders, listed by folder (by link until 2026-12-13, when the project was `src/Silverdash360.Avalonia`). Until the Silverlight build was taken out, a shared file changed for this build under
    `#if AVALONIA`; those blocks are resolved now (`Strings.Key` and the SDK's fonts and controls are gone; `Languages` reads the console's language
    and locale from XAM, `XGetLanguage` and `XGetLocale`, where the SDK's `RuntimeHelpers` gave them). What the services
    took from Silverlight comes from `Compat\`: `Color`, `ImageSource`, `BitmapImage` and `WriteableBitmap` (its
@@ -143,11 +143,11 @@ background load"):
    from the image scaled down with `CreateScaledBitmap`. For now the app is `NativeCheck`, which runs only calls that
    read (the language and strings, system info, who's signed in, the drives, every content package, where app storage
    is) and a theme's colours from a picture, each PASS or FAIL on screen and in the log. Build it with the ADK's
-   `tools\Build-XboxApp.ps1 -Project src\Silverdash360.Avalonia\Silverdash360.Avalonia.csproj`. Not run under this
+   `tools\Build-XboxApp.ps1 -Project src\Silverdash360\Silverdash360.csproj`. Not run under this
    build yet: anything that writes (console and network settings, updates, the self-install, the FTP and debug servers,
    launching titles).
 6. The UI, in place. On this branch the Silverlight build is no longer kept working: a file the port reaches is
-   changed to Avalonia where it is, in `src/Silverdash360`, and `Silverdash360.Avalonia.csproj` lists it. What other
+   changed to Avalonia where it is, in `src/Silverdash360`, and `Silverdash360.csproj` lists it. What other
    apps could use goes into the ADK instead. Done so far:
    - `Controls`: `Theme` (its brushes are the ADK's `Palette`'s, so a theme recolours the kit's controls), `Covers`,
      and `Tiles` with the title's cover tile and `TileKeys`. The row, letter and mixed templates and the selection
@@ -187,7 +187,7 @@ background load"):
    - Seen in xenia (2026-12-06): every page opens and goes back; the media section lists its sources; the theme
      editor's swatches preview and B puts the colour back; the files page walks the drives. System settings can't
      read the console's settings in xenia (`XConfig.DisplayDiscovery`, XAM ordinal 638, isn't there).
-   - The app (`Silverdash360.Avalonia/Program.cs`) makes the services as the Silverlight build's `App.StartDashboard` did, and the pages in the
+   - The app (`Program.cs`) makes the services as the Silverlight build's `App.StartDashboard` did, and the pages in the
      ADK's `AppFrame`; an address with no Avalonia page yet says so on the status line. `--native-check` runs
      `NativeCheck` instead. The log has a heartbeat every 5 s (frames run and presented).
 

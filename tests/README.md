@@ -26,7 +26,7 @@ A running dashboard's files aren't overwritten. When the target is where it runs
 
 When the dashboard isn't running, give another FTP server with `--ftp host:port --user ... --password ...` (a homebrew dashboard's, for one); the files go straight into the target, and you start it yourself. `--no-launch` uploads without starting anything, and `--full` uploads every file.
 
-The package is the Avalonia build's, `src/Silverdash360.Avalonia/bin/Release/xbox` (README.md, "Building it yourself"); `--package` names another. Staging needs the running build's debug server, since that build does the install.
+The package is the Avalonia build's, `src/Silverdash360/bin/Release/xbox` (README.md, "Building it yourself"); `--package` names another. Staging needs the running build's debug server, since that build does the install.
 
 `tools/screenshot.py` saves what the dashboard shows as a PNG: the dashboard draws its screen into a file (`ui.screenshot`), and the script copies it off over the dashboard's FTP server.
 

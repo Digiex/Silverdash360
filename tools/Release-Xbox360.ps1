@@ -3,7 +3,7 @@
 Builds Silverdash360 for the Xbox 360 and writes the zips a GitHub release carries.
 
 .DESCRIPTION
-Builds src\Silverdash360.Avalonia ahead of time with the ADK's tools\Build-XboxApp.ps1 -Aot (with -SkipBuild, takes
+Builds src\Silverdash360 ahead of time with the ADK's tools\Build-XboxApp.ps1 -Aot (with -SkipBuild, takes
 the package already in bin\Release\xbox), then writes to -Out (dist\ by default), each with a .sha256 file beside it:
 
   Silverdash360-Xbox360-<Version>.zip  the package, rooted at the zip's root: what the dashboard's updater and the
@@ -29,8 +29,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$project = Join-Path $root 'src\Silverdash360.Avalonia\Silverdash360.Avalonia.csproj'
-$package = Join-Path $root 'src\Silverdash360.Avalonia\bin\Release\xbox'
+$project = Join-Path $root 'src\Silverdash360\Silverdash360.csproj'
+$package = Join-Path $root 'src\Silverdash360\bin\Release\xbox'
 if (-not $Out) { $Out = Join-Path $root 'dist' }
 if (-not $Version) {
     $match = Select-String -Path $project -Pattern '<Silverdash360Version [^>]*>([^<]+)<' | Select-Object -First 1

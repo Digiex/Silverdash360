@@ -13,7 +13,7 @@ License 1.1:
 
 Silverlight on the console draws text in the runtime's fonts (Segoe Xbox,
 Xbox JK, Xbox TC); on Avalonia the app brings its own, into
-src/Silverdash360/Assets/Fonts/Avalonia/, which Silverdash360.Avalonia.csproj
+src/Silverdash360/Assets/Fonts/Avalonia/, which Silverdash360.csproj
 puts into the app's Fonts folder and Program.UseFonts hands to Avalonia:
 
     NotoSans-Regular.ttf, NotoSans-Bold.ttf
@@ -50,7 +50,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import strings  # noqa: E402
 
 OUT = os.path.join(ROOT, 'src', 'Silverdash360', 'Assets', 'Fonts', 'Avalonia')
-SOURCES = [os.path.join(ROOT, 'src', 'Silverdash360'), os.path.join(ROOT, 'src', 'Silverdash360.Avalonia')]
+SOURCES = [os.path.join(ROOT, 'src', 'Silverdash360')]
 
 LATIN = [(0x20, 0x7E), (0xA0, 0x24F), (0x2000, 0x206F), (0x20A0, 0x20CF), (0x2100, 0x214F), (0x2190, 0x21FF)]
 GREEK_CYRILLIC = [(0x300, 0x36F), (0x370, 0x3FF), (0x400, 0x52F)]
