@@ -94,6 +94,8 @@ public static class Dashboard
         IContentSource content = new TestLibrary(new XamContentSource());
         XboxFileSystem files = new XboxFileSystem();
         Library library = new Library(content, profiles, new LibraryCache(), new ExecutableScanner(files));
+        // The Marketplace's images for every title, kept in Data\Art in the background after each refresh, for offline use.
+        ArtCache = new MarketplaceArtCache(library);
         MediaService media = new MediaService(files);
         // Videos downloaded from Xbox Live, listed first under Media as in the Silverlight build.
         media.Downloads = new DownloadedVideoSource(library, files, media.LocalServer);
@@ -229,4 +231,7 @@ public static class Dashboard
         Log.Write("Sign-in changed (controllers {0:X})", users);
         Context.Library.ProfileChanged();
     }
+
+    // Kept for the dashboard's life: it starts again after each library refresh.
+    private static MarketplaceArtCache ArtCache;
 }

@@ -447,6 +447,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-artcache"></a>
 **2.9 Box art is no longer downloaded in the background for offline use (`MarketplaceArtCache` is never constructed)**
 
+- **Status:** Fixed (2026-12-14): `Dashboard.Start` creates the `MarketplaceArtCache` again, kept in a static field, so after each refresh it keeps every title's art in `Data\Art`. Checked in xenia: with the art cache already full it reported "kept for 23 of 23 titles" 2 s after the first frame. With `Data\Art` set aside it downloaded 147 files within two minutes. The first frame came at the usual time (21-22 s in xenia).
 - **Severity:** Medium
 - **Who it affects:** Users who go offline, or whose clock or network breaks HTTPS.
 - **What happens:**
