@@ -41,6 +41,9 @@ public static class Program
         // Data\Logs\silverdash.log too, and the run before's as silverdash.log.last, so a crashed run's log outlasts
         // the restart, as in 0.5.0.
         LogFile.Start();
+        // A dashboard isn't left by holding BACK and START (the kit's exit chord): on the shelves they're shelf options and
+        // details, and 0.5.0 had no such chord.
+        XboxApp.ExitOnBackAndStart = false;
         // Exceptions on other threads and unobserved tasks', logged (Core/Crashes.cs); the UI thread's in Dashboard.Start.
         Crashes.Watch();
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.

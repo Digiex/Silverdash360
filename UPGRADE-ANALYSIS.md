@@ -738,6 +738,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-chord"></a>
 **3.3 Holding Back and Start together for one second quits the dashboard (the ADK's default exit chord is left on)**
 
+- **Status:** Fixed (2026-12-13): `Main` sets `XboxApp.ExitOnBackAndStart = false`. In the ADK the chord no longer counts while XAM has the controller (checked by a PC test of the per-controller input).
 - **Severity:** Medium
 - **Who it affects:** Users who run Silverdash as their dashboard.
 - **What happens:**
