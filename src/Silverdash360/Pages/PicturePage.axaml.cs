@@ -29,6 +29,7 @@ namespace Silverdash360.Pages
         private const int DecodeWidth = 1280;
 
         private readonly DashboardContext context;
+        // The compat timer (Compat/Threading.cs), not Avalonia's: Avalonia's stops for good after a Tick that throws.
         private readonly System.Windows.Threading.DispatcherTimer slideshow = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(SlideMs) };
         private bool retried;
         // Counts the pictures asked for, so a late one doesn't replace a newer.

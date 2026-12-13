@@ -50,6 +50,7 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly IList<IDashboardModule> modules;
         private readonly ShellFlows flows;
+        // The compat timer (Compat/Threading.cs), not Avalonia's: Avalonia's stops for good after a Tick that throws.
         private readonly System.Windows.Threading.DispatcherTimer clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
         private readonly System.Windows.Threading.DispatcherTimer brandTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(BrandEverySeconds) };
         private CancellationTokenSource branding = new CancellationTokenSource();

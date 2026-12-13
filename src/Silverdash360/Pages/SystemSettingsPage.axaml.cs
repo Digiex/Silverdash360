@@ -47,6 +47,7 @@ namespace Silverdash360.Pages
         private string group;
         private ConsoleSetting chosen;
         private ConsoleSettings.Trial trial;
+        // The compat timer (Compat/Threading.cs), not Avalonia's: Avalonia's stops for good after a Tick that throws.
         private System.Windows.Threading.DispatcherTimer countdown;
         private int secondsLeft;
         private bool busy;

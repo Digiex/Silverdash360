@@ -27,6 +27,7 @@ namespace Silverdash360.Controls
         private readonly TextBlock text = new Adk360.Controls.TextLabel { TextWrapping = TextWrapping.Wrap, FontSize = 18, Foreground = Silverdash360.Controls.Theme.Text };
         private readonly Rectangle track = new Rectangle { RadiusX = 2, RadiusY = 2 };
         private readonly Rectangle thumb = new Rectangle { RadiusX = 2, RadiusY = 2 };
+        // The compat timer (Compat/Threading.cs), not Avalonia's: Avalonia's stops for good after a Tick that throws.
         private readonly System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
         private double offset;
         private double speed;
