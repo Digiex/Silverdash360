@@ -694,6 +694,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-crash"></a>
 **3.1 Any unhandled exception on the UI thread or in an input handler ends the dashboard; in 0.5.0 it was logged, shown in the footer, and the dashboard kept running**
 
+- **Status:** Fixed (2026-12-13): the ADK hands exceptions from `Frame`, `FirstPresented` and controller handlers to `Dispatcher.UIThread.UnhandledException` (its own exiting handler is gone; an unhandled one still logs and returns 1 through the cleanup), and Silverdash handles that event as 0.5.0 did (logged, throttled, `App.SomethingWentWrong` in the footer), logs other threads' and unobserved tasks' exceptions, and keeps its timers ticking after a throw. Checked in xenia with a temporary hook: posted, `Frame`, pad and timer exceptions were each logged once with the hub still navigable and the footer showing the message, and an unhandled one, or one on another thread, ended the run with status 1 after its log line.
 - **Severity:** High
 - **Who it affects:** Every user, whenever a latent bug fires.
 - **What happens:**

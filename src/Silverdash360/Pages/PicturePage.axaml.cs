@@ -29,7 +29,7 @@ namespace Silverdash360.Pages
         private const int DecodeWidth = 1280;
 
         private readonly DashboardContext context;
-        private readonly DispatcherTimer slideshow = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(SlideMs) };
+        private readonly System.Windows.Threading.DispatcherTimer slideshow = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(SlideMs) };
         private bool retried;
         // Counts the pictures asked for, so a late one doesn't replace a newer.
         private int loads;

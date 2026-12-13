@@ -1,5 +1,6 @@
 // Silverlight's UI-thread names Silverdash's shared services use, on Avalonia's dispatcher.
 using System;
+using System.Runtime.ExceptionServices;
 using AvaloniaDispatcher = Avalonia.Threading.Dispatcher;
 using AvaloniaTimer = Avalonia.Threading.DispatcherTimer;
 
@@ -22,7 +23,20 @@ namespace System.Windows.Threading
 
         public DispatcherTimer()
         {
-            timer.Tick += (_, e) => Tick?.Invoke(this, e);
+            // A tick's exception goes to Dispatcher.UIThread.UnhandledException (Core/Crashes.cs), and the timer goes
+            // on, as Silverlight's did. Left to Avalonia's timer, it would be kept in the tick's task, which nothing
+            // awaits, and the timer would stop for good.
+            timer.Tick += (_, e) =>
+            {
+                try
+                {
+                    Tick?.Invoke(this, e);
+                }
+                catch (Exception error)
+                {
+                    AvaloniaDispatcher.UIThread.Post(ExceptionDispatchInfo.Capture(error).Throw, Avalonia.Threading.DispatcherPriority.Send);
+                }
+            };
         }
 
         public event EventHandler Tick;

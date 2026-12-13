@@ -38,6 +38,8 @@ public static class Program
     public static int Main(string[] args)
     {
         Log.Sink = line => Console.WriteLine("log: " + line);
+        // Exceptions on other threads and unobserved tasks', logged (Core/Crashes.cs); the UI thread's in Dashboard.Start.
+        Crashes.Watch();
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.
         Silverdash360.Services.DisplayModes.Restore();
         // The language first: it orders the fonts.
@@ -91,6 +93,8 @@ public static class Dashboard
         media.Downloads = new DownloadedVideoSource(library, files, media.LocalServer);
         Context =new DashboardContext(library, profiles, new ImageService(content), new SystemService(),
                                        new FtpServer(files), media, new ThemeService(library));
+        // An exception on the UI thread is logged and shown in the footer, and the dashboard keeps running.
+        Crashes.WatchUiThread(Context);
         Context.CustomArt = new CustomArt(files);
         Context.Images.Custom = Context.CustomArt;
         Context.Discs = new DiscService(files, media);

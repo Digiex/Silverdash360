@@ -50,8 +50,8 @@ namespace Silverdash360.Pages
         private readonly DashboardContext context;
         private readonly IList<IDashboardModule> modules;
         private readonly ShellFlows flows;
-        private readonly DispatcherTimer clock = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
-        private readonly DispatcherTimer brandTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(BrandEverySeconds) };
+        private readonly System.Windows.Threading.DispatcherTimer clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+        private readonly System.Windows.Threading.DispatcherTimer brandTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(BrandEverySeconds) };
         private CancellationTokenSource branding = new CancellationTokenSource();
         private CancellationTokenSource progressing = new CancellationTokenSource();
         private bool shown;

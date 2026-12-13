@@ -47,7 +47,7 @@ namespace Silverdash360.Pages
         private string group;
         private ConsoleSetting chosen;
         private ConsoleSettings.Trial trial;
-        private DispatcherTimer countdown;
+        private System.Windows.Threading.DispatcherTimer countdown;
         private int secondsLeft;
         private bool busy;
 
@@ -681,7 +681,7 @@ namespace Silverdash360.Pages
             Rows.SelectedIndex = 0;
             secondsLeft = ConsoleSettings.TrialSeconds;
             ShowCountdown();
-            countdown = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            countdown = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             countdown.Tick += delegate
             {
                 secondsLeft--;
