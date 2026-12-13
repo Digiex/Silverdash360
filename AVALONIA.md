@@ -155,7 +155,7 @@ background load"):
      `ButtonLegend`, `BackSelection` and `OnScreenKeyboard` are gone: the ADK's ports replace them.
    - `Modules`: all of them (Home, the games and apps shelves, Media, Profile, Settings), with `DashboardContext`,
      `ShelfOptions` and `BasicSettings`. A module gives the hub its `Grid`.
-   - `Pages`: every page, its layout in `X.axaml` and the rest (state, handlers, navigation) in `X.cs`, as the
+   - `Pages`: every page, its layout in `X.axaml` and the rest (state, handlers, navigation) in `X.axaml.cs` (`X.cs` until 2026-12-13), as the
      `.xaml` and `.xaml.cs` files on `master` were; Avalonia compiles the XAML to IL at build time (XamlIl), and the
      constructor calls `InitializeComponent()`. Until 2026-12-10 the layouts were code (`X.Layout.cs`, an
      `InitializeLayout()` building the tree); below, "XAML layouts", has what changed and the measurements. The hub's
@@ -163,7 +163,7 @@ background load"):
      code is what a setting or the data shapes: the library's grid (its tile size and lines follow the view setting),
      the tiles the grids make (`Tiles`) and the rows a page fills from a list. `PageChrome.Asset` reads a picture of
      the package's `Assets`.
-   - `Pages/HubPage.cs`: the ADK's `Hub` with the modules as sections, and around it the profile and clock, the logo
+   - `Pages/HubPage.axaml.cs`: the ADK's `Hub` with the modules as sections, and around it the profile and clock, the logo
      swap, the status line, the library's progress bar, the section's legend, the theme's wallpapers (decoded while the
      user is quiet), sections redrawn when the library or theme changes, sections built ahead out of sight
      (`Hub.Prebuild`), and the welcome, update and display-trial checks. The ADK's `Hub` has slots for these
