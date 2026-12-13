@@ -114,6 +114,8 @@ namespace Silverdash360.Pages
         public LanguagePage()
         {
             InitializeComponent();
+            currentText.Text = "English";
+            DesignSamples.Rows(items, 0, Strings.Get("Language.SameAsConsole") + "|English", "Deutsch", "English", "Español", "Français", "Suomi", "日本語");
         }
     }
 }

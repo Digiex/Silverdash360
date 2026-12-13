@@ -97,6 +97,22 @@ namespace Silverdash360.Pages
         public SearchPage()
         {
             InitializeComponent();
+            queryHint.IsVisible = false;
+            queryText.Text = "star";
+            List<TitleEntry> found = DesignSamples.Titles("Starfall", "Star Garden", "app:Stargazer");
+            results.TileTemplate = new RowTemplate(o =>
+            {
+                TitleEntry title = (TitleEntry)o;
+                return new RowData
+                {
+                    Title = title.Name,
+                    Subtitle = Strings.Format(title.Kind == TitleKind.App ? "Search.Row.App" : "Search.Row.Game", "Hdd1"),
+                    Detail = "1.1 GB",
+                    ArtSeed = title.TitleId,
+                };
+            });
+            results.Items = found.Cast<object>().ToList();
+            StatusText.Text = Strings.Count("Search.Results", found.Count);
         }
     }
 }

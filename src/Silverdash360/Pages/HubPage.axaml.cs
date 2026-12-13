@@ -576,6 +576,50 @@ namespace Silverdash360.Pages
         public HubPage()
         {
             InitializeComponent();
+            // Each section made at once: the hub would build them when the dashboard is idle.
+            Func<string, Func<Control>, HubSection> section = (header, view) =>
+            {
+                Control made = view();
+                return new HubSection
+                {
+                    Id = header,
+                    Header = Strings.Get(header),
+                    View = made,
+                    Build = built => made,
+                    Grid = made as TileGrid ?? Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(made).OfType<TileGrid>().FirstOrDefault(),
+                };
+            };
+            PlaceParts(new List<HubSection>
+            {
+                section("Hub.Section.Home", () => new HomeView()),
+                section("Hub.Section.Games", () =>
+                {
+                    TileGrid games = new TileGrid { Lines = 2, TileWidth = 150, TileHeight = 205, Spacing = 16 };
+                    DesignSamples.Covers(games, DesignSamples.Titles("Moon Base", "Night Racer", "Puzzle Pier", "Star Garden", "Starfall", "Tile Town"));
+                    return games;
+                }),
+                section("Hub.Section.Apps", () =>
+                {
+                    TileGrid apps = new TileGrid { Direction = ScrollDirection.Vertical, Lines = 2, TileWidth = 566, TileHeight = 72, Spacing = 10 };
+                    DesignSamples.Rows(apps, 52, "Files", "Stargazer", "Weather");
+                    return apps;
+                }),
+                section("Hub.Section.Media", () =>
+                {
+                    MenuList media = new MenuList { TileHeight = 72 };
+                    DesignSamples.Rows(media, 52, "Hdd1|" + Strings.Get("Media.Drive.Detail"), "Usb0|" + Strings.Get("Media.Drive.Detail"),
+                                       Strings.Get("Media.Search") + "|" + Strings.Get("Media.Searching.Detail"));
+                    return media;
+                }),
+                section("Hub.Section.Settings", () => new MenuList()),
+                section("Hub.Section.Me", () => new ProfileView()),
+            });
+            gamertagText.Text = DesignSamples.Gamertag;
+            gamerscoreText.Text = Strings.Format("Hub.Gamerscore", 12345);
+            gamerInitials.Text = "SF";
+            clockText.Text = "12:30";
+            status.Text = "Starfall  ·  Hdd1";
+            legend.Text = Strings.Format("Hub.Legend.Sections", Strings.Format("Home.Legend", Strings.Get("Home.Legend.OpenTray")));
         }
     }
 }

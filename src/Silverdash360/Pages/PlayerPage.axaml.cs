@@ -681,6 +681,19 @@ namespace Silverdash360.Pages
         public PlayerPage()
         {
             InitializeComponent();
+            overlay.Opacity = 1;
+            kindText.Text = Strings.Get("Player.Kind.Video");
+            queueText.Text = Strings.Format("Player.Queue", 2, 5);
+            titleText.Text = "Concert";
+            artistText.Text = "Live at the park  ·  2025";
+            elapsedText.Text = "12:04";
+            remainingText.Text = "-1:20:06";
+            bar.SizeChanged += delegate
+            {
+                double middle = bar.Height / 2;
+                Set(barTrack, 0, middle - BarHeight / 2, bar.Bounds.Width, BarHeight);
+                Set(barFill, 0, middle - BarHeight / 2, System.Math.Round(bar.Bounds.Width * 0.13), BarHeight);
+            };
         }
     }
 }

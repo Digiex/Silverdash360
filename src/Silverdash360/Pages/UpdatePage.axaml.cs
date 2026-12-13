@@ -158,6 +158,12 @@ namespace Silverdash360.Pages
         public UpdatePage()
         {
             InitializeComponent();
+            nameText.Text = Strings.Format("Update.IsOut", "Silverdash360 1.1.0");
+            currentText.Text = Strings.Format("Update.YouHave", "1.0.0");
+            notesText.Text = "What's new: a sample of the release's notes, as GitHub has them, shortened to fit.";
+            DesignSamples.Rows(actions, 0, Strings.Get("Update.Now") + "|" + Strings.Get("Update.Now.Detail"),
+                               Strings.Get("Update.Later") + "|" + Strings.Get("Update.Later.Detail"),
+                               Strings.Get("Update.Skip") + "|" + Strings.Format("Update.Skip.Detail", "1.1.0"));
         }
     }
 }

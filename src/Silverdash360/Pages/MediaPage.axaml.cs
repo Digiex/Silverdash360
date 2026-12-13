@@ -264,6 +264,13 @@ namespace Silverdash360.Pages
         public MediaPage()
         {
             InitializeComponent();
+            SourceText.Text = "Hdd1";
+            FolderText.Text = "Videos";
+            DesignSamples.Headers(Filters, Strings.Get("MediaPage.Filter.All"), Strings.Get("MediaPage.Filter.Videos"),
+                                  Strings.Get("MediaPage.Filter.Music"), Strings.Get("MediaPage.Filter.Pictures"));
+            DesignSamples.Rows(Items, 52, "Holidays|" + Strings.Get("MediaPage.Folder"), "Concert.mp4|MP4  ·  1280 x 720|1:32:10",
+                               "Garden timelapse.mkv|MKV  ·  1920 x 1080|4:05", "Theme song.mp3|MP3  ·  320 kbit/s|3:41");
+            StatusText.Text = "1.2 GB";
         }
     }
 }

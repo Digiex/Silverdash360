@@ -218,6 +218,9 @@ namespace Silverdash360.Pages
         public PicturePage()
         {
             InitializeComponent();
+            picture.Source = DesignSamples.Picture("SplashScreenImage.png");
+            nameText.Text = "SplashScreenImage.png";
+            statusText.Text = "1280 x 720";
         }
     }
 }

@@ -82,6 +82,10 @@ namespace Silverdash360.Pages
         public ChoicePage()
         {
             InitializeComponent();
+            titleText.Text = "Resolution";
+            currentText.Text = "1280 x 720";
+            DesignSamples.Rows(items, 0, "640 x 480|Standard definition", "1280 x 720|HD|" + Strings.Get("SystemSettings.Current"), "1920 x 1080|Full HD");
+            items.SelectedIndex = 1;
         }
     }
 }

@@ -741,6 +741,10 @@ namespace Silverdash360.Pages
         public SystemSettingsPage()
         {
             InitializeComponent();
+            TitleText.Text = Strings.Get("SystemSettings.Title");
+            IntroText.Text = Strings.Get("SystemSettings.Intro");
+            Rows.TileTemplate = new RowTemplate(o => (RowData)o) { IconSize = 0 };
+            Rows.Items = ConsoleSettings.Categories.Select(c => (object)new RowData { Title = PageTitle(c.Key), Subtitle = c.Value }).ToList();
         }
     }
 }

@@ -186,6 +186,12 @@ namespace Silverdash360.Pages
         public WallpaperPickerPage()
         {
             InitializeComponent();
+            preview.Source = DesignSamples.Picture("SplashScreenImage.png");
+            kindText.Text = Strings.Format("Wallpaper.SlotFrom", 1);
+            titleText.Text = Strings.Format("Wallpaper.Slot", 1);
+            DesignSamples.Rows(items, 0, Strings.Get("Wallpaper.None") + "|" + Strings.Get("Wallpaper.None.Subtitle"),
+                               Strings.Get("Wallpaper.Picture") + "|" + Strings.Format("Wallpaper.Picture.Subtitle", 4),
+                               Strings.Format("Theme.BuiltInNumbered", 1) + "|" + Strings.Get("Wallpaper.BuiltIn.Subtitle"));
         }
     }
 }

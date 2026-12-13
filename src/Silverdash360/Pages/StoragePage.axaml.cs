@@ -149,6 +149,13 @@ namespace Silverdash360.Pages
         public StoragePage()
         {
             InitializeComponent();
+            DesignSamples.Headers(filtersPanel, Strings.Get("Storage.Filter.All"), Strings.Get("Storage.Filter.Games"), Strings.Get("Storage.Filter.Apps"),
+                                  Strings.Get("Storage.Filter.AddOns"), Strings.Get("Storage.Filter.Updates"), Strings.Get("Storage.Filter.Saves"),
+                                  Strings.Get("Storage.Filter.Media"));
+            totalText.Text = Strings.Count("Storage.Total", 4, "9.6 GB");
+            DesignSamples.Rows(items, 72, "Starfall|Installed game|6.8 GB", "Star Garden|Add-on  ·  Starfall|1.9 GB", "Weather|App|820 MB",
+                               "Starfall save|Saved game  ·  Starfall|96 KB");
+            StatusText.Text = "5A0F00D1  ·  Starfall";
         }
     }
 }

@@ -158,6 +158,11 @@ namespace Silverdash360.Pages
         public ShelfOptionsPage()
         {
             InitializeComponent();
+            shelfText.Text = Strings.Get("Hub.Section.Games");
+            countText.Text = Strings.Count("Shelf.Titles", 42);
+            DesignSamples.Rows(items, 0, Strings.Get("Shelf.Option.Show") + "||All", Strings.Get("Shelf.Option.StoredOn") + "||All drives",
+                               Strings.Get("Shelf.Option.SortBy") + "||Name", Strings.Get("Shelf.Option.View") + "||Covers",
+                               Strings.Get("Shelf.Option.AButton") + "||Play");
         }
     }
 }

@@ -332,6 +332,12 @@ makes a page with a constructor without parameters, so each page has one at its 
 `InitializeComponent()`: `[Obsolete(..., true)]`, so code that calls it doesn't build (the XAML compiler checks
 `Obsolete` on types and properties, not constructors). At the end, so the methods before it keep their numbers and
 the lambdas their names in `app.aotprofile`.
+That constructor also fills the page with sample content (`Pages/DesignSamples.cs`: rows, titles with their covers,
+filters and tabs, the splash as a picture), so the preview looks like the page in use; the hub gets sample sections
+(the home, profile and settings views fill themselves when `Design.IsDesignMode`, through their `DesignContent()`).
+Built, each page's own members keep their names: only members are added. On the PC, the pages can be drawn as the
+previewer makes them with Avalonia.Headless and Skia (each page's constructor without parameters, in a 1280 by 720
+window, `Design.IsDesignMode` set), which is how the samples were checked (2026-12-13).
 
 `app.aotprofile` was recorded again (the ADK's docs/aot.md): on the devkit on the JIT build, then on the AOT build
 made from that, and once more on the JIT build through every page (the debug server's `ui.navigate` reaches them

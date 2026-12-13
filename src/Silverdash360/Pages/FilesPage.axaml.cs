@@ -590,6 +590,10 @@ namespace Silverdash360.Pages
         public FilesPage()
         {
             InitializeComponent();
+            FolderText.Text = @"Hdd1:\Apps";
+            DesignSamples.Rows(Items, 52, "Silverdash360|" + Strings.Get("Files.Row.Folder"), "Starfall|" + Strings.Get("Files.Row.Folder"),
+                               "Weather|" + Strings.Get("Files.Row.Folder"), "default.xex|" + Strings.Get("Files.Row.Executable") + "|2.4 MB",
+                               "readme.txt|" + Strings.Get("Files.Row.File") + "|4 KB");
         }
     }
 }

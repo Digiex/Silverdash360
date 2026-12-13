@@ -204,6 +204,12 @@ namespace Silverdash360.Pages
         public ThemePage()
         {
             InitializeComponent();
+            currentText.Text = Strings.Get("Theme.Scheme.Silverdash");
+            DesignSamples.Rows(items, 72, Strings.Get("Theme.Edit") + "|" + Strings.Get("Theme.Edit.Subtitle"),
+                               Strings.Get("Theme.Scheme.FollowDashboard") + "|" + Strings.Get("Theme.Scheme.FollowDashboard.Subtitle"),
+                               Strings.Get("Theme.Scheme.Silverdash") + "|" + Strings.Get("Theme.Scheme.Silverdash.Subtitle"),
+                               Strings.Format("Theme.BuiltInNumbered", 1) + "|" + Strings.Get("Theme.BuiltIn.Subtitle"),
+                               Strings.Format("Theme.BuiltInNumbered", 2) + "|" + Strings.Get("Theme.BuiltIn.Subtitle"));
         }
     }
 }

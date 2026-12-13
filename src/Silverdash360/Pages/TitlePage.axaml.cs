@@ -579,6 +579,24 @@ namespace Silverdash360.Pages
         public TitlePage()
         {
             InitializeComponent();
+            artInitials.Text = "SF";
+            nameText.Text = "Starfall";
+            infoText.Text = "Game  ·  Hdd1  ·  6.8 GB";
+            statsText.Text = "Played 12 times  ·  last played yesterday";
+            descriptionText.Text = "Catch the falling stars before they reach the ground. A small game from the Xbox 360 ADK's samples, " +
+                                   "here as a sample of a title's description, long enough to scroll.";
+            actions.Direction = ScrollDirection.Vertical;
+            actions.Lines = 1;
+            actions.TileWidth = 300;
+            actions.TileHeight = 56;
+            details.Direction = ScrollDirection.Vertical;
+            details.Lines = 1;
+            details.TileWidth = 0;
+            details.TileHeight = 72;
+            DesignSamples.Rows(actions, 0, Strings.Get("Title.Action.Play"), Strings.Get("Title.Action.Achievements"),
+                               Strings.Get("Title.Action.StoredContent"), Strings.Get("Title.Action.Rename"));
+            DesignSamples.Headers(tabsPanel, Strings.Get("Title.Tab.Achievements"), Strings.Get("Title.Tab.Content"));
+            DesignSamples.Rows(details, 64, "First star|Catch a star|10 G", "Shower|Catch 100 stars|20 G", "Constellation|Catch 1000 stars|50 G");
         }
     }
 }

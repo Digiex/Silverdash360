@@ -390,6 +390,9 @@ namespace Silverdash360.Pages
         public ThemeEditorPage()
         {
             InitializeComponent();
+            DesignSamples.Rows(rows, 0, "Background||Dark blue", "Accent||Silver", "Text||White", Strings.Format("ThemeEditor.WallpaperSlot", 1) + "||SplashScreenImage.png",
+                               Strings.Get("ThemeEditor.Save") + "|" + Strings.Format("ThemeEditor.Save.ForGamer", DesignSamples.Gamertag),
+                               Strings.Get("ThemeEditor.SaveAs") + "|" + Strings.Get("ThemeEditor.SaveAs.Subtitle"));
         }
     }
 }

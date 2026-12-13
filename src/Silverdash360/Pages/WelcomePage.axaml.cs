@@ -101,6 +101,11 @@ namespace Silverdash360.Pages
         public WelcomePage()
         {
             InitializeComponent();
+            introText.Text = Strings.Get("Welcome.IntroFirst");
+            DesignSamples.Rows(rows, 0, Strings.Get("Settings.Language") + "|" + Strings.Get("Settings.Language.Description") + "|English",
+                               Strings.Get("Settings.ClockSync") + "|" + Strings.Get("Settings.ClockSync.Description") + "|On",
+                               Strings.Get("Settings.FtpAutoStart") + "|" + Strings.Get("Settings.FtpAutoStart.Description") + "|Off",
+                               Strings.Get("Welcome.Continue") + "|" + Strings.Get("Welcome.Continue.Detail"));
         }
     }
 }
