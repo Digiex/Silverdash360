@@ -494,7 +494,7 @@ null for the display setting on trial (`?trial=1`), as Silverdash's own page doe
 
 ## Releases and updates (2026-12-13)
 
-A release carries two zips:
+A release carries three zips, which `tools\Release-Xbox360.ps1 -Version <version>` builds (AOT) and writes to `dist\`:
 
 - `Silverdash360-Xbox360-<version>.zip`, the package (the ADK's `package` or `aot` output, rooted at the zip's root),
   which this build's updater takes (`UpdateService.ZipPrefix`). Other platforms' zips can sit beside it.
@@ -503,6 +503,15 @@ A release carries two zips:
   this is (GitHub lists assets by name). It installs that like any update; the AutoUpdate build then takes the
   release's Xbox360 zip, downloads it to the drive, unpacks it a file at a time and starts the Avalonia build. On the
   devkit it did so from the hub with a 31 MB AOT package: 32 MB managed at most, 264 MB free at least, images kept.
+- `Silverdash360-<version>.zip`, the same files and a `NativeImage.txt` of comments only, for the Silverlight base
+  package's `install_updates.cmd` and `install_updates.command` (already on people's PCs), which take only a zip of
+  that name (digits and dots, hence the version's). Without a `NativeImage.txt` they skip every `.ni.dll` and delete
+  those beside the files they copy, so the dashboard would start on the JIT; a comment names no runtime file, so the
+  images are copied. Tried with the Windows script over the 0.5.0 package (Windows PowerShell 5, a fake GitHub on the
+  PC, 2026-12-13): 160 files in, every package file the same as built, the 20 images kept; the Silverlight files left
+  beside them go into `bak` at the first start (below). The Avalonia zip needs no base package, so this one is only
+  for people who have one and can be dropped later. Started from PowerShell 7, the script fails at `Get-FileHash`
+  (Windows PowerShell gets PowerShell 7's module path); a double-click doesn't.
 
 The rest of this section is what happens when a Silverlight build installs the Avalonia package itself, without the
 AutoUpdate build (as tried before it existed). It installs the package as it is: it needs `Silverdash360.dll`, which the package has, and
