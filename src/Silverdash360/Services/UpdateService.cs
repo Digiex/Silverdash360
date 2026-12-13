@@ -417,7 +417,12 @@ namespace Silverdash360.Services
                     }
                     long data = entry.Local + 30 + U16(header, 26) + U16(header, 28);
                     uint crc;
-                    if (entry.Method == 0)
+                    if (entry.Size == 0)
+                    {
+                        // The resource reader gives nothing for an empty file (the Avalonia build's debug-server).
+                        crc = WriteFile(path, new byte[0], buffer);
+                    }
+                    else if (entry.Method == 0)
                     {
                         crc = Copy(zip, buffer, data, entry.Size, path);
                     }
@@ -480,7 +485,7 @@ namespace Silverdash360.Services
                 Buffer.BlockCopy(directory, p + 46, entry.NameBytes, 0, nameLength);
                 entry.Name = Encoding.UTF8.GetString(entry.NameBytes, 0, nameLength).Replace('\\', '/');
                 // The name with / as the resource reader asks for it, in the file's own zip too (a zip from Windows
-                // PowerShell's Compress-Archive has \\).
+                // PowerShell's Compress-Archive has \).
                 entry.NameBytes = Encoding.UTF8.GetBytes(entry.Name);
                 p += 46 + nameLength + U16(directory, p + 30) + U16(directory, p + 32);
                 if (entry.Name.EndsWith("/") || Array.IndexOf(NotInstalled, entry.Name) >= 0)
