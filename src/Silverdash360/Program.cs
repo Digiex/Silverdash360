@@ -38,6 +38,9 @@ public static class Program
     public static int Main(string[] args)
     {
         Log.Sink = line => Console.WriteLine("log: " + line);
+        // Data\Logs\silverdash.log too, and the run before's as silverdash.log.last, so a crashed run's log outlasts
+        // the restart, as in 0.5.0.
+        LogFile.Start();
         // Exceptions on other threads and unobserved tasks', logged (Core/Crashes.cs); the UI thread's in Dashboard.Start.
         Crashes.Watch();
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.

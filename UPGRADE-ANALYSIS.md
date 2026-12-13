@@ -312,6 +312,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-log"></a>
 **2.2 No log survives a crash: `Data\Logs\silverdash.log(.last)` is no longer written, `default.log` is overwritten at each start, and the docs and bug form still ask for the old file**
 
+- **Status:** Fixed (2026-12-13): `Main` starts `LogFile` right after the console sink, writing each line to `Data\Logs\silverdash.log` as it goes and keeping the previous run's as `silverdash.log.last`, beside `default.log`. Unhandled exceptions reach it through `Log` (Core/Crashes.cs). The docs and the bug form ask for these files, which are now right again. Checked in xenia by killing the run twice: each killed run's 45 lines were in `silverdash.log` and then `.last`.
 - **Severity:** High
 - **Who it affects:** Every retail user reporting a bug, and the maintainer triaging it.
 - **What happens:**

@@ -9,8 +9,9 @@ namespace Silverdash360.Services
 {
     /// <summary>
     /// Writes the log to Logs/silverdash.log in the app's storage as it goes,
-    /// so what led up to a hang can be read after a restart. The previous
-    /// run's log is kept as silverdash.log.last.
+    /// each line as it's logged, so what led up to a hang or a crash can be
+    /// read after a restart. The previous run's log is kept as
+    /// silverdash.log.last.
     /// </summary>
     public static class LogFile
     {
@@ -50,7 +51,13 @@ namespace Silverdash360.Services
                 }
                 file = files.OpenWrite(path);
                 buffer = new NativeBuffer(0x1000);
-                Log.Sink = Write;
+                // Beside the sink already set (the console's default.log, which the host starts afresh at each run).
+                Action<string> before = Log.Sink;
+                Log.Sink = before == null ? Write : line =>
+                {
+                    before(line);
+                    Write(line);
+                };
                 Log.Write("Log file {0}", path);
             }
             catch (Exception e)
