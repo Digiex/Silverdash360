@@ -56,8 +56,18 @@ namespace Silverdash360.Services
         private const string UnpackedFolder = "files";
 
         /// <summary>Another URL for the latest release, as GitHub's API answers it (the debug server's update.url, to
-        /// try the update against a server on the PC); null for GitHub's.</summary>
-        public static string LatestOverride { get; set; }
+        /// try the update against a server on the PC), kept until it's cleared; null for GitHub's.</summary>
+        public static string LatestOverride
+        {
+            get
+            {
+                string url = Settings.Get(UrlSetting, "");
+                return url.Length > 0 ? url : null;
+            }
+            set { Settings.Set(UrlSetting, value ?? ""); }
+        }
+
+        private const string UrlSetting = "update.url";
 
         // Files an older release had that a newer one replaced, with what
         // replaced them: deleted once the replacement is there. Silverlight360.Https

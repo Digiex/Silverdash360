@@ -52,7 +52,7 @@ namespace Silverdash360.Debugging
             });
             commands.Add("update.check", "[asIfVersion]", "Looks for an update as if this build were the version given, and offers it.", UpdateCheck);
             commands.Add("update.verify", "", "Downloads the latest release and checks it against its size and SHA-256, without installing it.", UpdateVerify);
-            commands.Add("update.url", "[url]", "Takes the latest release from another URL, as GitHub's API answers it (a server on the PC), until the dashboard starts again; none for GitHub's.", r =>
+            commands.Add("update.url", "[url]", "Takes the latest release from another URL, as GitHub's API answers it (a server on the PC), from now on; none for GitHub's again.", r =>
             {
                 UpdateService.LatestOverride = r.Args.Count > 0 ? r.Args[0] : null;
                 return UpdateService.LatestOverride ?? "github";
