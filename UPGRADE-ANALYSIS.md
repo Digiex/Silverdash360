@@ -290,6 +290,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-signin"></a>
 **2.1 Signing in or out is never noticed: the hub, Me, library and theme stay on the old profile, or on nobody**
 
+- **Status:** Fixed (2026-12-13), not yet checked with a real sign-in: the ADK's `Guide.SigninChanged` (new, raised for `XN_SYS_SIGNINCHANGED` from the listener the kit already reads) calls `Library.ProfileChanged`, as XNA's `SignedIn` and `SignedOut` did in 0.5.0. In xenia the start-up notification arrived 1.9 s after the library had read "nobody signed in" and reached `ProfileChanged`. xenia signs nobody in, so Y-to-sign-in, a Guide sign-out and a profile switch are still to be tried on a console.
 - **Severity:** High
 - **Who it affects:** Every user, on retail and devkit alike.
 - **What happens:**
