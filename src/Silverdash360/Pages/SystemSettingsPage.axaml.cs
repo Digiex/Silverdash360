@@ -286,7 +286,10 @@ namespace Silverdash360.Pages
             switch (effect)
             {
                 case SettingEffect.RestartDashboard: return Strings.Get("SystemSettings.Effect.RestartDashboard");
-                case SettingEffect.TestDisplay: return Strings.Get("SystemSettings.Effect.TestDisplay");
+                case SettingEffect.TestDisplay:
+                    return Strings.Get(ConsoleSettings.DisplayChangesLive ? "SystemSettings.Effect.TestDisplayNow" : "SystemSettings.Effect.TestDisplay");
+                case SettingEffect.ChangeDisplay:
+                    return Strings.Get(ConsoleSettings.DisplayChangesLive ? "SystemSettings.Effect.AtOnce" : "SystemSettings.Effect.RestartDashboard");
                 case SettingEffect.RestartConsole: return Strings.Get("SystemSettings.Effect.RestartConsole");
                 case SettingEffect.NextStart: return Strings.Get("SystemSettings.Effect.NextStart");
                 case SettingEffect.Draft: return "";
@@ -486,6 +489,15 @@ namespace Silverdash360.Pages
                     StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
                     break;
                 case SettingEffect.RestartDashboard:
+                    StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
+                    break;
+                case SettingEffect.ChangeDisplay:
+                    if (ConsoleSettings.ChangeDisplay())
+                    {
+                        Context.ShowStatus(Strings.Format("SystemSettings.Changed", chosen.Title, choice.Name));
+                        Back();
+                        break;
+                    }
                     StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
                     break;
                 case SettingEffect.RestartConsole:

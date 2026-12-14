@@ -2841,6 +2841,9 @@ Jetzt neu starten?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 startet damit neu und kehrt zurück, wenn Sie es nicht beibehalten.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Wird sofort angezeigt und zurückgesetzt, wenn Sie es nicht beibehalten.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Die eigenen Einstellungen der Konsole, wie in den Konsoleneinstellungen der Xbox Steuerung.</value>
   </data>

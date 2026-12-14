@@ -2841,6 +2841,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Το Silverdash360 ξεκινά ξανά με αυτή και επιστρέφει αν δεν τη διατηρήσετε.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Εμφανίζεται αμέσως και επανέρχεται, εκτός αν το διατηρήσετε.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Οι ρυθμίσεις της ίδιας της κονσόλας, όπως οι Ρυθμίσεις κονσόλας του Πίνακα ελέγχου Xbox.</value>
   </data>

@@ -2841,6 +2841,9 @@ Redémarrer maintenant ?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 redémarre avec, et revient en arrière si vous ne le gardez pas.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Appliqué tout de suite, et annulé si vous ne le gardez pas.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Les paramètres propres à la console, comme dans les Paramètres de la console de l'Interface Xbox.</value>
   </data>

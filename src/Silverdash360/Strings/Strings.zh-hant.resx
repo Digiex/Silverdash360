@@ -2841,6 +2841,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 會以此設定重新啟動，除非您保留，否則會恢復原設定。</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>立即生效，若不保留則會還原。</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>主機本身的設定，與 Xbox 設定畫面的主機設定相同。</value>
   </data>

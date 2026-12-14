@@ -2841,6 +2841,9 @@ Start på nytt nå?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 starter på nytt med den, og går tilbake hvis du ikke beholder den.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Vises med en gang og går tilbake hvis du ikke beholder den.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Konsollens egne innstillinger, slik Konsollinnstillinger i Xbox-dashbordet har dem.</value>
   </data>

@@ -2841,6 +2841,9 @@ Genstart nu?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 starter igen med den og går tilbage, medmindre du beholder den.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Vises med det samme og skifter tilbage, medmindre du beholder den.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Konsollens egne indstillinger, som Konsolindstillinger i Xbox Dashboard har dem.</value>
   </data>

@@ -2841,6 +2841,9 @@ Nu opnieuw opstarten?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 start ermee opnieuw en gaat terug als je het niet behoudt.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Wordt meteen getoond en gaat terug als je het niet behoudt.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>De eigen instellingen van de console, zoals de Console-instellingen van het Xbox Dashboard.</value>
   </data>

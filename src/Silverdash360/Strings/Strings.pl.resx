@@ -2949,6 +2949,9 @@ Uruchomić ponownie teraz?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 uruchomi się ponownie z tym ustawieniem i wróci, jeśli go nie zachowasz.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Zostanie zastosowane od razu i cofnięte, jeśli go nie zachowasz.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Ustawienia samej konsoli, jak w Ustawieniach konsoli w interfejsie głównym konsoli Xbox.</value>
   </data>

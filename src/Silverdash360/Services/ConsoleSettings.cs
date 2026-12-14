@@ -25,6 +25,12 @@ namespace Silverdash360.Services
         NextStart,
         /// <summary>A field of a page's own, taken when the page is done (Date and Time's).</summary>
         Draft,
+        /// <summary>
+        /// A display setting shown at once, while Silverdash360 runs; where
+        /// the display can't change while it runs, when it starts again,
+        /// which it does at once.
+        /// </summary>
+        ChangeDisplay,
     }
 
     /// <summary>A choice of a console setting: what it's called and the value stored.</summary>
@@ -369,7 +375,7 @@ namespace Silverdash360.Services
             {
                 Group = Display, Title = Strings.Get("Console.ScreenFormat"),
                 Description = Strings.Get("Console.ScreenFormat.Description"),
-                Effect = SettingEffect.RestartDashboard,
+                Effect = SettingEffect.ChangeDisplay,
                 Choices = Choices(Choice(Strings.Get("Console.ScreenFormat.Normal"), 0), Choice(Strings.Get("Console.ScreenFormat.Widescreen"), Widescreen)),
                 Read = () => XConfig.GetU32(User, VideoFlags) & Widescreen,
                 Write = v => XConfig.SetBits(User, VideoFlags, Widescreen | Letterbox, v),
@@ -384,7 +390,7 @@ namespace Silverdash360.Services
                 {
                     Group = Display, Title = digital ? Strings.Get("Console.ReferenceLevels") : Strings.Get("Console.BlackLevel"),
                     Description = Strings.Get("Console.ReferenceLevels.Description"),
-                    Effect = SettingEffect.RestartDashboard,
+                    Effect = SettingEffect.ChangeDisplay,
                     Choices = Choices(Choice(Strings.Get("Console.ReferenceLevels.Standard"), 3), Choice(Strings.Get("Console.ReferenceLevels.Intermediate"), 2), Choice(digital ? Strings.Get("Console.ReferenceLevels.Expanded") : Strings.Get("Console.BlackLevel.Extended"), 1)),
                     Read = () =>
                     {
@@ -412,7 +418,7 @@ namespace Silverdash360.Services
                 {
                     Group = Display, Title = Strings.Get("Console.ColorSpace"),
                     Description = Strings.Get("Console.ColorSpace.Description"),
-                    Effect = SettingEffect.RestartDashboard,
+                    Effect = SettingEffect.ChangeDisplay,
                     Choices = Choices(Choice(Strings.Get("Console.ColorSpace.Auto"), 7), Choice(Strings.Get("Console.ColorSpace.Source"), 6), Choice("RGB", 0), Choice("YCbCr709", 2), Choice("YCbCr601", 1)),
                     Read = () => XConfig.GetU32(User, VideoOptions) & 7,
                     Write = v => XConfig.SetVideoOption(1, v),
@@ -1229,6 +1235,25 @@ namespace Silverdash360.Services
             }
             Log.Write("VdSetDisplayMode: {0:X8}", XConfig.ApplyDisplayMode());
             return false;
+        }
+
+        /// <summary>Whether display settings can change while Silverdash360 runs: the kit's display is the console's.</summary>
+        public static bool DisplayChangesLive
+        {
+            get
+            {
+                Adk360.Platform.XsdkGpu gpu = Adk360.Platform.XboxApp.Gpu;
+                return gpu != null && gpu.HasDisplay;
+            }
+        }
+
+        /// <summary>
+        /// Shows a display setting just written, while Silverdash360 runs
+        /// (true), or takes it into the kernel's mode for a start again (false).
+        /// </summary>
+        public static bool ChangeDisplay()
+        {
+            return ApplyDisplay();
         }
 
         public sealed class Trial

@@ -2841,6 +2841,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 がその設定で再起動し、保持しなければ元に戻ります。</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>すぐに反映され、保持しなければ元に戻ります。</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Xbox ダッシュボードの本体の設定と同じ、本体自体の設定です。</value>
   </data>

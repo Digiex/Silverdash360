@@ -2841,6 +2841,9 @@ Riavviare ora?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 si riavvia con essa e torna indietro se non la mantieni.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Viene applicata subito e torna indietro se non la mantieni.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Le impostazioni della console, come nelle Impostazioni console di Xbox Dashboard.</value>
   </data>

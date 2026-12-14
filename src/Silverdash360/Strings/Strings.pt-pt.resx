@@ -1113,6 +1113,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>O Silverdash360 reinicia com ela e volta atrás, a menos que a mantenha.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>É aplicada de imediato e volta atrás, a menos que a mantenha.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>As definições da própria consola, como nas Definições da Consola do Menu Xbox.</value>
   </data>

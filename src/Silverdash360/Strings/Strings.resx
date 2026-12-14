@@ -3770,6 +3770,10 @@ Restart now?</value>
     <value>Silverdash360 starts again in it, and goes back unless you keep it.</value>
     <comment>When a display setting takes effect</comment>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>It's shown at once, and goes back unless you keep it.</value>
+    <comment>When a display setting takes effect: it changes while Silverdash360 runs</comment>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>The console's own settings, as the Xbox Dashboard's Console Settings have them.</value>
     <comment>Text under the page title</comment>

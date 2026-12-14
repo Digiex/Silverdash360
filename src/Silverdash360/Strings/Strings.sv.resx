@@ -2841,6 +2841,9 @@ Starta om nu?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 startas om med den och återgår om du inte behåller den.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Visas direkt och återställs om du inte behåller den.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Konsolens egna inställningar, så som Konsolinställningar i Xbox Dashboard har dem.</value>
   </data>

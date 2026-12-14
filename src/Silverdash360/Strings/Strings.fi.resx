@@ -2841,6 +2841,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 käynnistyy uudelleen sillä ja palaa takaisin, ellet säilytä sitä.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Näytetään heti, ja se palautetaan, ellet pidä sitä.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Konsolin omat asetukset, kuten ne ovat Xbox Dashboardin konsoliasetuksissa.</value>
   </data>

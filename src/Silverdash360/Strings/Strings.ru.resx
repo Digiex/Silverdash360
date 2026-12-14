@@ -2949,6 +2949,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 перезапустится с этим параметром и вернет прежний, если вы его не сохраните.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Применяется сразу и отменяется, если вы его не сохраните.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Собственные настройки консоли, как в разделе «Настройки консоли» панели управления Xbox.</value>
   </data>

@@ -2841,6 +2841,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360이 이 설정으로 다시 시작되며, 유지하지 않으면 원래대로 돌아갑니다.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>즉시 적용되며, 유지하지 않으면 원래대로 돌아갑니다.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Xbox 대시보드의 본체 설정과 같은 본체 자체의 설정입니다.</value>
   </data>

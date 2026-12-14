@@ -2841,6 +2841,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>A Silverdash360 újraindul vele, és visszaáll, ha nem tartod meg.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Azonnal megjelenik, és visszaáll, ha nem tartja meg.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>A konzol saját beállításai, ahogy az Xbox irányítópult Konzolbeállítások részében vannak.</value>
   </data>

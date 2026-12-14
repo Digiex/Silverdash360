@@ -2841,6 +2841,9 @@
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 bu ayarla yeniden başlar ve siz korumazsanız geri döner.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Hemen uygulanır ve korumazsanız geri alınır.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Konsolun kendi ayarları, Xbox Panosu'ndaki Konsol Ayarları gibi.</value>
   </data>

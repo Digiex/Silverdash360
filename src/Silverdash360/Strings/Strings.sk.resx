@@ -2895,6 +2895,9 @@ Reštartovať teraz?</value>
   <data name="SystemSettings.Effect.TestDisplay" xml:space="preserve">
     <value>Silverdash360 sa s ním znova spustí a vráti sa späť, ak ho neponecháte.</value>
   </data>
+  <data name="SystemSettings.Effect.TestDisplayNow" xml:space="preserve">
+    <value>Prejaví sa hneď a vráti sa späť, ak ho neponecháte.</value>
+  </data>
   <data name="SystemSettings.Intro" xml:space="preserve">
     <value>Vlastné nastavenia konzoly, ako ich má Panel Xbox v Nastaveniach konzoly.</value>
   </data>
