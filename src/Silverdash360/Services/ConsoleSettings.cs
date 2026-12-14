@@ -1091,8 +1091,11 @@ namespace Silverdash360.Services
             return page.Value ?? group;
         }
 
-        /// <summary>Changes a display setting on trial: the old value is kept to put back.</summary>
-        public static void StartTrial(ConsoleSetting setting, SettingChoice choice)
+        /// <summary>
+        /// Changes a display setting on trial: the old value is kept to put back. True when the output changed while
+        /// Silverdash360 runs; false when it has to start again to show it.
+        /// </summary>
+        public static bool StartTrial(ConsoleSetting setting, SettingChoice choice)
         {
             uint old = setting.Read();
             if (setting.ResolutionPack != uint.MaxValue && !Override(choice.Value, choice.Interlaced, 0))
@@ -1109,7 +1112,7 @@ namespace Silverdash360.Services
             }
             SaveTrial(trial);
             Log.Write("Console setting {0} on trial: {1:X8}, was {2:X8}", setting.Title, choice.Value, old);
-            ApplyDisplay();
+            return ApplyDisplay();
         }
 
         // The mode on trial, taken again at each start (DisplayModes).
@@ -1170,9 +1173,10 @@ namespace Silverdash360.Services
         /// <summary>
         /// Turns the setting on trial down: the old value back, or for a
         /// resolution on HDMI, DVI or VGA the next timing to try, which is
-        /// then on trial (true). Silverdash360 is then started again.
+        /// then on trial (true). live says whether the output changed while
+        /// Silverdash360 runs; when it didn't, Silverdash360 is started again.
         /// </summary>
-        public static bool RevertTrial(Trial trial)
+        public static bool RevertTrial(Trial trial, out bool live)
         {
             trial.Setting.Write(trial.Old);
             uint pack = trial.Setting.ResolutionPack;
@@ -1187,7 +1191,7 @@ namespace Silverdash360.Services
                     SaveMode(trial);
                     SaveTrial(trial);
                     Log.Write("Console setting {0}: trying timing {1}", trial.Setting.Title, trial.Timing);
-                    ApplyDisplay();
+                    live = ApplyDisplay();
                     return true;
                 }
                 XConfig.ClearDisplayModeOverride();
@@ -1200,17 +1204,31 @@ namespace Silverdash360.Services
             }
             AppStorage.Delete(TrialFile);
             Log.Write("Console setting {0} put back: {1:X8}", trial.Setting.Title, trial.Old);
-            ApplyDisplay();
+            live = ApplyDisplay();
             return false;
         }
 
-        // A new start alone keeps the output's mode: the kernel takes the
-        // settings and the override now (VdSetDisplayMode), and Silverdash360
-        // then opens its display again
-        // at the new size.
-        private static void ApplyDisplay()
+        // The output put in the mode the settings and the override give now,
+        // as the Xbox Dashboard does it, while Silverdash360 runs: the kit
+        // changes it between frames, and the Guide follows (true). Where it
+        // can't (no display, or a monitor size the kit scales to itself), or
+        // the kernel refuses the mode, the kernel takes the settings and the
+        // override now (VdSetDisplayMode), and Silverdash360 has to start again
+        // to open its display at the new size (false).
+        private static bool ApplyDisplay()
         {
+            Adk360.Platform.XsdkGpu gpu = Adk360.Platform.XboxApp.Gpu;
+            if (gpu != null && gpu.HasDisplay)
+            {
+                Adk360.Platform.DisplayReset reset = gpu.ResetDisplay();
+                Log.Write("The display changed while running: {0}", reset);
+                if (reset == Adk360.Platform.DisplayReset.Changed || reset == Adk360.Platform.DisplayReset.ChangedSizeKept)
+                {
+                    return true;
+                }
+            }
             Log.Write("VdSetDisplayMode: {0:X8}", XConfig.ApplyDisplayMode());
+            return false;
         }
 
         public sealed class Trial

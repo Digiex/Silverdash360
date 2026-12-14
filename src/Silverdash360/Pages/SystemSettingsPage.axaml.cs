@@ -452,11 +452,12 @@ namespace Silverdash360.Pages
 
         private void Take(SettingChoice choice)
         {
+            bool live = false;
             try
             {
                 if (chosen.Effect == SettingEffect.TestDisplay)
                 {
-                    ConsoleSettings.StartTrial(chosen, choice);
+                    live = ConsoleSettings.StartTrial(chosen, choice);
                 }
                 else
                 {
@@ -475,8 +476,16 @@ namespace Silverdash360.Pages
             }
             switch (chosen.Effect)
             {
-                case SettingEffect.RestartDashboard:
                 case SettingEffect.TestDisplay:
+                    // Shown already: asked here whether to keep it, as after a start in it.
+                    if (live)
+                    {
+                        ShowTrial();
+                        break;
+                    }
+                    StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
+                    break;
+                case SettingEffect.RestartDashboard:
                     StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
                     break;
                 case SettingEffect.RestartConsole:
@@ -722,14 +731,26 @@ namespace Silverdash360.Pages
                 Back();
                 return;
             }
-            bool retrying = false;
+            bool retrying = false, live = false;
             try
             {
-                retrying = ConsoleSettings.RevertTrial(trial);
+                retrying = ConsoleSettings.RevertTrial(trial, out live);
             }
             catch (Exception e)
             {
                 Log.Write("Console setting {0} wasn't put back: {1}", trial.Setting.Title, e);
+            }
+            if (live)
+            {
+                // The next timing on trial, asked about again; or the old setting shown, and back to the page.
+                if (retrying)
+                {
+                    ShowTrial();
+                    return;
+                }
+                trial = null;
+                Back();
+                return;
             }
             StartAgain(retrying ? Strings.Get("SystemSettings.Trial.Retrying")
                                 : Strings.Get("SystemSettings.Trial.GoingBack"), trial.Setting.Group);
