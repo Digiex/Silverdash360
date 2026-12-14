@@ -553,7 +553,8 @@ namespace Silverdash360.Pages
             }
             Point? at = headers.TranslatePoint(new Point(0, 0), topBar);
             double room = topBar.Bounds.Width - Hub.TopRight.Bounds.Width - (at.HasValue ? at.Value.X : 0) - 24;
-            double[][] steps = { new[] { 26.0, 30 }, new[] { 26.0, 20 }, new[] { 24.0, 18 }, new[] { 22.0, 14 }, new[] { 20.0, 12 } };
+            double[][] steps = { new[] { 26.0, 30 }, new[] { 26.0, 20 }, new[] { 24.0, 18 }, new[] { 22.0, 14 }, new[] { 20.0, 12 },
+                new[] { 18.0, 12 }, new[] { 17.0, 10 }, new[] { 16.0, 10 } };
             foreach (double[] step in steps)
             {
                 // Each name as wide as its bold form, the selected one's (the hub sizes them so).
