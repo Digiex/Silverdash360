@@ -50,6 +50,7 @@ namespace Silverdash360.Native
         /// <summary>The network configuration, its plaintext from 0x1C on (see <see cref="NetConfig"/>).</summary>
         public static byte[] LoadParameters()
         {
+            Start();
             using (NativeBuffer buffer = new NativeBuffer(ParametersSize))
             {
                 XnpLoadConfigParams(Caller, buffer.Address);
@@ -60,6 +61,7 @@ namespace Silverdash360.Native
         /// <summary>Saves the configuration and takes it into use, as the Xbox Dashboard does (0x922DF4F8).</summary>
         public static void SaveParameters(byte[] parameters)
         {
+            Start();
             using (NativeBuffer buffer = new NativeBuffer(parameters))
             {
                 int result = XnpSaveConfigParams(Caller, buffer.Address);
@@ -73,6 +75,7 @@ namespace Silverdash360.Native
         /// <summary>What the network uses now: flags, IP, mask, gateway, DNS (0x3A bytes).</summary>
         public static byte[] ConfigStatus()
         {
+            Start();
             using (NativeBuffer buffer = new NativeBuffer(0x40))
             {
                 XnpGetConfigStatus(Caller, buffer.Address);
@@ -82,12 +85,14 @@ namespace Silverdash360.Native
 
         public static uint LinkStatus()
         {
+            Start();
             return XNetGetEthernetLinkStatus(Caller);
         }
 
         /// <summary>A wireless option's bytes, or null when the adapter doesn't answer it.</summary>
         public static byte[] GetOption(uint option, int size)
         {
+            Start();
             using (NativeBuffer value = new NativeBuffer(size))
             using (NativeBuffer length = new NativeBuffer(4))
             {
@@ -103,6 +108,7 @@ namespace Silverdash360.Native
 
         public static void SetOption(uint option, byte[] value)
         {
+            Start();
             using (NativeBuffer buffer = new NativeBuffer(value))
             {
                 int result = XNetSetOpt(Caller, option, buffer.Address, (uint)value.Length);
@@ -116,6 +122,7 @@ namespace Silverdash360.Native
         /// <summary>Starts a wireless scan (OID_802_11_BSSID_LIST_SCAN, asked with no buffer).</summary>
         public static void StartScan()
         {
+            Start();
             using (NativeBuffer length = new NativeBuffer(4))
             {
                 XNetGetOpt(Caller, 0x0D01021A, 0, length.Address);
@@ -150,6 +157,29 @@ namespace Silverdash360.Native
                 return null;
             }
             return address;
+        }
+
+        private static bool started;
+
+        // XAM's network calls need the title's network started first: the debug XAM on a devkit stops in the debugger
+        // when it isn't, and a retail one fails them. xsdk starts it with the first socket, which may not have been
+        // made yet (System settings shown at once after a restart), so one is made and closed here.
+        private static void Start()
+        {
+            if (started)
+            {
+                return;
+            }
+            started = true;
+            try
+            {
+                new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetwork,
+                    System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Tcp).Dispose();
+            }
+            catch (Exception e)
+            {
+                Core.Log.Write("The network didn't start: {0}", e.Message);
+            }
         }
     }
 }
