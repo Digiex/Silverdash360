@@ -278,16 +278,16 @@ namespace Silverdash360.Pages
             }
             progressFill.Width = 60;
             progressing = new CancellationTokenSource();
-            new Animation
+            // Over and over (the kit's AnimationLoop: Avalonia's RunAsync refuses a looping animation).
+            _ = new Animation
             {
                 Duration = TimeSpan.FromMilliseconds(1200),
-                IterationCount = IterationCount.Infinite,
                 Children =
                 {
                     new KeyFrame { Cue = new Cue(0), Setters = { new Setter(TranslateTransform.XProperty, -60d) } },
                     new KeyFrame { Cue = new Cue(1), Setters = { new Setter(TranslateTransform.XProperty, progressTrack.Width) } },
                 },
-            }.RunAsync(progressFill, progressing.Token);
+            }.RunLoopingAsync(progressFill, progressing.Token);
         }
 
         // The sections show the theme, settings by name, so they're redrawn.
