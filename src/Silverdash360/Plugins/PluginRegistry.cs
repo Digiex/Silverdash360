@@ -2,8 +2,8 @@
 // at the start without loading anything, and plugin.dll, an assembly with [assembly: SilverdashPlugin(...)].
 //
 // Discover reads every plugin.json before the shelves are made (a plugin may declare shelves of its own). LoadAssemblies
-// loads the assemblies of those that are on, before the shell is made: each from its native image, compiled on the
-// console the first time (PluginImages, a restart each), else through the JIT. StartAll, once the home is shown, makes
+// loads the assemblies of those that are on, before the shell is made: each from its native image, which PluginImages
+// had compiled on the console (all that need it in one restart), else through the JIT. StartAll, once the home is shown, makes
 // each plugin and calls its Start on a worker thread, then lists the titles the plugins registered and hands them to
 // the library. A plugin is off when the settings say so, when a file named plugins-off is beside default.xex, when it
 // was built for another PluginHost.ApiVersion, when its assembly's name is taken, and for the rest of the run when
@@ -197,7 +197,7 @@ namespace Silverdash360.Plugins
                         }
                     }
                 }
-                if (info.Api != PluginHost.ApiVersion)
+                if (!PluginHost.Takes(info.Api))
                 {
                     Fail(info, Strings.Format("Plugins.State.Api", info.Api, PluginHost.ApiVersion));
                 }
@@ -232,14 +232,50 @@ namespace Silverdash360.Plugins
 
         // Loading them.
 
-        /// <summary>
-        /// Loads the assemblies of the plugins that are on, before the shell is made; a native image to compile starts
-        /// the dashboard again for it, and this doesn't return.
-        /// </summary>
+        /// <summary>The plugins that are on, for their native images.</summary>
+        internal static List<PluginImages.Wanted> ImagesWanted()
+        {
+            List<PluginImages.Wanted> wanted = new List<PluginImages.Wanted>();
+            foreach (PluginInfo info in All.Where(p => p.State == PluginState.Found && NameAssembly(p) && !IsTaken(p)))
+            {
+                wanted.Add(new PluginImages.Wanted
+                {
+                    Name = info.AssemblyName, Path = Path.GetFullPath(Path.Combine(info.Folder, AssemblyFile)), Title = info.Name,
+                });
+            }
+            return wanted;
+        }
+
+        /// <summary>The names of every plugin's assembly, on or off.</summary>
+        internal static List<string> AssemblyNames()
+        {
+            return All.Where(NameAssembly).Select(p => p.AssemblyName).ToList();
+        }
+
+        // Reads a plugin's assembly's name where plugin.json doesn't give it; whether it has one.
+        private static bool NameAssembly(PluginInfo info)
+        {
+            string path = Path.GetFullPath(Path.Combine(info.Folder, AssemblyFile));
+            if (info.AssemblyName == null && File.Exists(path))
+            {
+                info.AssemblyName = AssemblyNameOf(info, path);
+            }
+            return info.AssemblyName != null && File.Exists(path);
+        }
+
+        // Whether the app, another plugin or a shell has an assembly of the plugin's name.
+        private static bool IsTaken(PluginInfo info)
+        {
+            string name = info.AssemblyName;
+            return AppDomain.CurrentDomain.GetAssemblies().Any(a => string.Equals(a.GetName().Name, name, StringComparison.OrdinalIgnoreCase)) ||
+                   All.Any(p => p != info && p.AssemblyName != null && string.Equals(p.AssemblyName, name, StringComparison.OrdinalIgnoreCase)) ||
+                   ShellRegistry.Ids.Contains(name, StringComparer.OrdinalIgnoreCase);
+        }
+
+        /// <summary>Loads the assemblies of the plugins that are on, before the shell is made and after PluginImages.Prepare.</summary>
         public static void LoadAssemblies()
         {
             AppDomain.CurrentDomain.AssemblyResolve += ResolveFromPlugins;
-            string[] taken = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetName().Name).ToArray();
             foreach (PluginInfo info in All.Where(p => p.State == PluginState.Found))
             {
                 long at = Environment.TickCount64;
@@ -250,16 +286,12 @@ namespace Silverdash360.Plugins
                     {
                         throw new FileNotFoundException("no " + AssemblyFile);
                     }
-                    string assemblyName = info.AssemblyName ?? AssemblyNameOf(info, path);
-                    if (assemblyName != null && (taken.Contains(assemblyName, StringComparer.OrdinalIgnoreCase) ||
-                        All.Any(p => p != info && p.AssemblyName != null && string.Equals(p.AssemblyName, assemblyName, StringComparison.OrdinalIgnoreCase)) ||
-                        ShellRegistry.Ids.Contains(assemblyName, StringComparer.OrdinalIgnoreCase)))
+                    if (NameAssembly(info) && IsTaken(info))
                     {
-                        throw new InvalidOperationException(Strings.Format("Plugins.State.NameTaken", assemblyName));
+                        throw new InvalidOperationException(Strings.Format("Plugins.State.NameTaken", info.AssemblyName));
                     }
-                    info.AssemblyName = assemblyName;
-                    // Its native image when its name is known, else through the JIT.
-                    Assembly assembly = (assemblyName != null ? PluginImages.Load(assemblyName, path) : null) ?? Assembly.LoadFrom(path);
+                    // From its native image when it has one, else through the JIT.
+                    Assembly assembly = PluginImages.Load(info.AssemblyName, path);
                     SilverdashPluginAttribute mark = assembly.GetCustomAttribute<SilverdashPluginAttribute>();
                     if (mark == null)
                     {
@@ -269,7 +301,7 @@ namespace Silverdash360.Plugins
                     {
                         throw new InvalidOperationException("its assembly's id, " + mark.Id + ", isn't " + info.Id);
                     }
-                    if (mark.ApiVersion != PluginHost.ApiVersion)
+                    if (!PluginHost.Takes(mark.ApiVersion))
                     {
                         throw new InvalidOperationException(Strings.Format("Plugins.State.Api", mark.ApiVersion, PluginHost.ApiVersion));
                     }
@@ -335,6 +367,11 @@ namespace Silverdash360.Plugins
                 return;
             }
             started = true;
+            StartLoaded();
+        }
+
+        private static void StartLoaded()
+        {
             List<PluginInfo> loaded = All.Where(p => p.State == PluginState.Loaded).ToList();
             if (loaded.Count == 0)
             {
@@ -369,20 +406,57 @@ namespace Silverdash360.Plugins
             }) { IsBackground = true, Name = "Plugins" }.Start();
         }
 
-        /// <summary>Stops the plugins that run, before Silverdash ends or starts again.</summary>
+        // How long the plugins have to stop, all together: one that hangs doesn't keep a game from starting.
+        private const int StopMs = 2000;
+
+        /// <summary>
+        /// Stops the plugins that run, before Silverdash ends or starts again. Where it then doesn't end, as when a title
+        /// can't be started, <see cref="StartStopped"/> starts them again.
+        /// </summary>
         public static void StopAll()
         {
-            foreach (PluginInfo info in All.Where(p => p.State == PluginState.Running))
+            List<PluginInfo> running = All.Where(p => p.State == PluginState.Running).ToList();
+            if (running.Count == 0)
             {
-                try
-                {
-                    info.Plugin.Stop();
-                }
-                catch (Exception e)
-                {
-                    Log.Write("Plugins: {0}'s Stop: {1}", info.Id, e.Message);
-                }
+                return;
             }
+            Thread stopping = new Thread(delegate()
+            {
+                foreach (PluginInfo info in running)
+                {
+                    try
+                    {
+                        info.Plugin.Stop();
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("Plugins: {0}'s Stop: {1}", info.Id, e.Message);
+                    }
+                    info.State = PluginState.Loaded;
+                }
+            }) { IsBackground = true, Name = "Plugins stopping" };
+            stopping.Start();
+            if (!stopping.Join(StopMs))
+            {
+                Log.Write("Plugins: {0} didn't stop in {1} ms",
+                          string.Join(", ", running.Where(p => p.State == PluginState.Running).Select(p => p.Id)), StopMs);
+            }
+        }
+
+        /// <summary>Makes and starts again the plugins StopAll stopped.</summary>
+        public static void StartStopped()
+        {
+            if (started)
+            {
+                StartLoaded();
+            }
+        }
+
+        /// <summary>Whether a plugin is there and on, running or about to be, so that its titles are or will be listed.</summary>
+        public static bool IsOn(string id)
+        {
+            PluginInfo info = Find(id);
+            return info != null && info.State != PluginState.Off && info.State != PluginState.Failed;
         }
 
         /// <summary>Turns a plugin on or off from the next start.</summary>
@@ -562,6 +636,7 @@ namespace Silverdash360.Plugins
                     MenuEntry entry = info.Host.MainSetting();
                     if (entry != null)
                     {
+                        entry.Run = info.Host.Guard(entry.Run);
                         entries.Add(entry);
                     }
                 }

@@ -50,6 +50,7 @@ namespace Silverdash360.Plugins
 
         protected override void OnNavigatedTo(NavigationArgs e)
         {
+            context.Status += OnStatus;
             content = PluginPages.Resolve(context, e.Query, e.Back);
             root.Children.Clear();
             if (content.View != null)
@@ -65,8 +66,18 @@ namespace Silverdash360.Plugins
             FocusHelper.Focus(items);
         }
 
+        // A plugin's message (PluginHost.ShowStatus) or a failure of its, in the page's own footer.
+        private void OnStatus(object sender, StatusEventArgs e)
+        {
+            if (status != null)
+            {
+                status.Text = e.Text ?? "";
+            }
+        }
+
         protected override void OnNavigatedFrom()
         {
+            context.Status -= OnStatus;
             if (content == null)
             {
                 return;

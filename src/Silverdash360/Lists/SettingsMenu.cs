@@ -115,8 +115,10 @@ namespace Silverdash360.Lists
         /// <summary><see cref="VersionDetail"/> in the language shown.</summary>
         internal static string ShownVersion()
         {
-            return Strings.Format(BuildInfo.Changed ? "Settings.Version.DetailChanged" : "Settings.Version.Detail",
-                                  BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
+            string version = Strings.Format(BuildInfo.Changed ? "Settings.Version.DetailChanged" : "Settings.Version.Detail",
+                                            BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
+            // Native images missing or of another version: what they're of runs slowly, through the JIT.
+            return Adk360.NativeImages.MissingAppImages.Count == 0 ? version : Strings.Format("Settings.Version.Incomplete", version);
         }
 
         // The style in use; A shows the styles as a menu. Another picked is saved, then the dashboard starts again with
@@ -127,14 +129,15 @@ namespace Silverdash360.Lists
             return new MenuEntry
             {
                 Title = Strings.Get("Settings.Shell"),
-                Detail = Strings.Format("Settings.Shell.Detail", ShellName(current)),
+                Detail = ShellRegistry.Problem != null ? ShellRegistry.ProblemText
+                    : Strings.Format("Settings.Shell.Detail", ShellRegistry.NameOf(current)),
                 Run = () => context.OpenChoice(new ChoiceMenu
                 {
                     Title = Strings.Get("Settings.Shell"),
                     // The hub first, the rest by name.
                     Items = shells.OrderBy(s => string.Equals(s, HubShell.ShellId, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
-                                  .ThenBy(s => ShellName(s), StringComparer.CurrentCultureIgnoreCase)
-                                  .Select(s => new ChoiceMenu.Item { Key = s, Name = ShellName(s) }).ToList(),
+                                  .ThenBy(s => ShellRegistry.NameOf(s), StringComparer.CurrentCultureIgnoreCase)
+                                  .Select(s => new ChoiceMenu.Item { Key = s, Name = ShellRegistry.NameOf(s), Subtitle = ShellRegistry.FailedBefore(s) }).ToList(),
                     Current = current,
                     Pick = picked =>
                     {
@@ -142,8 +145,7 @@ namespace Silverdash360.Lists
                         {
                             return null;
                         }
-                        Settings.Set(ShellRegistry.SettingKey, picked);
-                        Settings.SaveNow();
+                        ShellRegistry.Pick(picked);
                         string restarting = Strings.Get("Settings.Shell.Restarting");
                         context.ShowStatus(restarting);
                         // After the page has said so, as the language page starts again.
@@ -156,12 +158,6 @@ namespace Silverdash360.Lists
                     },
                 }),
             };
-        }
-
-        private static string ShellName(string id)
-        {
-            return string.Equals(id, HubShell.ShellId, StringComparison.OrdinalIgnoreCase) ? Strings.Get("Settings.Shell.Hub")
-                   : id.Length > 0 ? char.ToUpperInvariant(id[0]) + id.Substring(1) : id;
         }
 
         // The folders scanned, as "Hdd1 Games\360, Hdd1 Games\OG".

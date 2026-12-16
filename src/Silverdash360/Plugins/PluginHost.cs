@@ -23,6 +23,14 @@ namespace Silverdash360.Plugins
         /// plugin declaring another isn't loaded. Raise it when they change incompatibly.
         /// </summary>
         public const int ApiVersion = 1;
+        /// <summary>The oldest version whose plugins still run: raise it only when one no longer would.</summary>
+        public const int OldestApiVersion = 1;
+
+        /// <summary>Whether a plugin built for a version runs here.</summary>
+        public static bool Takes(int api)
+        {
+            return api >= OldestApiVersion && api <= ApiVersion;
+        }
 
         private readonly PluginInfo info;
         private readonly DashboardContext context;
@@ -289,9 +297,7 @@ namespace Silverdash360.Plugins
                 return e.Message;
             }
             Log("launching {0} ({1})", path, commandLine ?? "no command line");
-            PluginRegistry.StopAll();
-            Silverdash360.Services.Settings.SaveNow();
-            Xam.XamLoaderLaunchTitleEx(device, deviceFolder, commandLine, 0);
+            SystemService.Leave(() => Xam.XamLoaderLaunchTitleEx(device, deviceFolder, commandLine, 0));
             return Strings.Format("System.Launch.Failed", Path.GetFileName(path));
         }
 
@@ -299,6 +305,24 @@ namespace Silverdash360.Plugins
         public void Log(string format, params object[] args)
         {
             Core.Log.Write("Plugin " + info.Id + ": " + (args.Length > 0 ? string.Format(format, args) : format));
+        }
+
+        // What the plugin does when the player chooses something of its, on the UI thread: an exception goes to the log
+        // and the footer. Null stays null, for an entry that does nothing.
+        internal Action Guard(Action run)
+        {
+            return run == null ? null : (Action)(() =>
+            {
+                try
+                {
+                    run();
+                }
+                catch (Exception e)
+                {
+                    Log("{0}", e);
+                    ShowStatus(Strings.Format("Plugins.Failed", info.Name, e.Message));
+                }
+            });
         }
 
         // A plugin's reader that throws gives no picture, not an error in the image queue.

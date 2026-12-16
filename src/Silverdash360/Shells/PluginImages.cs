@@ -1,14 +1,18 @@
-// A shell plugin's native image, compiled on the console itself the first time the plugin is used and loaded at every
-// start after that, so the plugin runs as compiled code as the app's own assemblies do, not through the JIT (Xbox360ADK
+// The native images of the plugins and the shell plugin in use, compiled on the console itself when they're new or
+// Silverdash360 is (an image fits only the framework and the app it was compiled against), and loaded at every start
+// after that, so they run as compiled code as the app's own assemblies do, not through the JIT (Xbox360ADK
 // library\Adk360.NativeImages, docs\aot.md "Compiling on the console").
 //
 // The kit compiles and loads an assembly beside default.xex (game:\<name>.dll, where the host's compiler and the
-// runtime's assembly list find it), so the plugin, Shells\<id>.dll, is copied there first. The compile runs in place of
-// the app: the title starts again, compiles (the app's splash and "Compiling, please wait" meanwhile) and starts the app
-// again, which loads the image. A compile that leaves no image isn't tried again for the same file (aot\<id>.tried):
-// the plugin runs through the JIT, as it does in a build whose host can't compile (-NoDll).
+// runtime's assembly list find it), so a plugin's DLL is copied there first. Prepare, at the start, finds every one that
+// needs an image and has them all compiled in one go: the title starts again, compiles them in place of the app, and
+// starts the app again, which loads the images. One that twice leaves no image isn't tried again until it or
+// Silverdash360 changes (aot\<name>.tried): it runs through the JIT, as all do in a build whose host can't compile
+// (-NoDll).
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using Adk360;
 using Silverdash360.Core;
@@ -18,62 +22,149 @@ namespace Silverdash360.Shells
     internal static class PluginImages
     {
         private const string AotFolder = "aot";
+        private const string TriedSuffix = ".tried";
+        // Compiles that leave no image: the first may have been cut off by the power.
+        private const int Tries = 2;
+
+        // The assemblies whose images are in place.
+        private static readonly HashSet<string> loaded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>An assembly to have compiled: its name, its file, and what the player calls it.</summary>
+        public sealed class Wanted
+        {
+            public string Name;
+            public string Path;
+            public string Title;
+        }
 
         /// <summary>
-        /// The plugin at <paramref name="path"/> as an assembly, from its native image when it has one; else the title
-        /// starts again to compile it (and this doesn't return), else null for the caller to load it through the JIT.
+        /// Puts the assemblies' native images in place, before any of them loads. Where some have none, the title starts
+        /// again to compile them, all in one go, and this doesn't return.
         /// </summary>
-        public static Assembly Load(string id, string path)
+        public static void Prepare(IEnumerable<Wanted> assemblies)
         {
-            string copy = Path.GetFullPath(id + ".dll");
-            bool copied;
-            try
+            List<Wanted> missing = new List<Wanted>();
+            foreach (Wanted wanted in assemblies)
             {
-                copied = Refresh(path, copy);
-            }
-            catch (Exception e)
-            {
-                Log.Write("Plugin images: can't copy {0} beside default.xex, so no native image: {1}", path, e.Message);
-                return null;
-            }
-            long started = Environment.TickCount64;
-            // A copy made just now isn't in the runtime's list of assemblies until the next start; nor its image.
-            if (!copied && NativeImages.Load(id))
-            {
-                Log.Write("Plugin images: {0}'s native image loaded in {1} ms", id, Environment.TickCount64 - started);
-                if (File.Exists(TriedFile(id)))
+                try
                 {
-                    File.Delete(TriedFile(id));
+                    string copy = CopyOf(wanted.Name);
+                    // A copy made just now isn't in the runtime's list of assemblies until the next start; nor its image.
+                    bool copied = Refresh(wanted.Path, copy);
+                    long started = Environment.TickCount64;
+                    if (!copied && NativeImages.Load(wanted.Name))
+                    {
+                        Log.Write("Plugin images: {0}'s native image loaded in {1} ms", wanted.Name, Environment.TickCount64 - started);
+                        loaded.Add(wanted.Name);
+                        File.Delete(TriedFile(wanted.Name));
+                        continue;
+                    }
+                    if (TimesTried(wanted.Name, copy) >= Tries)
+                    {
+                        Log.Write("Plugin images: {0} was compiled and has no image, so through the JIT", wanted.Name);
+                        continue;
+                    }
+                    missing.Add(wanted);
                 }
-                return Assembly.Load(new AssemblyName(id));
+                catch (Exception e)
+                {
+                    Log.Write("Plugin images: {0} has no native image: {1}", wanted.Name, e.Message);
+                }
             }
-            string stamp = Stamp(copy);
-            if (File.Exists(TriedFile(id)) && File.ReadAllText(TriedFile(id)) == stamp)
+            if (missing.Count > 0)
             {
-                string log = NativeImages.LastCompileLog;
-                Log.Write("Plugin images: {0} was compiled once and has no image, so through the JIT{1}", id,
-                          log.Length > 0 ? ": " + log.Trim() : "");
-                return null;
+                Compile(missing);
+            }
+        }
+
+        private static void Compile(List<Wanted> missing)
+        {
+            string log = NativeImages.LastCompileLog.Trim();
+            if (log.Length > 0)
+            {
+                Log.Write("Plugin images: the last compile said: {0}", log);
             }
             try
             {
                 Directory.CreateDirectory(AotFolder);
-                File.WriteAllText(TriedFile(id), stamp);
-                Log.Write("Plugin images: compiling {0}'s native image on the console; the dashboard starts again", id);
+                foreach (Wanted wanted in missing)
+                {
+                    string copy = CopyOf(wanted.Name);
+                    File.WriteAllText(TriedFile(wanted.Name), Stamp(copy) + "\n" + (TimesTried(wanted.Name, copy) + 1));
+                }
+                Log.Write("Plugin images: compiling {0} on the console; the dashboard starts again",
+                          string.Join(", ", missing.Select(w => w.Name)));
                 Console.Out.Flush();
-                NativeImages.CompileAndRestart(id);
+                // The host's own font has only English letters: the text is a picture, or else the host's own text.
+                NativeImages.CompileScreen = CompileScreen.Draw(
+                    Strings.Format("Plugins.Compiling", string.Join(", ", missing.Select(w => w.Title))));
+                NativeImages.CompileAndRestart(missing.Select(w => w.Name).ToList());
             }
             catch (NotSupportedException)
             {
-                // A -NoDll build: the copy would only be a second assembly of the same name.
-                Log.Write("Plugin images: this build can't compile on the console, so {0} runs through the JIT", id);
-                File.Delete(copy);
+                // A -NoDll build: a copy would only be a second assembly of the same name.
+                Log.Write("Plugin images: this build can't compile on the console, so the plugins run through the JIT");
+                foreach (Wanted wanted in missing)
+                {
+                    File.Delete(CopyOf(wanted.Name));
+                    File.Delete(TriedFile(wanted.Name));
+                }
             }
             catch (Exception e)
             {
-                Log.Write("Plugin images: can't compile {0}: {1}", id, e.Message);
+                Log.Write("Plugin images: can't compile: {0}", e.Message);
             }
-            return null;
+        }
+
+        /// <summary>
+        /// The assembly at <paramref name="path"/>: from its native image when <see cref="Prepare"/> put it in place, else
+        /// through the JIT.
+        /// </summary>
+        public static Assembly Load(string name, string path)
+        {
+            return name != null && loaded.Contains(name) ? Assembly.Load(new AssemblyName(name)) : Assembly.LoadFrom(path);
+        }
+
+        /// <summary>Takes off the images and copies of assemblies that are no plugin's or shell's any more.</summary>
+        public static void Prune(ICollection<string> keep)
+        {
+            try
+            {
+                if (!Directory.Exists(AotFolder))
+                {
+                    return;
+                }
+                foreach (string name in Directory.GetFiles(AotFolder).Select(Path.GetFileName)
+                                                 .Where(f => f.EndsWith(".hash") || f.EndsWith(TriedSuffix))
+                                                 .Select(Path.GetFileNameWithoutExtension).Distinct().ToList())
+                {
+                    if (!keep.Contains(name, StringComparer.OrdinalIgnoreCase))
+                    {
+                        Remove(name);
+                    }
+                }
+                NativeImages.Prune(keep.ToList());
+            }
+            catch (Exception e)
+            {
+                Log.Write("Plugin images: not tidied: {0}", e.Message);
+            }
+        }
+
+        /// <summary>Takes off an assembly's image and its copy, as when its plugin is replaced or removed.</summary>
+        public static void Remove(string name)
+        {
+            try
+            {
+                NativeImages.Remove(name);
+                File.Delete(TriedFile(name));
+                File.Delete(CopyOf(name));
+                Log.Write("Plugin images: {0}'s taken off", name);
+            }
+            catch (Exception e)
+            {
+                Log.Write("Plugin images: {0}'s not taken off: {1}", name, e.Message);
+            }
         }
 
         // Copies the plugin beside default.xex when the copy there differs; whether it did.
@@ -97,16 +188,34 @@ namespace Silverdash360.Shells
             return x.AsSpan().SequenceEqual(y);
         }
 
-        private static string TriedFile(string id)
+        private static string CopyOf(string name)
         {
-            return Path.Combine(AotFolder, id + ".tried");
+            return Path.GetFullPath(name + ".dll");
         }
 
-        // The file as it is: its size and when it was written.
+        private static string TriedFile(string name)
+        {
+            return Path.Combine(AotFolder, name + TriedSuffix);
+        }
+
+        // How many compiles of the file as it is, for this build, have been started.
+        private static int TimesTried(string name, string copy)
+        {
+            string file = TriedFile(name);
+            if (!File.Exists(file))
+            {
+                return 0;
+            }
+            string[] lines = File.ReadAllText(file).Split('\n');
+            int times;
+            return lines.Length > 1 && lines[0] == Stamp(copy) && int.TryParse(lines[1], out times) ? times : 0;
+        }
+
+        // The file as it is, its size and when it was written, and the build it would be compiled against.
         private static string Stamp(string file)
         {
             FileInfo info = new FileInfo(file);
-            return info.Length + " " + info.LastWriteTimeUtc.Ticks;
+            return info.Length + " " + info.LastWriteTimeUtc.Ticks + " " + typeof(PluginImages).Module.ModuleVersionId;
         }
     }
 }

@@ -222,9 +222,10 @@ namespace Silverdash360.Plugins
                         Subtitle = setting.Description,
                         Run = () =>
                         {
-                            if (setting.Run != null)
+                            Action run = host.Guard(setting.Run);
+                            if (run != null)
                             {
-                                setting.Run();
+                                run();
                             }
                             page.OnChanged();
                         },

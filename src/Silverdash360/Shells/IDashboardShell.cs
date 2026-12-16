@@ -139,12 +139,89 @@ namespace Silverdash360.Shells
             return hub;
         }
 
+        // The shell that last failed, as "<id>|<its file and the build it failed in>|<why>": it isn't tried at every start,
+        // but when it or Silverdash360 changes, or when it's picked again (Pick).
+        private const string FailedKey = "Shell.Failed";
+
+        /// <summary>Why the shell the setting names isn't the one in use; null when it is.</summary>
+        public static string Problem { get; private set; }
+
+        private static string PathOf(string id)
+        {
+            return Path.GetFullPath(Path.Combine(PluginFolder, id + ".dll"));
+        }
+
+        /// <summary>The shell plugin to use, for its native image; none for a built-in one, or one that failed.</summary>
+        internal static List<PluginImages.Wanted> ImagesWanted()
+        {
+            List<PluginImages.Wanted> wanted = new List<PluginImages.Wanted>();
+            string id = Settings.ReadNow(SettingKey);
+            if (!string.IsNullOrEmpty(id) && !File.Exists("shell-hub") && File.Exists(PathOf(id)) && FailedBefore(id) == null &&
+                !Factories.Any(f => string.Equals(f.Key, id, StringComparison.OrdinalIgnoreCase)))
+            {
+                wanted.Add(new PluginImages.Wanted { Name = id, Path = PathOf(id), Title = NameOf(id) });
+            }
+            return wanted;
+        }
+
+        /// <summary>A shell's name as settings shows it.</summary>
+        public static string NameOf(string id)
+        {
+            return string.Equals(id, HubShell.ShellId, StringComparison.OrdinalIgnoreCase) ? Strings.Get("Settings.Shell.Hub")
+                   : id.Length > 0 ? char.ToUpperInvariant(id[0]) + id.Substring(1) : id;
+        }
+
+        /// <summary>What to say about the shell that isn't in use, though the setting names it.</summary>
+        public static string ProblemText
+        {
+            get { return Strings.Format("Settings.Shell.Failed", NameOf(Settings.ReadNow(SettingKey) ?? ""), Problem); }
+        }
+
+        /// <summary>Saves the shell to start with; one that failed before is tried again.</summary>
+        public static void Pick(string id)
+        {
+            Settings.Set(SettingKey, id);
+            Settings.Set(FailedKey, "");
+            Settings.SaveNow();
+        }
+
+        // The file a shell is in, and the build it would run in.
+        private static string StampOf(string id)
+        {
+            FileInfo file = new FileInfo(PathOf(id));
+            return (file.Exists ? file.Length + " " + file.LastWriteTimeUtc.Ticks : "none") + " " + typeof(ShellRegistry).Module.ModuleVersionId;
+        }
+
+        /// <summary>Why a shell failed when it was last tried, if neither it nor the build has changed since; else null.</summary>
+        public static string FailedBefore(string id)
+        {
+            string[] parts = (Settings.ReadNow(FailedKey) ?? "").Split(new[] { '|' }, 3);
+            return parts.Length == 3 && string.Equals(parts[0], id, StringComparison.OrdinalIgnoreCase) && parts[1] == StampOf(id) ? parts[2] : null;
+        }
+
+        /// <summary>Notes that a shell failed, for the status line and settings, and so that the next start leaves it.</summary>
+        public static void Failed(string id, Exception e)
+        {
+            while (e is TargetInvocationException && e.InnerException != null)
+            {
+                e = e.InnerException;
+            }
+            Problem = e.Message.Replace('\n', ' ').Replace('\r', ' ');
+            Settings.Set(FailedKey, id + "|" + StampOf(id) + "|" + Problem);
+        }
+
         /// <summary>The shell the setting names, else the first (the hub); never throws for a plugin's sake.</summary>
         public static IDashboardShell Create(DashboardContext context)
         {
             string id = Settings.ReadNow(SettingKey);
             if (string.IsNullOrEmpty(id) || File.Exists("shell-hub"))
             {
+                return CreateHub(context);
+            }
+            Problem = FailedBefore(id);
+            if (Problem != null)
+            {
+                Log.Write("Shell: {0} failed before ({1}), the hub instead", id, Problem);
                 return CreateHub(context);
             }
             KeyValuePair<string, Func<DashboardContext, IDashboardShell>> chosen =
@@ -158,18 +235,42 @@ namespace Silverdash360.Shells
             try
             {
                 IDashboardShell plugin = LoadPlugin(id, context);
-                if (plugin != null)
-                {
-                    Log.Write("Shell: {0} from {1}", plugin.Id, plugin.GetType().Assembly.FullName);
-                    CurrentId = id;
-                    return plugin;
-                }
+                Log.Write("Shell: {0} from {1}", plugin.Id, plugin.GetType().Assembly.FullName);
+                CurrentId = id;
+                return plugin;
             }
             catch (Exception e)
             {
                 Log.Write("Shell: {0} failed, the hub instead: {1}", id, e);
+                Failed(id, e);
             }
             return CreateHub(context);
+        }
+
+        // The attribute's name, which a shell's assembly has among its metadata's strings.
+        private static readonly byte[] Mark = System.Text.Encoding.UTF8.GetBytes(nameof(DashboardShellAttribute));
+        private static readonly Dictionary<string, bool> known = new Dictionary<string, bool>();
+
+        // Whether a DLL in Shells\ is a shell, not a library one brought with it; read once, without loading it.
+        private static bool IsShell(string path)
+        {
+            lock (known)
+            {
+                bool shell;
+                if (!known.TryGetValue(path, out shell))
+                {
+                    try
+                    {
+                        shell = File.ReadAllBytes(path).AsSpan().IndexOf(Mark) >= 0;
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("Shell: can't read {0}: {1}", path, e.Message);
+                    }
+                    known[path] = shell;
+                }
+                return shell;
+            }
         }
 
         private static IEnumerable<string> PluginIds()
@@ -180,7 +281,7 @@ namespace Silverdash360.Shells
                 {
                     return new string[0];
                 }
-                return Directory.GetFiles(PluginFolder, "*.dll").Select(Path.GetFileNameWithoutExtension).ToList();
+                return Directory.GetFiles(PluginFolder, "*.dll").Where(IsShell).Select(Path.GetFileNameWithoutExtension).ToList();
             }
             catch (Exception e)
             {
@@ -189,37 +290,20 @@ namespace Silverdash360.Shells
             }
         }
 
-        // Shells\<id>.dll (from its native image, PluginImages), else an assembly of that name beside default.xex.
+        // Shells\<id>.dll (from its native image, PluginImages), else an assembly of that name beside default.xex. Throws,
+        // saying why, when it isn't a shell this build runs.
         private static IDashboardShell LoadPlugin(string id, DashboardContext context)
         {
-            string path = Path.GetFullPath(Path.Combine(PluginFolder, id + ".dll"));
-            Assembly assembly = null;
-            if (File.Exists(path))
-            {
-                try
-                {
-                    // Its native image, compiled on the console the first time; else through the JIT.
-                    assembly = PluginImages.Load(id, path) ?? Assembly.LoadFrom(path);
-                }
-                catch (Exception e)
-                {
-                    Log.Write("Shell: can't load {0}: {1}", path, e.Message);
-                }
-            }
-            if (assembly == null)
-            {
-                assembly = Assembly.Load(new AssemblyName(id));
-            }
+            string path = PathOf(id);
+            Assembly assembly = File.Exists(path) ? PluginImages.Load(id, path) : Assembly.Load(new AssemblyName(id));
             DashboardShellAttribute mark = assembly.GetCustomAttribute<DashboardShellAttribute>();
             if (mark == null)
             {
-                Log.Write("Shell: {0} has no DashboardShell attribute", assembly.FullName);
-                return null;
+                throw new InvalidOperationException(Strings.Get("Settings.Shell.NotAStyle"));
             }
             if (mark.ApiVersion != ApiVersion)
             {
-                Log.Write("Shell: {0} is built for version {1}, not {2}", mark.Id, mark.ApiVersion, ApiVersion);
-                return null;
+                throw new InvalidOperationException(Strings.Format("Settings.Shell.Api", mark.ApiVersion, ApiVersion));
             }
             if (!typeof(IDashboardShell).IsAssignableFrom(mark.Shell))
             {
@@ -227,7 +311,7 @@ namespace Silverdash360.Shells
                 Log.Write("Shell: {0} isn't an IDashboardShell of {1} (its references: {2})", mark.Shell.AssemblyQualifiedName,
                           typeof(IDashboardShell).Assembly.FullName,
                           string.Join(", ", assembly.GetReferencedAssemblies().Select(a => a.FullName)));
-                return null;
+                throw new InvalidOperationException(Strings.Get("Settings.Shell.NotAStyle"));
             }
             return (IDashboardShell)Activator.CreateInstance(mark.Shell, context);
         }
