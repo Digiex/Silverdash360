@@ -271,6 +271,10 @@ namespace Silverdash360.Pages
                 StopProgressing();
                 progressPanel.IsVisible = false;
                 status.IsVisible = true;
+                if (status.Text == Strings.Get("Hub.ReadingContent"))
+                {
+                    status.Text = "";
+                }
                 return;
             }
             progressPanel.IsVisible = true;
@@ -397,8 +401,9 @@ namespace Silverdash360.Pages
         private bool PrepareNext()
         {
             // Not while pictures are waiting: the image service drops the oldest requests past a few dozen, and a
-            // prepared section's tiles asking would push out those of the section shown.
-            if (shown && context.Images.Pending > 0)
+            // prepared section's tiles asking would push out those of the section shown. Nor while the splash screen
+            // is up, which waits for the pictures asked for: those of the sections would keep it there.
+            if (shown && (context.Images.Pending > 0 || Adk360.Platform.SplashScreen.IsHeld))
             {
                 return true;
             }
