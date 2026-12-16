@@ -265,8 +265,8 @@ profile").
 
 **The build is `-Aot`, its images in `.ni.dll` files beside the host** (since 2026-12-10): it needs no WSL, only the
 kit and xenia (or a devkit) to compile in, and its host can load native images made later, such as a shell plugin's
-compiled on the console (Xbox360ADK docs\aot.md, "Compiling on the console"; Silverdash doesn't do that yet, so
-plugins still run on the JIT). `-Aot -NoDll` links the images into
+compiled on the console (Xbox360ADK docs\aot.md, "Compiling on the console"), as `Shells/PluginImages.cs` has
+them compiled. `-Aot -NoDll` links the images into
 `default.xex` instead, in WSL against the runtime built from source; it reaches the hub about 0.3 s sooner ("XAML layouts",
 below, has both) and is what the table below was measured with, before 2026-12-10. From the launch to the hub's
 first frame, on the devkit:
@@ -535,15 +535,16 @@ updater swaps each file through `<name>.new` and `<name>.old`, so every name in 
 characters (the drive's 42 less four); the ADK cuts assemblies and images to 38 since 2026-12-13
 (`System.ComponentModel.EventBased~1.dll`).
 
-On the Avalonia build's first start, `UpdateService.CleanUp` reads the package's `files.txt` (the ADK writes it,
-every file of the package) and `ni.txt`, and moves each DLL beside `default.xex` that neither names into `bak`: the
-host loads every DLL in its folder, and the Silverlight build left about 70 (mscorlib, System, agcore, its `.ni.dll`
-images). A folder, not a `.bak` suffix: `Microsoft.Web.Media.SmoothStreaming.dll.bak` is 44 characters. Settings and
+An update moves every file it replaces into `bak`, under its own path, then each DLL beside `default.xex` that neither
+the package's `files.txt` (the ADK writes it, every file of the package) nor `ni.txt` names: the host loads every DLL in
+its folder, and the Silverlight build left about 70 (mscorlib, System, agcore, its `.ni.dll` images). `bak` then holds the
+version before, whole, until the next update empties it. The AutoUpdate build does the same before it starts this one.
+After a copy from a PC, `UpdateService.CleanUp` moves the leftover DLLs at the first start. A folder, not a `.bak` suffix: `Microsoft.Web.Media.SmoothStreaming.dll.bak` is 44 characters. Settings and
 the library in `Data` carry over.
 
 This build's own updater downloads the zip to `_release` in the dashboard's folder (the store's download, checked
 against the release's size and SHA-256), unpacks it there with SharpCompress, and renames each file into place, the
-old one to `.old` (deleted at the next start). Nothing of the zip is held in memory.
+old one into `bak`. Nothing of the zip is held in memory.
 
 Measured on the devkit (512 MB, retail memory):
 

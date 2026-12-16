@@ -21,11 +21,20 @@ A on a song or a video plays it, and then the rest of its kind in the folder. Wh
 | A | Plays and pauses |
 | LB and RB | 10 seconds back and on |
 | X and Y | The previous and the next in the folder |
-| Left and right, or the left stick | Moves along the bar; it plays from there once you let go |
+| Left and right, the left stick, or LT and RT | Moves along the bar, faster the further you push or pull; it plays from there once you let go |
+| Down, then left and right | Goes to the buttons under the bar; A presses one, up goes back to the bar |
 | Right stick, pressed | Shows and hides the details: formats, bit rates and frame rates |
 | B | Goes back |
 
-The controls show when you press a button and go away after four seconds of video.
+The controls show when you press a button and go away after four seconds of video. While a video plays, the console's screen saver stays off. A video pauses while the Guide is open and goes on when you close it; music keeps playing.
+
+**A media remote** works too: its play, pause, stop, skip, fast forward and rewind buttons do what they say in the player and for a slideshow. Elsewhere in Silverdash360, play opens what's selected, the skip buttons go to the next or the previous section, and fast forward and rewind move a screen along a shelf.
+
+### Audio tracks and subtitles
+
+When a video has more than one audio track, or has subtitles, buttons for them are after the others under the bar. A on one lists the tracks. Silverdash360 remembers the language you pick and uses it for the next videos that have it; until you pick one, the sound is in the console's language when there is one, and subtitles show only for what's marked as forced.
+
+Subtitles can be in the file (SRT, ASS, SSA, WebVTT and MP4 text), or in a file of their own beside the video with the same name, such as `Film.srt` or `Film.en.srt` for `Film.mkv`. They show as plain text. Subtitles that are pictures, as on DVDs and Blu-rays, aren't shown.
 
 Pictures go left and right, and A starts a slideshow.
 
@@ -37,11 +46,11 @@ Pictures go left and right, and A starts a slideshow.
 
 Nothing has to be installed on the console for them. RealMedia files are listed dimmed, and aren't played.
 
-Subtitles aren't shown. 720p plays well; 1080p depends on the file, and one with a high bitrate can drop frames or stutter. The Windows Media formats have had little testing on a console so far.
+720p plays well, HEVC included; 1080p depends on the file, and one with a high bitrate can drop frames or stutter. The Windows Media formats have had little testing on a console so far.
 
 ## Media servers
 
-A media server's files play straight from the server. If yours isn't listed:
+A media server's files play straight from the server. When the server offers a file in more than one form, Silverdash360 takes the first the console can keep up with. A server that stops answering for 15 seconds is given up on, and one that drops the connection is asked again. If yours isn't listed:
 
 - Check its DLNA sharing is on. In Plex it's **Settings, DLNA, Enable the DLNA server**.
 - The console and the server need to be on the same network, and the network has to pass multicast, which some Wi-Fi setups block.

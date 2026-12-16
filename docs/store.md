@@ -13,11 +13,13 @@ The store's list is read from GitHub when you stay on the section, and again aft
 
 Press A on an app, then **Install**. An app or game asks which drive it goes on, the hard drive or a USB drive: an app goes in that drive's `Apps` folder and a game in its `Games` folder, in a folder named as the store names it, such as `Apps\DashLaunch`. It's listed under games or apps as soon as it's in place. An app with several programs and no `default.xex` asks which one is listed; you can add another in the [file browser](settings.md#file-browser) later.
 
-The page shows the download and unpacking as they go. The package is unpacked in a hidden `Apps\_store` folder on the same drive and moved into place only when it's whole, so a failed install leaves nothing half done. Files keep the dates the archive gives them.
+The page shows the download and unpacking as they go, and **Cancel** there stops them. An install also stops by itself when the drive hasn't the room for it, or when the server sends nothing for a minute. The package is unpacked in a hidden `Apps\_store` folder on the same drive and moved into place only when it's whole, so a failed install leaves nothing half done. What a crash or a power cut leaves in `_store` is cleared the next time the store is read. Files keep the dates the archive gives them.
 
 **Replacing an install.** When the app's folder is already there, whether from the store or copied over by hand, Silverdash asks before replacing it, once the new release is unpacked. **Replace it** and **Keep the one that's there** each show their version, number of files, size and newest file's date, with the larger and the newer marked. The comparison counts only the files the new release has, so an emulator's saves or settings in the folder don't make the old one look bigger or newer. B keeps the one that's there. An **Update** doesn't ask: you picked it by its version.
 
-A **plugin** goes in Silverdash360's own `Plugins` folder, without asking for a drive. Silverdash is using its plugins while it runs, so a plugin installed or updated is put in place the next time it starts: **Restart Silverdash** on the plugin's page does that.
+A **plugin** goes in Silverdash360's own `Plugins` folder, without asking for a drive. Silverdash is using its plugins while it runs, so a plugin installed or updated is put in place the next time it starts: **Restart Silverdash** on the plugin's page does that. It's then compiled for the console, with any other new ones at the same time, and Silverdash360 starts once more: see [It starts twice after adding a plugin](troubleshooting.md#it-starts-twice-after-adding-a-plugin).
+
+Apps and plugins that need a newer Silverdash360 than yours aren't listed, and no update of one you have is offered until you've updated Silverdash360.
 
 Items that come in several downloads, or that go somewhere other than a folder of `Apps` or `Games` (such as a profile's packages or a drive's root), say so on their page and can't be installed from Silverdash yet. Shells can't either.
 

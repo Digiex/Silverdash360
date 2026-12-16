@@ -1,6 +1,6 @@
 # Getting around
 
-Silverdash360 has six sections across the top: **home**, **games**, **apps**, **media**, **me** and **settings**. LB and RB go from one to the next at once, and round from settings to home. Moving past the left or right end of a section goes to the next one too, but only as a move of its own: holding the D-pad or the stick, or pressing it again and again to run through a shelf, stops at the shelf's end, and a press after a short pause goes on. The bar at the bottom says what the buttons do where you are.
+Silverdash360 has seven sections across the top: **home**, **games**, **apps**, **store**, **media**, **me** and **settings**. A plugin can add its own. [The store](store.md) has homebrew to install. LB and RB go from one to the next at once, and round from settings to home. Moving past the left or right end of a section goes to the next one too, but only as a move of its own: holding the D-pad or the stick, or pressing it again and again to run through a shelf, stops at the shelf's end, and a press after a short pause goes on. The bar at the bottom says what the buttons do where you are.
 
 ![Home](images/home.webp)
 
@@ -18,6 +18,8 @@ Silverdash360 has six sections across the top: **home**, **games**, **apps**, **
 | LB, RB | Switch sections, and lists and filters on other pages |
 | LT, RT | A screen back or forward on the shelves |
 
+A USB keyboard works as well: the arrow keys move, Enter is A, Escape and Backspace go back, and Page Up and Page Down move a screen. So does a chatpad on the controller. Wherever there's something to type, such as in search, both type straight into it. For a media remote, see [Playing](media.md#playing).
+
 ## Home
 
 **Jump back in** has the titles you played last, with the disc in the drive first. A starts a title, and START shows its details. Below it, **apps** has the apps installed. Y opens and closes the disc tray.
@@ -32,7 +34,7 @@ Silverdash360 works with nobody signed in: the games, apps and media are the con
 
 ## Search
 
-X opens search from home and the shelves. Type with the on-screen keyboard (A types, X deletes), and the results update as you type: titles by name, publisher or title ID. Its keys are the language's letters. Y opens the console's own keyboard, with every letter and symbol; what you type there goes into the search. Accents don't count, so `pokemon` finds Pokémon. Move right to the results.
+X opens search from home and the shelves. Type with the on-screen keyboard (A types, X deletes), a USB keyboard or a chatpad, and the results update as you type: titles by name, publisher or title ID. The on-screen keyboard has the letters of the language Silverdash360 is in. Y opens the console's own keyboard, with every letter and symbol; what you type there goes into the search. Accents don't count, so `pokemon` finds Pokémon. Move right to the results.
 
 ![Search](images/search.webp)
 

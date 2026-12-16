@@ -5,7 +5,11 @@
 | Setting | |
 |---|---|
 | **Theme** | The wallpapers and colours: see [Themes](#themes) |
+| **Dashboard style** | Silverdash360's own hub or another style that's installed, shown when there is one: see [Dashboard style](#dashboard-style) |
+| The plugins' own settings | Such as the Weather plugin's, for the plugins that have some |
+| **Plugins** | The plugins installed, shown when there are some: what each adds and its settings, and a switch to turn it off. See [The store](store.md) for getting them |
 | **Language** | The language Silverdash360 is in: the console's, as its own apps pick it, or another there's a translation for. Silverdash360 starts again in the one picked: see [Translating](translating.md#which-language-is-shown) |
+| **Set the clock from the internet** | Sets the console's clock when it's clearly wrong: see [The clock](#the-clock) |
 | **System settings** | The console's own settings, as the Xbox Dashboard has them: see [System settings](#system-settings) |
 | **Storage** | Everything stored, largest first |
 | **Search** | Find a game or app |
@@ -19,9 +23,9 @@
 | **Sign in** | Signs a profile in |
 | **System version**, **Console time** | The console's |
 | **Running as title**, **Running from** | The title ID Silverdash360 runs as, and its folder |
-| **Version** | Silverdash360's version, build and commit |
+| **Version** | Silverdash360's version, build and commit. It also says when some of Silverdash360's files are missing: install it again then |
 | **Check for updates** | Looks for a new version: see [Updating](updating.md) |
-| **XboxNGen** | Shown when Silverdash360's code runs compiled, as native code [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) made |
+| **About**, **Digiex**, **Built with** | Where Silverdash360, its makers and the kit it's made with are on the web |
 | **Return to the Xbox Dashboard** | Leaves Silverdash360 for the console's own dashboard, as **Xbox Dashboard** in apps does, even where Silverdash360 is the default dashboard |
 | **Debug server** | For testing and development, off unless you turn it on: see [Debug server](#debug-server). With it on, anyone on your network can control Silverdash360 |
 
@@ -56,11 +60,21 @@ Only what your cable, TV and region have is shown, as in the Xbox Dashboard: PAL
 
 Connected Devices isn't here yet, nor Network Settings' PC and Windows Media Center tests, ad-hoc networks and wireless bridges.
 
+## The clock
+
+A console that's been without power can come back with its clock years off, and then no secure connection works: no art, no store, no updates. With **Set the clock from the internet** on, as it is unless you turn it off, Silverdash360 asks an internet time server when the clock is older than your version of Silverdash360, and sets it. It leaves the clock alone otherwise. The time zone and daylight saving are the console's own settings.
+
+Times and dates are written the way your language and country do, and the hub's clock goes by the console's **Time Format**.
+
+## Dashboard style
+
+A dashboard style replaces the whole look, with the same games, apps, media and settings in it. **Dashboard style** lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated.
+
 ## Welcome screen
 
 ![Welcome](images/welcome.webp)
 
-The welcome screen, **Welcome to Silverdash360**, opens at the first start with the basic settings: whether the FTP server starts with Silverdash360 and, once it does, its user name and password. It opens again after an update that adds basic settings, with those marked **new**. Continue or B goes on to Silverdash360. **Welcome screen** in settings opens it any time.
+The welcome screen, **Welcome to Silverdash360**, opens at the first start with the basic settings: the language, setting the clock from the internet, and whether the FTP server starts with Silverdash360, with its user name and password once it does. It opens again after an update that adds basic settings, with those marked **new**: so it does after moving from 0.5.0 or older. Continue or B goes on to Silverdash360. **Welcome screen** in settings opens it any time.
 
 ## Themes
 

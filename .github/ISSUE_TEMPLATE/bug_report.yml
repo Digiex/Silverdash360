@@ -28,14 +28,40 @@ body:
     id: version
     attributes:
       label: Silverdash360 version
-      description: "**Version** in settings, such as `0.1.2, build 77 (commit 3c4fe74)`."
+      description: "**Version** in settings, such as `1.0.0, build 700 (commit 3c4fe74)`."
+    validations:
+      required: true
+  - type: dropdown
+    id: since
+    attributes:
+      label: Since when
+      options:
+        - Since a new install
+        - Since updating from 0.5.0 or older
+        - Since a later update
+        - After adding a plugin or a dashboard style
+        - I don't know
+  - type: input
+    id: extras
+    attributes:
+      label: Dashboard style and plugins
+      description: "**Dashboard style** and **Plugins** in settings, if you have any, and whether it happens without them too (an empty file named `plugins-off` or `shell-hub` beside `default.xex` starts without them)."
+      placeholder: Hub, Weather 1.0; happens without it too
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of console
+      options:
+        - Retail (RGH, JTAG or similar)
+        - Development kit
+        - xenia emulator
     validations:
       required: true
   - type: input
     id: system
     attributes:
       label: Console
-      description: "**System version** in settings, and the kind of console if you know it, such as `2.0.17559.0, RGH Slim`."
+      description: "**System version** in settings, and the model if you know it, such as `2.0.17559.0, Slim`."
   - type: dropdown
     id: often
     attributes:
@@ -47,9 +73,10 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Log
+      label: Logs
       description: |
-        `Data\Logs\silverdash.log.last` in Silverdash360's folder on the console, from the run that went wrong (`silverdash.log` while it's still running). Copy it off with Silverdash360's FTP server and drag it in here. It has your gamertag and the names of your games in it.
+        If it closed by itself or doesn't start: `default.log` (or `default.log.last`, from the run before) and `last-exit.txt`, beside `default.xex`. Otherwise:
+        `Data\Logs\silverdash.log.last` in Silverdash360's folder on the console, from the run that went wrong (`silverdash.log` while it's still running). Copy it off with Silverdash360's FTP server and drag it in here. The logs have your gamertag and the names of your games in them.
   - type: textarea
     id: more
     attributes:

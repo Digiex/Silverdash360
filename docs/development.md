@@ -41,6 +41,28 @@ Silverdash360 runs on the Silverlight platform the console's own apps shipped wi
 
 The runtime is the `runtime\plex-2015\package` folder it makes, once for every version of Silverdash360. A build puts it and Silverdash360's files together; so does copying a release zip's files over a copy of that folder. The package's `default.xex` is the platform's, changed to drop the donor app's title, so it starts only on a console that runs homebrew.
 
+## The Avalonia build
+
+The next version runs on .NET 10 and Avalonia, with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) beside this repository in place of Silverlight360. It's on the `avalonia-port` branch, where the rest of this page (`Configure.ps1`, `Build.ps1`, `Release.ps1`, the Silverlight runtime) doesn't apply:
+
+```powershell
+cd ..\Xbox360ADK
+.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
+```
+
+The package is in `src\Silverdash360\bin\Release\xbox\`. A file named `debug-server` beside its `default.xex` turns the debug server on for a test; `PLUGINS.md` has plugins and `AVALONIA.md` how it's made.
+
+### Releasing it
+
+1. The tests pass on a console, retail ones too (`tests/run_tests.py`), with the build that's going out.
+2. `docs` and its pictures say what the new version does, and `Silverdash360Version` in the project file is the new version. Commit.
+3. `AutoUpdate.zip` is the `autoupdate` branch's (its `AUTOUPDATE.md`); it's the same in every release.
+4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` builds the zips into `dist` and checks them: everything committed, the version above the last release's, the package of this commit, its native images and licenses there, nothing left from a test in it. `-Trial` turns what it finds into warnings, for zips that stay on your PC.
+5. Fill in `dist\release-notes.md`. The update screen of 0.5.0 shows the first 12 lines as plain text, so how the update goes comes first.
+6. Tag the commit `v<version>`, push the tag, and make the release a draft with the three zips and their `.sha256` files. Check that `AutoUpdate.zip` is the first by name: 0.5.0 takes the first zip there is.
+7. Try it before it's public: a server on the PC that answers as GitHub does, and `update.url` on a console with 0.5.0 (`AUTOUPDATE.md`).
+8. Publish the draft. Keep `Silverdash360-<version>-build.txt`: it has the commits and the runtime the release was built from.
+
 ## Releases
 
 ```powershell

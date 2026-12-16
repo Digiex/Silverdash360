@@ -10,9 +10,10 @@ See [Troubleshooting](troubleshooting.md) first. If it's not there, [report the 
 
 - **What happened**, and what you expected instead.
 - **How to make it happen**: the section, page or title, and the buttons you pressed.
-- **The version**: **Version** in settings, such as `0.1.2, build 77 (commit 3c4fe74)`. Updating to the [latest version](updating.md) first is worth it, in case it's fixed already.
-- **The console**: **System version** in settings.
-- **The log**, if you can: `Data\Logs\silverdash.log.last` in Silverdash360's folder, from the run that went wrong, or `silverdash.log` while it's still running. Copy it off with the [FTP server](settings.md#ftp-server) and drag it into the form. It has your gamertag and the names of your games and apps in it.
+- **The version**: **Version** in settings, such as `1.0.0, build 700 (commit 3c4fe74)`, and whether it started after an update from 0.5.0 or older. Updating to the [latest version](updating.md) first is worth it, in case it's fixed already.
+- **The console**: **System version** in settings, and whether it's a retail console (RGH, JTAG), a development kit or the xenia emulator.
+- **The dashboard style and the plugins** you have, if any: both are in settings. Whether it still happens without them helps a lot: see [Troubleshooting](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **The log**, if you can: `Data\Logs\silverdash.log.last` in Silverdash360's folder, from the run that went wrong, or `silverdash.log` while it's still running. If Silverdash360 closed by itself or doesn't start, add `default.log` (or `default.log.last`, from the run before) and `last-exit.txt` beside `default.xex`. Copy them off with the [FTP server](settings.md#ftp-server) and drag them into the form. They have your gamertag and the names of your games and apps in it.
 
 A screenshot or a photo of the screen helps too.
 

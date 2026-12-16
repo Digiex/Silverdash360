@@ -22,7 +22,9 @@ The names have no ending: Windows may add `.txt` to a new file, so turn on **Fil
 
 ## It starts twice after adding a plugin
 
-A new or updated plugin is compiled for the console the first time it's used. Silverdash360 says so, starts again, compiles it and comes back by itself. Leave the console on until it has. It happens once for each version of a plugin.
+New and updated plugins and dashboard styles are compiled for the console the first time they're used. Silverdash360 says which, compiles them all, and starts again by itself. Leave the console on until it has. It happens once for each version of a plugin, and once for all of them after Silverdash360 itself is updated.
+
+Each is tried twice at most. One that can't be compiled still runs, but slower.
 
 ## No picture after changing the display mode
 
@@ -53,6 +55,7 @@ A start looks only for new games, apps and themes. A title's add-ons, updates an
 
 ## A video doesn't play
 
+- **This video is copy-protected**: some videos bought on Xbox LIVE are encrypted, and only the console's own dashboard can play those.
 - See [Media](media.md#formats) for the formats. A file that's listed dimmed is in one Silverdash360 can't play, such as RealMedia.
 - The console decodes video without help from its graphics chip, so 1080p files with a high bitrate can stutter. A 720p version of the file plays more smoothly.
 
@@ -84,7 +87,8 @@ Silverdash360 keeps its settings, the library it read, the box art and its logs 
 ## Logs
 
 - `Data\Logs\silverdash.log` is what Silverdash360 did in this run, and `silverdash.log.last` in the run before. They're written as it goes, so a crash leaves them whole up to that point.
-- `default.log` beside `default.xex` has the same lines and the runtime's own, from before Silverdash360 itself is running. It's the one to look at when it doesn't start. Each start writes a new one, so copy it before you start again.
+- `default.log` beside `default.xex` has the same lines and the runtime's own, from before Silverdash360 itself is running. It's the one to look at when it doesn't start. The run before's is `default.log.last`.
+- When Silverdash360 ends by itself because of an error, the console shows a message with the error's code and what's known about it. `last-exit.txt` keeps the same text.
 
 ## What's in the folder
 
@@ -93,7 +97,9 @@ The folder has Silverdash360 and everything it runs on. Beside the files from th
 | In the folder | | Safe to delete |
 |---|---|---|
 | `Data` | Your settings, library and art: see [Starting afresh](#starting-afresh) | Yes, but it starts afresh |
-| `bak` | Libraries an older version left, moved out of the way | Yes |
+| `bak` | The version before the last update: see [Going back](#going-back-to-the-version-before) | Yes |
+| `last-exit.txt` | Why the last run ended, when it ended by itself | Yes |
+| `default.log.last` | `default.log` from the run before | Yes |
 | `_release` | An update being unpacked | Yes, while no update is running. Each start deletes it |
 | `_update` | A build sent by the developers' tools | Yes |
 | `aot` | Plugins compiled for this console | Yes. They're compiled again when next used |
@@ -101,11 +107,19 @@ The folder has Silverdash360 and everything it runs on. Beside the files from th
 
 Keep the rest: the `.dll` files, `.ni.dll` ones included, `Assets`, `Fonts`, `ssl` (the certificates secure connections are checked with), and `files.txt` and `ni.txt`, the lists an update goes by.
 
-## Going back to 0.5.0
+## Going back to the version before { #going-back-to-the-version-before }
 
-Version 0.5.0 ran on Silverlight, and the new version can't put it back: after the first start the old files are gone, apart from the libraries in `bak`. To run it again, copy the old base package with `Silverdash360-0.5.0.zip` from the [releases](https://github.com/Digiex/Silverdash360/releases) into a folder of its own, not over the new version. It starts with settings of its own, and offers the update again.
+An update puts the version it replaces in the `bak` folder beside `default.xex`. To go back to it, over FTP from a PC or with a file manager on the console, while Silverdash360 isn't running:
 
-If you think you'll want to go back, copy the whole `Silverdash360` folder off the console before you update.
+1. In the `Silverdash360` folder, delete `default.xex` and every `.dll` file beside it.
+2. Copy everything in `bak` to the `Silverdash360` folder, replacing the files that are there.
+3. Start `default.xex`.
+
+Your settings in `Data` stay. `bak` keeps only the last version, until the next update. Updating by copying files from a PC puts only leftover libraries there, so copy the folder off the console first if you may want to go back.
+
+### To 0.5.0, the Silverlight version { #going-back-to-050 }
+
+After the move from 0.5.0 or older, `bak` holds 0.5.1, the last Silverlight version, whole: the steps above start it again. It offers the new version on its update screen, where **Skip this version** keeps it from asking. It's gone from `bak` after the new version's own first update. After that, copy the old base package with `Silverdash360-0.5.0.zip` from the [releases](https://github.com/Digiex/Silverdash360/releases) into a folder of its own, not over the new version.
 
 ## In xenia
 

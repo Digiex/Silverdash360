@@ -66,7 +66,11 @@ and say why it is off, without loading it:
   - It is the folder's name. A folder whose name differs is an error.
   - It must match the attribute's id.
   - It prefixes the plugin's keys: a title's key is `retro:<key>`.
-- **`api`** must equal `PluginHost.ApiVersion` (1). If it doesn't, the plugin is left off and settings says why.
+- **`api`** is the `PluginHost.ApiVersion` it was built for (1 now). Silverdash runs the ones from
+  `PluginHost.OldestApiVersion` to its own; any other plugin is left off, and settings says why. The store hides plugins
+  whose entry gives an `api` this Silverdash doesn't take, and an install checks the package's before it replaces
+  anything.
+- **`minSilverdash`** (optional) is the lowest Silverdash version it runs on, such as `1.0`, checked the same way.
 - **`assembly`** (optional) is the assembly's name, which its native image goes by.
   - Without it, the name is read from `plugin.dll`'s metadata.
   - It must be a name no other assembly in the app uses, such as `<Author>.<Plugin>`. The native image is compiled
@@ -129,7 +133,8 @@ public sealed class RetroPlugin : IPlugin
         host.AddPage("system", args => PluginPageContent.Of(new SystemList(host, args)));
     }
 
-    // Silverdash is about to start a title or start again: stop threads, write what's kept.
+    // Silverdash is about to start a title or start again: stop threads, write what's kept, within 2 seconds. Start is
+    // called again when the title didn't start after all.
     public void Stop() { }
 }
 ```
@@ -318,16 +323,25 @@ dashboard. What can be done is done:
   titles do, through `Library.Changed`.
 - **Native images.** A plugin is compiled to native code on the console the first time it's loaded, as a shell is
   (`PluginImages`).
-  - The compile runs in place of the app: the title starts again, compiles, and starts the app again. A compile job
-    takes one assembly, so a first start with three new plugins starts again three times before the home shows.
-  - A changed `plugin.dll` is compiled again, because its image fits only the file it was made from.
+  - The compile runs in place of the app: the title starts again, compiles every new plugin and style in one go, with a
+    screen that names them, and starts the app again.
+  - A changed `plugin.dll` is compiled again, because its image fits only the file it was made from. A new Silverdash
+    compiles them all again, because an image is also tied to the assemblies it was compiled against.
+  - A compile that fails is tried once more, then left until the plugin or Silverdash changes.
   - A plugin that can't be compiled, or whose assembly name can't be read, runs through the JIT.
+  - The images of plugins that are gone are deleted at the start.
+- **The JIT's memory.** Code with no native image (a plugin not compiled, a library in its folder, generic instances
+  the compiler didn't see, `System.Linq.Expressions`, `dynamic`) is compiled into one fixed pool of 8 MB for the
+  whole run, of which Silverdash uses up to about 1.3. Nothing in it is freed. When it's full the app ends, with a
+  message that says so. Avoid `dynamic` and compiled expressions, and ship few libraries.
 - **Threads.**
   - Worker threads: `Start`, `List`, art, media calls and `Stop`.
   - The UI thread: page factories, a title's `Start` and actions, list rows' `Run`, and settings' `Changed`.
 - **Errors.** Every call into a plugin is in a try/catch:
   - A plugin that fails to load, or whose `Start` throws, is off for the run. Settings shows the error.
   - A `List` that throws leaves that source's titles out. The error shows on the plugin's page.
+  - A setting, a menu entry, a title's `Start` or a media source that throws shows "<plugin> failed" with the error at
+    the bottom of the screen, and the dashboard goes on.
   - A page that fails shows a page saying so.
   - A picture that fails isn't shown.
 - **The way out.** A file named `plugins-off` beside `default.xex` starts Silverdash with no plugin loaded, whatever

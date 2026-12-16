@@ -16,7 +16,7 @@ When there's a new version, it shows what's new in it and asks:
 
 Silverdash360 downloads the release's `Silverdash360-Xbox360-<version>.zip` and checks it against the release on GitHub before anything is changed: its size and its SHA-256 must match. It then puts each new file next to the one it replaces, swaps them, and starts again. The zip is the whole of Silverdash360, the runtime it runs on and its compiled code included, so every part is replaced together. If a step fails, the old files are put back and it carries on as it was. Your settings and library in the `Data` folder stay as they are.
 
-At the next start, files an older version had and the new one doesn't, such as libraries it no longer uses, are moved into a `bak` folder beside `default.xex`. They can be deleted.
+The files it replaces, and libraries the new version no longer uses, go into a `bak` folder beside `default.xex`. It holds the version you had until the next update, so you can [go back to it](troubleshooting.md#going-back-to-the-version-before). You can delete it.
 
 ## From 0.5.0 or older { #from-050-or-older }
 
@@ -25,7 +25,9 @@ Versions up to 0.5.0 run on Silverlight. Their updater can't install the new ver
 1. The old version offers the update as usual. **Update now** installs `AutoUpdate.zip` from the release, a last Silverlight version (0.5.1) whose only job is to move on, and starts it.
 2. A few seconds after the hub shows, 0.5.1 downloads `Silverdash360-Xbox360-<version>.zip`, installs it without asking and starts the new version. Unpacking takes a minute or two.
 
-Leave the console alone until the new version starts. If something goes wrong, such as the network dropping, 0.5.1 says so and keeps running, and tries again at its next start. Your settings, library and themes carry over. The Silverlight runtime's files are moved into `bak`.
+Leave the console alone until the new version starts. If something goes wrong, such as the network dropping, 0.5.1 says so and keeps running. The next time it starts, it shows the update screen, and **Update now** there tries again. If Silverdash360 closes during the move instead of starting again, start it yourself: it goes on from where it was.
+
+Your settings, library and themes carry over. The old version, its runtime included, is in the `bak` folder. The welcome screen shows once more, with the settings that are new.
 
 ## Updating by hand
 
