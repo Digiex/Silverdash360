@@ -87,7 +87,8 @@ namespace Silverdash360.Pages
                 },
             };
             FocusHelper.Focus(Actions);
-            if (release.Automatic)
+            // Here, not when the release is found: the welcome screen may come first, and the console go off at it.
+            if (release.Automatic && Updates.TakeAutomaticAttempt(release))
             {
                 Update();
             }

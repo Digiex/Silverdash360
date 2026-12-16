@@ -494,7 +494,7 @@ namespace Silverdash360.Pages
                 {
                     if (release != null)
                     {
-                        release.Automatic = Context.Updates.TakeAutomaticAttempt(release);
+                        release.Automatic = true;
                         Context.Updates.Offered = release;
                         OfferUpdate();
                     }
