@@ -41,6 +41,8 @@ CLIPS = {
     'pcm.aiff': TONE + ['-c:a', 'pcm_s16be'],
     'ac3.ac3': TONE + ['-c:a', 'ac3'],
 }
+# Video in a codec the player hasn't, with sound it has.
+NO_VIDEO = 'prores-aac.mkv'
 PICTURE = 'picture.jpg'
 PICTURE_SIZE = (640, 360)
 
@@ -48,6 +50,8 @@ PICTURE_SIZE = (640, 360)
 def recipe(name):
     if name == PICTURE:
         return ['-f', 'lavfi', '-i', 'testsrc2=size=%dx%d' % PICTURE_SIZE, '-frames:v', '1']
+    if name == NO_VIDEO:
+        return VIDEO + TONE + ['-c:v', 'prores', '-c:a', 'aac']
     return CLIPS[name]
 
 

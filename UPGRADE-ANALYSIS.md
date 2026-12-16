@@ -1571,7 +1571,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 - **Status:** Partly fixed (2026-12-16). New suites in `tests/`, all passed on the devkit:
   - `store`: the list, and `Adk360-StoreTest` installed, aged, updated and removed.
   - `plugins`: a good plugin, one that throws in `Start`, bad JSON, a wrong ID, a newer API, no DLL, and a shell that throws.
-  - `formats`: 21 clips made with ffmpeg, each needing the position to advance, plus seeking and a broken file.
+  - `formats`: 21 clips made with ffmpeg, each needing the position to advance, sound played and video frames decoded, plus seeking, an unknown video codec and a broken file.
   - `upgrade`: `update.install` of the built package, with a stray library, a leftover `.old` file and a file in `Data`.
   - In `functional` and `media`: every `ui.navigate` page, picking each language, the display's state, the clock, the player and picture pages, and the media server with ranges and HTTPS.
 

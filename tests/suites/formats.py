@@ -12,10 +12,11 @@ import os
 import tempfile
 
 from harness import test
-from media_clips import CLIPS, make
+from media_clips import CLIPS, NO_VIDEO, VIDEO, make
 from transfer import app_folder, send
 
 PLAY_MS = 2500
+MIN_FRAMES = 25
 
 
 def opened(t, name, play=PLAY_MS, seek=None, data=None):
@@ -42,10 +43,15 @@ def clip_test(name):
         result = opened(t, name)
         t.check(not result.get('error'), "doesn't open: %s" % result.get('error'))
         t.equal(result['state'], 'Playing', 'state')
-        # Playing isn't enough: a player that gets nothing from the file says so too.
+        # Playing isn't enough, nor is its position: that goes on with the sound alone.
         t.check(result['positionMs'] >= PLAY_MS / 3, 'only got to %d ms in %d' % (result['positionMs'], PLAY_MS))
-        t.note('%s, opened in %d ms, at %d ms after %d' % (
-            result['codecs'], result['openMs'], result['positionMs'], PLAY_MS))
+        t.check(result['audioFramesPlayed'] > 0, 'no sound was played')
+        if CLIPS[name][:len(VIDEO)] == VIDEO:
+            # The clips have 25 a second.
+            t.check(result['framesDecoded'] >= MIN_FRAMES, 'only %d video frames decoded' % result['framesDecoded'])
+        t.note('%s, opened in %d ms, at %d ms after %d, %d video frames decoded, %d of sound played' % (
+            result['codecs'], result['openMs'], result['positionMs'], PLAY_MS, result['framesDecoded'],
+            result['audioFramesPlayed']))
     return run
 
 
@@ -58,6 +64,14 @@ def seeking_moves_the_position(t):
     result = opened(t, 'h264-aac.mp4', 1500, 4000)
     t.check(not result.get('error'), 'not opened: %s' % result.get('error'))
     t.check(result['positionMs'] >= 4000, 'at %d ms after seeking to 4000' % result['positionMs'])
+
+
+@test('formats')
+def unknown_video_codec_plays_its_sound(t):
+    result = opened(t, NO_VIDEO)
+    t.check(not result.get('error'), 'not opened: %s' % result.get('error'))
+    t.equal(result['framesDecoded'], 0, 'video frames decoded')
+    t.check(result['audioFramesPlayed'] > 0, 'no sound was played')
 
 
 @test('formats')

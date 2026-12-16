@@ -242,6 +242,9 @@ namespace Silverdash360.Debugging
                 {
                     result.Add("state", player.State.ToString());
                     result.Add("positionMs", (long)player.Position.TotalMilliseconds);
+                    // The position goes on with the sound alone, or with neither decoded: these say what was.
+                    result.Add("framesDecoded", player.Stats.FramesDecoded);
+                    result.Add("audioFramesPlayed", player.Stats.AudioFramesPlayed);
                 });
             }
             return result;
