@@ -120,6 +120,9 @@ namespace Silverdash360.Pages
             Hub.SectionShown += OnSectionShown;
             Hub.Headers.SizeChanged += delegate { FitHeaders(); };
             Hub.TopRight.SizeChanged += delegate { FitHeaders(); };
+            // The hub gets its size after what's in it: when the two above have theirs at the first layout, the bar is
+            // still 0 wide, and with the profile already there neither changes again.
+            Hub.SizeChanged += delegate { FitHeaders(); };
             clock.Tick += delegate { ShowClock(); };
             brandTimer.Tick += delegate { SwapLogo(); };
             // The frame keeps the page when it's left (the app gives it the same page again), hidden: putting the
