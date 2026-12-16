@@ -12,12 +12,16 @@ such as http://192.168.1.10:8200/description.xml.
 
 import contextlib
 import os
+import socket
 import tempfile
+import threading
 import time
 import urllib.request
+from http.server import ThreadingHTTPServer
 
+import dlna_server
 from harness import Skip, test
-from media_clips import PICTURE, PICTURE_SIZE, SUBTITLES, TRACKS, make
+from media_clips import PICTURE, PICTURE_SIZE, SHAPES, SUBTITLES, TRACKS, make
 from transfer import app_folder, send
 
 # Formats the console plays without the Optional Media Update first.
@@ -200,6 +204,51 @@ def audio_tracks_and_subtitles(t):
         t.check(not (t.call('media.state').get('player') or {}).get('screenSaverOff'), 'the screen saver stays off after')
     finally:
         t.call('fs.delete', beside)
+
+
+@test('media')
+def video_keeps_its_shape(t):
+    for clip, (_, shape) in SHAPES.items():
+        with media_entry(t, 'Video', clip) as (key, parent, index, entry):
+            if entry['name'] != 'test-' + clip:
+                t.skip("this PC's ffmpeg can't make %s" % clip)
+            t.call('media.play', key, parent, index)
+            player = player_once(t, lambda p: p.get('state') == 'Playing')
+            t.check(not player.get('error'), player.get('error'))
+            t.check(abs(player['aspect'] - shape) < 0.01, '%s is shown at %.3f, not %.3f' % (clip, player['aspect'], shape))
+
+
+@test('media')
+def lighter_copy_played_from_a_server(t):
+    with tempfile.TemporaryDirectory() as folder:
+        if not make('h264-aac.mp4', folder):
+            t.skip('no ffmpeg on this PC')
+        server = dlna_server.Server(folder, 'Silverdash360 heavy test', 0, heavy_first=True)
+        http = ThreadingHTTPServer(('', 0), dlna_server.handler_for(server))
+        server.port = http.server_address[1]
+        # The dashboard keeps listing the servers of earlier runs.
+        server.name += ' %d' % server.port
+        threading.Thread(target=http.serve_forever, daemon=True).start()
+        try:
+            t.call('media.add', 'http://%s:%d/description.xml' % (dlna_server.local_address_for(t.host), server.port))
+            key = next((s['key'] for s in t.call('media.sources')['servers'] if s['name'] == server.name), None)
+            t.check(key, "the test's server isn't listed")
+            entries = t.call('media.list', key)['entries']
+            t.equal(len(entries), 1, 'entries')
+            t.check('/media/' in (entries[0]['url'] or ''), 'plays %s' % entries[0]['url'])
+        finally:
+            http.shutdown()
+
+
+@test('media')
+def open_gives_up_on_a_silent_server(t):
+    with socket.socket() as silent:
+        silent.bind(('', 0))
+        silent.listen(5)
+        opened = t.call('media.open', 'http://%s:%d/nothing.mp4' % (dlna_server.local_address_for(t.host), silent.getsockname()[1]))
+    t.check(opened.get('error'), 'it opened')
+    t.check(opened['openMs'] < 25000, 'gave up after %d ms' % opened['openMs'])
+    t.note('%s, after %d ms' % (opened['error'], opened['openMs']))
 
 
 # A small text file over HTTPS, for the relay.

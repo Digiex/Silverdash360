@@ -49,6 +49,8 @@ SUBTITLES = '''1
 00:00:00,000 --> 00:00:08,000
 %s
 '''
+# PAL's 720 by 576 with the pixels of a 4:3 picture, and of a 16:9 one.
+SHAPES = {'shape43.mp4': ('16/15', 4 / 3), 'shape169.mp4': ('64/45', 16 / 9)}
 PICTURE = 'picture.jpg'
 PICTURE_SIZE = (640, 360)
 
@@ -64,6 +66,8 @@ def recipe(name, folder):
                                 '-metadata:s:a:0', 'language=eng', '-metadata:s:a:1', 'language=ger',
                                 '-metadata:s:s:0', 'language=eng', '-metadata:s:s:1', 'language=ger',
                                 '-disposition:s:0', '0', '-disposition:s:1', 'forced'])
+    if name in SHAPES:
+        return BOTH + ['-vf', 'scale=720:576,setsar=' + SHAPES[name][0], '-c:v', 'libx264', '-c:a', 'aac']
     if name == NO_VIDEO:
         return VIDEO + TONE + ['-c:v', 'prores', '-c:a', 'aac']
     return CLIPS[name]

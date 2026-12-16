@@ -54,7 +54,9 @@ def local_address_for(peer):
 
 
 class Server:
-    def __init__(self, root, name, port):
+    def __init__(self, root, name, port, heavy_first=False):
+        # Each video offered first as a 4K original that isn't there, as by a server that transcodes.
+        self.heavy_first = heavy_first
         self.root = os.path.abspath(root)
         self.name = name
         self.port = port
@@ -86,10 +88,14 @@ class Server:
                 continue
             mime, upnp_class = TYPES[os.path.splitext(name)[1].lower()]
             url = 'http://%s:%d/media/%s' % (host, self.port, quote(child_id))
+            heavy = ''
+            if self.heavy_first and mime.startswith('video/'):
+                heavy = ('<res protocolInfo="http-get:*:video/x-matroska:*" resolution="3840x2160" bitrate="5000000">'
+                         'http://%s:%d/heavy.mkv</res>' % (host, self.port))
             parts.append('<item id="%s" parentID="%s" restricted="1"><dc:title>%s</dc:title><upnp:class>%s</upnp:class>'
-                         '<upnp:artist>Silverdash360 tests</upnp:artist>'
+                         '<upnp:artist>Silverdash360 tests</upnp:artist>%s'
                          '<res protocolInfo="http-get:*:%s:DLNA.ORG_OP=01" size="%d">%s</res></item>' % (
-                             escape(child_id), escape(object_id), escape(os.path.splitext(name)[0]), upnp_class, mime,
+                             escape(child_id), escape(object_id), escape(os.path.splitext(name)[0]), upnp_class, heavy, mime,
                              os.path.getsize(path), escape(url)))
         parts.append('</DIDL-Lite>')
         return ''.join(parts), len(children[start:start + count if count else None]), total
