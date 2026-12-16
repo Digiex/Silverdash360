@@ -13,12 +13,13 @@ change from one release to the next.
    takes the release's `Silverdash360-Xbox360-*.zip`, never `AutoUpdate.zip`, and compares no versions: its own never
    changes, and any release with that zip is the Avalonia build. It opens the update screen and installs at once,
    without asking. A version skipped in an older build is installed too.
-3. The Avalonia build starts. It reads its `files.txt` and moves every DLL beside `default.xex` that the list doesn't
-   name (the Silverlight runtime, its framework, their `.ni.dll` images) into `bak`. Settings and the library in `Data`
-   carry over.
+3. The Avalonia build starts, in a folder that no longer has the Silverlight runtime: this build moved it into `bak`
+   (see "Swap" below). Settings and the library in `Data` carry over.
 
-If anything fails (no network, a release without the Xbox360 zip), the update screen says so and the dashboard keeps
-running as this build. The next start tries again.
+If an install fails (the network drops, the drive is full), the update screen says so and the dashboard keeps running as
+this build. It installs by itself only once for each release: the attempt is noted (`update.attempted` in
+`Data\settings.txt`) before it starts, and after that the next start shows the ordinary update screen, with **Update
+now**, **Later** and **Skip this version**. A console put back to this build from `bak` gets that screen too.
 
 ## How it installs
 
@@ -30,9 +31,11 @@ running as this build. The next start tries again.
   its own and inflated by the application's resource reader on the UI thread, so only one file is in memory at a time.
   Every file is checked against its CRC. An empty file is just created, because the resource reader gives nothing for
   one.
-- **Swap:** each file is renamed into place, and the file it replaces is renamed `.old`; the next start deletes those.
-  A failure part way puts the old files back. `.ni.dll` images are kept, because the package has its own host. Older
-  builds dropped them unless `NativeImage.txt` matched.
+- **Swap:** each file it replaces, `default.xex` included, is moved into `bak` under its own path, and the new one is
+  renamed into place. Then every DLL beside `default.xex` that the package's `files.txt` and `ni.txt` don't name (the
+  Silverlight runtime, its framework, their `.ni.dll` images) goes into `bak` too, so the new host starts without them.
+  A failure part way puts everything back. `bak` then holds this build; the Avalonia build leaves it there until its
+  own next update.
 
 Older builds held the whole zip and every unpacked file in memory: 260 MB managed for the Avalonia package, and 2 MB
 free at the lowest from the hub. On the devkit (512 MB, retail memory), the whole chain ran from the hub. 0.5.0

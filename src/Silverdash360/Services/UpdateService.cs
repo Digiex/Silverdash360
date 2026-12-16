@@ -28,9 +28,9 @@ namespace Silverdash360.Services
     /// on the update screen. The zip is downloaded to the drive
     /// (_release in the dashboard's folder), checked against the release's
     /// size and SHA-256, and unpacked there a file at a time; each file is
-    /// then renamed into place, the one there to .old (the system lets a file
-    /// in use be renamed), and the dashboard starts again as the Avalonia
-    /// build, which moves the Silverlight files it doesn't list aside. The
+    /// then renamed into place, the one there into the bak folder (the system
+    /// lets a file in use be renamed) with the Silverlight DLLs the new build
+    /// doesn't have, and the dashboard starts again as the Avalonia build. The
     /// older builds held the whole zip and every file in memory, which the
     /// Avalonia package, 65 MB unpacked, only just fits. A failure part way
     /// puts the old files back and the dashboard carries on as it is.
@@ -41,6 +41,9 @@ namespace Silverdash360.Services
         private const string SkipSetting = "update.skip";
         private const string NewSuffix = ".new";
         private const string OldSuffix = ".old";
+        // Where the swap moves this build's files: the Avalonia build's UpdateService.RetiredFolder.
+        private const string RetiredFolder = "bak";
+        private const string AttemptSetting = "update.attempted";
         private const int BlockSize = 0x10000;
 
         // The release's zip for the console: the Avalonia build's package.
@@ -165,6 +168,22 @@ namespace Silverdash360.Services
         public void Skip(Release release)
         {
             Settings.Set(SkipSetting, release.Tag);
+        }
+
+        /// <summary>
+        /// Whether to install the release without asking: the first time only. An attempt is noted before it starts, so
+        /// one that failed, or a console put back to this build from the bak folder, gets the update screen instead.
+        /// </summary>
+        public bool TakeAutomaticAttempt(Release release)
+        {
+            if (Settings.Get(AttemptSetting, "") == release.Tag)
+            {
+                Log.Write("Update: {0} was tried before, so it's offered, not installed at once", release.Tag);
+                return false;
+            }
+            Settings.Set(AttemptSetting, release.Tag);
+            Settings.SaveNow();
+            return true;
         }
 
         private static Release Parse(string json)
@@ -731,48 +750,122 @@ namespace Silverdash360.Services
             files.Delete(path, entry.IsDirectory);
         }
 
-        // Puts every unpacked file in place: the one there renamed .old (the next start deletes it), the new one
-        // renamed in. A failure part way puts back what was swapped. The number of files.
+        // Puts every unpacked file in place, the one there moved into the bak folder under its own path (the system lets
+        // a file in use, the running default.xex and DLLs, be renamed), and moves the DLLs the new build doesn't have
+        // there too, before it starts: its host loads every DLL in its folder. bak then holds the version replaced, to
+        // go back to by hand; the one before it goes first. A failure part way puts everything back. The number of files.
         private int Swap(string folder, string unpacked)
         {
             List<string> paths = new List<string>();
             Collect(unpacked, "", paths);
-            List<string> swapped = new List<string>();
+            string retired = folder + "/" + RetiredFolder;
+            // A file there that can't be deleted doesn't stop the update.
+            Try(() => DeleteTree(retired), "emptying " + RetiredFolder);
+            List<string> moved = new List<string>();
+            List<string> placed = new List<string>();
             try
             {
                 foreach (string relative in paths)
                 {
                     string path = folder + "/" + relative;
                     CreateFolders(path.Substring(0, path.LastIndexOf('/')));
-                    DeleteIfThere(path + OldSuffix);
                     if (files.Stat(path) != null)
                     {
-                        files.Rename(path, path + OldSuffix);
+                        Retire(folder, relative);
+                        moved.Add(relative);
                     }
-                    swapped.Add(path);
                     files.Rename(unpacked + "/" + relative, path);
+                    placed.Add(relative);
+                }
+                foreach (string name in Unlisted(folder))
+                {
+                    Retire(folder, name);
+                    moved.Add(name);
                 }
             }
             catch (Exception)
             {
-                foreach (string path in swapped)
+                foreach (string relative in placed)
                 {
-                    try
-                    {
-                        if (files.Stat(path + OldSuffix) != null)
-                        {
-                            DeleteIfThere(path);
-                            files.Rename(path + OldSuffix, path);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Log.Write("Update: couldn't put back {0}: {1}", path, e.Message);
-                    }
+                    Try(() => DeleteIfThere(folder + "/" + relative), "putting back " + relative);
+                }
+                foreach (string relative in moved)
+                {
+                    Try(() => files.Rename(retired + "/" + relative, folder + "/" + relative), "putting back " + relative);
                 }
                 throw;
             }
+            Log.Write("Update: {0} files put in place, {1} moved into {2}", paths.Count, moved.Count, RetiredFolder);
             return paths.Count;
+        }
+
+        private static void Try(Action action, string what)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                Log.Write("Update: {0} failed: {1}", what, e.Message);
+            }
+        }
+
+        // Moves one of the dashboard's files into the bak folder, under the same path there.
+        private void Retire(string folder, string relative)
+        {
+            string path = folder + "/" + RetiredFolder + "/" + relative;
+            CreateFolders(path.Substring(0, path.LastIndexOf('/')));
+            DeleteIfThere(path);
+            files.Rename(folder + "/" + relative, path);
+        }
+
+        // The DLLs beside the host that the new build's files.txt doesn't name, nor its ni.txt: the Silverlight runtime,
+        // its framework and their .ni.dll images.
+        private List<string> Unlisted(string folder)
+        {
+            List<string> names = new List<string>();
+            List<string> listed = Names(folder + "/files.txt");
+            if (listed == null)
+            {
+                return names;
+            }
+            listed.AddRange(Names(folder + "/ni.txt") ?? new List<string>());
+            foreach (FileEntry entry in files.List(folder))
+            {
+                if (!entry.IsDirectory && entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) &&
+                    !listed.Contains(entry.Name.ToLowerInvariant()))
+                {
+                    names.Add(entry.Name);
+                }
+            }
+            return names;
+        }
+
+        // A list file's entries, in lower case: each line's first word; null when there's no file.
+        private List<string> Names(string path)
+        {
+            FileEntry entry = files.Stat(path);
+            if (entry == null || entry.IsDirectory || entry.Size > 1 << 20)
+            {
+                return null;
+            }
+            byte[] bytes;
+            using (KernelFile file = files.OpenRead(path))
+            using (NativeBuffer buffer = new NativeBuffer(BlockSize))
+            {
+                bytes = ReadAt(file, buffer, 0, (int)entry.Size);
+            }
+            List<string> names = new List<string>();
+            foreach (string line in Encoding.UTF8.GetString(bytes, 0, bytes.Length).Split('\n'))
+            {
+                string name = line.Trim().Split(' ')[0].ToLowerInvariant();
+                if (name.Length > 0)
+                {
+                    names.Add(name);
+                }
+            }
+            return names;
         }
 
         // The files under a folder, as paths from it.
@@ -822,7 +915,8 @@ namespace Silverdash360.Services
                 if (entry.IsDirectory)
                 {
                     // Not the dashboard's data or a staged build.
-                    if (depth < 2 && entry.Name != AppStorage.FolderName && entry.Name != AppFolder.StagingFolder)
+                    if (depth < 2 && entry.Name != AppStorage.FolderName && entry.Name != AppFolder.StagingFolder &&
+                        entry.Name != RetiredFolder)
                     {
                         CleanUp(path, depth + 1);
                     }
