@@ -54,7 +54,8 @@ namespace Silverdash360.Pages
         private readonly System.Windows.Threading.DispatcherTimer clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
         private readonly System.Windows.Threading.DispatcherTimer brandTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(BrandEverySeconds) };
         private CancellationTokenSource branding = new CancellationTokenSource();
-        private CancellationTokenSource progressing = new CancellationTokenSource();
+        // The bar that runs along while the amount of work isn't known; null while it doesn't.
+        private CancellationTokenSource progressing;
         private bool shown;
         private bool preparing;
         private bool refreshing;
@@ -188,7 +189,7 @@ namespace Silverdash360.Pages
             clock.Stop();
             brandTimer.Stop();
             branding.Cancel();
-            progressing.Cancel();
+            StopProgressing();
             context.Status -= OnStatus;
             context.Library.Changed -= OnLibraryChanged;
             context.Library.Progress -= OnLibraryProgress;
@@ -260,9 +261,9 @@ namespace Silverdash360.Pages
         // A bar of how far the library's read has got, or one that runs along while that isn't known.
         private void ShowProgress(LibraryProgress progress)
         {
-            progressing.Cancel();
             if (progress == null)
             {
+                StopProgressing();
                 progressPanel.IsVisible = false;
                 status.IsVisible = true;
                 return;
@@ -272,11 +273,20 @@ namespace Silverdash360.Pages
             progressText.Text = progress.Text;
             if (progress.Fraction.HasValue)
             {
+                StopProgressing();
                 progressSlide.X = 0;
                 progressFill.Width = progressTrack.Width * Math.Max(0, Math.Min(1, progress.Fraction.Value));
                 return;
             }
+            // Already running along: only the text is new, such as another count, and the bar goes on from where it is.
+            if (progressing != null)
+            {
+                return;
+            }
             progressFill.Width = 60;
+            // Where the animation starts, left of the track: between passes the bar is back at this value for a frame,
+            // and at 0 it would show there and then start over.
+            progressSlide.X = -60;
             progressing = new CancellationTokenSource();
             // Over and over (the kit's AnimationLoop: Avalonia's RunAsync refuses a looping animation).
             _ = new Animation
@@ -288,6 +298,15 @@ namespace Silverdash360.Pages
                     new KeyFrame { Cue = new Cue(1), Setters = { new Setter(TranslateTransform.XProperty, progressTrack.Width) } },
                 },
             }.RunLoopingAsync(progressFill, progressing.Token);
+        }
+
+        private void StopProgressing()
+        {
+            if (progressing != null)
+            {
+                progressing.Cancel();
+                progressing = null;
+            }
         }
 
         // The sections show the theme, settings by name, so they're redrawn.
