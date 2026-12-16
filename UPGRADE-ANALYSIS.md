@@ -2,6 +2,111 @@
 
 Date: 2026-12-13
 
+## Status of every item
+
+As of 2026-12-16: 16 fixed, 16 partly, 64 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes docs fixed only in English.
+
+| Item | What | Severity | Fixed | Note |
+|---|---|---|---|---|
+| [1.1](#up-ftp) | FTP no longer starts with the dashboard, and the saved FTP user name and password are ignored | High | **Yes** |  |
+| [1.2](#up-rollback) | There is no way back to Silverlight: the first Avalonia start deletes the Silverlight `default.xex.old`, and `bak` keeps only DLLs | Medium | Partial | How to go back is documented; the old files are still deleted |
+| [1.3](#up-bridge-loop) | The bridge installs at every start with no way out, so a lasting failure repeats a 31 MB download and an error screen at each boot | Medium | No |  |
+| [1.4](#up-assets) | The upgrade chain depends on `AutoUpdate.zip` being the first `.zip` in the release's asset list, and nothing checks that | Medium | No |  |
+| [1.5](#up-firststart) | First starts after the move: the bridge was once seen to exit to the console's shell, and the first Avalonia start runs with about 70 Silverlight DLLs still in the folder | Low | No |  |
+| [1.6](#up-swap) | A power cut during the file swap can leave a mix of Silverlight and Avalonia files, and the next start deletes the `.old` copies | Low | No |  |
+| [1.7](#up-leftovers) | `bak` is never deleted, Silverlight files that are not DLLs stay behind, and nothing checks free space | Low | No |  |
+| [1.8](#up-welcome) | Every upgrader sees the welcome screen again, and its new clock-sync row is in English in every language except Finnish | Medium | Partial | Text translated; the welcome screen still shows once |
+| [1.9](#up-skip) | Pressing Skip in 0.5.0 holds the move back until the next tag, and the double update screens are not explained | Low | Partial | The two steps are documented; skipping isn't |
+| [1.10](#up-exe-cache) | Cached executable modified times may not match after the upgrade, so every executable header is read again once (inferred) | Low | No |  |
+| [1.11](#up-old-builds) | Builds 0.1.1 to 0.1.3 install the bridge's XboxNGen image without checking the runtime | Low | No |  |
+| [1.12](#up-titleid) | The dashboard now runs as title ID 5853444B ("XSDK"), which every ADK-built app shares | Low | No |  |
+| [1.13](#up-tls) | HTTPS now reads `game:\ssl\cert.pem`; the old `cacert.pem` is left behind | Low | No |  |
+| [1.14](#up-bridge-rules) | The frozen bridge sets rules every future Avalonia zip must follow, and nothing enforces them | Low | No |  |
+| [1.15](#up-pc-route) | The PC route works with the legacy zip, but AUTOUPDATE.md says that zip doesn't exist, and the scripts fail under PowerShell 7 | Low | No |  |
+| [2.1](#lack-signin) | Signing in or out is never noticed: the hub, Me, library and theme stay on the old profile, or on nobody | High | **Yes** | Not checked with a real sign-in |
+| [2.2](#lack-log) | No log survives a crash: `Data\Logs\silverdash.log(.last)` is no longer written, `default.log` is overwritten at each start, and the docs and bug form still ask for the old file | High | **Yes** |  |
+| [2.3](#lack-pads) | Only the controller in slot 1 drives the dashboard; Silverlight took input from all four | High | **Yes** |  |
+| [2.4](#lack-interlaced) | On 480i, 576i and 1080i outputs the Guide and XAM screens don't appear | High | **Yes** | Fixed in xsdk; not checked in Silverdash |
+| [2.5](#lack-strings) | 130 new strings are in English in every translation, including the hub's store header, and update errors are no longer translated | High | **Yes** |  |
+| [2.6](#lack-tc-font) | Traditional Chinese has no Traditional font: the UI uses Simplified glyph shapes, and about 38% of common Big5 characters show as boxes | High | **Yes** |  |
+| [2.7](#lack-cjk) | Japanese and Korean coverage shrank to subsets, common title symbols are in no font, and CJK fonts load on the UI thread | Medium | No |  |
+| [2.8](#lack-keyboard) | The search keyboard lost each language's letters (ÅÄÖ, ÄÖÜß, Cyrillic, Greek) and shows English key names | Medium | **Yes** |  |
+| [2.9](#lack-artcache) | Box art is no longer downloaded in the background for offline use (`MarketplaceArtCache` is never constructed) | Medium | **Yes** |  |
+| [2.10](#lack-remote) | Media remote buttons and trigger winding no longer work in the player | Medium | No |  |
+| [2.11](#lack-video-decode) | Video and audio now decode in software with FFmpeg; HD playback and the Windows Media formats are not verified on hardware | Medium | Partial | Short clips checked on the devkit; HD isn't |
+| [2.12](#lack-adkmedia-retail) | The music and video stack has never run on a retail RGH or JTAG console | Medium | No |  |
+| [2.13](#lack-1080i) | On 1080i, the frame is shrunk onto the kernel's front buffer and then scaled up, so it is softer than 720p scaled to 1080i (inferred) | Medium | Partial | Scaled directly now; sharpness not compared |
+| [2.14](#lack-aspect) | Video ignores the sample aspect ratio, and 4:3 video on a 4:3 TV is boxed on all four sides | Medium | No |  |
+| [2.15](#lack-display-geometry) | Display geometry gaps: 4:3 SD shows the UI at half size, VGA modes of other aspect ratios are stretched, and the safe area does not adapt to overscan | Low | Partial | Letterbox fixed; small UI on 4:3 SD and safe area remain |
+| [2.16](#lack-pictures) | Pictures are decoded to 1280 px wide, so they are softer on 1080p and narrow images are upscaled in memory | Low | No |  |
+| [2.17](#lack-splash) | The splash screen no longer waits for the hub's content | Low | No |  |
+| [2.18](#lack-status) | The hub status line no longer shows "Reading content" or clears when the section changes | Low | No |  |
+| [2.19](#lack-dlna-res) | Media server items now play the first resource, even when the server also offers a transcode | Low | No |  |
+| [2.20](#lack-tracks) | The new containers play without subtitles or a choice of audio track | Low | No |  |
+| [2.21](#lack-drm) | Downloaded Xbox Live videos fall back to the largest file in the package, and protected ones fail with an FFmpeg error | Low | No |  |
+| [2.22](#lack-dimming) | The player never stops the console's screen dimming or auto-off (possible regression) | Low | No |  |
+| [2.23](#lack-formatting) | Number and size formatting: the clock and decimals probably use the invariant culture, and store sizes have "MB" hard-coded | Low | No |  |
+| [2.24](#lack-perf) | Performance: section changes have much worse worst-case frames, the shipping `.ni.dll` build is the slower variant, and memory use is higher | Medium | No |  |
+| [3.1](#beh-crash) | Any unhandled exception on the UI thread or in an input handler ends the dashboard; in 0.5.0 it was logged, shown in the footer, and the dashboard kept running | High | **Yes** |  |
+| [3.2](#beh-keyboard-throw) | Opening XAM's keyboard within about 0.4 s of the Guide or a dialog closing throws out of the frame loop and ends the dashboard | High | **Yes** |  |
+| [3.3](#beh-chord) | Holding Back and Start together for one second quits the dashboard (the ADK's default exit chord is left on) | Medium | **Yes** |  |
+| [3.4](#beh-deadzones) | Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections | Medium | No |  |
+| [3.5](#beh-repeat) | Held D-pad, stick and trigger scroll at different speeds, and a new quick-scroll mode hides the selection | Medium | No |  |
+| [3.6](#beh-displaymode) | A saved display mode is forced at every start without checking that the TV can show it | Medium | Partial | Recovery is documented; the TV still isn't checked |
+| [3.7](#beh-launchfail) | About 1 launch in 25 on the devkit did not come up, and no error was kept | Medium | No |  |
+| [3.8](#beh-debugserver) | The debug server: the saved "on" setting is ignored at boot, a file now turns it on for good, and it has new commands that change state | Low | **Yes** |  |
+| [3.9](#beh-clocksync) | Clock sync is new and on by default: it tries once, accepts an unauthenticated reply, and the bridge lacks it | Low | No |  |
+| [3.10](#beh-keyboard-user) | XAM's keyboard goes to the first signed-in profile's controller, while Silverdash reads only slot 1 | Low | No |  |
+| [3.11](#beh-input-edge) | Input edge cases: holds that continue after a disconnect or the Guide opening, the Guide button reaching the app, and one controller read per frame | Low | No |  |
+| [3.12](#beh-guide-frames) | While the Guide is open, the dashboard keeps animating, reading the library and playing video, and presents every frame | Low | No |  |
+| [3.13](#beh-exit-retail) | Leaving the dashboard on retail: one ADK app hung the console on its way back, exiting with the Guide open hangs, and Xbox Home has no recorded test | Low | No |  |
+| [3.14](#beh-launch-untested) | Launching content packages, and Return to the Xbox Dashboard, have no recorded run on this build | Low | No |  |
+| [3.15](#beh-navigation) | Navigation changes: a new Store section shifts the section positions, and shelf options open a menu for choices with more than two values | Low | No |  |
+| [3.16](#beh-xenia-system) | System settings crash in the xenia emulator, which ends the app | Low | No |  |
+| [4.1](#risk-retire) | The start-up tidy-up moves plugin and shell DLL copies into `bak` at every start, so their native images are lost, causing a recompile and restart or a fall-back to the JIT (inferred) | High | **Yes** |  |
+| [4.2](#risk-uninstall) | The store removes an installed app the index no longer lists with one press of A, deleting its whole folder and saves without asking | High | **Yes** | Not run on a console yet |
+| [4.3](#risk-plugin-callbacks) | Some plugin callbacks run on the UI thread without a guard, so a throw ends the dashboard, although PLUGINS.md says every call is wrapped | Medium | No |  |
+| [4.4](#risk-plugin-stale) | A plugin's native image goes out of date at every Silverdash update and silently runs on the JIT from then on | Medium | No |  |
+| [4.5](#risk-plugin-compile) | Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs | Medium | Partial | Restart is documented; no warning in the app |
+| [4.6](#risk-plugin-name) | A plugin named like a package DLL that isn't loaded yet overwrites that DLL beside `default.xex` | Medium | No |  |
+| [4.7](#risk-store-compat) | The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1 | Medium | No |  |
+| [4.8](#risk-store-timeout) | Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts | Medium | No |  |
+| [4.9](#risk-store-integrity) | Feed items and anything without a SHA-256 are installed with no integrity check, "attested" is display-only, and the index is unsigned | Medium | No |  |
+| [4.10](#risk-dlna-hang) | Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback | Medium | No |  |
+| [4.11](#risk-recent-times) | The recent list mixes UTC plugin times with console-local profile times, and plugin titles appear in every profile's played list | Medium | No |  |
+| [4.12](#risk-store-storage) | Store storage: staging folders left by crashes are never cleaned, no install checks free space, and the icon cache is unbounded | Low | No |  |
+| [4.13](#risk-store-ux) | Store behaviour: the replace question blocks the install worker, a different hash always counts as an update, and items that can't be installed are listed | Low | No |  |
+| [4.14](#risk-plugin-cleanup) | Removing a plugin leaves its native-image files and address range behind, and shelves filtered to it go empty | Low | No |  |
+| [4.15](#risk-aot-failures) | Native-image failures are not recovered: a truncated `.s` makes the plugin fail at every start, a lost image keeps it on the JIT, and missing app images go unnoticed | Low | No |  |
+| [4.16](#risk-plugin-launch) | Plugins are stopped before a launch even when the launch then fails, and stay marked Running | Low | No |  |
+| [4.17](#risk-shell-fail) | A shell plugin that fails to load drops to the hub silently, and is retried at every start | Low | No |  |
+| [4.18](#risk-jit-pool) | A full JIT pool ends the app (exit status 3) | Low | No |  |
+| [4.19](#risk-relay) | The plugin relay replays plugin headers to anyone who holds a run's token, and caps HLS at 3 Mbit/s | Low | No |  |
+| [4.20](#risk-plugin-strings) | The bundled plugins have no translations, and plugin text outside the font subsets shows boxes | Low | No |  |
+| [4.21](#risk-log-growth) | `default.log` grows without limit, and past 1 MB a heartbeat line can stall the UI thread | Low | No |  |
+| [5.1](#docs-install) | The installing page, README and site home still send users to the Silverlight base package, and nothing says which of the three release zips to download | High | Partial | English done; translations old |
+| [5.2](#docs-updating) | updating.md does not describe the move from 0.5.0 and still gives XboxNGen and NativeImage.txt advice that is now harmful | High | Partial | English done; translations old |
+| [5.3](#docs-troubleshooting) | Troubleshooting checks for Silverlight runtime files, and covers none of the Avalonia build's failures, escape hatches or new files | High | Partial | English done; translations old |
+| [5.4](#docs-media) | The media docs, in all languages, still describe the Silverlight player | Medium | Partial | English text done; translations and screenshots old |
+| [5.5](#docs-settings) | The settings and getting-around pages are out of date: XboxNGen is still listed, new entries are missing, there are now seven sections, and the keyboard is described wrongly | Medium | No |  |
+| [5.6](#docs-translations) | The store page has no translations and its menu label is untranslated, and the planned doc rewrites need a full translation pass | Medium | No |  |
+| [5.7](#docs-translating) | The translating guide describes Silverlight fonts, platform strings and deleted tools, and the clipping check translators relied on is gone | Medium | No |  |
+| [5.8](#docs-dev) | The development and contributing docs give the Silverlight build steps and name tools that are gone | Medium | No |  |
+| [5.9](#docs-release) | Release tooling lacks 0.5.0's guards: no notes, no asset upload or order check, no clean-tree or version check, no zip validation, and it builds against a local ADK clone | Medium | No |  |
+| [5.10](#docs-bugform) | The bug form and the Problems page don't ask about build, shell, plugins or console type, or for `default.log` | Low | No |  |
+| [5.11](#docs-license) | The release package has no LICENSE.md or third-party notices | Low | No |  |
+| [5.12](#docs-requirements) | The requirements say nothing about devkits, xenia limits, disk space or the base package no longer being needed | Low | Partial | Base package covered; devkits, xenia and space aren't |
+| [5.13](#docs-index) | The site home page still says Silverlight, lists no store, plugins or styles, and every screenshot predates the port | Low | Partial | Intro fixed; features and screenshots aren't |
+| [5.14](#docs-publish) | The docs publish automatically only from `master` | Low | No |  |
+| [5.15](#tools-deploy) | `deploy.py`'s default staging mode no longer works: the Avalonia build never runs `SelfInstall` | High | **Yes** | Upload by FTP not tried |
+| [5.16](#tools-tests) | The test suites don't cover most of what changed | High | Partial | New suites pass; gaps listed in the item |
+| [5.17](#tools-screenshots) | `docs_screenshots.py` crashes at start, and `--review`, the search shot and 1080p scaling are broken | Medium | No |  |
+| [5.18](#tools-perf) | The idle frame-rate metric is backwards on Avalonia, and start-up is not measured | Medium | No |  |
+| [5.19](#tools-ci) | Nothing runs in CI except the docs build, and only on `master` | Medium | No |  |
+| [5.20](#tools-debugserver) | No build turns the debug server on by default any more, but the tools and test docs assume Debug builds do | Low | Partial | `deploy.py` fixed; docs still old |
+
+## About this document
+
 This document compares two builds of Silverdash360:
 
 - **The Silverlight release:** version 0.5.0, git tag `v0.5.0` (branch `master`, build 155). This is the latest public release. It runs on the Silverlight runtime on the console.
@@ -68,6 +173,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-rollback"></a>
 **1.2 There is no way back to Silverlight: the first Avalonia start deletes the Silverlight `default.xex.old`, and `bak` keeps only DLLs**
 
+- **Status:** Partly fixed (b5a8fd7): troubleshooting.md says how to go back to 0.5.0 by hand. The old files are still deleted at the first start.
 - **Severity:** Medium
 - **Who it affects:** 0.5.0 users whose console does not run the Avalonia build well.
 - **What happens:**
@@ -189,6 +295,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-skip"></a>
 **1.9 Pressing Skip in 0.5.0 holds the move back until the next tag, and the double update screens are not explained**
 
+- **Status:** Partly fixed in English (917f50c): updating.md explains the two steps. Nothing says yet that a skipped release can still be installed with Check for updates.
 - **Severity:** Low
 - **Who it affects:** 0.5.0 users.
 - **What happens:**
@@ -492,6 +599,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-video-decode"></a>
 **2.11 Video and audio now decode in software with FFmpeg; HD playback and the Windows Media formats are not verified on hardware**
 
+- **Status:** Partly checked (2026-12-16): short clips in 12 video and 9 audio formats, WMV2 and WMA among them, play on the devkit (the `formats` test suite). HD files, VC-1, WMV9 and WMA Pro are still untested, and the limits aren't published.
 - **Severity:** Medium
 - **Who it affects:** Users with high-bitrate HD files, or libraries in WMV or WMA.
 - **What happens:**
@@ -527,6 +635,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-1080i"></a>
 **2.13 On 1080i, the frame is shrunk onto the kernel's front buffer and then scaled up, so it is softer than 720p scaled to 1080i (inferred)**
 
+- **Status:** Partly fixed in xsdk (2026-12-14): the 1280x720 frame is now scaled straight to 1080i, not through the kernel's smaller buffer. How sharp Silverdash looks there hasn't been compared.
 - **Severity:** Medium
 - **Who it affects:** Users with 1080i outputs.
 - **What happens:**
@@ -560,6 +669,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-display-geometry"></a>
 **2.15 Display geometry gaps: 4:3 SD shows the UI at half size, VGA modes of other aspect ratios are stretched, and the safe area does not adapt to overscan**
 
+- **Status:** Partly fixed in xsdk (2026-12-14): the letterbox follows the screen's shape. VGA is unchecked in Silverdash, and the half-size UI on 4:3 SD and the safe area are as they were.
 - **Severity:** Low
 - **Who it affects:** Users on 4:3 SD TVs, VGA monitors and overscanning CRTs.
 - **What happens:**
@@ -804,6 +914,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-displaymode"></a>
 **3.6 A saved display mode is forced at every start without checking that the TV can show it**
 
+- **Status:** Partly fixed (b5a8fd7): troubleshooting.md says how to recover. The mode is still forced without checking the TV, and there is no recovery button or file.
 - **Severity:** Medium
 - **Who it affects:** HDMI users who saved a 50 Hz, 576p or timing mode, then changed the TV or set the resolution in another dashboard.
 - **What happens:**
@@ -1057,6 +1168,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-compile"></a>
 **4.5 Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs**
 
+- **Status:** Partly fixed in English (b5a8fd7): troubleshooting.md explains the restart. Silverdash still gives no warning first, and each plugin is still compiled in its own restart.
 - **Severity:** Medium
 - **Who it affects:** Plugin and shell users.
 - **What happens:**
@@ -1520,6 +1632,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="docs-requirements"></a>
 **5.12 The requirements say nothing about devkits, xenia limits, disk space or the base package no longer being needed**
 
+- **Status:** Partly fixed in English (917f50c): install.md says the base package isn't needed. Devkits, xenia's limits and the space needed are still missing.
 - **Severity:** Low
 - **Who it affects:** New users.
 - **What happens:** "What you need" is unchanged. It doesn't mention devkit support, xenia limits (System settings, plugin compiles), space (31 MB zipped, plus `bak`, plus the unpacked copy during updates), or that neither the base package nor the Optional Media Update is needed any more.
@@ -1531,6 +1644,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="docs-index"></a>
 **5.13 The site home page still says Silverlight, lists no store, plugins or styles, and every screenshot predates the port**
 
+- **Status:** Partly fixed in English (917f50c): the intro no longer says Silverlight. The store, plugins, styles and new screenshots are still missing.
 - **Severity:** Low
 - **Who it affects:** Site visitors.
 - **What happens:** index.md:3 says Silverlight. "What it does" has no store, plugins or styles. The images date from 2026-11-29. `tools/docs_screenshots.py` can retake them once it is fixed ([5.17](#tools-screenshots)).
@@ -1652,6 +1766,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="tools-debugserver"></a>
 **5.20 No build turns the debug server on by default any more, but the tools and test docs assume Debug builds do**
 
+- **Status:** Partly fixed (2d8491e): `deploy.py` uploads the `debug-server` file. Some docstrings and the README still describe Debug builds and old settings.
 - **Severity:** Low
 - **Who it affects:** Developers.
 - **What happens:**
