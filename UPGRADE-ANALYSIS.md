@@ -4,7 +4,7 @@ Date: 2026-12-13
 
 ## Status of every item
 
-As of 2026-12-16: 20 fixed, 15 partly, 33 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes docs fixed only in English.
+As of 2026-12-16: 25 fixed, 15 partly, 28 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes docs fixed only in English.
 
 | Item | What | Severity | Fixed | Note |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ As of 2026-12-16: 20 fixed, 15 partly, 33 with the code done but not tested, 1 a
 | [1.9](#up-skip) | Pressing Skip in 0.5.0 holds the move back until the next tag, and the double update screens are not explained | Low | Partial | The two steps are documented; skipping isn't |
 | [1.10](#up-exe-cache) | Cached executable modified times may not match after the upgrade, so every executable header is read again once (inferred) | Low | No |  |
 | [1.11](#up-old-builds) | Builds 0.1.1 to 0.1.3 install the bridge's XboxNGen image without checking the runtime | Low | No |  |
-| [1.12](#up-titleid) | The dashboard now runs as title ID 5853444B ("XSDK"), which every ADK-built app shares | Low | Untested |  |
+| [1.12](#up-titleid) | The dashboard now runs as title ID 5853444B ("XSDK"), which every ADK-built app shares | Low | **Yes** |  |
 | [1.13](#up-tls) | HTTPS now reads `game:\ssl\cert.pem`; the old `cacert.pem` is left behind | Low | No |  |
 | [1.14](#up-bridge-rules) | The frozen bridge sets rules every future Avalonia zip must follow, and nothing enforces them | Low | Partial |  |
 | [1.15](#up-pc-route) | The PC route works with the legacy zip, but AUTOUPDATE.md says that zip doesn't exist, and the scripts fail under PowerShell 7 | Low | No |  |
@@ -42,7 +42,7 @@ As of 2026-12-16: 20 fixed, 15 partly, 33 with the code done but not tested, 1 a
 | [2.17](#lack-splash) | The splash screen no longer waits for the hub's content | Low | Untested |  |
 | [2.18](#lack-status) | The hub status line no longer shows "Reading content" or clears when the section changes | Low | Untested |  |
 | [2.19](#lack-dlna-res) | Media server items now play the first resource, even when the server also offers a transcode | Low | Untested |  |
-| [2.20](#lack-tracks) | The new containers play without subtitles or a choice of audio track | Low | Untested |  |
+| [2.20](#lack-tracks) | The new containers play without subtitles or a choice of audio track | Low | **Yes** |  |
 | [2.21](#lack-drm) | Downloaded Xbox Live videos fall back to the largest file in the package, and protected ones fail with an FFmpeg error | Low | Untested |  |
 | [2.22](#lack-dimming) | The player never stops the console's screen dimming or auto-off (possible regression) | Low | Untested |  |
 | [2.23](#lack-formatting) | Number and size formatting: the clock and decimals probably use the invariant culture, and store sizes have "MB" hard-coded | Low | Untested |  |
@@ -67,13 +67,13 @@ As of 2026-12-16: 20 fixed, 15 partly, 33 with the code done but not tested, 1 a
 | [4.2](#risk-uninstall) | The store removes an installed app the index no longer lists with one press of A, deleting its whole folder and saves without asking | High | **Yes** | Not run on a console yet |
 | [4.3](#risk-plugin-callbacks) | Some plugin callbacks run on the UI thread without a guard, so a throw ends the dashboard, although PLUGINS.md says every call is wrapped | Medium | Untested |  |
 | [4.4](#risk-plugin-stale) | A plugin's native image goes out of date at every Silverdash update and silently runs on the JIT from then on | Medium | Untested |  |
-| [4.5](#risk-plugin-compile) | Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs | Medium | Untested |  |
+| [4.5](#risk-plugin-compile) | Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs | Medium | **Yes** |  |
 | [4.6](#risk-plugin-name) | A plugin named like a package DLL that isn't loaded yet overwrites that DLL beside `default.xex` | Medium | No |  |
 | [4.7](#risk-store-compat) | The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1 | Medium | Untested |  |
-| [4.8](#risk-store-timeout) | Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts | Medium | Untested |  |
+| [4.8](#risk-store-timeout) | Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts | Medium | **Yes** |  |
 | [4.9](#risk-store-integrity) | Feed items and anything without a SHA-256 are installed with no integrity check, "attested" is display-only, and the index is unsigned | Medium | No |  |
 | [4.10](#risk-dlna-hang) | Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback | Medium | Untested |  |
-| [4.11](#risk-recent-times) | The recent list mixes UTC plugin times with console-local profile times, and plugin titles appear in every profile's played list | Medium | Untested |  |
+| [4.11](#risk-recent-times) | The recent list mixes UTC plugin times with console-local profile times, and plugin titles appear in every profile's played list | Medium | **Yes** |  |
 | [4.12](#risk-store-storage) | Store storage: staging folders left by crashes are never cleaned, no install checks free space, and the icon cache is unbounded | Low | Untested |  |
 | [4.13](#risk-store-ux) | Store behaviour: the replace question blocks the install worker, a different hash always counts as an update, and items that can't be installed are listed | Low | No |  |
 | [4.14](#risk-plugin-cleanup) | Removing a plugin leaves its native-image files and address range behind, and shelves filtered to it go empty | Low | Untested |  |
@@ -336,7 +336,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-titleid"></a>
 **1.12 The dashboard now runs as title ID 5853444B ("XSDK"), which every ADK-built app shares**
 
-- **Status:** Code done (2026-12-16), not tested yet: the ADK's `default.xex` has no title ID by default, so the console runs it as the Xbox Dashboard, FFFE07D1, as it did the Silverlight host. `Adk360TitleId` and `Adk360TitleName` in the project set another, written by the same tool that sets the JIT pool (ADK 9371c26).
+- **Status:** Fixed (2026-12-16), checked on the devkit: an ADK app runs as the Xbox Dashboard, FFFE07D1, unless `Adk360TitleId` and `Adk360TitleName` in its project set another, written by the same tool that sets the JIT pool (ADK 9371c26, 9713b12).
 - **Severity:** Low
 - **Who it affects:** Users with other ADK apps, and anyone who renamed Silverdash's library entry.
 - **What happens:**
@@ -748,7 +748,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-tracks"></a>
 **2.20 The new containers play without subtitles or a choice of audio track**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7, ADK): the player lists a video's audio tracks and its subtitles, in the file or beside it, and remembers the language picked.
+- **Status:** Fixed (2026-12-16), checked on the devkit (0df1db7, ADK): the player lists a video's audio tracks and its subtitles, in the file or beside it, and remembers the language picked.
 - **Severity:** Low
 - **Who it affects:** Users with MKV files that have several tracks.
 - **What happens:** `adk_media` picks one video stream and one audio stream with `av_find_best_stream`. It has no subtitle support (embedded or external) and no way to choose a track. An MP3's cover art is probably shown as the video, which is untested and likely harmless.
@@ -1190,7 +1190,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-compile"></a>
 **4.5 Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c, ADK 9371c26, runtime c5e676d): one restart compiles every new plugin and style, with a screen that names them in the language shown.
+- **Status:** Fixed (2026-12-16), checked in Xenia with two plugins, not on the console yet (272919c, ADK 9371c26, runtime c5e676d): one restart compiles every new plugin and style, with a screen that names them in the language shown.
 - **Severity:** Medium
 - **Who it affects:** Plugin and shell users.
 - **What happens:**
@@ -1241,7 +1241,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-store-timeout"></a>
 **4.8 Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts**
 
-- **Status:** Code done (2026-12-16), not tested yet (69292c0): an install can be cancelled, stops when the server sends nothing for a minute, and checks the drive's free space and the download's size first. Leftovers in `_store` are cleared.
+- **Status:** Fixed (2026-12-16), checked on the devkit (69292c0): an install can be cancelled, stops when the server sends nothing for a minute, and checks the drive's free space and the download's size first. Leftovers in `_store` are cleared.
 - **Severity:** Medium
 - **Who it affects:** Store users on poor links.
 - **What happens:**
@@ -1291,7 +1291,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-recent-times"></a>
 **4.11 The recent list mixes UTC plugin times with console-local profile times, and plugin titles appear in every profile's played list**
 
-- **Status:** Code done (2026-12-16), not tested yet (412a39a): local and UTC time come from .NET everywhere; Silverdash's own zone arithmetic is gone.
+- **Status:** Fixed (2026-12-16), checked on the devkit (412a39a): local and UTC time come from .NET everywhere; Silverdash's own zone arithmetic is gone.
 - **Severity:** Medium
 - **Who it affects:** Users of plugins that add titles, in any time zone other than UTC.
 - **What happens:**
