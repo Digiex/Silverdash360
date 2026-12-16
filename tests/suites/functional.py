@@ -1,5 +1,6 @@
 """The dashboard's features: the library, search, the cache, the hub and pages."""
 
+import calendar
 import time
 import unicodedata
 from urllib.parse import quote
@@ -378,8 +379,11 @@ def display_state_agrees(t):
 
 @test('functional')
 def clock_agrees(t):
-    """The runtime's local time and the console's, by its own settings."""
+    """The runtime's local time is its UTC time and the zone's offset, and the clock is near this PC's."""
     clock = t.call('time')
-    stamps = [time.mktime(time.strptime(clock[k], '%Y-%m-%dT%H:%M:%S')) for k in ('now', 'consoleLocal')]
-    t.check(abs(stamps[0] - stamps[1]) <= 2, 'now %(now)s, the console %(consoleLocal)s' % clock)
+    now, utc = (calendar.timegm(time.strptime(clock[k], '%Y-%m-%dT%H:%M:%S')) for k in ('now', 'utc'))
+    sign = -1 if clock['offsetNow'].startswith('-') else 1
+    hours, minutes = (int(p) for p in clock['offsetNow'].lstrip('-').split(':')[:2])
+    t.check(abs(now - utc - sign * (hours * 3600 + minutes * 60)) <= 2, 'now %(now)s, UTC %(utc)s, offset %(offsetNow)s' % clock)
+    t.check(abs(utc - time.time()) < 600, "%s UTC is %d s from this PC's" % (clock['utc'], utc - time.time()))
     t.note('%(now)s, %(zoneId)s %(offsetNow)s' % clock)

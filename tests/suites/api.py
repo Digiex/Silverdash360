@@ -112,7 +112,9 @@ def metadata_matches_library(t):
         metadata = t.call('xam.metadata', index)
         t.equal(metadata['titleName'], item['metadata']['titleName'], 'title name of package %d' % index)
         t.equal(metadata['contentType'], item['type'], 'content type of package %d' % index)
-        t.equal(metadata['titleId'], item['titleId'], 'title ID of package %d' % index)
+        # Some packages of the console's own have none in their header.
+        if metadata['titleId'] != '0' * 8:
+            t.equal(metadata['titleId'], item['titleId'], 'title ID of package %d' % index)
         if metadata['thumbnail']['bytes']:
             t.check(metadata['thumbnail']['png'], 'package %d thumbnail is not a PNG' % index)
 

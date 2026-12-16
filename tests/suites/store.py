@@ -114,6 +114,35 @@ def install_update_and_remove(t):
 
 
 @test('store')
+def install_can_be_cancelled(t):
+    ready(t)
+    app = entry(t)
+    if app is None or app['cant'] or installed(t) or DRIVE not in t.call('store.drives'):
+        t.skip('%s is there already or not offered' % TEST_APP)
+    name = app['install'].split('/')[1]
+    t.call('store.install', TEST_APP, DRIVE)
+    t.call('store.cancel')
+    result = finish(t, 30)
+    try:
+        t.equal(result, 'cancelled', 'result')
+        t.check(installed(t) is None, 'it counts as installed')
+        parent = '/%s/%s' % (DRIVE, app['install'].split('/')[0])
+        left = [e['name'] for e in t.call('fs.list', parent)['entries'] if e['name'].lower() == name.lower()]
+        t.equal(left, [], 'left on the drive')
+    finally:
+        if installed(t):
+            t.call('store.uninstall', TEST_APP)
+            finish(t)
+
+
+@test('store')
+def free_space_known(t):
+    free = t.call('store.space', DRIVE)
+    t.check(free > 0, '%s bytes free on %s' % (free, DRIVE))
+    t.note('%.1f GB free on %s' % (free / 1e9, DRIVE))
+
+
+@test('store')
 def unknown_app_refused(t):
     ready(t)
     t.equal(t.raw('store.install no/such-app')['ok'], False, 'installing an app there is not')

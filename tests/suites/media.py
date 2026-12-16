@@ -17,7 +17,7 @@ import time
 import urllib.request
 
 from harness import Skip, test
-from media_clips import PICTURE, PICTURE_SIZE, make
+from media_clips import PICTURE, PICTURE_SIZE, SUBTITLES, TRACKS, make
 from transfer import app_folder, send
 
 # Formats the console plays without the Optional Media Update first.
@@ -156,6 +156,50 @@ def video_plays_in_the_player(t):
         t.check(first is not None and player['positionMs'] >= first + 1000,
                 '%s stays at %s ms' % (entry['name'], player.get('positionMs')))
         t.note('%s: at %d ms of %s' % (entry['name'], player['positionMs'], player.get('durationMs')))
+
+
+def player_once(t, ready, seconds=15):
+    """media.state's player once it's as asked, or as it is after that long."""
+    deadline = time.time() + seconds
+    while True:
+        player = t.call('media.state').get('player') or {}
+        if player.get('error') or ready(player) or time.time() > deadline:
+            return player
+        time.sleep(0.25)
+
+
+@test('media')
+def audio_tracks_and_subtitles(t):
+    folder = app_folder(t) + '/Data'
+    beside = folder + '/test-tracks.fr.srt'
+    send(t, (SUBTITLES % 'Bonjour').encode(), beside)
+    try:
+        with media_entry(t, 'Video', TRACKS) as (key, parent, index, entry):
+            if entry['name'] != 'test-' + TRACKS:
+                t.skip("this PC's ffmpeg can't make %s" % TRACKS)
+            t.call('media.play', key, parent, index)
+            player = player_once(t, lambda p: p.get('state') == 'Playing')
+            t.check(not player.get('error'), player.get('error'))
+            t.equal(len(player['audioTracks']), 2, 'audio tracks')
+            t.equal(len(player['subtitleTracks']), 3, 'subtitles, the one beside the video too: %s' % player['subtitleTracks'])
+            t.check(player['screenSaverOff'], "the screen saver isn't held off")
+
+            def index_of(tracks, language):
+                return next(int(s.split()[0]) for s in tracks if language in s.split())
+            for language, text in (('eng', 'Hello'), ('ger', 'Grüße'), ('fr', 'Bonjour')):
+                t.call('media.track', 'subtitle', index_of(player['subtitleTracks'], language))
+                shown = player_once(t, lambda p: p.get('subtitle') == text, 4)
+                t.equal(shown.get('subtitle'), text, 'the %s subtitles' % language)
+            t.call('media.track', 'subtitle', -1)
+            t.check(not player_once(t, lambda p: not p.get('subtitle'), 2).get('subtitle'), 'subtitles still shown')
+            other = next(int(s.split()[0]) for s in player['audioTracks'] if int(s.split()[0]) != player['audioTrack'])
+            before = t.call('media.track', 'audio', other)['player']
+            t.equal(before['audioTrack'], other, 'audio track')
+            after = player_once(t, lambda p: p['audioFramesPlayed'] > before['audioFramesPlayed'] + 24000, 4)
+            t.check(after['audioFramesPlayed'] > before['audioFramesPlayed'], 'no sound after changing the track')
+        t.check(not (t.call('media.state').get('player') or {}).get('screenSaverOff'), 'the screen saver stays off after')
+    finally:
+        t.call('fs.delete', beside)
 
 
 # A small text file over HTTPS, for the relay.

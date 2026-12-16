@@ -43,13 +43,27 @@ CLIPS = {
 }
 # Video in a codec the player hasn't, with sound it has.
 NO_VIDEO = 'prores-aac.mkv'
+# Two audio tracks, English and German, and two of subtitles, English and forced German.
+TRACKS = 'tracks.mkv'
+SUBTITLES = '''1
+00:00:00,000 --> 00:00:08,000
+%s
+'''
 PICTURE = 'picture.jpg'
 PICTURE_SIZE = (640, 360)
 
 
-def recipe(name):
+def recipe(name, folder):
     if name == PICTURE:
         return ['-f', 'lavfi', '-i', 'testsrc2=size=%dx%d' % PICTURE_SIZE, '-frames:v', '1']
+    if name == TRACKS:
+        return (VIDEO + TONE + ['-f', 'lavfi', '-i', 'sine=frequency=880:sample_rate=48000:duration=%d' % SECONDS,
+                                '-i', os.path.join(folder, 'en.srt'), '-i', os.path.join(folder, 'de.srt'),
+                                '-map', '0', '-map', '1', '-map', '2', '-map', '3', '-map', '4', '-pix_fmt', 'yuv420p',
+                                '-c:v', 'libx264', '-c:a', 'aac', '-c:s', 'srt',
+                                '-metadata:s:a:0', 'language=eng', '-metadata:s:a:1', 'language=ger',
+                                '-metadata:s:s:0', 'language=eng', '-metadata:s:s:1', 'language=ger',
+                                '-disposition:s:0', '0', '-disposition:s:1', 'forced'])
     if name == NO_VIDEO:
         return VIDEO + TONE + ['-c:v', 'prores', '-c:a', 'aac']
     return CLIPS[name]
@@ -64,7 +78,11 @@ def make(name, folder):
     if not ffmpeg:
         return None
     os.makedirs(folder, exist_ok=True)
-    made = subprocess.run([ffmpeg, '-v', 'error', '-y'] + recipe(name) + [path], stdin=subprocess.DEVNULL, capture_output=True)
+    if name == TRACKS:
+        for language, text in (('en', 'Hello'), ('de', 'Grüße')):
+            with open(os.path.join(folder, language + '.srt'), 'w', encoding='utf-8') as f:
+                f.write(SUBTITLES % text)
+    made = subprocess.run([ffmpeg, '-v', 'error', '-y'] + recipe(name, folder) + [path], stdin=subprocess.DEVNULL, capture_output=True)
     if made.returncode:
         if os.path.exists(path):
             os.remove(path)

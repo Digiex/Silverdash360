@@ -17,6 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PACKAGE = os.environ.get('SILVERDASH_PACKAGE') or os.path.join(ROOT, 'src', 'Silverdash360', 'bin', 'Release', 'xbox')
 STRAY = 'Test.Stray.dll'
 LEFT = 'Test.Left.dll.old'
+# What bak holds after an update: the version replaced. These are in every version.
+REPLACED = ('default.xex', 'Silverdash360.dll', 'files.txt')
 # The longest name the console's drives take.
 MAX_NAME = 42
 
@@ -84,6 +86,7 @@ def update_replaces_the_build_and_keeps_data(t):
     send(t, b'stray', folder + '/' + STRAY)
     send(t, b'old', folder + '/' + LEFT)
     send(t, b'kept', folder + '/Data/upgrade-test.txt')
+    before = {f: t.call('fs.stat', folder + '/' + f)['size'] for f in REPLACED}
     remote = folder + '/Data/upgrade-test.zip'
     try:
         with tempfile.TemporaryDirectory() as local:
@@ -105,7 +108,11 @@ def update_replaces_the_build_and_keeps_data(t):
             time.sleep(1)
         t.check(not left, 'left behind: %s' % ', '.join(left))
         t.check(STRAY not in now, '%s is still beside default.xex' % STRAY)
-        t.check(STRAY in names(t, folder + '/bak'), "%s isn't in bak" % STRAY)
+        kept = names(t, folder + '/bak')
+        t.check(STRAY in kept, "%s isn't in bak" % STRAY)
+        for f in REPLACED:
+            t.check(f in kept, "%s of the version replaced isn't in bak" % f)
+            t.equal(t.call('fs.stat', folder + '/bak/' + f)['size'], before[f], 'size of bak/%s' % f)
         missing = [f for f in files if '/' not in f and f not in now]
         t.check(not missing, 'not there after the update: %s' % ', '.join(missing))
         for f in files:
