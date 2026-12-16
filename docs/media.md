@@ -14,17 +14,34 @@ A source opens as folders. LB and RB filter them: everything, music, videos or p
 
 ## Playing
 
-A on a song or a video plays it, and then the rest of its kind in the folder, with the console's own transport bar; X and Y go to the previous and next. Pictures go left and right, and A starts a slideshow.
+A on a song or a video plays it, and then the rest of its kind in the folder. While it plays:
+
+| Button | |
+|---|---|
+| A | Plays and pauses |
+| LB and RB | 10 seconds back and on |
+| X and Y | The previous and the next in the folder |
+| Left and right, or the left stick | Moves along the bar; it plays from there once you let go |
+| Right stick, pressed | Shows and hides the details: formats, bit rates and frame rates |
+| B | Goes back |
+
+The controls show when you press a button and go away after four seconds of video.
+
+Pictures go left and right, and A starts a slideshow.
 
 ## Formats
 
-Silverdash360 plays what the console's player decodes: MP3, WMA and M4A (AAC) music, WMV, MP4, M4V and MOV (H.264) videos, and JPEG and PNG pictures. AAC and H.264 need the console's Optional Media Update, which the console installs the first time it's needed.
+- **Video**: MP4, M4V, MOV, MKV, WebM, AVI, WMV, MPEG, TS, VOB, FLV and OGV files, with H.264, HEVC, MPEG-4, MPEG-2, VC-1, VP8, VP9 and other common video in them.
+- **Music**: MP3, M4A, AAC, FLAC, OGG, Opus, WMA, WAV, AIFF, AC-3 and DTS.
+- **Pictures**: JPEG and PNG.
 
-Files in other formats, such as MKV and AVI, are listed dimmed with their format, and aren't played. The console's own dashboard plays AVI, MPEG-2 and audio CDs with players of its own, which apps can't use.
+Nothing has to be installed on the console for them. RealMedia files are listed dimmed, and aren't played.
+
+Subtitles aren't shown. 720p plays well; 1080p depends on the file, and one with a high bitrate can drop frames or stutter. The Windows Media formats have had little testing on a console so far.
 
 ## Media servers
 
-A media server's files are played through Silverdash360, which fetches them for the console's player. If yours isn't listed:
+A media server's files play straight from the server. If yours isn't listed:
 
 - Check its DLNA sharing is on. In Plex it's **Settings, DLNA, Enable the DLNA server**.
 - The console and the server need to be on the same network, and the network has to pass multicast, which some Wi-Fi setups block.
