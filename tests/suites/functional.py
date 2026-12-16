@@ -25,9 +25,32 @@ def first_title_section(t, home=True):
             grid = state.get('grid')
             if grid and grid['items'] > 1 and isinstance(grid['selectedItem'], dict):
                 return state
+            # A shelf by name begins with a letter's tile.
+            if grid and grid['items'] > 2 and 'LetterGroup' in str(grid['selectedItem']):
+                state = t.call('ui.press', 'right')
+                continue
             time.sleep(0.2)
             state = t.call('ui.state')
     t.skip('no section with two or more titles')
+
+
+def wide_shelf(t):
+    """A section at its start with titles to the right of it, which a shelf of one column hasn't; skips without one."""
+    state = first_title_section(t)
+    if state['grid']['items'] < 6:
+        t.skip('the shelf has only %d titles' % state['grid']['items'])
+    # Its start: an earlier run may have left the selection at the end, where right goes to the next section.
+    section = state['section']
+    state = t.call('ui.press', 'left', str(state['grid']['items']))
+    t.equal(state['section'], section, 'section after holding left to the start of the shelf')
+    time.sleep(0.6)
+    return state
+
+
+def needs_display_modes(t):
+    """Skips in xenia: it hasn't the kernel's list of the display's modes, and the dashboard ends asking for it."""
+    if not t.call('app.location')['path']:
+        t.skip('in xenia')
 
 
 @test('functional')
@@ -187,7 +210,7 @@ def bumpers_switch_sections(t):
 
 @test('functional')
 def dpad_moves_selection(t):
-    state = first_title_section(t)
+    state = wide_shelf(t)
     start = state['grid']['selected']
     moved = t.call('ui.press', 'right')
     t.check(moved['handled'] == 1, 'right was not handled')
@@ -198,7 +221,7 @@ def dpad_moves_selection(t):
 
 @test('functional')
 def edge_waits_for_a_press_of_its_own(t):
-    state = first_title_section(t)
+    state = wide_shelf(t)
     section = state['section']
     if section >= len(state['sections']) - 1:
         t.skip('the first title section is the last')
@@ -253,6 +276,74 @@ def pages_open_and_close(t):
     t.equal(t.raw('ui.navigate nowhere')['ok'], False, 'navigating nowhere')
 
 
+# Every page ui.navigate opens that shows something without having been given it, but for system, which is below.
+PAGES = (('theme',), ('theme-editor',), ('welcome',), ('language',), ('files',), ('files', '/Hdd1'), ('shelf', 'games'),
+         ('shelf', 'apps'), ('wallpaper',), ('update',))
+
+
+def open_and_leave(t, *page):
+    """Opens a page from the hub, checks it's up with the focus on it, and goes back; its name."""
+    what = ' '.join(page)
+    if t.call('ui.state')['page'] != 'HubPage':
+        t.call('ui.navigate', 'hub')
+    state = t.call('ui.navigate', *page)
+    # The focus goes on once the page has its list.
+    for _ in range(20):
+        if state['focused'] is not None and state['page'] != 'HubPage':
+            break
+        time.sleep(0.25)
+        state = t.call('ui.state')
+    t.check(state['page'] not in (None, 'HubPage'), "%s didn't open" % what)
+    # The update page has nothing to choose without an update to offer.
+    t.check(state['focused'] is not None or page == ('update',), 'nothing has focus on %s' % what)
+    t.call('ui.back')
+    for _ in range(20):
+        back = t.call('ui.state')
+        if back['page'] == 'HubPage' and back['focused'] is not None:
+            break
+        time.sleep(0.25)
+    t.equal(back['page'], 'HubPage', 'page after leaving %s' % what)
+    t.check(back['focused'] is not None, 'nothing has focus after leaving %s' % what)
+    return state['page']
+
+
+@test('functional')
+def every_page_opens_and_closes(t):
+    t.library()
+    problems = len(t.call('log', 1000, 'Exception'))
+    t.note(', '.join('%s: %s' % (' '.join(page), open_and_leave(t, *page)) for page in PAGES))
+    if t.call('media.sources')['drives']:
+        t.note('media: ' + open_and_leave(t, 'media'))
+    logged = t.call('log', 1000, 'Exception')
+    t.check(len(logged) <= problems, 'the log has: %s' % (logged[-1] if logged else ''))
+
+
+@test('functional')
+def console_settings_open(t):
+    needs_display_modes(t)
+    open_and_leave(t, 'system')
+
+
+@test('functional')
+def languages_pick_and_restore(t):
+    """Picks every language as settings does, without starting again, and puts back the one picked before."""
+    state = t.call('lang.state')
+    codes = [x['code'] for x in state['available']]
+    t.check('en' in codes, 'no English among %s' % codes)
+    t.check(state['language'] in codes, '%s is shown and not offered' % state['language'])
+    picked = state['picked']
+    try:
+        for code in codes:
+            answer = t.call('lang.pick', code)
+            t.equal(answer['picked'], code, 'picked')
+            t.equal(answer['changesAtNextStart'], code != state['language'], 'whether %s changes the next start' % code)
+    finally:
+        t.call('lang.pick', picked or 'console')
+    t.equal(t.call('lang.state')['picked'], picked, 'picked, once put back')
+    t.note('%s shown, %d strings, %d of them translated; offered: %s' % (
+        state['language'], state['strings'], state['translated'], ', '.join(codes)))
+
+
 @test('functional')
 def several_clients(t):
     with t.connect() as other:
@@ -267,3 +358,28 @@ def log_keeps_lines(t):
     lines = t.call('log', 200)
     t.check(lines, 'no log lines')
     t.check(any('Debug client connected' in line for line in lines), 'the log does not show this connection')
+
+
+@test('functional')
+def display_state_agrees(t):
+    """Only reads: changing the mode needs somebody at the screen to say it can be seen."""
+    needs_display_modes(t)
+    state = t.call('display.state')
+    output, modes = state['output'], state['displayModes']
+    t.check(output['width'] >= 640 and output['height'] >= 480, 'output %(width)dx%(height)d' % output)
+    t.check(output['refresh'] > 20, 'refresh rate %s' % output['refresh'])
+    if modes:
+        sizes = {(m['width'], m['height'], m['interlaced']) for m in modes}
+        t.check((output['width'], output['height'], output['interlaced']) in sizes,
+                "the output's mode isn't among those the display says it takes")
+    t.note('%dx%d%s at %s Hz, %d modes' % (output['width'], output['height'], 'i' if output['interlaced'] else 'p',
+                                          output['refresh'], len(modes)))
+
+
+@test('functional')
+def clock_agrees(t):
+    """The runtime's local time and the console's, by its own settings."""
+    clock = t.call('time')
+    stamps = [time.mktime(time.strptime(clock[k], '%Y-%m-%dT%H:%M:%S')) for k in ('now', 'consoleLocal')]
+    t.check(abs(stamps[0] - stamps[1]) <= 2, 'now %(now)s, the console %(consoleLocal)s' % clock)
+    t.note('%(now)s, %(zoneId)s %(offsetNow)s' % clock)

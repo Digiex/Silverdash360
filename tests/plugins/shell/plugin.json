@@ -1,0 +1,8 @@
+{
+  "id": "testshell",
+  "name": "Test: shell",
+  "version": "1.0.0",
+  "api": 1,
+  "assembly": "testshell",
+  "description": "For Silverdash360's tests."
+}

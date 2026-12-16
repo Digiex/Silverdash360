@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PluginId>testthrows</PluginId>
+    <AssemblyName>Silverdash360.Tests.Throws</AssemblyName>
+  </PropertyGroup>
+  <Import Project="..\..\..\plugins\Plugin.targets" />
+</Project>

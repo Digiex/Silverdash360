@@ -172,6 +172,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-welcome"></a>
 **1.8 Every upgrader sees the welcome screen again, and its new clock-sync row is in English in every language except Finnish**
 
+- **Status:** Partly fixed (2026-12-14, 99811b8): the clock-sync row is translated into every language ([2.5](#lack-strings)). The welcome screen still shows once after the upgrade.
 - **Severity:** Medium
 - **Who it affects:** Every 0.5.0 user. Non-English users get the English row.
 - **What happens:**
@@ -725,6 +726,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-keyboard-throw"></a>
 **3.2 Opening XAM's keyboard within about 0.4 s of the Guide or a dialog closing throws out of the frame loop and ends the dashboard**
 
+- **Status:** Fixed (2026-12-16, d5547fc): `BasicSettings` catches the refusal and asks again every 400 ms, for up to 2.4 s; only then does it show `KeyboardDidntOpen`. Checked on the devkit: the keyboard opened again 0, 200, 400 and 800 ms after closing, and with a keyboard kept open the message showed and the dashboard went on.
 - **Severity:** High
 - **Who it affects:** Anyone who presses A on a text setting just after closing the Guide or the sign-in screen. Text settings include FTP user and password, System settings text, Rename, Theme editor > Save as, and plugin text settings.
 - **What happens:**
@@ -1317,6 +1319,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="docs-install"></a>
 **5.1 The installing page, README and site home still send users to the Silverlight base package, and nothing says which of the three release zips to download**
 
+- **Status:** Fixed in English (917f50c). The translated pages still have the old text.
 - **Severity:** High
 - **Who it affects:** Every new user.
 - **What happens:**
@@ -1334,6 +1337,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="docs-updating"></a>
 **5.2 updating.md does not describe the move from 0.5.0 and still gives XboxNGen and NativeImage.txt advice that is now harmful**
 
+- **Status:** Fixed in English (917f50c). The translated pages still have the old text.
 - **Severity:** High
 - **Who it affects:** Every 0.5.0 user, and users who update by hand.
 - **What happens:**
@@ -1356,6 +1360,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="docs-troubleshooting"></a>
 **5.3 Troubleshooting checks for Silverlight runtime files, and covers none of the Avalonia build's failures, escape hatches or new files**
 
+- **Status:** Fixed in English (2026-12-16, b5a8fd7): `docs/troubleshooting.md` is rewritten for the Avalonia build, with `plugins-off`, `shell-hub`, the restart for compiling a plugin, `display-mode.txt`, the clock, video, the files in `Data` and the logs. The translated pages still have the old text.
 - **Severity:** High
 - **Who it affects:** Users whose install fails.
 - **What happens:**
@@ -1386,6 +1391,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="docs-media"></a>
 **5.4 The media docs, in all languages, still describe the Silverlight player**
 
+- **Status:** Partly fixed (2026-12-16, b5a8fd7): the English text describes the new player, its formats and the media servers. The screenshots and the translated pages are still old.
 - **Severity:** Medium
 - **Who it affects:** Media users.
 - **What happens:**
@@ -1547,6 +1553,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="tools-deploy"></a>
 **5.15 `deploy.py`'s default staging mode no longer works: the Avalonia build never runs `SelfInstall`**
 
+- **Status:** Fixed (2026-12-16, 2d8491e): `Main` installs a staged build before anything else starts, and `deploy.py` puts the `debug-server` file in `_update`. Checked on the devkit with files copied over XBDM: a full install, a partial one, and a failed one, which left the old build running and gave its error. Uploading with `deploy.py` itself over FTP was not tried.
 - **Severity:** High
 - **Who it affects:** Developers and contributors.
 - **What happens:**
@@ -1561,6 +1568,20 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="tools-tests"></a>
 **5.16 The test suites don't cover most of what changed**
 
+- **Status:** Partly fixed (2026-12-16). New suites in `tests/`, all passed on the devkit:
+  - `store`: the list, and `Adk360-StoreTest` installed, aged, updated and removed.
+  - `plugins`: a good plugin, one that throws in `Start`, bad JSON, a wrong ID, a newer API, no DLL, and a shell that throws.
+  - `formats`: 21 clips made with ffmpeg, each needing the position to advance, plus seeking and a broken file.
+  - `upgrade`: `update.install` of the built package, with a stray library, a leftover `.old` file and a file in `Data`.
+  - In `functional` and `media`: every `ui.navigate` page, picking each language, the display's state, the clock, the player and picture pages, and the media server with ranges and HTTPS.
+
+  Not covered yet:
+  - the whole move from 0.5.0 through `AutoUpdate.zip`
+  - removing or installing a store plugin, which takes a restart
+  - changing the display mode, which needs somebody at the screen
+  - each language as drawn after a restart
+  - header relay, `tests/dlna_server.py` and the disc service
+  - the `search [text]` and `system [page]` arguments and the `disc.*` commands, which are still missing
 - **Severity:** High
 - **Who it affects:** Release confidence.
 - **What happens:** There is no automated check of:

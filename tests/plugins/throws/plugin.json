@@ -1,0 +1,8 @@
+{
+  "id": "testthrows",
+  "name": "Test: throws in Start",
+  "version": "1.0.0",
+  "api": 1,
+  "assembly": "Silverdash360.Tests.Throws",
+  "description": "For Silverdash360's tests."
+}

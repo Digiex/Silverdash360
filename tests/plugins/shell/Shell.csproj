@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PluginId>testshell</PluginId>
+    <AssemblyName>testshell</AssemblyName>
+  </PropertyGroup>
+  <Import Project="..\..\..\plugins\Plugin.targets" />
+</Project>

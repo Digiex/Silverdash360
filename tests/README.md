@@ -49,7 +49,7 @@ In xenia, run with `--systemlink_transport=off` and `--ftp-port 2121`, since xen
 
 ## Running the tests
 
-You need Python 3, with nothing else installed. Start the dashboard, find the console's address under Settings > Debug server, and then:
+You need Python 3, with nothing else installed. Start the dashboard, find the console's address under Settings > Debug server, and then (a development kit has two addresses: XBDM's, and the title's, which Settings shows and XBDM's `altaddr` command gives; use the title's):
 
 ```bash
 python tests/run_tests.py 192.168.1.20
@@ -57,7 +57,7 @@ python tests/run_tests.py 192.168.1.20
 
 | Option | |
 |---|---|
-| `--suite api,functional` | Which suites to run: `api`, `functional`, `media`, `performance` (all by default). |
+| `--suite api,functional` | Which suites to run: `api`, `functional`, `plugins`, `media`, `formats`, `performance` (all of these by default), `store`, `upgrade` (only when named, as they install things on the console). |
 | `-k name`, `-x name` | Only the tests whose name contains it, or all but them. |
 | `--quick` | Fewer iterations: for xenia, and for a quick check. |
 | `--json results.json` | Writes the results, notes and metrics. |
@@ -69,8 +69,18 @@ The exit code is 0 when everything passed and nothing regressed.
 The suites:
 
 - **api**: the protocol, and the console's functions the dashboard uses: system version and memory, sign-in, content enumeration, package headers, tiles, played titles and achievements, the network address, and file system listings and reads.
-- **functional**: the library loads and its lists agree, titles are found by key and ID, search finds what it should, a refresh keeps the library, the cache holds what the library has, the hub's sections and bumpers, the D-pad moving a selection, A opening a title and B coming back, the other pages, several clients, the log.
-- **media**: the media section's sources, a media server (found by the search, or the one `SILVERDASH_DLNA` gives by its description URL), a picture shown and music or a video playing. It looks for media on the drives and servers, and skips what it doesn't find.
+- **functional**: the library loads and its lists agree, titles are found by key and ID, search finds what it should, a refresh keeps the library, the cache holds what the library has, the hub's sections and bumpers, the D-pad moving a selection, A opening a title and B coming back, every other page opening with the focus on it and closing (the console's settings and the display's state not in xenia, which hasn't the kernel's list of display modes), picking each language (the one picked before is put back), the display's state (only read), the clock, several clients, the log.
+- **plugins**: Silverdash's own plugin pages, and how plugins and shells load and fail: one that works, one whose `Start` throws, a broken `plugin.json`, a wrong ID, a newer API, no DLL, and a shell that throws. Those need a package with them in it:
+
+  ```bash
+  python tests/plugin_package.py build/plugin-package
+  ```
+
+  It adds them to a copy of the Release build. Run that in xenia, or on a console in a folder of its own, and then the suite.
+- **media**: the media section's sources, a media server (found by the search, or the one `SILVERDASH_DLNA` gives by its description URL), a picture shown, a video playing in the player with its position going on, a drive's file and an HTTPS one through the console's media server. The picture and video are made with the PC's ffmpeg, sent to the dashboard's `Data` folder and deleted again; where that can't be, it looks for some on the drives and servers, and skips what it doesn't find.
+- **formats**: short clips made with the PC's ffmpeg, one for each container and codec, each sent to the console, played for a few seconds and deleted; plus seeking, and a file that isn't media. In xenia, whose copy of the dashboard can't be written to, serve them from the PC instead: `python tests/media_clips.py build/clips --serve 8300`, with `SILVERDASH_FORMATS_URL=http://<pc>:8300`.
+- **store** (only when named): the list, and installing, updating and removing `Adk360-StoreTest`, the store's own test app. It's skipped if that app's folder is already there, and no other app is touched.
+- **upgrade** (only when named): installs the Release build over the dashboard that runs, as an update does, and checks that every file is there, the `Data` folder kept, and a library no build has and files left by a swap tidied away; and that a zip with no build in it is refused. It runs only where the dashboard's folder has a file named `upgrade-test`: use a copy in a folder of its own.
 - **performance**: the benchmarks (interpreted code next to the framework's, and the dashboard's own work on the library on the console), searching, reading the cache, enumerating and reading headers, a full refresh, memory, the frame rate when idle and while scrolling the games and apps, and opening a title's page.
 
 Performance numbers depend on the library, so compare runs on the same console with the same content. The console's clock counts whole milliseconds; each metric has a noise floor below which a difference doesn't count as a regression.
@@ -109,7 +119,7 @@ python tests/debugclient.py 192.168.1.20
 | `library`, `library.titles`, `library.title`, `library.content`, `library.search` | What the library holds. |
 | `library.refresh [full]`, `library.wait`, `cache.load` | Refreshing, and reading the cache: the console's packages and the signed-in profile's. |
 | `library.types [parallel]` | The listings a start makes, one after another or at once, timed. |
-| `xam.*`, `net.address`, `fs.*` | The console's functions, called directly. Only reads. |
+| `xam.*`, `net.address`, `fs.*` | The console's functions, called directly. Only reads, but for `fs.delete <path>`, which deletes one file. |
 | `ui.state`, `ui.section`, `ui.navigate`, `ui.back`, `ui.press` | What's on screen, and driving it. |
 | `ui.fps`, `ui.scroll` | Frame rate when idle, and while moving a grid's selection a step per frame, with the steps' own work and the tiles made. |
 | `bench.list`, `bench <name> [iterations]` | Timed runs of the dashboard's work. |
@@ -165,6 +175,6 @@ A line is a command and its arguments, separated by spaces; an argument with spa
 
 - **A command**: add it to one of the `IDebugCommands` classes in `src\Silverdash360\Debugging\`, or make a class of your own and list it in `DebugServer.StartDefault`. A command gets a `DebugRequest` and returns its result: a `JsonObject`, a list, a string or a number. Throw a `DebugException` for a failure the client should see. Work that touches the UI goes through `UiThread.Invoke`.
 - **A benchmark**: `Add` it in `BenchCommands`' constructor, with a function that prepares what it needs and returns one iteration.
-- **A test**: a function in one of `tests/suites/*.py` marked with `@test('suite')`. It gets a context: `t.call(command, args...)`, `t.check(condition, message)`, `t.equal(actual, expected, what)`, `t.skip(reason)`, `t.note(text)`, `t.metric(name, value)`, and `t.library()`, which waits until a library is shown (`settled=True` also waits for a refresh to end). See `tests/harness.py`.
+- **A test**: a function in one of `tests/suites/*.py` marked with `@test('suite')`. `tests/transfer.py` sends it files to the console. It gets a context: `t.call(command, args...)`, `t.check(condition, message)`, `t.equal(actual, expected, what)`, `t.skip(reason)`, `t.note(text)`, `t.metric(name, value)`, and `t.library()`, which waits until a library is shown (`settled=True` also waits for a refresh to end). See `tests/harness.py`.
 
 Keep in mind that the console is slow next to a PC: a command that loops over thousands of items takes far longer there than in xenia.

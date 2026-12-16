@@ -24,7 +24,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from debugclient import DEFAULT_PORT, CommandError, DebugClient, parse_address  # noqa: E402
 from harness import REGISTRY, Context, Skip, TestFailure  # noqa: E402
 
-SUITES = ('api', 'functional', 'media', 'performance')
+SUITES = ('api', 'functional', 'plugins', 'media', 'formats', 'performance')
+# Run only when named: they install something on the console.
+NAMED_SUITES = ('store', 'upgrade')
 
 
 def load_suites(names):
@@ -56,7 +58,8 @@ def compare(metrics, baseline, tolerance):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('address', help='The console or xenia: host or host:port (port %d by default).' % DEFAULT_PORT)
-    parser.add_argument('--suite', default=','.join(SUITES), help='Suites to run, comma-separated: %s.' % ', '.join(SUITES))
+    parser.add_argument('--suite', default=','.join(SUITES), help='Suites to run, comma-separated: %s (the default), and %s, which install things on the console.' % (
+                            ', '.join(SUITES), ' and '.join(NAMED_SUITES)))
     parser.add_argument('-k', '--filter', default='', help='Run only tests whose name contains this.')
     parser.add_argument('-x', '--exclude', default='', help='Leave out tests whose name contains this.')
     parser.add_argument('--quick', action='store_true', help='Fewer iterations, for xenia runs and smoke tests.')
@@ -68,7 +71,7 @@ def main():
     args = parser.parse_args()
 
     names = [s.strip() for s in args.suite.split(',') if s.strip()]
-    unknown = [n for n in names if n not in SUITES]
+    unknown = [n for n in names if n not in SUITES + NAMED_SUITES]
     if unknown:
         parser.error('No suite %s.' % ', '.join(unknown))
     tests = [t for t in load_suites(names)

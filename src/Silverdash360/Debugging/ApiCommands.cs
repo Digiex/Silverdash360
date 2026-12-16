@@ -57,6 +57,7 @@ namespace Silverdash360.Debugging
                          r => Files.ListDevice(r.Arg(0, "devicePath", true)).Take(MaxListed).Select(e => Entry(e)).ToList());
             commands.Add("fs.stat", "<path>", "A file or folder's size, kind and time.", Stat);
             commands.Add("fs.read", "<path> [bytes] [offset]", "Bytes of a file, in hex (at most " + MaxRead + ").", Read);
+            commands.Add("fs.delete", "<path>", "Deletes a file, such as one net.receive wrote; not a folder.", DeleteFile);
             commands.Add("xconfig.get", "<category> <setting> <size>", "An XConfig setting's bytes, in hex; numbers in hex.", r =>
             {
                 byte[] value = XConfig.Get(Convert.ToUInt16(r.Arg(0, "category", true), 16), Convert.ToUInt16(r.Arg(1, "setting", true), 16),
@@ -450,6 +451,18 @@ namespace Silverdash360.Debugging
                 s.Append(b >= 0x20 && b < 0x7F ? (char)b : '.');
             }
             return s.ToString();
+        }
+
+        private object DeleteFile(DebugRequest request)
+        {
+            string path = request.Arg(0, "path", true);
+            FileEntry entry = Files.Stat(path);
+            if (entry == null || entry.IsDirectory)
+            {
+                throw new DebugException("No file at " + path + ".");
+            }
+            Files.Delete(path, false);
+            return path;
         }
     }
 }

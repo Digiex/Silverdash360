@@ -1,15 +1,24 @@
 """The media section: its sources, browsing drives and media servers, showing and playing.
 
+The picture shown and the video played are made on the PC with ffmpeg and sent to the dashboard's Data folder, then
+deleted; without ffmpeg, or where that folder can't be written, ones found on the drives and servers are used. The
+formats suite plays every format.
+
 A media server is looked for on the network; to test one that the search
 doesn't reach (multicast blocked, or tests/dlna_server.py on a PC whose
 firewall drops the answers), set SILVERDASH_DLNA to its description URL,
 such as http://192.168.1.10:8200/description.xml.
 """
 
+import contextlib
 import os
+import tempfile
 import time
+import urllib.request
 
 from harness import Skip, test
+from media_clips import PICTURE, PICTURE_SIZE, make
+from transfer import app_folder, send
 
 # Formats the console plays without the Optional Media Update first.
 PREFERRED = ('.wmv', '.wma', '.mp3', '.asf', '.mp4', '.m4v', '.mov', '.m4a')
@@ -49,6 +58,35 @@ def find_media(t, kind, max_lists=40):
     return sorted(found, key=rank)[0]
 
 
+@contextlib.contextmanager
+def media_entry(t, kind, clip):
+    """What find_media gives, for the clip sent to the console, or for one found there."""
+    remote = None
+    try:
+        with tempfile.TemporaryDirectory() as local:
+            try:
+                folder = app_folder(t) + '/Data'
+                path = make(clip, local)
+            except Skip:
+                path = None
+            if path:
+                remote = folder + '/test-' + clip
+                send(t, path, remote)
+        if remote is None:
+            yield find_media(t, kind)
+            return
+        source = 'drive:' + folder.split('/')[1]
+        entries = t.call('media.list', source, folder)['entries']
+        index = next((i for i, e in enumerate(entries) if e['name'] == 'test-' + clip), None)
+        t.check(index is not None, '%s is not listed in %s' % (remote, source))
+        t.equal(entries[index]['kind'], kind, 'kind of %s' % clip)
+        yield source, folder, index, entries[index]
+    finally:
+        t.call('ui.navigate', 'hub')
+        if remote:
+            t.call('fs.delete', remote)
+
+
 @test('media')
 def sources_listed(t):
     sources = t.call('media.sources')
@@ -78,43 +116,79 @@ def media_servers(t):
 
 @test('media')
 def picture_shown(t):
-    key, folder, index, entry = find_media(t, 'Picture')
-    t.call('ui.navigate', 'hub')
-    t.call('media.play', key, folder, index)
-    for _ in range(20):
-        time.sleep(0.5)
-        state = t.call('media.state')
-        picture = state.get('picture') or {}
-        if picture.get('width'):
-            break
-    t.equal(state['page'], 'PicturePage', 'page')
-    t.check(picture.get('width', 0) > 0, '%s was not shown: %s' % (entry['name'], picture.get('status')))
-    t.note('%s: %dx%d' % (entry['name'], picture['width'], picture['height']))
-    t.call('ui.navigate', 'hub')
+    with media_entry(t, 'Picture', PICTURE) as (key, folder, index, entry):
+        t.call('ui.navigate', 'hub')
+        t.call('media.play', key, folder, index)
+        for _ in range(20):
+            time.sleep(0.5)
+            state = t.call('media.state')
+            picture = state.get('picture') or {}
+            if picture.get('width'):
+                break
+        t.equal(state['page'], 'PicturePage', 'page')
+        t.check(picture.get('width', 0) > 0, '%s was not shown: %s' % (entry['name'], picture.get('status')))
+        if entry['name'] == 'test-' + PICTURE:
+            # Decoded at the size it's shown at.
+            t.equal(picture['width'] * PICTURE_SIZE[1], picture['height'] * PICTURE_SIZE[0], 'width by height, for its shape')
+        t.note('%s: %dx%d' % (entry['name'], picture['width'], picture['height']))
 
 
 @test('media')
-def music_or_video_plays(t):
-    key, folder, index, entry = None, None, None, None
-    for kind in ('Video', 'Music'):
-        try:
-            key, folder, index, entry = find_media(t, kind)
-            break
-        except Skip:
-            pass
-    if entry is None:
-        t.skip('no music or video found')
-    t.call('ui.navigate', 'hub')
-    t.call('media.play', key, folder, index)
-    state = None
-    for _ in range(30):
-        time.sleep(0.5)
-        state = t.call('media.state')
-        player = state.get('player') or {}
-        if player.get('error') or player.get('state') in ('Playing', 'Paused') and player.get('positionMs', 0) > 0:
-            break
-    player = state.get('player') or {}
-    t.check(not player.get('error'), '%s: %s' % (entry['name'], player.get('error')))
-    t.check(player.get('state') in ('Playing', 'Paused', 'Buffering'), '%s is %s' % (entry['name'], player.get('state')))
-    t.note('%s: %s at %d ms of %s' % (entry['name'], player['state'], player['positionMs'], player.get('durationMs')))
-    t.call('ui.navigate', 'hub')
+def video_plays_in_the_player(t):
+    with media_entry(t, 'Video', 'h264-aac.mp4') as (key, folder, index, entry):
+        t.call('ui.navigate', 'hub')
+        t.call('media.play', key, folder, index)
+        # Playing with its position going on, not only opened or stuck buffering.
+        first = None
+        for _ in range(60):
+            time.sleep(0.25)
+            state = t.call('media.state')
+            player = state.get('player') or {}
+            if player.get('error'):
+                break
+            if player.get('state') == 'Playing' and player.get('positionMs', 0) > 0:
+                if first is None:
+                    first = player['positionMs']
+                elif player['positionMs'] >= first + 1000:
+                    break
+        t.check(not player.get('error'), '%s: %s' % (entry['name'], player.get('error')))
+        t.equal(player.get('state'), 'Playing', 'state of %s' % entry['name'])
+        t.check(first is not None and player['positionMs'] >= first + 1000,
+                '%s stays at %s ms' % (entry['name'], player.get('positionMs')))
+        t.note('%s: at %d ms of %s' % (entry['name'], player['positionMs'], player.get('durationMs')))
+
+
+# A small text file over HTTPS, for the relay.
+HTTPS_FILE = 'https://raw.githubusercontent.com/Digiex/Silverdash360-Store/main/LICENSE.md'
+
+
+def fetched(t, url, byte_range=None):
+    """The status and bytes the console's media server gives this PC for a URL it gave for itself."""
+    request = urllib.request.Request(url.replace('127.0.0.1', t.host))
+    if byte_range:
+        request.add_header('Range', 'bytes=%d-%d' % byte_range)
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        return answer.status, answer.read()
+
+
+@test('media')
+def drive_file_served(t):
+    data = bytes(range(256)) * 1000
+    remote = app_folder(t) + '/Data/test-served.mp3'
+    send(t, data, remote)
+    try:
+        url = t.call('media.url', remote)
+        t.equal(fetched(t, url), (200, data), 'the whole file')
+        t.equal(fetched(t, url, (1000, 70999)), (206, data[1000:71000]), 'a range of it')
+    finally:
+        t.call('fs.delete', remote)
+
+
+@test('media')
+def https_relayed(t):
+    answer = t.raw('net.https ' + HTTPS_FILE)
+    if not answer['ok'] or answer['result'].get('status') != 200:
+        t.skip("the console can't reach %s" % HTTPS_FILE)
+    status, data = fetched(t, t.call('media.url', HTTPS_FILE))
+    t.equal(status, 200, 'status')
+    t.equal(len(data), answer['result']['length'], 'bytes through the relay')
