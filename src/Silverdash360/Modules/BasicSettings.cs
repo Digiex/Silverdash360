@@ -154,13 +154,44 @@ namespace Silverdash360.Modules
         public static void Ask(DashboardContext context, string title, string description, string text,
                                 Action<string> changed)
         {
-            // XAM's keyboard through the kit's Guide, whose answer comes on the UI thread's frame.
-            Adk360.Platform.Guide.ShowKeyboardAsync(title, description, text ?? "").ContinueWith(task =>
+            OpenKeyboard(context, title, description, text ?? "", changed, KeyboardTries);
+        }
+
+        // How often, and how many times, it's tried again: a dialog takes about a second to close, and XAM refuses the
+        // next for another 0.3 to 0.4 s (the kit's Guide.cs).
+        private const int KeyboardRetryMs = 400;
+        private const int KeyboardTries = 6;
+
+        // XAM's keyboard through the kit's Guide, whose answer comes on the UI thread's frame. Where the Guide or a
+        // dialog is up, or has only just closed, the kit throws at once instead: tried again for a little while.
+        private static void OpenKeyboard(DashboardContext context, string title, string description, string text,
+                                         Action<string> changed, int tries)
+        {
+            System.Threading.Tasks.Task<string> answer;
+            try
+            {
+                answer = Adk360.Platform.Guide.ShowKeyboardAsync(title, description, text);
+            }
+            catch (Adk360.Platform.GuideAlreadyVisibleException) when (tries > 0)
+            {
+                if (tries == KeyboardTries)
+                {
+                    Log.Write("The keyboard can't open yet: the Guide or a dialog is up, or has just closed");
+                }
+                System.Threading.Tasks.Task.Delay(KeyboardRetryMs).ContinueWith(t =>
+                    Background.OnUi(() => OpenKeyboard(context, title, description, text, changed, tries - 1)));
+                return;
+            }
+            catch (Exception e)
+            {
+                KeyboardDidntOpen(context, e);
+                return;
+            }
+            answer.ContinueWith(task =>
             {
                 if (task.IsFaulted)
                 {
-                    Log.Write("The keyboard didn't open: {0}", task.Exception.GetBaseException().Message);
-                    Background.OnUi(() => context.ShowStatus(Strings.Format("Settings.KeyboardDidntOpen", task.Exception.GetBaseException().Message)));
+                    Background.OnUi(() => KeyboardDidntOpen(context, task.Exception.GetBaseException()));
                     return;
                 }
                 string typed = (task.Result ?? "").Trim();
@@ -169,6 +200,12 @@ namespace Silverdash360.Modules
                     Background.OnUi(() => changed(typed));
                 }
             });
+        }
+
+        private static void KeyboardDidntOpen(DashboardContext context, Exception e)
+        {
+            Log.Write("The keyboard didn't open: {0}", e.Message);
+            context.ShowStatus(Strings.Format("Settings.KeyboardDidntOpen", e.Message));
         }
     }
 }
