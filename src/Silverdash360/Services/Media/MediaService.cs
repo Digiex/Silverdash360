@@ -55,6 +55,18 @@ namespace Silverdash360.Services.Media
             return Adk360.Platform.MediaPlayer.Open(source);
         }
 
+        /// <summary>Opens a player as Open does, off the UI thread, with its options: cancelling it gives up at once, on a
+        /// server that doesn't answer too.</summary>
+        public System.Threading.Tasks.Task<Adk360.Platform.MediaPlayer> OpenAsync(string source, Adk360.Platform.MediaOptions options,
+                                                                                 System.Threading.CancellationToken cancel)
+        {
+            if (LocalServer.Serves(source))
+            {
+                return Adk360.Platform.MediaPlayer.OpenAsync(source, LocalServer.Fetch, options, cancel);
+            }
+            return Adk360.Platform.MediaPlayer.OpenAsync(source, options, cancel);
+        }
+
         /// <summary>The servers found changed, or a search started or ended; on the UI thread.</summary>
         public event EventHandler ServersChanged;
 

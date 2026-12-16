@@ -264,7 +264,10 @@ namespace Silverdash360.Services.Media
             MediaKind? classKind = upnpClass.StartsWith("object.item.videoItem") ? MediaKind.Video
                 : upnpClass.StartsWith("object.item.audioItem") ? MediaKind.Music
                 : upnpClass.StartsWith("object.item.imageItem") ? MediaKind.Picture : (MediaKind?)null;
-            foreach (XElement res in node.Elements(Didl + "res"))
+            // The first the console decodes in time, else the first it plays at all: a server with a heavy original (4K, or
+            // a rate the console can't keep up with) often offers a lighter copy after it.
+            MediaEntry heavy = null;
+            foreach (XElement res in node.Elements(Didl + "res").Where(r => !IsCaption(r)))
             {
                 // protocolInfo: protocol:network:contentFormat:additionalInfo
                 string[] info = ((string)res.Attribute("protocolInfo") ?? "").Split(':');
@@ -312,7 +315,16 @@ namespace Silverdash360.Services.Media
                 {
                     entry.ArtUrl = art;
                 }
-                return entry;
+                entry.SubtitleFiles = SubtitlesOf(node);
+                if (entry.Kind != MediaKind.Video || IsLight(res))
+                {
+                    return entry;
+                }
+                heavy = heavy ?? entry;
+            }
+            if (heavy != null)
+            {
+                return heavy;
             }
             XElement first = node.Element(Didl + "res");
             if (!classKind.HasValue || first == null)
@@ -337,6 +349,46 @@ namespace Silverdash360.Services.Media
                 unplayable.Duration = length;
             }
             return unplayable;
+        }
+
+        // Whether the console decodes a video in time, by what the server says of the resource: up to 1080 lines, at up to
+        // 12 Mb/s, or 20 for 720 lines. One it says nothing of counts as light: most items have just the one.
+        private static bool IsLight(XElement res)
+        {
+            int width = 0, height = 0;
+            string[] size = ((string)res.Attribute("resolution") ?? "").ToLowerInvariant().Split('x');
+            if (size.Length == 2)
+            {
+                int.TryParse(size[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out width);
+                int.TryParse(size[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out height);
+            }
+            // In bytes a second, as UPnP has it.
+            long rate;
+            long.TryParse((string)res.Attribute("bitrate"), NumberStyles.Integer, CultureInfo.InvariantCulture, out rate);
+            return width <= 1920 && height <= 1088 && rate * 8 <= (height > 720 ? 12000000 : 20000000);
+        }
+
+        private static bool IsCaption(XElement res)
+        {
+            string type = ((string)res.Attribute("protocolInfo") ?? "").ToLowerInvariant();
+            return new[] { "text/srt", "subrip", "text/vtt", "x-ass", "x-ssa" }.Any(type.Contains);
+        }
+
+        // The subtitles a server offers for an item: resources of their own, or the caption elements some use.
+        private static List<string> SubtitlesOf(XElement node)
+        {
+            List<string> urls = new List<string>();
+            foreach (XElement element in node.Elements())
+            {
+                string name = element.Name.LocalName;
+                Uri url;
+                if ((name == "CaptionInfoEx" || name == "CaptionInfo" || name == "res" && IsCaption(element))
+                    && Uri.TryCreate(element.Value.Trim(), UriKind.Absolute, out url) && !urls.Contains(url.AbsoluteUri))
+                {
+                    urls.Add(url.AbsoluteUri);
+                }
+            }
+            return urls.Count > 0 ? urls : null;
         }
 
         // A short name for a MIME type the console doesn't play.

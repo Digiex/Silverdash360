@@ -91,6 +91,43 @@ namespace Silverdash360.Services.Media
                            Uri.EscapeDataString(name.Length > 0 ? name : "media"), UriKind.Absolute);
         }
 
+        // The name a folder of pieces is asked for as a whole by.
+        private const string Joined = "joined.wmv";
+
+        /// <summary>
+        /// A URL for a file kept in pieces in a folder, Data0000, Data0001 and on, as the console keeps a downloaded
+        /// video: the pieces one after another, as one file. Null when the folder has none.
+        /// </summary>
+        public Uri UrlForPieces(string folder)
+        {
+            return Pieces(folder).Count > 0 ? UrlFor(XboxFileSystem.Combine(folder, Joined)) : null;
+        }
+
+        // The pieces in the folder from Data0000, in order, up to the first that's missing.
+        private List<FileEntry> Pieces(string folder)
+        {
+            List<FileEntry> pieces = new List<FileEntry>();
+            FileEntry info = files.Stat(folder);
+            if (info == null || !info.IsDirectory)
+            {
+                return pieces;
+            }
+            Dictionary<string, FileEntry> found = new Dictionary<string, FileEntry>(StringComparer.OrdinalIgnoreCase);
+            foreach (FileEntry entry in files.List(folder))
+            {
+                if (!entry.IsDirectory)
+                {
+                    found[entry.Name] = entry;
+                }
+            }
+            FileEntry piece;
+            while (found.TryGetValue("Data" + pieces.Count.ToString("0000", CultureInfo.InvariantCulture), out piece))
+            {
+                pieces.Add(piece);
+            }
+            return pieces;
+        }
+
         private const string RelayPrefix = "/relay/";
         private const string FetchPrefix = "/fetch/";
         // Request headers a relay sends, by number in its URLs: a plugin's token, say (PLUGINS.md, "Media").
@@ -499,6 +536,21 @@ namespace Silverdash360.Services.Media
                 return;
             }
             string path = PathOf(target);
+            if (path != null && path.EndsWith("/" + Joined, StringComparison.Ordinal))
+            {
+                string folder = path.Substring(0, path.Length - Joined.Length - 1);
+                List<FileEntry> pieces = Pieces(folder);
+                long whole = 0;
+                foreach (FileEntry piece in pieces)
+                {
+                    whole += piece.Size;
+                }
+                if (pieces.Count > 0)
+                {
+                    Send(client, folder, whole, range, method == "HEAD", pieces);
+                    return;
+                }
+            }
             FileEntry entry = path != null ? files.Stat(path) : null;
             if (entry == null || entry.IsDirectory)
             {
@@ -660,7 +712,7 @@ namespace Silverdash360.Services.Media
             return path.Length > 0 ? path.ToString() : null;
         }
 
-        private void Send(Answer client, string path, long size, string range, bool headOnly)
+        private void Send(Answer client, string path, long size, string range, bool headOnly, List<FileEntry> pieces = null)
         {
             long start = 0, end = size - 1;
             bool partial = false;
@@ -709,6 +761,11 @@ namespace Silverdash360.Services.Media
             {
                 return;
             }
+            if (pieces != null)
+            {
+                SendPieces(client, path, pieces, start, end);
+                return;
+            }
             // Straight from the drive to the socket through one pinned buffer.
             using (KernelFile file = files.OpenRead(path))
             using (NativeBuffer block = new NativeBuffer(BlockSize))
@@ -723,6 +780,40 @@ namespace Silverdash360.Services.Media
                     }
                     client.Send(block, read);
                     at += read;
+                }
+            }
+        }
+
+        // The bytes from start to end of the folder's pieces put together.
+        private void SendPieces(Answer client, string folder, List<FileEntry> pieces, long start, long end)
+        {
+            long first = 0;
+            using (NativeBuffer block = new NativeBuffer(BlockSize))
+            {
+                foreach (FileEntry piece in pieces)
+                {
+                    long last = Math.Min(end, first + piece.Size - 1);
+                    if (start <= last)
+                    {
+                        using (KernelFile file = files.OpenRead(XboxFileSystem.Combine(folder, piece.Name)))
+                        {
+                            while (start <= last)
+                            {
+                                int read = file.Read(block, (int)Math.Min(BlockSize, last - start + 1), start - first);
+                                if (read <= 0)
+                                {
+                                    return;
+                                }
+                                client.Send(block, read);
+                                start += read;
+                            }
+                        }
+                    }
+                    first += piece.Size;
+                    if (first > end)
+                    {
+                        return;
+                    }
                 }
             }
         }

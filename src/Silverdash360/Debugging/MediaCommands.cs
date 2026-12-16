@@ -66,6 +66,7 @@ namespace Silverdash360.Debugging
             });
             commands.Add("media.next", "[step]", "Moves along the queue, as Y and X do.", Next);
             commands.Add("media.control", "<pause|play|seek> [ms]", "Pauses, plays, or seeks the player to ms, as its buttons do.", Control);
+            commands.Add("media.track", "<audio|subtitle> <index>", "Plays another of the audio tracks, or shows other subtitles (-1: none), as the player's lists do, without keeping the choice.", PickTrack);
             commands.Add("media.open", "<drivePath|url> [playMs] [seekMs]",
                          "Opens a drive file or a URL through the media server as the player page does (MediaService.Open), " +
                          "without a page: the time the open took, or its error, then the position after playMs (from seekMs).", OpenDirect);
@@ -197,6 +198,30 @@ namespace Silverdash360.Debugging
             return UiThread.Invoke(() => State());
         }
 
+        private object PickTrack(DebugRequest request)
+        {
+            bool audio = request.Arg(0, "audio|subtitle", true) == "audio";
+            int index = request.Int(1, -1);
+            UiThread.Invoke(() =>
+            {
+                MediaPlayer player = PlayerPage.Current != null ? PlayerPage.Current.Player : OpenPlayer();
+                if (player == null)
+                {
+                    throw new DebugException("Nothing is playing.");
+                }
+                if (audio)
+                {
+                    player.AudioTrack = index;
+                }
+                else
+                {
+                    player.SubtitleTrack = index;
+                }
+            });
+            Thread.Sleep(300);
+            return UiThread.Invoke(() => State());
+        }
+
         private object OpenDirect(DebugRequest request)
         {
             string what = request.Arg(0, "drivePath|url", true);
@@ -250,6 +275,13 @@ namespace Silverdash360.Debugging
             return result;
         }
 
+        private static object Track(MediaTrack track)
+        {
+            return string.Join(" ", new[] { track.Index.ToString(), track.Language, track.Codec, track.Title,
+                                            track.IsDefault ? "default" : null, track.IsForced ? "forced" : null }
+                .Where(s => !string.IsNullOrEmpty(s)));
+        }
+
         private static MediaPlayer OpenPlayer()
         {
             var field = typeof(MediaPlayer).GetField("open", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
@@ -286,6 +318,13 @@ namespace Silverdash360.Debugging
                     shown.Add("width", player.Width);
                     shown.Add("height", player.Height);
                     shown.Add("codecs", player.Codecs);
+                    shown.Add("aspect", player.AspectRatio);
+                    shown.Add("audioTracks", player.AudioTracks.Select(Track).ToList());
+                    shown.Add("audioTrack", player.AudioTrack);
+                    shown.Add("subtitleTracks", player.SubtitleTracks.Select(Track).ToList());
+                    shown.Add("subtitleTrack", player.SubtitleTrack);
+                    shown.Add("subtitle", player.SubtitleText);
+                    shown.Add("screenSaverOff", ScreenSaver.Suppressed);
                     shown.Add("framesShown", stats.FramesShown);
                     shown.Add("framesDropped", stats.FramesDropped);
                     shown.Add("audioFramesPlayed", stats.AudioFramesPlayed);

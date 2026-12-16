@@ -102,25 +102,29 @@ namespace Silverdash360.Lists
         private MenuEntry PluginEntry(IMediaSource source)
         {
             Plugins.IMediaSourceState state = source as Plugins.IMediaSourceState;
-            string detail = source.Description;
+            Plugins.PluginHost host = Plugins.PluginRegistry.HostOf(source);
+            string name = host != null ? host.Name : "";
+            string detail = null;
             bool opens = true;
             Action open = null;
             try
             {
+                name = source.Name ?? name;
+                detail = source.Description;
                 if (state != null)
                 {
                     detail = state.Detail ?? detail;
                     opens = state.CanOpen;
-                    open = state.Open;
+                    open = host != null ? host.Guard(state.Open) : state.Open;
                 }
             }
             catch (Exception e)
             {
-                Log.Write("Plugins: {0}'s state: {1}", source.Name, e.Message);
+                Log.Write("Plugins: {0}'s state: {1}", name, e.Message);
             }
             return new MenuEntry
             {
-                Title = source.Name,
+                Title = name,
                 Detail = detail,
                 Run = opens ? () => context.OpenMedia(source, null) : open,
             };

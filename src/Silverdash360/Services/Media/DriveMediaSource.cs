@@ -51,7 +51,9 @@ namespace Silverdash360.Services.Media
         {
             string path = folder != null ? folder.Id : "/" + drive.Name;
             List<MediaEntry> entries = new List<MediaEntry>();
-            foreach (FileEntry entry in files.List(path))
+            List<FileEntry> all = files.List(path);
+            List<string> subtitles = all.Where(f => !f.IsDirectory && MediaFormats.IsSubtitles(f.Name)).Select(f => f.Name).ToList();
+            foreach (FileEntry entry in all)
             {
                 string child = XboxFileSystem.Combine(path, entry.Name);
                 if (entry.IsDirectory)
@@ -64,7 +66,11 @@ namespace Silverdash360.Services.Media
                 string format;
                 if (kind.HasValue)
                 {
-                    entries.Add(new MediaEntry { Source = this, Id = child, Name = entry.Name, Kind = kind.Value, Size = entry.Size });
+                    entries.Add(new MediaEntry
+                    {
+                        Source = this, Id = child, Name = entry.Name, Kind = kind.Value, Size = entry.Size,
+                        SubtitleFiles = kind.Value == MediaKind.Video ? SubtitlesOf(path, entry.Name, subtitles) : null,
+                    });
                 }
                 else if (MediaFormats.IsUnplayable(entry.Name, out unplayableKind, out format))
                 {
@@ -73,6 +79,16 @@ namespace Silverdash360.Services.Media
             }
             // Folders first, each group by name; a key sort, not a comparison lambda.
             return entries.OrderBy(e => e.IsFolder ? 0 : 1).ThenBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        // The folder's subtitle files named as the video is: "Film.srt" and "Film.en.srt" for "Film.mkv".
+        private List<string> SubtitlesOf(string folder, string video, List<string> subtitles)
+        {
+            string name = video.Substring(0, video.LastIndexOf('.')) + ".";
+            List<string> mine = subtitles.Where(s => s.StartsWith(name, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(s => s, StringComparer.OrdinalIgnoreCase)
+                .Select(s => PlayerPath(files, XboxFileSystem.Combine(folder, s))).ToList();
+            return mine.Count > 0 ? mine : null;
         }
 
         /// <summary>The file through the dashboard's own media server.</summary>

@@ -72,16 +72,47 @@ namespace Silverdash360.Services.Media
         /// </summary>
         public Uri Locate(MediaEntry entry)
         {
-            return server.UrlFor(Mount(entry));
+            string video = Mount(entry);
+            return Pieces(entry) ?? server.UrlFor(video ?? NoVideo(entry));
         }
 
         /// <summary>Mounts the package, as Locate does, and gives the video in it by its kernel path.</summary>
         public string PlayerSource(MediaEntry entry)
         {
-            return DriveMediaSource.PlayerPath(files, Mount(entry));
+            string video = Mount(entry);
+            Uri pieces = Pieces(entry);
+            return pieces != null ? pieces.ToString() : DriveMediaSource.PlayerPath(files, video ?? NoVideo(entry));
         }
 
-        // Mounts the package, closing the one mounted before; the first video in it, by its path in the file tree.
+        // Movies and TV episodes keep the video outside the package, in a folder beside it with its name and .data, cut
+        // into files of 10 MB; the package has only its details. Null for a package with the video in it. The package is
+        // opened all the same, so the console still says whether this console may play it.
+        private Uri Pieces(MediaEntry entry)
+        {
+            ContentItem package = entry.Package;
+            if (package == null)
+            {
+                return null;
+            }
+            string below = string.Format("Content/{0:X16}/{1:X8}/{2:X8}/{3}.data", package.Owner, package.TitleId, package.Type, package.FileName);
+            foreach (Drive drive in files.AvailableDrives.Where(d => !d.ReadOnly))
+            {
+                Uri pieces = server.UrlForPieces(XboxFileSystem.Combine("/" + drive.Name, below));
+                if (pieces != null)
+                {
+                    Log.Write("Downloads: {0} is in pieces in /{1}/{2}", entry.Name, drive.Name, below);
+                    return pieces;
+                }
+            }
+            return null;
+        }
+
+        private static string NoVideo(MediaEntry entry)
+        {
+            throw new InvalidOperationException(Strings.Format("MediaSource.Downloads.NoVideo", entry.Name));
+        }
+
+        // Mounts the package, closing the one mounted before; the first video in it, by its path in the file tree, or null.
         private string Mount(MediaEntry entry)
         {
             ContentItem package = Packages().FirstOrDefault(c => LibraryCache.KeyOf(c) == entry.Id);
@@ -108,13 +139,7 @@ namespace Silverdash360.Services.Media
                     }
                     mounted = entry.Id;
                 }
-                string video = FindVideo("/" + DriveName, 2) ?? LargestFile("/" + DriveName, 2);
-                if (video == null)
-                {
-                    Log.Write("No video in {0}", package);
-                    throw new InvalidOperationException(Strings.Format("MediaSource.Downloads.NoVideo", entry.Name));
-                }
-                return video;
+                return FindVideo("/" + DriveName, 2) ?? LargestFile("/" + DriveName, 2);
             }
         }
 

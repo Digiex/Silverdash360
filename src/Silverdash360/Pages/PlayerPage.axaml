@@ -1,7 +1,7 @@
 <!-- The player page: the video over black and, over it, controls laid out as a streaming service's are. At the top, on
      a scrim, the entry's kind and place in the queue, its title and artist; at the bottom, on another, a bar as wide as
      the screen with the time played and the time left under it, and a row of round buttons (previous, back 10 s, play
-     or pause, on 10 s, next); in the middle, the icon of what a press just did, and the error. What it does is in
+     or pause, on 10 s, next, and the audio tracks and subtitles of an entry that has a choice); in the middle, the icon of what a press just did, and the error. What it does is in
      PlayerPage.cs. -->
 <adk:AppPage xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -70,8 +70,18 @@
           <p:RoundButton x:Name="playButton" Icon="{x:Static p:PlayerPage.PauseIcon}" Diameter="72" />
           <p:RoundButton x:Name="forwardButton" Icon="{x:Static p:PlayerPage.ForwardIcon}" Diameter="56" Label="10" />
           <p:RoundButton x:Name="nextButton" Icon="{x:Static p:PlayerPage.NextIcon}" Diameter="56" />
+          <p:RoundButton x:Name="audioButton" Icon="{x:Static p:PlayerPage.AudioIcon}" Diameter="56" IsVisible="False" />
+          <p:RoundButton x:Name="subtitleButton" Icon="{x:Static p:PlayerPage.SubtitleIcon}" Diameter="56" IsVisible="False" />
         </StackPanel>
       </StackPanel>
+      <!-- The list the audio and the subtitle buttons open. -->
+      <Border x:Name="choicesPanel" Width="420" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,80,210"
+              Background="#E0101010" CornerRadius="6" Padding="14" IsVisible="False">
+        <StackPanel>
+          <adk:TextLabel x:Name="choicesTitle" FontSize="18" Foreground="{x:Static t:Theme.SubText}" Margin="14,2,14,8" />
+          <StackPanel x:Name="choiceRows" />
+        </StackPanel>
+      </Border>
       <!-- Why an entry didn't play. -->
       <adk:TextLabel x:Name="errorText" FontSize="24" Foreground="#FF8A80" TextWrapping="Wrap" TextAlignment="Center"
                      HorizontalAlignment="Center" VerticalAlignment="Center" Margin="160,0" />

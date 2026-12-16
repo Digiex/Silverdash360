@@ -1,7 +1,7 @@
 // The picture page on Avalonia, from PicturePage.xaml.cs: shows the pictures queued in MediaService. Left and right go
 // through them, A starts or stops a slideshow, B goes back. A picture is fetched by URL like the player's media (from
-// a media server, or the dashboard's own server for a file on a drive), then decoded off the UI thread to the screen's
-// width. Its layout, from PicturePage.xaml, is PicturePage.axaml.
+// a media server, or the dashboard's own server for a file on a drive), then decoded off the UI thread to fit the
+// screen. Its layout, from PicturePage.xaml, is PicturePage.axaml.
 using System;
 using System.IO;
 using Adk360.Controls;
@@ -25,8 +25,6 @@ namespace Silverdash360.Pages
         // The file is read whole into the console's small memory: larger ones aren't tried.
         private const long MaxBytes = 24L << 20;
         private const int SlideMs = 5000;
-        // Decoded no wider than the screen.
-        private const int DecodeWidth = 1280;
 
         private readonly DashboardContext context;
         // The compat timer (Compat/Threading.cs), not Avalonia's: Avalonia's stops for good after a Tick that throws.
@@ -41,6 +39,7 @@ namespace Silverdash360.Pages
             InitializeComponent();
             slideshow.Tick += delegate { Step(1); };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => OnButtonDown(e));
+            AddHandler(GamePad.MediaCommandEvent, (object sender, GamePadMediaCommandEventArgs e) => e.Handled = Do(e.Command));
         }
 
         private MediaService Media { get { return context.Media; } }
@@ -91,17 +90,37 @@ namespace Silverdash360.Pages
                     e.Handled = true;
                     break;
                 case GamePadButton.A:
-                    if (slideshow.IsEnabled)
-                    {
-                        slideshow.Stop();
-                    }
-                    else
-                    {
-                        slideshow.Start();
-                    }
-                    statusText.Text = Legend();
+                    RunSlideshow(!slideshow.IsEnabled);
                     e.Handled = true;
                     break;
+            }
+        }
+
+        private void RunSlideshow(bool run)
+        {
+            if (run)
+            {
+                slideshow.Start();
+            }
+            else
+            {
+                slideshow.Stop();
+            }
+            statusText.Text = Legend();
+        }
+
+        // A media remote's buttons; false for one the page has no use for.
+        private bool Do(MediaCommand command)
+        {
+            switch (command)
+            {
+                case MediaCommand.Next: Step(1); return true;
+                case MediaCommand.Previous: Step(-1); return true;
+                case MediaCommand.Play: RunSlideshow(true); return true;
+                case MediaCommand.Pause: RunSlideshow(false); return true;
+                case MediaCommand.PlayPause: RunSlideshow(!slideshow.IsEnabled); return true;
+                case MediaCommand.Stop: Frame?.GoBack(); return true;
+                default: return false;
             }
         }
 
@@ -197,10 +216,24 @@ namespace Silverdash360.Pages
                 }
                 bytes = response.ReadBytes();
             }
+            int width, height;
+            double scale = ImageSize.Read(bytes, out width, out height) ? FitScale(width, height) : 1;
             using (MemoryStream stream = new MemoryStream(bytes))
             {
-                return Bitmap.DecodeToWidth(stream, DecodeWidth, BitmapInterpolationMode.MediumQuality);
+                // Never larger than it is: the screen scales a small one up as it's drawn.
+                return scale < 1
+                    ? Bitmap.DecodeToWidth(stream, Math.Max(1, (int)Math.Round(width * scale)), BitmapInterpolationMode.MediumQuality)
+                    : new Bitmap(stream);
             }
+        }
+
+        // How much smaller a picture is shown: to fit the output's pixels, 1920x1080 on 1080p, both ways.
+        private static double FitScale(int width, int height)
+        {
+            Adk360.Platform.XsdkGpu gpu = Adk360.Platform.XboxApp.Gpu;
+            double screenWidth = gpu != null ? gpu.Width : 1280;
+            double screenHeight = gpu != null ? gpu.Height : 720;
+            return Math.Min(screenWidth / width, screenHeight / height);
         }
 
         private void SetPicture(Bitmap bitmap)

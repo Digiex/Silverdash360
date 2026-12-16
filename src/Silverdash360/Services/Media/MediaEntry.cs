@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Silverdash360.Core;
 
 namespace Silverdash360.Services.Media
@@ -38,6 +39,10 @@ namespace Silverdash360.Services.Media
 
         /// <summary>A media server's picture for it, such as an album cover.</summary>
         public Uri ArtUrl;
+
+        /// <summary>Subtitle files that go with it, as the player opens them (<see cref="IMediaSource.PlayerSource"/>'s
+        /// paths and URLs); null for none.</summary>
+        public IReadOnlyList<string> SubtitleFiles;
 
         public bool IsFolder { get { return Kind == MediaKind.Folder; } }
 
@@ -136,6 +141,13 @@ namespace Silverdash360.Services.Media
             { "audio/vnd.wave", MediaKind.Music }, { "audio/x-opus", MediaKind.Music },
             { "image/jpeg", MediaKind.Picture }, { "image/png", MediaKind.Picture },
         };
+
+        /// <summary>Whether a file is subtitles the player shows with a video.</summary>
+        public static bool IsSubtitles(string name)
+        {
+            int dot = name.LastIndexOf('.');
+            return dot >= 0 && new[] { ".srt", ".ass", ".ssa", ".vtt" }.Contains(name.Substring(dot), StringComparer.OrdinalIgnoreCase);
+        }
 
         /// <summary>The kind of a file the console plays, or null.</summary>
         public static MediaKind? OfFile(string name)

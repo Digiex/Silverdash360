@@ -7,12 +7,17 @@
 // - On the buttons, left and right move between them and A presses one; up goes back to the bar.
 // - Anywhere: A, while the bar isn't being moved, plays and pauses; LB and RB go back and on 10 seconds; X and Y go to
 //   the previous and next entry; B goes back.
-// - The left stick, pushed left or right, moves the bar smoothly, faster the further it's pushed; the video plays from
-//   there once it's let go. A click of the right stick shows and hides the statistics: codecs, bit rates, frame rates,
+// - The left stick, pushed left or right, and the triggers (left back, right on) move the bar smoothly, faster the
+//   further they're pushed or pulled; the video plays from there once they're let go.
+// - A media remote's buttons, and a keyboard's media keys, do what's on them.
+// - The audio and the subtitle buttons open the entry's tracks (PlayerPage.Tracks.cs).
+// - A click of the right stick shows and hides the statistics: codecs, bit rates, frame rates,
 //   the buffers, and what the decoder skips to keep up.
-// An entry plays to its end and the next one starts. Its layout is PlayerPage.axaml.
+// An entry plays to its end and the next one starts. A video waits while the Guide is open, and keeps the console from
+// dimming the screen while it plays. Its layout is PlayerPage.axaml.
 using System;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Adk360.Controls;
 using Adk360.Input;
@@ -41,6 +46,8 @@ namespace Silverdash360.Pages
 
         private enum Row { Bar, Buttons }
         private const int PlayButton = 2;
+        private const int AudioButton = 5;
+        private const int SubtitleButton = 6;
 
         // Icons on a 24 by 24 grid.
         public const string PlayIcon = "M7,4 L20,12 L7,20 Z";
@@ -61,6 +68,10 @@ namespace Silverdash360.Pages
         private MediaPlayer player;
         // Counts the entries asked for, so an open that finishes after another was asked for is closed unseen.
         private int opening;
+        // Cancelled when the entry being opened isn't wanted any more: a server that doesn't answer isn't waited for.
+        private CancellationTokenSource openCancel;
+        // The video was playing when the Guide opened: it goes on when the Guide closes.
+        private bool pausedForGuide;
         private bool music;
         private double controlsUntil;
         private bool shown;
@@ -78,7 +89,7 @@ namespace Silverdash360.Pages
         {
             this.context = context;
             InitializeComponent();
-            buttons = new[] { previousButton, backButton, playButton, forwardButton, nextButton };
+            buttons = new[] { previousButton, backButton, playButton, forwardButton, nextButton, audioButton, subtitleButton };
             bar.SizeChanged += (_, _) => LayoutBar();
             ShowRow();
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => e.Handled = Press(e.Button, e.IsRepeat));
@@ -90,21 +101,38 @@ namespace Silverdash360.Pages
                     e.Handled = true;
                 }
             });
+            AddHandler(GamePad.TriggerMovedEvent, (object sender, GamePadTriggerMovedEventArgs e) =>
+            {
+                if (e.Side == GamePadSide.Left)
+                {
+                    leftTrigger = e.Position;
+                }
+                else
+                {
+                    rightTrigger = e.Position;
+                }
+                e.Handled = true;
+            });
+            AddHandler(GamePad.MediaCommandEvent, (object sender, GamePadMediaCommandEventArgs e) => e.Handled = Do(e.Command, e.IsRepeat));
         }
 
         // The left stick's push along the bar, -1 to 1, and when the bar last moved with it.
         private double stickX;
+        private double leftTrigger;
+        private double rightTrigger;
         private double stickLast;
-        private const double StickDeadZone = 0.3;
+        // On top of the controller's own.
+        private const double StickDeadZone = 0.1;
 
-        // Moves the bar with the left stick, once a frame: at full push a 15th of the entry a second (2 minutes at
+        // Moves the bar with the left stick or the triggers, once a frame: at full push a 15th of the entry a second (2 minutes at
         // least), at the edge of the dead zone a 15th of that, with the push squared in between.
         private void StickScrub(double now)
         {
-            double push = Math.Abs(stickX);
+            double pushed = stickX != 0 ? stickX : rightTrigger - leftTrigger;
+            double push = Math.Abs(pushed);
             double elapsed = stickLast > 0 ? Math.Min(100, now - stickLast) : 0;
             stickLast = now;
-            if (push < StickDeadZone || player == null)
+            if (push < StickDeadZone || player == null || choices != null)
             {
                 return;
             }
@@ -117,7 +145,7 @@ namespace Silverdash360.Pages
             double full = Math.Max(120, player.Duration.HasValue ? player.Duration.Value.TotalSeconds / 15 : 0);
             double amount = (push - StickDeadZone) / (1 - StickDeadZone);
             double speed = full * (1.0 / 15 + 14.0 / 15 * amount * amount);
-            scrubTo = Clamp(scrubTo + TimeSpan.FromSeconds(Math.Sign(stickX) * speed * elapsed / 1000));
+            scrubTo = Clamp(scrubTo + TimeSpan.FromSeconds(Math.Sign(pushed) * speed * elapsed / 1000));
             scrubLast = now;
             row = Row.Bar;
             ShowRow();
@@ -228,6 +256,7 @@ namespace Silverdash360.Pages
             Current = this;
             shown = true;
             XboxApp.Frame += Tick;
+            Guide.IsSystemUiOpenChanged += OnGuide;
             PlayCurrent();
             FocusHelper.Focus(holder);
         }
@@ -236,12 +265,100 @@ namespace Silverdash360.Pages
         {
             shown = false;
             XboxApp.Frame -= Tick;
+            Guide.IsSystemUiOpenChanged -= OnGuide;
             opening++;
             Close();
             if (Current == this)
             {
                 Current = null;
             }
+        }
+
+        // The Guide, or one of the console's dialogs, opened or closed over the page. Music goes on under it.
+        private void OnGuide(bool open)
+        {
+            stickX = leftTrigger = rightTrigger = 0;
+            if (player == null || music)
+            {
+                return;
+            }
+            if (open)
+            {
+                if (player.State == MediaState.Playing)
+                {
+                    pausedForGuide = true;
+                    player.Pause();
+                }
+            }
+            else if (pausedForGuide)
+            {
+                pausedForGuide = false;
+                player.Play();
+            }
+        }
+
+        // What a media remote's button does, or a keyboard's media key; false for one the page has no use for.
+        private bool Do(MediaCommand command, bool repeat)
+        {
+            switch (command)
+            {
+                case MediaCommand.Play:
+                    if (scrubbing)
+                    {
+                        CommitScrub();
+                    }
+                    if (player != null && player.State != MediaState.Playing)
+                    {
+                        TogglePause();
+                    }
+                    break;
+                case MediaCommand.Pause:
+                    if (player != null && player.State == MediaState.Playing)
+                    {
+                        TogglePause();
+                    }
+                    break;
+                case MediaCommand.PlayPause:
+                    TogglePause();
+                    break;
+                case MediaCommand.Stop:
+                    Frame?.GoBack();
+                    return true;
+                case MediaCommand.FastForward:
+                case MediaCommand.Rewind:
+                    row = Row.Bar;
+                    Scrub(command == MediaCommand.Rewind ? -1 : 1, repeat);
+                    ShowRow();
+                    break;
+                case MediaCommand.Next:
+                    Next(1, true);
+                    break;
+                case MediaCommand.Previous:
+                    Invoke(0);
+                    break;
+                case MediaCommand.Info:
+                    ToggleStats();
+                    return true;
+                case MediaCommand.Audio:
+                case MediaCommand.Subtitle:
+                    // The button's list, or the next in it while it's open.
+                    if (choices != null)
+                    {
+                        PressInChoices(GamePadButton.DPadDown);
+                    }
+                    else if (command == MediaCommand.Audio ? audioButton.IsVisible : subtitleButton.IsVisible)
+                    {
+                        Invoke(command == MediaCommand.Audio ? AudioButton : SubtitleButton);
+                    }
+                    break;
+                case MediaCommand.Display:
+                case MediaCommand.Menu:
+                    break;
+                default:
+                    return false;
+            }
+            ShowControls();
+            return true;
         }
 
         // What a button does; false for one the page leaves to the frame (B goes back).
@@ -253,6 +370,11 @@ namespace Silverdash360.Pages
                 return true;
             }
             ShowControls();
+            if (choices != null)
+            {
+                PressInChoices(button);
+                return true;
+            }
             switch (button)
             {
                 case GamePadButton.A:
@@ -286,8 +408,16 @@ namespace Silverdash360.Pages
                     }
                     else
                     {
-                        focusedButton = Math.Max(0, Math.Min(buttons.Length - 1, focusedButton + direction));
-                        ShowRow();
+                        int next = focusedButton + direction;
+                        while (next >= 0 && next < buttons.Length && !buttons[next].IsVisible)
+                        {
+                            next += direction;
+                        }
+                        if (next >= 0 && next < buttons.Length)
+                        {
+                            focusedButton = next;
+                            ShowRow();
+                        }
                     }
                     return true;
                 case GamePadButton.DPadDown:
@@ -346,6 +476,12 @@ namespace Silverdash360.Pages
                     break;
                 case 4:
                     Next(1, true);
+                    break;
+                case AudioButton:
+                    OpenAudio();
+                    break;
+                case SubtitleButton:
+                    OpenSubtitles();
                     break;
             }
         }
@@ -463,19 +599,27 @@ namespace Silverdash360.Pages
         {
             MediaPlayer opened = null;
             string source = null;
+            openCancel = new CancellationTokenSource();
+            CancellationToken cancel = openCancel.Token;
+            MediaOptions options = OptionsFor(entry);
             try
             {
-                opened = await Task.Run(() =>
+                source = await Task.Run(() =>
                 {
-                    source = entry.Source.PlayerSource(entry);
+                    string found = entry.Source.PlayerSource(entry);
                     MediaKind kind;
                     string format;
-                    if (MediaFormats.IsUnplayable(source, out kind, out format))
+                    if (MediaFormats.IsUnplayable(found, out kind, out format))
                     {
                         throw new NotSupportedException(Strings.Format("MediaPage.CantPlayFiles", format));
                     }
-                    return Media.Open(source);
+                    return found;
                 });
+                opened = await Media.OpenAsync(source, options, cancel);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
             }
             catch (NotSupportedException e)
             {
@@ -491,7 +635,7 @@ namespace Silverdash360.Pages
                 Log.Write("Player: {0} from {1}: {2}", entry, source, e.Message);
                 if (ask == opening)
                 {
-                    ShowError(Strings.Format("Player.CantPlayBecause", e.Message));
+                    ShowError(e.IsProtected ? Strings.Get("Player.Protected") : Strings.Format("Player.CantPlayBecause", e.Message));
                 }
                 return;
             }
@@ -514,7 +658,14 @@ namespace Silverdash360.Pages
             player.Failed += OnFailed;
             player.StateChanged += state => Log.Write("Player: {0} is {1}", entry, state);
             video.Player = opened.Width > 0 ? opened : null;
+            ShowTracks();
             Log.Write("Player: {0} from {1}: {2}x{3}, {4}", entry, source, opened.Width, opened.Height, opened.Codecs);
+            if (!music && Guide.IsSystemUiOpen)
+            {
+                // Opened under the Guide: it starts when the Guide closes.
+                pausedForGuide = true;
+                return;
+            }
             player.Play();
         }
 
@@ -592,6 +743,7 @@ namespace Silverdash360.Pages
                 if (state != shownState)
                 {
                     shownState = state;
+                    ScreenSaver.Suppressed = !music && state == MediaState.Playing;
                     buttons[PlayButton].SetIcon(state == MediaState.Playing ? PauseIcon : PlayIcon);
                 }
             }
@@ -599,7 +751,7 @@ namespace Silverdash360.Pages
             {
                 flash.Opacity = 0;
             }
-            bool keep = music || scrubbing || Error != null || player == null || player.State != MediaState.Playing;
+            bool keep = music || scrubbing || choices != null || Error != null || player == null || player.State != MediaState.Playing;
             if (keep)
             {
                 controlsUntil = Math.Max(controlsUntil, now + 1000);
@@ -607,6 +759,7 @@ namespace Silverdash360.Pages
             if (now > controlsUntil && overlay.Opacity > 0)
             {
                 overlay.Opacity = 0;
+                video.SubtitleBottomMargin = SubtitlesAlone;
             }
         }
 
@@ -656,6 +809,7 @@ namespace Silverdash360.Pages
         {
             controlsUntil = XboxApp.Now + ControlsShownMs;
             overlay.Opacity = 1;
+            video.SubtitleBottomMargin = SubtitlesOverControls;
         }
 
         private void ShowError(string text)
@@ -666,6 +820,14 @@ namespace Silverdash360.Pages
 
         private void Close()
         {
+            if (openCancel != null)
+            {
+                openCancel.Cancel();
+                openCancel = null;
+            }
+            pausedForGuide = false;
+            ScreenSaver.Suppressed = false;
+            HideTracks();
             video.Player = null;
             shownState = 0;
             if (player != null)
