@@ -47,7 +47,7 @@ namespace Silverdash360.Debugging
         {
             Context = context;
             Commands = new DebugCommandSet();
-            Started = DateTime.UtcNow;
+            StartedAt = Environment.TickCount64;
             Port = DefaultPort;
         }
 
@@ -56,7 +56,8 @@ namespace Silverdash360.Debugging
 
         public DashboardContext Context { get; private set; }
         public DebugCommandSet Commands { get; private set; }
-        public DateTime Started { get; private set; }
+        /// <summary>When it started, by Environment.TickCount64: the clock may be set while it runs.</summary>
+        public long StartedAt { get; private set; }
         public int Port { get; set; }
         public int ListeningPort { get; private set; }
         public bool IsRunning { get { return listener != null; } }

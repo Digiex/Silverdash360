@@ -16,6 +16,19 @@ namespace Silverdash360.Services
         private const string OriginalXboxExecutable = "default.xbe";
 
         /// <summary>
+        /// Starts another title, or this one again, by a call that returns only when it can't: the settings are saved and
+        /// the plugins stopped first, and the plugins started again if it does return.
+        /// </summary>
+        public static void Leave(Action launch)
+        {
+            Settings.SaveNow();
+            Plugins.PluginRegistry.StopAll();
+            launch();
+            Log.Write("The title wasn't started");
+            Plugins.PluginRegistry.StartStopped();
+        }
+
+        /// <summary>
         /// Starts the title in a package, the way the console's dashboard does.
         /// Returns only when it fails; the title replaces the dashboard.
         /// </summary>
@@ -34,11 +47,11 @@ namespace Silverdash360.Services
                 return Strings.Get("System.Launch.Corrupt");
             }
             Log.Write("Launching {0}", item);
-            Plugins.PluginRegistry.StopAll();
             using (NativeBuffer record = new NativeBuffer(item.Record))
             {
                 string executable = item.Type == ContentType.XboxOriginalGame ? OriginalXboxExecutable : DefaultExecutable;
-                uint result = Xam.XamContentLaunchImageInternalEx(record.Address, executable, 0);
+                uint result = 0;
+                Leave(() => result = Xam.XamContentLaunchImageInternalEx(record.Address, executable, 0));
                 Log.Write("Launch returned {0}", result);
                 return result == Xam.ErrorSuccess ? null : Strings.Format("System.Launch.Error", result);
             }
@@ -56,8 +69,7 @@ namespace Silverdash360.Services
                 return Strings.Get("System.Launch.Dashboard");
             }
             Log.Write("Launching {0}", executable.DevicePath);
-            Plugins.PluginRegistry.StopAll();
-            Xam.XamLoaderLaunchTitleEx(executable.DevicePath, executable.DeviceFolder, null, 0);
+            Leave(() => Xam.XamLoaderLaunchTitleEx(executable.DevicePath, executable.DeviceFolder, null, 0));
             return Strings.Format("System.Launch.Failed", executable.Name);
         }
 
@@ -70,10 +82,12 @@ namespace Silverdash360.Services
                 Log.Write("Where the dashboard runs from is unknown, so it isn't started again");
                 return;
             }
-            Plugins.PluginRegistry.StopAll();
-            // Let the log line and the screen out first.
-            System.Threading.Thread.Sleep(300);
-            Xam.XamLoaderLaunchTitleEx(device + @"\default.xex", device, null, 0);
+            Leave(() =>
+            {
+                // Let the log line and the screen out first.
+                System.Threading.Thread.Sleep(300);
+                Xam.XamLoaderLaunchTitleEx(device + @"\default.xex", device, null, 0);
+            });
         }
 
         // How xam starts its system apps: their folder linked as XSYSLAUNCH:
@@ -94,7 +108,11 @@ namespace Silverdash360.Services
         {
             ExecutableItem dash = Library.XboxDashboard;
             Log.Write("Returning to the console's dashboard, {0}", dash.DevicePath);
-            Plugins.PluginRegistry.StopAll();
+            Leave(() => LaunchDashboard(dash));
+        }
+
+        private static void LaunchDashboard(ExecutableItem dash)
+        {
             using (ObjectName link = new ObjectName(SystemLaunchLink))
             using (ObjectName folder = new ObjectName(dash.DeviceFolder))
             {

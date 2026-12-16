@@ -52,17 +52,26 @@ public static class Program
         Silverdash360.Services.DisplayModes.Restore();
         // The language first: it orders the fonts.
         Languages.Start();
-        return XboxApp.Run<App>(args.Contains("--native-check") || System.IO.File.Exists("native-check") ? NativeCheck.View : Dashboard.Start,
-                                UseFonts);
+        bool nativeCheck = args.Contains("--native-check") || System.IO.File.Exists("native-check");
+        if (!nativeCheck)
+        {
+            // Until the first page shows its content (Dashboard.DismissSplashWhenReady), then faded out, as 0.5.0 did.
+            SplashScreen.FadeOutMs = 700;
+            SplashScreen.Hold(Dashboard.SplashSeconds);
+        }
+        return XboxApp.Run<App>(nativeCheck ? NativeCheck.View : Dashboard.Start, UseFonts);
     }
 
     // Silverdash's fonts (tools/avalonia_fonts.py), in Fonts\ beside default.xex, in place of the kit's Inter: Noto Sans
     // for Latin, Greek and Cyrillic, and the Noto Sans CJK fonts for Chinese (Simplified and Traditional), Japanese and Korean, the console language's
-    // first, as each draws the characters they share the way its own language writes them. The CJK fonts (3.1 MB) are
-    // read when a text first needs one.
+    // first, as each draws the characters they share the way its own language writes them. The CJK fonts are read when a
+    // text first needs one, or in the background at the start in a language that does.
     static void UseFonts(AppBuilder builder)
     {
-        string[] cjk = Strings.Language switch
+        // The shown language's shapes first where it's Chinese, Japanese or Korean; else the console's, as the names of
+        // its games and files are likely in its language.
+        string shapes = IsCjk(Strings.Language) || !IsCjk(Languages.ConsoleLanguage) ? Strings.Language : Languages.ConsoleLanguage;
+        string[] cjk = shapes switch
         {
             "ja" => new[] { "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR" },
             "ko" => new[] { "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP" },
@@ -76,7 +85,21 @@ public static class Program
             ["Noto Sans JP"] = "NotoSansJP-Avalonia.ttf",
             ["Noto Sans KR"] = "NotoSansKR-Avalonia.ttf",
         };
-        AppFonts.Use(builder, "Silverdash360", "Fonts", "Noto Sans", cjk, later);
+        later[SymbolsFont] = "NotoSansSymbols-Avalonia.ttf";
+        // The symbols' small font before the CJK ones, so that a star in a name doesn't have one of those read.
+        AppFonts.Use(builder, "Silverdash360", "Fonts", "Noto Sans", cjk.Prepend(SymbolsFont).ToArray(), later);
+        if (IsCjk(shapes))
+        {
+            // Read in the background now: the first text in it would otherwise wait for it on the UI thread.
+            AppFonts.Preload(cjk[0]);
+        }
+    }
+
+    const string SymbolsFont = "Noto Sans JP Symbols";
+
+    static bool IsCjk(string language)
+    {
+        return language != null && (language.StartsWith("zh") || language == "ja" || language == "ko");
     }
 
     // Before anything is drawn: the splash stays up while the files are copied. Where the install fails the dashboard
@@ -110,6 +133,15 @@ public static class Dashboard
     public static Control Start()
     {
         XboxApp.Mark("Dashboard.Start");
+        // The console's box after an error that ended Silverdash360, in its language: {2} is the exit code, {3} the log.
+        string exit = Strings.Get("Crash.ExitCode").Replace("{1}", "{3}").Replace("{0}", "{2}");
+        XboxApp.CrashText = new CrashText
+        {
+            AppName = "Silverdash360",
+            Title = Strings.Get("Crash.Title"),
+            Exception = "{0}\n{1}\n" + exit,
+            LastExit = Strings.Get("Crash.LastTime") + "\n{1}\n" + exit,
+        };
         // On the debug channel too, whose timestamps time a launch (Xbox360ADK docs/console-runs.md, "Startup").
         XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented");
         Languages.Start();
@@ -143,6 +175,9 @@ public static class Dashboard
         // assemblies loaded before the shell, and started once the first frame is up.
         Silverdash360.Plugins.PluginRegistry.Discover(Context);
         Context.Shelves = Shelves.Create(Context);
+        // Their native images, and the shell's: the dashboard starts again here when there are new ones to compile.
+        PluginImages.Prepare(ShellRegistry.ImagesWanted().Concat(Silverdash360.Plugins.PluginRegistry.ImagesWanted()));
+        PluginImages.Prune(ShellRegistry.Ids.Concat(Silverdash360.Plugins.PluginRegistry.AssemblyNames()).ToList());
         Silverdash360.Plugins.PluginRegistry.LoadAssemblies();
         XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
         Shell = ShellRegistry.Create(Context);
@@ -150,6 +185,7 @@ public static class Dashboard
         library.Changed += delegate { Dispatcher.UIThread.Post(() => Shell.Refresh()); };
 
         Frame = new AppFrame();
+        Remote.Attach(Frame, () => Shell.HomeAddress);
         try
         {
             Shell.Register(Frame);
@@ -158,6 +194,7 @@ public static class Dashboard
         {
             // A plugin shell that fails to start: the hub instead, so the dashboard still comes up.
             Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
+            ShellRegistry.Failed(Shell.Id, e);
             Shell = ShellRegistry.CreateHub(Context);
             Shell.Register(Frame);
         }
@@ -198,12 +235,18 @@ public static class Dashboard
         catch (Exception e) when (!(Shell is HubShell))
         {
             Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
+            ShellRegistry.Failed(Shell.Id, e);
             Shell = ShellRegistry.CreateHub(Context);
             Shell.Register(Frame);
             Frame.Navigate(Shell.HomeAddress);
         }
         XboxApp.Mark("hub made");
-        // Every 5 s in the log: frames run and presented, as a check that the loop goes on.
+        if (ShellRegistry.Problem != null)
+        {
+            XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(() => Context.ShowStatus(ShellRegistry.ProblemText));
+        }
+        DismissSplashWhenReady();
+        // Every 5 s in the log while the debug server runs: frames run and presented, as a check that the loop goes on.
         double nextBeat = XboxApp.Now + 5000;
         XboxApp.Frame += () =>
         {
@@ -211,7 +254,11 @@ public static class Dashboard
             {
                 return;
             }
-            nextBeat += 5000;
+            nextBeat = XboxApp.Now + 5000;
+            if (Silverdash360.Debugging.DebugServer.Current == null)
+            {
+                return;
+            }
             Console.WriteLine("heartbeat: {0} frames, {1} presented", XboxApp.Frames, XboxApp.Presented);
         };
         TimeSync.WatchSettings();
@@ -230,6 +277,37 @@ public static class Dashboard
         library.Refresh();
         XboxApp.Mark("Dashboard.Start done");
         return Frame;
+    }
+
+    /// <summary>The longest the splash stays up, as in 0.5.0.</summary>
+    public const double SplashSeconds = 10;
+    // Frames in a row the first page has to be ready: a picture shown may ask for the next.
+    private const int SplashReadyFrames = 3;
+
+    // The splash stays up until the home page shows its content and the pictures it asked for are in, so that it isn't
+    // seen building up; another page over it, such as the welcome screen, shows at once.
+    private static void DismissSplashWhenReady()
+    {
+        int ready = 0;
+        Action check = null;
+        check = () =>
+        {
+            if (SplashScreen.IsHeld)
+            {
+                HubPage hub = Frame.Content as HubPage;
+                bool shows = !Shell.IsHomeShown ||
+                             ((hub != null ? hub.ShowsContent : Context.Library.IsLoaded) && Context.Images.Pending == 0);
+                ready = shows ? ready + 1 : 0;
+                if (ready < SplashReadyFrames)
+                {
+                    return;
+                }
+                SplashScreen.Dismiss();
+                XboxApp.Mark("splash dismissed");
+            }
+            XboxApp.Frame -= check;
+        };
+        XboxApp.Frame += check;
     }
 
     // Settings.Loaded, on the UI thread.

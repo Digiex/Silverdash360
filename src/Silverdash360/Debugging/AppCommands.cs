@@ -116,7 +116,7 @@ namespace Silverdash360.Debugging
                 { "fallback", AppFolder.Fallback },
                 { "deployId", ReadDeployId() },
                 { "installError", SelfInstall.LastError },
-                { "uptimeMs", (long)(DateTime.UtcNow - DebugServer.Current.Started).TotalMilliseconds },
+                { "uptimeMs", Environment.TickCount64 - DebugServer.Current.StartedAt },
             };
         }
 

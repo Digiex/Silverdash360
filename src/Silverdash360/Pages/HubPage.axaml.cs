@@ -202,6 +202,8 @@ namespace Silverdash360.Pages
 
         private void OnSectionShown(int index)
         {
+            // The title named there was the section before's.
+            status.Text = context.Library.IsLoading ? Strings.Get("Hub.ReadingContent") : "";
             ShowLegend();
             ShowWallpaper(false);
             RefreshShown();
@@ -516,8 +518,7 @@ namespace Silverdash360.Pages
 
         private void ShowClock()
         {
-            // The console's time zone: .NET's local time is UTC on the console.
-            clockText.Text = ConsoleSettings.LocalNow().ToString("t");
+            clockText.Text = Cultures.Time(DateTime.Now);
         }
 
         // Fades the Silverdash360 logo out and the Digiex one in, holds it, and fades back; once the user is quiet, so

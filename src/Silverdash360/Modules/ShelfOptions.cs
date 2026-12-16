@@ -4,6 +4,7 @@ using System.Linq;
 using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Native;
+using Silverdash360.Plugins;
 using Silverdash360.Services;
 using Silverlight360;
 
@@ -67,7 +68,12 @@ namespace Silverdash360.Modules
 
         public string Show
         {
-            get { return Settings.Get(shelf + ".show", Installed); }
+            get
+            {
+                string show = Settings.Get(shelf + ".show", Installed);
+                // A plugin that's gone or off has no titles to show; the choice comes back with it.
+                return IsOnePlugins(show) && !PluginRegistry.IsOn(show.Split(':')[1]) ? Installed : show;
+            }
             set { Settings.Set(shelf + ".show", value); }
         }
 
