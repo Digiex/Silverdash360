@@ -22,17 +22,11 @@ namespace Silverdash360.Services
     /// the release's zip through the API (github.com itself doesn't answer
     /// the console, api.github.com and the file storage do), checks its size
     /// and SHA-256 against the release's, and puts its files in the
-    /// dashboard's folder: each written beside its file as .new, then the
-    /// running file renamed to .old (the system lets a file in use be
-    /// renamed) and the new one into its place. A release's native images
-    /// (.ni.dll) go in only when the folder has the runtime they were made
-    /// against, as NativeImage.txt in the zip records it; otherwise they're
-    /// left out and the dashboard runs interpreted. An installed image of an
-    /// assembly the update replaces without one goes to .old too: an image
-    /// left beside a new assembly, or over another runtime, stops the
-    /// runtime at the next start. A failure part way puts the old files back.
-    /// The dashboard then starts again from its folder, and the next start
-    /// deletes the .old files.
+    /// dashboard's folder: the running file moved into the bak folder (the
+    /// system lets a file in use be renamed) and the new one into its place,
+    /// and the DLLs the new version doesn't have into bak too. A failure part
+    /// way puts the old files back. The dashboard then starts again from its
+    /// folder. bak keeps the version replaced until the next update.
     /// </summary>
     public sealed class UpdateService
     {
@@ -66,9 +60,9 @@ namespace Silverdash360.Services
         private const string HostName = "default.xex";
 
         // Every file of the build, a path a line (the ADK's package and aot commands write it). A DLL beside the host
-        // that it doesn't name, nor ni.txt, is moved into the bak folder at the start: the host loads every DLL in its
-        // folder, a Silverlight build's or an older release's too. A folder, not a .bak suffix: the drive's names stop
-        // at 42 characters (Microsoft.Web.Media.SmoothStreaming.dll.bak is 44).
+        // that it doesn't name, nor ni.txt, is moved into the bak folder by the update (or at the start, after a copy
+        // from a PC): the host loads every DLL in its folder, a Silverlight build's or an older release's too. A folder,
+        // not a .bak suffix: the drive's names stop at 42 characters (Microsoft.Web.Media.SmoothStreaming.dll.bak is 44).
         public const string FileList = "files.txt";
         private const string ImageList = "ni.txt";
         public const string RetiredFolder = "bak";
@@ -340,49 +334,80 @@ namespace Silverdash360.Services
             return stage;
         }
 
-        // Puts every unpacked file in place: the one there renamed .old (the system lets a file in use, the running
-        // default.xex and DLLs, be renamed; the next start deletes it), the new one renamed in. A failure part way puts
-        // back what was swapped. The number of files.
+        // Puts every unpacked file in place, the one there moved into the bak folder under its own path (the system lets
+        // a file in use, the running default.xex and DLLs, be renamed), and moves the DLLs the new build doesn't have
+        // there too, before it starts: its host loads every DLL in its folder. bak then holds the version replaced, to
+        // go back to by hand; the one before it goes first. A failure part way puts everything back. The number of files.
         private int Swap(string folder, string unpacked)
         {
             List<string> paths = new List<string>();
             Collect(unpacked, "", paths);
-            List<string> swapped = new List<string>();
+            string retired = folder + "/" + RetiredFolder;
+            // A file there that can't be deleted doesn't stop the update.
+            Try(() =>
+            {
+                if (files.Stat(retired) != null)
+                {
+                    installer.DeleteTree(retired);
+                }
+            }, "emptying " + RetiredFolder);
+            List<string> moved = new List<string>();
+            List<string> placed = new List<string>();
             try
             {
                 foreach (string relative in paths)
                 {
                     string path = folder + "/" + relative;
                     CreateFolders(path.Substring(0, path.LastIndexOf('/')));
-                    DeleteIfThere(path + OldSuffix);
                     if (files.Stat(path) != null)
                     {
-                        files.Rename(path, path + OldSuffix);
+                        Retire(folder, relative);
+                        moved.Add(relative);
                     }
-                    swapped.Add(path);
                     files.Rename(unpacked + "/" + relative, path);
+                    placed.Add(relative);
+                }
+                foreach (string name in Unlisted(folder))
+                {
+                    Retire(folder, name);
+                    moved.Add(name);
                 }
             }
             catch (Exception)
             {
-                foreach (string path in swapped)
+                foreach (string relative in placed)
                 {
-                    try
-                    {
-                        if (files.Stat(path + OldSuffix) != null)
-                        {
-                            DeleteIfThere(path);
-                            files.Rename(path + OldSuffix, path);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Log.Write("Update: couldn't put back {0}: {1}", path, e.Message);
-                    }
+                    Try(() => DeleteIfThere(folder + "/" + relative), "putting back " + relative);
+                }
+                foreach (string relative in moved)
+                {
+                    Try(() => files.Rename(retired + "/" + relative, folder + "/" + relative), "putting back " + relative);
                 }
                 throw;
             }
+            Log.Write("Update: {0} files put in place, {1} moved into {2}", paths.Count, moved.Count, RetiredFolder);
             return paths.Count;
+        }
+
+        private static void Try(Action action, string what)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                Log.Write("Update: {0} failed: {1}", what, e.Message);
+            }
+        }
+
+        // Moves one of the dashboard's files into the bak folder, under the same path there.
+        private void Retire(string folder, string relative)
+        {
+            string path = folder + "/" + RetiredFolder + "/" + relative;
+            CreateFolders(path.Substring(0, path.LastIndexOf('/')));
+            DeleteIfThere(path);
+            files.Rename(folder + "/" + relative, path);
         }
 
         // The files under a folder, as paths from it, without the ones not installed.
@@ -455,41 +480,46 @@ namespace Silverdash360.Services
             }
         }
 
-        // Moves each DLL beside the host that the build's file list doesn't name, nor ni.txt, into the bak folder.
-        // Nothing without a list (a build from before 2026-12-13).
+        // Moves what Unlisted finds into the bak folder: after a copy from a PC over an older version, as an update moves
+        // them itself before the new version starts (Swap).
         private void RetireUnlisted(string folder)
         {
+            foreach (string name in Unlisted(folder))
+            {
+                try
+                {
+                    Retire(folder, name);
+                    Log.Write("Update: {0} isn't this build's; moved into {1}", name, RetiredFolder);
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Update: {0} not moved into {1}: {2}", name, RetiredFolder, e.Message);
+                }
+            }
+        }
+
+        // The DLLs beside the host that the build's file list doesn't name, nor ni.txt, plugins' copies left out. None
+        // without a list (a build from before 2026-12-13).
+        private List<string> Unlisted(string folder)
+        {
+            List<string> names = new List<string>();
             HashSet<string> listed = ReadLines(folder + "/" + FileList);
             if (listed == null)
             {
-                return;
+                return names;
             }
             HashSet<string> images = ReadLines(folder + "/" + ImageList);
             HashSet<string> plugins = PluginCopies(folder);
             foreach (FileEntry entry in files.List(folder))
             {
-                if (entry.IsDirectory || !entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
-                    listed.Contains(entry.Name) || (images != null && images.Contains(entry.Name)) ||
-                    plugins.Contains(BaseName(entry.Name)))
+                if (!entry.IsDirectory && entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) &&
+                    !listed.Contains(entry.Name) && (images == null || !images.Contains(entry.Name)) &&
+                    !plugins.Contains(BaseName(entry.Name)))
                 {
-                    continue;
-                }
-                string retired = folder + "/" + RetiredFolder;
-                try
-                {
-                    if (files.Stat(retired) == null)
-                    {
-                        files.CreateDirectory(retired);
-                    }
-                    DeleteIfThere(retired + "/" + entry.Name);
-                    files.Rename(folder + "/" + entry.Name, retired + "/" + entry.Name);
-                    Log.Write("Update: {0} isn't this build's; moved into {1}", entry.Name, RetiredFolder);
-                }
-                catch (Exception e)
-                {
-                    Log.Write("Update: {0} not moved into {1}: {2}", entry.Name, RetiredFolder, e.Message);
+                    names.Add(entry.Name);
                 }
             }
+            return names;
         }
 
         // A list file's entries: each line's first word (ni.txt has "<file> <base> <end>"), / for \, case ignored;
