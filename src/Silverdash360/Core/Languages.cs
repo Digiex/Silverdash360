@@ -121,6 +121,7 @@ namespace Silverdash360.Core
             Picked = string.IsNullOrEmpty(picked) ? null : picked.ToLowerInvariant();
             string language = Resolve(Picked);
             Strings.Use(language);
+            Cultures.Use(language, ConsoleCountry);
             string sdk = UseForControls(language);
             Log.Write("Language {0} (picked {1}; the console's {2}, country {3}; controls {4})", language,
                       Picked ?? "none", ConsoleLanguage ?? "unknown", ConsoleCountry ?? "unknown", sdk);

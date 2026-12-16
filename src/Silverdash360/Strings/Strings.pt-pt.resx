@@ -357,6 +357,12 @@
   <data name="Controls.Cover.App" xml:space="preserve">
     <value>APLICAÇÃO</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>Código de saída {0}. Registo: {1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>Da última vez, o Silverdash360 fechou-se sozinho: {0}</value>
+  </data>
   <data name="Disc.OriginalXboxDisc" xml:space="preserve">
     <value>Disco da Xbox original</value>
   </data>
@@ -840,8 +846,14 @@
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Nada a reproduzir.</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>Este vídeo está protegido contra cópia e só o painel da consola o reproduz.</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>Todos os plugins estão desativados: há um ficheiro chamado plugins-off ao lado do default.xex.</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>A preparar {0} para esta consola. O Silverdash360 reinicia quando terminar.</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>Não foi possível listar os seus títulos</value>
@@ -936,6 +948,9 @@
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Prima A para escolher outro: o painel reinicia com ele.</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>{0} não iniciou, por isso é mostrado o hub: {1}</value>
+  </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>A reiniciar o painel...</value>
   </data>
@@ -956,6 +971,9 @@
   </data>
   <data name="Settings.ThisConsole" xml:space="preserve">
     <value>esta consola</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}. Faltam alguns ficheiros, por isso está lento: instale-o novamente.</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>Ecrã de boas-vindas</value>
@@ -992,6 +1010,9 @@
   </data>
   <data name="Store.Busy" xml:space="preserve">
     <value>Outra instalação ainda está em curso</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>A cancelar...</value>
   </data>
   <data name="Store.DownloadFailed" xml:space="preserve">
     <value>a transferência falhou ({0})</value>

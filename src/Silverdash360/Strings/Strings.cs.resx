@@ -1013,6 +1013,15 @@ Restartovat nyní?</value>
   <data name="Controls.Tile.NotInstalled" xml:space="preserve">
     <value>Nenainstalováno</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>Kód ukončení {0}. Protokol: {1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>Silverdash360 se minule sám ukončil: {0}</value>
+  </data>
+  <data name="Crash.Title" xml:space="preserve">
+    <value>{0} se zastavil</value>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>Disk</value>
   </data>
@@ -1286,20 +1295,20 @@ Restartovat nyní?</value>
   <data name="Home.Summary" xml:space="preserve">
     <value>{0}  ·  {1}</value>
   </data>
-  <data name="Home.Summary.Apps.One" xml:space="preserve">
+  <data name="Home.Summary.Apps.Few" xml:space="preserve">
     <value>{0} aplikace</value>
   </data>
-  <data name="Home.Summary.Apps.Few" xml:space="preserve">
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
     <value>{0} aplikace</value>
   </data>
   <data name="Home.Summary.Apps.Other" xml:space="preserve">
     <value>{0} aplikací</value>
   </data>
-  <data name="Home.Summary.Games.One" xml:space="preserve">
-    <value>{0} hra</value>
-  </data>
   <data name="Home.Summary.Games.Few" xml:space="preserve">
     <value>{0} hry</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} hra</value>
   </data>
   <data name="Home.Summary.Games.Other" xml:space="preserve">
     <value>{0} her</value>
@@ -1364,20 +1373,20 @@ Restartovat nyní?</value>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Uloženo. Spusťte Silverdash360 znovu, aby se zobrazil ve vybraném jazyce.</value>
   </data>
-  <data name="Library.Apps.One" xml:space="preserve">
+  <data name="Library.Apps.Few" xml:space="preserve">
     <value>{0} aplikace</value>
   </data>
-  <data name="Library.Apps.Few" xml:space="preserve">
+  <data name="Library.Apps.One" xml:space="preserve">
     <value>{0} aplikace</value>
   </data>
   <data name="Library.Apps.Other" xml:space="preserve">
     <value>{0} aplikací</value>
   </data>
-  <data name="Library.Games.One" xml:space="preserve">
-    <value>{0} hra</value>
-  </data>
   <data name="Library.Games.Few" xml:space="preserve">
     <value>{0} hry</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} hra</value>
   </data>
   <data name="Library.Games.Other" xml:space="preserve">
     <value>{0} her</value>
@@ -1460,20 +1469,20 @@ Restartovat nyní?</value>
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Titul {0}</value>
   </data>
-  <data name="Library.Titles.One" xml:space="preserve">
-    <value>{0} titul</value>
-  </data>
   <data name="Library.Titles.Few" xml:space="preserve">
     <value>{0} tituly</value>
+  </data>
+  <data name="Library.Titles.One" xml:space="preserve">
+    <value>{0} titul</value>
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} titulů</value>
   </data>
-  <data name="Me.AchievementsEarned.One" xml:space="preserve">
-    <value>{0} úspěch</value>
-  </data>
   <data name="Me.AchievementsEarned.Few" xml:space="preserve">
     <value>{0} úspěchy</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} úspěch</value>
   </data>
   <data name="Me.AchievementsEarned.Other" xml:space="preserve">
     <value>{0} úspěchů</value>
@@ -1503,11 +1512,11 @@ Restartovat nyní?</value>
   <data name="Me.PressYToSignIn" xml:space="preserve">
     <value>Stisknutím Y se přihlaste k profilu.</value>
   </data>
-  <data name="Me.TitleAchievements.One" xml:space="preserve">
-    <value>{1} z {0} úspěchu</value>
-  </data>
   <data name="Me.TitleAchievements.Few" xml:space="preserve">
     <value>{1} z {0} úspěchů</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} z {0} úspěchu</value>
   </data>
   <data name="Me.TitleAchievements.Other" xml:space="preserve">
     <value>{1} z {0} úspěchů</value>
@@ -1515,11 +1524,11 @@ Restartovat nyní?</value>
   <data name="Me.TitleGamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
   </data>
-  <data name="Me.TitlesPlayed.One" xml:space="preserve">
-    <value>{0} hraný titul</value>
-  </data>
   <data name="Me.TitlesPlayed.Few" xml:space="preserve">
     <value>{0} hrané tituly</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
+    <value>{0} hraný titul</value>
   </data>
   <data name="Me.TitlesPlayed.Other" xml:space="preserve">
     <value>{0} hraných titulů</value>
@@ -1536,11 +1545,11 @@ Restartovat nyní?</value>
   <data name="Media.Disc.Video" xml:space="preserve">
     <value>Film na DVD</value>
   </data>
-  <data name="Media.Downloads.Detail.One" xml:space="preserve">
-    <value>{0} video ze služby Xbox Live</value>
-  </data>
   <data name="Media.Downloads.Detail.Few" xml:space="preserve">
     <value>{0} videa ze služby Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
+    <value>{0} video ze služby Xbox Live</value>
   </data>
   <data name="Media.Downloads.Detail.Other" xml:space="preserve">
     <value>{0} videí ze služby Xbox Live</value>
@@ -1554,11 +1563,11 @@ Restartovat nyní?</value>
   <data name="Media.Search" xml:space="preserve">
     <value>Hledat mediální servery</value>
   </data>
-  <data name="Media.Search.Found.One" xml:space="preserve">
-    <value>Nalezen {0}</value>
-  </data>
   <data name="Media.Search.Found.Few" xml:space="preserve">
     <value>Nalezeny {0}</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
+    <value>Nalezen {0}</value>
   </data>
   <data name="Media.Search.Found.Other" xml:space="preserve">
     <value>Nalezeno {0}</value>
@@ -2043,6 +2052,9 @@ Restartovat nyní?</value>
   <data name="Picture.TooLarge" xml:space="preserve">
     <value>Je příliš velký na zobrazení.   {0}</value>
   </data>
+  <data name="Player.Audio" xml:space="preserve">
+    <value>Zvuk</value>
+  </data>
   <data name="Player.CantPlay" xml:space="preserve">
     <value>Toto nelze přehrát.</value>
   </data>
@@ -2055,6 +2067,9 @@ Restartovat nyní?</value>
   <data name="Player.EndOfQueue" xml:space="preserve">
     <value>Konec fronty.   X předchozí   Y další</value>
   </data>
+  <data name="Player.Forced" xml:space="preserve">
+    <value>vynucené</value>
+  </data>
   <data name="Player.Kind.Music" xml:space="preserve">
     <value>hudba</value>
   </data>
@@ -2064,11 +2079,29 @@ Restartovat nyní?</value>
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Není co přehrát.</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>Toto video je chráněné proti kopírování a přehraje ho jen vlastní panel konzole.</value>
+  </data>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} z {1}   X předchozí   Y další</value>
   </data>
+  <data name="Player.Subtitles" xml:space="preserve">
+    <value>Titulky</value>
+  </data>
+  <data name="Player.SubtitlesOff" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="Player.Track" xml:space="preserve">
+    <value>Stopa {0}</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>Všechny pluginy jsou vypnuté: vedle default.xex je soubor plugins-off.</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>Příprava pro tuto konzoli: {0}. Po dokončení se Silverdash360 spustí znovu.</value>
+  </data>
+  <data name="Plugins.Failed" xml:space="preserve">
+    <value>{0} selhal: {1}</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>Jeho tituly se nepodařilo vypsat</value>
@@ -2154,11 +2187,11 @@ Restartovat nyní?</value>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Výrazu „{0}“ nic neodpovídá.</value>
   </data>
-  <data name="Search.Results.One" xml:space="preserve">
-    <value>{0} výsledek</value>
-  </data>
   <data name="Search.Results.Few" xml:space="preserve">
     <value>{0} výsledky</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} výsledek</value>
   </data>
   <data name="Search.Results.Other" xml:space="preserve">
     <value>{0} výsledků</value>
@@ -2265,11 +2298,11 @@ Restartovat nyní?</value>
   <data name="Settings.Plugins" xml:space="preserve">
     <value>Pluginy</value>
   </data>
-  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
-    <value>Běží {0} plugin</value>
-  </data>
   <data name="Settings.Plugins.Detail.Few" xml:space="preserve">
     <value>Běží {0} pluginy</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>Běží {0} plugin</value>
   </data>
   <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
     <value>Běží {0} pluginů</value>
@@ -2313,11 +2346,20 @@ Restartovat nyní?</value>
   <data name="Settings.Shell" xml:space="preserve">
     <value>Styl panelu</value>
   </data>
+  <data name="Settings.Shell.Api" xml:space="preserve">
+    <value>Vytvořen pro verzi stylů {0}; tento Silverdash podporuje verzi {1}.</value>
+  </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Stisknutím A vyberete jiný: panel se s ním spustí znovu.</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>Styl {0} se nespustil, proto je zobrazen hub: {1}</value>
+  </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.NotAStyle" xml:space="preserve">
+    <value>Není to styl panelu.</value>
   </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>Panel se znovu spouští...</value>
@@ -2334,11 +2376,11 @@ Restartovat nyní?</value>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Úložiště</value>
   </data>
-  <data name="Settings.Storage.Detail.One" xml:space="preserve">
-    <value>{1} v {0} položce</value>
-  </data>
   <data name="Settings.Storage.Detail.Few" xml:space="preserve">
     <value>{1} v {0} položkách</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{1} v {0} položce</value>
   </data>
   <data name="Settings.Storage.Detail.Other" xml:space="preserve">
     <value>{1} v {0} položkách</value>
@@ -2369,6 +2411,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Settings.Version.DetailChanged" xml:space="preserve">
     <value>{0}, sestavení {1} (commit {2}, se změnami)</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}. Některé soubory chybí, proto běží pomalu: nainstalujte ho znovu.</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>Uvítací obrazovka</value>
@@ -2457,11 +2502,11 @@ Restartovat nyní?</value>
   <data name="Shelf.TestLibrary" xml:space="preserve">
     <value>Testovací knihovna</value>
   </data>
-  <data name="Shelf.Titles.One" xml:space="preserve">
-    <value>{0} titul</value>
-  </data>
   <data name="Shelf.Titles.Few" xml:space="preserve">
     <value>{0} tituly</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
+    <value>{0} titul</value>
   </data>
   <data name="Shelf.Titles.Other" xml:space="preserve">
     <value>{0} titulů</value>
@@ -2508,11 +2553,11 @@ Restartovat nyní?</value>
   <data name="Storage.NoSize" xml:space="preserve">
     <value>0 B</value>
   </data>
-  <data name="Storage.Total.One" xml:space="preserve">
-    <value>{1} v {0} položce</value>
-  </data>
   <data name="Storage.Total.Few" xml:space="preserve">
     <value>{1} v {0} položkách</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{1} v {0} položce</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{1} v {0} položkách</value>
@@ -2532,11 +2577,20 @@ Restartovat nyní?</value>
   <data name="Store.Busy" xml:space="preserve">
     <value>Ještě probíhá jiná instalace</value>
   </data>
-  <data name="Store.Count.One" xml:space="preserve">
-    <value>{0} položka</value>
+  <data name="Store.Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Store.Cancelled" xml:space="preserve">
+    <value>Instalace {0} byla zrušena</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>Rušení...</value>
   </data>
   <data name="Store.Count.Few" xml:space="preserve">
     <value>{0} položky</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} položka</value>
   </data>
   <data name="Store.Count.Other" xml:space="preserve">
     <value>{0} položek</value>
@@ -2568,11 +2622,11 @@ Restartovat nyní?</value>
   <data name="Store.Failed" xml:space="preserve">
     <value>Nepodařilo se nainstalovat {0}: {1}</value>
   </data>
-  <data name="Store.Files.One" xml:space="preserve">
-    <value>{0} soubor</value>
-  </data>
   <data name="Store.Files.Few" xml:space="preserve">
     <value>{0} soubory</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} soubor</value>
   </data>
   <data name="Store.Files.Other" xml:space="preserve">
     <value>{0} souborů</value>
@@ -2652,6 +2706,9 @@ Restartovat nyní?</value>
   <data name="Store.Launch" xml:space="preserve">
     <value>Spustit</value>
   </data>
+  <data name="Store.NeedsNewer" xml:space="preserve">
+    <value>Vyžaduje Silverdash360 {0} nebo novější</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (novější)</value>
   </data>
@@ -2675,6 +2732,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Styly panelu zatím nelze instalovat z obchodu</value>
+  </data>
+  <data name="Store.NoSpace" xml:space="preserve">
+    <value>potřebuje {0}, ale {1} má volných {2}</value>
   </data>
   <data name="Store.NotAFolder" xml:space="preserve">
     <value>{0} je soubor, ne složka</value>
@@ -2718,14 +2778,14 @@ Restartovat nyní?</value>
   <data name="Store.Remove" xml:space="preserve">
     <value>Odinstalovat a smazat složku</value>
   </data>
-  <data name="Store.RemoveDeletes" xml:space="preserve">
-    <value>Smaže {0} včetně uložených her a nastavení v ní</value>
-  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>Odinstalováno: {0}</value>
   </data>
   <data name="Store.RemovedAfterRestart" xml:space="preserve">
     <value>Odebere se při restartu Silverdash</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Smaže {0} včetně uložených her a nastavení v ní</value>
   </data>
   <data name="Store.RemovedRestart" xml:space="preserve">
     <value>{0} se odebere při restartu Silverdash</value>
@@ -2753,6 +2813,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Store.Shells" xml:space="preserve">
     <value>Styly panelu</value>
+  </data>
+  <data name="Store.Stalled" xml:space="preserve">
+    <value>server přestal odesílat data</value>
   </data>
   <data name="Store.Starting" xml:space="preserve">
     <value>Spouští se {0}…</value>
@@ -2787,10 +2850,10 @@ Restartovat nyní?</value>
   <data name="Store.Updates" xml:space="preserve">
     <value>Aktualizace</value>
   </data>
-  <data name="Store.UpdatesCount.One" xml:space="preserve">
+  <data name="Store.UpdatesCount.Few" xml:space="preserve">
     <value>{0} aktualizace</value>
   </data>
-  <data name="Store.UpdatesCount.Few" xml:space="preserve">
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
     <value>{0} aktualizace</value>
   </data>
   <data name="Store.UpdatesCount.Other" xml:space="preserve">
@@ -3135,11 +3198,11 @@ Restartovat nyní?</value>
   <data name="Title.Achievement.Unlocked" xml:space="preserve">
     <value>{0}  ·  odemčeno {1}</value>
   </data>
-  <data name="Title.Achievements.One" xml:space="preserve">
-    <value>{1} z {0} úspěchu</value>
-  </data>
   <data name="Title.Achievements.Few" xml:space="preserve">
     <value>{1} z {0} úspěchů</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} z {0} úspěchu</value>
   </data>
   <data name="Title.Achievements.Other" xml:space="preserve">
     <value>{1} z {0} úspěchů</value>
@@ -3282,10 +3345,10 @@ Restartovat nyní?</value>
   <data name="Update.Legend" xml:space="preserve">
     <value>A vybrat   B později</value>
   </data>
-  <data name="Update.NotesMore.One" xml:space="preserve">
+  <data name="Update.NotesMore.Few" xml:space="preserve">
     <value>a {0} další</value>
   </data>
-  <data name="Update.NotesMore.Few" xml:space="preserve">
+  <data name="Update.NotesMore.One" xml:space="preserve">
     <value>a {0} další</value>
   </data>
   <data name="Update.NotesMore.Other" xml:space="preserve">

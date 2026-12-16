@@ -1013,6 +1013,15 @@
   <data name="Controls.Tile.NotInstalled" xml:space="preserve">
     <value>Не встановлено</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>Код виходу {0}. Журнал: {1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>Минулого разу Silverdash360 завершився сам: {0}</value>
+  </data>
+  <data name="Crash.Title" xml:space="preserve">
+    <value>{0} зупинено</value>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>Диск</value>
   </data>
@@ -1286,26 +1295,26 @@
   <data name="Home.Summary" xml:space="preserve">
     <value>{0}  ·  {1}</value>
   </data>
-  <data name="Home.Summary.Apps.One" xml:space="preserve">
-    <value>{0} застосунок</value>
-  </data>
   <data name="Home.Summary.Apps.Few" xml:space="preserve">
     <value>{0} застосунки</value>
   </data>
   <data name="Home.Summary.Apps.Many" xml:space="preserve">
     <value>{0} застосунків</value>
   </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} застосунок</value>
+  </data>
   <data name="Home.Summary.Apps.Other" xml:space="preserve">
     <value>{0} застосунків</value>
-  </data>
-  <data name="Home.Summary.Games.One" xml:space="preserve">
-    <value>{0} гра</value>
   </data>
   <data name="Home.Summary.Games.Few" xml:space="preserve">
     <value>{0} гри</value>
   </data>
   <data name="Home.Summary.Games.Many" xml:space="preserve">
     <value>{0} ігор</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} гра</value>
   </data>
   <data name="Home.Summary.Games.Other" xml:space="preserve">
     <value>{0} ігор</value>
@@ -1370,26 +1379,26 @@
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Збережено. Перезапустіть Silverdash360, щоб побачити вибрану мову.</value>
   </data>
-  <data name="Library.Apps.One" xml:space="preserve">
-    <value>{0} застосунок</value>
-  </data>
   <data name="Library.Apps.Few" xml:space="preserve">
     <value>{0} застосунки</value>
   </data>
   <data name="Library.Apps.Many" xml:space="preserve">
     <value>{0} застосунків</value>
   </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} застосунок</value>
+  </data>
   <data name="Library.Apps.Other" xml:space="preserve">
     <value>{0} застосунків</value>
-  </data>
-  <data name="Library.Games.One" xml:space="preserve">
-    <value>{0} гра</value>
   </data>
   <data name="Library.Games.Few" xml:space="preserve">
     <value>{0} гри</value>
   </data>
   <data name="Library.Games.Many" xml:space="preserve">
     <value>{0} ігор</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} гра</value>
   </data>
   <data name="Library.Games.Other" xml:space="preserve">
     <value>{0} ігор</value>
@@ -1472,26 +1481,26 @@
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Гра {0}</value>
   </data>
-  <data name="Library.Titles.One" xml:space="preserve">
-    <value>Показано: {0}</value>
-  </data>
   <data name="Library.Titles.Few" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
   <data name="Library.Titles.Many" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
-  <data name="Library.Titles.Other" xml:space="preserve">
+  <data name="Library.Titles.One" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
-  <data name="Me.AchievementsEarned.One" xml:space="preserve">
-    <value>{0} досягнення</value>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>Показано: {0}</value>
   </data>
   <data name="Me.AchievementsEarned.Few" xml:space="preserve">
     <value>{0} досягнення</value>
   </data>
   <data name="Me.AchievementsEarned.Many" xml:space="preserve">
     <value>{0} досягнень</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} досягнення</value>
   </data>
   <data name="Me.AchievementsEarned.Other" xml:space="preserve">
     <value>{0} досягнень</value>
@@ -1521,14 +1530,14 @@
   <data name="Me.PressYToSignIn" xml:space="preserve">
     <value>Натисніть Y, щоб увійти в профіль.</value>
   </data>
-  <data name="Me.TitleAchievements.One" xml:space="preserve">
-    <value>{1} з {0} досягнення</value>
-  </data>
   <data name="Me.TitleAchievements.Few" xml:space="preserve">
     <value>{1} з {0} досягнень</value>
   </data>
   <data name="Me.TitleAchievements.Many" xml:space="preserve">
     <value>{1} з {0} досягнень</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} з {0} досягнення</value>
   </data>
   <data name="Me.TitleAchievements.Other" xml:space="preserve">
     <value>{1} з {0} досягнень</value>
@@ -1536,13 +1545,13 @@
   <data name="Me.TitleGamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
   </data>
-  <data name="Me.TitlesPlayed.One" xml:space="preserve">
-    <value>Зіграно ігор: {0}</value>
-  </data>
   <data name="Me.TitlesPlayed.Few" xml:space="preserve">
     <value>Зіграно ігор: {0}</value>
   </data>
   <data name="Me.TitlesPlayed.Many" xml:space="preserve">
+    <value>Зіграно ігор: {0}</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
     <value>Зіграно ігор: {0}</value>
   </data>
   <data name="Me.TitlesPlayed.Other" xml:space="preserve">
@@ -1560,13 +1569,13 @@
   <data name="Media.Disc.Video" xml:space="preserve">
     <value>Фільм DVD</value>
   </data>
-  <data name="Media.Downloads.Detail.One" xml:space="preserve">
-    <value>{0} відео з Xbox Live</value>
-  </data>
   <data name="Media.Downloads.Detail.Few" xml:space="preserve">
     <value>{0} відео з Xbox Live</value>
   </data>
   <data name="Media.Downloads.Detail.Many" xml:space="preserve">
+    <value>{0} відео з Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
     <value>{0} відео з Xbox Live</value>
   </data>
   <data name="Media.Downloads.Detail.Other" xml:space="preserve">
@@ -1581,13 +1590,13 @@
   <data name="Media.Search" xml:space="preserve">
     <value>Шукати медіасервери</value>
   </data>
-  <data name="Media.Search.Found.One" xml:space="preserve">
-    <value>Знайдено: {0}</value>
-  </data>
   <data name="Media.Search.Found.Few" xml:space="preserve">
     <value>Знайдено: {0}</value>
   </data>
   <data name="Media.Search.Found.Many" xml:space="preserve">
+    <value>Знайдено: {0}</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
     <value>Знайдено: {0}</value>
   </data>
   <data name="Media.Search.Found.Other" xml:space="preserve">
@@ -2073,6 +2082,9 @@
   <data name="Picture.TooLarge" xml:space="preserve">
     <value>Воно завелике для показу.   {0}</value>
   </data>
+  <data name="Player.Audio" xml:space="preserve">
+    <value>Звук</value>
+  </data>
   <data name="Player.CantPlay" xml:space="preserve">
     <value>Це не можна відтворити.</value>
   </data>
@@ -2085,6 +2097,9 @@
   <data name="Player.EndOfQueue" xml:space="preserve">
     <value>Кінець черги.   X попереднє   Y наступне</value>
   </data>
+  <data name="Player.Forced" xml:space="preserve">
+    <value>примусові</value>
+  </data>
   <data name="Player.Kind.Music" xml:space="preserve">
     <value>музика</value>
   </data>
@@ -2094,11 +2109,29 @@
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Нічого відтворювати.</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>Це відео захищене від копіювання, його відтворює лише панель самої консолі.</value>
+  </data>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} з {1}   X попереднє   Y наступне</value>
   </data>
+  <data name="Player.Subtitles" xml:space="preserve">
+    <value>Субтитри</value>
+  </data>
+  <data name="Player.SubtitlesOff" xml:space="preserve">
+    <value>Вимк.</value>
+  </data>
+  <data name="Player.Track" xml:space="preserve">
+    <value>Доріжка {0}</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>Усі плагіни вимкнено: поруч із default.xex є файл plugins-off.</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>Підготовка для цієї консолі: {0}. Потім Silverdash360 перезапуститься.</value>
+  </data>
+  <data name="Plugins.Failed" xml:space="preserve">
+    <value>Збій {0}: {1}</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>Не вдалося отримати список його ігор і застосунків</value>
@@ -2184,14 +2217,14 @@
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Нічого не знайдено за запитом «{0}».</value>
   </data>
-  <data name="Search.Results.One" xml:space="preserve">
-    <value>{0} результат</value>
-  </data>
   <data name="Search.Results.Few" xml:space="preserve">
     <value>{0} результати</value>
   </data>
   <data name="Search.Results.Many" xml:space="preserve">
     <value>{0} результатів</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} результат</value>
   </data>
   <data name="Search.Results.Other" xml:space="preserve">
     <value>{0} результатів</value>
@@ -2298,14 +2331,14 @@
   <data name="Settings.Plugins" xml:space="preserve">
     <value>Плагіни</value>
   </data>
-  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
-    <value>Працює {0} плагін</value>
-  </data>
   <data name="Settings.Plugins.Detail.Few" xml:space="preserve">
     <value>Працюють {0} плагіни</value>
   </data>
   <data name="Settings.Plugins.Detail.Many" xml:space="preserve">
     <value>Працює {0} плагінів</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>Працює {0} плагін</value>
   </data>
   <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
     <value>Працює {0} плагінів</value>
@@ -2349,11 +2382,20 @@
   <data name="Settings.Shell" xml:space="preserve">
     <value>Стиль оболонки</value>
   </data>
+  <data name="Settings.Shell.Api" xml:space="preserve">
+    <value>Створено для версії стилів {0}; цей Silverdash підтримує версію {1}.</value>
+  </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Натисніть A, щоб вибрати інший: оболонка перезапуститься з ним.</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>{0} не запустився, тому показано хаб: {1}</value>
+  </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.NotAStyle" xml:space="preserve">
+    <value>Це не стиль оболонки.</value>
   </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>Перезапуск оболонки...</value>
@@ -2370,14 +2412,14 @@
   <data name="Settings.Storage" xml:space="preserve">
     <value>Сховище</value>
   </data>
-  <data name="Settings.Storage.Detail.One" xml:space="preserve">
-    <value>{0} елемент, {1}</value>
-  </data>
   <data name="Settings.Storage.Detail.Few" xml:space="preserve">
     <value>{0} елементи, {1}</value>
   </data>
   <data name="Settings.Storage.Detail.Many" xml:space="preserve">
     <value>{0} елементів, {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{0} елемент, {1}</value>
   </data>
   <data name="Settings.Storage.Detail.Other" xml:space="preserve">
     <value>{0} елементів, {1}</value>
@@ -2408,6 +2450,9 @@
   </data>
   <data name="Settings.Version.DetailChanged" xml:space="preserve">
     <value>{0}, збірка {1} (коміт {2}, зі змінами)</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}. Бракує деяких файлів, тому він працює повільно: встановіть його знову.</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>Екран привітання</value>
@@ -2496,13 +2541,13 @@
   <data name="Shelf.TestLibrary" xml:space="preserve">
     <value>Тестова бібліотека</value>
   </data>
-  <data name="Shelf.Titles.One" xml:space="preserve">
-    <value>Показано: {0}</value>
-  </data>
   <data name="Shelf.Titles.Few" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
   <data name="Shelf.Titles.Many" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
   <data name="Shelf.Titles.Other" xml:space="preserve">
@@ -2550,14 +2595,14 @@
   <data name="Storage.NoSize" xml:space="preserve">
     <value>0 Б</value>
   </data>
-  <data name="Storage.Total.One" xml:space="preserve">
-    <value>{0} елемент, {1}</value>
-  </data>
   <data name="Storage.Total.Few" xml:space="preserve">
     <value>{0} елементи, {1}</value>
   </data>
   <data name="Storage.Total.Many" xml:space="preserve">
     <value>{0} елементів, {1}</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{0} елемент, {1}</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{0} елементів, {1}</value>
@@ -2577,14 +2622,23 @@
   <data name="Store.Busy" xml:space="preserve">
     <value>Ще триває інше встановлення</value>
   </data>
-  <data name="Store.Count.One" xml:space="preserve">
-    <value>{0} елемент</value>
+  <data name="Store.Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Store.Cancelled" xml:space="preserve">
+    <value>Встановлення {0} скасовано</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>Скасування...</value>
   </data>
   <data name="Store.Count.Few" xml:space="preserve">
     <value>{0} елементи</value>
   </data>
   <data name="Store.Count.Many" xml:space="preserve">
     <value>{0} елементів</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} елемент</value>
   </data>
   <data name="Store.Count.Other" xml:space="preserve">
     <value>{0} елементів</value>
@@ -2616,14 +2670,14 @@
   <data name="Store.Failed" xml:space="preserve">
     <value>Не вдалося встановити {0}: {1}</value>
   </data>
-  <data name="Store.Files.One" xml:space="preserve">
-    <value>{0} файл</value>
-  </data>
   <data name="Store.Files.Few" xml:space="preserve">
     <value>{0} файли</value>
   </data>
   <data name="Store.Files.Many" xml:space="preserve">
     <value>{0} файлів</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} файл</value>
   </data>
   <data name="Store.Files.Other" xml:space="preserve">
     <value>{0} файлів</value>
@@ -2703,6 +2757,9 @@
   <data name="Store.Launch" xml:space="preserve">
     <value>Запустити</value>
   </data>
+  <data name="Store.NeedsNewer" xml:space="preserve">
+    <value>Потрібен Silverdash360 {0} або новіший</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (новіше)</value>
   </data>
@@ -2726,6 +2783,9 @@
   </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Оболонки поки не можна встановити з магазину</value>
+  </data>
+  <data name="Store.NoSpace" xml:space="preserve">
+    <value>потрібно {0}, а вільно {2} ({1})</value>
   </data>
   <data name="Store.NotAFolder" xml:space="preserve">
     <value>{0} — це файл, а не папка</value>
@@ -2769,14 +2829,14 @@
   <data name="Store.Remove" xml:space="preserve">
     <value>Видалити разом із папкою</value>
   </data>
-  <data name="Store.RemoveDeletes" xml:space="preserve">
-    <value>Видаляє {0} з усіма збереженнями й налаштуваннями всередині</value>
-  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>Видалено: {0}</value>
   </data>
   <data name="Store.RemovedAfterRestart" xml:space="preserve">
     <value>Видалиться після перезапуску Silverdash</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Видаляє {0} з усіма збереженнями й налаштуваннями всередині</value>
   </data>
   <data name="Store.RemovedRestart" xml:space="preserve">
     <value>{0} видалиться після перезапуску Silverdash</value>
@@ -2804,6 +2864,9 @@
   </data>
   <data name="Store.Shells" xml:space="preserve">
     <value>Оболонки</value>
+  </data>
+  <data name="Store.Stalled" xml:space="preserve">
+    <value>сервер перестав надсилати дані</value>
   </data>
   <data name="Store.Starting" xml:space="preserve">
     <value>Запуск: {0}…</value>
@@ -2838,14 +2901,14 @@
   <data name="Store.Updates" xml:space="preserve">
     <value>Оновлення</value>
   </data>
-  <data name="Store.UpdatesCount.One" xml:space="preserve">
-    <value>{0} оновлення</value>
-  </data>
   <data name="Store.UpdatesCount.Few" xml:space="preserve">
     <value>{0} оновлення</value>
   </data>
   <data name="Store.UpdatesCount.Many" xml:space="preserve">
     <value>{0} оновлень</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} оновлення</value>
   </data>
   <data name="Store.UpdatesCount.Other" xml:space="preserve">
     <value>{0} оновлень</value>
@@ -3189,14 +3252,14 @@
   <data name="Title.Achievement.Unlocked" xml:space="preserve">
     <value>{0}  ·  отримано {1}</value>
   </data>
-  <data name="Title.Achievements.One" xml:space="preserve">
-    <value>{1} з {0} досягнення</value>
-  </data>
   <data name="Title.Achievements.Few" xml:space="preserve">
     <value>{1} з {0} досягнень</value>
   </data>
   <data name="Title.Achievements.Many" xml:space="preserve">
     <value>{1} з {0} досягнень</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} з {0} досягнення</value>
   </data>
   <data name="Title.Achievements.Other" xml:space="preserve">
     <value>{1} з {0} досягнень</value>
@@ -3339,13 +3402,13 @@
   <data name="Update.Legend" xml:space="preserve">
     <value>A вибрати   B пізніше</value>
   </data>
-  <data name="Update.NotesMore.One" xml:space="preserve">
-    <value>і ще {0}</value>
-  </data>
   <data name="Update.NotesMore.Few" xml:space="preserve">
     <value>і ще {0}</value>
   </data>
   <data name="Update.NotesMore.Many" xml:space="preserve">
+    <value>і ще {0}</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
     <value>і ще {0}</value>
   </data>
   <data name="Update.NotesMore.Other" xml:space="preserve">

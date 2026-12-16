@@ -1013,6 +1013,15 @@
   <data name="Controls.Tile.NotInstalled" xml:space="preserve">
     <value>Nincs telepítve</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>Kilépési kód: {0}. Napló: {1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>Legutóbb a Silverdash360 magától leállt: {0}</value>
+  </data>
+  <data name="Crash.Title" xml:space="preserve">
+    <value>{0} leállt</value>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>Lemez</value>
   </data>
@@ -2013,6 +2022,9 @@
   <data name="Picture.TooLarge" xml:space="preserve">
     <value>Túl nagy a megjelenítéshez.   {0}</value>
   </data>
+  <data name="Player.Audio" xml:space="preserve">
+    <value>Hang</value>
+  </data>
   <data name="Player.CantPlay" xml:space="preserve">
     <value>Ez nem játszható le.</value>
   </data>
@@ -2025,6 +2037,9 @@
   <data name="Player.EndOfQueue" xml:space="preserve">
     <value>A sor vége.   X előző   Y következő</value>
   </data>
+  <data name="Player.Forced" xml:space="preserve">
+    <value>kényszerített</value>
+  </data>
   <data name="Player.Kind.Music" xml:space="preserve">
     <value>zene</value>
   </data>
@@ -2034,11 +2049,29 @@
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Nincs mit lejátszani.</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>Ez a videó másolásvédett, csak a konzol saját irányítópultja játssza le.</value>
+  </data>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X előző   Y következő</value>
   </data>
+  <data name="Player.Subtitles" xml:space="preserve">
+    <value>Feliratok</value>
+  </data>
+  <data name="Player.SubtitlesOff" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Player.Track" xml:space="preserve">
+    <value>{0}. sáv</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>Minden beépülő modul ki van kapcsolva: a default.xex mellett van egy plugins-off nevű fájl.</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>Előkészítés ehhez a konzolhoz: {0}. Utána a Silverdash360 újraindul.</value>
+  </data>
+  <data name="Plugins.Failed" xml:space="preserve">
+    <value>{0} hibát jelzett: {1}</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>A címeit nem sikerült listázni</value>
@@ -2277,11 +2310,20 @@
   <data name="Settings.Shell" xml:space="preserve">
     <value>Irányítópult stílusa</value>
   </data>
+  <data name="Settings.Shell.Api" xml:space="preserve">
+    <value>A(z) {0} stílusverzióhoz készült; ez a Silverdash a(z) {1} verziót fogadja el.</value>
+  </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Nyomd meg az A gombot egy másik választásához: az irányítópult újraindul vele.</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>{0} nem indult el, ezért a hub látható: {1}</value>
+  </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.NotAStyle" xml:space="preserve">
+    <value>Ez nem irányítópult-stílus.</value>
   </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>Az irányítópult újraindítása...</value>
@@ -2330,6 +2372,9 @@
   </data>
   <data name="Settings.Version.DetailChanged" xml:space="preserve">
     <value>{0}, build {1} (commit {2}, módosításokkal)</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}. Néhány fájl hiányzik, ezért lassan fut: telepítsd újra.</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>Üdvözlőképernyő</value>
@@ -2487,6 +2532,15 @@
   <data name="Store.Busy" xml:space="preserve">
     <value>Még folyik egy másik telepítés</value>
   </data>
+  <data name="Store.Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Store.Cancelled" xml:space="preserve">
+    <value>{0} telepítése megszakítva</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>Megszakítás...</value>
+  </data>
   <data name="Store.Count.One" xml:space="preserve">
     <value>{0} elem</value>
   </data>
@@ -2601,6 +2655,9 @@
   <data name="Store.Launch" xml:space="preserve">
     <value>Indítás</value>
   </data>
+  <data name="Store.NeedsNewer" xml:space="preserve">
+    <value>Silverdash360 {0} vagy újabb szükséges</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (újabb)</value>
   </data>
@@ -2624,6 +2681,9 @@
   </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Irányítópult-stílusokat még nem lehet telepíteni az áruházból</value>
+  </data>
+  <data name="Store.NoSpace" xml:space="preserve">
+    <value>{0} szükséges, de itt csak {2} szabad: {1}</value>
   </data>
   <data name="Store.NotAFolder" xml:space="preserve">
     <value>{0} fájl, nem mappa</value>
@@ -2667,14 +2727,14 @@
   <data name="Store.Remove" xml:space="preserve">
     <value>Eltávolítás a mappájával együtt</value>
   </data>
-  <data name="Store.RemoveDeletes" xml:space="preserve">
-    <value>Törli ezt: {0}, a benne lévő mentésekkel és beállításokkal együtt</value>
-  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>{0} eltávolítva</value>
   </data>
   <data name="Store.RemovedAfterRestart" xml:space="preserve">
     <value>A Silverdash újraindításakor törlődik</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Törli ezt: {0}, a benne lévő mentésekkel és beállításokkal együtt</value>
   </data>
   <data name="Store.RemovedRestart" xml:space="preserve">
     <value>{0} a Silverdash újraindításakor törlődik</value>
@@ -2702,6 +2762,9 @@
   </data>
   <data name="Store.Shells" xml:space="preserve">
     <value>Irányítópult-stílusok</value>
+  </data>
+  <data name="Store.Stalled" xml:space="preserve">
+    <value>a kiszolgáló abbahagyta a küldést</value>
   </data>
   <data name="Store.Starting" xml:space="preserve">
     <value>{0} indítása…</value>

@@ -71,7 +71,7 @@ PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:[,:][^}]*)?\}(?!\})')
 # player's errors, installing an update): kept, with their translations, for when they're ported.
 NOT_PORTED = {'App.InstallingUpdate', 'App.SomethingWentWrong', 'App.UpdateFailed', 'Controls.Keyboard.Clear',
               'Controls.Keyboard.Delete', 'Controls.Keyboard.Letters', 'Controls.Keyboard.Space',
-              'Hub.ReadingContent', 'Player.CantPlayBecause', 'Player.CouldNotOpen'}
+              }
 PLURAL_FORMS = ('One', 'Few', 'Many', 'Other')
 
 

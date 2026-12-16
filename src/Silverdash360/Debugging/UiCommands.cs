@@ -203,7 +203,7 @@ namespace Silverdash360.Debugging
                     switch (request.Args[i])
                     {
                         case "pageInMs": AppFrame.PageInMs = int.Parse(value); break;
-                        case "pageDistance": AppFrame.PageDistance = double.Parse(value); break;
+                        case "pageDistance": AppFrame.PageDistance = double.Parse(value, System.Globalization.CultureInfo.InvariantCulture); break;
                         case "scrollMs": Motion.ScrollMs = int.Parse(value); break;
                         case "sectionMs": Motion.SectionMs = int.Parse(value); break;
                         case "sectionFade": Motion.SectionFade = bool.Parse(value); break;

@@ -1013,6 +1013,15 @@ Jetzt neu starten?</value>
   <data name="Controls.Tile.NotInstalled" xml:space="preserve">
     <value>Nicht installiert</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>Exitcode {0}. Protokoll: {1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>Silverdash360 wurde beim letzten Mal unerwartet beendet: {0}</value>
+  </data>
+  <data name="Crash.Title" xml:space="preserve">
+    <value>{0} wurde beendet</value>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>Disc</value>
   </data>
@@ -2013,6 +2022,9 @@ Jetzt neu starten?</value>
   <data name="Picture.TooLarge" xml:space="preserve">
     <value>Es ist zu groß zum Anzeigen.   {0}</value>
   </data>
+  <data name="Player.Audio" xml:space="preserve">
+    <value>Ton</value>
+  </data>
   <data name="Player.CantPlay" xml:space="preserve">
     <value>Dies kann nicht abgespielt werden.</value>
   </data>
@@ -2025,6 +2037,9 @@ Jetzt neu starten?</value>
   <data name="Player.EndOfQueue" xml:space="preserve">
     <value>Ende der Warteschlange.   X zurück   Y weiter</value>
   </data>
+  <data name="Player.Forced" xml:space="preserve">
+    <value>erzwungen</value>
+  </data>
   <data name="Player.Kind.Music" xml:space="preserve">
     <value>musik</value>
   </data>
@@ -2034,11 +2049,29 @@ Jetzt neu starten?</value>
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Nichts abzuspielen.</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>Dieses Video ist kopiergeschützt; nur das eigene Dashboard der Konsole spielt es ab.</value>
+  </data>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} von {1}   X zurück   Y weiter</value>
   </data>
+  <data name="Player.Subtitles" xml:space="preserve">
+    <value>Untertitel</value>
+  </data>
+  <data name="Player.SubtitlesOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Player.Track" xml:space="preserve">
+    <value>Spur {0}</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>Alle Plug-ins sind aus: Neben default.xex liegt eine Datei namens plugins-off.</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>{0} wird für diese Konsole vorbereitet. Danach startet Silverdash360 neu.</value>
+  </data>
+  <data name="Plugins.Failed" xml:space="preserve">
+    <value>{0} ist fehlgeschlagen: {1}</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>Die Titel konnten nicht aufgelistet werden</value>
@@ -2277,11 +2310,20 @@ Jetzt neu starten?</value>
   <data name="Settings.Shell" xml:space="preserve">
     <value>Dashboard-Stil</value>
   </data>
+  <data name="Settings.Shell.Api" xml:space="preserve">
+    <value>Für Dashboard-Stil-Version {0} erstellt; dieses Silverdash erwartet Version {1}.</value>
+  </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. A drücken, um einen anderen zu wählen: Das Dashboard startet damit neu.</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>{0} wurde nicht gestartet, daher wird der Hub gezeigt: {1}</value>
+  </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.NotAStyle" xml:space="preserve">
+    <value>Das ist kein Dashboard-Stil.</value>
   </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>Dashboard wird neu gestartet...</value>
@@ -2330,6 +2372,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Settings.Version.DetailChanged" xml:space="preserve">
     <value>{0}, Build {1} (Commit {2}, mit Änderungen)</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}. Einige Dateien fehlen, daher läuft es langsam: bitte neu installieren.</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>Willkommensbildschirm</value>
@@ -2487,6 +2532,15 @@ Jetzt neu starten?</value>
   <data name="Store.Busy" xml:space="preserve">
     <value>Eine andere Installation läuft noch</value>
   </data>
+  <data name="Store.Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Store.Cancelled" xml:space="preserve">
+    <value>Die Installation von {0} wurde abgebrochen</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>Wird abgebrochen...</value>
+  </data>
   <data name="Store.Count.One" xml:space="preserve">
     <value>{0} Element</value>
   </data>
@@ -2601,6 +2655,9 @@ Jetzt neu starten?</value>
   <data name="Store.Launch" xml:space="preserve">
     <value>Starten</value>
   </data>
+  <data name="Store.NeedsNewer" xml:space="preserve">
+    <value>Benötigt Silverdash360 {0} oder neuer</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (neuer)</value>
   </data>
@@ -2624,6 +2681,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Dashboard-Stile können noch nicht aus dem Store installiert werden</value>
+  </data>
+  <data name="Store.NoSpace" xml:space="preserve">
+    <value>es werden {0} benötigt, und {1} hat {2} frei</value>
   </data>
   <data name="Store.NotAFolder" xml:space="preserve">
     <value>{0} ist eine Datei, kein Ordner</value>
@@ -2667,14 +2727,14 @@ Jetzt neu starten?</value>
   <data name="Store.Remove" xml:space="preserve">
     <value>Deinstallieren und Ordner löschen</value>
   </data>
-  <data name="Store.RemoveDeletes" xml:space="preserve">
-    <value>Löscht {0} mit allen Spielständen und Einstellungen darin</value>
-  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>{0} ist deinstalliert</value>
   </data>
   <data name="Store.RemovedAfterRestart" xml:space="preserve">
     <value>Es wird beim Neustart von Silverdash entfernt</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Löscht {0} mit allen Spielständen und Einstellungen darin</value>
   </data>
   <data name="Store.RemovedRestart" xml:space="preserve">
     <value>{0} wird beim Neustart von Silverdash entfernt</value>
@@ -2702,6 +2762,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Store.Shells" xml:space="preserve">
     <value>Stile</value>
+  </data>
+  <data name="Store.Stalled" xml:space="preserve">
+    <value>der Server sendet nichts mehr</value>
   </data>
   <data name="Store.Starting" xml:space="preserve">
     <value>{0} wird gestartet…</value>

@@ -1013,6 +1013,15 @@
   <data name="Controls.Tile.NotInstalled" xml:space="preserve">
     <value>Не установлено</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>Код выхода {0}. Журнал: {1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>В прошлый раз Silverdash360 завершился сам: {0}</value>
+  </data>
+  <data name="Crash.Title" xml:space="preserve">
+    <value>{0} остановлен</value>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>Диск</value>
   </data>
@@ -1286,26 +1295,26 @@
   <data name="Home.Summary" xml:space="preserve">
     <value>{0}  ·  {1}</value>
   </data>
-  <data name="Home.Summary.Apps.One" xml:space="preserve">
-    <value>{0} приложение</value>
-  </data>
   <data name="Home.Summary.Apps.Few" xml:space="preserve">
     <value>{0} приложения</value>
   </data>
   <data name="Home.Summary.Apps.Many" xml:space="preserve">
     <value>{0} приложений</value>
   </data>
+  <data name="Home.Summary.Apps.One" xml:space="preserve">
+    <value>{0} приложение</value>
+  </data>
   <data name="Home.Summary.Apps.Other" xml:space="preserve">
     <value>{0} приложений</value>
-  </data>
-  <data name="Home.Summary.Games.One" xml:space="preserve">
-    <value>{0} игра</value>
   </data>
   <data name="Home.Summary.Games.Few" xml:space="preserve">
     <value>{0} игры</value>
   </data>
   <data name="Home.Summary.Games.Many" xml:space="preserve">
     <value>{0} игр</value>
+  </data>
+  <data name="Home.Summary.Games.One" xml:space="preserve">
+    <value>{0} игра</value>
   </data>
   <data name="Home.Summary.Games.Other" xml:space="preserve">
     <value>{0} игр</value>
@@ -1370,26 +1379,26 @@
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Сохранено. Перезапустите Silverdash360, чтобы увидеть выбранный язык.</value>
   </data>
-  <data name="Library.Apps.One" xml:space="preserve">
-    <value>{0} приложение</value>
-  </data>
   <data name="Library.Apps.Few" xml:space="preserve">
     <value>{0} приложения</value>
   </data>
   <data name="Library.Apps.Many" xml:space="preserve">
     <value>{0} приложений</value>
   </data>
+  <data name="Library.Apps.One" xml:space="preserve">
+    <value>{0} приложение</value>
+  </data>
   <data name="Library.Apps.Other" xml:space="preserve">
     <value>{0} приложений</value>
-  </data>
-  <data name="Library.Games.One" xml:space="preserve">
-    <value>{0} игра</value>
   </data>
   <data name="Library.Games.Few" xml:space="preserve">
     <value>{0} игры</value>
   </data>
   <data name="Library.Games.Many" xml:space="preserve">
     <value>{0} игр</value>
+  </data>
+  <data name="Library.Games.One" xml:space="preserve">
+    <value>{0} игра</value>
   </data>
   <data name="Library.Games.Other" xml:space="preserve">
     <value>{0} игр</value>
@@ -1472,26 +1481,26 @@
   <data name="Library.Service.UnnamedTitle" xml:space="preserve">
     <value>Игра {0}</value>
   </data>
-  <data name="Library.Titles.One" xml:space="preserve">
-    <value>Показано: {0}</value>
-  </data>
   <data name="Library.Titles.Few" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
   <data name="Library.Titles.Many" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
-  <data name="Library.Titles.Other" xml:space="preserve">
+  <data name="Library.Titles.One" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
-  <data name="Me.AchievementsEarned.One" xml:space="preserve">
-    <value>{0} достижение</value>
+  <data name="Library.Titles.Other" xml:space="preserve">
+    <value>Показано: {0}</value>
   </data>
   <data name="Me.AchievementsEarned.Few" xml:space="preserve">
     <value>{0} достижения</value>
   </data>
   <data name="Me.AchievementsEarned.Many" xml:space="preserve">
     <value>{0} достижений</value>
+  </data>
+  <data name="Me.AchievementsEarned.One" xml:space="preserve">
+    <value>{0} достижение</value>
   </data>
   <data name="Me.AchievementsEarned.Other" xml:space="preserve">
     <value>{0} достижений</value>
@@ -1521,14 +1530,14 @@
   <data name="Me.PressYToSignIn" xml:space="preserve">
     <value>Нажмите Y, чтобы войти в профиль.</value>
   </data>
-  <data name="Me.TitleAchievements.One" xml:space="preserve">
-    <value>{1} из {0} достижения</value>
-  </data>
   <data name="Me.TitleAchievements.Few" xml:space="preserve">
     <value>{1} из {0} достижений</value>
   </data>
   <data name="Me.TitleAchievements.Many" xml:space="preserve">
     <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Me.TitleAchievements.One" xml:space="preserve">
+    <value>{1} из {0} достижения</value>
   </data>
   <data name="Me.TitleAchievements.Other" xml:space="preserve">
     <value>{1} из {0} достижений</value>
@@ -1536,13 +1545,13 @@
   <data name="Me.TitleGamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
   </data>
-  <data name="Me.TitlesPlayed.One" xml:space="preserve">
-    <value>Сыграно игр: {0}</value>
-  </data>
   <data name="Me.TitlesPlayed.Few" xml:space="preserve">
     <value>Сыграно игр: {0}</value>
   </data>
   <data name="Me.TitlesPlayed.Many" xml:space="preserve">
+    <value>Сыграно игр: {0}</value>
+  </data>
+  <data name="Me.TitlesPlayed.One" xml:space="preserve">
     <value>Сыграно игр: {0}</value>
   </data>
   <data name="Me.TitlesPlayed.Other" xml:space="preserve">
@@ -1560,13 +1569,13 @@
   <data name="Media.Disc.Video" xml:space="preserve">
     <value>Фильм DVD</value>
   </data>
-  <data name="Media.Downloads.Detail.One" xml:space="preserve">
-    <value>{0} видео из Xbox Live</value>
-  </data>
   <data name="Media.Downloads.Detail.Few" xml:space="preserve">
     <value>{0} видео из Xbox Live</value>
   </data>
   <data name="Media.Downloads.Detail.Many" xml:space="preserve">
+    <value>{0} видео из Xbox Live</value>
+  </data>
+  <data name="Media.Downloads.Detail.One" xml:space="preserve">
     <value>{0} видео из Xbox Live</value>
   </data>
   <data name="Media.Downloads.Detail.Other" xml:space="preserve">
@@ -1581,13 +1590,13 @@
   <data name="Media.Search" xml:space="preserve">
     <value>Искать медиасерверы</value>
   </data>
-  <data name="Media.Search.Found.One" xml:space="preserve">
-    <value>Найдено: {0}</value>
-  </data>
   <data name="Media.Search.Found.Few" xml:space="preserve">
     <value>Найдено: {0}</value>
   </data>
   <data name="Media.Search.Found.Many" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Media.Search.Found.One" xml:space="preserve">
     <value>Найдено: {0}</value>
   </data>
   <data name="Media.Search.Found.Other" xml:space="preserve">
@@ -2073,6 +2082,9 @@
   <data name="Picture.TooLarge" xml:space="preserve">
     <value>Оно слишком большое для показа.   {0}</value>
   </data>
+  <data name="Player.Audio" xml:space="preserve">
+    <value>Звук</value>
+  </data>
   <data name="Player.CantPlay" xml:space="preserve">
     <value>Это нельзя воспроизвести.</value>
   </data>
@@ -2085,6 +2097,9 @@
   <data name="Player.EndOfQueue" xml:space="preserve">
     <value>Конец очереди.   X предыдущее   Y следующее</value>
   </data>
+  <data name="Player.Forced" xml:space="preserve">
+    <value>принудительные</value>
+  </data>
   <data name="Player.Kind.Music" xml:space="preserve">
     <value>музыка</value>
   </data>
@@ -2094,11 +2109,29 @@
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>Нечего воспроизводить.</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>Это видео защищено от копирования, его воспроизводит только панель самой консоли.</value>
+  </data>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0} из {1}   X предыдущее   Y следующее</value>
   </data>
+  <data name="Player.Subtitles" xml:space="preserve">
+    <value>Субтитры</value>
+  </data>
+  <data name="Player.SubtitlesOff" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Player.Track" xml:space="preserve">
+    <value>Дорожка {0}</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>Все плагины выключены: рядом с default.xex лежит файл plugins-off.</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>Подготовка для этой консоли: {0}. Затем Silverdash360 перезапустится.</value>
+  </data>
+  <data name="Plugins.Failed" xml:space="preserve">
+    <value>Сбой {0}: {1}</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>Не удалось получить список его игр и приложений</value>
@@ -2184,14 +2217,14 @@
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Ничего не найдено по запросу «{0}».</value>
   </data>
-  <data name="Search.Results.One" xml:space="preserve">
-    <value>{0} результат</value>
-  </data>
   <data name="Search.Results.Few" xml:space="preserve">
     <value>{0} результата</value>
   </data>
   <data name="Search.Results.Many" xml:space="preserve">
     <value>{0} результатов</value>
+  </data>
+  <data name="Search.Results.One" xml:space="preserve">
+    <value>{0} результат</value>
   </data>
   <data name="Search.Results.Other" xml:space="preserve">
     <value>{0} результатов</value>
@@ -2298,14 +2331,14 @@
   <data name="Settings.Plugins" xml:space="preserve">
     <value>Плагины</value>
   </data>
-  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
-    <value>Работает {0} плагин</value>
-  </data>
   <data name="Settings.Plugins.Detail.Few" xml:space="preserve">
     <value>Работают {0} плагина</value>
   </data>
   <data name="Settings.Plugins.Detail.Many" xml:space="preserve">
     <value>Работает {0} плагинов</value>
+  </data>
+  <data name="Settings.Plugins.Detail.One" xml:space="preserve">
+    <value>Работает {0} плагин</value>
   </data>
   <data name="Settings.Plugins.Detail.Other" xml:space="preserve">
     <value>Работает {0} плагинов</value>
@@ -2349,11 +2382,20 @@
   <data name="Settings.Shell" xml:space="preserve">
     <value>Стиль оболочки</value>
   </data>
+  <data name="Settings.Shell.Api" xml:space="preserve">
+    <value>Создан для версии стилей {0}; этот Silverdash поддерживает версию {1}.</value>
+  </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Нажмите A, чтобы выбрать другой: оболочка перезапустится с ним.</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>{0} не запустился, поэтому показан хаб: {1}</value>
+  </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>Hub</value>
+  </data>
+  <data name="Settings.Shell.NotAStyle" xml:space="preserve">
+    <value>Это не стиль оболочки.</value>
   </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>Перезапуск оболочки...</value>
@@ -2370,14 +2412,14 @@
   <data name="Settings.Storage" xml:space="preserve">
     <value>Память</value>
   </data>
-  <data name="Settings.Storage.Detail.One" xml:space="preserve">
-    <value>{0} элемент, {1}</value>
-  </data>
   <data name="Settings.Storage.Detail.Few" xml:space="preserve">
     <value>{0} элемента, {1}</value>
   </data>
   <data name="Settings.Storage.Detail.Many" xml:space="preserve">
     <value>{0} элементов, {1}</value>
+  </data>
+  <data name="Settings.Storage.Detail.One" xml:space="preserve">
+    <value>{0} элемент, {1}</value>
   </data>
   <data name="Settings.Storage.Detail.Other" xml:space="preserve">
     <value>{0} элементов, {1}</value>
@@ -2408,6 +2450,9 @@
   </data>
   <data name="Settings.Version.DetailChanged" xml:space="preserve">
     <value>{0}, сборка {1} (коммит {2}, с изменениями)</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}. Не хватает некоторых файлов, поэтому он работает медленно: установите его заново.</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>Экран приветствия</value>
@@ -2496,13 +2541,13 @@
   <data name="Shelf.TestLibrary" xml:space="preserve">
     <value>Тестовая библиотека</value>
   </data>
-  <data name="Shelf.Titles.One" xml:space="preserve">
-    <value>Показано: {0}</value>
-  </data>
   <data name="Shelf.Titles.Few" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
   <data name="Shelf.Titles.Many" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Shelf.Titles.One" xml:space="preserve">
     <value>Показано: {0}</value>
   </data>
   <data name="Shelf.Titles.Other" xml:space="preserve">
@@ -2550,14 +2595,14 @@
   <data name="Storage.NoSize" xml:space="preserve">
     <value>0 Б</value>
   </data>
-  <data name="Storage.Total.One" xml:space="preserve">
-    <value>{0} элемент, {1}</value>
-  </data>
   <data name="Storage.Total.Few" xml:space="preserve">
     <value>{0} элемента, {1}</value>
   </data>
   <data name="Storage.Total.Many" xml:space="preserve">
     <value>{0} элементов, {1}</value>
+  </data>
+  <data name="Storage.Total.One" xml:space="preserve">
+    <value>{0} элемент, {1}</value>
   </data>
   <data name="Storage.Total.Other" xml:space="preserve">
     <value>{0} элементов, {1}</value>
@@ -2577,14 +2622,23 @@
   <data name="Store.Busy" xml:space="preserve">
     <value>Еще идет другая установка</value>
   </data>
-  <data name="Store.Count.One" xml:space="preserve">
-    <value>{0} элемент</value>
+  <data name="Store.Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Store.Cancelled" xml:space="preserve">
+    <value>Установка {0} отменена</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>Отмена...</value>
   </data>
   <data name="Store.Count.Few" xml:space="preserve">
     <value>{0} элемента</value>
   </data>
   <data name="Store.Count.Many" xml:space="preserve">
     <value>{0} элементов</value>
+  </data>
+  <data name="Store.Count.One" xml:space="preserve">
+    <value>{0} элемент</value>
   </data>
   <data name="Store.Count.Other" xml:space="preserve">
     <value>{0} элементов</value>
@@ -2616,14 +2670,14 @@
   <data name="Store.Failed" xml:space="preserve">
     <value>Не удалось установить {0}: {1}</value>
   </data>
-  <data name="Store.Files.One" xml:space="preserve">
-    <value>{0} файл</value>
-  </data>
   <data name="Store.Files.Few" xml:space="preserve">
     <value>{0} файла</value>
   </data>
   <data name="Store.Files.Many" xml:space="preserve">
     <value>{0} файлов</value>
+  </data>
+  <data name="Store.Files.One" xml:space="preserve">
+    <value>{0} файл</value>
   </data>
   <data name="Store.Files.Other" xml:space="preserve">
     <value>{0} файлов</value>
@@ -2703,6 +2757,9 @@
   <data name="Store.Launch" xml:space="preserve">
     <value>Запустить</value>
   </data>
+  <data name="Store.NeedsNewer" xml:space="preserve">
+    <value>Требуется Silverdash360 {0} или новее</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (новее)</value>
   </data>
@@ -2726,6 +2783,9 @@
   </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Оболочки пока нельзя установить из магазина</value>
+  </data>
+  <data name="Store.NoSpace" xml:space="preserve">
+    <value>нужно {0}, а свободно {2} ({1})</value>
   </data>
   <data name="Store.NotAFolder" xml:space="preserve">
     <value>{0} — это файл, а не папка</value>
@@ -2769,14 +2829,14 @@
   <data name="Store.Remove" xml:space="preserve">
     <value>Удалить вместе с папкой</value>
   </data>
-  <data name="Store.RemoveDeletes" xml:space="preserve">
-    <value>Удаляет {0} со всеми сохранениями и настройками внутри</value>
-  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>Удалено: {0}</value>
   </data>
   <data name="Store.RemovedAfterRestart" xml:space="preserve">
     <value>Удалится при перезапуске Silverdash</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>Удаляет {0} со всеми сохранениями и настройками внутри</value>
   </data>
   <data name="Store.RemovedRestart" xml:space="preserve">
     <value>{0} удалится при перезапуске Silverdash</value>
@@ -2804,6 +2864,9 @@
   </data>
   <data name="Store.Shells" xml:space="preserve">
     <value>Оболочки</value>
+  </data>
+  <data name="Store.Stalled" xml:space="preserve">
+    <value>сервер перестал отправлять данные</value>
   </data>
   <data name="Store.Starting" xml:space="preserve">
     <value>Запуск: {0}…</value>
@@ -2838,14 +2901,14 @@
   <data name="Store.Updates" xml:space="preserve">
     <value>Обновления</value>
   </data>
-  <data name="Store.UpdatesCount.One" xml:space="preserve">
-    <value>{0} обновление</value>
-  </data>
   <data name="Store.UpdatesCount.Few" xml:space="preserve">
     <value>{0} обновления</value>
   </data>
   <data name="Store.UpdatesCount.Many" xml:space="preserve">
     <value>{0} обновлений</value>
+  </data>
+  <data name="Store.UpdatesCount.One" xml:space="preserve">
+    <value>{0} обновление</value>
   </data>
   <data name="Store.UpdatesCount.Other" xml:space="preserve">
     <value>{0} обновлений</value>
@@ -3189,14 +3252,14 @@
   <data name="Title.Achievement.Unlocked" xml:space="preserve">
     <value>{0}  ·  получено {1}</value>
   </data>
-  <data name="Title.Achievements.One" xml:space="preserve">
-    <value>{1} из {0} достижения</value>
-  </data>
   <data name="Title.Achievements.Few" xml:space="preserve">
     <value>{1} из {0} достижений</value>
   </data>
   <data name="Title.Achievements.Many" xml:space="preserve">
     <value>{1} из {0} достижений</value>
+  </data>
+  <data name="Title.Achievements.One" xml:space="preserve">
+    <value>{1} из {0} достижения</value>
   </data>
   <data name="Title.Achievements.Other" xml:space="preserve">
     <value>{1} из {0} достижений</value>
@@ -3339,13 +3402,13 @@
   <data name="Update.Legend" xml:space="preserve">
     <value>A выбрать   B позже</value>
   </data>
-  <data name="Update.NotesMore.One" xml:space="preserve">
-    <value>и еще {0}</value>
-  </data>
   <data name="Update.NotesMore.Few" xml:space="preserve">
     <value>и еще {0}</value>
   </data>
   <data name="Update.NotesMore.Many" xml:space="preserve">
+    <value>и еще {0}</value>
+  </data>
+  <data name="Update.NotesMore.One" xml:space="preserve">
     <value>и еще {0}</value>
   </data>
   <data name="Update.NotesMore.Other" xml:space="preserve">

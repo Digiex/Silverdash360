@@ -93,7 +93,7 @@ namespace Silverdash360.Debugging
             }
         }
 
-        // The runtime's local time and zone beside the console's, by its time zone settings, which should agree.
+        // The runtime's local time and its zone, which come from the console's time zone settings.
         private static object Time(DebugRequest request)
         {
             DateTime utc = DateTime.UtcNow;
@@ -102,7 +102,6 @@ namespace Silverdash360.Debugging
             {
                 { "utc", utc.ToString("s", System.Globalization.CultureInfo.InvariantCulture) },
                 { "now", DateTime.Now.ToString("s", System.Globalization.CultureInfo.InvariantCulture) },
-                { "consoleLocal", ConsoleSettings.LocalNow().ToString("s", System.Globalization.CultureInfo.InvariantCulture) },
                 { "zoneId", local.Id },
                 { "standardName", local.StandardName },
                 { "daylightName", local.DaylightName },
@@ -136,7 +135,7 @@ namespace Silverdash360.Debugging
                 { "titleId", system.CurrentTitleId },
                 { "language", system.Language },
                 { "consoleTime", system.ConsoleTime },
-                { "uptimeMs", (long)(DateTime.UtcNow - server.Started).TotalMilliseconds },
+                { "uptimeMs", Environment.TickCount64 - server.StartedAt },
                 { "address", server.Context.Ftp.Address },
                 { "debugPort", server.ListeningPort },
                 { "debugClients", server.ClientCount },

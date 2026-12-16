@@ -98,12 +98,12 @@ namespace Silverdash360.Core
             string format = Get(key);
             try
             {
-                return string.Format(CultureInfo.InvariantCulture, format, args);
+                return string.Format(CultureInfo.CurrentCulture, format, args);
             }
             catch (FormatException)
             {
                 Log.Write("String {0} in {1} doesn't fit its values: {2}", key, Language, format);
-                return string.Format(CultureInfo.InvariantCulture, English.ContainsKey(key) ? English[key] : key, args);
+                return string.Format(CultureInfo.CurrentCulture, English.ContainsKey(key) ? English[key] : key, args);
             }
         }
 
@@ -127,13 +127,13 @@ namespace Silverdash360.Core
         /// <summary>A date, as the language writes one (Format.Date).</summary>
         public static string Date(DateTime date)
         {
-            return date.ToString(Get("Format.Date"), CultureInfo.InvariantCulture);
+            return date.ToString(Get("Format.Date"), CultureInfo.CurrentCulture);
         }
 
         /// <summary>A date and time, as the language writes one (Format.DateTime).</summary>
         public static string DateAndTime(DateTime date)
         {
-            return date.ToString(Get("Format.DateTime"), CultureInfo.InvariantCulture);
+            return date.ToString(Get("Format.DateTime"), CultureInfo.CurrentCulture);
         }
 
         /// <summary>A string in English, whichever language is shown.</summary>

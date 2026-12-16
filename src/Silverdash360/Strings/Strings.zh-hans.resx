@@ -1013,6 +1013,15 @@
   <data name="Controls.Tile.NotInstalled" xml:space="preserve">
     <value>未安装</value>
   </data>
+  <data name="Crash.ExitCode" xml:space="preserve">
+    <value>退出代码 {0}。日志：{1}</value>
+  </data>
+  <data name="Crash.LastTime" xml:space="preserve">
+    <value>上次 Silverdash360 自行退出：{0}</value>
+  </data>
+  <data name="Crash.Title" xml:space="preserve">
+    <value>{0} 已停止</value>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>光盘</value>
   </data>
@@ -2013,6 +2022,9 @@
   <data name="Picture.TooLarge" xml:space="preserve">
     <value>图片太大，无法显示。   {0}</value>
   </data>
+  <data name="Player.Audio" xml:space="preserve">
+    <value>音频</value>
+  </data>
   <data name="Player.CantPlay" xml:space="preserve">
     <value>无法播放。</value>
   </data>
@@ -2025,6 +2037,9 @@
   <data name="Player.EndOfQueue" xml:space="preserve">
     <value>队列结束。   X 上一个   Y 下一个</value>
   </data>
+  <data name="Player.Forced" xml:space="preserve">
+    <value>强制</value>
+  </data>
   <data name="Player.Kind.Music" xml:space="preserve">
     <value>音乐</value>
   </data>
@@ -2034,11 +2049,29 @@
   <data name="Player.NothingToPlay" xml:space="preserve">
     <value>没有可播放的内容。</value>
   </data>
+  <data name="Player.Protected" xml:space="preserve">
+    <value>此视频受复制保护，只有主机自带的仪表板能播放。</value>
+  </data>
   <data name="Player.Queue" xml:space="preserve">
     <value>{0}/{1}   X 上一个   Y 下一个</value>
   </data>
+  <data name="Player.Subtitles" xml:space="preserve">
+    <value>字幕</value>
+  </data>
+  <data name="Player.SubtitlesOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Player.Track" xml:space="preserve">
+    <value>轨道 {0}</value>
+  </data>
   <data name="Plugins.AllOff" xml:space="preserve">
     <value>所有插件均已关闭：default.xex 旁有一个名为 plugins-off 的文件。</value>
+  </data>
+  <data name="Plugins.Compiling" xml:space="preserve">
+    <value>正在为此主机准备 {0}。完成后 Silverdash360 会重新启动。</value>
+  </data>
+  <data name="Plugins.Failed" xml:space="preserve">
+    <value>{0} 出错：{1}</value>
   </data>
   <data name="Plugins.ListError" xml:space="preserve">
     <value>无法列出其项目</value>
@@ -2277,11 +2310,20 @@
   <data name="Settings.Shell" xml:space="preserve">
     <value>仪表板样式</value>
   </data>
+  <data name="Settings.Shell.Api" xml:space="preserve">
+    <value>为样式版本 {0} 构建；此 Silverdash 支持版本 {1}。</value>
+  </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}。按 A 选择其他样式：仪表板将以该样式重新启动。</value>
   </data>
+  <data name="Settings.Shell.Failed" xml:space="preserve">
+    <value>{0} 未能启动，因此显示中心：{1}</value>
+  </data>
   <data name="Settings.Shell.Hub" xml:space="preserve">
     <value>中心</value>
+  </data>
+  <data name="Settings.Shell.NotAStyle" xml:space="preserve">
+    <value>这不是仪表板样式。</value>
   </data>
   <data name="Settings.Shell.Restarting" xml:space="preserve">
     <value>正在重新启动仪表板...</value>
@@ -2330,6 +2372,9 @@
   </data>
   <data name="Settings.Version.DetailChanged" xml:space="preserve">
     <value>{0}，构建 {1} (提交 {2}，含更改)</value>
+  </data>
+  <data name="Settings.Version.Incomplete" xml:space="preserve">
+    <value>{0}。缺少部分文件，因此运行缓慢：请重新安装。</value>
   </data>
   <data name="Settings.WelcomeScreen" xml:space="preserve">
     <value>欢迎界面</value>
@@ -2487,6 +2532,15 @@
   <data name="Store.Busy" xml:space="preserve">
     <value>另一项安装仍在进行</value>
   </data>
+  <data name="Store.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Store.Cancelled" xml:space="preserve">
+    <value>已取消安装 {0}</value>
+  </data>
+  <data name="Store.Cancelling" xml:space="preserve">
+    <value>正在取消...</value>
+  </data>
   <data name="Store.Count.One" xml:space="preserve">
     <value>{0} 个项目</value>
   </data>
@@ -2601,6 +2655,9 @@
   <data name="Store.Launch" xml:space="preserve">
     <value>启动</value>
   </data>
+  <data name="Store.NeedsNewer" xml:space="preserve">
+    <value>需要 Silverdash360 {0} 或更高版本</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (较新)</value>
   </data>
@@ -2624,6 +2681,9 @@
   </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>暂时无法从商店安装外壳</value>
+  </data>
+  <data name="Store.NoSpace" xml:space="preserve">
+    <value>需要 {0}，而{1}的可用空间为 {2}</value>
   </data>
   <data name="Store.NotAFolder" xml:space="preserve">
     <value>{0} 是文件，不是文件夹</value>
@@ -2667,14 +2727,14 @@
   <data name="Store.Remove" xml:space="preserve">
     <value>卸载并删除其文件夹</value>
   </data>
-  <data name="Store.RemoveDeletes" xml:space="preserve">
-    <value>删除 {0}，包括其中的存档和设置</value>
-  </data>
   <data name="Store.Removed" xml:space="preserve">
     <value>{0} 已卸载</value>
   </data>
   <data name="Store.RemovedAfterRestart" xml:space="preserve">
     <value>Silverdash 重新启动时移除</value>
+  </data>
+  <data name="Store.RemoveDeletes" xml:space="preserve">
+    <value>删除 {0}，包括其中的存档和设置</value>
   </data>
   <data name="Store.RemovedRestart" xml:space="preserve">
     <value>{0} 将在 Silverdash 重新启动时移除</value>
@@ -2702,6 +2762,9 @@
   </data>
   <data name="Store.Shells" xml:space="preserve">
     <value>外壳</value>
+  </data>
+  <data name="Store.Stalled" xml:space="preserve">
+    <value>服务器停止了发送</value>
   </data>
   <data name="Store.Starting" xml:space="preserve">
     <value>正在启动 {0}…</value>

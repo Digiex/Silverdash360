@@ -31,7 +31,7 @@ namespace Silverdash360.Controls
         private readonly System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) };
         private double offset;
         private double speed;
-        private DateTime last;
+        private long last;
         private double textHeight;
         private double boxHeight;
 
@@ -45,8 +45,9 @@ namespace Silverdash360.Controls
             Children.Add(thumb);
             timer.Tick += delegate
             {
-                DateTime now = DateTime.Now;
-                double seconds = Math.Min(0.1, (now - last).TotalSeconds);
+                // Not the clock, which jumps when it's set.
+                long now = Environment.TickCount64;
+                double seconds = Math.Min(0.1, (now - last) / 1000.0);
                 last = now;
                 double before = offset;
                 offset = Clamp(offset + speed * PixelsPerSecond * seconds);
@@ -107,7 +108,7 @@ namespace Silverdash360.Controls
             }
             else if (!timer.IsEnabled)
             {
-                last = DateTime.Now;
+                last = Environment.TickCount64;
                 timer.Start();
             }
         }

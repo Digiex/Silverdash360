@@ -780,9 +780,9 @@ namespace Silverdash360.Services
                 Group = Clock, Title = DateAndTime,
                 Description = Strings.Get("Console.DateAndTime.Description"),
                 Opens = DateAndTime,
-                Value = () => LocalNow().ToString(Clock24Hour() ? "d MMM yyyy  HH:mm" : "d MMM yyyy  h:mm tt"),
+                Value = () => DateTime.Now.ToString("d MMM yyyy") + "  " + Cultures.Time(DateTime.Now),
                 Disabled = liveSet,
-                OnOpen = () => draft = LocalNow(),
+                OnOpen = () => draft = DateTime.Now,
             });
             all.Add(new ConsoleSetting
             {
@@ -857,12 +857,11 @@ namespace Silverdash360.Services
             {
                 Group = DateAndTime, Title = Strings.Get("Console.DateAndTime.Set"),
                 Description = Strings.Get("Console.DateAndTime.Set.Description"),
-                Value = () => draft.ToString(clock24 ? "d MMM yyyy  HH:mm" : "d MMM yyyy  h:mm tt"),
+                Value = () => draft.ToString("d MMM yyyy") + "  " + Cultures.Time(draft),
                 Run = host =>
                 {
                     try
                     {
-                        SetLocalTime(draft);
                         SetLocalTime(draft);
                         XConfig.NoteSystemTime();
                         Log.Write("Console clock set to {0}", draft);
@@ -892,7 +891,8 @@ namespace Silverdash360.Services
             };
         }
 
-        private static bool Clock24Hour()
+        /// <summary>Whether the console's Time Format setting is 24 hours.</summary>
+        internal static bool Clock24Hour()
         {
             return (XConfig.GetU32(User, RetailFlags) & Clock24) != 0;
         }
@@ -979,76 +979,21 @@ namespace Silverdash360.Services
         // shows the local time it showed before, unless Xbox Live sets it.
         private static void KeepingTheTime(Action change)
         {
-            DateTime local = LocalNow();
+            DateTime local = DateTime.Now;
             change();
             // The runtime's local zone (TimeZoneInfo.Local, DateTime.Now) is read once and kept: read it again.
             TimeZoneInfo.ClearCachedData();
             if (!XConfig.ClockSetByLive())
             {
                 SetLocalTime(local);
-                SetLocalTime(local);
                 XConfig.NoteSystemTime();
             }
         }
 
-        /// <summary>The console's local time, by its time zone settings as the Xbox Dashboard works it out.</summary>
-        public static DateTime LocalNow()
-        {
-            return ToLocal(DateTime.UtcNow);
-        }
-
-        /// <summary>A UTC time in the console's local time, by its time zone settings.</summary>
-        public static DateTime ToLocal(DateTime utc)
-        {
-            return new DateTime(utc.Ticks, DateTimeKind.Unspecified).AddMinutes(-BiasAt(utc));
-        }
-
-        // Sets the clock to a local time, with the bias in force now, as the
-        // Xbox Dashboard's SetLocalTime (0x92811898).
+        // Sets the clock to a local time.
         private static void SetLocalTime(DateTime local)
         {
-            DateTime utc = new DateTime(local.Ticks, DateTimeKind.Utc).AddMinutes(BiasAt(DateTime.UtcNow));
-            XConfig.SetSystemTime(utc);
-        }
-
-        // Minutes to add to local time for UTC at a time: the zone's bias,
-        // with its daylight or standard bias by its transitions (0x9281A238),
-        // unless daylight saving is off or the zone has none.
-        private static int BiasAt(DateTime utc)
-        {
-            int bias = (int)XConfig.GetU32(User, ZoneBias);
-            uint standardDate = XConfig.GetU32(User, ZoneStandardDate);
-            uint daylightDate = XConfig.GetU32(User, ZoneDaylightDate);
-            if ((XConfig.GetU32(User, RetailFlags) & DaylightSavingOff) != 0 || (standardDate >> 24) == 0 || (daylightDate >> 24) == 0)
-            {
-                return bias;
-            }
-            int standardBias = (int)XConfig.GetU32(User, ZoneStandardBias);
-            int daylightBias = (int)XConfig.GetU32(User, ZoneDaylightBias);
-            int year = utc.AddMinutes(-bias).Year;
-            // Daylight time starts by standard time and ends by daylight time.
-            DateTime starts = Transition(year, daylightDate).AddMinutes(bias + standardBias);
-            DateTime ends = Transition(year, standardDate).AddMinutes(bias + daylightBias);
-            DateTime now = new DateTime(utc.Ticks, DateTimeKind.Unspecified);
-            bool daylight = starts < ends ? now >= starts && now < ends : now >= starts || now < ends;
-            return bias + (daylight ? daylightBias : standardBias);
-        }
-
-        // A transition in a year: month, week (5 the last), day of the week
-        // and hour, packed a byte each.
-        private static DateTime Transition(int year, uint packed)
-        {
-            int month = (int)(packed >> 24);
-            int week = (int)((packed >> 16) & 0xFF);
-            int dayOfWeek = (int)((packed >> 8) & 0xFF);
-            int hour = (int)(packed & 0xFF);
-            DateTime first = new DateTime(year, month, 1);
-            int day = 1 + ((dayOfWeek - (int)first.DayOfWeek + 7) % 7) + (week - 1) * 7;
-            while (day > DateTime.DaysInMonth(year, month))
-            {
-                day -= 7;
-            }
-            return new DateTime(year, month, day, hour, 0, 0);
+            XConfig.SetSystemTime(DateTime.SpecifyKind(local, DateTimeKind.Local).ToUniversalTime());
         }
 
         // A display setting on trial: kept in a file of the dashboard's,

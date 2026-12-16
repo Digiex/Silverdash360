@@ -10,7 +10,7 @@ namespace Silverdash360.Services
     /// Sets the console's clock from the internet when it's plainly wrong: older than this build of Silverdash, as
     /// after the clock battery ran out. A wrong clock makes every HTTPS server's certificate look not yet valid, so
     /// art and updates fail. It asks Windows' time server over SNTP (RFC 4330) and sets the clock as the Xbox
-    /// Dashboard does: in UTC, the time zone applied only when it's shown (ConsoleSettings.LocalNow), then telling the
+    /// Dashboard does: in UTC, the time zone applied only when it's shown (DateTime.Now), then telling the
     /// network stack. Not when Xbox Live sets the clock. A setting turns it off.
     /// </summary>
     public static class TimeSync

@@ -19,8 +19,11 @@ puts into the app's Fonts folder and Program.UseFonts hands to Avalonia:
 
     NotoSans-Regular.ttf, NotoSans-Bold.ttf
         Noto Sans's regular and bold weights, a little narrowed (WIDTH), cut to Latin (Basic, Latin-1,
-        Extended-A and -B), Greek, Cyrillic, punctuation, currency and the
+        Extended-A and -B, Extended Additional), Greek, Cyrillic, punctuation, currency and the
         symbols the strings use. Every language's text starts here.
+    NotoSansSymbols-Avalonia.ttf
+        Symbols such as arrows, circled numbers, Roman numerals, stars and notes (SYMBOLS), from Noto Sans JP: small,
+        so that one in a name doesn't have a CJK font read.
     NotoSansSC-Avalonia.ttf, NotoSansTC-Avalonia.ttf, NotoSansJP-Avalonia.ttf, NotoSansKR-Avalonia.ttf
         The Noto Sans CJK fonts' regular weight, cut to the characters the
         strings of their languages and the code use, CJK punctuation, and the
@@ -54,7 +57,12 @@ import strings  # noqa: E402
 OUT = os.path.join(ROOT, 'src', 'Silverdash360', 'Assets', 'Fonts', 'Avalonia')
 SOURCES = [os.path.join(ROOT, 'src', 'Silverdash360')]
 
-LATIN = [(0x20, 0x7E), (0xA0, 0x24F), (0x2000, 0x206F), (0x20A0, 0x20CF), (0x2100, 0x214F), (0x2190, 0x21FF)]
+# With Latin Extended Additional, which Vietnamese needs.
+LATIN = [(0x20, 0x7E), (0xA0, 0x24F), (0x1E00, 0x1EFF), (0x2000, 0x206F), (0x20A0, 0x20CF), (0x2100, 0x214F)]
+# Symbols the names of games and files use: number forms, arrows, mathematics, enclosed numbers, box drawing,
+# geometric shapes, and stars, suits and notes. Noto Sans has none; Noto Sans JP has the ones JIS and Adobe-Japan1 do.
+SYMBOLS = [(0x2150, 0x218F), (0x2190, 0x21FF), (0x2200, 0x22FF), (0x2300, 0x23FF), (0x2460, 0x24FF), (0x2500, 0x257F),
+           (0x2580, 0x259F), (0x25A0, 0x25FF), (0x2600, 0x26FF), (0x2700, 0x27BF)]
 GREEK_CYRILLIC = [(0x300, 0x36F), (0x370, 0x3FF), (0x400, 0x52F)]
 CJK_PUNCTUATION = [(0x3000, 0x303F), (0xFF00, 0xFFEF)]
 # Noto Sans's width axis: at 92.5 its letters take Segoe's (and Selawik's) widths, which the layout was made for;
@@ -77,6 +85,11 @@ def two_byte(codec, rows):
             except UnicodeDecodeError:
                 pass
     return chars
+
+
+def wide(chars):
+    """Those past the symbols: Greek, Cyrillic and the symbols come from the fonts before."""
+    return set(c for c in chars if ord(c) >= 0x2E80)
 
 
 def big5_common():
@@ -166,6 +179,8 @@ def main(folder):
                    {'wght': 400, 'wdth': WIDTH})
     covered |= cut(source('NotoSans.ttf'), 'NotoSans-Bold.ttf', 'Noto Sans', 'Bold', western,
                    {'wght': 700, 'wdth': WIDTH})
+    covered |= cut(source('NotoSansJP.ttf'), 'NotoSansSymbols-Avalonia.ttf', 'Noto Sans JP Symbols', 'Regular',
+                   chars_in(SYMBOLS))
     # Each CJK font has its languages' strings; all of them, the code's (the languages' names).
     code = set(c for c in code_chars() if ord(c) >= 0x2E80)
 
@@ -178,9 +193,9 @@ def main(folder):
     covered |= cut(source('NotoSansTC.ttf'), 'NotoSansTC-Avalonia.ttf', 'Noto Sans TC', 'Regular',
                    cjk('zh-hant') | big5_common())
     covered |= cut(source('NotoSansJP.ttf'), 'NotoSansJP-Avalonia.ttf', 'Noto Sans JP', 'Regular',
-                   cjk('ja') | chars_in(KANA) | two_byte('euc_jp', range(0xB0, 0xD0)))
+                   cjk('ja') | chars_in(KANA) | two_byte('euc_jp', range(0xB0, 0xD0)) | wide(two_byte('euc_jp', range(0xA1, 0xA9))))
     covered |= cut(source('NotoSansKR.ttf'), 'NotoSansKR-Avalonia.ttf', 'Noto Sans KR', 'Regular',
-                   cjk('ko') | two_byte('euc_kr', range(0xB0, 0xC9)))
+                   cjk('ko') | two_byte('euc_kr', range(0xB0, 0xC9)) | wide(two_byte('euc_kr', range(0xA1, 0xAD))))
     missing = sorted(c for c in used if c not in covered and not c.isspace() and ord(c) >= 0x20)
     print('%d characters the strings and code use; %d in no font %s' % (
         len(used), len(missing), ' '.join('U+%04X' % ord(c) for c in missing)))

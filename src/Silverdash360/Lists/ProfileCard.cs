@@ -44,7 +44,7 @@ namespace Silverdash360.Lists
         /// <summary>The titles played, the last played first.</summary>
         public static List<TitleEntry> Played(Library library)
         {
-            return library.Titles.Where(t => t.Played != null).OrderByDescending(t => t.LastPlayed).ToList();
+            return library.Titles.Where(t => t.Played != null && t.Plugin == null).OrderByDescending(t => t.LastPlayed).ToList();
         }
 
         /// <summary>"3 of 12 achievements", and when it was last played.</summary>
