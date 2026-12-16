@@ -29,7 +29,9 @@ namespace Silverdash360.Debugging
             commands.Add("store.refresh", "", "Reads the store's index and what's installed again.", r => UiThread.Invoke(() => { Store.Refresh(); return (object)"reading"; }));
             commands.Add("store.list", "[text]", "The store's apps (whose id or name has text): id, name, version, category, section, state.", List);
             commands.Add("store.installed", "", "What the store installed: id, version, folder, pending.", r => Installed());
+            commands.Add("store.cancel", "", "Stops the install going on.", r => UiThread.Invoke(() => { Store.Cancel(); return (object)Store.Cancelled; }));
             commands.Add("store.drives", "", "The drives an app can be installed on.", r => Store.Installer.Drives().Select(d => d.Name).ToList());
+            commands.Add("store.space", "<drive>", "The bytes free on a drive, -1 when it doesn't say.", r => context.Ftp.Files.FreeSpace(r.Arg(0, "drive", true)));
             commands.Add("store.install", "<id> [drive] [ask]", "Installs or updates an app (on Hdd1 unless a drive is given; ask asks before replacing a previous install, as the page does); store.status says how it's going.", Install);
             commands.Add("store.uninstall", "<id>", "Takes an app the store installed off.", Uninstall);
             commands.Add("store.status", "", "The index's state and the install under way, or the last one's result.", r => Status());
@@ -79,7 +81,7 @@ namespace Silverdash360.Debugging
             UiThread.Invoke(() => Store.Install(app, drive, ask ? StorePages.AskReplace(context, app) : null,
                                                  delegate(StoreInstaller.Result result, string problem)
             {
-                lastResult = result == null && problem == null ? "kept the previous install"
+                lastResult = result == null && problem == null ? (Store.Cancelled ? "cancelled" : "kept the previous install")
                     : problem != null ? "failed: " + problem
                     : "installed in " + result.Folder + (result.NeedsRestart ? ", in place after a restart" : "") +
                       "; executables: " + string.Join(", ", result.Executables.ToArray());

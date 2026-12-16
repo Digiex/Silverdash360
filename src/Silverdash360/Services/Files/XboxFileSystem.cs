@@ -356,6 +356,29 @@ namespace Silverdash360.Services.Files
             return device.ToString();
         }
 
+        /// <summary>The bytes free on a drive ("Hdd1"); -1 when it doesn't say.</summary>
+        public long FreeSpace(string driveName)
+        {
+            KernelFile root;
+            if (KernelFile.TryOpen(DevicePath("/" + driveName), Kernel.FileListDirectory | Kernel.Synchronize,
+                                   Kernel.FileShareRead | Kernel.FileShareWrite, Kernel.FileOpen,
+                                   Kernel.FileDirectoryFile, out root) != Kernel.StatusSuccess)
+            {
+                return -1;
+            }
+            using (root)
+            using (NativeBuffer io = new NativeBuffer(8))
+            using (NativeBuffer size = new NativeBuffer(0x18))
+            {
+                if (Kernel.NtQueryVolumeInformationFile(root.Handle, io.Address, size.Address, (uint)size.Length,
+                                                        Kernel.FileFsSizeInformation) != Kernel.StatusSuccess)
+                {
+                    return -1;
+                }
+                return (long)size.U64(8) * size.U32(0x10) * size.U32(0x14);
+            }
+        }
+
         private static void Writable(Drive drive, string path)
         {
             if (drive.ReadOnly)

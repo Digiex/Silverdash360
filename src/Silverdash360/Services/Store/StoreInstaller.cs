@@ -57,7 +57,14 @@ namespace Silverdash360.Services.Store
         private const string RemoveSuffix = ".remove";
         private const int MaxName = 42;
 
+        // A download that gets nothing for this long has stalled.
+        private const int IdleSeconds = 60;
+
         private readonly XboxFileSystem files;
+        // The stage of the install going on, which ClearStages leaves; stages are made and cleared under stageLock.
+        private readonly object stageLock = new object();
+        private string stageNow;
+        private volatile bool cancelled;
 
         public StoreInstaller(XboxFileSystem files)
         {
@@ -255,6 +262,87 @@ namespace Silverdash360.Services.Store
             public Contents After;
         }
 
+        /// <summary>Stops the install going on: it throws OperationCanceledException, with nothing in place.</summary>
+        public void Cancel()
+        {
+            cancelled = true;
+        }
+
+        /// <summary>Whether the install going on is putting its files in place, which Cancel doesn't stop.</summary>
+        public bool IsPlacing { get; private set; }
+
+        private void ThrowIfCancelled()
+        {
+            if (cancelled)
+            {
+                throw new OperationCanceledException();
+            }
+        }
+
+        /// <summary>Deletes what installs cut short (a crash, a power cut) left in each drive's Apps\_store.</summary>
+        public void ClearStages()
+        {
+            foreach (Drive drive in Drives())
+            {
+                string stages = "/" + drive.Name + "/Apps/" + StageFolder;
+                lock (stageLock)
+                {
+                    foreach (FileEntry left in ListOrEmpty(stages))
+                    {
+                        string path = stages + "/" + left.Name;
+                        if (path == stageNow)
+                        {
+                            continue;
+                        }
+                        try
+                        {
+                            if (left.IsDirectory)
+                            {
+                                DeleteTree(path);
+                            }
+                            else
+                            {
+                                files.Delete(path, false);
+                            }
+                            Log.Write("Store: cleared {0}, left by an install cut short", path);
+                        }
+                        catch (Exception e)
+                        {
+                            Log.Write("Store: {0} not cleared: {1}", path, e.Message);
+                        }
+                    }
+                    DeleteEmptyStages(stages);
+                }
+            }
+        }
+
+        private void DeleteEmptyStages(string stages)
+        {
+            try
+            {
+                if (StatOrNull(stages) != null && ListOrEmpty(stages).Count == 0)
+                {
+                    files.Delete(stages, true);
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Store: {0} not cleared: {1}", stages, e.Message);
+            }
+        }
+
+        // The package and what's in it are on the drive together until the package is deleted.
+        private void CheckSpace(StoreApp app, string drive)
+        {
+            long need = Math.Max(0, app.Package.Size) + Math.Max(0, app.Package.Unpacked);
+            long free = files.FreeSpace(drive);
+            if (free >= 0 && need > free)
+            {
+                throw new IOException(Strings.Format("Store.NoSpace", SystemService.FormatSize(need),
+                                                     Silverdash360.Services.Media.DriveMediaSource.NameOf(drive), SystemService.FormatSize(free)));
+            }
+        }
+
         /// <summary>Downloads the app's package and puts it on the drive (ignored for a plugin), on a worker thread.
         /// progress gets what's happening and how far, from 0 to 1 (or -1 when it can't be told). When a previous
         /// install is there, replace is asked (on this thread, waiting for the answer) once the new one is unpacked;
@@ -269,9 +357,22 @@ namespace Silverdash360.Services.Store
             string target = TargetOf(app, drive);
             drive = DriveOf(target);
             string stage = "/" + drive + "/Apps/" + StageFolder + "/" + DateTime.UtcNow.Ticks.ToString("x");
+            cancelled = false;
+            IsPlacing = false;
+            Action<string, double> report = progress;
+            progress = (text, fraction) =>
+            {
+                ThrowIfCancelled();
+                report(text, fraction);
+            };
             try
             {
-                MakeFolders(stage);
+                CheckSpace(app, drive);
+                lock (stageLock)
+                {
+                    stageNow = stage;
+                    MakeFolders(stage);
+                }
                 string package = stage + "/package";
                 System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
                 long size = Download(app.Package, package, app.Name, progress);
@@ -314,6 +415,7 @@ namespace Silverdash360.Services.Store
                 {
                     AddArt(app, root);
                 }
+                ThrowIfCancelled();
                 WriteManifest(app, root);
 
                 string previous = app.IsPlugin ? HomeFolder + "/Plugins/" + app.Folder : target;
@@ -337,6 +439,8 @@ namespace Silverdash360.Services.Store
                     }
                 }
 
+                ThrowIfCancelled();
+                IsPlacing = true;
                 progress(Strings.Format("Store.Placing", app.Name), -1);
                 Result result = new Result { Folder = target };
                 if (app.IsPlugin)
@@ -376,15 +480,15 @@ namespace Silverdash360.Services.Store
                     {
                         DeleteTree(stage);
                     }
-                    string stages = "/" + drive + "/Apps/" + StageFolder;
-                    if (ListOrEmpty(stages).Count == 0)
-                    {
-                        files.Delete(stages, true);
-                    }
                 }
                 catch (Exception e)
                 {
                     Log.Write("Store: {0} not cleared: {1}", stage, e.Message);
+                }
+                lock (stageLock)
+                {
+                    stageNow = null;
+                    DeleteEmptyStages("/" + drive + "/Apps/" + StageFolder);
                 }
             }
         }
@@ -513,13 +617,13 @@ namespace Silverdash360.Services.Store
                         InstalledApp was = ReadManifest(old);
                         string assembly = was != null ? JsonReader.String(was.Manifest, "assembly") : null;
                         DeleteTree(old);
-                        DropImage(home, assembly);
+                        DropImage(assembly);
                     }
                     if (entry.IsDirectory)
                     {
                         MakeFolders(plugins);
                         InstalledApp next = ReadManifest(pending + "/" + name);
-                        DropImage(home, next != null ? JsonReader.String(next.Manifest, "assembly") : null);
+                        DropImage(next != null ? JsonReader.String(next.Manifest, "assembly") : null);
                         files.Rename(pending + "/" + name, old);
                         Log.Write("Store: plugin {0} put in place", name);
                     }
@@ -540,22 +644,21 @@ namespace Silverdash360.Services.Store
             }
         }
 
-        // A plugin's native image, compiled on the console from the DLL replaced (Shells/PluginImages.cs).
-        private void DropImage(string home, string assembly)
+        // A plugin's native image, compiled on the console from the DLL replaced.
+        private static void DropImage(string assembly)
         {
-            if (string.IsNullOrEmpty(assembly))
+            if (!string.IsNullOrEmpty(assembly))
             {
-                return;
+                Silverdash360.Shells.PluginImages.Remove(assembly);
             }
-            DeleteIfThere(home + "/aot/" + assembly + ".ni.dll");
-            DeleteIfThere(home + "/aot/" + assembly + ".tried");
         }
 
         internal long Download(StoreFile file, string path, string name, Action<string, double> progress)
         {
             string agent = file.UserAgent ?? "Silverdash360/" + BuildInfo.Version;
             string url = Silverdash360.Services.Media.Http.Offline(new Uri(file.Url)).ToString();
-            using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 20 })
+            // Nothing past the size the store gives is read.
+            using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 20, MaxResponseBytes = Math.Max(0, file.Size) })
             using (KernelStream output = KernelStream.Create(files, path))
             using (HashingStream hashed = new HashingStream(new BufferedStream(output, 256 * 1024)))
             {
@@ -573,10 +676,22 @@ namespace Silverdash360.Services.Store
                     }
                 }) { IsBackground = true, Name = "Store download" };
                 worker.Start();
+                long before = -1;
+                int quiet = 0;
                 while (!worker.Join(250))
                 {
                     long total = client.BytesTotal > 0 ? client.BytesTotal : file.Size;
                     long got = client.BytesReceived;
+                    quiet = got == before ? quiet + 1 : 0;
+                    before = got;
+                    if (cancelled || quiet > IdleSeconds * 4)
+                    {
+                        client.Cancel();
+                        // It ends as its connection closes; a thread that doesn't is left, with nothing to write to.
+                        worker.Join(5000);
+                        ThrowIfCancelled();
+                        throw new IOException(Strings.Format("Store.DownloadFailed", Strings.Get("Store.Stalled")));
+                    }
                     progress(Strings.Format("Store.Downloading", name, Megabytes(got), total > 0 ? Megabytes(total) : "?"),
                              total > 0 ? Math.Min(1.0, (double)got / total) : -1);
                 }
@@ -866,6 +981,12 @@ namespace Silverdash360.Services.Store
             {
                 throw new IOException(Strings.Get("Store.NotAPlugin"));
             }
+            // Before anything is replaced: a plugin that can't run here would only show as failed after a restart.
+            string misfit = StoreApp.Misfit(JsonReader.String(json, "minSilverdash"), (int)JsonReader.Number(json, "api", 0));
+            if (misfit != null)
+            {
+                throw new IOException(misfit);
+            }
         }
 
         // The store's icon and details for the title's page, when the package brings none (CustomArt).
@@ -877,9 +998,9 @@ namespace Silverdash360.Services.Store
                 MakeFolders(art);
                 if (app.Icon != null && StatOrNull(art + "/" + CustomArt.Icon) == null)
                 {
-                    using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 60 })
+                    using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 60, MaxResponseBytes = 1 << 20 })
                     {
-                        HttpsResponse response = client.Send("GET", app.Icon, new[] { "User-Agent: Silverdash360/" + BuildInfo.Version }, null);
+                        HttpsResponse response = client.Send("GET", Silverdash360.Services.Media.Http.Offline(new Uri(app.Icon)).ToString(), new[] { "User-Agent: Silverdash360/" + BuildInfo.Version }, null);
                         if (response.Status == 200 && response.Body != null && response.Body.Length > 0)
                         {
                             WriteAll(art + "/" + CustomArt.Icon, response.Body);

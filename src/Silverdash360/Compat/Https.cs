@@ -54,7 +54,8 @@ namespace Silverlight360.Https
 
         public int ConnectTimeoutSeconds { get; set; }
 
-        public int MaxResponseBytes { get; set; }
+        /// <summary>The most a response may hold, a Download's too: the rest isn't read, and the request fails.</summary>
+        public long MaxResponseBytes { get; set; }
 
         public bool Insecure { get; set; }
 
@@ -175,7 +176,7 @@ namespace Silverlight360.Https
                     {
                         Interlocked.Exchange(ref total, length ?? -1);
                         if (status >= 200 && status < 300)
-                            Copy(stream, target, long.MaxValue, limit.Token);
+                            Copy(stream, target, MaxResponseBytes > 0 ? MaxResponseBytes : long.MaxValue, limit.Token);
                     }
                     else if (path != null)
                     {
@@ -208,6 +209,15 @@ namespace Silverlight360.Https
             {
                 throw new HttpsException(HttpsException.TimedOut, "timed out: " + e.Message);
             }
+            catch (Exception) when (cancel.IsCancellationRequested)
+            {
+                // Copy closed the connection under a read that was waiting.
+                throw new HttpsException(HttpsException.Cancelled, "cancelled");
+            }
+            catch (Exception e) when (limit.IsCancellationRequested && !(e is HttpsException))
+            {
+                throw new HttpsException(HttpsException.TimedOut, "timed out: " + e.Message);
+            }
             catch (HttpRequestException e)
             {
                 throw new HttpsException(Code(e), Message(e));
@@ -219,6 +229,8 @@ namespace Silverlight360.Https
             var buffer = new byte[64 * 1024];
             long written = 0;
             int read;
+            // A read takes no token, so one waiting on a server that stopped sending is ended by closing its connection.
+            using CancellationTokenRegistration closing = token.Register(from.Dispose);
             while ((read = from.Read(buffer, 0, buffer.Length)) > 0)
             {
                 token.ThrowIfCancellationRequested();

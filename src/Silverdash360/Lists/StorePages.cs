@@ -23,6 +23,10 @@ namespace Silverdash360.Lists
         private const string InstalledList = "installed";
         private const string SectionPrefix = "section:";
         private static readonly Dictionary<string, byte[]> Icons = new Dictionary<string, byte[]>();
+        // Their addresses, the first read first, and the bytes kept: the oldest go once there's more than IconBytes.
+        private static readonly Queue<string> IconOrder = new Queue<string>();
+        private const int IconBytes = 8 << 20;
+        private static int iconBytes;
 
         // ---- The section's menu ----
 
@@ -52,7 +56,7 @@ namespace Silverdash360.Lists
             });
             foreach (string category in new[] { StoreApp.Apps, StoreApp.Games, StoreApp.Plugins, StoreApp.Shells })
             {
-                int count = index.Apps.Count(a => a.Section == null && a.Category == category);
+                int count = index.Apps.Count(a => a.Fits && a.Section == null && a.Category == category);
                 if (count == 0 && (category == StoreApp.Plugins || category == StoreApp.Shells))
                 {
                     continue;
@@ -180,7 +184,7 @@ namespace Silverdash360.Lists
                     page.Subtitle = section != null ? section.Credit : null;
                     page.Rows = () =>
                     {
-                        List<StoreApp> apps = store.Index != null ? store.Index.Apps.Where(a => a.Section == parts[0]).ToList() : new List<StoreApp>();
+                        List<StoreApp> apps = store.Index != null ? store.Index.Apps.Where(a => a.Fits && a.Section == parts[0]).ToList() : new List<StoreApp>();
                         List<ListRow> rows = new[] { StoreApp.Apps, StoreApp.Games, StoreApp.Plugins, StoreApp.Shells }
                             .Where(c => apps.Any(a => a.Category == c))
                             .Select(c => new ListRow
@@ -209,7 +213,7 @@ namespace Silverdash360.Lists
         private static IEnumerable<StoreApp> Apps(StoreService store, Func<StoreApp, bool> which)
         {
             return store.Index == null ? new StoreApp[0]
-                : store.Index.Apps.Where(which).OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase);
+                : store.Index.Apps.Where(a => a.Fits).Where(which).OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase);
         }
 
         private static ListRow AppRow(DashboardContext context, StoreApp app)
@@ -289,7 +293,21 @@ namespace Silverdash360.Lists
                 }
                 lock (Icons)
                 {
-                    Icons[url] = bytes;
+                    if (!Icons.ContainsKey(url))
+                    {
+                        Icons[url] = bytes;
+                        IconOrder.Enqueue(url);
+                        iconBytes += bytes != null ? bytes.Length : 0;
+                    }
+                    while (iconBytes > IconBytes && IconOrder.Count > 1)
+                    {
+                        byte[] oldest;
+                        string first = IconOrder.Dequeue();
+                        if (Icons.Remove(first, out oldest) && oldest != null)
+                        {
+                            iconBytes -= oldest.Length;
+                        }
+                    }
                 }
                 return bytes;
             };
@@ -327,6 +345,10 @@ namespace Silverdash360.Lists
             {
                 case StoreAppState.Working:
                     rows.Add(new ListRow { Title = store.WorkText, Detail = Percent(store) });
+                    if (store.CanCancel)
+                    {
+                        rows.Add(new ListRow { Title = Strings.Get("Store.Cancel"), Run = store.Cancel });
+                    }
                     break;
                 case StoreAppState.Restart:
                     rows.Add(new ListRow
@@ -522,7 +544,7 @@ namespace Silverdash360.Lists
             {
                 if (result == null && problem == null)
                 {
-                    context.ShowStatus(Strings.Format("Store.KeptPrevious", app.Name));
+                    context.ShowStatus(Strings.Format(context.Store.Cancelled ? "Store.Cancelled" : "Store.KeptPrevious", app.Name));
                     return;
                 }
                 if (problem != null)
@@ -599,7 +621,7 @@ namespace Silverdash360.Lists
 
         private static string SizeOf(long bytes)
         {
-            return bytes >= 1 << 20 ? (bytes / 1048576.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " MB" : Math.Max(bytes > 0 ? 1 : 0, bytes / 1024) + " KB";
+            return Services.SystemService.FormatSize(bytes);
         }
 
         private static void UpdateAll(DashboardContext context, List<StoreApp> updates)
@@ -616,6 +638,12 @@ namespace Silverdash360.Lists
                 if (problem != null)
                 {
                     context.ShowStatus(Strings.Format("Store.Failed", app.Name, problem));
+                    return;
+                }
+                if (result == null)
+                {
+                    // Cancelled: the rest aren't updated either.
+                    context.ShowStatus(Strings.Format("Store.Cancelled", app.Name));
                     return;
                 }
                 AfterInstall(context, app, result, false);

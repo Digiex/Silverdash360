@@ -57,6 +57,25 @@ namespace Silverdash360.Services.Store
         public string WorkingOn { get; private set; }
         public string WorkText { get; private set; }
         public double WorkProgress { get; private set; }
+        /// <summary>Whether the work can be cancelled: an install, until its files are put in place.</summary>
+        public bool CanCancel { get; private set; }
+
+        /// <summary>Whether the last install was cancelled.</summary>
+        public bool Cancelled { get; private set; }
+
+        /// <summary>Stops the install; its done then gets null for both, as when the previous install is kept.</summary>
+        public void Cancel()
+        {
+            if (CanCancel)
+            {
+                CanCancel = false;
+                Cancelled = true;
+                WorkText = Strings.Get("Store.Cancelling");
+                WorkProgress = -1;
+                Installer.Cancel();
+                OnChanged();
+            }
+        }
 
         /// <summary>The index, what's installed or the work changed; on the UI thread.</summary>
         public event EventHandler Changed;
@@ -163,6 +182,7 @@ namespace Silverdash360.Services.Store
                 Log.Write("Store: the index wasn't read: {0}", e.Message);
                 result.Problem = Strings.Format("Store.Offline", e.Message);
             }
+            Installer.ClearStages();
             result.Installed = Installer.FindInstalled();
             return result;
         }
@@ -228,7 +248,8 @@ namespace Silverdash360.Services.Store
                 {
                     return StoreAppState.Restart;
                 }
-                return StoreInstaller.IsUpdate(mine, app) ? StoreAppState.Update : StoreAppState.Installed;
+                // An update this Silverdash doesn't run isn't offered.
+                return app.Fits && StoreInstaller.IsUpdate(mine, app) ? StoreAppState.Update : StoreAppState.Installed;
             }
             if (app.IsPlugin && app.Folder != null && Silverdash360.Plugins.PluginRegistry.Find(app.Folder) != null)
             {
@@ -245,7 +266,7 @@ namespace Silverdash360.Services.Store
             {
                 return new List<StoreApp>();
             }
-            return index.Apps.Where(a => StateOf(a) == StoreAppState.Update).ToList();
+            return index.Apps.Where(a => a.Fits && StateOf(a) == StoreAppState.Update).ToList();
         }
 
         // ---- Work ----
@@ -275,13 +296,16 @@ namespace Silverdash360.Services.Store
             WorkingOn = app.Id;
             WorkText = Strings.Format("Store.Starting", app.Name);
             WorkProgress = -1;
+            CanCancel = true;
+            Cancelled = false;
             OnChanged();
             Background.Run(() =>
             {
                 StoreInstaller.Result result = Installer.Install(app, drive, (text, fraction) => Background.OnUi(delegate
                 {
-                    if (WorkingOn == app.Id)
+                    if (WorkingOn == app.Id && !Cancelled)
                     {
+                        CanCancel = !Installer.IsPlacing;
                         WorkText = text;
                         WorkProgress = fraction;
                         OnChanged();
@@ -292,6 +316,14 @@ namespace Silverdash360.Services.Store
             }, delegate(StoreInstaller.Result result, Exception error)
             {
                 WorkingOn = null;
+                CanCancel = false;
+                if (error is OperationCanceledException)
+                {
+                    Log.Write("Store: {0} cancelled", app.Id);
+                    OnChanged();
+                    done(null, null);
+                    return;
+                }
                 if (result != null && result.NeedsRestart)
                 {
                     NeedsRestart = true;

@@ -37,6 +37,15 @@ namespace Silverdash360.Native
         public const uint FileAttributeDirectory = 0x10;
         public const uint FileAttributeNormal = 0x80;
 
+        // 0xEF: NTSTATUS NtQueryVolumeInformationFile(HANDLE, PIO_STATUS_BLOCK, PVOID,
+        //   ULONG length, FS_INFORMATION_CLASS)
+        [DllImport("xboxkrnl.exe", EntryPoint = "#239")]
+        public static extern int NtQueryVolumeInformationFile(uint handle, uint ioStatus, uint information, uint length,
+                                                              uint informationClass);
+
+        // Its size class: the units in all and free (64 bits each), the sectors in a unit, and the bytes in a sector.
+        public const uint FileFsSizeInformation = 3;
+
         // Information classes.
         public const uint FileBasicInformation = 4;
         public const uint FileRenameInformation = 10;

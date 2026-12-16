@@ -75,6 +75,10 @@ namespace Silverdash360.Services.Store
         public string Needs;
         public string Via;
         public bool Attested;
+        /// <summary>The lowest Silverdash version it runs on, such as "1.0"; null when it doesn't say.</summary>
+        public string MinSilverdash;
+        /// <summary>The plugin API it was built for; 0 when the entry doesn't say (the package's plugin.json does).</summary>
+        public int Api;
         public StoreFile Package;
         public List<StoreFile> Parts = new List<StoreFile>();
         /// <summary>The entry as index.json has it.</summary>
@@ -97,11 +101,39 @@ namespace Silverdash360.Services.Store
             get { return !string.IsNullOrEmpty(Version) && Version != "-"; }
         }
 
+        /// <summary>Whether this Silverdash runs it, by the entry's minSilverdash and api.</summary>
+        public bool Fits
+        {
+            get { return Misfit(MinSilverdash, IsPlugin ? Api : 0) == null; }
+        }
+
+        /// <summary>Why this Silverdash doesn't run what needs a version of it, or a plugin built for an API (0 when not
+        /// known); null when it does.</summary>
+        internal static string Misfit(string minSilverdash, int api)
+        {
+            Version needed;
+            string text = minSilverdash ?? "";
+            if (System.Version.TryParse(text.IndexOf('.') < 0 ? text + ".0" : text, out needed) && needed > new Version(BuildInfo.Version))
+            {
+                return Strings.Format("Store.NeedsNewer", minSilverdash);
+            }
+            if (api != 0 && !Silverdash360.Plugins.PluginHost.Takes(api))
+            {
+                return Strings.Format("Plugins.State.Api", api, Silverdash360.Plugins.PluginHost.ApiVersion);
+            }
+            return null;
+        }
+
         /// <summary>Why Silverdash can't install it; null when it can.</summary>
         public string CantInstall
         {
             get
             {
+                string misfit = Misfit(MinSilverdash, IsPlugin ? Api : 0);
+                if (misfit != null)
+                {
+                    return misfit;
+                }
                 if (Package == null || string.IsNullOrEmpty(Package.Url))
                 {
                     return Strings.Get("Store.NoPackage");
@@ -129,9 +161,7 @@ namespace Silverdash360.Services.Store
             {
                 if (Package != null && Package.Size > 0)
                 {
-                    return Package.Size >= 1 << 20
-                        ? (Package.Size / 1048576.0).ToString("0.0") + " MB"
-                        : Math.Max(1, Package.Size / 1024) + " KB";
+                    return SystemService.FormatSize(Package.Size);
                 }
                 return SizeText;
             }
@@ -161,6 +191,8 @@ namespace Silverdash360.Services.Store
                 Icon = JsonReader.String(json, "icon"),
                 SizeText = JsonReader.String(json, "sizeText"),
                 Needs = JsonReader.String(json, "needs"),
+                MinSilverdash = JsonReader.String(json, "minSilverdash"),
+                Api = (int)JsonReader.Number(json, "api", 0),
                 Package = StoreFile.Parse(Member(json, "package")),
             };
             object attested;
@@ -228,8 +260,9 @@ namespace Silverdash360.Services.Store
         public static StoreIndex Parse(string text)
         {
             IDictionary<string, object> json = JsonReader.Parse(text) as IDictionary<string, object>;
-            if (json == null || JsonReader.Number(json, "schema", 0) != 1)
+            if (json == null || JsonReader.Number(json, "schema", 0) < 1)
             {
+                // A later schema only adds fields (FORMAT.md), and the ones not known here are ignored.
                 throw new FormatException(Strings.Get("Store.BadIndex"));
             }
             StoreIndex index = new StoreIndex();
