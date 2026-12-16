@@ -4,7 +4,7 @@ Date: 2026-12-13
 
 ## Status of every item
 
-As of 2026-12-17: 42 fixed, 23 partly, 3 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes docs fixed only in English.
+As of 2026-12-17: 40 fixed, 25 partly, 3 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked, and docs fixed only in English.
 
 | Item | What | Severity | Fixed | Note |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ As of 2026-12-17: 42 fixed, 23 partly, 3 with the code done but not tested, 1 as
 | [3.1](#beh-crash) | Any unhandled exception on the UI thread or in an input handler ends the dashboard; in 0.5.0 it was logged, shown in the footer, and the dashboard kept running | High | **Yes** |  |
 | [3.2](#beh-keyboard-throw) | Opening XAM's keyboard within about 0.4 s of the Guide or a dialog closing throws out of the frame loop and ends the dashboard | High | **Yes** |  |
 | [3.3](#beh-chord) | Holding Back and Start together for one second quits the dashboard (the ADK's default exit chord is left on) | Medium | **Yes** |  |
-| [3.4](#beh-deadzones) | Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections | Medium | **Yes** |  |
+| [3.4](#beh-deadzones) | Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections | Medium | Partial |  |
 | [3.5](#beh-repeat) | Held D-pad, stick and trigger scroll at different speeds, and a new quick-scroll mode hides the selection | Medium | No |  |
 | [3.6](#beh-displaymode) | A saved display mode is forced at every start without checking that the TV can show it | Medium | Partial | Recovery is documented; the TV still isn't checked |
 | [3.7](#beh-launchfail) | About 1 launch in 25 on the devkit did not come up, and no error was kept | Medium | No |  |
@@ -72,7 +72,7 @@ As of 2026-12-17: 42 fixed, 23 partly, 3 with the code done but not tested, 1 as
 | [4.7](#risk-store-compat) | The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1 | Medium | **Yes** |  |
 | [4.8](#risk-store-timeout) | Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts | Medium | **Yes** |  |
 | [4.9](#risk-store-integrity) | Feed items and anything without a SHA-256 are installed with no integrity check, "attested" is display-only, and the index is unsigned | Medium | No |  |
-| [4.10](#risk-dlna-hang) | Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback | Medium | **Yes** |  |
+| [4.10](#risk-dlna-hang) | Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback | Medium | Partial |  |
 | [4.11](#risk-recent-times) | The recent list mixes UTC plugin times with console-local profile times, and plugin titles appear in every profile's played list | Medium | **Yes** |  |
 | [4.12](#risk-store-storage) | Store storage: staging folders left by crashes are never cleaned, no install checks free space, and the icon cache is unbounded | Low | Partial |  |
 | [4.13](#risk-store-ux) | Store behaviour: the replace question blocks the install worker, a different hash always counts as an update, and items that can't be installed are listed | Low | No |  |
@@ -193,7 +193,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-bridge-loop"></a>
 **1.3 The bridge installs at every start with no way out, so a lasting failure repeats a 31 MB download and an error screen at each boot**
 
-- **Status:** Fixed (2026-12-17), checked on the devkit (the bridge's 8b2bf3b): the bridge installs by itself once for each release. When that fails, its next start shows the ordinary update screen, with Update now, Later and Skip this version.
+- **Status:** Fixed (2026-12-17), checked on the devkit (the bridge's 8b2bf3b, 8aa6e4a): the bridge installs by itself once for each release. When that fails, its next start shows the ordinary update screen, with Update now, Later and Skip this version.
 - **Severity:** Medium
 - **Who it affects:** 0.5.0 users whose install of the Avalonia package keeps failing.
 - **What happens:**
@@ -887,7 +887,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-deadzones"></a>
 **3.4 Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections**
 
-- **Status:** Fixed (2026-12-17), checked on the devkit (ADK 8f6cd45): sticks have the Silverlight runtime's radial cut at 15000 with what's left rescaled, and triggers its cut at 30.
+- **Status:** Partly checked on the devkit (2026-12-17: an emulated stick does nothing at 14000 and moves one step at 26000; the rescaling and the trigger cut were not shown) (ADK 8f6cd45): sticks have the Silverlight runtime's radial cut at 15000 with what's left rescaled, and triggers its cut at 30.
 - **Severity:** Medium
 - **Who it affects:** Everyone, and especially owners of worn controllers with stick drift.
 - **What happens:**
@@ -1273,7 +1273,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-dlna-hang"></a>
 **4.10 Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback**
 
-- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7, ADK): opening a video can be cancelled and gives up after 15 s.
+- **Status:** Partly checked on the devkit (2026-12-17: opening from a server that never answers gives up after 15 s; a server that stalls in the middle of a video was not tried) (0df1db7, ADK): opening a video can be cancelled and gives up after 15 s.
 - **Severity:** Medium
 - **Who it affects:** Media server users, for example with a sleeping NAS or on Wi-Fi.
 - **What happens:**
