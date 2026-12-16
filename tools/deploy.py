@@ -38,13 +38,14 @@ sys.path.insert(0, os.path.join(ROOT, 'tests'))
 
 from debugclient import DEFAULT_PORT, CommandError, DebugClient, parse_address  # noqa: E402
 
-# The Debug build, whose debug server (which deploying needs) starts on.
 PACKAGE = os.path.join(ROOT, 'src', 'Silverdash360', 'bin', 'Release', 'xbox')
 FALLBACK_TARGET = '/Hdd1/Apps/Silverdash360'
 STAGING = '_update'
 MANIFEST = '.deploy-manifest.json'
 DEPLOY_ID = '.deploy-id'
 MARKER = 'deploy-install.txt'
+# Beside default.xex, turns the debug server on for that run.
+DEBUG_SERVER = 'debug-server'
 
 
 def log(text):
@@ -261,6 +262,8 @@ def main():
             set_aside_stale_images(ftp, target, install, files)
             marker = ['silverdash360-install 1', 'target ' + target]
             marker += ['file ' + name.replace('/', '\\') for name in install + [MANIFEST, DEPLOY_ID]]
+            # So a staged build whose install fails can say why, whatever the settings have.
+            ftp.write(staging + '/' + DEBUG_SERVER, b'')
             ftp.write(staging + '/' + MARKER, ('\n'.join(marker) + '\n').encode('utf-8'))
             log('The staged build will install %d files into %s' % (len(install), target))
             launch = staging

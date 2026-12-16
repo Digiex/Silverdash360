@@ -46,6 +46,8 @@ public static class Program
         XboxApp.ExitOnBackAndStart = false;
         // Exceptions on other threads and unobserved tasks', logged (Core/Crashes.cs); the UI thread's in Dashboard.Start.
         Crashes.Watch();
+        // A build tools/deploy.py staged copies itself into the dashboard's folder and starts from there.
+        InstallStaged();
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.
         Silverdash360.Services.DisplayModes.Restore();
         // The language first: it orders the fonts.
@@ -75,6 +77,26 @@ public static class Program
             ["Noto Sans KR"] = "NotoSansKR-Avalonia.ttf",
         };
         AppFonts.Use(builder, "Silverdash360", "Fonts", "Noto Sans", cjk, later);
+    }
+
+    // Before anything is drawn: the splash stays up while the files are copied. Where the install fails the dashboard
+    // starts here, in the staging folder, so that its debug server can say why (app.location's installError).
+    static void InstallStaged()
+    {
+        try
+        {
+            Silverdash360.Debugging.SelfInstall.Plan plan = Silverdash360.Debugging.SelfInstall.Pending();
+            if (plan == null)
+            {
+                Silverdash360.Debugging.SelfInstall.ClearStarted();
+                return;
+            }
+            Silverdash360.Debugging.SelfInstall.Run(plan, text => { });
+        }
+        catch (Exception e)
+        {
+            Log.Write("Install marker unreadable: {0}", e.Message);
+        }
     }
 }
 
