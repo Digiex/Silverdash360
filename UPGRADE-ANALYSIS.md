@@ -4,15 +4,15 @@ Date: 2026-12-13
 
 ## Status of every item
 
-As of 2026-12-16: 25 fixed, 15 partly, 28 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes docs fixed only in English.
+As of 2026-12-17: 42 fixed, 23 partly, 3 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes docs fixed only in English.
 
 | Item | What | Severity | Fixed | Note |
 |---|---|---|---|---|
 | [1.1](#up-ftp) | FTP no longer starts with the dashboard, and the saved FTP user name and password are ignored | High | **Yes** |  |
-| [1.2](#up-rollback) | There is no way back to Silverlight: the first Avalonia start deletes the Silverlight `default.xex.old`, and `bak` keeps only DLLs | Medium | Untested |  |
-| [1.3](#up-bridge-loop) | The bridge installs at every start with no way out, so a lasting failure repeats a 31 MB download and an error screen at each boot | Medium | Untested |  |
+| [1.2](#up-rollback) | There is no way back to Silverlight: the first Avalonia start deletes the Silverlight `default.xex.old`, and `bak` keeps only DLLs | Medium | **Yes** |  |
+| [1.3](#up-bridge-loop) | The bridge installs at every start with no way out, so a lasting failure repeats a 31 MB download and an error screen at each boot | Medium | **Yes** |  |
 | [1.4](#up-assets) | The upgrade chain depends on `AutoUpdate.zip` being the first `.zip` in the release's asset list, and nothing checks that | Medium | Partial |  |
-| [1.5](#up-firststart) | First starts after the move: the bridge was once seen to exit to the console's shell, and the first Avalonia start runs with about 70 Silverlight DLLs still in the folder | Low | Untested |  |
+| [1.5](#up-firststart) | First starts after the move: the bridge was once seen to exit to the console's shell, and the first Avalonia start runs with about 70 Silverlight DLLs still in the folder | Low | **Yes** |  |
 | [1.6](#up-swap) | A power cut during the file swap can leave a mix of Silverlight and Avalonia files, and the next start deletes the `.old` copies | Low | No |  |
 | [1.7](#up-leftovers) | `bak` is never deleted, Silverlight files that are not DLLs stay behind, and nothing checks free space | Low | No |  |
 | [1.8](#up-welcome) | Every upgrader sees the welcome screen again, and its new clock-sync row is in English in every language except Finnish | Medium | Intended | Shows what's new, on purpose |
@@ -29,28 +29,28 @@ As of 2026-12-16: 25 fixed, 15 partly, 28 with the code done but not tested, 1 a
 | [2.4](#lack-interlaced) | On 480i, 576i and 1080i outputs the Guide and XAM screens don't appear | High | **Yes** | Fixed in xsdk; not checked in Silverdash |
 | [2.5](#lack-strings) | 130 new strings are in English in every translation, including the hub's store header, and update errors are no longer translated | High | **Yes** |  |
 | [2.6](#lack-tc-font) | Traditional Chinese has no Traditional font: the UI uses Simplified glyph shapes, and about 38% of common Big5 characters show as boxes | High | **Yes** |  |
-| [2.7](#lack-cjk) | Japanese and Korean coverage shrank to subsets, common title symbols are in no font, and CJK fonts load on the UI thread | Medium | Untested |  |
+| [2.7](#lack-cjk) | Japanese and Korean coverage shrank to subsets, common title symbols are in no font, and CJK fonts load on the UI thread | Medium | Partial |  |
 | [2.8](#lack-keyboard) | The search keyboard lost each language's letters (ÅÄÖ, ÄÖÜß, Cyrillic, Greek) and shows English key names | Medium | **Yes** |  |
 | [2.9](#lack-artcache) | Box art is no longer downloaded in the background for offline use (`MarketplaceArtCache` is never constructed) | Medium | **Yes** |  |
 | [2.10](#lack-remote) | Media remote buttons and trigger winding no longer work in the player | Medium | Untested |  |
 | [2.11](#lack-video-decode) | Video and audio now decode in software with FFmpeg; HD playback and the Windows Media formats are not verified on hardware | Medium | **Yes** |  |
 | [2.12](#lack-adkmedia-retail) | The music and video stack has never run on a retail RGH or JTAG console | Medium | No |  |
 | [2.13](#lack-1080i) | On 1080i, the frame is shrunk onto the kernel's front buffer and then scaled up, so it is softer than 720p scaled to 1080i (inferred) | Medium | Partial | Scaled directly now; sharpness not compared |
-| [2.14](#lack-aspect) | Video ignores the sample aspect ratio, and 4:3 video on a 4:3 TV is boxed on all four sides | Medium | Untested |  |
+| [2.14](#lack-aspect) | Video ignores the sample aspect ratio, and 4:3 video on a 4:3 TV is boxed on all four sides | Medium | **Yes** |  |
 | [2.15](#lack-display-geometry) | Display geometry gaps: 4:3 SD shows the UI at half size, VGA modes of other aspect ratios are stretched, and the safe area does not adapt to overscan | Low | Partial | Letterbox fixed; small UI on 4:3 SD and safe area remain |
-| [2.16](#lack-pictures) | Pictures are decoded to 1280 px wide, so they are softer on 1080p and narrow images are upscaled in memory | Low | Untested |  |
-| [2.17](#lack-splash) | The splash screen no longer waits for the hub's content | Low | Untested |  |
-| [2.18](#lack-status) | The hub status line no longer shows "Reading content" or clears when the section changes | Low | Untested |  |
-| [2.19](#lack-dlna-res) | Media server items now play the first resource, even when the server also offers a transcode | Low | Untested |  |
+| [2.16](#lack-pictures) | Pictures are decoded to 1280 px wide, so they are softer on 1080p and narrow images are upscaled in memory | Low | **Yes** |  |
+| [2.17](#lack-splash) | The splash screen no longer waits for the hub's content | Low | **Yes** |  |
+| [2.18](#lack-status) | The hub status line no longer shows "Reading content" or clears when the section changes | Low | **Yes** |  |
+| [2.19](#lack-dlna-res) | Media server items now play the first resource, even when the server also offers a transcode | Low | **Yes** |  |
 | [2.20](#lack-tracks) | The new containers play without subtitles or a choice of audio track | Low | **Yes** |  |
-| [2.21](#lack-drm) | Downloaded Xbox Live videos fall back to the largest file in the package, and protected ones fail with an FFmpeg error | Low | Untested |  |
-| [2.22](#lack-dimming) | The player never stops the console's screen dimming or auto-off (possible regression) | Low | Untested |  |
-| [2.23](#lack-formatting) | Number and size formatting: the clock and decimals probably use the invariant culture, and store sizes have "MB" hard-coded | Low | Untested |  |
+| [2.21](#lack-drm) | Downloaded Xbox Live videos fall back to the largest file in the package, and protected ones fail with an FFmpeg error | Low | **Yes** |  |
+| [2.22](#lack-dimming) | The player never stops the console's screen dimming or auto-off (possible regression) | Low | Partial |  |
+| [2.23](#lack-formatting) | Number and size formatting: the clock and decimals probably use the invariant culture, and store sizes have "MB" hard-coded | Low | **Yes** |  |
 | [2.24](#lack-perf) | Performance: section changes have much worse worst-case frames, the shipping `.ni.dll` build is the slower variant, and memory use is higher | Medium | No |  |
 | [3.1](#beh-crash) | Any unhandled exception on the UI thread or in an input handler ends the dashboard; in 0.5.0 it was logged, shown in the footer, and the dashboard kept running | High | **Yes** |  |
 | [3.2](#beh-keyboard-throw) | Opening XAM's keyboard within about 0.4 s of the Guide or a dialog closing throws out of the frame loop and ends the dashboard | High | **Yes** |  |
 | [3.3](#beh-chord) | Holding Back and Start together for one second quits the dashboard (the ADK's default exit chord is left on) | Medium | **Yes** |  |
-| [3.4](#beh-deadzones) | Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections | Medium | Untested |  |
+| [3.4](#beh-deadzones) | Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections | Medium | **Yes** |  |
 | [3.5](#beh-repeat) | Held D-pad, stick and trigger scroll at different speeds, and a new quick-scroll mode hides the selection | Medium | No |  |
 | [3.6](#beh-displaymode) | A saved display mode is forced at every start without checking that the TV can show it | Medium | Partial | Recovery is documented; the TV still isn't checked |
 | [3.7](#beh-launchfail) | About 1 launch in 25 on the devkit did not come up, and no error was kept | Medium | No |  |
@@ -58,32 +58,32 @@ As of 2026-12-16: 25 fixed, 15 partly, 28 with the code done but not tested, 1 a
 | [3.9](#beh-clocksync) | Clock sync is new and on by default: it tries once, accepts an unauthenticated reply, and the bridge lacks it | Low | No |  |
 | [3.10](#beh-keyboard-user) | XAM's keyboard goes to the first signed-in profile's controller, while Silverdash reads only slot 1 | Low | Untested |  |
 | [3.11](#beh-input-edge) | Input edge cases: holds that continue after a disconnect or the Guide opening, the Guide button reaching the app, and one controller read per frame | Low | Untested |  |
-| [3.12](#beh-guide-frames) | While the Guide is open, the dashboard keeps animating, reading the library and playing video, and presents every frame | Low | Untested |  |
+| [3.12](#beh-guide-frames) | While the Guide is open, the dashboard keeps animating, reading the library and playing video, and presents every frame | Low | Partial |  |
 | [3.13](#beh-exit-retail) | Leaving the dashboard on retail: one ADK app hung the console on its way back, exiting with the Guide open hangs, and Xbox Home has no recorded test | Low | No |  |
 | [3.14](#beh-launch-untested) | Launching content packages, and Return to the Xbox Dashboard, have no recorded run on this build | Low | No |  |
 | [3.15](#beh-navigation) | Navigation changes: a new Store section shifts the section positions, and shelf options open a menu for choices with more than two values | Low | No |  |
 | [3.16](#beh-xenia-system) | System settings crash in the xenia emulator, which ends the app | Low | No |  |
 | [4.1](#risk-retire) | The start-up tidy-up moves plugin and shell DLL copies into `bak` at every start, so their native images are lost, causing a recompile and restart or a fall-back to the JIT (inferred) | High | **Yes** |  |
 | [4.2](#risk-uninstall) | The store removes an installed app the index no longer lists with one press of A, deleting its whole folder and saves without asking | High | **Yes** | Not run on a console yet |
-| [4.3](#risk-plugin-callbacks) | Some plugin callbacks run on the UI thread without a guard, so a throw ends the dashboard, although PLUGINS.md says every call is wrapped | Medium | Untested |  |
-| [4.4](#risk-plugin-stale) | A plugin's native image goes out of date at every Silverdash update and silently runs on the JIT from then on | Medium | Untested |  |
+| [4.3](#risk-plugin-callbacks) | Some plugin callbacks run on the UI thread without a guard, so a throw ends the dashboard, although PLUGINS.md says every call is wrapped | Medium | Partial |  |
+| [4.4](#risk-plugin-stale) | A plugin's native image goes out of date at every Silverdash update and silently runs on the JIT from then on | Medium | **Yes** |  |
 | [4.5](#risk-plugin-compile) | Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs | Medium | **Yes** |  |
 | [4.6](#risk-plugin-name) | A plugin named like a package DLL that isn't loaded yet overwrites that DLL beside `default.xex` | Medium | No |  |
-| [4.7](#risk-store-compat) | The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1 | Medium | Untested |  |
+| [4.7](#risk-store-compat) | The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1 | Medium | **Yes** |  |
 | [4.8](#risk-store-timeout) | Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts | Medium | **Yes** |  |
 | [4.9](#risk-store-integrity) | Feed items and anything without a SHA-256 are installed with no integrity check, "attested" is display-only, and the index is unsigned | Medium | No |  |
-| [4.10](#risk-dlna-hang) | Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback | Medium | Untested |  |
+| [4.10](#risk-dlna-hang) | Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback | Medium | **Yes** |  |
 | [4.11](#risk-recent-times) | The recent list mixes UTC plugin times with console-local profile times, and plugin titles appear in every profile's played list | Medium | **Yes** |  |
-| [4.12](#risk-store-storage) | Store storage: staging folders left by crashes are never cleaned, no install checks free space, and the icon cache is unbounded | Low | Untested |  |
+| [4.12](#risk-store-storage) | Store storage: staging folders left by crashes are never cleaned, no install checks free space, and the icon cache is unbounded | Low | Partial |  |
 | [4.13](#risk-store-ux) | Store behaviour: the replace question blocks the install worker, a different hash always counts as an update, and items that can't be installed are listed | Low | No |  |
-| [4.14](#risk-plugin-cleanup) | Removing a plugin leaves its native-image files and address range behind, and shelves filtered to it go empty | Low | Untested |  |
-| [4.15](#risk-aot-failures) | Native-image failures are not recovered: a truncated `.s` makes the plugin fail at every start, a lost image keeps it on the JIT, and missing app images go unnoticed | Low | Untested |  |
-| [4.16](#risk-plugin-launch) | Plugins are stopped before a launch even when the launch then fails, and stay marked Running | Low | Untested |  |
-| [4.17](#risk-shell-fail) | A shell plugin that fails to load drops to the hub silently, and is retried at every start | Low | Untested |  |
-| [4.18](#risk-jit-pool) | A full JIT pool ends the app (exit status 3) | Low | Untested | A fault in native code leaves only the log |
+| [4.14](#risk-plugin-cleanup) | Removing a plugin leaves its native-image files and address range behind, and shelves filtered to it go empty | Low | **Yes** |  |
+| [4.15](#risk-aot-failures) | Native-image failures are not recovered: a truncated `.s` makes the plugin fail at every start, a lost image keeps it on the JIT, and missing app images go unnoticed | Low | **Yes** |  |
+| [4.16](#risk-plugin-launch) | Plugins are stopped before a launch even when the launch then fails, and stay marked Running | Low | Partial |  |
+| [4.17](#risk-shell-fail) | A shell plugin that fails to load drops to the hub silently, and is retried at every start | Low | Partial |  |
+| [4.18](#risk-jit-pool) | A full JIT pool ends the app (exit status 3) | Low | Partial | A fault in native code leaves only the log |
 | [4.19](#risk-relay) | The plugin relay replays plugin headers to anyone who holds a run's token, and caps HLS at 3 Mbit/s | Low | No |  |
 | [4.20](#risk-plugin-strings) | The bundled plugins have no translations, and plugin text outside the font subsets shows boxes | Low | No |  |
-| [4.21](#risk-log-growth) | `default.log` grows without limit, and past 1 MB a heartbeat line can stall the UI thread | Low | Untested |  |
+| [4.21](#risk-log-growth) | `default.log` grows without limit, and past 1 MB a heartbeat line can stall the UI thread | Low | **Yes** |  |
 | [5.1](#docs-install) | The installing page, README and site home still send users to the Silverlight base package, and nothing says which of the three release zips to download | High | Partial | English done; translations old |
 | [5.2](#docs-updating) | updating.md does not describe the move from 0.5.0 and still gives XboxNGen and NativeImage.txt advice that is now harmful | High | Partial | English done; translations old |
 | [5.3](#docs-troubleshooting) | Troubleshooting checks for Silverlight runtime files, and covers none of the Avalonia build's failures, escape hatches or new files | High | Partial | English done; translations old |
@@ -173,7 +173,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-rollback"></a>
 **1.2 There is no way back to Silverlight: the first Avalonia start deletes the Silverlight `default.xex.old`, and `bak` keeps only DLLs**
 
-- **Status:** Code done (2026-12-16), not tested yet: an update, the bridge's and the dashboard's own, moves every file it replaces into `bak` (3a1368a; the bridge's 8b2bf3b), so `bak` holds the version before, whole, until the next update. troubleshooting.md says how to go back.
+- **Status:** Fixed (2026-12-17), checked on the devkit: an update, the bridge's and the dashboard's own, moves every file it replaces into `bak` (3a1368a; the bridge's 8b2bf3b), so `bak` holds the version before, whole, until the next update. troubleshooting.md says how to go back.
 - **Severity:** Medium
 - **Who it affects:** 0.5.0 users whose console does not run the Avalonia build well.
 - **What happens:**
@@ -193,7 +193,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-bridge-loop"></a>
 **1.3 The bridge installs at every start with no way out, so a lasting failure repeats a 31 MB download and an error screen at each boot**
 
-- **Status:** Code done (2026-12-16), not tested yet (the bridge's 8b2bf3b): the bridge installs by itself once for each release. When that fails, its next start shows the ordinary update screen, with Update now, Later and Skip this version.
+- **Status:** Fixed (2026-12-17), checked on the devkit (the bridge's 8b2bf3b): the bridge installs by itself once for each release. When that fails, its next start shows the ordinary update screen, with Update now, Later and Skip this version.
 - **Severity:** Medium
 - **Who it affects:** 0.5.0 users whose install of the Avalonia package keeps failing.
 - **What happens:**
@@ -231,7 +231,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="up-firststart"></a>
 **1.5 First starts after the move: the bridge was once seen to exit to the console's shell, and the first Avalonia start runs with about 70 Silverlight DLLs still in the folder**
 
-- **Status:** Code done (2026-12-16), not tested yet (the bridge's 8b2bf3b, 3a1368a): the update moves the DLLs the new version doesn't list into `bak` before the new version starts, so its first start has none of the Silverlight ones. The bridge's one early exit, after 0.5.0 installed it, was not seen again; updating.md says to start Silverdash360 again if it closes.
+- **Status:** Fixed (2026-12-17), checked on the devkit (the bridge's 8b2bf3b, 3a1368a): the update moves the DLLs the new version doesn't list into `bak` before the new version starts, so its first start has none of the Silverlight ones. The bridge's one early exit, after 0.5.0 installed it, was not seen again; updating.md says to start Silverdash360 again if it closes.
 - **Severity:** Low
 - **Who it affects:** 0.5.0 users during the move. Users who copy updates by PC are affected again at each copy.
 - **What happens:**
@@ -525,7 +525,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-cjk"></a>
 **2.7 Japanese and Korean coverage shrank to subsets, common title symbols are in no font, and CJK fonts load on the UI thread**
 
-- **Status:** Code done (2026-12-16), not tested yet (412a39a): a small symbols font (`NotoSansSymbols-Avalonia.ttf`) has the symbols, arrows and circled numbers, and comes before the CJK fonts. The CJK order follows the console's language when the one shown isn't CJK. The kit reads only each font's table of characters until a text needs it, off the UI thread, and the console language's font is read ahead (ADK 106b7b0).
+- **Status:** Partly checked on the devkit (2026-12-17: the symbols and the CJK text show; the CJK order not looked at in each language) (412a39a): a small symbols font (`NotoSansSymbols-Avalonia.ttf`) has the symbols, arrows and circled numbers, and comes before the CJK fonts. The CJK order follows the console's language when the one shown isn't CJK. The kit reads only each font's table of characters until a text needs it, off the UI thread, and the console language's font is read ahead (ADK 106b7b0).
 - **Severity:** Medium
 - **Who it affects:** CJK users, and anyone with titles that use symbols such as ★, ①, Ⅱ or arrows, or Vietnamese letters.
 - **What happens:**
@@ -580,7 +580,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-remote"></a>
 **2.10 Media remote buttons and trigger winding no longer work in the player**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7, ADK 8f6cd45): the kit raises the media remote's buttons, USB keyboards and chatpads as events. The player takes them all, with the triggers winding again; elsewhere play is A, the skip buttons LB and RB, and fast forward and rewind move a screen. A keyboard's arrows, Enter, Escape and Page keys work everywhere, and typing goes into text fields and the search keyboard.
+- **Status:** Code done (2026-12-16), not tested with the hardware: needs a media remote, a USB keyboard and a chatpad (0df1db7, ADK 8f6cd45): the kit raises the media remote's buttons, USB keyboards and chatpads as events. The player takes them all, with the triggers winding again; elsewhere play is A, the skip buttons LB and RB, and fast forward and rewind move a screen. A keyboard's arrows, Enter, Escape and Page keys work everywhere, and typing goes into text fields and the search keyboard.
 - **Severity:** Medium
 - **Who it affects:** Users of the Universal Media Remote, and users used to winding with the triggers.
 - **What happens:**
@@ -660,7 +660,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-aspect"></a>
 **2.14 Video ignores the sample aspect ratio, and 4:3 video on a 4:3 TV is boxed on all four sides**
 
-- **Status:** Code done (2026-12-16), not tested yet (ADK): the player shows a video at its own aspect ratio, the sample aspect ratio included, and fills a 4:3 screen with 4:3 video.
+- **Status:** Fixed (2026-12-17), checked on the devkit (ADK): the player shows a video at its own aspect ratio, the sample aspect ratio included, and fills a 4:3 screen with 4:3 video.
 - **Severity:** Medium
 - **Who it affects:** Users with anamorphic SD files (720x480 or 720x576 at 16:9, DVD-style) or 1440x1080 HDV, and 4:3 TV users.
 - **What happens:**
@@ -697,7 +697,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-pictures"></a>
 **2.16 Pictures are decoded to 1280 px wide, so they are softer on 1080p and narrow images are upscaled in memory**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7): a picture is decoded at the screen's size and never larger than it is.
+- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7): a picture is decoded at the screen's size and never larger than it is.
 - **Severity:** Low
 - **Who it affects:** Picture viewer users, especially on 1080p.
 - **What happens:**
@@ -712,7 +712,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-splash"></a>
 **2.17 The splash screen no longer waits for the hub's content**
 
-- **Status:** Code done (2026-12-16), not tested yet (cda74ac): the splash stays until the first page shows its content, 10 s at most, then fades.
+- **Status:** Fixed (2026-12-17), checked on the devkit (cda74ac): the splash stays until the first page shows its content, 10 s at most, then fades: 4.3 s on the devkit. The other sections are built after it.
 - **Severity:** Low
 - **Who it affects:** Everyone, at start.
 - **What happens:** 0.5.0 kept the splash up until the hub showed content and images had loaded (up to 10 s), then faded it over 700 ms. The ADK splash ends at the first frame unless the app holds it, and Silverdash never calls `SplashScreen.Hold`, so users see the hub build up with covers popping in.
@@ -724,7 +724,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-status"></a>
 **2.18 The hub status line no longer shows "Reading content" or clears when the section changes**
 
-- **Status:** Code done (2026-12-16), not tested yet (cda74ac): the hub says it's reading content again, and the line clears when the section changes.
+- **Status:** Fixed (2026-12-17), checked on the devkit (cda74ac): the hub says it's reading content again, and the line clears when the section changes or the reading ends.
 - **Severity:** Low
 - **Who it affects:** Everyone.
 - **What happens:** 0.5.0 reset the status line on every section change. Now, moving from a shelf to Media, Store or Settings leaves the previous title's name in the footer, and the "reading content" hint is gone. `Hub.ReadingContent` is unused.
@@ -736,7 +736,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-dlna-res"></a>
 **2.19 Media server items now play the first resource, even when the server also offers a transcode**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7): of a server's forms of an item, the player takes the first the console can keep up with, and the first one when none is.
+- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7): of a server's forms of an item, the player takes the first the console can keep up with, and the first one when none is.
 - **Severity:** Low
 - **Who it affects:** Users whose media server offers an original in an unusual container (MKV, AVI, TS) followed by a transcoded MP4.
 - **What happens:** 0.5.0 skipped resources with an unknown MIME type, so it played the transcode. The Avalonia build accepts the original, which may be heavier to decode. Neither build chooses a resource by resolution or bitrate.
@@ -760,7 +760,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-drm"></a>
 **2.21 Downloaded Xbox Live videos fall back to the largest file in the package, and protected ones fail with an FFmpeg error**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7): downloaded TV episodes keep the video outside the package, in `Data0000` files of 10 MB beside it, which is why none was found. They are read as one file now. An encrypted video says it's copy-protected.
+- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7): downloaded TV episodes keep the video outside the package, in `Data0000` files of 10 MB beside it, which is why none was found. They are read as one file now. An encrypted video says it's copy-protected.
 - **Severity:** Low
 - **Who it affects:** Users with downloaded marketplace videos.
 - **What happens:** When no file in the package has a video extension, the Avalonia build hands FFmpeg the largest file over 1 MB. FFmpeg has no DRM support, so protected videos now show an FFmpeg error instead of 0.5.0's "no video in this download". Whether 0.5.0 could play protected downloads is not known.
@@ -772,7 +772,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-dimming"></a>
 **2.22 The player never stops the console's screen dimming or auto-off (possible regression)**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7, ADK): the kit turns the console's dimming off and on as the console's dashboard does (`ScreenSaver.Suppressed`), and the player does so while a video plays.
+- **Status:** Partly checked on the devkit (2026-12-17: the kit reports the dimming off while a video plays and on when paused; whether the TV stays bright was not watched) (0df1db7, ADK): the kit turns the console's dimming off and on as the console's dashboard does (`ScreenSaver.Suppressed`), and the player does so while a video plays.
 - **Severity:** Low
 - **Who it affects:** Users watching long videos without touching the controller.
 - **What happens:** Neither build's own code suppresses inactivity. Whether Silverlight's `MediaTransport` held off dimming is not known.
@@ -784,7 +784,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-formatting"></a>
 **2.23 Number and size formatting: the clock and decimals probably use the invariant culture, and store sizes have "MB" hard-coded**
 
-- **Status:** Code done (2026-12-16), not tested yet (412a39a): dates, times, numbers and sizes are written with the shown language's culture. The console's .NET has no culture data of its own, so Silverdash has the few patterns it needs (`Core/CultureData.cs`).
+- **Status:** Fixed (2026-12-17), checked on the devkit (412a39a): dates, times, numbers and sizes are written with the shown language's culture. The console's .NET has no culture data of its own, so Silverdash has the few patterns it needs (`Core/CultureData.cs`).
 - **Severity:** Low
 - **Who it affects:** Non-English users.
 - **What happens:**
@@ -887,7 +887,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-deadzones"></a>
 **3.4 Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections**
 
-- **Status:** Code done (2026-12-16), not tested yet (ADK 8f6cd45): sticks have the Silverlight runtime's radial cut at 15000 with what's left rescaled, and triggers its cut at 30.
+- **Status:** Fixed (2026-12-17), checked on the devkit (ADK 8f6cd45): sticks have the Silverlight runtime's radial cut at 15000 with what's left rescaled, and triggers its cut at 30.
 - **Severity:** Medium
 - **Who it affects:** Everyone, and especially owners of worn controllers with stick drift.
 - **What happens:**
@@ -1004,7 +1004,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-keyboard-user"></a>
 **3.10 XAM's keyboard goes to the first signed-in profile's controller, while Silverdash reads only slot 1**
 
-- **Status:** Code done (2026-12-16), not tested yet (ADK 46f0d86): the console's keyboard and dialogs go to the controller that pressed last.
+- **Status:** Code done (2026-12-16), not tested with the hardware: needs two controllers (ADK 46f0d86): the console's keyboard and dialogs go to the controller that pressed last.
 - **Severity:** Low
 - **Who it affects:** Users with a profile signed in on slot 2-4 and nobody on slot 1.
 - **What happens:**
@@ -1018,7 +1018,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-input-edge"></a>
 **3.11 Input edge cases: holds that continue after a disconnect or the Guide opening, the Guide button reaching the app, and one controller read per frame**
 
-- **Status:** Code done (2026-12-16), not tested yet (ADK 8f6cd45, 46f0d86): the controllers are read on a thread every 8 ms with presses kept between frames. Everything is let go when a controller goes or the Guide opens, stays held back until it's all at rest after it closes, and the Guide button raises nothing.
+- **Status:** Code done (2026-12-16), not tested with the hardware: short presses checked with an emulated pad; unplugging needs a real one (ADK 8f6cd45, 46f0d86): the controllers are read on a thread every 8 ms with presses kept between frames. Everything is let go when a controller goes or the Guide opens, stays held back until it's all at rest after it closes, and the Guide button raises nothing.
 - **Severity:** Low
 - **Who it affects:** Edge cases.
 - **What happens:**
@@ -1040,7 +1040,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-guide-frames"></a>
 **3.12 While the Guide is open, the dashboard keeps animating, reading the library and playing video, and presents every frame**
 
-- **Status:** Code done (2026-12-16), not tested yet (ADK 46f0d86, 0df1db7): animations stand still while the Guide or a dialog is open, and a video pauses and goes on after. Music goes on.
+- **Status:** Partly checked on the devkit (2026-12-17: the Guide pauses the video and it goes on after; the animations were not looked at) (ADK 46f0d86, 0df1db7): animations stand still while the Guide or a dialog is open, and a video pauses and goes on after. Music goes on.
 - **Severity:** Low
 - **Who it affects:** Everyone; the cost is not measured.
 - **What happens:**
@@ -1165,7 +1165,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-callbacks"></a>
 **4.3 Some plugin callbacks run on the UI thread without a guard, so a throw ends the dashboard, although PLUGINS.md says every call is wrapped**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c): everything a plugin supplies is called in a guard, which says "<plugin> failed" at the bottom of the screen.
+- **Status:** Partly checked on the devkit (2026-12-17: a plugin that throws when started fails alone; one that throws later was not tried) (272919c): everything a plugin supplies is called in a guard, which says "<plugin> failed" at the bottom of the screen.
 - **Severity:** Medium
 - **Who it affects:** Plugin users, and plugin authors.
 - **What happens:** Three plugin callbacks are called with no try/catch: a plugin's main settings entry (`entry.Run()` in `SettingsModule`), a media source's `Open` used as a menu entry's `Run`, and the Action setting in `PluginsPage`. An exception in any of them ends the app ([3.1](#beh-crash)). Plugins run in-process, so a throw on a plugin's own thread also ends the process.
@@ -1175,7 +1175,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-stale"></a>
 **4.4 A plugin's native image goes out of date at every Silverdash update and silently runs on the JIT from then on**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c, ADK 9371c26): an image is tied to the app and framework it was compiled against, so a new Silverdash compiles the plugins again.
+- **Status:** Fixed (2026-12-17), checked on the devkit (272919c, ADK 9371c26): an image is tied to the app and framework it was compiled against, so a new Silverdash compiles the plugins again.
 - **Severity:** Medium
 - **Who it affects:** Every plugin user, after their first app update.
 - **What happens:**
@@ -1190,7 +1190,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-compile"></a>
 **4.5 Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs**
 
-- **Status:** Fixed (2026-12-16), checked in Xenia with two plugins, not on the console yet (272919c, ADK 9371c26, runtime c5e676d): one restart compiles every new plugin and style, with a screen that names them in the language shown.
+- **Status:** Fixed (2026-12-16), checked on the devkit with two plugins and a style (272919c, ADK 9371c26, runtime c5e676d): one restart compiles every new plugin and style, with a screen that names them in the language shown.
 - **Severity:** Medium
 - **Who it affects:** Plugin and shell users.
 - **What happens:**
@@ -1224,7 +1224,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-store-compat"></a>
 **4.7 The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1**
 
-- **Status:** Code done (2026-12-16), not tested yet (69292c0): the store reads schemas from 1 up, keeps to entries whose `api` and `minSilverdash` fit this Silverdash, and checks a plugin package's before it replaces anything.
+- **Status:** Fixed (2026-12-17), checked on the devkit (69292c0): the store reads schemas from 1 up, keeps to entries whose `api` and `minSilverdash` fit this Silverdash, and checks a plugin package's before it replaces anything.
 - **Severity:** Medium
 - **Who it affects:** Store users after future updates of Silverdash or the store.
 - **What happens:**
@@ -1273,7 +1273,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-dlna-hang"></a>
 **4.10 Media server streams go straight to FFmpeg with no read timeout or reconnect, so a stalled server can block all later playback**
 
-- **Status:** Code done (2026-12-16), not tested yet (0df1db7, ADK): opening a video can be cancelled and gives up after 15 s.
+- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7, ADK): opening a video can be cancelled and gives up after 15 s.
 - **Severity:** Medium
 - **Who it affects:** Media server users, for example with a sleeping NAS or on Wi-Fi.
 - **What happens:**
@@ -1310,7 +1310,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-store-storage"></a>
 **4.12 Store storage: staging folders left by crashes are never cleaned, no install checks free space, and the icon cache is unbounded**
 
-- **Status:** Code done (2026-12-16), not tested yet (69292c0): the size cap holds for downloads, store pictures are capped and only a small number kept, and a blocked read ends when it's cancelled.
+- **Status:** Partly checked on the devkit (2026-12-17: store suite, with a cancelled install; leftovers and the picture cap were not looked at) (69292c0): the size cap holds for downloads, store pictures are capped and only a small number kept, and a blocked read ends when it's cancelled.
 - **Severity:** Low
 - **Who it affects:** Store users.
 - **What happens:**
@@ -1343,7 +1343,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-cleanup"></a>
 **4.14 Removing a plugin leaves its native-image files and address range behind, and shelves filtered to it go empty**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c, ADK 9371c26): an image that's broken or lost is written again or left to the JIT, without an exception.
+- **Status:** Fixed (2026-12-17), checked on the devkit (272919c, ADK 9371c26): an image that's broken or lost is written again or left to the JIT, without an exception.
 - **Severity:** Low
 - **Who it affects:** Users who add and remove plugins.
 - **What happens:**
@@ -1360,7 +1360,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-aot-failures"></a>
 **4.15 Native-image failures are not recovered: a truncated `.s` makes the plugin fail at every start, a lost image keeps it on the JIT, and missing app images go unnoticed**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c, ADK 9371c26): the images of plugins and styles that are gone are deleted at the start, and their addresses freed.
+- **Status:** Fixed (2026-12-17), checked on the devkit (272919c, ADK 9371c26): the images of plugins and styles that are gone are deleted at the start, and their addresses freed.
 - **Severity:** Low
 - **Who it affects:** Users after a power cut or a full drive.
 - **What happens:**
@@ -1378,7 +1378,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-plugin-launch"></a>
 **4.16 Plugins are stopped before a launch even when the launch then fails, and stay marked Running**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c): plugins are stopped, for 2 s at most, before Silverdash leaves for a title or starts again, and started again when the title didn't start.
+- **Status:** Partly checked on the devkit (2026-12-17: plugins stop and a title starts; a title that fails to start was not provoked) (272919c): plugins are stopped, for 2 s at most, before Silverdash leaves for a title or starts again, and started again when the title didn't start.
 - **Severity:** Low
 - **Who it affects:** Plugin users.
 - **What happens:**
@@ -1393,7 +1393,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-shell-fail"></a>
 **4.17 A shell plugin that fails to load drops to the hub silently, and is retried at every start**
 
-- **Status:** Code done (2026-12-16), not tested yet (272919c): a style that fails is named in the hub's status line with the reason, and isn't tried again until it or the choice changes.
+- **Status:** Partly checked on the devkit (2026-12-17: a style that throws gives the hub instead; the line naming it was not seen) (272919c): a style that fails is named in the hub's status line with the reason, and isn't tried again until it or the choice changes.
 - **Severity:** Low
 - **Who it affects:** Shell users, especially after a `ShellRegistry.ApiVersion` bump.
 - **What happens:**
@@ -1405,7 +1405,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-jit-pool"></a>
 **4.18 A full JIT pool ends the app (exit status 3)**
 
-- **Status:** Code done (2026-12-16), not tested yet (ADK 46f0d86, runtime c5e676d, xsdk 3224603): PLUGINS.md has the pool's limit. The previous run's log is kept as `default.log.last`, the host writes why it ended to `last-exit.txt`, and the console's message box shows the reason, the exit code and the log's name, at once or at the next start. A fault in native code leaves only the log.
+- **Status:** Partly checked on the devkit (2026-12-17: after an abort, the box comes at the next start with the code and the log's name) (ADK 46f0d86, runtime c5e676d, xsdk 3224603): PLUGINS.md has the pool's limit. The previous run's log is kept as `default.log.last`, the host writes why it ended to `last-exit.txt`, and the console's message box shows the reason, the exit code and the log's name, at once or at the next start. A fault in native code leaves only the log.
 - **Severity:** Low
 - **Who it affects:** Plugin users, and plugin authors.
 - **What happens:**
@@ -1448,7 +1448,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="risk-log-growth"></a>
 **4.21 `default.log` grows without limit, and past 1 MB a heartbeat line can stall the UI thread**
 
-- **Status:** Code done (2026-12-16), not tested yet (cda74ac, xsdk 3224603): the heartbeat line is written only while the debug server is on, and the host's log stops at 1 MB.
+- **Status:** Fixed (2026-12-17), checked on the devkit (cda74ac, xsdk 3224603): the heartbeat line is written only while the debug server is on, and the host's log stops at 1 MB.
 - **Severity:** Low
 - **Who it affects:** Long sessions.
 - **What happens:** xsdk reserves 1 MB for the log, then grows it 16 KB at a time. The heartbeat writes from the UI thread every 5 s. 0.5.0's log had the same per-write cost from its first byte, so this is no worse than before.
