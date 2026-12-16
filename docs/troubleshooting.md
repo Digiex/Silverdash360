@@ -88,7 +88,7 @@ Silverdash360 keeps its settings, the library it read, the box art and its logs 
 
 - `Data\Logs\silverdash.log` is what Silverdash360 did in this run, and `silverdash.log.last` in the run before. They're written as it goes, so a crash leaves them whole up to that point.
 - `default.log` beside `default.xex` has the same lines and the runtime's own, from before Silverdash360 itself is running. It's the one to look at when it doesn't start. The run before's is `default.log.last`.
-- When Silverdash360 ends by itself because of an error, the console shows a message with the error's code and what's known about it. `last-exit.txt` keeps the same text.
+- When Silverdash360 ends by itself because of an error, the console shows a message with what went wrong, the exit code and which log to look in: at once, or when Silverdash360 is next started. A photo of it helps in a problem report. Some crashes leave no message, only the log.
 
 ## What's in the folder
 
@@ -98,7 +98,7 @@ The folder has Silverdash360 and everything it runs on. Beside the files from th
 |---|---|---|
 | `Data` | Your settings, library and art: see [Starting afresh](#starting-afresh) | Yes, but it starts afresh |
 | `bak` | The version before the last update: see [Going back](#going-back-to-the-version-before) | Yes |
-| `last-exit.txt` | Why the last run ended, when it ended by itself | Yes |
+| `last-exit.txt` | Why the last run ended by itself, for the message at the next start, which deletes it | Yes |
 | `default.log.last` | `default.log` from the run before | Yes |
 | `_release` | An update being unpacked | Yes, while no update is running. Each start deletes it |
 | `_update` | A build sent by the developers' tools | Yes |

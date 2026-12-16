@@ -75,7 +75,7 @@ body:
     attributes:
       label: Logs
       description: |
-        If it closed by itself or doesn't start: `default.log` (or `default.log.last`, from the run before) and `last-exit.txt`, beside `default.xex`. Otherwise:
+        If it closed by itself or doesn't start: `default.log` (or `default.log.last`, from the run before), beside `default.xex`, and a photo of the message the console showed, if it did. Otherwise:
         `Data\Logs\silverdash.log.last` in Silverdash360's folder on the console, from the run that went wrong (`silverdash.log` while it's still running). Copy it off with Silverdash360's FTP server and drag it in here. The logs have your gamertag and the names of your games in them.
   - type: textarea
     id: more
