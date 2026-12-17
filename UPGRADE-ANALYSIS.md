@@ -760,7 +760,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-drm"></a>
 **2.21 Downloaded Xbox Live videos fall back to the largest file in the package, and protected ones fail with an FFmpeg error**
 
-- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7): downloaded TV episodes keep the video outside the package, in `Data0000` files of 10 MB beside it, which is why none was found. They are read as one file now. An encrypted video says it's copy-protected.
+- **Status:** Fixed (2026-12-17), checked on the devkit (0df1db7): downloaded TV episodes keep the video outside the package, in `Data0000` files of 10 MB beside it, which is why none was found. They are read as one file now. An encrypted video says it's copy-protected. Checked again on 2026-12-18 with the kit's newer media library (FFmpeg-xenon be6ca05555, frame skipping in four levels): formats 24/24, media 10/10, the episode at 24 fps for 165 s with no frame dropped and free memory steady at about 95 MB, back to 210 MB after leaving the player.
 - **Severity:** Low
 - **Who it affects:** Users with downloaded marketplace videos.
 - **What happens:** When no file in the package has a video extension, the Avalonia build hands FFmpeg the largest file over 1 MB. FFmpeg has no DRM support, so protected videos now show an FFmpeg error instead of 0.5.0's "no video in this download". Whether 0.5.0 could play protected downloads is not known.

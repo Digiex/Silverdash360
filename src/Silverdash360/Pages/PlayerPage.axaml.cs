@@ -213,8 +213,9 @@ namespace Silverdash360.Pages
             }
             if (d.ContainsKey("skip"))
             {
-                string[] skips = { "nothing", "the loop filter", "the loop filter and non-reference frames" };
-                long skip = Math.Max(0, Math.Min(2, Long(d, "skip")));
+                string[] skips = { "nothing", "the loop filter", "the loop filter and every other non-reference frame",
+                    "the loop filter and all non-reference frames" };
+                long skip = Math.Max(0, Math.Min(skips.Length - 1, Long(d, "skip")));
                 text.AppendLine(string.Format("Decoder: {0} threads ({1}), {2} for the conversion; skipping {3}",
                     Get("decoder_threads"), Get("threading"), Get("scale_threads"), skips[skip]));
             }
