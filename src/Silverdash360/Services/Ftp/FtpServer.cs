@@ -48,6 +48,25 @@ namespace Silverdash360.Services.Ftp
         private volatile string password;
 
         public string UserName { get { return userName; } }
+
+        /// <summary>The user that logs in with any password while <see cref="AllowsAnonymous"/> is on.</summary>
+        public const string AnonymousUserName = "anonymous";
+
+        /// <summary>
+        /// Whether "anonymous" logs in with any password, as well as the user with the password: for scripts on the
+        /// LAN, by the debug server's ftp.anonymous. Never saved, so it's off again when the dashboard starts.
+        /// </summary>
+        public bool AllowsAnonymous
+        {
+            get { return allowsAnonymous; }
+            set
+            {
+                allowsAnonymous = value;
+                Log.Write("FTP: anonymous logins {0}", value ? "allowed until the dashboard starts again" : "refused");
+            }
+        }
+
+        private volatile bool allowsAnonymous;
         public string Password { get { return password; } }
         public bool IsRunning { get { return listener != null; } }
 

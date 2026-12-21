@@ -51,6 +51,7 @@ namespace Silverdash360.Debugging
                 return Http.OfflineMode ?? "off";
             });
             commands.Add("ftp.start", "[port]", "Starts the FTP server and gives its port, user and password.", FtpStart);
+            commands.Add("ftp.anonymous", "[on|off]", "Lets \"anonymous\" log in to the FTP server with any password, for scripts, until the dashboard starts again (on by default); off refuses it again. Starts the server if it isn't running.", FtpAnonymous);
             commands.Add("ftp.stop", "", "Stops the FTP server.", r =>
             {
                 context.Ftp.Stop();
@@ -161,6 +162,28 @@ namespace Silverdash360.Debugging
                 Xam.XamLoaderLaunchTitleEx(executable, device, null, 0);
             }) { IsBackground = true }.Start();
             return new JsonObject { { "launching", executable }, { "dDrive", device } };
+        }
+
+        private object FtpAnonymous(DebugRequest request)
+        {
+            string arg = request.Args.Count > 0 ? request.Args[0] : "on";
+            if (arg != "on" && arg != "off")
+            {
+                throw new DebugException("on or off, not " + arg + ".");
+            }
+            FtpServer ftp = context.Ftp;
+            ftp.AllowsAnonymous = arg == "on";
+            if (ftp.AllowsAnonymous && !ftp.IsRunning)
+            {
+                ftp.Start();
+            }
+            return new JsonObject
+            {
+                { "address", ftp.Address },
+                { "port", ftp.ListeningPort },
+                { "anonymous", ftp.AllowsAnonymous },
+                { "user", FtpServer.AnonymousUserName },
+            };
         }
 
         private object FtpStart(DebugRequest request)
