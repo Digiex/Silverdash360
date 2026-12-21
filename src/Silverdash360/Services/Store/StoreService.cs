@@ -128,6 +128,20 @@ namespace Silverdash360.Services.Store
             });
         }
 
+        /// <summary>Uses the index saved in Data as it is, without reading GitHub's: for a test with an index of its own.
+        /// False when there's none, or it can't be read.</summary>
+        public bool UseSaved()
+        {
+            StoreIndex saved = ReadSaved();
+            if (saved == null)
+            {
+                return false;
+            }
+            Index = saved;
+            OnChanged();
+            return true;
+        }
+
         /// <summary>Reads the index again when it was last read half an hour ago or more: for a store section shown.</summary>
         public void RefreshIfStale()
         {

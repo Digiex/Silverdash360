@@ -73,6 +73,11 @@ namespace Silverdash360.Lists
             foreach (StoreSection section in index.Sections)
             {
                 StoreSection s = section;
+                // A section with nothing that runs here, such as ConsoleMods.org's console homebrew on a PC, isn't shown.
+                if (!index.Apps.Any(a => a.Fits && a.Section == s.Id))
+                {
+                    continue;
+                }
                 entries.Add(new MenuEntry
                 {
                     Id = "store." + s.Id,

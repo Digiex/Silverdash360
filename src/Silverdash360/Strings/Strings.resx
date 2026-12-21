@@ -3625,6 +3625,10 @@ Restart now?</value>
     <value>It goes outside the Apps and Games folders, which Silverdash can't install yet</value>
     <comment>Why an item can't be installed</comment>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Made for {0}, it doesn't run here</value>
+    <comment>Why an item can't be installed: {0} is what it runs on, Xbox 360 or Windows</comment>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Shells can't be installed from the store yet</value>
     <comment>Why an item can't be installed</comment>

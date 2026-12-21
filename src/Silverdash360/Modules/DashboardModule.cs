@@ -121,7 +121,10 @@ namespace Silverdash360.Modules
                 c => new HomeModule(c),
 #if !SILVERDASH_PC
                 c => new MediaModule(c),
+#endif
+                // On a PC it lists what runs there: Windows and managed items (StoreApp.RunsHere).
                 c => new StoreModule(c),
+#if !SILVERDASH_PC
                 c => new ProfileModule(c),
 #endif
                 c => new SettingsModule(c),

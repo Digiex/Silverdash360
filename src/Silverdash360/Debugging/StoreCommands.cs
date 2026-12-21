@@ -27,6 +27,8 @@ namespace Silverdash360.Debugging
         public void Register(DebugCommandSet commands)
         {
             commands.Add("store.refresh", "", "Reads the store's index and what's installed again.", r => UiThread.Invoke(() => { Store.Refresh(); return (object)"reading"; }));
+            commands.Add("store.saved", "", "Uses the index saved in Data (store-index.json) without reading GitHub's, to test an index of one's own; the next store.refresh reads GitHub's again.",
+                r => UiThread.Invoke(() => (object)Store.UseSaved()));
             commands.Add("store.list", "[text]", "The store's apps (whose id or name has text): id, name, version, category, section, state.", List);
             commands.Add("store.installed", "", "What the store installed: id, version, folder, pending.", r => Installed());
             commands.Add("store.cancel", "", "Stops the install going on.", r => UiThread.Invoke(() => { Store.Cancel(); return (object)Store.Cancelled; }));
@@ -54,7 +56,7 @@ namespace Silverdash360.Debugging
                 .Select(a => (object)new Dictionary<string, object>
                 {
                     { "id", a.Id }, { "name", a.Name }, { "version", a.Version }, { "category", a.Category },
-                    { "format", a.Format }, { "section", a.Section }, { "install", a.Install },
+                    { "format", a.Format }, { "platform", a.Platform }, { "section", a.Section }, { "install", a.Install },
                     { "state", Store.StateOf(a).ToString() }, { "cant", a.CantInstall },
                 }).ToList());
         }

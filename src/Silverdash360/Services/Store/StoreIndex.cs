@@ -49,6 +49,29 @@ namespace Silverdash360.Services.Store
         public const string Plugins = "plugins";
         public const string Shells = "shells";
 
+        public const string Xbox360 = "xbox360";
+        public const string Windows = "windows";
+        public const string Managed = "managed";
+
+        /// <summary>The platform this build of Silverdash360 is.</summary>
+#if SILVERDASH_PC
+        public const string ThisPlatform = Windows;
+#else
+        public const string ThisPlatform = Xbox360;
+#endif
+
+        /// <summary>The platform an entry of a format is when it doesn't say.</summary>
+        internal static string DefaultPlatform(string format)
+        {
+            return format == "plugin" || format == "shell" ? Managed : Xbox360;
+        }
+
+        /// <summary>Whether it runs where this Silverdash360 does: managed, or made for this platform.</summary>
+        public bool RunsHere
+        {
+            get { return Platform == Managed || Platform == ThisPlatform; }
+        }
+
         public string Id;
         /// <summary>GitHub's number for the repository (negative for a feed's item), the same after a rename.</summary>
         public long RepoId;
@@ -58,6 +81,9 @@ namespace Silverdash360.Services.Store
         public string Category;
         /// <summary>xex, plugin, shell or files.</summary>
         public string Format;
+        /// <summary>What it runs on: <see cref="Xbox360"/>, <see cref="Windows"/> or <see cref="Managed"/> (both). An
+        /// entry without one is its format's: xex and files are the console's, plugins and shells managed.</summary>
+        public string Platform;
         public string Summary;
         public string Description;
         public string Author;
@@ -101,10 +127,10 @@ namespace Silverdash360.Services.Store
             get { return !string.IsNullOrEmpty(Version) && Version != "-"; }
         }
 
-        /// <summary>Whether this Silverdash runs it, by the entry's minSilverdash and api.</summary>
+        /// <summary>Whether this Silverdash runs it, by the entry's platform, minSilverdash and api.</summary>
         public bool Fits
         {
-            get { return Misfit(MinSilverdash, IsPlugin ? Api : 0) == null; }
+            get { return RunsHere && Misfit(MinSilverdash, IsPlugin ? Api : 0) == null; }
         }
 
         /// <summary>Why this Silverdash doesn't run what needs a version of it, or a plugin built for an API (0 when not
@@ -129,6 +155,10 @@ namespace Silverdash360.Services.Store
         {
             get
             {
+                if (!RunsHere)
+                {
+                    return Strings.Format("Store.OtherPlatform", Platform == Windows ? "Windows" : Platform == Xbox360 ? "Xbox 360" : Platform);
+                }
                 string misfit = Misfit(MinSilverdash, IsPlugin ? Api : 0);
                 if (misfit != null)
                 {
@@ -195,6 +225,7 @@ namespace Silverdash360.Services.Store
                 Api = (int)JsonReader.Number(json, "api", 0),
                 Package = StoreFile.Parse(Member(json, "package")),
             };
+            app.Platform = JsonReader.String(json, "platform") ?? DefaultPlatform(app.Format);
             object attested;
             app.Attested = json.TryGetValue("attested", out attested) && attested is bool && (bool)attested;
             IDictionary<string, object> via = Member(json, "via");

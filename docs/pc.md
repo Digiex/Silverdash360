@@ -12,7 +12,9 @@ The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit,
 
 Covers and names of your own work as on the console: a `Silverdash360Art` folder beside the program (see [Games and apps](games-and-apps.md)), or **Rename** on its page.
 
-What needs the console isn't there: content packages, achievements, media, the store, system settings, the FTP server and updating itself. Nor are plugins that call the console.
+What needs the console isn't there: content packages, achievements, media, system settings, the FTP server and updating itself. Nor are plugins that call the console.
+
+**The store** lists what runs on a PC: the items whose `platform` is `windows` or `managed` (plugins and shells that run on both). The console's apps and games, and ConsoleMods.org's section, aren't shown. A plugin goes in the `Plugins` folder beside the program, as on the console.
 
 ## Controls
 
