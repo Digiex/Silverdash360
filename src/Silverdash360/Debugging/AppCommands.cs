@@ -214,7 +214,7 @@ namespace Silverdash360.Debugging
             UiThread.Invoke(() =>
             {
                 context.Updates.InstallZip(release, path,
-                                           text => Log.Write("Update: {0}", text),
+                                           (text, done) => Log.Write("Update: {0}", text),
                                            problem => Log.Write("Update failed: {0}", problem));
                 return 0;
             });

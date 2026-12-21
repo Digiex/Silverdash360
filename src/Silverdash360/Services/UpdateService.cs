@@ -238,20 +238,21 @@ namespace Silverdash360.Services
 
         /// <summary>
         /// Downloads the release and puts its files in place, telling how it
-        /// goes on the UI thread, then starts the dashboard again. failed is
+        /// goes on the UI thread (a text, and how much is done from 0 to 1),
+        /// then starts the dashboard again. failed is
         /// called, on the UI thread, when it couldn't, with the files as they
         /// were.
         /// </summary>
-        public void Install(Release release, Action<string> progress, Action<string> failed)
+        public void Install(Release release, Action<string, double> progress, Action<string> failed)
         {
-            Run(release, progress, failed, stage => Download(release, stage));
+            Run(release, progress, failed, (stage, done) => Download(release, stage, done));
         }
 
         /// <summary>Installs a release's zip from the console's drives, as Install does once it's downloaded (the
         /// debug server's update.install).</summary>
-        public void InstallZip(Release release, string zipPath, Action<string> progress, Action<string> failed)
+        public void InstallZip(Release release, string zipPath, Action<string, double> progress, Action<string> failed)
         {
-            Run(release, progress, failed, stage => zipPath);
+            Run(release, progress, failed, (stage, done) => zipPath);
         }
 
         /// <summary>Downloads the release and checks it, without installing it; done gets its size, or what went
@@ -263,7 +264,7 @@ namespace Silverdash360.Services
                 string stage = Stage(Folder());
                 try
                 {
-                    return files.Stat(Download(release, stage)).Size;
+                    return files.Stat(Download(release, stage, part => { })).Size;
                 }
                 finally
                 {
@@ -273,21 +274,25 @@ namespace Silverdash360.Services
         }
 
         // The download, the unpacking and the swap, on a worker thread (each file is inflated on the UI thread, as
-        // the application's resource reader is), through the staging folder; zipOf puts the zip there.
-        private void Run(Release release, Action<string> progress, Action<string> failed, Func<string, string> zipOf)
+        // the application's resource reader is), through the staging folder; zipOf puts the zip there, telling how
+        // much of it is there (0 to 1). The download is the bar's first half, the unpacking its second.
+        private void Run(Release release, Action<string, double> progress, Action<string> failed,
+                         Func<string, Action<double>, string> zipOf)
         {
-            progress(Strings.Format("Update.Downloading", release.Name));
+            string downloading = Strings.Format("Update.Downloading", release.Name);
+            string installing = Strings.Format("Update.Installing", release.Name);
+            progress(downloading, 0);
             Background.Run(() =>
             {
                 string folder = Folder();
                 string stage = Stage(folder);
                 try
                 {
-                    string zip = zipOf(stage);
-                    Background.OnUi(() => progress(Strings.Format("Update.Installing", release.Name)));
+                    string zip = zipOf(stage, done => Background.OnUi(() => progress(downloading, done / 2)));
+                    Background.OnUi(() => progress(installing, 0.5));
                     string unpacked = stage + "/" + UnpackedFolder;
                     files.CreateDirectory(unpacked);
-                    Unzip(zip, unpacked);
+                    Unzip(zip, unpacked, done => Background.OnUi(() => progress(installing, 0.5 + done / 2)));
                     foreach (string required in Required)
                     {
                         if (files.Stat(unpacked + "/" + required) == null)
@@ -317,7 +322,7 @@ namespace Silverdash360.Services
                     return;
                 }
                 Log.Write("Installed {0}: {1} files; starting it", release.Tag, count);
-                progress(Strings.Format("Update.Starting", release.Name));
+                progress(Strings.Format("Update.Starting", release.Name), 1);
                 Restart();
             });
         }
@@ -325,7 +330,7 @@ namespace Silverdash360.Services
         // Downloads the release's zip into the staging folder through https360, straight to the drive, and checks
         // its size and SHA-256; its path. GitHub's API answers the asset's URL, asked for application/octet-stream,
         // with a redirect to its file storage, which Download (which sends no headers of its own) then fetches.
-        private string Download(Release release, string stage)
+        private string Download(Release release, string stage, Action<double> done)
         {
             string url = Http.Offline(new Uri(release.ZipUrl)).ToString();
             using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 600, FollowRedirects = false })
@@ -340,6 +345,19 @@ namespace Silverdash360.Services
                 url = Http.Offline(new Uri(new Uri(url), location)).ToString();
             }
             string path = stage + "/" + ZipName;
+            // https360 writes the file without telling how far it's got, so how much of it is on the drive is the
+            // progress, looked at each second.
+            Timer watch = release.ZipSize > 0
+                ? new Timer(state =>
+                  {
+                      FileEntry part = files.Stat(path);
+                      if (part != null)
+                      {
+                          done(Math.Min(1.0, (double)part.Size / release.ZipSize));
+                      }
+                  }, null, 1000, 1000)
+                : null;
+            using (watch)
             using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 600 })
             {
                 HttpsResponse response = client.Download(url, @"game:\" + StageFolder + @"\" + ZipName, false);
@@ -419,14 +437,19 @@ namespace Silverdash360.Services
         // Unpacks the zip into a folder, a file at a time, each checked against its CRC. A stored file is copied; a
         // compressed one goes through the application's resource reader, which reads zips, as a zip of that one
         // file, so no more than one file is in memory at a time.
-        private void Unzip(string zipPath, string folder)
+        private void Unzip(string zipPath, string folder, Action<double> done)
         {
             using (KernelFile zip = files.OpenRead(zipPath))
             using (NativeBuffer buffer = new NativeBuffer(BlockSize))
             {
                 long length = files.Stat(zipPath).Size;
-                foreach (Entry entry in ReadDirectory(zip, length, buffer))
+                List<Entry> entries = ReadDirectory(zip, length, buffer);
+                long total = Math.Max(1, entries.Sum(e => e.Size));
+                long written = 0;
+                foreach (Entry entry in entries)
                 {
+                    done((double)written / total);
+                    written += entry.Size;
                     string path = folder + "/" + entry.Name;
                     CreateFolders(path.Substring(0, path.LastIndexOf('/')));
                     byte[] header = ReadAt(zip, buffer, entry.Local, 30);

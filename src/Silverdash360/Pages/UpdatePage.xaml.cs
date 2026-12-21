@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Navigation;
 using Microsoft.Xbox.Controls;
@@ -108,14 +109,27 @@ namespace Silverdash360.Pages
         {
             installing = true;
             Legend.Text = "";
-            Updates.Install(release,
-                            text => StatusText.Text = text,
+            StatusText.Text = "";
+            // The choices go: there's nothing to choose while it installs, and no going back.
+            Actions.Visibility = Visibility.Collapsed;
+            ProgressPanel.Visibility = Visibility.Visible;
+            Updates.Install(release, ShowProgress,
                             problem =>
                             {
                                 installing = false;
+                                ProgressPanel.Visibility = Visibility.Collapsed;
+                                Actions.Visibility = Visibility.Visible;
+                                FocusHelper.Focus(Actions);
                                 Legend.Text = Strings.Get("Update.Legend");
                                 StatusText.Text = problem;
                             });
+        }
+
+        // What the update is doing, and how far it's got (0 to 1).
+        private void ShowProgress(string text, double done)
+        {
+            ProgressText.Text = text;
+            ProgressFill.Width = Math.Round(Math.Max(0, Math.Min(1, done)) * ProgressTrack.ActualWidth);
         }
 
         private void Later()
