@@ -2212,7 +2212,7 @@ Uruchomić ponownie teraz?</value>
     <value>Szukaj</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A wpisz   X usuń   Y klawiatura   w prawo wyniki   B wróć</value>
+    <value>A wpisz   X usuń   Y klawiatura   RIGHT wyniki   B wróć</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Nic nie pasuje do „{0}”.</value>

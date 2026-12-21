@@ -2011,10 +2011,10 @@
     <value>無法顯示此圖片：{0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0}/{1}   左 右 下一張   A 開始投影片放映   B 返回</value>
+    <value>{0}/{1}   LEFT RIGHT 下一張   A 開始投影片放映   B 返回</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0}/{1}   左 右 下一張   A 停止投影片放映   B 返回</value>
+    <value>{0}/{1}   LEFT RIGHT 下一張   A 停止投影片放映   B 返回</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>沒有可顯示的內容。</value>
@@ -2152,7 +2152,7 @@
     <value>搜尋</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A 輸入   X 刪除   Y 鍵盤   右 結果   B 返回</value>
+    <value>A 輸入   X 刪除   Y 鍵盤   RIGHT 結果   B 返回</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>沒有符合「{0}」的項目。</value>

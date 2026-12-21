@@ -12,7 +12,7 @@
     </Border>
     <StackPanel Margin="64,36" VerticalAlignment="Bottom">
       <adk:TextLabel x:Name="nameText" FontSize="24" Foreground="White" />
-      <adk:TextLabel x:Name="statusText" FontSize="18" Foreground="{x:Static t:Theme.SubText}" Margin="0,4,0,0" />
+      <adk:ButtonLegend x:Name="statusText" Foreground="{x:Static t:Theme.SubText}" HorizontalAlignment="Left" Margin="0,4,0,0" />
     </StackPanel>
   </Panel>
 </adk:AppPage>

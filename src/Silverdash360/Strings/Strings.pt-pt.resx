@@ -871,7 +871,7 @@
     <value>Escreva um nome, uma editora ou um ID de título</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A escrever   X apagar   Y teclado   direita resultados   B voltar</value>
+    <value>A escrever   X apagar   Y teclado   RIGHT resultados   B voltar</value>
   </data>
   <data name="Search.Row.App" xml:space="preserve">
     <value>Aplicação  ·  {0}</value>

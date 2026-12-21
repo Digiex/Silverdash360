@@ -47,6 +47,8 @@ namespace Silverdash360.Modules
             details = view.details;
             motto = view.motto;
             played = view.played;
+            // The card names a button when nobody's signed in.
+            LastInput.DeviceChanged += delegate { details.Text = ProfileCard.For(Context.Library.Gamer).Details; };
             played.TileTemplate = new RowTemplate(o => Row((TitleEntry)o));
 
             ForwardEdges(played, Edge.Left, Edge.Right);

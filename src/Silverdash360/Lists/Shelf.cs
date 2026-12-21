@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Adk360.Input;
 using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Modules;
@@ -133,7 +134,7 @@ namespace Silverdash360.Lists
             {
                 // Still reading, with nothing for this shelf yet: loading, not empty (a first start lists every package).
                 return !context.Library.IsLoaded || context.Library.IsLoading ? Strings.Get("Library.Loading")
-                    : Options.IsFiltered ? Strings.Get("Library.NoMatch") : emptyText;
+                    : Options.IsFiltered ? ButtonNames.Get("Library.NoMatch", GamePadButton.Back) : emptyText;
             }
         }
 

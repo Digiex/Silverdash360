@@ -2149,7 +2149,7 @@
     <value>Procurar</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A digitar   X apagar   Y teclado   direita resultados   B voltar</value>
+    <value>A digitar   X apagar   Y teclado   RIGHT resultados   B voltar</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Nada corresponde a "{0}".</value>

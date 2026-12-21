@@ -68,7 +68,7 @@ namespace Silverdash360.Pages
                 if (deleting != choice.Saved)
                 {
                     deleting = choice.Saved;
-                    StatusText.Text = Strings.Format("Theme.PressXToDelete", choice.Saved.Name);
+                    StatusText.Text = ButtonNames.Format("Theme.PressXToDelete", GamePadButton.X, choice.Saved.Name);
                     return;
                 }
                 deleting = null;

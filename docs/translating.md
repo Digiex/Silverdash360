@@ -52,7 +52,7 @@ A console set to a country picks its file, so a Spanish console in Spain shows `
 What to keep as it is:
 
 - `{0}`, `{1}` and so on, the values put in: a name, a size, a count. They can move within the sentence.
-- In the button legends at the bottom of a page (`A select   B back`), the buttons' names: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` and `BACK`. Each item starts with its buttons, and three spaces part the items: `A valitse   B takaisin`.
+- In the button legends at the bottom of a page (`A select   B back`), the buttons' names: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` and `BACK`, and `LEFT`, `RIGHT`, `UP` and `DOWN`, which are drawn as arrows. After a key or a remote's button they're shown as that device's. Each item starts with its buttons, and three spaces part the items: `A valitse   B takaisin`. A sentence that names a button (`Press A to ...`) keeps the name once, as a word of its own, for the same reason.
 - `Controls.Keyboard.Letters` is the search keyboard's keys, in order, ten to a row: your language's letters, then the digits, such as `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` for Finnish or Swedish. Search ignores accents, so plain letters find accented names too, and Y on the search page opens the console's own keyboard for anything else.
 - `Format.Date` and `Format.DateTime` are how a date is written, in .NET's custom format: `dd.MM.yyyy` and `dd.MM.yyyy HH:mm` for Finnish. Leave the letters for the parts (`dd`, `MM`, `yyyy`, `HH`, `mm`) and change the order and what's between them.
 

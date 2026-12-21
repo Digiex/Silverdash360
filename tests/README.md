@@ -120,7 +120,7 @@ python tests/debugclient.py 192.168.1.20
 | `library.refresh [full]`, `library.wait`, `cache.load` | Refreshing, and reading the cache: the console's packages and the signed-in profile's. |
 | `library.types [parallel]` | The listings a start makes, one after another or at once, timed. |
 | `xam.*`, `net.address`, `fs.*` | The console's functions, called directly. Only reads, but for `fs.delete <path>`, which deletes one file. |
-| `ui.state`, `ui.section`, `ui.navigate`, `ui.back`, `ui.press` | What's on screen, and driving it. |
+| `ui.state`, `ui.section`, `ui.navigate`, `ui.back`, `ui.press`, `ui.key` | What's on screen, and driving it. |
 | `ui.fps`, `ui.scroll` | Frame rate when idle, and while moving a grid's selection a step per frame, with the steps' own work and the tiles made. |
 | `bench.list`, `bench <name> [iterations]` | Timed runs of the dashboard's work. |
 | `ui.timeline <button> [ms]`, `ui.motion [name value]...` | What a press costs: its own work, the first frame after it, a page's arrival and readiness, the frame gaps; and the animation settings, changed live. |
@@ -130,7 +130,7 @@ python tests/debugclient.py 192.168.1.20
 | `syscache.find [name]`, `fs.copydevice <devicePath> <path>` | Files the system keeps in the hard drive's system cache, such as the dashboard parts it downloads (`Dash.MP.ContentExplorer.lex`): which mount of the cache opens and what's in it whose name contains `name`, and copying a file by its kernel path to one the FTP server serves, such as `/Hdd1/ContentExplorer.lex`. |
 | `ui.screenshot [name]` | Draws the screen into `Screenshots\<name>.argb` in the data folder, for `tools/screenshot.py` and `tools/docs_screenshots.py`. `ui.state` says how many images are still loading (`imagesPending`) and how much of the hub's logo shows (`logoShown`). |
 
-A controller's button events can't be made from code, so `ui.press` does what the button does instead: it calls the focused grid's `TileGrid.Press`, then the hub's `HubPage.Press`, then the frame's back for B. Pages with their own button handling, such as the search page's keyboard, aren't reached that way.
+A controller's button events can't be made from code, so `ui.press` does what the button does instead: it calls the focused grid's `TileGrid.Press`, then the hub's `HubPage.Press`, then the frame's back for B. Pages with their own button handling, such as the search page's keyboard, aren't reached that way. `ui.key <name or hex code> [keyboard|remote] [count]` goes the whole way: it gives the app a key of a USB keyboard or a button of a remote as the console would, and says which device the legends are for.
 
 ## A media server for testing
 

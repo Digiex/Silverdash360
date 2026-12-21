@@ -2212,7 +2212,7 @@
     <value>Пошук</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A ввести   X видалити   Y клавіатура   вправо результати   B назад</value>
+    <value>A ввести   X видалити   Y клавіатура   RIGHT результати   B назад</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Нічого не знайдено за запитом «{0}».</value>

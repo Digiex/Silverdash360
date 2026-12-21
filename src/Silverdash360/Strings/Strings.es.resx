@@ -2011,10 +2011,10 @@
     <value>No se puede mostrar esta imagen: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} de {1}   IZQ DER siguiente   A iniciar presentación   B atrás</value>
+    <value>{0} de {1}   LEFT RIGHT siguiente   A iniciar presentación   B atrás</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} de {1}   IZQ DER siguiente   A detener presentación   B atrás</value>
+    <value>{0} de {1}   LEFT RIGHT siguiente   A detener presentación   B atrás</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>No hay nada que mostrar.</value>
@@ -2152,7 +2152,7 @@
     <value>Buscar</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A escribir   X borrar   Y teclado   derecha resultados   B atrás</value>
+    <value>A escribir   X borrar   Y teclado   RIGHT resultados   B atrás</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Nada coincide con "{0}".</value>

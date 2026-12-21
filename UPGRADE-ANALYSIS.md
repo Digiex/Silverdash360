@@ -580,7 +580,7 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-remote"></a>
 **2.10 Media remote buttons and trigger winding no longer work in the player**
 
-- **Status:** Code done (2026-12-16), not tested with the hardware: needs a media remote, a USB keyboard and a chatpad (0df1db7, ADK 8f6cd45): the kit raises the media remote's buttons, USB keyboards and chatpads as events. The player takes them all, with the triggers winding again; elsewhere play is A, the skip buttons LB and RB, and fast forward and rewind move a screen. A keyboard's arrows, Enter, Escape and Page keys work everywhere, and typing goes into text fields and the search keyboard.
+- **Status:** Code done (2026-12-16), not tested with the hardware: needs a media remote, a USB keyboard and a chatpad (0df1db7, ADK 8f6cd45): the kit raises the media remote's buttons, USB keyboards and chatpads as events. The player takes them all, with the triggers winding again; elsewhere play is A, the skip buttons LB and RB, and fast forward and rewind move a screen. A keyboard's arrows, Enter, Escape and Page keys work everywhere, and typing goes into text fields and the search keyboard. Since 2026-12-21 every controller button has a key (F1 to F6) and a button on the Xbox and Media Center remotes, and the legends show the last used device's; checked in xenia with keystrokes made by `ui.key`, still not with the hardware.
 - **Severity:** Medium
 - **Who it affects:** Users of the Universal Media Remote, and users used to winding with the triggers.
 - **What happens:**

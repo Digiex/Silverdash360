@@ -2011,10 +2011,10 @@ Käynnistetäänkö nyt uudelleen?</value>
     <value>Tätä kuvaa ei voi näyttää: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0}/{1}   VASEN OIKEA seuraava   A aloita diaesitys   B takaisin</value>
+    <value>{0}/{1}   LEFT RIGHT seuraava   A aloita diaesitys   B takaisin</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0}/{1}   VASEN OIKEA seuraava   A lopeta diaesitys   B takaisin</value>
+    <value>{0}/{1}   LEFT RIGHT seuraava   A lopeta diaesitys   B takaisin</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Ei näytettävää.</value>
@@ -2152,7 +2152,7 @@ Käynnistetäänkö nyt uudelleen?</value>
     <value>Haku</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A kirjoita   X poista   Y näppäimistö   oikealle tulokset   B takaisin</value>
+    <value>A kirjoita   X poista   Y näppäimistö   RIGHT tulokset   B takaisin</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Mikään ei vastaa hakua "{0}".</value>

@@ -2011,10 +2011,10 @@
     <value>この画像は表示できません: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0}/{1}   左右 次へ   A スライドショー開始   B 戻る</value>
+    <value>{0}/{1}   LEFT RIGHT 次へ   A スライドショー開始   B 戻る</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0}/{1}   左右 次へ   A スライドショー停止   B 戻る</value>
+    <value>{0}/{1}   LEFT RIGHT 次へ   A スライドショー停止   B 戻る</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>表示するものがありません。</value>
@@ -2152,7 +2152,7 @@
     <value>検索</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A 入力   X 削除   Y キーボード   右 結果   B 戻る</value>
+    <value>A 入力   X 削除   Y キーボード   RIGHT 結果   B 戻る</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>「{0}」に一致するものはありません。</value>

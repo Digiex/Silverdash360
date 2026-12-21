@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Adk360.Controls;
+using Adk360.Input;
 using Avalonia.Controls;
 using Silverdash360.Controls;
 using Silverdash360.Core;
@@ -34,6 +35,8 @@ namespace Silverdash360.Modules
                     return new RowData { Title = e.Title, Detail = e.Detail, Dimmed = false };
                 }) { IconSize = 0 },
             };
+            // Some of the entries' details name a button.
+            LastInput.DeviceChanged += Refresh;
             ForwardEdges(list, Edge.Left, Edge.Right);
             Grid = list;
             list.ItemInvoked += delegate(object sender, ItemEventArgs e)

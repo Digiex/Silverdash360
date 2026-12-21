@@ -210,6 +210,38 @@ def bumpers_switch_sections(t):
 
 
 @test('functional')
+def keys_and_remotes_drive_the_hub(t):
+    count = len(go_to_section(t, 0)['sections'])
+
+    def key(name, section=None, page='HubPage'):
+        t.equal(t.call('ui.key', name)['device'], 'Keyboard', 'device after %s' % name)
+        time.sleep(0.5)
+        state = t.call('ui.state')
+        t.equal(state['page'], page, 'page after %s' % name)
+        if section is not None:
+            t.equal(state['section'], section, 'section after %s' % name)
+
+    key('f4', 1)
+    key('f3', 0)
+    key('f1', page='SearchPage')
+    t.call('ui.key', 'esc')
+    time.sleep(0.5)
+    t.call('ui.key', 'previous')
+    time.sleep(0.5)
+    t.equal(t.call('ui.state')['section'], count - 1, "section after the remote's Previous")
+    t.call('ui.key', 'next')
+    time.sleep(0.5)
+    t.equal(t.call('ui.state')['section'], 0, "section after the remote's Next")
+    for name, device in (('mcechanneldown', 'MediaCenterRemote'), ('x', 'XboxRemote')):
+        t.equal(t.call('ui.key', name)['device'], device, 'device after %s' % name)
+        time.sleep(0.5)
+        t.equal(t.call('ui.state')['page'], 'SearchPage', 'page after %s' % name)
+        t.equal(t.call('ui.key', 'back')['device'], device, 'device after Back, which both remotes have')
+        time.sleep(0.5)
+        t.equal(t.call('ui.state')['page'], 'HubPage', 'page after Back')
+
+
+@test('functional')
 def dpad_moves_selection(t):
     state = wide_shelf(t)
     start = state['grid']['selected']

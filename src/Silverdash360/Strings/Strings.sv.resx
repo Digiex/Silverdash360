@@ -2011,10 +2011,10 @@ Starta om nu?</value>
     <value>Den här bilden kan inte visas: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} av {1}   VÄNSTER HÖGER nästa   A starta bildspel   B tillbaka</value>
+    <value>{0} av {1}   LEFT RIGHT nästa   A starta bildspel   B tillbaka</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} av {1}   VÄNSTER HÖGER nästa   A stoppa bildspel   B tillbaka</value>
+    <value>{0} av {1}   LEFT RIGHT nästa   A stoppa bildspel   B tillbaka</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Inget att visa.</value>
@@ -2152,7 +2152,7 @@ Starta om nu?</value>
     <value>Sök</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A skriv   X radera   Y tangentbord   höger resultat   B tillbaka</value>
+    <value>A skriv   X radera   Y tangentbord   RIGHT resultat   B tillbaka</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Inget matchar "{0}".</value>

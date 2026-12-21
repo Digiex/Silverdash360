@@ -2011,10 +2011,10 @@ Redémarrer maintenant ?</value>
     <value>Impossible d'afficher cette image : {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} sur {1}   GAUCHE DROITE suivante   A lancer le diaporama   B retour</value>
+    <value>{0} sur {1}   LEFT RIGHT suivante   A lancer le diaporama   B retour</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} sur {1}   GAUCHE DROITE suivante   A arrêter le diaporama   B retour</value>
+    <value>{0} sur {1}   LEFT RIGHT suivante   A arrêter le diaporama   B retour</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Rien à afficher.</value>
@@ -2152,7 +2152,7 @@ Redémarrer maintenant ?</value>
     <value>Rechercher</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A taper   X effacer   Y clavier   droite résultats   B retour</value>
+    <value>A taper   X effacer   Y clavier   RIGHT résultats   B retour</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Rien ne correspond à "{0}".</value>

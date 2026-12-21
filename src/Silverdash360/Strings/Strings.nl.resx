@@ -2011,10 +2011,10 @@ Nu opnieuw opstarten?</value>
     <value>Deze afbeelding kan niet worden weergegeven: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} van {1}   LINKS RECHTS volgende   A diavoorstelling starten   B terug</value>
+    <value>{0} van {1}   LEFT RIGHT volgende   A diavoorstelling starten   B terug</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} van {1}   LINKS RECHTS volgende   A diavoorstelling stoppen   B terug</value>
+    <value>{0} van {1}   LEFT RIGHT volgende   A diavoorstelling stoppen   B terug</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Niets om weer te geven.</value>
@@ -2152,7 +2152,7 @@ Nu opnieuw opstarten?</value>
     <value>Zoeken</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A typen   X wissen   Y toetsenbord   rechts resultaten   B terug</value>
+    <value>A typen   X wissen   Y toetsenbord   RIGHT resultaten   B terug</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Niets gevonden voor "{0}".</value>

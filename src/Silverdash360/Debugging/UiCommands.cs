@@ -75,6 +75,8 @@ namespace Silverdash360.Debugging
             });
             commands.Add("ui.press", "<" + string.Join("|", Buttons.Keys.ToArray()) + "|lt|rt> [count]",
                          "Does what pressing a button does, count times a frame apart.", Press);
+            commands.Add("ui.key", "<" + string.Join("|", Keys.Keys.ToArray()) + "|code> [keyboard|remote] [count]",
+                         "Presses a key of a USB keyboard, or a button of the media remote, as XAM would give it; a code is a virtual key's, in hex. Says which device the legends are for.", PressKey);
             commands.Add("ui.stick", "<x> <y> [ms]",
                          "Holds the left stick at x, y (-1 to 1, up positive) for a time (300 ms by default), its event raised each frame on the focused control as the controller's is, then lets it go.", Stick);
             commands.Add("ui.fps", "[ms]", "Frames drawn over a time (2000 ms by default).", Fps);
@@ -507,6 +509,60 @@ namespace Silverdash360.Debugging
             }
             JsonObject result = Settled();
             result.Add("handled", handled);
+            return result;
+        }
+
+        // Keys as XAM names them: Windows' virtual keys, and its own from 0x5800 up for the remote's.
+        private static readonly Dictionary<string, int> Keys = new Dictionary<string, int>
+        {
+            { "enter", 0x0D }, { "esc", 0x1B }, { "space", 0x20 }, { "backspace", 0x08 }, { "tab", 0x09 }, { "pageup", 0x21 }, { "pagedown", 0x22 },
+            { "left", 0x25 }, { "up", 0x26 }, { "right", 0x27 }, { "down", 0x28 },
+            { "f1", 0x70 }, { "f2", 0x71 }, { "f3", 0x72 }, { "f4", 0x73 }, { "f5", 0x74 }, { "f6", 0x75 }, { "f7", 0x76 }, { "f8", 0x77 },
+            { "ok", 0x5814 }, { "back", 0x5815 }, { "x", 0x5802 }, { "y", 0x5803 }, { "info", 0x587C }, { "menu", 0x5870 }, { "title", 0x5887 },
+            { "next", 0x587A }, { "previous", 0x587B }, { "play", 0xFA }, { "channelup", 0x5806 }, { "channeldown", 0x5807 },
+            { "mcechannelup", 0x5800 }, { "mcechanneldown", 0x5802 }, { "guide", 0x5803 }, { "livetv", 0x5801 },
+        };
+
+        // The infrared codes that only one kind of remote sends, which tell the two apart.
+        private static readonly Dictionary<string, int> RemoteCodes = new Dictionary<string, int>
+        {
+            { "x", 0x68 }, { "channelup", 0x6C }, { "channeldown", 0x6D }, { "mcechannelup", 0x12 }, { "mcechanneldown", 0x13 },
+        };
+
+        private object PressKey(DebugRequest request)
+        {
+            string name = request.Arg(0, "key", true).ToLowerInvariant();
+            int code;
+            if (!Keys.TryGetValue(name, out code) &&
+                !int.TryParse(name, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out code))
+            {
+                throw new DebugException("No key " + name + ".");
+            }
+            bool remote = request.Arg(1, code >= 0x5800 ? "remote" : "keyboard") == "remote";
+            if (remote && code >= 0x25 && code <= 0x28)
+            {
+                code = new[] { 0x5812, 0x5810, 0x5813, 0x5811 }[code - 0x25];
+            }
+            // The character of the keys that type one, without the layouts and the other keys held.
+            char character = remote ? (char)0 : code >= 'A' && code <= 'Z' ? (char)(code + 32) : code == ' ' || (code >= '0' && code <= '9') ? (char)code : (char)0;
+            int flags = remote ? Keystroke.Remote : 0;
+            int infrared;
+            RemoteCodes.TryGetValue(name, out infrared);
+            for (int i = Math.Max(1, request.Int(2, 1)); i > 0; i--)
+            {
+                foreach (int way in new[] { Keystroke.Down, Keystroke.Up })
+                {
+                    UiThread.Invoke(() =>
+                    {
+                        UiIdle.Input();
+                        XboxApp.GamePads.Update(new Keystroke(code, character, way | flags, remote ? infrared : 0), TopLevel.GetTopLevel(Frame), Environment.TickCount64, false);
+                        return 0;
+                    });
+                }
+                Thread.Sleep(20);
+            }
+            JsonObject result = Settled();
+            result.Add("device", LastInput.Device.ToString());
             return result;
         }
 

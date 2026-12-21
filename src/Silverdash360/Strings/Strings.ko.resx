@@ -2011,10 +2011,10 @@
     <value>이 사진은 표시할 수 없습니다: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0}/{1}   좌우 다음   A 슬라이드 쇼 시작   B 뒤로</value>
+    <value>{0}/{1}   LEFT RIGHT 다음   A 슬라이드 쇼 시작   B 뒤로</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0}/{1}   좌우 다음   A 슬라이드 쇼 중지   B 뒤로</value>
+    <value>{0}/{1}   LEFT RIGHT 다음   A 슬라이드 쇼 중지   B 뒤로</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>표시할 항목이 없습니다.</value>
@@ -2152,7 +2152,7 @@
     <value>검색</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A 입력   X 삭제   Y 키보드   오른쪽 결과   B 뒤로</value>
+    <value>A 입력   X 삭제   Y 키보드   RIGHT 결과   B 뒤로</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>"{0}"와(과) 일치하는 항목이 없습니다.</value>

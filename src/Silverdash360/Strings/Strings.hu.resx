@@ -2011,10 +2011,10 @@
     <value>Ez a kép nem jeleníthető meg: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0}/{1}   BAL JOBB lapozás   A diavetítés   B vissza</value>
+    <value>{0}/{1}   LEFT RIGHT lapozás   A diavetítés   B vissza</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0}/{1}   BAL JOBB lapozás   A diavetítés vége   B vissza</value>
+    <value>{0}/{1}   LEFT RIGHT lapozás   A diavetítés vége   B vissza</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Nincs mit megjeleníteni.</value>
@@ -2152,7 +2152,7 @@
     <value>Keresés</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A beírás   X törlés   Y billentyűzet   jobbra találatok   B vissza</value>
+    <value>A beírás   X törlés   Y billentyűzet   RIGHT találatok   B vissza</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Nincs találat erre: „{0}”.</value>

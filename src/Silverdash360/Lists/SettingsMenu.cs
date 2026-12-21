@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Adk360.Input;
 using Silverdash360.Core;
 using Silverdash360.Debugging;
 using Silverdash360.Model;
@@ -130,7 +131,7 @@ namespace Silverdash360.Lists
             {
                 Title = Strings.Get("Settings.Shell"),
                 Detail = ShellRegistry.Problem != null ? ShellRegistry.ProblemText
-                    : Strings.Format("Settings.Shell.Detail", ShellRegistry.NameOf(current)),
+                    : ButtonNames.Format("Settings.Shell.Detail", GamePadButton.A, ShellRegistry.NameOf(current)),
                 Run = () => context.OpenChoice(new ChoiceMenu
                 {
                     Title = Strings.Get("Settings.Shell"),
@@ -172,7 +173,7 @@ namespace Silverdash360.Lists
             FtpServer ftp = context.Ftp;
             if (!ftp.IsRunning)
             {
-                return Strings.Get("Settings.FtpServer.Off");
+                return ButtonNames.Get("Settings.FtpServer.Off", GamePadButton.A);
             }
             return Strings.Format("Settings.FtpServer.On", ftp.Address ?? Strings.Get("Settings.ThisConsole"),
                                   ftp.ListeningPort, ftp.UserName, ftp.Password);

@@ -2011,10 +2011,10 @@ Start på nytt nå?</value>
     <value>Dette bildet kan ikke vises: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} av {1}   VENSTRE HØYRE neste   A start lysbildefremvisning   B tilbake</value>
+    <value>{0} av {1}   LEFT RIGHT neste   A start lysbildefremvisning   B tilbake</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} av {1}   VENSTRE HØYRE neste   A stopp lysbildefremvisning   B tilbake</value>
+    <value>{0} av {1}   LEFT RIGHT neste   A stopp lysbildefremvisning   B tilbake</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Ingenting å vise.</value>
@@ -2152,7 +2152,7 @@ Start på nytt nå?</value>
     <value>Søk</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A skriv   X slett   Y tastatur   høyre resultater   B tilbake</value>
+    <value>A skriv   X slett   Y tastatur   RIGHT resultater   B tilbake</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Ingenting passer med "{0}".</value>

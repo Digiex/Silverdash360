@@ -18,7 +18,23 @@ Silverdash360 has seven sections across the top: **home**, **games**, **apps**, 
 | LB, RB | Switch sections, and lists and filters on other pages |
 | LT, RT | A screen back or forward on the shelves |
 
-A USB keyboard works as well: the arrow keys move, Enter is A, Escape and Backspace go back, and Page Up and Page Down move a screen. So does a chatpad on the controller. Wherever there's something to type, such as in search, both type straight into it. For a media remote, see [Playing](media.md#playing).
+A USB keyboard, the Xbox's media remotes and Windows Media Center remotes work as well, and do everything a controller does:
+
+| Controller | Keyboard | Xbox media remote | Media Center remote |
+|---|---|---|---|
+| D-pad | Arrow keys | Arrows | Arrows |
+| A | Enter, Space | OK, A, Play | OK, CH +, Play, green |
+| B | Escape, Backspace | Back, B | Back, Live TV, red |
+| X | F1 | X | CH -, blue |
+| Y | F2 | Y | Guide, yellow |
+| LB, RB | F3, F4 | Previous, Next | Replay, Skip |
+| LT, RT | Page Up, Page Down | Rewind, Fast forward, or CH +, CH - | Rewind, Fast forward |
+| START | F5 | Info, Display | Info |
+| BACK | F6, Menu key | DVD Menu | DVD Menu |
+
+The bar at the bottom, and the texts that name a button, follow what you used last: after a key they show the keys, after a remote's button the remote's, and after the controller the controller's again. The two kinds of remote send mostly the same signals, so X and Y are shown both ways until you press a button only one of them has. Title on a remote goes to home.
+
+Wherever there's something to type, such as in search, a keyboard and a chatpad on the controller type straight into it, and Backspace deletes. While something plays, a remote's buttons work the player: see [Playing](media.md#playing).
 
 ## Home
 

@@ -28,7 +28,7 @@ A on a song or a video plays it, and then the rest of its kind in the folder. Wh
 
 The controls show when you press a button and go away after four seconds of video. While a video plays, the console's screen saver stays off. A video pauses while the Guide is open and goes on when you close it; music keeps playing.
 
-**A media remote** works too: its play, pause, stop, skip, fast forward and rewind buttons do what they say in the player and for a slideshow. Elsewhere in Silverdash360, play opens what's selected, the skip buttons go to the next or the previous section, and fast forward and rewind move a screen along a shelf.
+**A remote** works too, the Xbox's or one for Windows Media Center: its play, pause, stop, skip, fast forward and rewind buttons do what they say in the player and for a slideshow. Elsewhere in Silverdash360, play opens what's selected, the skip buttons go to the next or the previous section, and fast forward and rewind move a screen along a shelf: see [Controls](getting-around.md#controls).
 
 ### Audio tracks and subtitles
 

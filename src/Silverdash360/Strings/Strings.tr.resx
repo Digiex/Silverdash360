@@ -2011,10 +2011,10 @@
     <value>Bu resim gösterilemiyor: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} / {1}   SOL SAĞ sonraki   A slayt gösterisi   B geri</value>
+    <value>{0} / {1}   LEFT RIGHT sonraki   A slayt gösterisi   B geri</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} / {1}   SOL SAĞ sonraki   A gösteriyi durdur   B geri</value>
+    <value>{0} / {1}   LEFT RIGHT sonraki   A gösteriyi durdur   B geri</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Gösterilecek bir şey yok.</value>
@@ -2152,7 +2152,7 @@
     <value>Ara</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A yaz   X sil   Y klavye   sağ sonuçlar   B geri</value>
+    <value>A yaz   X sil   Y klavye   RIGHT sonuçlar   B geri</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>"{0}" ile eşleşen bir şey yok.</value>

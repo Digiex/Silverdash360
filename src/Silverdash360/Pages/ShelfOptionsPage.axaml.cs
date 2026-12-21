@@ -97,8 +97,8 @@ namespace Silverdash360.Pages
                     Title = Strings.Get("Shelf.Option.AButton"),
                     Choices = () => new List<ShelfOptions.Choice>
                     {
-                        new ShelfOptions.Choice { Key = "details", Name = Strings.Get("Shelf.AButton.Details") },
-                        new ShelfOptions.Choice { Key = "play", Name = Strings.Get("Shelf.AButton.Play") },
+                        new ShelfOptions.Choice { Key = "details", Name = ButtonNames.Get("Shelf.AButton.Details", GamePadButton.Start) },
+                        new ShelfOptions.Choice { Key = "play", Name = ButtonNames.Get("Shelf.AButton.Play", GamePadButton.Start) },
                     },
                     Get = () => options.APlays ? "play" : "details",
                     Set = v => options.APlays = v == "play",

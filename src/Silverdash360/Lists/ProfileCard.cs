@@ -2,6 +2,7 @@
 // achievements.
 using System.Collections.Generic;
 using System.Linq;
+using Adk360.Input;
 using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Services;
@@ -24,7 +25,7 @@ namespace Silverdash360.Lists
                 {
                     Gamertag = Strings.Get("Me.NotSignedIn"),
                     Gamerscore = "",
-                    Details = Strings.Get("Me.PressYToSignIn"),
+                    Details = ButtonNames.Get("Me.PressYToSignIn", GamePadButton.Y),
                     Motto = "",
                 };
             }

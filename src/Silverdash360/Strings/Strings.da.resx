@@ -2011,10 +2011,10 @@ Genstart nu?</value>
     <value>Dette billede kan ikke vises: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} af {1}   VENSTRE HØJRE næste   A start diasshow   B tilbage</value>
+    <value>{0} af {1}   LEFT RIGHT næste   A start diasshow   B tilbage</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} af {1}   VENSTRE HØJRE næste   A stop diasshow   B tilbage</value>
+    <value>{0} af {1}   LEFT RIGHT næste   A stop diasshow   B tilbage</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Intet at vise.</value>
@@ -2152,7 +2152,7 @@ Genstart nu?</value>
     <value>Søg</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A skriv   X slet   Y tastatur   højre resultater   B tilbage</value>
+    <value>A skriv   X slet   Y tastatur   RIGHT resultater   B tilbage</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Intet matcher "{0}".</value>

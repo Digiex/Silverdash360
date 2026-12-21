@@ -2041,10 +2041,10 @@ Reštartovať teraz?</value>
     <value>Tento obrázok sa nedá zobraziť: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} z {1}   VĽAVO VPRAVO ďalší   A spustiť prezentáciu   B späť</value>
+    <value>{0} z {1}   LEFT RIGHT ďalší   A spustiť prezentáciu   B späť</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} z {1}   VĽAVO VPRAVO ďalší   A zastaviť prezentáciu   B späť</value>
+    <value>{0} z {1}   LEFT RIGHT ďalší   A zastaviť prezentáciu   B späť</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Nie je čo zobraziť.</value>
@@ -2182,7 +2182,7 @@ Reštartovať teraz?</value>
     <value>Hľadať</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A písať   X zmazať   Y klávesnica   vpravo výsledky   B späť</value>
+    <value>A písať   X zmazať   Y klávesnica   RIGHT výsledky   B späť</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Výrazu „{0}“ nič nezodpovedá.</value>

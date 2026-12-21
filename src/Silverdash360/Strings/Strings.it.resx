@@ -2011,10 +2011,10 @@ Riavviare ora?</value>
     <value>Impossibile mostrare questa immagine: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} di {1}   SX DX successiva   A avvia presentazione   B indietro</value>
+    <value>{0} di {1}   LEFT RIGHT successiva   A avvia presentazione   B indietro</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} di {1}   SX DX successiva   A ferma presentazione   B indietro</value>
+    <value>{0} di {1}   LEFT RIGHT successiva   A ferma presentazione   B indietro</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Niente da mostrare.</value>
@@ -2152,7 +2152,7 @@ Riavviare ora?</value>
     <value>Cerca</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A digita   X cancella   Y tastiera   destra risultati   B indietro</value>
+    <value>A digita   X cancella   Y tastiera   RIGHT risultati   B indietro</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Nessun risultato per "{0}".</value>

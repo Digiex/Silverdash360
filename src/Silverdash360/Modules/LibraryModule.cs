@@ -85,6 +85,8 @@ namespace Silverdash360.Modules
                                : TileKeys.Cover((TitleEntry)o, Context.Themes.Version);
             };
             ApplyView();
+            // An empty shelf says which button changes its filter.
+            LastInput.DeviceChanged += delegate { grid.EmptyText = shelf.EmptyText; };
             ForwardEdges(grid, Edge.Left, Edge.Right);
             grid.ItemInvoked += delegate(object sender, ItemEventArgs e)
             {

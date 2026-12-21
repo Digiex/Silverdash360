@@ -2011,10 +2011,10 @@
     <value>Η εικόνα δεν μπορεί να εμφανιστεί: {0}   {1}</value>
   </data>
   <data name="Picture.Legend.StartSlideshow" xml:space="preserve">
-    <value>{0} από {1}   ΑΡΙΣΤ ΔΕΞΙΑ επόμενη   A παρουσίαση   B πίσω</value>
+    <value>{0} από {1}   LEFT RIGHT επόμενη   A παρουσίαση   B πίσω</value>
   </data>
   <data name="Picture.Legend.StopSlideshow" xml:space="preserve">
-    <value>{0} από {1}   ΑΡΙΣΤ ΔΕΞΙΑ επόμενη   A διακοπή παρουσίασης   B πίσω</value>
+    <value>{0} από {1}   LEFT RIGHT επόμενη   A διακοπή παρουσίασης   B πίσω</value>
   </data>
   <data name="Picture.NothingToShow" xml:space="preserve">
     <value>Τίποτα για εμφάνιση.</value>
@@ -2152,7 +2152,7 @@
     <value>Αναζήτηση</value>
   </data>
   <data name="Search.Legend" xml:space="preserve">
-    <value>A πληκτρ.   X διαγραφή   Y πληκτρολόγιο   δεξιά αποτελέσματα   B πίσω</value>
+    <value>A πληκτρ.   X διαγραφή   Y πληκτρολόγιο   RIGHT αποτελέσματα   B πίσω</value>
   </data>
   <data name="Search.NothingMatches" xml:space="preserve">
     <value>Τίποτα δεν ταιριάζει με «{0}».</value>
