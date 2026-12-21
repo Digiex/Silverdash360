@@ -232,23 +232,26 @@ namespace Silverdash360.Services
 
         /// <summary>
         /// Downloads the release and puts its files in place, telling how it
-        /// goes on the UI thread, then starts the dashboard again. failed is
+        /// goes on the UI thread (a text, and how much is done from 0 to 1, or
+        /// -1 when that isn't known), then starts the dashboard again. failed is
         /// called, on the UI thread, when it couldn't, with the files as they
         /// were.
         /// </summary>
-        public void Install(Release release, Action<string> progress, Action<string> failed)
+        public void Install(Release release, Action<string, double> progress, Action<string> failed)
         {
             Run(release, progress, failed, stage =>
             {
                 string zip = stage + "/" + ZipName;
-                installer.Download(FileOf(release), zip, release.Name, (text, fraction) => Background.OnUi(() => progress(text)));
+                // The download is the first half of the bar, the unpacking the second.
+                installer.Download(FileOf(release), zip, release.Name,
+                                   (text, fraction) => Background.OnUi(() => progress(text, fraction < 0 ? -1 : fraction / 2)));
                 return zip;
             });
         }
 
         /// <summary>Installs a release's zip from the console's drives, as Install does once it's downloaded (the
         /// debug server's update.install).</summary>
-        public void InstallZip(Release release, string zipPath, Action<string> progress, Action<string> failed)
+        public void InstallZip(Release release, string zipPath, Action<string, double> progress, Action<string> failed)
         {
             Run(release, progress, failed, stage => zipPath);
         }
@@ -276,9 +279,9 @@ namespace Silverdash360.Services
         // The download, the unpacking and the swap, on a worker thread, through a staging folder in the dashboard's
         // folder: the same drive, so each file is renamed into place, and no file is held in memory (the store's
         // download and SharpCompress unpacking, each file checked against its CRC). zipOf gets the zip there.
-        private void Run(Release release, Action<string> progress, Action<string> failed, Func<string, string> zipOf)
+        private void Run(Release release, Action<string, double> progress, Action<string> failed, Func<string, string> zipOf)
         {
-            progress(Strings.Format("Update.Downloading", release.Name));
+            progress(Strings.Format("Update.Downloading", release.Name), 0);
             Background.Run(() =>
             {
                 string folder = Folder();
@@ -286,10 +289,12 @@ namespace Silverdash360.Services
                 try
                 {
                     string zip = zipOf(stage);
-                    Background.OnUi(() => progress(Strings.Format("Update.Installing", release.Name)));
+                    Background.OnUi(() => progress(Strings.Format("Update.Installing", release.Name), 0.5));
                     string unpacked = stage + "/" + UnpackedFolder;
                     files.CreateDirectory(unpacked);
-                    installer.Extract(zip, unpacked, (text, fraction) => { }, release.Name);
+                    installer.Extract(zip, unpacked,
+                                      (text, fraction) => Background.OnUi(() => progress(text, fraction < 0 ? -1 : 0.5 + fraction / 2)),
+                                      release.Name);
                     if (files.Stat(unpacked + "/Silverdash360.dll") == null)
                     {
                         throw new InvalidOperationException(Strings.Get("Update.Zip.NoDll"));
@@ -321,7 +326,7 @@ namespace Silverdash360.Services
                     return;
                 }
                 Log.Write("Installed {0}: {1} files; starting it", release.Tag, count);
-                progress(Strings.Format("Update.Starting", release.Name));
+                progress(Strings.Format("Update.Starting", release.Name), 1);
                 Restart();
             });
         }

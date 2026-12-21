@@ -99,14 +99,30 @@ namespace Silverdash360.Pages
         {
             installing = true;
             Legend.Text = "";
-            Updates.Install(release,
-                            text => StatusText.Text = text,
+            StatusText.Text = "";
+            // The choices go: there's nothing to choose while it installs, and no going back.
+            actions.IsVisible = false;
+            progressPanel.IsVisible = true;
+            Updates.Install(release, ShowProgress,
                             problem =>
                             {
                                 installing = false;
+                                progressPanel.IsVisible = false;
+                                actions.IsVisible = true;
+                                FocusHelper.Focus(actions);
                                 Legend.Text = Strings.Get("Update.Legend");
                                 StatusText.Text = problem;
                             });
+        }
+
+        // What the update is doing, and how far it's got (0 to 1; below 0 leaves the bar as it is).
+        private void ShowProgress(string text, double fraction)
+        {
+            progressText.Text = text;
+            if (fraction >= 0)
+            {
+                progressFill.Width = Math.Round(Math.Min(1, fraction) * progressTrack.Bounds.Width);
+            }
         }
 
         private void Later()

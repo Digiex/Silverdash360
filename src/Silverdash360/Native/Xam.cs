@@ -174,9 +174,10 @@ namespace Silverdash360.Native
         [DllImport("xam.xex", EntryPoint = "#973")]
         public static extern uint XGetLanguage();
 
-        // 0x3CE: DWORD XGetLocale()
-        [DllImport("xam.xex", EntryPoint = "#974")]
-        public static extern uint XGetLocale();
+        // 0x4A9: DWORD XamGetLocale(), the console's XC_LOCALE_*. (0x3CE beside XGetLanguage is another call, which
+        // writes the locale as text into a buffer: called as this one it gave no country.)
+        [DllImport("xam.xex", EntryPoint = "#1193")]
+        public static extern uint XamGetLocale();
 
     }
 

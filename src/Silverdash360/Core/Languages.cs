@@ -24,7 +24,7 @@ namespace Silverdash360.Core
         private static class RuntimeHelpers
         {
             public static uint GetLanguage() { return Silverdash360.Native.Xam.XGetLanguage(); }
-            public static uint GetLocale() { return Silverdash360.Native.Xam.XGetLocale(); }
+            public static uint GetLocale() { return Silverdash360.Native.Xam.XamGetLocale(); }
         }
 
         /// <summary>The setting: a language's code, or empty to follow the console.</summary>
