@@ -96,19 +96,7 @@ namespace Silverdash360.Services
                     {
                         return null;
                     }
-                    MemoryStream bytes = new MemoryStream((int)entry.Size);
-                    using (KernelFile file = files.OpenRead(path))
-                    using (NativeBuffer buffer = new NativeBuffer(BlockSize))
-                    {
-                        long offset = 0;
-                        int read;
-                        while ((read = file.Read(buffer, buffer.Length, offset)) > 0)
-                        {
-                            bytes.Write(buffer.Bytes, 0, read);
-                            offset += read;
-                        }
-                    }
-                    return bytes.ToArray();
+                    return files.ReadAllBytes(path);
                 }
             }
             catch (Exception e)
@@ -133,14 +121,11 @@ namespace Silverdash360.Services
                     string path = folder + "/" + fileName;
                     CreateFolders(path.Substring(0, path.LastIndexOf('/')));
                     string written = path + NewSuffix;
-                    using (KernelFile file = files.OpenWrite(written))
-                    using (NativeBuffer buffer = new NativeBuffer(BlockSize))
+                    using (Stream file = files.CreateStream(written))
                     {
                         for (int at = 0; at < bytes.Length; at += BlockSize)
                         {
-                            int count = Math.Min(BlockSize, bytes.Length - at);
-                            Buffer.BlockCopy(bytes, at, buffer.Bytes, 0, count);
-                            file.Write(buffer, count, at);
+                            file.Write(bytes, at, Math.Min(BlockSize, bytes.Length - at));
                             if (pace != null)
                             {
                                 pace();

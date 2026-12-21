@@ -54,11 +54,16 @@ namespace Silverdash360.Services.Files
     /// <summary>
     /// The console's storage as one tree of slash-separated paths: the root
     /// holds a folder per drive ("/Hdd1/Content/..."), and everything below
-    /// goes to the kernel's file calls on the drive's device.
+    /// goes to the drive's device.
+    ///
+    /// Whole files and streams go through .NET's own files, which are as fast.
+    /// The rest is the kernel's file calls, whose statuses become Silverdash's
+    /// own messages and whose OpenWrite opens a file for no one else.
     /// </summary>
     public sealed class XboxFileSystem
     {
         private const int DirectoryBufferSize = 0x1000;
+        private const int StreamBuffer = 64 * 1024;
 
         public XboxFileSystem()
         {
@@ -221,6 +226,164 @@ namespace Silverdash360.Services.Files
         {
             Drive drive;
             return Resolve(path, out drive);
+        }
+
+        /// <summary>The whole of a file, for one that's known to be small.</summary>
+        public byte[] ReadAllBytes(string path)
+        {
+            try
+            {
+                return File.ReadAllBytes(NetPath(path));
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                throw Translated(e, path);
+            }
+        }
+
+        /// <summary>A file to read as a stream, for .NET's readers.</summary>
+        public Stream OpenStream(string path)
+        {
+            try
+            {
+                return new TranslatedStream(new FileStream(NetPath(path), FileMode.Open, FileAccess.Read, FileShare.Read, StreamBuffer), path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                throw Translated(e, path);
+            }
+        }
+
+        /// <summary>A new file to write as a stream, or one emptied first. Unlike OpenWrite's, others can open it meanwhile.</summary>
+        public Stream CreateStream(string path)
+        {
+            Drive drive;
+            Resolve(path, out drive);
+            Writable(drive, path);
+            try
+            {
+                return new TranslatedStream(new FileStream(NetPath(path), FileMode.Create, FileAccess.Write, FileShare.None, StreamBuffer), path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                throw Translated(e, path);
+            }
+        }
+
+        // .NET's error, in English with the device's path, as the kernel's are shown: translated, with the tree's path.
+        // .NET's Unix code gives an IOException it has no type for the errno as its HResult.
+        private static IOException Translated(Exception e, string path)
+        {
+            const int NoSpace = 28;
+            string message = e is FileNotFoundException ? Core.Strings.Format("FileSystem.DoesNotExist", path)
+                : e is DirectoryNotFoundException ? Core.Strings.Format("FileSystem.FolderDoesNotExist", path)
+                : e is UnauthorizedAccessException ? Core.Strings.Format("FileSystem.AccessDenied", path)
+                : e.HResult == NoSpace ? Core.Strings.Get("FileSystem.DriveFull")
+                : Core.Strings.Format("FileSystem.Error", path, e.HResult);
+            return new IOException(message, e);
+        }
+
+        // A FileStream whose errors are Translated, for those of a read or write that reach the screen (a store install's).
+        private sealed class TranslatedStream : Stream
+        {
+            private readonly FileStream file;
+            private readonly string path;
+
+            public TranslatedStream(FileStream file, string path)
+            {
+                this.file = file;
+                this.path = path;
+            }
+
+            public override bool CanRead { get { return file.CanRead; } }
+            public override bool CanSeek { get { return file.CanSeek; } }
+            public override bool CanWrite { get { return file.CanWrite; } }
+            public override long Length { get { return file.Length; } }
+
+            public override long Position
+            {
+                get { return file.Position; }
+                set { file.Position = value; }
+            }
+
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                return Read(buffer.AsSpan(offset, count));
+            }
+
+            public override int Read(Span<byte> buffer)
+            {
+                try
+                {
+                    return file.Read(buffer);
+                }
+                catch (IOException e)
+                {
+                    throw Translated(e, path);
+                }
+            }
+
+            public override void Write(byte[] buffer, int offset, int count)
+            {
+                Write(new ReadOnlySpan<byte>(buffer, offset, count));
+            }
+
+            public override void Write(ReadOnlySpan<byte> buffer)
+            {
+                try
+                {
+                    file.Write(buffer);
+                }
+                catch (IOException e)
+                {
+                    throw Translated(e, path);
+                }
+            }
+
+            public override void Flush()
+            {
+                try
+                {
+                    file.Flush();
+                }
+                catch (IOException e)
+                {
+                    throw Translated(e, path);
+                }
+            }
+
+            public override long Seek(long offset, SeekOrigin origin)
+            {
+                return file.Seek(offset, origin);
+            }
+
+            public override void SetLength(long value)
+            {
+                file.SetLength(value);
+            }
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing)
+                {
+                    try
+                    {
+                        // The last of what's written goes to the drive here.
+                        file.Dispose();
+                    }
+                    catch (IOException e)
+                    {
+                        throw Translated(e, path);
+                    }
+                }
+                base.Dispose(disposing);
+            }
+        }
+
+        // The runtime takes the kernel's paths with its own separator: /Device/Harddisk0/Partition1/Games.
+        private string NetPath(string path)
+        {
+            return DevicePath(path).Replace('\\', '/');
         }
 
         public KernelFile OpenRead(string path)

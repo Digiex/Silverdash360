@@ -74,7 +74,7 @@ namespace Silverlight360.Https
         public HttpsResponse Download(string url, string path, bool resume) =>
             Perform("GET", url, null, null, path, resume, null);
 
-        /// <summary>Downloads into a stream (a file on any drive, through KernelStream), with headers such as a
+        /// <summary>Downloads into a stream (a file on any drive, through XboxFileSystem.CreateStream), with headers such as a
         /// User-Agent; the body isn't kept. BytesReceived and BytesTotal say how far it has got.</summary>
         public HttpsResponse Download(string url, string[] headers, Stream target) =>
             Perform("GET", url, headers, null, null, false, target);

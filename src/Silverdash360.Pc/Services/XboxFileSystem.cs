@@ -178,6 +178,21 @@ namespace Silverdash360.Services.Files
             return path.Length >= 3 && path[0] == '/' && path[2] == ':' && (path.Length == 3 || path[3] == '/');
         }
 
+        public byte[] ReadAllBytes(string path)
+        {
+            return File.ReadAllBytes(DevicePath(path));
+        }
+
+        public Stream OpenStream(string path)
+        {
+            return new FileStream(DevicePath(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        }
+
+        public Stream CreateStream(string path)
+        {
+            return new FileStream(DevicePath(path), FileMode.Create, FileAccess.Write, FileShare.Read);
+        }
+
         public KernelFile OpenRead(string path)
         {
             return new KernelFile(File.OpenHandle(DevicePath(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));

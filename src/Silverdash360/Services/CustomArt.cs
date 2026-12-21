@@ -33,7 +33,6 @@ namespace Silverdash360.Services
         private const string Artwork = "artwork";
         // Larger files aren't read: a backdrop is 1280 by 720.
         private const long MaxSize = 8 * 1024 * 1024;
-        private const int ReadBlock = 64 * 1024;
 
         private readonly XboxFileSystem files;
 
@@ -118,17 +117,7 @@ namespace Silverdash360.Services
                 {
                     return null;
                 }
-                MemoryStream bytes = new MemoryStream((int)entry.Size);
-                using (KernelFile file = files.OpenRead(path))
-                using (NativeBuffer block = new NativeBuffer(ReadBlock))
-                {
-                    int read;
-                    while (bytes.Length < MaxSize && (read = file.Read(block, block.Length, bytes.Length)) > 0)
-                    {
-                        bytes.Write(block.Bytes, 0, read);
-                    }
-                }
-                return bytes.ToArray();
+                return files.ReadAllBytes(path);
             }
             catch (Exception e)
             {

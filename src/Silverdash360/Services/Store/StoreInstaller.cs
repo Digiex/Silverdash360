@@ -573,7 +573,7 @@ namespace Silverdash360.Services.Store
             {
                 MakeFolders(pending);
                 string name = app.Folder.Substring(plugins.Length);
-                using (KernelStream marker = KernelStream.Create(files, pending + "/" + name + RemoveSuffix))
+                using (Stream marker = files.CreateStream(pending + "/" + name + RemoveSuffix))
                 {
                 }
                 return true;
@@ -659,7 +659,7 @@ namespace Silverdash360.Services.Store
             string url = Silverdash360.Services.Media.Http.Offline(new Uri(file.Url)).ToString();
             // Nothing past the size the store gives is read.
             using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 20, MaxResponseBytes = Math.Max(0, file.Size) })
-            using (KernelStream output = KernelStream.Create(files, path))
+            using (Stream output = files.CreateStream(path))
             using (HashingStream hashed = new HashingStream(new BufferedStream(output, 256 * 1024)))
             {
                 HttpsResponse response = null;
@@ -743,7 +743,7 @@ namespace Silverdash360.Services.Store
                 long downloaded = clock.ElapsedMilliseconds;
                 clock.Restart();
                 byte[] block = new byte[256 * 1024];
-                using (KernelStream input = KernelStream.OpenRead(files, stage + "/package"))
+                using (Stream input = files.OpenStream(stage + "/package"))
                 {
                     while (input.Read(block, 0, block.Length) > 0)
                     {
@@ -777,7 +777,7 @@ namespace Silverdash360.Services.Store
         // Unpacks an archive to nothing, for store.bench; returns its kind.
         private string Decode(string archivePath, bool managedDeflate)
         {
-            using (KernelStream input = KernelStream.OpenRead(files, archivePath))
+            using (Stream input = files.OpenStream(archivePath))
             using (BufferedStream buffered = new BufferedStream(input, 256 * 1024))
             {
                 return ForEachEntry(buffered, managedDeflate, size => { }, entry =>
@@ -795,7 +795,7 @@ namespace Silverdash360.Services.Store
         internal void Extract(string archivePath, string folder, Action<string, double> progress, string name)
         {
             HashSet<string> made = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { folder };
-            using (KernelStream input = KernelStream.OpenRead(files, archivePath))
+            using (Stream input = files.OpenStream(archivePath))
             using (BufferedStream buffered = new BufferedStream(input, 256 * 1024))
             {
                 long total = 1;
@@ -820,7 +820,7 @@ namespace Silverdash360.Services.Store
                         return;
                     }
                     MakeFolders(path.Substring(0, path.LastIndexOf('/')), made);
-                    using (KernelStream output = KernelStream.Create(files, path))
+                    using (Stream output = files.CreateStream(path))
                     using (BufferedStream buffer = new BufferedStream(output, 256 * 1024))
                     {
                         // SharpCompress's readers don't check what they unpack: a damaged archive would leave damaged
@@ -1206,7 +1206,7 @@ namespace Silverdash360.Services.Store
             {
                 return null;
             }
-            using (KernelStream input = KernelStream.OpenRead(files, path))
+            using (Stream input = files.OpenStream(path))
             {
                 byte[] bytes = new byte[entry.Size];
                 int got = 0;
@@ -1231,7 +1231,7 @@ namespace Silverdash360.Services.Store
 
         private void WriteAll(string path, byte[] bytes)
         {
-            using (KernelStream output = KernelStream.Create(files, path))
+            using (Stream output = files.CreateStream(path))
             {
                 output.Write(bytes, 0, bytes.Length);
             }

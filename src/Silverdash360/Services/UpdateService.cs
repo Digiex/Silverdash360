@@ -34,7 +34,6 @@ namespace Silverdash360.Services
         private const string SkipSetting = "update.skip";
         private const string NewSuffix = ".new";
         private const string OldSuffix = ".old";
-        private const int BlockSize = 0x10000;
 
         // Files an older release had that a newer one replaced, with what
         // replaced them: deleted once the replacement is there. Silverlight360.Https
@@ -531,22 +530,7 @@ namespace Silverdash360.Services
             {
                 return null;
             }
-            byte[] bytes = new byte[entry.Size];
-            using (KernelFile file = files.OpenRead(path))
-            using (NativeBuffer buffer = new NativeBuffer(BlockSize))
-            {
-                int done = 0;
-                while (done < bytes.Length)
-                {
-                    int read = file.Read(buffer, Math.Min(BlockSize, bytes.Length - done), done);
-                    if (read <= 0)
-                    {
-                        break;
-                    }
-                    Buffer.BlockCopy(buffer.Bytes, 0, bytes, done, read);
-                    done += read;
-                }
-            }
+            byte[] bytes = files.ReadAllBytes(path);
             HashSet<string> lines = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (string line in Encoding.UTF8.GetString(bytes, 0, bytes.Length).Split('\n'))
             {

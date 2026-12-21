@@ -24,7 +24,6 @@ namespace Silverdash360.Pages
         // A picture larger than this is likely a photo too large to decode
         // on the console.
         public const int MaxPictureSize = 4 * 1024 * 1024;
-        private const int ReadBlock = 0x10000;
 
         public static Theme.Palette Palette { get; private set; }
         public static byte[][] Wallpapers { get; private set; }
@@ -102,17 +101,7 @@ namespace Silverdash360.Pages
             {
                 throw new IOException(Strings.Format("Wallpaper.PictureTooLarge", MaxPictureSize / (1024 * 1024)));
             }
-            using (KernelFile file = files.OpenRead(path))
-            using (NativeBuffer block = new NativeBuffer(ReadBlock))
-            {
-                MemoryStream bytes = new MemoryStream();
-                int got;
-                while (bytes.Length < MaxPictureSize && (got = file.Read(block, block.Length, bytes.Length)) > 0)
-                {
-                    bytes.Write(block.Bytes, 0, got);
-                }
-                return bytes.ToArray();
-            }
+            return files.ReadAllBytes(path);
         }
     }
 }
