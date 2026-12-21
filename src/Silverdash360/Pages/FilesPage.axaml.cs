@@ -650,6 +650,8 @@ namespace Silverdash360.Pages
 #else
                     row.Subtitle = item.Name.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase)
                         ? Strings.Get("Files.Row.OriginalXboxExecutable") : Strings.Get("Files.Row.Executable");
+                    string executable = item.Path;
+                    row.Art = done => Context.Images.ExecutableIcon(executable, Context.Library.Titles, Context.UserIndex, image => done(image));
 #endif
                     break;
                 case Kind.Package:

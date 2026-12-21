@@ -14,6 +14,7 @@ namespace Silverdash360.Services
     public static class PcArt
     {
         private const int IconSize = 256;
+        private const int SmallIconSize = 48;
 
         /// <summary>One of the title's pictures (CustomArt.BoxArt, Background or Icon), or null.</summary>
         public static byte[] Image(TitleEntry title, string file)
@@ -56,15 +57,25 @@ namespace Silverdash360.Services
             {
                 return null;
             }
+            try
+            {
+                // A program with no large icon gets its small one in the middle of an empty square.
+                return Icon(item, IconSize) ?? Icon(item, SmallIconSize);
+            }
+            finally
+            {
+                Marshal.ReleaseComObject(item);
+            }
+        }
+
+        // The icon at a size as a PNG; null when there's none, or only a small one in the middle.
+        private static byte[] Icon(IShellItemImageFactory item, int size)
+        {
             IntPtr bitmap = IntPtr.Zero;
             try
             {
                 // SIIGBF_ICONONLY: the icon, not a preview of the file.
-                if (item.GetImage(new Size { Width = IconSize, Height = IconSize }, 4, out bitmap) != 0)
-                {
-                    return null;
-                }
-                return Png(bitmap);
+                return item.GetImage(new Size { Width = size, Height = size }, 4, out bitmap) == 0 ? Png(bitmap) : null;
             }
             finally
             {
@@ -72,7 +83,6 @@ namespace Silverdash360.Services
                 {
                     DeleteObject(bitmap);
                 }
-                Marshal.ReleaseComObject(item);
             }
         }
 
@@ -100,6 +110,10 @@ namespace Silverdash360.Services
             {
                 ReleaseDC(IntPtr.Zero, screen);
             }
+            if (dib.Width == IconSize && IsPadded(pixels, dib.Width, dib.Height))
+            {
+                return null;
+            }
             GCHandle pinned = GCHandle.Alloc(pixels, GCHandleType.Pinned);
             try
             {
@@ -114,6 +128,24 @@ namespace Silverdash360.Services
             {
                 pinned.Free();
             }
+        }
+
+        // Whether only the middle half has a picture. Windows may draw a frame at the edges, which doesn't count.
+        private static bool IsPadded(byte[] pixels, int width, int height)
+        {
+            const int frame = 8;
+            for (int y = frame; y < height - frame; y++)
+            {
+                for (int x = frame; x < width - frame; x++)
+                {
+                    bool middle = x >= width / 4 && x < width * 3 / 4 && y >= height / 4 && y < height * 3 / 4;
+                    if (!middle && pixels[(y * width + x) * 4 + 3] != 0)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
         }
 
         [StructLayout(LayoutKind.Sequential)]

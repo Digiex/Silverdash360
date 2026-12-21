@@ -15,6 +15,8 @@
     <RootNamespace>Silverdash360</RootNamespace>
     <AssemblyName>Silverdash360</AssemblyName>
     <DefineConstants>$(DefineConstants);SILVERDASH_PC</DefineConstants>
+    <!-- Digiex's icon (docs\assets\favicon.png, apple-touch-icon.png from 128 up) in the sizes Windows shows. -->
+    <ApplicationIcon>Silverdash360.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <NoWarn>$(NoWarn);CS0618;CS0649;CS0169;CS0414;CS0067;SYSLIB0001;SYSLIB0014;CA1416</NoWarn>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
@@ -46,6 +48,7 @@
     <Compile Remove="$(Silverdash360Src)Debugging\SelfInstall.cs" />
     <Compile Remove="$(Silverdash360Src)Debugging\SysCacheCommands.cs" />
     <Compile Include="*.cs;Services\*.cs" />
+    <EmbeddedResource Include="Silverdash360.ico" LogicalName="Silverdash360.ico" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="[$(AvaloniaVersion)]" />

@@ -57,6 +57,8 @@ namespace Silverdash360.Services
         public const string Background = "background.jpg";
         /// <summary>The FindGames reply, kept as it came.</summary>
         public const string Details = "details.xml";
+        /// <summary>The title's icon, 64 by 64.</summary>
+        public const string Icon = "tile.png";
 
         private const string ImageUrl = "http://download.xbox.com/content/images/66acd000-77fe-1000-9115-d802{0:x8}/1033/{1}";
         // x360db's own copies, by title ID in upper case, on GitHub Pages.
@@ -65,7 +67,7 @@ namespace Silverdash360.Services
         // The Marketplace's names for the images x360db keeps, and its names for them.
         private static readonly Dictionary<string, string> X360dbFiles = new Dictionary<string, string>
         {
-            { BoxArt, "boxart.jpg" }, { Background, "background.jpg" }, { "banner.png", "banner.png" }, { "tile.png", "icon.png" },
+            { BoxArt, "boxart.jpg" }, { Background, "background.jpg" }, { "banner.png", "banner.png" }, { Icon, "icon.png" },
         };
         // xdb (github.com/xemu-project/xdb): original Xbox games' covers, by
         // the game's own title ID; the thumbnail, 256 by 365, is box art's size.
@@ -112,7 +114,7 @@ namespace Silverdash360.Services
         // Kept for every title even when the catalog doesn't list them.
         private static readonly string[] StandardImages =
         {
-            "tile.png", "banner.png", Background, "boxartsm.jpg", BoxArt,
+            Icon, "banner.png", Background, "boxartsm.jpg", BoxArt,
         };
         private const int RecheckDays = 7;
         // A download that takes longer is logged.
@@ -566,7 +568,7 @@ namespace Silverdash360.Services
             {
                 return false;
             }
-            byte[] digest = new SHA1Managed().ComputeHash(body);
+            byte[] digest = SHA1.HashData(body);
             StringBuilder hex = new StringBuilder(digest.Length * 2);
             foreach (byte b in digest)
             {

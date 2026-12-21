@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using Silverdash360.Core;
 using Silverdash360.Native;
@@ -28,23 +29,6 @@ namespace Silverdash360.Services
         // 0x363: NTSTATUS XeKeysGetTruncatedSecondaryConsoleId(PULONGLONG)
         [DllImport("xboxkrnl.exe", EntryPoint = "#867")]
         private static extern int XeKeysGetTruncatedSecondaryConsoleId(uint id);
-
-        // 0x182: XeCryptHmacSha(key, keyLength, in1, length1, in2, length2, in3, length3, out, outLength)
-        [DllImport("xboxkrnl.exe", EntryPoint = "#386")]
-        private static extern void XeCryptHmacSha(uint key, uint keyLength, uint in1, uint length1, uint in2, uint length2,
-                                                  uint in3, uint length3, uint output, uint outputLength);
-
-        // 0x174: XeCryptDesParity(in, length, out)
-        [DllImport("xboxkrnl.exe", EntryPoint = "#372")]
-        private static extern void XeCryptDesParity(uint input, uint length, uint output);
-
-        // 0x175: XeCryptDesKey(XECRYPT_DES_STATE*, const BYTE key[8])
-        [DllImport("xboxkrnl.exe", EntryPoint = "#373")]
-        private static extern void XeCryptDesKey(uint state, uint key);
-
-        // 0x176: XeCryptDesEcb(const XECRYPT_DES_STATE*, const BYTE in[8], BYTE out[8], BOOL encrypt)
-        [DllImport("xboxkrnl.exe", EntryPoint = "#374")]
-        private static extern void XeCryptDesEcb(uint state, uint input, uint output, uint encrypt);
 
         // 0x197: NTSTATUS XexGetProcedureAddress(HANDLE module, DWORD ordinal, PVOID* address)
         [DllImport("xboxkrnl.exe", EntryPoint = "#407")]
@@ -201,20 +185,13 @@ namespace Silverdash360.Services
         // from HMAC-SHA1 of the serial number (with its NUL) and "XBOX360SSB".
         private static ulong SecurityCode(string serial)
         {
-            using (NativeBuffer key = new NativeBuffer(13))
-            using (NativeBuffer message = new NativeBuffer(Encoding.UTF8.GetBytes("XBOX360SSB")))
-            using (NativeBuffer desKey = new NativeBuffer(8))
-            using (NativeBuffer state = new NativeBuffer(0x100))
-            using (NativeBuffer code = new NativeBuffer(8))
+            byte[] hash = HMACSHA1.HashData(Encoding.UTF8.GetBytes(serial + "\0"), Encoding.UTF8.GetBytes("XBOX360SSB"));
+            using (DES des = DES.Create())
             {
-                byte[] digits = Encoding.UTF8.GetBytes(serial);
-                Buffer.BlockCopy(digits, 0, key.Bytes, 0, Math.Min(12, digits.Length));
-                XeCryptHmacSha(key.Address, 13, message.Address, 10, 0, 0, 0, 0, desKey.Address, 8);
-                XeCryptDesParity(desKey.Address, 8, desKey.Address);
-                XeCryptDesKey(state.Address, desKey.Address);
-                code.SetU64(0, XamGetSecurityViolationsDetected());
-                XeCryptDesEcb(state.Address, code.Address, code.Address, 1);
-                return code.U64(0);
+                des.Key = hash.AsSpan(0, 8).ToArray();
+                byte[] code = new byte[8];
+                BigEndian.SetU64(code, 0, XamGetSecurityViolationsDetected());
+                return BigEndian.U64(des.EncryptEcb(code, PaddingMode.None), 0);
             }
         }
 

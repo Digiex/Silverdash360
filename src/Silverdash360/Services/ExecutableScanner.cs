@@ -245,7 +245,7 @@ namespace Silverdash360.Services
             else if (item.IsOriginalXbox)
             {
                 string certified;
-                item.TitleId = ReadXbe(path, out certified);
+                item.TitleId = ReadXbe(files, path, out certified);
                 if (!string.IsNullOrEmpty(certified))
                 {
                     item.Name = certified;
@@ -253,7 +253,7 @@ namespace Silverdash360.Services
             }
             else
             {
-                item.TitleId = ReadTitleId(path);
+                item.TitleId = ReadTitleId(files, path);
             }
             // A name the user gave it, read each time: it can change
             // while the executable doesn't.
@@ -362,8 +362,15 @@ namespace Silverdash360.Services
                    (executables.Count == 1 ? executables[0] : null);
         }
 
+        /// <summary>An executable's title ID, an Xbox 360 one's or an original Xbox one's; 0 when it has none to read.</summary>
+        public static uint TitleIdOf(XboxFileSystem files, string path)
+        {
+            string name;
+            return path.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase) ? ReadXbe(files, path, out name) : ReadTitleId(files, path);
+        }
+
         // The title ID in the XEX header's execution info, or 0.
-        private uint ReadTitleId(string path)
+        private static uint ReadTitleId(XboxFileSystem files, string path)
         {
             try
             {
@@ -383,7 +390,7 @@ namespace Silverdash360.Services
         // certificate: the header's base address at 0x104 and certificate
         // address at 0x118; in the certificate, the title ID at 8 and the
         // name at 0xC, 40 UTF-16 characters. 0 and null when it can't be read.
-        private uint ReadXbe(string path, out string name)
+        private static uint ReadXbe(XboxFileSystem files, string path, out string name)
         {
             name = null;
             try

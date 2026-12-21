@@ -158,9 +158,7 @@ namespace Silverdash360.Services
         {
             get
             {
-                long fileTime;
-                Kernel.KeQuerySystemTime(out fileTime);
-                return FileTimes.Local((ulong)fileTime) ?? DateTime.Now;
+                return FileTimes.Local((ulong)DateTime.UtcNow.ToFileTimeUtc()) ?? DateTime.Now;
             }
         }
 

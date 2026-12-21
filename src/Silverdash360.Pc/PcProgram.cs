@@ -52,6 +52,7 @@ public static partial class Program
         }, new DesktopOptions
         {
             Title = "Silverdash360",
+            Icon = typeof(Program).Assembly.GetManifestResourceStream("Silverdash360.ico"),
             FullScreen = !PcOptions.Windowed && Settings.ReadNow(FullScreenSetting) == "1",
             FullScreenChanged = full => Settings.SetBool(FullScreenSetting, full),
             SplashImage = Path.Combine(AppContext.BaseDirectory, "Assets", "SplashScreenImage.png"),

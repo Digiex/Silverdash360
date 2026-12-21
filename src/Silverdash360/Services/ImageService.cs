@@ -117,6 +117,9 @@ namespace Silverdash360.Services
         /// <summary>Art the user gave titles kept as folders, which comes first; set by the app.</summary>
         public CustomArt Custom { get; set; }
 
+        /// <summary>The drives, for the icons in executables; set by the app.</summary>
+        public XboxFileSystem Files { get; set; }
+
         /// <summary>Images decoded since the start, their pixels, and the time taken; for the debug server.</summary>
         public int Decoded { get; private set; }
         public long DecodedPixels { get; private set; }
@@ -209,6 +212,60 @@ namespace Silverdash360.Services
             Get("file:" + path, () => PackageHeader.ReadThumbnail(files, path), done);
         }
 
+#if !SILVERDASH_PC
+        // The executables with no icon on the console, by path, and the title ID theirs is asked for by online.
+        private readonly Dictionary<string, uint> onlineIcons = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// An executable's icon, for the file browser: its own, or a disc's
+        /// beside it; else the picture the library has for its title; else
+        /// the one online, by its title ID, as most games' executables are
+        /// encrypted. The callback isn't called when there's none.
+        /// </summary>
+        public void ExecutableIcon(string path, IList<TitleEntry> titles, uint userIndex, Action<ImageSource> done)
+        {
+            uint known;
+            if (onlineIcons.TryGetValue(path, out known))
+            {
+                OnlineIcon(known, done);
+                return;
+            }
+            Get("xex:" + path, delegate
+            {
+                byte[] png = path.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ? XexIcon.Read(Files, path) : null;
+                if (png != null)
+                {
+                    return png;
+                }
+                // Homebrew and the system share their title IDs, so those are only looked for by their path.
+                uint titleId = ExecutableScanner.TitleIdOf(Files, path);
+                bool own = MarketplaceArt.Covers(titleId);
+                TitleEntry title = titles.FirstOrDefault(
+                    t => t.Executables.Any(e => string.Equals(e.Path, path, StringComparison.OrdinalIgnoreCase))) ??
+                    (own ? titles.FirstOrDefault(t => t.TitleId == titleId) : null);
+                png = title != null ? TitlePng(title, userIndex) : null;
+                if (png == null && own)
+                {
+                    Background.OnUi(delegate
+                    {
+                        onlineIcons[path] = titleId;
+                        OnlineIcon(titleId, done);
+                    });
+                }
+                return png;
+            }, done);
+        }
+
+        // An original Xbox game not sold for the Xbox 360 has only a cover there.
+        private void OnlineIcon(uint titleId, Action<ImageSource> done)
+        {
+            Get("icon:" + titleId.ToString("X8"),
+                () => MarketplaceArt.Image(titleId, MarketplaceArt.Icon) ??
+                      (TitleEntry.IsOriginalXboxTitleId(titleId) ? MarketplaceArt.Image(titleId, MarketplaceArt.BoxArt) : null),
+                done, online);
+        }
+#endif
+
         public void GamerPicture(Gamer gamer, Action<ImageSource> done)
         {
             Get("gamer:" + gamer.XuidText, () =>
@@ -251,7 +308,15 @@ namespace Silverdash360.Services
                 return png;
             }
             ContentItem other = title.Content.FirstOrDefault(c => c != launch && c.Type != ContentType.SavedGame);
-            return other != null ? PackagePng(other, true) : null;
+            png = other != null ? PackagePng(other, true) : null;
+#if !SILVERDASH_PC
+            // Homebrew's is in the executable itself.
+            for (int i = 0; png == null && i < title.Executables.Count; i++)
+            {
+                png = Files != null && title.Executables[i] != Library.XboxDashboard ? XexIcon.Read(Files, title.Executables[i].Path) : null;
+            }
+#endif
+            return png;
         }
 
         // A package's thumbnail, preferring the title's or its own.

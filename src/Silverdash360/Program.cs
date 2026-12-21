@@ -165,6 +165,7 @@ public static class Dashboard
         Crashes.WatchUiThread(Context);
         Context.CustomArt = new CustomArt(files);
         Context.Images.Custom = Context.CustomArt;
+        Context.Images.Files = files;
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);

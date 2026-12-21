@@ -27,6 +27,9 @@
     <!-- The splash screen, shown from the launch until the first frame. -->
     <Adk360SplashScreen>$(Silverdash360Src)Assets\SplashScreenImage.png</Adk360SplashScreen>
     <!-- Its own fonts, in Fonts\ (below), not the kit's Inter. -->
+    <!-- Digiex's icon, in default.xex, with the name beside it: what file managers and launchers show for it. -->
+    <Adk360TitleName>Silverdash360</Adk360TitleName>
+    <Adk360TitleIcon>$(Silverdash360Src)..\..\docs\assets\favicon.png</Adk360TitleIcon>
     <Adk360InterFont>false</Adk360InterFont>
     <!-- Media playback: the kit's adkmedia.dll (FFmpeg) beside default.xex, which PlayerPage's MediaPlayer loads when
          something plays; the kit's tools\Build-MediaDll.ps1 builds it. -->
