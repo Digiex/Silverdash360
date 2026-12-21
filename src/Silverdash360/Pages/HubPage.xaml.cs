@@ -488,16 +488,24 @@ namespace Silverdash360.Pages
             updateChecked = true;
             UiIdle.Run(() =>
             {
-                // This build only moves the console on to the Avalonia build: what it finds it installs at once, a
-                // version once skipped too. After a try that failed, it offers the release as any update instead.
+                // This build moves the console on to the Avalonia build. When its first check found a newer release
+                // (0.5.0 updated to it after the Avalonia build came out), what it finds it installs at once, a
+                // version once skipped too; after a try that failed, it offers the release as any update instead.
+                // When its first check found this build, releases are offered as any update, skipped ones not.
                 Context.Updates.Check(UpdateService.Current, true, delegate(UpdateService.Release release, string why)
                 {
-                    if (release != null)
+                    if (release == null)
                     {
-                        release.Automatic = true;
-                        Context.Updates.Offered = release;
-                        OfferUpdate();
+                        return;
                     }
+                    release.Automatic = Context.Updates.InstallsAtOnce;
+                    if (!release.Automatic && Context.Updates.IsSkipped(release))
+                    {
+                        Log.Write("Update check: {0} is out, and skipped", release.Tag);
+                        return;
+                    }
+                    Context.Updates.Offered = release;
+                    OfferUpdate();
                 });
                 return false;
             }, UpdateCheckQuietMs);

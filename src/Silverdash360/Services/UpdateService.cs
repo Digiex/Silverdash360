@@ -44,6 +44,10 @@ namespace Silverdash360.Services
         // Where the swap moves this build's files: the Avalonia build's UpdateService.RetiredFolder.
         private const string RetiredFolder = "bak";
         private const string AttemptSetting = "update.attempted";
+        // What the first check that read GitHub's answer found: FoundNewer or FoundCurrent.
+        private const string FirstSetting = "update.first";
+        private const string FoundNewer = "newer";
+        private const string FoundCurrent = "current";
         private const int BlockSize = 0x10000;
 
         // The release's zip for the console: the Avalonia build's package.
@@ -141,6 +145,21 @@ namespace Silverdash360.Services
                         {
                             why = Strings.Get("Update.Check.NotInstallable");
                         }
+                        else
+                        {
+                            NoteFirst(release);
+                            if (release.Version <= than)
+                            {
+                                why = Strings.Format("Update.Check.UpToDate", BuildInfo.Version);
+                                release = null;
+                            }
+                            else if (release.ZipUrl == null)
+                            {
+                                Log.Write("Update check: {0} has no {1}*.zip", release.Tag, ZipPrefix);
+                                why = Strings.Get("Update.Check.NotInstallable");
+                                release = null;
+                            }
+                        }
                     }
                     catch (Exception e)
                     {
@@ -148,9 +167,7 @@ namespace Silverdash360.Services
                         why = Strings.Get("Update.Check.Unreadable");
                     }
                 }
-                // No version is compared: this build's never changes, and any release with the console's zip is
-                // the Avalonia build, where it's going.
-                if (release != null && !offerSkipped && release.Tag == Settings.Get(SkipSetting, ""))
+                if (release != null && !offerSkipped && IsSkipped(release))
                 {
                     Log.Write("Update check: {0} is out, and skipped", release.Tag);
                     why = Strings.Format("Update.Check.Skipped", release.Version);
@@ -168,6 +185,37 @@ namespace Silverdash360.Services
         public void Skip(Release release)
         {
             Settings.Set(SkipSetting, release.Tag);
+        }
+
+        /// <summary>Whether the user chose to skip the release.</summary>
+        public bool IsSkipped(Release release)
+        {
+            return release.Tag == Settings.Get(SkipSetting, "");
+        }
+
+        /// <summary>
+        /// Whether the check at the start installs what it finds without asking: only when the first check that read
+        /// GitHub's answer found a release newer than this build, as on a console that 0.5.0 updated after the
+        /// Avalonia build came out. One that first found this build itself (installed while it was the latest) gets
+        /// later releases offered as any update, with the choice.
+        /// </summary>
+        public bool InstallsAtOnce
+        {
+            get { return Settings.Get(FirstSetting, "") == FoundNewer; }
+        }
+
+        // Notes what the first readable answer found, against this build's own version (not a debug check's).
+        private static void NoteFirst(Release release)
+        {
+            if (Settings.Get(FirstSetting, "").Length > 0)
+            {
+                return;
+            }
+            string found = release.Version > Current ? FoundNewer : FoundCurrent;
+            Log.Write("Update: the first check found {0}, {1} than this build", release.Tag,
+                      found == FoundNewer ? "newer" : "not newer");
+            Settings.Set(FirstSetting, found);
+            Settings.SaveNow();
         }
 
         /// <summary>
@@ -228,11 +276,7 @@ namespace Silverdash360.Services
                     }
                 }
             }
-            if (release.ZipUrl == null)
-            {
-                Log.Write("Update check: {0} has no {1}*.zip", tag, ZipPrefix);
-                return null;
-            }
+            // One without the console's zip (this build's own release) is still read, for its version.
             return release;
         }
 

@@ -1,23 +1,28 @@
 # The AutoUpdate build (2026-12-13)
 
 This branch is the last Silverlight build of Silverdash360, 0.5.1. It moves a console from the Silverlight build to the
-Avalonia build, and does nothing else. Every Avalonia release carries it as `AutoUpdate.zip`, and that file doesn't
-change from one release to the next.
+Avalonia build, and does nothing else. It is released on its own as 0.5.1 (2026-12-22), and every Avalonia release
+carries the same zip as `AutoUpdate.zip`, which doesn't change from one release to the next.
 
 ## How a console moves on
 
 1. A Silverlight build (0.5.0 or older) sees a release newer than itself. Its updater takes the release's first zip by
    name, which is `AutoUpdate.zip`: GitHub lists a release's assets by name, and `A` sorts before `Silverdash360-…`.
    It installs that zip as it would any update and starts again.
-2. This build starts, and once the hub has been left alone for a few seconds it asks GitHub for the latest release. It
-   takes the release's `Silverdash360-Xbox360-*.zip`, never `AutoUpdate.zip`, and compares no versions: its own never
-   changes, and any release with that zip is the Avalonia build. It opens the update screen and installs at once,
-   without asking. A version skipped in an older build is installed too.
+2. This build starts, and once the hub has been left alone for a few seconds it asks GitHub for the latest release. A
+   release newer than 0.5.1 with a `Silverdash360-Xbox360-*.zip` is the Avalonia build; the check takes that zip, never
+   `AutoUpdate.zip`. What it does with it depends on what the first check that could read GitHub's answer found, noted
+   as `update.first` in `Data\settings.txt`:
+   - **A newer release** (`newer`): 0.5.0 updated to this build's zip in an Avalonia release. It opens the update screen
+     and installs at once, without asking. A version skipped in an older build is installed too.
+   - **This build** (`current`): 0.5.0 updated to the 0.5.1 release, before the Avalonia build was out. Later releases
+     are offered as any update, with **Update now**, **Later** and **Skip this version**, and a skipped one isn't offered
+     by itself again.
 3. The Avalonia build starts, in a folder that no longer has the Silverlight runtime: this build moved it into `bak`
    (see "Swap" below). Settings and the library in `Data` carry over.
 
 If an install fails (the network drops, the drive is full), the update screen says so and the dashboard keeps running as
-this build. It installs by itself only once for each release: the attempt is noted (`update.attempted` in
+this build. Where it installs by itself, it does so only once for each release: the attempt is noted (`update.attempted` in
 `Data\settings.txt`) before it starts, and after that the next start shows the ordinary update screen, with **Update
 now**, **Later** and **Skip this version**. A console put back to this build from `bak` gets that screen too.
 
@@ -59,8 +64,9 @@ Silverlight updater asks the resource reader for `licenses/NotoSansSC-OFL.txt`, 
 .\tools\Release.ps1 -DryRun
 ```
 
-The zip is `src\Silverdash360\bin\Release\release\Silverdash360-0.5.1.zip`. Attach it to every release as
-`AutoUpdate.zip`. Nothing on this branch is published by itself: a `-DryRun` commits, pushes and publishes nothing.
+The zip is `src\Silverdash360\bin\Release\release\Silverdash360-0.5.1.zip`. The 0.5.1 release has it under that
+name; attach the same file to every Avalonia release as `AutoUpdate.zip`. A `-DryRun` commits, pushes and publishes
+nothing.
 
 ## Trying it without GitHub
 
