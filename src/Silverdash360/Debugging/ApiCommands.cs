@@ -58,6 +58,8 @@ namespace Silverdash360.Debugging
             commands.Add("fs.stat", "<path>", "A file or folder's size, kind and time.", Stat);
             commands.Add("fs.read", "<path> [bytes] [offset]", "Bytes of a file, in hex (at most " + MaxRead + ").", Read);
             commands.Add("fs.delete", "<path>", "Deletes a file, such as one net.receive wrote; not a folder.", DeleteFile);
+            commands.Add("fs.mkdir", "<path>", "Makes a folder, and the folders above it that aren't there, for net.receive to write into.",
+                         MakeFolder);
             commands.Add("xconfig.get", "<category> <setting> <size>", "An XConfig setting's bytes, in hex; numbers in hex.", r =>
             {
                 byte[] value = XConfig.Get(Convert.ToUInt16(r.Arg(0, "category", true), 16), Convert.ToUInt16(r.Arg(1, "setting", true), 16),
@@ -463,6 +465,27 @@ namespace Silverdash360.Debugging
             }
             Files.Delete(path, false);
             return path;
+        }
+
+        private object MakeFolder(DebugRequest request)
+        {
+            string path = request.Arg(0, "path", true).TrimEnd('/');
+            List<string> made = new List<string>();
+            for (int slash = path.IndexOf('/', 1); ; slash = path.IndexOf('/', slash + 1))
+            {
+                string folder = slash < 0 ? path : path.Substring(0, slash);
+                // The drive itself (/Hdd1) is there already.
+                if (folder.IndexOf('/', 1) > 0 && Files.Stat(folder) == null)
+                {
+                    Files.CreateDirectory(folder);
+                    made.Add(folder);
+                }
+                if (slash < 0)
+                {
+                    break;
+                }
+            }
+            return made;
         }
     }
 }
