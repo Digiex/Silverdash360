@@ -6,6 +6,7 @@ Most of it needs the package tests/plugin_package.py makes, and is skipped witho
 import time
 
 from harness import test
+from transfer import app_folder
 
 # The broken plugins of that package, and a part of what each says is wrong.
 FAILS = {
@@ -14,6 +15,7 @@ FAILS = {
     'testwrongid': "isn't its folder's name",
     'testapi': '99',
     'testnodll': 'plugin.dll',
+    'testtaken': 'SharpCompress',
 }
 
 
@@ -97,6 +99,20 @@ def broken_plugins_fail_alone(t):
         t.equal(p['state'], 'Failed', 'state of %s' % plugin)
         t.check(p['error'] and (why is None or why in p['error']), '%s says %r' % (plugin, p['error']))
         t.note('%s: %s' % (plugin, p['error']))
+
+
+@test('plugins')
+def package_dll_kept(t):
+    package_plugins(t)
+    if not t.call('app.location')['path']:
+        t.skip('in xenia, where the package is a folder of the PC')
+    folder = app_folder(t)
+
+    def size(path, name):
+        return {e['name']: e['size'] for e in t.call('fs.list', path)['entries']}.get(name)
+
+    package, plugin = size(folder, 'SharpCompress.dll'), size(folder + '/Plugins/testtaken', 'plugin.dll')
+    t.check(package and plugin and package != plugin, "SharpCompress.dll is %s bytes, the plugin's %s" % (package, plugin))
 
 
 @test('plugins')

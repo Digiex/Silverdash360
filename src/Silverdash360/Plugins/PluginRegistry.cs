@@ -263,11 +263,12 @@ namespace Silverdash360.Plugins
             return info.AssemblyName != null && File.Exists(path);
         }
 
-        // Whether the app, another plugin or a shell has an assembly of the plugin's name.
+        // Whether the app (loaded or not), another plugin or a shell has an assembly of the plugin's name.
         private static bool IsTaken(PluginInfo info)
         {
             string name = info.AssemblyName;
-            return AppDomain.CurrentDomain.GetAssemblies().Any(a => string.Equals(a.GetName().Name, name, StringComparison.OrdinalIgnoreCase)) ||
+            return PluginImages.IsPackages(name) ||
+                   AppDomain.CurrentDomain.GetAssemblies().Any(a => string.Equals(a.GetName().Name, name, StringComparison.OrdinalIgnoreCase)) ||
                    All.Any(p => p != info && p.AssemblyName != null && string.Equals(p.AssemblyName, name, StringComparison.OrdinalIgnoreCase)) ||
                    ShellRegistry.Ids.Contains(name, StringComparer.OrdinalIgnoreCase);
         }

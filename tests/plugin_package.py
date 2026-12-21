@@ -59,6 +59,11 @@ def main():
     for name, plugin in (('good', 'testgood'), ('throws', 'testthrows')):
         shutil.copytree(os.path.join(HERE, 'plugins', name, 'bin', 'Release', 'Plugins', plugin),
                         os.path.join(out, 'Plugins', plugin))
+    # One whose assembly has the name of a DLL of the package that isn't loaded at the start.
+    taken = os.path.join(out, 'Plugins', 'testtaken')
+    write(os.path.join(taken, 'plugin.json'), json.dumps(
+        {'id': 'testtaken', 'name': 'Test: taken name', 'version': '1.0.0', 'api': 1, 'assembly': 'SharpCompress'}))
+    shutil.copy(os.path.join(out, 'Plugins', 'testgood', 'plugin.dll'), os.path.join(taken, 'plugin.dll'))
     for plugin, text in BROKEN.items():
         write(os.path.join(out, 'Plugins', plugin, 'plugin.json'), text)
     os.makedirs(os.path.join(out, 'Shells'), exist_ok=True)

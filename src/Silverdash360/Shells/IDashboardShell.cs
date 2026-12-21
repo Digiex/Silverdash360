@@ -157,6 +157,7 @@ namespace Silverdash360.Shells
             List<PluginImages.Wanted> wanted = new List<PluginImages.Wanted>();
             string id = Settings.ReadNow(SettingKey);
             if (!string.IsNullOrEmpty(id) && !File.Exists("shell-hub") && File.Exists(PathOf(id)) && FailedBefore(id) == null &&
+                !PluginImages.IsPackages(id) &&
                 !Factories.Any(f => string.Equals(f.Key, id, StringComparison.OrdinalIgnoreCase)))
             {
                 wanted.Add(new PluginImages.Wanted { Name = id, Path = PathOf(id), Title = NameOf(id) });
@@ -295,6 +296,10 @@ namespace Silverdash360.Shells
         private static IDashboardShell LoadPlugin(string id, DashboardContext context)
         {
             string path = PathOf(id);
+            if (File.Exists(path) && PluginImages.IsPackages(id))
+            {
+                throw new InvalidOperationException(Strings.Format("Plugins.State.NameTaken", id));
+            }
             Assembly assembly = File.Exists(path) ? PluginImages.Load(id, path) : Assembly.Load(new AssemblyName(id));
             DashboardShellAttribute mark = assembly.GetCustomAttribute<DashboardShellAttribute>();
             if (mark == null)

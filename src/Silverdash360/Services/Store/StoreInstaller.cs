@@ -987,6 +987,11 @@ namespace Silverdash360.Services.Store
             {
                 throw new IOException(misfit);
             }
+            string assembly = JsonReader.String(json, "assembly");
+            if (assembly != null && Silverdash360.Shells.PluginImages.IsPackages(assembly))
+            {
+                throw new IOException(Strings.Format("Plugins.State.NameTaken", assembly));
+            }
         }
 
         // The store's icon and details for the title's page, when the package brings none (CustomArt).

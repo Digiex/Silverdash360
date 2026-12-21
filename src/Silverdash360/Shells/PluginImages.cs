@@ -29,6 +29,36 @@ namespace Silverdash360.Shells
         // The assemblies whose images are in place.
         private static readonly HashSet<string> loaded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+        private static HashSet<string> package;
+
+        /// <summary>
+        /// Whether Silverdash360's own package has a DLL of this name beside default.xex, loaded yet or not, which no
+        /// plugin's or shell's copy may replace: those files.txt and ni.txt name. A build without them owns none.
+        /// </summary>
+        public static bool IsPackages(string name)
+        {
+            lock (loaded)
+            {
+                if (package == null)
+                {
+                    package = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (string list in new[] { "files.txt", "ni.txt" }.Where(File.Exists))
+                    {
+                        // A file's name first on each line; ni.txt has its addresses after it.
+                        foreach (string file in File.ReadAllLines(list).Select(l => l.Trim().Split(' ')[0]))
+                        {
+                            string suffix = new[] { ".ni.dll", ".dll" }.FirstOrDefault(s => file.EndsWith(s, StringComparison.OrdinalIgnoreCase));
+                            if (suffix != null)
+                            {
+                                package.Add(file.Substring(0, file.Length - suffix.Length));
+                            }
+                        }
+                    }
+                }
+                return package.Contains(name);
+            }
+        }
+
         /// <summary>An assembly to have compiled: its name, its file, and what the player calls it.</summary>
         public sealed class Wanted
         {
@@ -158,7 +188,10 @@ namespace Silverdash360.Shells
             {
                 NativeImages.Remove(name);
                 File.Delete(TriedFile(name));
-                File.Delete(CopyOf(name));
+                if (!IsPackages(name))
+                {
+                    File.Delete(CopyOf(name));
+                }
                 Log.Write("Plugin images: {0}'s taken off", name);
             }
             catch (Exception e)
@@ -170,6 +203,10 @@ namespace Silverdash360.Shells
         // Copies the plugin beside default.xex when the copy there differs; whether it did.
         private static bool Refresh(string path, string copy)
         {
+            if (IsPackages(Path.GetFileNameWithoutExtension(copy)))
+            {
+                throw new IOException("Silverdash360 has a " + Path.GetFileName(copy) + " of its own");
+            }
             if (File.Exists(copy))
             {
                 FileInfo source = new FileInfo(path), target = new FileInfo(copy);
