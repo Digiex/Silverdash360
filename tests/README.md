@@ -18,7 +18,7 @@ python tools/deploy.py 192.168.1.20 -- --suite functional
 With the dashboard running, it:
 
 1. asks the dashboard where it runs from (`app.location`: the folder its D: drive links to). That's the target, unless it's on no drive the dashboard knows or one that can't be written, such as the disc; then the target is `/Hdd1/Apps/Silverdash360`. `--target` picks another.
-2. starts the dashboard's FTP server (`ftp.start`) and uploads the files that changed since the last deploy. A `.deploy-manifest.json` in the folder keeps each file's hash, so after the first time it's usually only `Silverdash360.dll`.
+2. starts the dashboard's FTP server with anonymous logins allowed until the dashboard starts again (`ftp.anonymous`; a build without it gives its user and password through `ftp.start`) and uploads the files that changed since the last deploy. A `.deploy-manifest.json` in the folder keeps each file's hash, so after the first time it's usually only `Silverdash360.dll`.
 3. starts the new build (`app.launch`), waits for its debug server and checks it's the build uploaded (`.deploy-id`).
 4. runs `tests/run_tests.py` with what comes after `--`, if anything does.
 
@@ -119,13 +119,13 @@ python tests/debugclient.py 192.168.1.20
 | `library`, `library.titles`, `library.title`, `library.content`, `library.search` | What the library holds. |
 | `library.refresh [full]`, `library.wait`, `cache.load` | Refreshing, and reading the cache: the console's packages and the signed-in profile's. |
 | `library.types [parallel]` | The listings a start makes, one after another or at once, timed. |
-| `xam.*`, `net.address`, `fs.*` | The console's functions, called directly. Only reads, but for `fs.delete <path>`, which deletes one file. |
+| `xam.*`, `net.address`, `fs.*` | The console's functions, called directly. Only reads, but for `fs.delete <path>`, which deletes one file, and `fs.mkdir <path>`, which makes a folder (and those above it) for `net.receive` to write into. |
 | `ui.state`, `ui.section`, `ui.navigate`, `ui.back`, `ui.press`, `ui.key` | What's on screen, and driving it. |
 | `ui.fps`, `ui.scroll` | Frame rate when idle, and while moving a grid's selection a step per frame, with the steps' own work and the tiles made. |
 | `bench.list`, `bench <name> [iterations]` | Timed runs of the dashboard's work. |
 | `ui.timeline <button> [ms]`, `ui.motion [name value]...` | What a press costs: its own work, the first frame after it, a page's arrival and readiness, the frame gaps; and the animation settings, changed live. |
 | `media.sources`, `media.search`, `media.add <url>`, `media.list`, `media.play`, `media.state`, `media.next` | The media section: sources, media servers, folders, playing and what the player is doing. |
-| `app.location`, `app.launch [path]`, `ftp.start [port]`, `ftp.stop` | Where the dashboard runs from, starting a build, and the FTP server, for deploy.py. |
+| `app.location`, `app.launch [path]`, `ftp.start [port]`, `ftp.anonymous [on\|off]`, `ftp.stop` | Where the dashboard runs from, starting a build, and the FTP server, for deploy.py. `ftp.anonymous` lets `anonymous` log in with any password until the dashboard starts again; it's never saved. |
 | `net.offline [off\|dns\|noroute]` | Makes requests to the internet fail as on a console without it, leaving servers on the network alone: `dns` as with no network or DNS server, `noroute` as when the router has no internet, so requests wait until they time out. |
 | `syscache.find [name]`, `fs.copydevice <devicePath> <path>` | Files the system keeps in the hard drive's system cache, such as the dashboard parts it downloads (`Dash.MP.ContentExplorer.lex`): which mount of the cache opens and what's in it whose name contains `name`, and copying a file by its kernel path to one the FTP server serves, such as `/Hdd1/ContentExplorer.lex`. |
 | `ui.screenshot [name]` | Draws the screen into `Screenshots\<name>.argb` in the data folder, for `tools/screenshot.py` and `tools/docs_screenshots.py`. `ui.state` says how many images are still loading (`imagesPending`) and how much of the hub's logo shows (`logoShown`). |

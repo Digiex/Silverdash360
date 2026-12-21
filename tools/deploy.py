@@ -248,8 +248,18 @@ def main():
         ftp_host, ftp_port = parse_address(args.ftp, 21)
         ftp = Ftp(ftp_host, ftp_port, args.user, args.password)
     else:
-        server = client.call('ftp.start', *([args.ftp_port] if args.ftp_port else []))
-        ftp = Ftp(host, args.ftp_port or server['port'], server['user'], server['password'])
+        server = None
+        if not args.ftp_port:
+            # Anonymous logins until the dashboard starts again (ftp.anonymous), so the password isn't needed;
+            # builds before it give their user and password through ftp.start.
+            try:
+                server = client.call('ftp.anonymous', 'on')
+                ftp = Ftp(host, server['port'], server['user'], 'anonymous@')
+            except CommandError:
+                server = None
+        if server is None:
+            server = client.call('ftp.start', *([args.ftp_port] if args.ftp_port else []))
+            ftp = Ftp(host, args.ftp_port or server['port'], server['user'], server['password'])
 
     try:
         target_manifest = remote_manifest(ftp, target)
