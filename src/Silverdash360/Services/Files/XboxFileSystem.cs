@@ -56,9 +56,10 @@ namespace Silverdash360.Services.Files
     /// holds a folder per drive ("/Hdd1/Content/..."), and everything below
     /// goes to the drive's device.
     ///
-    /// Whole files and streams go through .NET's own files, which are as fast.
-    /// The rest is the kernel's file calls, whose statuses become Silverdash's
-    /// own messages and whose OpenWrite opens a file for no one else.
+    /// Listings, entries, free space, whole files and streams go through .NET's
+    /// own files, whose errors become Silverdash's own messages. The rest is the
+    /// kernel's file calls: OpenWrite opens a file for no one else, and
+    /// ListDevice lists by the kernel's own names with its statuses.
     /// </summary>
     public sealed class XboxFileSystem
     {
@@ -93,8 +94,8 @@ namespace Silverdash360.Services.Files
         {
             get
             {
-                return Drives.Where(d => d.Listed && (Exists(d.DevicePath) || Exists(d.DevicePath + @"\") ||
-                                                      d.StandardFolders.Any(f => Exists(d.DevicePath + @"\" + f))));
+                return Drives.Where(d => d.Listed && (Exists(NetDevicePath(d.DevicePath)) ||
+                                                      d.StandardFolders.Any(f => Exists(NetDevicePath(d.DevicePath + @"\" + f)))));
             }
         }
 
@@ -129,21 +130,44 @@ namespace Silverdash360.Services.Files
                 return AvailableDrives.Select(d => new FileEntry { Name = d.Name, IsDirectory = true, Modified = DateTime.Now }).ToList();
             }
             Drive drive;
-            string device = Resolve(path, out drive);
-            List<FileEntry> entries;
-            int status = TryList(device, out entries);
-            if (status != Kernel.StatusSuccess)
+            Resolve(path, out drive);
+            string folder = NetPath(path);
+            try
+            {
+                // Each entry's size and time come with the listing.
+                return new DirectoryInfo(folder).EnumerateFileSystemInfos("*", ListingOptions).Select(Entry).ToList();
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
                 if (IsDriveRoot(path))
                 {
                     // Only some folders of the drive can be reached.
-                    return drive.StandardFolders.Where(f => Exists(device + @"\" + f))
+                    return drive.StandardFolders.Where(f => Directory.Exists(folder.TrimEnd('/') + "/" + f))
                                 .Select(f => new FileEntry { Name = f, IsDirectory = true, Modified = DateTime.Now })
                                 .ToList();
                 }
-                throw new IOException(Describe(status, path));
+                throw Translated(e, path);
             }
-            return entries;
+        }
+
+        // Every entry, hidden and system ones too, as the kernel lists them.
+        private static readonly EnumerationOptions ListingOptions = new EnumerationOptions
+        {
+            AttributesToSkip = 0,
+            IgnoreInaccessible = false,
+            RecurseSubdirectories = false,
+        };
+
+        private static FileEntry Entry(FileSystemInfo info)
+        {
+            bool directory = (info.Attributes & FileAttributes.Directory) != 0;
+            return new FileEntry
+            {
+                Name = info.Name,
+                IsDirectory = directory,
+                Size = directory ? 0 : ((FileInfo)info).Length,
+                Modified = Time((ulong)info.LastWriteTimeUtc.ToFileTimeUtc()),
+            };
         }
 
         /// <summary>
@@ -176,23 +200,15 @@ namespace Silverdash360.Services.Files
                               AvailableDrives.Any(d => string.Equals("/" + d.Name, path, StringComparison.OrdinalIgnoreCase));
                 return exists ? new FileEntry { Name = path, IsDirectory = true, Modified = DateTime.Now } : null;
             }
-            Drive drive;
-            string device = Resolve(path, out drive);
-            using (ObjectName name = new ObjectName(device))
-            using (NativeBuffer info = new NativeBuffer(0x38))
+            // A FileInfo answers for a folder too; its attributes are -1 when there's nothing there.
+            FileInfo info = new FileInfo(NetPath(path));
+            if ((int)info.Attributes == -1)
             {
-                if (Kernel.NtQueryFullAttributesFile(name.Attributes, info.Address) != Kernel.StatusSuccess)
-                {
-                    return null;
-                }
-                return new FileEntry
-                {
-                    Name = path.Substring(path.LastIndexOf('/') + 1),
-                    IsDirectory = (info.U32(0x30) & Kernel.FileAttributeDirectory) != 0,
-                    Size = (long)info.U64(0x28),
-                    Modified = Time(info.U64(0x10)),
-                };
+                return null;
             }
+            FileEntry entry = Entry(info);
+            entry.Name = path.Substring(path.LastIndexOf('/') + 1);
+            return entry;
         }
 
         /// <summary>
@@ -383,7 +399,12 @@ namespace Silverdash360.Services.Files
         // The runtime takes the kernel's paths with its own separator: /Device/Harddisk0/Partition1/Games.
         private string NetPath(string path)
         {
-            return DevicePath(path).Replace('\\', '/');
+            return NetDevicePath(DevicePath(path));
+        }
+
+        private static string NetDevicePath(string device)
+        {
+            return device.Replace('\\', '/');
         }
 
         public KernelFile OpenRead(string path)
@@ -522,23 +543,13 @@ namespace Silverdash360.Services.Files
         /// <summary>The bytes free on a drive ("Hdd1"); -1 when it doesn't say.</summary>
         public long FreeSpace(string driveName)
         {
-            KernelFile root;
-            if (KernelFile.TryOpen(DevicePath("/" + driveName), Kernel.FileListDirectory | Kernel.Synchronize,
-                                   Kernel.FileShareRead | Kernel.FileShareWrite, Kernel.FileOpen,
-                                   Kernel.FileDirectoryFile, out root) != Kernel.StatusSuccess)
+            try
+            {
+                return new DriveInfo(NetPath("/" + driveName)).AvailableFreeSpace;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
                 return -1;
-            }
-            using (root)
-            using (NativeBuffer io = new NativeBuffer(8))
-            using (NativeBuffer size = new NativeBuffer(0x18))
-            {
-                if (Kernel.NtQueryVolumeInformationFile(root.Handle, io.Address, size.Address, (uint)size.Length,
-                                                        Kernel.FileFsSizeInformation) != Kernel.StatusSuccess)
-                {
-                    return -1;
-                }
-                return (long)size.U64(8) * size.U32(0x10) * size.U32(0x14);
             }
         }
 
@@ -550,19 +561,9 @@ namespace Silverdash360.Services.Files
             }
         }
 
-        private static bool Exists(string device)
+        private static bool Exists(string netPath)
         {
-            List<FileEntry> ignored;
-            using (ObjectName name = new ObjectName(device))
-            using (NativeBuffer info = new NativeBuffer(0x38))
-            {
-                if (Kernel.NtQueryFullAttributesFile(name.Attributes, info.Address) == Kernel.StatusSuccess)
-                {
-                    return true;
-                }
-            }
-            // A device's root has no attributes to query on some systems.
-            return TryList(device, out ignored) == Kernel.StatusSuccess;
+            return Directory.Exists(netPath) || File.Exists(netPath);
         }
 
         private static int TryList(string device, out List<FileEntry> entries)
