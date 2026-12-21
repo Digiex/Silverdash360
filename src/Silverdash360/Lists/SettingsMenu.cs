@@ -41,6 +41,7 @@ namespace Silverdash360.Lists
                     Run = () => library.Refresh(true),
                 },
                 new MenuEntry { Title = "Steam", Detail = SteamLibrary.Folder() ?? Strings.Get("Pc.Steam.NotInstalled") },
+                new MenuEntry { Title = Strings.Get("Settings.CheckForUpdates"), Detail = Strings.Get("Settings.CheckForUpdates.Detail"), Run = context.CheckForUpdate },
                 new MenuEntry { Title = Strings.Get("Settings.Version"), Detail = ShownVersion() },
                 new MenuEntry { Title = Strings.Get("Settings.About"), Detail = "github.com/Digiex/Silverdash360" },
                 new MenuEntry { Title = "Digiex", Detail = "digiex.net" },

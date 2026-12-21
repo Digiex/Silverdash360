@@ -4481,6 +4481,10 @@ Restart now?</value>
     <value>You have {0}.</value>
     <comment>{0} is the version installed</comment>
   </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>It has no {0}: it's another build's, not this one's.</value>
+    <comment>Update error about the downloaded zip file: {0} is the program the zip lacks (default.xex on the console, Silverdash360.exe on a PC)</comment>
+  </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>It has no Silverdash360.dll.</value>
     <comment>Update error about the downloaded zip file</comment>

@@ -1,6 +1,6 @@
 # Silverdash360 on a PC
 
-The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit, with Steam's games as its library. It's built from the same code as the Xbox 360 version, and there's no download of it yet: build it yourself (below).
+The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit, with Steam's games as its library. It's built from the same code as the Xbox 360 version. A release carries it as `Silverdash360-Windows-<version>.zip`, with its own .NET: unzip it into a folder you can write to (not Program Files, so it can update itself) and start `Silverdash360.exe`. Until a release has one, build it yourself (below).
 
 ## What it does
 
@@ -12,7 +12,7 @@ The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit,
 
 Covers and names of your own work as on the console: a `Silverdash360Art` folder beside the program (see [Games and apps](games-and-apps.md)), or **Rename** on its page.
 
-What needs the console isn't there: content packages, achievements, media, system settings, the FTP server and updating itself. Nor are plugins that call the console.
+What needs the console isn't there: content packages, achievements, media, system settings and the FTP server. Nor are plugins that call the console.
 
 **The store** lists what runs on a PC: the items whose `platform` is `windows` or `managed` (plugins and shells that run on both). The console's apps and games, and ConsoleMods.org's section, aren't shown. A plugin goes in the `Plugins` folder beside the program, as on the console.
 
@@ -31,6 +31,10 @@ What needs the console isn't there: content packages, achievements, media, syste
 | | F11, Alt+Enter | | Full screen |
 
 The bottom of the screen names the keys or buttons of what you used last. Any controller Windows sees as an Xbox one works. Controllers do nothing here while another window is in front, so a game has its controller to itself.
+
+## Updates
+
+As on the console: at the start it asks GitHub for the latest release, and offers it when it's newer and has a `Silverdash360-Windows-` zip (**settings > Check for updates** asks at once). The update downloads the zip, checks its size and SHA-256, moves the program's files into `bak` and puts the new ones in their place, then starts the new version with the same options. The console's zips are never taken, nor is the PC's by the console. A run with `--debug-server` doesn't look by itself; the debug server's `update.check <version> <url>` looks at another answer of GitHub's, such as one a server on this PC gives, to try an update.
 
 ## Its files
 

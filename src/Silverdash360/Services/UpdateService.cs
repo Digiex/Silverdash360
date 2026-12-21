@@ -30,7 +30,10 @@ namespace Silverdash360.Services
     /// </summary>
     public sealed class UpdateService
     {
-        private const string LatestUrl = "https://api.github.com/repos/Digiex/Silverdash360/releases/latest";
+        public const string LatestUrl = "https://api.github.com/repos/Digiex/Silverdash360/releases/latest";
+
+        /// <summary>Where the latest release is read: GitHub's, unless a test (update.check) names another.</summary>
+        public static string Source = LatestUrl;
         private const string SkipSetting = "update.skip";
         private const string NewSuffix = ".new";
         private const string OldSuffix = ".old";
@@ -53,10 +56,19 @@ namespace Silverdash360.Services
         // builds' updater (0.5.0 and older) takes the release's first zip by name instead: AutoUpdate.zip, the same
         // in every release, the last Silverlight build (the Silverdash360 repository's autoupdate branch), which
         // takes this zip in turn.
+        // A PC's is Silverdash360-Windows-<version>.zip, which none of the console's updaters take: it doesn't start
+        // with their prefix, nor is it Silverdash360-<digits and dots>.zip, and it sorts after AutoUpdate.zip.
+#if SILVERDASH_PC
+        private const string ZipPrefix = "Silverdash360-Windows-";
+
+        // The program, which a PC build's zip has and a console's doesn't.
+        private const string HostName = "Silverdash360.exe";
+#else
         private const string ZipPrefix = "Silverdash360-Xbox360-";
 
         // The host, which an Avalonia build's zip has.
         private const string HostName = "default.xex";
+#endif
 
         // Every file of the build, a path a line (the ADK's package and aot commands write it). A DLL beside the host
         // that it doesn't name, nor ni.txt, is moved into the bak folder by the update (or at the start, after a copy
@@ -115,7 +127,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void Check(Version than, bool offerSkipped, Action<Release, string> done)
         {
-            Get(new Uri(LatestUrl), null, delegate(byte[] body, Exception error)
+            Get(new Uri(Source), null, delegate(byte[] body, Exception error)
             {
                 Release release = null;
                 string why = null;
@@ -278,12 +290,14 @@ namespace Silverdash360.Services
                     string unpacked = stage + "/" + UnpackedFolder;
                     files.CreateDirectory(unpacked);
                     installer.Extract(zip, unpacked, (text, fraction) => { }, release.Name);
-                    foreach (string required in new[] { "Silverdash360.dll", HostName })
+                    if (files.Stat(unpacked + "/Silverdash360.dll") == null)
                     {
-                        if (files.Stat(unpacked + "/" + required) == null)
-                        {
-                            throw new InvalidOperationException(Strings.Get("Update.Zip.NoDll"));
-                        }
+                        throw new InvalidOperationException(Strings.Get("Update.Zip.NoDll"));
+                    }
+                    // A zip without this build's host is another build's: the console's on a PC, or a PC's on the console.
+                    if (files.Stat(unpacked + "/" + HostName) == null)
+                    {
+                        throw new InvalidOperationException(Strings.Format("Update.Zip.OtherBuild", HostName));
                     }
                     return Swap(folder, unpacked);
                 }

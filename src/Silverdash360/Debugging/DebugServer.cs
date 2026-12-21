@@ -111,7 +111,7 @@ namespace Silverdash360.Debugging
                 new AppCommands(context), new SysCacheCommands(context),
 #endif
                 new ThemeCommands(context), new LanguageCommands(), new DisplayCommands(),
-                new PluginCommands(context), new StoreCommands(context),
+                new PluginCommands(context), new StoreCommands(context), new UpdateCommands(context),
             })
             {
                 group.Register(server.Commands);

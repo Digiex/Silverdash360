@@ -55,8 +55,14 @@ namespace Silverdash360.Shells
 
         private void CheckForUpdate()
         {
-#if !DEBUG_SERVER && !SILVERDASH_PC
+#if !DEBUG_SERVER
+            // Not in a build with uncommitted changes, nor on a PC run for tests (--debug-server): an offer would stand
+            // in their way.
+#if SILVERDASH_PC
+            if (updateChecked || BuildInfo.Changed || PcOptions.DebugServer)
+#else
             if (updateChecked || BuildInfo.Changed)
+#endif
             {
                 return;
             }
