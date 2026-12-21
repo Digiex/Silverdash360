@@ -94,7 +94,15 @@ class Ftp:
 
     def write(self, path, data):
         self.make_dirs(path.rsplit('/', 1)[0])
-        self.ftp.storbinary('STOR ' + path, io.BytesIO(data), blocksize=0x10000)
+        for tries_left in (2, 1, 0):
+            try:
+                self.ftp.storbinary('STOR ' + path, io.BytesIO(data), blocksize=0x10000)
+                return
+            except ftplib.error_temp as e:
+                # Such as 425, a data connection that never reached the console: the session goes on.
+                if not tries_left:
+                    raise
+                log('  %s: %s; again' % (path, e))
 
     def set_aside(self, path):
         """Renames path to path.old, if it's there; whether it was."""
