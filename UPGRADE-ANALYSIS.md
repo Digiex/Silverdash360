@@ -4,7 +4,7 @@ Date: 2026-12-13
 
 ## Status of every item
 
-As of 2026-12-17: 40 fixed, 25 partly, 3 with the code done but not tested, 1 as intended, 27 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked, and docs fixed only in English.
+As of 2026-12-21: 42 fixed, 28 partly, 3 with the code done but not tested, 1 as intended, 22 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked, and docs fixed only in English.
 
 | Item | What | Severity | Fixed | Note |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ As of 2026-12-17: 40 fixed, 25 partly, 3 with the code done but not tested, 1 as
 | [2.9](#lack-artcache) | Box art is no longer downloaded in the background for offline use (`MarketplaceArtCache` is never constructed) | Medium | **Yes** |  |
 | [2.10](#lack-remote) | Media remote buttons and trigger winding no longer work in the player | Medium | Untested |  |
 | [2.11](#lack-video-decode) | Video and audio now decode in software with FFmpeg; HD playback and the Windows Media formats are not verified on hardware | Medium | **Yes** |  |
-| [2.12](#lack-adkmedia-retail) | The music and video stack has never run on a retail RGH or JTAG console | Medium | No |  |
+| [2.12](#lack-adkmedia-retail) | The music and video stack has never run on a retail RGH or JTAG console | Medium | **Yes** | Tested on a retail kernel, 2026-12-21 |
 | [2.13](#lack-1080i) | On 1080i, the frame is shrunk onto the kernel's front buffer and then scaled up, so it is softer than 720p scaled to 1080i (inferred) | Medium | Partial | Scaled directly now; sharpness not compared |
 | [2.14](#lack-aspect) | Video ignores the sample aspect ratio, and 4:3 video on a 4:3 TV is boxed on all four sides | Medium | **Yes** |  |
 | [2.15](#lack-display-geometry) | Display geometry gaps: 4:3 SD shows the UI at half size, VGA modes of other aspect ratios are stretched, and the safe area does not adapt to overscan | Low | Partial | Letterbox fixed; small UI on 4:3 SD and safe area remain |
@@ -53,14 +53,14 @@ As of 2026-12-17: 40 fixed, 25 partly, 3 with the code done but not tested, 1 as
 | [3.4](#beh-deadzones) | Stick and trigger dead zones are XInput's raw values instead of the runtime's radial cut with rescaling, so sticks act at much smaller deflections | Medium | Partial |  |
 | [3.5](#beh-repeat) | Held D-pad, stick and trigger scroll at different speeds, and a new quick-scroll mode hides the selection | Medium | No |  |
 | [3.6](#beh-displaymode) | A saved display mode is forced at every start without checking that the TV can show it | Medium | Partial | Recovery is documented; the TV still isn't checked |
-| [3.7](#beh-launchfail) | About 1 launch in 25 on the devkit did not come up, and no error was kept | Medium | No |  |
+| [3.7](#beh-launchfail) | About 1 launch in 25 on the devkit did not come up, and no error was kept | Medium | Partial | 60 of 60 devkit starts came up, 2026-12-21; cause of the old failures unknown |
 | [3.8](#beh-debugserver) | The debug server: the saved "on" setting is ignored at boot, a file now turns it on for good, and it has new commands that change state | Low | **Yes** |  |
 | [3.9](#beh-clocksync) | Clock sync is new and on by default: it tries once, accepts an unauthenticated reply, and the bridge lacks it | Low | No |  |
 | [3.10](#beh-keyboard-user) | XAM's keyboard goes to the first signed-in profile's controller, while Silverdash reads only slot 1 | Low | Untested |  |
 | [3.11](#beh-input-edge) | Input edge cases: holds that continue after a disconnect or the Guide opening, the Guide button reaching the app, and one controller read per frame | Low | Untested |  |
 | [3.12](#beh-guide-frames) | While the Guide is open, the dashboard keeps animating, reading the library and playing video, and presents every frame | Low | Partial |  |
-| [3.13](#beh-exit-retail) | Leaving the dashboard on retail: one ADK app hung the console on its way back, exiting with the Guide open hangs, and Xbox Home has no recorded test | Low | No |  |
-| [3.14](#beh-launch-untested) | Launching content packages, and Return to the Xbox Dashboard, have no recorded run on this build | Low | No |  |
+| [3.13](#beh-exit-retail) | Leaving the dashboard on retail: one ADK app hung the console on its way back, exiting with the Guide open hangs, and Xbox Home has no recorded test | Low | Partial | Tested on retail, 2026-12-21; Xbox Home and the Guide aren't, and one plugin can hang a restart |
+| [3.14](#beh-launch-untested) | Launching content packages, and Return to the Xbox Dashboard, have no recorded run on this build | Low | Partial | Packages and the Xbox Dashboard start on retail, 2026-12-21; discs and QuickBoot weren't tried |
 | [3.15](#beh-navigation) | Navigation changes: a new Store section shifts the section positions, and shelf options open a menu for choices with more than two values | Low | No |  |
 | [3.16](#beh-xenia-system) | System settings crash in the xenia emulator, which ends the app | Low | No |  |
 | [4.1](#risk-retire) | The start-up tidy-up moves plugin and shell DLL copies into `bak` at every start, so their native images are lost, causing a recompile and restart or a fall-back to the JIT (inferred) | High | **Yes** |  |
@@ -68,7 +68,7 @@ As of 2026-12-17: 40 fixed, 25 partly, 3 with the code done but not tested, 1 as
 | [4.3](#risk-plugin-callbacks) | Some plugin callbacks run on the UI thread without a guard, so a throw ends the dashboard, although PLUGINS.md says every call is wrapped | Medium | Partial |  |
 | [4.4](#risk-plugin-stale) | A plugin's native image goes out of date at every Silverdash update and silently runs on the JIT from then on | Medium | **Yes** |  |
 | [4.5](#risk-plugin-compile) | Each new plugin or shell costs two extra title starts behind an English "Compiling, please wait" screen, with no warning and nothing in the user docs | Medium | **Yes** |  |
-| [4.6](#risk-plugin-name) | A plugin named like a package DLL that isn't loaded yet overwrites that DLL beside `default.xex` | Medium | No |  |
+| [4.6](#risk-plugin-name) | A plugin named like a package DLL that isn't loaded yet overwrites that DLL beside `default.xex` | Medium | **Yes** |  |
 | [4.7](#risk-store-compat) | The store ignores `minSilverdash` and the plugin API version, and accepts only index schema 1 | Medium | **Yes** |  |
 | [4.8](#risk-store-timeout) | Store downloads have no read timeout and no cancel, so a stalled server leaves the store "busy" until Silverdash restarts | Medium | **Yes** |  |
 | [4.9](#risk-store-integrity) | Feed items and anything without a SHA-256 are installed with no integrity check, "attested" is display-only, and the index is unsigned | Medium | No |  |
@@ -626,6 +626,8 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="lack-adkmedia-retail"></a>
 **2.12 The music and video stack has never run on a retail RGH or JTAG console**
 
+*Status, 2026-12-21: fixed (tested).* On an RGH console with the retail kernel (2.0.17559.0) and DashLaunch, `adkmedia.dll` loads at its base, all 24 format tests pass (H.264, HEVC, MPEG-2, MPEG-4, VP8, VP9, Theora, WMV, and 9 sound formats), and so do 9 of the 10 media tests; the tenth needs a media server on the network, and there was none.
+
 - **Severity:** Medium
 - **Who it affects:** Retail users of media playback.
 - **What happens:**
@@ -951,6 +953,8 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-launchfail"></a>
 **3.7 About 1 launch in 25 on the devkit did not come up, and no error was kept**
 
+*Status, 2026-12-21: partly.* 60 of 60 starts in a row came up on the devkit, in 2.5 to 2.7 s, so it wasn't seen again; at 1 in 25, 60 clean starts would still happen about 9% of the time. On the retail kernel every power-on came up too. The restarts that hung there are in [3.13](#beh-exit-retail).
+
 - **Severity:** Medium
 - **Who it affects:** Possibly everyone; the cause is not known.
 - **What happens:**
@@ -1058,6 +1062,14 @@ These are also cheap to fix and worth doing alongside the top 10:
 <a id="beh-exit-retail"></a>
 **3.13 Leaving the dashboard on retail: one ADK app hung the console on its way back, exiting with the Guide open hangs, and Xbox Home has no recorded test**
 
+*Status, 2026-12-21: partly.* On an RGH console with the retail kernel and DashLaunch, with this build as the default item:
+
+- `ui.exit` came back to the dashboard 4 of 4 times, and leaving while a video played, by `ui.exit` or by starting itself, 3 of 3.
+- **One restart hung with the stealth plugin Proto 2.4.7 loaded** (DashLaunch `plugin1`). The kernel never loaded the next program; turning the console off and on recovered it. 30 other restarts with the plugin didn't hang, 8 of them the first after power-on; one more was given up on after 38 s, when some that worked took as long.
+- **The Silverlight builds hang nearly always there:** started by DashLaunch at power-on, with Proto loaded, their first start of another title hung 6 of 6 times: three upgrade steps (0.5.0 to 0.5.1 twice, 0.5.1 to this build once) and three plain restarts of 0.5.0. Without Proto the same start worked 3 of 3 times. Started from another title rather than at power-on, the whole upgrade ran through with Proto loaded. Another plugin, UsbdSecPatch, was loaded in both cases. Why Proto does it isn't known, and other stealth plugins weren't tried.
+- An upgrade stopped this way isn't damaged: the new files are all in place, and it went on by itself after the console was turned off and on, both times. docs/updating.md says to do that.
+- Not tested: Xbox Home, and leaving with the Guide open.
+
 - **Severity:** Low
 - **Who it affects:** Retail RGH and JTAG users.
 - **What happens:**
@@ -1079,6 +1091,19 @@ These are also cheap to fix and worth doing alongside the top 10:
 
 <a id="beh-launch-untested"></a>
 **3.14 Launching content packages, and Return to the Xbox Dashboard, have no recorded run on this build**
+
+*Status, 2026-12-21: partly.* On an RGH console with the retail kernel and DashLaunch, from a title's page:
+
+| Started | Seen |
+|---|---|
+| Two arcade games | Their 12 achievements in the profile after, which only the running game writes. One had no record in it before |
+| An app (YouTube) | A record in the profile after, none before |
+| Games on Demand (Halo Waypoint) | The dashboard left; a record in the profile after, but whether there was one before wasn't checked |
+| An original Xbox game | At the head of the recently played titles after |
+| The Xbox Dashboard | It wrote its own cache files, and Silverdash360 wasn't started again as the default item |
+| A homebrew folder XEX that returns by itself | Back on the dashboard |
+
+One arcade game was started with the Proto plugin loaded, the rest of the packages and the Xbox Dashboard without it. Nobody watched the screen. Not tried: discs, a demo, an XNA game, a QuickBoot shortcut.
 
 - **Severity:** Low
 - **Who it affects:** Everyone who launches games.
@@ -1208,6 +1233,8 @@ These are also cheap to fix and worth doing alongside the top 10:
 
 <a id="risk-plugin-name"></a>
 **4.6 A plugin named like a package DLL that isn't loaded yet overwrites that DLL beside `default.xex`**
+
+*Status, 2026-12-21: fixed.* The package's own list of files (`files.txt`, `ni.txt`) now counts as taken, for plugins and shells, when they load, when the store installs them and when their images are written, and removing a plugin never deletes a package DLL. The store's `reserved.json` lists the ones its prefixes missed. `package_dll_kept` in the plugins suite installs a plugin that claims `SharpCompress` and checks that it's refused and the DLL untouched.
 
 - **Severity:** Medium
 - **Who it affects:** Users who install a plugin, by hand or from a catalogue, whose assembly name clashes with a package DLL.

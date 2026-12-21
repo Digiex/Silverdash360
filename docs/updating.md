@@ -27,6 +27,8 @@ Versions up to 0.5.0 run on Silverlight. Their updater can't install the new ver
 
 Leave the console alone until the new version starts. If something goes wrong, such as the network dropping, 0.5.1 says so and keeps running. The next time it starts, it shows the update screen, and **Update now** there tries again. If Silverdash360 closes during the move instead of starting again, start it yourself: it goes on from where it was.
 
+If the screen stays black or frozen for more than two minutes when a version starts the next, turn the console off and on again; the move goes on by itself. This has been seen on consoles that start Silverdash360 with DashLaunch and load a stealth plugin (Proto).
+
 Your settings, library and themes carry over. The old version, its runtime included, is in the `bak` folder. The welcome screen shows once more, with the settings that are new.
 
 ## Updating by hand
