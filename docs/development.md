@@ -56,7 +56,7 @@ The package is in `src\Silverdash360\bin\Release\xbox\`. A file named `debug-ser
 
 1. The tests pass on a console, retail ones too (`tests/run_tests.py`), with the build that's going out.
 2. `docs` and its pictures say what the new version does, and `Silverdash360Version` in the project file is the new version. Commit.
-3. `AutoUpdate.zip` is the `autoupdate` branch's (its `AUTOUPDATE.md`); it's the same in every release.
+3. `AutoUpdate.zip` is the `silverlight-autoupdate` branch's (its `AUTOUPDATE.md`); it's the same in every release.
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` builds the zips into `dist` and checks them: everything committed, the version above the last release's, the package of this commit, its native images and licenses there, nothing left from a test in it. `-Trial` turns what it finds into warnings, for zips that stay on your PC. `.\tools\Release-Windows.ps1` builds the PC's, `Silverdash360-Windows-<version>.zip` (64-bit Windows with its own .NET, and `files.txt` naming every file), with the same checks; the PC build's updater takes only that one.
 5. Fill in `dist\release-notes.md`. The update screen of 0.5.0 shows the first 12 lines as plain text, so how the update goes comes first.
 6. Tag the commit `v<version>`, push the tag, and make the release a draft with the four zips and their `.sha256` files. Check that `AutoUpdate.zip` is the first by name: 0.5.0 takes the first zip there is.

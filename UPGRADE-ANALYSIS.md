@@ -110,7 +110,7 @@ As of 2026-12-21: 42 fixed, 28 partly, 3 with the code done but not tested, 1 as
 This document compares two builds of Silverdash360:
 
 - **The Silverlight release:** version 0.5.0, git tag `v0.5.0` (branch `master`, build 155). This is the latest public release. It runs on the Silverlight runtime on the console.
-- **The bridge:** build 0.5.1 (branch `autoupdate`), the last Silverlight build. It is shipped as a fixed `AutoUpdate.zip`. 0.5.0 installs it, and it then installs the Avalonia package.
+- **The bridge:** build 0.5.1 (branch `silverlight-autoupdate`), the last Silverlight build. It is shipped as a fixed `AutoUpdate.zip`. 0.5.0 installs it, and it then installs the Avalonia package.
 - **The Avalonia (ADK) release:** the working tree on branch `avalonia-port` (HEAD), not yet released. It runs on Avalonia 12 and .NET 10 (Mono), built with the Xbox 360 Homebrew App Development Kit (ADK) 1.0.2, and is compiled ahead of time.
 
 **How it was reviewed.** Reviewers each took one area: the upgrade path, pages and features, controller input, display output, the Guide and XAM dialogs, media playback, the store and plugins, ahead-of-time compiling, translations and fonts, stability and performance, docs, and tests and tooling. Every finding was then re-checked against the code by a second pass. Findings the re-check disproved were removed. Where the re-check corrected a detail, the corrected version is used here. Duplicates found by more than one area are merged into one item. Items marked "inferred" follow from reading the code and have not been seen on a console.
@@ -121,7 +121,7 @@ This document compares two builds of Silverdash360:
 |---|---|
 | none | `avalonia-port` in this repo |
 | `v0.5.0:` | the Silverlight tag |
-| `bridge:` | the `autoupdate` branch (0.5.1) |
+| `bridge:` | the `silverlight-autoupdate` branch (0.5.1) |
 | `ADK:` | the Xbox360ADK repository |
 | `xsdk:` | the xsdk repository |
 | `runtime:` | the .NET runtime fork for the console |

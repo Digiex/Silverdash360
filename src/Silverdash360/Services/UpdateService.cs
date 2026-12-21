@@ -54,7 +54,7 @@ namespace Silverdash360.Services
 
         // The release's zip for the console, among its files: Silverdash360-Xbox360-<version>.zip. The Silverlight
         // builds' updater (0.5.0 and older) takes the release's first zip by name instead: AutoUpdate.zip, the same
-        // in every release, the last Silverlight build (the Silverdash360 repository's autoupdate branch), which
+        // in every release, the last Silverlight build (the Silverdash360 repository's silverlight-autoupdate branch), which
         // takes this zip in turn.
         // A PC's is Silverdash360-Windows-<version>.zip, which none of the console's updaters take: it doesn't start
         // with their prefix, nor is it Silverdash360-<digits and dots>.zip, and it sorts after AutoUpdate.zip.

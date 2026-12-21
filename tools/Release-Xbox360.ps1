@@ -13,7 +13,7 @@ the package already in bin\Release\xbox), then writes to -Out (dist\ by default)
                                        only a zip of this name and copy the .ni.dll images only when NativeImage.txt
                                        is there and none of its lines names a runtime file that differs.
 
-  AutoUpdate.zip                       the autoupdate branch's build (-AutoUpdate), the same in every release.
+  AutoUpdate.zip                       the silverlight-autoupdate branch's build (-AutoUpdate), the same in every release.
   release-notes.md                     what to fill in for the release's notes, unless it's there already.
   Silverdash360-<Version>-build.txt    the commits and the runtime it was built from: for us, not for the release.
 
@@ -35,7 +35,7 @@ param(
     [string]$Out,
     # Take the package already built in bin\Release\xbox.
     [switch]$SkipBuild,
-    # The autoupdate branch's zip (AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
+    # The silverlight-autoupdate branch's zip (AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
     [string]$AutoUpdate,
     # Zips to try, not to hand out: what's wrong is a warning.
     [switch]$Trial
