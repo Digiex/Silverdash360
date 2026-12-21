@@ -23,7 +23,12 @@ namespace Silverdash360.Services
             try
             {
                 socket.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
+#if SILVERDASH_PC
+                // The debug server is all that listens on a PC, for tests on the same one.
+                socket.Bind(new IPEndPoint(IPAddress.Loopback, port));
+#else
                 socket.Bind(new IPEndPoint(IPAddress.Any, port));
+#endif
                 socket.Listen(backlog);
                 return socket;
             }

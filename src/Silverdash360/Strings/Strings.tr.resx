@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} bu konsolda yüklü değil.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} yüklü değil.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>{0} başlatılıyor...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>tepsiyi aç</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A oyna   START ayrıntılar   X ara</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>İçerik aranıyor...</value>
   </data>
@@ -1346,6 +1352,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, konsoldaki gibi</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, Windows'taki gibi</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>dil</value>
   </data>
@@ -1363,6 +1372,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Konsolla aynı</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Windows ile aynı</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Kaydedildi. Seçilen dilde görmek için Silverdash360'ı yeniden başlatın.</value>
@@ -1409,8 +1421,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>Bu konsolda uygulama bulunamadı.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Henüz uygulama yok. Ayarlardaki dosya tarayıcısından program ve kısayol ekleyin.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Bu konsolda oyun bulunamadı.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Oyun bulunamadı. Steam'de yükleyin veya ayarlardaki dosya tarayıcısından program ekleyin.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Filtreyle eşleşen bir şey yok. BACK onu değiştirir.</value>
@@ -2004,6 +2022,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Bu ağ güvenli değil. Yakındaki herkes üzerinden gönderdiklerinizi görebilir. Yine de bağlanılsın mı?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} boş</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, Uygulamalar'da</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, Oyunlar'da</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Kısayol</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Ekranı pencere olmadan doldurur. F11 de değiştirir.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A yaz   X sil   START bitti   B iptal</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam yüklü değil</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Bu resim gösterilemiyor.   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>Bir ad, yayıncı veya oyun kimliği yazın</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Bir ad yazın</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Ara</value>
   </data>
@@ -2210,6 +2258,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Konsolun sürücülerindeki tüm dosyalar</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Bu bilgisayardaki dosyalar. Kitaplığa program ve kısayol ekler.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>FTP sunucusunu Silverdash ile başlat</value>
@@ -2277,6 +2328,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Tüm paketleri yeniden oku</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Oyunları ve uygulamaları yeniden ara</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Okunuyor...</value>
   </data>
@@ -2285,6 +2339,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Silverdash'ten çık</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Silverdash'i kapat</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Çalıştığı oyun kimliği</value>
@@ -3018,6 +3075,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Bu konsoldaki herkes için Silverdash'te kayıtlı</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Silverdash'te kayıtlı</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>İlk Xbox 360 panosunun renkleri, duvar kağıdı yok</value>
   </data>
@@ -3216,6 +3276,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>Bu konsolda {0}</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>Bu bilgisayarda {0}</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Uygulama</value>
   </data>
@@ -3341,6 +3404,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Konsolun sürücülerindeki bir resim</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Bu bilgisayardaki bir resim</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG veya PNG, en fazla {0} MB</value>

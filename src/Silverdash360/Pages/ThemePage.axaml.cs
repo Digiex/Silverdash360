@@ -110,12 +110,14 @@ namespace Silverdash360.Pages
                     Title = Strings.Get("Theme.Edit"),
                     Subtitle = Strings.Get("Theme.Edit.Subtitle"),
                 },
+#if !SILVERDASH_PC
                 new Choice
                 {
                     Setting = ThemeService.FollowDashboard,
                     Title = Strings.Get("Theme.Scheme.FollowDashboard"),
                     Subtitle = Strings.Get("Theme.Scheme.FollowDashboard.Subtitle"),
                 },
+#endif
                 new Choice
                 {
                     Setting = ThemeService.NoTheme,

@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} はこの本体にインストールされていません。</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} はインストールされていません。</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>{0} を起動しています...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>トレイを開く</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A プレイ   START 詳細   X 検索</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>コンテンツを探しています...</value>
   </data>
@@ -1346,6 +1352,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0} (本体と同じ)</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0} (Windows と同じ)</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>言語</value>
   </data>
@@ -1363,6 +1372,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>本体と同じ</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Windows と同じ</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>保存しました。Silverdash360 を再起動すると、選んだ言語で表示されます。</value>
@@ -1409,8 +1421,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>この本体にアプリが見つかりません。</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>アプリはまだありません。設定のファイル ブラウザーからプログラムやショートカットを追加できます。</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>この本体にゲームが見つかりません。</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>ゲームが見つかりません。Steam でインストールするか、設定のファイル ブラウザーからプログラムを追加してください。</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>フィルターに一致するものがありません。BACK で変更できます。</value>
@@ -2004,6 +2022,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>このネットワークはセキュリティーで保護されていません。近くにいる人なら誰でも送信内容を見ることができます。接続しますか?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>空き {0}</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0} (アプリに追加済み)</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0} (ゲームに追加済み)</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>全画面表示</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>ウィンドウなしで画面全体に表示します。F11 でも切り替わります。</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A 入力   X 削除   START 完了   B やめる</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam はインストールされていません</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>この画像は表示できません。   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>名前、発売元、タイトル ID を入力</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>名前を入力</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>検索</value>
   </data>
@@ -2210,6 +2258,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>本体のドライブ上のすべてのファイル</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>この PC のファイル。プログラムやショートカットをライブラリに追加できます。</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Silverdash と一緒に FTP サーバーを起動</value>
@@ -2277,6 +2328,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>すべてのパッケージを読み込み直す</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>ゲームとアプリをもう一度探す</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>読み込んでいます...</value>
   </data>
@@ -2285,6 +2339,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Silverdash を終了</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Silverdash を閉じる</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>実行中のタイトル ID</value>
@@ -3018,6 +3075,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>この本体の全員用に Silverdash に保存</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Silverdash に保存</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>初代 Xbox 360 ダッシュボードの色、壁紙なし</value>
   </data>
@@ -3216,6 +3276,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>この本体で {0}</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>この PC で {0}</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>アプリ</value>
   </data>
@@ -3341,6 +3404,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>本体のドライブ上の画像</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>この PC の画像</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG または PNG、最大 {0} MB</value>

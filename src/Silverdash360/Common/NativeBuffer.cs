@@ -19,7 +19,9 @@ namespace Silverlight360
         {
             Bytes = new byte[Math.Max(size, 4)];
             handle = GCHandle.Alloc(Bytes, GCHandleType.Pinned);
+#if !SILVERDASH_PC
             Address = (uint)handle.AddrOfPinnedObject().ToInt32();
+#endif
         }
 
         public NativeBuffer(byte[] contents) : this(contents.Length)

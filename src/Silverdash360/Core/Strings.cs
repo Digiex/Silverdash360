@@ -24,6 +24,11 @@ namespace Silverdash360.Core
 
         private const string BuiltInResource = "Silverdash360.Strings.resources";
 
+#if SILVERDASH_PC
+        /// <summary>Ends the keys of strings that are only for a PC, in place of the key without it.</summary>
+        private const string PcSuffix = ".Pc";
+#endif
+
         private static Dictionary<string, string> english;
         private static Dictionary<string, string> chosen;
 
@@ -80,6 +85,15 @@ namespace Silverdash360.Core
         public static string Get(string key)
         {
             string text;
+#if SILVERDASH_PC
+            // What's said another way on a PC, such as what names the console.
+            // A language without that says it the console's way, sooner than in English.
+            if (chosen != null && (chosen.TryGetValue(key + PcSuffix, out text) || chosen.TryGetValue(key, out text)) ||
+                English.TryGetValue(key + PcSuffix, out text))
+            {
+                return text;
+            }
+#endif
             if (chosen != null && chosen.TryGetValue(key, out text))
             {
                 return text;

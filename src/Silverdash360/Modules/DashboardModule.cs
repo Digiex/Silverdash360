@@ -119,9 +119,11 @@ namespace Silverdash360.Modules
             new List<Func<DashboardContext, IDashboardModule>>
             {
                 c => new HomeModule(c),
+#if !SILVERDASH_PC
                 c => new MediaModule(c),
                 c => new StoreModule(c),
                 c => new ProfileModule(c),
+#endif
                 c => new SettingsModule(c),
             };
 

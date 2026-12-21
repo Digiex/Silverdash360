@@ -58,7 +58,11 @@ namespace Silverdash360.Controls
             }
             if (launch == null && title.Executables.Count > 0)
             {
+#if SILVERDASH_PC
+                return new Style { Label = "WINDOWS", Top = Rgb(0x3F, 0xB6, 0xC8), Bottom = Rgb(0x1B, 0x6F, 0x82) };
+#else
                 return new Style { Label = Strings.Get("Controls.Cover.Homebrew"), Top = Rgb(0x8A, 0x8A, 0x8A), Bottom = Rgb(0x4A, 0x4A, 0x4A) };
+#endif
             }
             return new Style { Label = "XBOX 360", Top = Rgb(0x9B, 0xD1, 0x4B), Bottom = Rgb(0x4E, 0x8F, 0x16) };
         }

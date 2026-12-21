@@ -45,7 +45,11 @@ namespace Silverdash360.Services
         /// Decoded pixels kept, at four bytes each (24 MB): about 90 box
         /// fronts, or fewer with a backdrop or two.
         /// </summary>
+#if SILVERDASH_PC
+        public const int MaxPixels = 96 * 1024 * 1024;
+#else
         public const int MaxPixels = 6 * 1024 * 1024;
+#endif
 
         // Requests waiting for the worker. Scrolling fast through thousands
         // of titles asks for far more art than can be read; the newest
@@ -207,7 +211,12 @@ namespace Silverdash360.Services
 
         public void GamerPicture(Gamer gamer, Action<ImageSource> done)
         {
-            Get("gamer:" + gamer.XuidText, () => ReadTile(TileGamerPicture, 0, 0, gamer.UserIndex), done);
+            Get("gamer:" + gamer.XuidText, () =>
+#if SILVERDASH_PC
+                ProfileService.Picture(gamer), done);
+#else
+                ReadTile(TileGamerPicture, 0, 0, gamer.UserIndex), done);
+#endif
         }
 
         /// <summary>
@@ -260,6 +269,9 @@ namespace Silverdash360.Services
         /// <summary>A tile's PNG from XamReadTile, or null.</summary>
         public static byte[] ReadTile(uint type, uint titleId, ulong imageId, uint userIndex)
         {
+#if SILVERDASH_PC
+            return null;
+#else
             using (NativeBuffer size = new NativeBuffer(4))
             {
                 // A null buffer asks for the size.
@@ -279,6 +291,7 @@ namespace Silverdash360.Services
                     return png.Slice(0, (int)Math.Min(length, size.U32(0)));
                 }
             }
+#endif
         }
 
         private void Get(string key, Func<byte[]> read, Action<ImageSource> done)

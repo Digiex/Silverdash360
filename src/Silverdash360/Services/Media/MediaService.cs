@@ -193,10 +193,17 @@ namespace Silverdash360.Services.Media
         /// </summary>
         public DiscKind Disc()
         {
+#if SILVERDASH_PC
+            if (LocalServer != null)
+            {
+                return DiscKind.None;
+            }
+#else
             if (Xam.XamLoaderGetDvdTrayState() != TrayReady)
             {
                 return DiscKind.None;
             }
+#endif
             try
             {
                 if (files.Stat("/Dvd/video_ts") != null)

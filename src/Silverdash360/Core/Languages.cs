@@ -177,6 +177,37 @@ namespace Silverdash360.Core
             return candidates.Distinct();
         }
 
+#if SILVERDASH_PC
+        /// <summary>Whether Windows' short times are in 24 hours, before Cultures has them in the language's way.</summary>
+        internal static bool WindowsClock24Hour { get; private set; }
+
+        // Windows' display language and region, in place of the console's: zh is by its script, and Norwegian is nb.
+        private static void ReadConsole()
+        {
+            WindowsClock24Hour = CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern.IndexOf('H') >= 0;
+            string name = CultureInfo.CurrentUICulture.Name.ToLowerInvariant();
+            ConsoleLanguage = name.StartsWith("zh")
+                ? (name.Contains("hant") || name.EndsWith("-tw") || name.EndsWith("-hk") || name.EndsWith("-mo") ? "zh-hant" : "zh-hans")
+                : name.StartsWith("nn") || name.StartsWith("no") ? "nb"
+                : name.Length > 0 ? name.Split('-')[0] : null;
+            // pt-pt and es-es are languages here, so the country is the language's own where it says one.
+            string[] parts = name.Split('-');
+            string country = parts.Length > 1 && parts[parts.Length - 1].Length == 2 ? parts[parts.Length - 1] : null;
+            try
+            {
+                ConsoleCountry = country ?? RegionInfo.CurrentRegion.TwoLetterISORegionName.ToLowerInvariant();
+            }
+            catch (ArgumentException)
+            {
+                ConsoleCountry = null;
+            }
+        }
+
+        private static uint SafeLocale()
+        {
+            return 0;
+        }
+#else
         private static void ReadConsole()
         {
             uint language = 0;
@@ -205,6 +236,7 @@ namespace Silverdash360.Core
                 return 0;
             }
         }
+#endif
 
         /// <summary>
         /// The languages there's a translation for, English first, then by

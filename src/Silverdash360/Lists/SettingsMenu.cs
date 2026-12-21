@@ -18,7 +18,7 @@ namespace Silverdash360.Lists
     public static class SettingsMenu
     {
         // Ids of the entries others go after.
-        private const string FtpServerId = "ftp";
+        private const string BasicAfterId = "ftp";
         private const string BuiltWithId = "builtwith";
 
         /// <summary>The entries as they are now; changed is called when one changed what's shown, to show them again.</summary>
@@ -27,6 +27,27 @@ namespace Silverdash360.Lists
             SystemService system = context.System;
             Library library = context.Library;
             List<ContentItem> content = library.AllContent.ToList();
+#if SILVERDASH_PC
+            List<MenuEntry> entries = new List<MenuEntry>
+            {
+                new MenuEntry { Title = Strings.Get("Settings.Theme"), Detail = context.Themes.Describe(), Run = context.OpenThemes },
+                new MenuEntry { Title = Strings.Get("Settings.Search"), Detail = Strings.Get("Settings.Search.Detail"), Run = context.OpenSearch },
+                new MenuEntry { Id = BasicAfterId, Title = Strings.Get("Settings.FileBrowser"), Detail = Strings.Get("Settings.FileBrowser.Detail"), Run = () => context.OpenFiles("/") },
+                new MenuEntry { Title = Strings.Get("Settings.ScanFolders"), Detail = ScanFoldersDetail(), Run = context.OpenScanFolders },
+                new MenuEntry
+                {
+                    Title = Strings.Get("Settings.RefreshLibrary"),
+                    Detail = Strings.Get(library.IsLoading ? "Settings.RefreshLibrary.Reading" : "Settings.RefreshLibrary.Detail"),
+                    Run = () => library.Refresh(true),
+                },
+                new MenuEntry { Title = "Steam", Detail = SteamLibrary.Folder() ?? Strings.Get("Pc.Steam.NotInstalled") },
+                new MenuEntry { Title = Strings.Get("Settings.Version"), Detail = ShownVersion() },
+                new MenuEntry { Title = Strings.Get("Settings.About"), Detail = "github.com/Digiex/Silverdash360" },
+                new MenuEntry { Title = "Digiex", Detail = "digiex.net" },
+                new MenuEntry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Xbox360ADK" },
+                new MenuEntry { Title = Strings.Get("Settings.ReturnToDashboard"), Run = system.ExitToDashboard },
+            };
+#else
             List<MenuEntry> entries = new List<MenuEntry>
             {
                 new MenuEntry { Title = Strings.Get("Settings.Theme"), Detail = context.Themes.Describe(), Run = context.OpenThemes },
@@ -39,7 +60,7 @@ namespace Silverdash360.Lists
                 },
                 new MenuEntry { Title = Strings.Get("Settings.Search"), Detail = Strings.Get("Settings.Search.Detail"), Run = context.OpenSearch },
                 new MenuEntry { Title = Strings.Get("Settings.FileBrowser"), Detail = Strings.Get("Settings.FileBrowser.Detail"), Run = () => context.OpenFiles("/") },
-                new MenuEntry { Id = FtpServerId, Title = Strings.Get("Settings.FtpServer"), Detail = FtpDetail(context), Run = () => ToggleFtp(context, changed) },
+                new MenuEntry { Id = BasicAfterId, Title = Strings.Get("Settings.FtpServer"), Detail = FtpDetail(context), Run = () => ToggleFtp(context, changed) },
                 new MenuEntry { Title = Strings.Get("Settings.WelcomeScreen"), Detail = Strings.Get("Settings.WelcomeScreen.Detail"), Run = context.OpenWelcome },
                 new MenuEntry { Title = Strings.Get("Settings.ScanFolders"), Detail = ScanFoldersDetail(), Run = context.OpenScanFolders },
                 new MenuEntry
@@ -70,6 +91,7 @@ namespace Silverdash360.Lists
                 new MenuEntry { Title = Strings.Get("Settings.ReturnToDashboard"), Detail = Strings.Get("Settings.ReturnToDashboard.Detail"), Run = system.ExitToDashboard },
                 new MenuEntry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(context), Run = () => ToggleDebugServer(context, changed) },
             };
+#endif
             // The dashboard's style, after the theme, when there's more than the hub.
             IList<string> shells = ShellRegistry.Ids;
             int afterStyle = 1;
@@ -88,7 +110,7 @@ namespace Silverdash360.Lists
                 entries.Insert(afterStyle, plugins);
             }
             // The welcome screen's settings, after the FTP server's switch.
-            int basic = entries.IndexOf(entries.First(e => e.Id == FtpServerId)) + 1;
+            int basic = entries.IndexOf(entries.First(e => e.Id == BasicAfterId)) + 1;
             foreach (BasicSetting setting in BasicSettings.All(context))
             {
                 BasicSetting changing = setting;
@@ -119,7 +141,11 @@ namespace Silverdash360.Lists
             string version = Strings.Format(BuildInfo.Changed ? "Settings.Version.DetailChanged" : "Settings.Version.Detail",
                                             BuildInfo.Version, BuildInfo.Number, BuildInfo.Commit);
             // Native images missing or of another version: what they're of runs slowly, through the JIT.
+#if SILVERDASH_PC
+            return version;
+#else
             return Adk360.NativeImages.MissingAppImages.Count == 0 ? version : Strings.Format("Settings.Version.Incomplete", version);
+#endif
         }
 
         // The style in use; A shows the styles as a menu. Another picked is saved, then the dashboard starts again with

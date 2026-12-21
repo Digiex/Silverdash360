@@ -13,6 +13,6 @@
     <adk:TextLabel x:Name="summary" Text="" FontSize="18" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" />
   </Grid>
   <adk:TileGrid x:Name="recent" Grid.Row="1" Lines="1" TileWidth="207" Margin="{x:Static t:Theme.GrowRoom}" TileHeight="283" Spacing="28" PadOutside="24" />
-  <adk:TextLabel Grid.Row="2" Text="{p:Str Home.Apps}" FontSize="22" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis" Margin="0,14,0,10" />
+  <adk:TextLabel x:Name="appsTitle" Grid.Row="2" Text="{p:Str Home.Apps}" FontSize="22" Foreground="{x:Static t:Theme.SubText}" TextTrimming="CharacterEllipsis" Margin="0,14,0,10" />
   <adk:TileGrid x:Name="apps" Grid.Row="3" Lines="1" TileWidth="104" Margin="{x:Static t:Theme.GrowRoom}" TileHeight="104" Spacing="14" PadOutside="12" />
 </Grid>

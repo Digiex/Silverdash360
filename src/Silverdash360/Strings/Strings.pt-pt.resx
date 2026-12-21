@@ -522,8 +522,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>Nenhuma aplicação encontrada nesta consola.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Ainda não há aplicações. Adicione programas e atalhos no explorador de ficheiros, em definições.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Nenhum jogo encontrado nesta consola.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Nenhum jogo encontrado. Instale algum no Steam ou adicione programas no explorador de ficheiros, em definições.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Nada aqui corresponde ao filtro. BACK altera-o.</value>
@@ -831,6 +837,18 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Esta rede não está protegida. Qualquer pessoa por perto pode ver o que envia através dela. Ligar mesmo assim?</value>
   </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, em Aplicações</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Ecrã inteiro</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Preenche o ecrã, sem janela. F11 também muda.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A escrever   X apagar   START concluir   B cancelar</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Esta imagem não pode ser mostrada.   {0}</value>
   </data>
@@ -870,6 +888,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>Escreva um nome, uma editora ou um ID de título</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Escreva um nome</value>
+  </data>
   <data name="Search.Legend" xml:space="preserve">
     <value>A escrever   X apagar   Y teclado   RIGHT resultados   B voltar</value>
   </data>
@@ -903,6 +924,9 @@
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Todos os ficheiros das unidades da consola</value>
   </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Os ficheiros deste PC. Adiciona programas e atalhos à biblioteca.</value>
+  </data>
   <data name="Settings.FtpAutoStart.Description" xml:space="preserve">
     <value>Partilha as unidades da consola por FTP sempre que o Silverdash é executado</value>
   </data>
@@ -929,6 +953,9 @@
   </data>
   <data name="Settings.FtpUserName.Keyboard" xml:space="preserve">
     <value>O nome de utilizador com que os clientes FTP iniciam sessão.</value>
+  </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Procurar jogos e aplicações novamente</value>
   </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>A ler...</value>
@@ -1199,6 +1226,9 @@
   </data>
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Guardado no Silverdash para todos nesta consola</value>
+  </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Guardado no Silverdash</value>
   </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Cores do primeiro painel da Xbox 360, sem imagem de fundo</value>

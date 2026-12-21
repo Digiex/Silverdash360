@@ -55,6 +55,9 @@ namespace Silverdash360.Services
                 return;
             }
             files = new XboxFileSystem();
+#if SILVERDASH_PC
+            folder = files.PathOf(PcOptions.DataFolder);
+#else
             string install = null;
             try
             {
@@ -74,6 +77,7 @@ namespace Silverdash360.Services
                 install = null;
             }
             folder = (install ?? AppFolder.KeptIn(files)) + "/" + FolderName;
+#endif
             Log.Write("App storage in {0}", folder);
         }
 

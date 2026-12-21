@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>這台主機未安裝 {0}。</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} 未安裝。</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>正在啟動 {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>開啟光碟機</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A 遊玩   START 詳細資料   X 搜尋</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>正在尋找內容...</value>
   </data>
@@ -1346,6 +1352,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}，與主機相同</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}，與 Windows 相同</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>語言</value>
   </data>
@@ -1363,6 +1372,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>與主機相同</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>與 Windows 相同</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>已儲存。請重新啟動 Silverdash360 以使用所選語言。</value>
@@ -1409,8 +1421,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>這台主機上找不到應用程式。</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>還沒有應用程式。可在設定的檔案瀏覽器中新增程式和捷徑。</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>這台主機上找不到遊戲。</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>找不到遊戲。請在 Steam 中安裝，或在設定的檔案瀏覽器中新增程式。</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>這裡沒有符合篩選條件的項目。按 BACK 變更。</value>
@@ -2004,6 +2022,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>此網路未加密。附近的任何人都能看到您透過它傳送的內容。仍要連線嗎？</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>可用 {0}</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}，已在應用程式中</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}，已在遊戲中</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>程式</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>捷徑</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>無視窗，填滿螢幕。也可按 F11 切換。</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A 輸入   X 刪除   START 完成   B 取消</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>未安裝 Steam</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>無法顯示此圖片。   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>輸入名稱、發行商或 Title ID</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>輸入名稱</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>搜尋</value>
   </data>
@@ -2210,6 +2258,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>主機磁碟機上的所有檔案</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>這台電腦上的檔案。可將程式和捷徑新增到媒體櫃。</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>隨 Silverdash 啟動 FTP 伺服器</value>
@@ -2277,6 +2328,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>重新讀取所有套件</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>重新尋找遊戲和應用程式</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>正在讀取...</value>
   </data>
@@ -2285,6 +2339,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>結束 Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>關閉 Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>執行身分 Title ID</value>
@@ -3018,6 +3075,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>已儲存在 Silverdash 中，供這台主機上的所有人使用</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>儲存在 Silverdash 中</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>第一代 Xbox 360 設定畫面的色彩，無桌布</value>
   </data>
@@ -3216,6 +3276,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>在這台主機上佔用 {0}</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>在這台電腦上佔用 {0}</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>應用程式</value>
   </data>
@@ -3341,6 +3404,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>主機磁碟機上的圖片</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>這台電腦上的圖片</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG 或 PNG，最大 {0} MB</value>

@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} nincs telepítve ezen a konzolon.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} nincs telepítve.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>{0} indítása...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>tálca ki</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A játék   START részletek   X keresés</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Tartalom keresése...</value>
   </data>
@@ -1346,6 +1352,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, mint a konzolon</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, mint a Windowsban</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>nyelv</value>
   </data>
@@ -1363,6 +1372,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Mint a konzolon</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Mint a Windowsban</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Mentve. Indítsd újra a Silverdash360-at a kiválasztott nyelvhez.</value>
@@ -1409,8 +1421,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>Nem található alkalmazás ezen a konzolon.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Még nincsenek alkalmazások. Programokat és parancsikonokat a beállítások fájlböngészőjében adhatsz hozzá.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Nem található játék ezen a konzolon.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Nem található játék. Telepíts a Steamben, vagy adj hozzá programokat a beállítások fájlböngészőjében.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Semmi sem felel meg a szűrőnek. A BACK gombbal módosíthatod.</value>
@@ -2004,6 +2022,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Ez a hálózat nem biztonságos. A közelben bárki láthatja, mit küldesz rajta. Csatlakozol mégis?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} szabad</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, az Alkalmazásokban</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, a Játékokban</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Parancsikon</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Teljes képernyő</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Kitölti a képernyőt, ablak nélkül. Az F11 is váltja.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A beírás   X törlés   START kész   B mégse</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>A Steam nincs telepítve</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Ez a kép nem jeleníthető meg.   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>Írj be egy nevet, kiadót vagy címazonosítót</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Írj be egy nevet</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Keresés</value>
   </data>
@@ -2210,6 +2258,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>A konzol meghajtóinak összes fájlja</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>A számítógép fájljai. Programokat és parancsikonokat ad a könyvtárhoz.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>FTP-kiszolgáló indítása a Silverdash-sel</value>
@@ -2277,6 +2328,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Minden csomag újraolvasása</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Játékok és alkalmazások újbóli keresése</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Olvasás...</value>
   </data>
@@ -2285,6 +2339,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Kilépés a Silverdashból</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>A Silverdash bezárása</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Futó cím</value>
@@ -3018,6 +3075,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>A Silverdashben mentve, a konzol minden felhasználójának</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>A Silverdashban mentve</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Az első Xbox 360 irányítópult színei, háttérkép nélkül</value>
   </data>
@@ -3216,6 +3276,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} ezen a konzolon</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} ezen a számítógépen</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Alkalmazás</value>
   </data>
@@ -3341,6 +3404,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Kép a konzol meghajtóiról</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Egy kép ezen a számítógépen</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG vagy PNG, legfeljebb {0} MB</value>

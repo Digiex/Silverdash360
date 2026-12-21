@@ -39,6 +39,7 @@ from xml.sax.saxutils import escape
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 PROJECT = os.path.join(ROOT, 'src', 'Silverdash360')
+PC_PROJECT = PROJECT + '.Pc'
 STRINGS = os.path.join(PROJECT, 'Strings')
 ENGLISH = os.path.join(STRINGS, 'Strings.resx')
 
@@ -69,9 +70,7 @@ LITERAL = re.compile(r'"([A-Z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"')
 PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:[,:][^}]*)?\}(?!\})')
 # Strings of the Silverlight build's screens that the Avalonia build hasn't yet (the on-screen keyboard, the
 # player's errors, installing an update): kept, with their translations, for when they're ported.
-NOT_PORTED = {'App.InstallingUpdate', 'App.SomethingWentWrong', 'App.UpdateFailed', 'Controls.Keyboard.Clear',
-              'Controls.Keyboard.Delete', 'Controls.Keyboard.Letters', 'Controls.Keyboard.Space',
-              }
+NOT_PORTED = {'App.InstallingUpdate', 'App.SomethingWentWrong', 'App.UpdateFailed'}
 PLURAL_FORMS = ('One', 'Few', 'Many', 'Other')
 
 
@@ -200,7 +199,7 @@ def placeholders(text):
 
 def used_keys():
     keys, prefixes, where, literals = set(), set(), {}, set()
-    for folder, dirs, files in os.walk(PROJECT):
+    for folder, dirs, files in (f for project in (PROJECT, PC_PROJECT) for f in os.walk(project)):
         dirs[:] = [d for d in dirs if d not in ('bin', 'obj')]
         for name in files:
             # Strings.cs is the lookup itself, its examples no keys.
@@ -251,6 +250,9 @@ def check():
         if len(parts) == 2 and parts[1] in PLURAL_FORMS and (parts[0] + '.Other' in used or parts[0] in literals):
             continue
         if key in literals:
+            continue
+        # What a PC says in place of the key without it (Strings.cs).
+        if key.endswith('.Pc') and (key[:-3] in used or key[:-3] in literals):
             continue
         # Strings.cs uses Format.*; every language names itself with Language.Name.
         if any(key.startswith(p) for p in prefixes) or key == 'Language.Name' or key.startswith('Format.'):

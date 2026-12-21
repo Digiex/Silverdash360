@@ -968,6 +968,9 @@ Jetzt neu starten?</value>
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} ist auf dieser Konsole nicht installiert.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} ist nicht installiert.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>{0} wird gestartet...</value>
   </data>
@@ -1283,6 +1286,9 @@ Jetzt neu starten?</value>
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>Lade öffnen</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A spielen   START Details   X suchen</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Inhalte werden gesucht...</value>
   </data>
@@ -1346,6 +1352,9 @@ Jetzt neu starten?</value>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, wie die Konsole</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, wie Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>sprache</value>
   </data>
@@ -1363,6 +1372,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Wie die Konsole</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Wie Windows</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Gespeichert. Starten Sie Silverdash360 neu, um es in der gewählten Sprache zu sehen.</value>
@@ -1409,8 +1421,14 @@ Jetzt neu starten?</value>
   <data name="Library.NoApps" xml:space="preserve">
     <value>Keine Apps auf dieser Konsole gefunden.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Noch keine Apps. Programme und Verknüpfungen lassen sich im Datei-Browser in den Einstellungen hinzufügen.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Keine Spiele auf dieser Konsole gefunden.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Keine Spiele gefunden. In Steam installieren oder Programme im Datei-Browser in den Einstellungen hinzufügen.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Nichts entspricht dem Filter. BACK ändert ihn.</value>
@@ -2004,6 +2022,33 @@ Jetzt neu starten?</value>
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Dieses Netzwerk ist nicht gesichert. Jeder in der Nähe kann sehen, was Sie darüber senden. Trotzdem verbinden?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, in Apps</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, in Spiele</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Programm</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Verknüpfung</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Vollbild</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Den Bildschirm füllen, ohne Fenster. F11 schaltet auch um.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A eingeben   X löschen   START fertig   B abbrechen</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam ist nicht installiert</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Dieses Bild kann nicht angezeigt werden.   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@ Jetzt neu starten?</value>
   <data name="Search.Hint" xml:space="preserve">
     <value>Namen, Herausgeber oder Titel-ID eingeben</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Namen eingeben</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Suche</value>
   </data>
@@ -2210,6 +2258,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Alle Dateien auf den Laufwerken der Konsole</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Die Dateien auf diesem PC. Fügt Programme und Verknüpfungen zur Bibliothek hinzu.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>FTP-Server mit Silverdash starten</value>
@@ -2277,6 +2328,9 @@ Jetzt neu starten?</value>
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Alle Pakete erneut lesen</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Erneut nach Spielen und Apps suchen</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Wird gelesen...</value>
   </data>
@@ -2285,6 +2339,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Silverdash beenden</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Silverdash schließen</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Läuft als Titel</value>
@@ -3018,6 +3075,9 @@ Jetzt neu starten?</value>
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>In Silverdash für alle auf dieser Konsole gespeichert</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>In Silverdash gespeichert</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Farben der ersten Xbox 360 Steuerung, ohne Hintergrundbild</value>
   </data>
@@ -3216,6 +3276,9 @@ Jetzt neu starten?</value>
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} auf dieser Konsole</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} auf diesem PC</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>App</value>
   </data>
@@ -3341,6 +3404,9 @@ Jetzt neu starten?</value>
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Ein Bild auf den Laufwerken der Konsole</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Ein Bild auf diesem PC</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG oder PNG, bis {0} MB</value>

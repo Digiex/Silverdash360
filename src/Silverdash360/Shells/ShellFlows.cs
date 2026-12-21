@@ -36,7 +36,9 @@ namespace Silverdash360.Shells
             shown = true;
             Settings.Loaded += OnSettingsLoaded;
             OfferWelcome();
+#if !SILVERDASH_PC
             CheckDisplayTrial();
+#endif
             CheckForUpdate();
             if (context.Updates.Offered != null)
             {
@@ -53,7 +55,7 @@ namespace Silverdash360.Shells
 
         private void CheckForUpdate()
         {
-#if !DEBUG_SERVER
+#if !DEBUG_SERVER && !SILVERDASH_PC
             if (updateChecked || BuildInfo.Changed)
             {
                 return;

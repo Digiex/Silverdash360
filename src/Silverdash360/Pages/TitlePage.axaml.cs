@@ -124,7 +124,9 @@ namespace Silverdash360.Pages
             if (titleDetails != null && titleDetails.ReleaseDate.Length >= 4) info.Add(titleDetails.ReleaseDate.Substring(0, 4));
             info.Add(title.Source);
             if (launch != null && launch.Metadata != null) info.Add(Strings.Format("Title.Info.Version", launch.Metadata.VersionText));
+#if !SILVERDASH_PC
             info.Add(Strings.Format("Title.Info.TitleId", title.TitleIdText));
+#endif
             infoText.Text = string.Join("  ·  ", info.ToArray());
             // The Marketplace's description is the store's, usually the
             // fuller one.
@@ -322,11 +324,13 @@ namespace Silverdash360.Pages
                 BuildTabs();
                 return;
             }
+#if !SILVERDASH_PC
             entries.Add(new ActionEntry
             {
                 Text = Strings.Get("Title.Action.StoredContent"),
                 Run = () => { ShowTab(IndexOfTab("content")); FocusHelper.Focus(details); },
             });
+#endif
             entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.Rename"), Run = Rename });
             renamed = TitleNames.Of(title.Key) != null;
             if (renamed)
@@ -554,7 +558,11 @@ namespace Silverdash360.Pages
             return new RowData
             {
                 Title = item.Name,
+#if SILVERDASH_PC
+                Subtitle = ExecutableScanner.SteamIdOf(item) != 0 ? item.DeviceFolder : item.DevicePath,
+#else
                 Subtitle = Strings.Format("Title.Row.Executable", item.Path.TrimStart('/').Replace('/', '\\')),
+#endif
                 Detail = SystemService.FormatSize(item.Size),
                 ArtSeed = item.TitleId ^ (uint)item.Path.Length,
             };

@@ -968,6 +968,9 @@ Restartovat nyní?</value>
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} není na této konzoli nainstalováno.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} není nainstalováno.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Spouští se {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@ Restartovat nyní?</value>
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>otevřít zásuvku</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A hrát   START podrobnosti   X hledat</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Hledá se obsah...</value>
   </data>
@@ -1352,6 +1358,9 @@ Restartovat nyní?</value>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, jako konzole</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, jako Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>jazyk</value>
   </data>
@@ -1369,6 +1378,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Stejný jako konzole</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Stejný jako Windows</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Uloženo. Spusťte Silverdash360 znovu, aby se zobrazil ve vybraném jazyce.</value>
@@ -1421,8 +1433,14 @@ Restartovat nyní?</value>
   <data name="Library.NoApps" xml:space="preserve">
     <value>Na této konzoli nebyly nalezeny žádné aplikace.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Zatím žádné aplikace. Programy a zástupce přidáte v prohlížeči souborů v nastavení.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Na této konzoli nebyly nalezeny žádné hry.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Žádné hry nenalezeny. Nainstalujte je ve službě Steam nebo přidejte programy v prohlížeči souborů v nastavení.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Filtru tu nic neodpovídá. BACK ho změní.</value>
@@ -2034,6 +2052,33 @@ Restartovat nyní?</value>
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Tato síť není zabezpečená. Kdokoli v blízkosti může vidět, co přes ni posíláte. Připojit se přesto?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>Volné místo: {0}</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, v Aplikacích</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, ve Hrách</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Zástupce</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Celá obrazovka</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Vyplní obrazovku, bez okna. Přepíná se i klávesou F11.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A psát   X smazat   START hotovo   B zrušit</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam není nainstalován</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Tento obrázek nelze zobrazit.   {0}</value>
   </data>
@@ -2178,6 +2223,9 @@ Restartovat nyní?</value>
   <data name="Search.Hint" xml:space="preserve">
     <value>Zadejte název, vydavatele nebo ID titulu</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Zadejte název</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Hledat</value>
   </data>
@@ -2243,6 +2291,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Všechny soubory na jednotkách konzole</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Soubory v tomto počítači. Přidává programy a zástupce do knihovny.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Spouštět server FTP se Silverdash</value>
@@ -2313,6 +2364,9 @@ Restartovat nyní?</value>
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Znovu přečíst všechny balíčky</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Znovu vyhledat hry a aplikace</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Čte se...</value>
   </data>
@@ -2321,6 +2375,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Ukončit Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Zavřít Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Běží jako titul</value>
@@ -3072,6 +3129,9 @@ Restartovat nyní?</value>
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Uložen v Silverdash pro všechny na této konzoli</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Uloženo v Silverdash</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Barvy prvního panelu Xbox 360, bez tapety</value>
   </data>
@@ -3273,6 +3333,9 @@ Restartovat nyní?</value>
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} na této konzoli</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} v tomto počítači</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Aplikace</value>
   </data>
@@ -3401,6 +3464,9 @@ Restartovat nyní?</value>
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Obrázek na jednotkách konzole</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Obrázek v tomto počítači</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG nebo PNG, nejvýše {0} MB</value>

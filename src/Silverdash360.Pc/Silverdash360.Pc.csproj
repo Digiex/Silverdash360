@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Silverdash360 on a Windows PC (docs/pc.md): the Xbox 360 build's sources (..\Silverdash360, listed in its
+    Silverdash360.Shared.targets) on Avalonia's desktop platform, with this folder's versions of the files that call the
+    console. What's smaller is behind SILVERDASH_PC in the shared files.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Silverdash360</RootNamespace>
+    <AssemblyName>Silverdash360</AssemblyName>
+    <DefineConstants>$(DefineConstants);SILVERDASH_PC</DefineConstants>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);CS0618;CS0649;CS0169;CS0414;CS0067;SYSLIB0001;SYSLIB0014;CA1416</NoWarn>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Silverdash360Src>$(MSBuildThisFileDirectory)..\Silverdash360\</Silverdash360Src>
+    <!-- The Xbox 360 ADK, found as the Xbox build finds it. -->
+    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(ADK360)</Adk360Dir>
+    <Adk360Dir Condition="'$(Adk360Dir)' == ''">$(MSBuildThisFileDirectory)..\..\..\Xbox360ADK\</Adk360Dir>
+    <Adk360Dir Condition="!HasTrailingSlash('$(Adk360Dir)')">$(Adk360Dir)\</Adk360Dir>
+    <!-- One version for both builds, in Silverdash360.csproj. -->
+    <Silverdash360Version Condition="'$(Silverdash360Version)' == ''">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(Silverdash360Src)Silverdash360.csproj')), '0*[0-9]+\.[0-9]+\.[0-9]+(?=&lt;/Silverdash360Version)').Value)</Silverdash360Version>
+    <InformationalVersion>$(Silverdash360Version)</InformationalVersion>
+    <FileVersion>$(Silverdash360Version)</FileVersion>
+    <!-- Avalonia's version, the one the ADK is built against. -->
+    <AvaloniaVersion>12.2.1</AvaloniaVersion>
+  </PropertyGroup>
+  <Import Project="$(Silverdash360Src)Silverdash360.Shared.targets" />
+  <ItemGroup>
+    <!-- The files with PC versions here. -->
+    <Compile Remove="$(Silverdash360Src)NativeCheck.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\AppFolder.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\ContentSource.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\DiscService.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\ExecutableScanner.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\ProfileService.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\SystemService.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\Files\XboxFileSystem.cs" />
+    <!-- Debug server commands for the console's own Silverdash360: replacing it and its native images. -->
+    <Compile Remove="$(Silverdash360Src)Debugging\AppCommands.cs" />
+    <Compile Remove="$(Silverdash360Src)Debugging\SelfInstall.cs" />
+    <Compile Remove="$(Silverdash360Src)Debugging\SysCacheCommands.cs" />
+    <Compile Include="*.cs;Services\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.Desktop" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.Skia" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="[$(AvaloniaVersion)]" />
+    <!-- Avalonia.Headless, which the ADK's libraries reference, brings Inter along: Silverdash360 has its own fonts. -->
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="[$(AvaloniaVersion)]" ExcludeAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(Adk360Dir)library\Adk360.Platform\Adk360.Platform.csproj" />
+    <ProjectReference Include="$(Adk360Dir)library\Adk360.Controls\Adk360.Controls.csproj" />
+    <ProjectReference Include="$(Adk360Dir)library\Adk360.NativeImages\Adk360.NativeImages.csproj" />
+  </ItemGroup>
+</Project>

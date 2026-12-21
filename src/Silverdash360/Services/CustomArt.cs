@@ -69,7 +69,11 @@ namespace Silverdash360.Services
         public byte[] Image(TitleEntry title, string file)
         {
             string folder = FolderOf(title);
-            return folder == null ? null : ReadFile(folder + "/" + Artwork + "/" + file) ?? ReadFile(folder + "/" + file);
+            byte[] own = folder == null ? null : ReadFile(folder + "/" + Artwork + "/" + file) ?? ReadFile(folder + "/" + file);
+#if SILVERDASH_PC
+            own = own ?? PcArt.Image(title, file);
+#endif
+            return own;
         }
 
         /// <summary>The title's details from its info.json, or null.</summary>

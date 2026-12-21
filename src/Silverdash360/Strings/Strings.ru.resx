@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>Не установлено на этой консоли: {0}.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0}: не установлено.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Запуск: {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>открыть лоток</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A играть   START сведения   X поиск</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Поиск содержимого...</value>
   </data>
@@ -1358,6 +1364,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, как на консоли</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, как в Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>язык</value>
   </data>
@@ -1375,6 +1384,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Как на консоли</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Как в Windows</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Сохранено. Перезапустите Silverdash360, чтобы увидеть выбранный язык.</value>
@@ -1433,8 +1445,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>На этой консоли не найдено приложений.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Приложений пока нет. Добавьте программы и ярлыки через обзор файлов в настройках.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>На этой консоли не найдено игр.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Игры не найдены. Установите их в Steam или добавьте программы через обзор файлов в настройках.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Ничего не подходит под фильтр. BACK меняет его.</value>
@@ -2064,6 +2082,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Эта сеть не защищена. Любой поблизости может видеть, что вы через нее отправляете. Все равно подключиться?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>Свободно: {0}</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, в приложениях</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, в играх</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Программа</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Ярлык</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Во весь экран</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Заполняет экран, без окна. Переключается и клавишей F11.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A ввод   X удалить   START готово   B отмена</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam не установлен</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Не удается показать это изображение.   {0}</value>
   </data>
@@ -2208,6 +2253,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>Введите название, издателя или ID игры</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Введите название</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Поиск</value>
   </data>
@@ -2276,6 +2324,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Все файлы на дисках консоли</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Файлы на этом компьютере. Программы и ярлыки можно добавить в библиотеку.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Запускать FTP-сервер с Silverdash</value>
@@ -2349,6 +2400,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Заново прочитать все пакеты</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Искать игры и приложения снова</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Чтение...</value>
   </data>
@@ -2357,6 +2411,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Выйти из Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Закрыть Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>ID игры для запуска</value>
@@ -3126,6 +3183,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Сохранена в Silverdash для всех на этой консоли</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Сохранено в Silverdash</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Цвета первой панели Xbox 360, без обоев</value>
   </data>
@@ -3330,6 +3390,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} на этой консоли</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} на этом компьютере</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Приложение</value>
   </data>
@@ -3461,6 +3524,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Изображение на дисках консоли</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Изображение на этом компьютере</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG или PNG, до {0} МБ</value>

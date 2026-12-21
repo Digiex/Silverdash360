@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} no está instalado en esta consola.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} no está instalado.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Iniciando {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>abrir bandeja</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A jugar   START detalles   X buscar</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Buscando contenido...</value>
   </data>
@@ -1346,6 +1352,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, como la consola</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, como Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>idioma</value>
   </data>
@@ -1363,6 +1372,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Igual que la consola</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Igual que Windows</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Guardado. Reinicie Silverdash360 para verlo en el idioma elegido.</value>
@@ -1409,8 +1421,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>No se encontraron aplicaciones en esta consola.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Aún no hay aplicaciones. Agregue programas y accesos directos desde el explorador de archivos, en configuración.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>No se encontraron juegos en esta consola.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>No se encontraron juegos. Instale alguno en Steam o agregue programas desde el explorador de archivos, en configuración.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Nada coincide con el filtro. BACK lo cambia.</value>
@@ -2004,6 +2022,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Esta red no es segura. Cualquier persona cercana puede ver lo que envíe por ella. ¿Conectarse de todos modos?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} libres</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, en Aplicaciones</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, en Juegos</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Programa</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Acceso directo</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Llena la pantalla, sin ventana. F11 también lo cambia.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A escribir   X borrar   START listo   B cancelar</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam no está instalado</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>No se puede mostrar esta imagen.   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>Escriba un nombre, un editor o un Id. de título</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Escriba un nombre</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Buscar</value>
   </data>
@@ -2210,6 +2258,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Todos los archivos de las unidades de la consola</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Los archivos de este PC. Agrega programas y accesos directos a la biblioteca.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Iniciar el servidor FTP con Silverdash</value>
@@ -2277,6 +2328,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Volver a leer todos los paquetes</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Buscar juegos y aplicaciones de nuevo</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Leyendo...</value>
   </data>
@@ -2285,6 +2339,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Salir de Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Cerrar Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Se ejecuta como título</value>
@@ -3018,6 +3075,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Guardado en Silverdash para todos en esta consola</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Guardado en Silverdash</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Colores del primer panel de Xbox 360, sin fondo</value>
   </data>
@@ -3216,6 +3276,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} en esta consola</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} en este PC</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Aplicación</value>
   </data>
@@ -3341,6 +3404,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Una imagen de las unidades de la consola</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Una imagen de este PC</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG o PNG, hasta {0} MB</value>

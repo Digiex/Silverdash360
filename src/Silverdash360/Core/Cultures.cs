@@ -54,10 +54,20 @@ namespace Silverdash360.Core
         /// </summary>
         public static string Time(DateTime time)
         {
-            return time.ToString(languageHas24 || ConsoleSettings.Clock24Hour() ? time24 : time12);
+            return time.ToString(languageHas24 || Clock24Hour() ? time24 : time12);
         }
 
         // The twelve months, and the empty thirteenth .NET's calendars take.
+        // Whether the console, or Windows, is set to a 24-hour clock.
+        private static bool Clock24Hour()
+        {
+#if SILVERDASH_PC
+            return Languages.WindowsClock24Hour;
+#else
+            return ConsoleSettings.Clock24Hour();
+#endif
+        }
+
         private static string[] Months(string names)
         {
             return (names + "|").Split('|');

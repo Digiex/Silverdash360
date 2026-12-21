@@ -21,6 +21,9 @@ namespace Silverdash360.Modules
     {
         private TileGrid recent;
         private TileGrid apps;
+#if SILVERDASH_PC
+        private Avalonia.Controls.Control appsTitle;
+#endif
         private TextBlock summary;
 
         public HomeModule(DashboardContext context) : base(context)
@@ -42,6 +45,9 @@ namespace Silverdash360.Modules
             summary = view.summary;
             recent = view.recent;
             apps = view.apps;
+#if SILVERDASH_PC
+            appsTitle = view.appsTitle;
+#endif
 
             // The selected cover grows to the art's own size (HomeView.axaml).
             CoverTileTemplate covers = new CoverTileTemplate(Context.Images, () => Context.UserIndex);
@@ -80,12 +86,14 @@ namespace Silverdash360.Modules
                         Context.OpenSearch();
                         e.Handled = true;
                     }
+#if !SILVERDASH_PC
                     else if (e.Button == GamePadButton.Y)
                     {
                         Context.ShowStatus(Strings.Get(Context.Discs.IsTrayOpen ? "Home.ClosingTray" : "Home.OpeningTray"));
                         Context.Discs.ToggleTray();
                         e.Handled = true;
                     }
+#endif
                     else if (e.Button == GamePadButton.Start && e.Item != null)
                     {
                         Context.ShowDetails((TitleEntry)e.Item);
@@ -144,6 +152,10 @@ namespace Silverdash360.Modules
             recent.Items = HomeLists.Recent(Context).Cast<object>().ToList();
             apps.Items = HomeLists.Apps(library).Cast<object>().ToList();
             summary.Text = HomeLists.Summary(library);
+#if SILVERDASH_PC
+            // A PC has none until some are added, where a console always has some of its own.
+            appsTitle.IsVisible = apps.Items.Count > 0;
+#endif
         }
     }
 }

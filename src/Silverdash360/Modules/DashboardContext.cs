@@ -330,6 +330,13 @@ namespace Silverdash360.Modules
             {
                 ShowStatus(error);
             }
+#if SILVERDASH_PC
+            else
+            {
+                // It's now the last played.
+                Library.Refresh();
+            }
+#endif
         }
     }
 

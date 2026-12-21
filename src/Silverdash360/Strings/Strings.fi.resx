@@ -968,6 +968,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} ei ole asennettu tähän konsoliin.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} ei ole asennettuna.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Käynnistetään: {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>avaa kelkka</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A pelaa   START tiedot   X hae</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Etsitään sisältöä...</value>
   </data>
@@ -1346,6 +1352,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, kuten konsoli</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, kuten Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>kieli</value>
   </data>
@@ -1363,6 +1372,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Sama kuin konsolissa</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Sama kuin Windowsissa</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Tallennettu. Käynnistä Silverdash360 uudelleen nähdäksesi sen valitulla kielellä.</value>
@@ -1409,8 +1421,14 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Library.NoApps" xml:space="preserve">
     <value>Tästä konsolista ei löytynyt sovelluksia.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Ei vielä sovelluksia. Lisää ohjelmia ja pikakuvakkeita tiedostoselaimesta asetuksissa.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Tästä konsolista ei löytynyt pelejä.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Pelejä ei löytynyt. Asenna niitä Steamissa tai lisää ohjelmia tiedostoselaimesta asetuksissa.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Mikään ei vastaa suodatinta. BACK muuttaa sitä.</value>
@@ -2004,6 +2022,33 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Tätä verkkoa ei ole suojattu. Kuka tahansa lähellä voi nähdä, mitä lähetät sen kautta. Yhdistetäänkö silti?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} vapaana</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, Sovelluksissa</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, Peleissä</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Ohjelma</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Pikakuvake</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Koko näyttö</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Täytä näyttö ilman ikkunaa. Myös F11 vaihtaa.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A kirjoita   X poista   START valmis   B peruuta</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam ei ole asennettuna</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Tätä kuvaa ei voi näyttää.   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Search.Hint" xml:space="preserve">
     <value>Kirjoita nimi, julkaisija tai nimikkeen tunnus</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Kirjoita nimi</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Haku</value>
   </data>
@@ -2210,6 +2258,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Kaikki konsolin asemien tiedostot</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Tämän tietokoneen tiedostot. Lisää ohjelmia ja pikakuvakkeita kirjastoon.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Käynnistä FTP-palvelin Silverdashin kanssa</value>
@@ -2277,6 +2328,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Lue kaikki paketit uudelleen</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Etsi pelit ja sovellukset uudelleen</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Luetaan...</value>
   </data>
@@ -2284,6 +2338,9 @@ Käynnistetäänkö nyt uudelleen?</value>
     <value>Palaa Xbox Dashboardiin</value>
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
+    <value>Sulje Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
     <value>Sulje Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
@@ -3018,6 +3075,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Tallennettu Silverdashiin kaikille tämän konsolin käyttäjille</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Tallennettu Silverdashiin</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Ensimmäisen Xbox 360 -dashboardin värit, ei taustakuvaa</value>
   </data>
@@ -3216,6 +3276,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} tässä konsolissa</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} tässä tietokoneessa</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Sovellus</value>
   </data>
@@ -3341,6 +3404,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Kuva konsolin asemilla</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Kuva tässä tietokoneessa</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG tai PNG, enintään {0} Mt</value>

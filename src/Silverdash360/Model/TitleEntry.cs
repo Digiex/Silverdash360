@@ -264,7 +264,11 @@ namespace Silverdash360.Model
 
         public bool IsInstalled { get { return Plugin != null || IsDisc || LaunchItem != null || Executables.Count > 0; } }
 
+#if SILVERDASH_PC
+        public long TotalSize { get { return Executables.Sum(e => e.Size); } }
+#else
         public long TotalSize { get { return Content.Sum(c => c.BestSize); } }
+#endif
 
         public DateTime? LastPlayed { get { return Played != null ? Played.LastPlayed : null; } }
 

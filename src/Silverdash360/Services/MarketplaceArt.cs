@@ -151,7 +151,12 @@ namespace Silverdash360.Services
         /// </summary>
         public static bool Covers(uint titleId)
         {
+#if SILVERDASH_PC
+            // A PC's title IDs are Silverdash360's own (PcTitles), so nothing is asked about them.
+            return false;
+#else
             return titleId != 0 && !TitleEntry.IsSystemTitle(titleId) && !TitleEntry.IsHomebrewTitle(titleId);
+#endif
         }
 
         /// <summary>One of the title's images, kept or downloaded; null when there's none.</summary>

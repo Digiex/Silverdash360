@@ -1,0 +1,101 @@
+<Project>
+  <!--
+    What Silverdash360's two builds share: the Xbox 360's (Silverdash360.csproj, here) and the PC's
+    (..\Silverdash360.Pc\Silverdash360.Pc.csproj, docs/pc.md): the sources, the views, the fonts and pictures, the strings
+    and the build info. Each sets Silverdash360Src, this folder with a \ after it, before importing this. The PC build
+    leaves out the files it has its own versions of.
+  -->
+  <ItemGroup>
+    <!-- The app's sources, folder by folder. -->
+    <Compile Include="$(Silverdash360Src)Program.cs;$(Silverdash360Src)NativeCheck.cs;$(Silverdash360Src)Common\*.cs;$(Silverdash360Src)Compat\*.cs" />
+    <Compile Include="$(Silverdash360Src)Native\*.cs" />
+    <Compile Include="$(Silverdash360Src)Model\*.cs" />
+    <Compile Include="$(Silverdash360Src)Core\*.cs" />
+    <Compile Include="$(Silverdash360Src)Services\**\*.cs" />
+    <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
+    <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" />
+    <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\StoreModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs;$(Silverdash360Src)Modules\HomeView.axaml.cs;$(Silverdash360Src)Modules\ProfileView.axaml.cs;$(Silverdash360Src)Modules\MenuList.axaml.cs" />
+    <Compile Include="$(Silverdash360Src)Shells\*.cs" />
+    <Compile Include="$(Silverdash360Src)Plugins\*.cs" />
+    <Compile Include="$(Silverdash360Src)Lists\*.cs" />
+    <Compile Include="$(Silverdash360Src)Debugging\*.cs" />
+    <Compile Include="$(Silverdash360Src)Pages\*.cs" />
+    <!-- The views' layouts: each X.axaml with its code-behind X.axaml.cs, compiled to IL when the app builds (Avalonia's
+         XAML compiler; nothing is parsed on the console). Their resource names stay Shared\Pages\X.axaml and
+         Shared\Modules\X.axaml, as when this project was in its own folder: the compiled XAML's methods are named by
+         them, and app.aotprofile names those. -->
+    <AvaloniaXaml Include="$(Silverdash360Src)Pages\*.axaml" Link="Shared\Pages\%(Filename)%(Extension)" />
+    <AvaloniaXaml Include="$(Silverdash360Src)Modules\*.axaml" Link="Shared\Modules\%(Filename)%(Extension)" />
+    <!-- The fonts (Program.UseFonts, tools\avalonia_fonts.py), beside default.xex in Fonts\, with their licenses. -->
+    <None Include="$(Silverdash360Src)Assets\Fonts\Avalonia\*.ttf" Link="Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(Silverdash360Src)Assets\Fonts\NotoSansSC-OFL.txt;$(Silverdash360Src)Assets\Fonts\NotoSansTC-OFL.txt;$(Silverdash360Src)Assets\Fonts\NotoSans-OFL.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Silverdash360's own license and the licenses of what's in the package (THIRD-PARTY-NOTICES.md): they go with every copy. -->
+    <None Include="$(Silverdash360Src)licenses\*" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(Silverdash360Src)..\..\LICENSE.md;$(Silverdash360Src)..\..\THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The pictures the pages show (PageChrome.Asset), beside default.xex in Assets\. -->
+    <None Include="$(Silverdash360Src)Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- English, built in as Strings.cs reads it; translations go beside default.xex as Strings.<language>.resources. -->
+    <EmbeddedResource Include="$(Silverdash360Src)Strings\Strings.resx" LogicalName="Silverdash360.Strings.resources" />
+    <Translation Include="$(Silverdash360Src)Strings\Strings.*.resx" />
+  </ItemGroup>
+  <Target Name="BuildTranslations" BeforeTargets="AssignTargetPaths" Condition="'@(Translation)' != ''">
+    <MakeDir Directories="$(IntermediateOutputPath)Strings" />
+    <GenerateResource Sources="@(Translation)" OutputResources="@(Translation->'$(IntermediateOutputPath)Strings\%(Filename).resources')"
+                      ExecuteAsTool="false">
+      <Output TaskParameter="OutputResources" ItemName="_TranslationFile" />
+    </GenerateResource>
+    <ItemGroup>
+      <None Include="@(_TranslationFile)" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+  <Target Name="WriteBuildInfo" BeforeTargets="CoreCompile">
+    <!-- Here, as the output path is set after this file is read. -->
+    <PropertyGroup>
+      <BuildInfoFile>$(IntermediateOutputPath)BuildInfo.g.cs</BuildInfoFile>
+    </PropertyGroup>
+    <Exec Command="git rev-parse --short HEAD &gt; &quot;$(IntermediateOutputPath)commit.txt&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" ContinueOnError="true" StandardErrorImportance="low" />
+    <Exec Command="git rev-list --count HEAD &gt; &quot;$(IntermediateOutputPath)commits.txt&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" ContinueOnError="true" StandardErrorImportance="low" />
+    <Exec Command="git status --porcelain --untracked-files=no &gt; &quot;$(IntermediateOutputPath)changes.txt&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" ContinueOnError="true" StandardErrorImportance="low" />
+    <ReadLinesFromFile File="$(IntermediateOutputPath)commit.txt" Condition="Exists('$(IntermediateOutputPath)commit.txt')">
+      <Output TaskParameter="Lines" PropertyName="BuildCommit" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(IntermediateOutputPath)commits.txt" Condition="Exists('$(IntermediateOutputPath)commits.txt')">
+      <Output TaskParameter="Lines" PropertyName="BuildNumber" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(IntermediateOutputPath)changes.txt" Condition="Exists('$(IntermediateOutputPath)changes.txt')">
+      <Output TaskParameter="Lines" ItemName="BuildChanges" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <BuildCommit Condition="'$(BuildCommit)' == ''">unknown</BuildCommit>
+      <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+      <BuildChanged>false</BuildChanged>
+      <BuildChanged Condition="'@(BuildChanges)' != ''">true</BuildChanged>
+    </PropertyGroup>
+    <ItemGroup>
+      <BuildInfoLine Include="// Written by the build (WriteBuildInfo in Silverdash360.Shared.targets)." />
+      <BuildInfoLine Include="namespace Silverdash360" />
+      <BuildInfoLine Include="{" />
+      <BuildInfoLine Include="    internal static class BuildInfo" />
+      <BuildInfoLine Include="    {" />
+      <BuildInfoLine Include="        public const string Version = &quot;$(Silverdash360Version)&quot;%3B" />
+      <BuildInfoLine Include="        public const string Commit = &quot;$(BuildCommit)&quot;%3B" />
+      <BuildInfoLine Include="        public const int Number = $(BuildNumber)%3B" />
+      <BuildInfoLine Include="        public const bool Changed = $(BuildChanged)%3B" />
+      <!-- When it was built, UTC ticks: TimeSync takes a clock older than this as unset. -->
+      <BuildInfoLine Include="        public const long BuiltTicks = $([System.DateTime]::UtcNow.Ticks)L%3B" />
+      <BuildInfoLine Include="    }" />
+      <BuildInfoLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(BuildInfoFile)" Lines="@(BuildInfoLine)" Overwrite="true" />
+    <ItemGroup>
+      <Compile Include="$(BuildInfoFile)" />
+    </ItemGroup>
+  </Target>
+  <!-- The store's zip and 7z packages (Services/Store/StoreInstaller.cs): MIT, no dependencies. Not 1.0.0, which
+       decodes a solid 7z block again from its start for each file in it (30 times slower on 360sweeper's 208 files). -->
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+  </ItemGroup>
+</Project>

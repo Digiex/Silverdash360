@@ -1,0 +1,203 @@
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Threading;
+using Adk360.Platform;
+using Silverdash360.Core;
+using Silverdash360.Model;
+
+namespace Silverdash360.Services
+{
+    /// <summary>
+    /// Starting games and apps on a PC, by Windows' own shell: a Steam game by
+    /// its steam:// address, so that Steam starts it as from its own library,
+    /// and a program or shortcut as a double click does. Silverdash360 goes on
+    /// running meanwhile, where on the console the title replaces it.
+    /// </summary>
+    public sealed class SystemService
+    {
+        // A second press while the first is still starting something is let go by.
+        private const int AgainMs = 3000;
+        // How long a start may take to fail and still be said by Launch's answer.
+        private const int AnswerMs = 1500;
+        private const int CancelledByUser = 1223;
+
+        private string startedPath;
+        private long startedAt;
+
+        /// <summary>A start failed after Launch answered: what to show, on the UI thread.</summary>
+        public event Action<string> Failed;
+
+        /// <summary>Settings are saved before the action; nothing has to stop for it on a PC.</summary>
+        public static void Leave(Action launch)
+        {
+            Settings.SaveNow();
+            launch();
+        }
+
+        public string Launch(ContentItem item)
+        {
+            return Strings.Format("System.Launch.Failed", item.DisplayName);
+        }
+
+        /// <summary>Starts a game or app; null once it's starting, else what to show.</summary>
+        public string Launch(ExecutableItem executable)
+        {
+            string path = executable.DevicePath;
+            if (path == startedPath && Environment.TickCount64 - startedAt < AgainMs)
+            {
+                return null;
+            }
+            startedPath = path;
+            startedAt = Environment.TickCount64;
+            bool steam = ExecutableScanner.SteamIdOf(executable) != 0;
+            uint titleId = executable.TitleId != 0 ? executable.TitleId : PcTitles.OfFile(executable.Path);
+            ProcessStartInfo start = new ProcessStartInfo(path) { UseShellExecute = true };
+            // A shortcut has its own folder to start in.
+            if (!steam && path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
+                start.WorkingDirectory = executable.DeviceFolder;
+            }
+            Log.Write("Launching {0}{1}", path, PcOptions.DryRun ? " (dry run: not started)" : "");
+            if (!steam && !File.Exists(path))
+            {
+                startedPath = null;
+                return Strings.Format("System.Launch.Failed", executable.Name);
+            }
+            return OnShell(executable.Name, () =>
+            {
+                if (!PcOptions.DryRun)
+                {
+                    using (Process.Start(start))
+                    {
+                    }
+                }
+                PcTitles.Played(titleId);
+            });
+        }
+
+        /// <summary>Opens a file, such as a picture or a video, in the program Windows has for it; as Launch answers.</summary>
+        public string OpenFile(string path, string name)
+        {
+            Log.Write("Opening {0}{1}", path, PcOptions.DryRun ? " (dry run: not opened)" : "");
+            return OnShell(name, () =>
+            {
+                if (!PcOptions.DryRun)
+                {
+                    using (Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }))
+                    {
+                    }
+                }
+            });
+        }
+
+        // Windows' shell can take its time, as while it asks whether a program may change the PC: on a thread of its own,
+        // a single-threaded apartment as shell extensions want, with the window still drawn.
+        private string OnShell(string name, Action start)
+        {
+            string error = null;
+            bool answered = false;
+            object answer = new object();
+            Thread thread = new Thread(() =>
+            {
+                string failed = null;
+                try
+                {
+                    start();
+                }
+                catch (Win32Exception e) when (e.NativeErrorCode == CancelledByUser)
+                {
+                    Log.Write("{0}: cancelled", name);
+                    failed = "";
+                }
+                catch (Exception e)
+                {
+                    Log.Write("{0} wasn't started: {1}", name, e.Message);
+                    failed = Strings.Format("System.Launch.Failed", name);
+                }
+                lock (answer)
+                {
+                    error = failed;
+                    if (!answered)
+                    {
+                        Monitor.Pulse(answer);
+                        answered = true;
+                        return;
+                    }
+                }
+                if (failed != null)
+                {
+                    startedPath = null;
+                    Background.OnUi(() => Failed?.Invoke(failed));
+                }
+            }) { IsBackground = true, Name = "Launch" };
+            thread.SetApartmentState(ApartmentState.STA);
+            lock (answer)
+            {
+                thread.Start();
+                if (!answered)
+                {
+                    Monitor.Wait(answer, AnswerMs);
+                }
+                answered = true;
+                if (error != null)
+                {
+                    startedPath = null;
+                }
+                return error;
+            }
+        }
+
+        /// <summary>Starts Silverdash360 again, as for another language: the new run waits for this one to end.</summary>
+        public static void RestartDashboard()
+        {
+            Leave(() =>
+            {
+                ProcessStartInfo start = new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = false };
+                foreach (string argument in PcOptions.Arguments)
+                {
+                    start.ArgumentList.Add(argument);
+                }
+                start.ArgumentList.Add("--restarted");
+                using (Process.Start(start))
+                {
+                }
+            });
+            Background.OnUi(() => XboxApp.Exit());
+            // The caller takes a return as a start that failed.
+            Thread.Sleep(10000);
+        }
+
+        /// <summary>Closes Silverdash360.</summary>
+        public void ExitToDashboard()
+        {
+            XboxApp.Exit();
+        }
+
+        public string SystemVersion { get { return Environment.OSVersion.Version.ToString(); } }
+
+        public string CurrentTitleId { get { return ""; } }
+
+        public string Language { get { return Languages.ConsoleLanguage ?? ""; } }
+
+        public DateTime ConsoleTime { get { return DateTime.Now; } }
+
+        public static string FormatSize(long bytes)
+        {
+            if (bytes <= 0)
+            {
+                return "";
+            }
+            string[] units = { "System.Size.Bytes", "System.Size.KB", "System.Size.MB", "System.Size.GB", "System.Size.TB" };
+            double value = bytes;
+            int unit = 0;
+            while (value >= 1024 && unit < units.Length - 1)
+            {
+                value /= 1024;
+                unit++;
+            }
+            return Strings.Format(units[unit], value.ToString(unit == 0 || value >= 100 ? "0" : "0.0"));
+        }
+    }
+}

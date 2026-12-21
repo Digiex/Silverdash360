@@ -1286,6 +1286,10 @@ Restart now?</value>
     <value>{0} isn't installed on this console.</value>
     <comment>Status line; {0} is a game or app's name</comment>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} isn't installed.</value>
+    <comment>In place of Context.NotInstalled on a PC</comment>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Starting {0}...</value>
     <comment>Status line; {0} is a game or app's name</comment>
@@ -1696,6 +1700,10 @@ Restart now?</value>
     <value>open tray</value>
     <comment>What Y does, in Home.Legend</comment>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A play   START details   X search</value>
+    <comment>In place of Home.Legend on a PC, which has no disc tray</comment>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Looking for content...</value>
     <comment>Shown while the library is read</comment>
@@ -1780,6 +1788,10 @@ Restart now?</value>
     <value>{0}, as the console</value>
     <comment>The language setting's value when it follows the console; {0} is the language</comment>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, as Windows</value>
+    <comment>In place of Language.ConsoleValue on a PC</comment>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>language</value>
     <comment>The language page's heading, lower case as the others</comment>
@@ -1802,6 +1814,10 @@ Restart now?</value>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Same as the console</value>
     <comment>Follows the console's language, as its own apps do</comment>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Same as Windows</value>
+    <comment>In place of Language.SameAsConsole on a PC</comment>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Saved. Start Silverdash360 again to see it in the language picked.</value>
@@ -1862,9 +1878,17 @@ Restart now?</value>
     <value>No apps found on this console.</value>
     <comment>Shown when the apps shelf is empty</comment>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>No apps yet. Add programs and shortcuts from the file browser, in settings.</value>
+    <comment>Games and apps shelves on a PC, in place of Library.NoApps</comment>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>No games found on this console.</value>
     <comment>Shown when the games shelf is empty</comment>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>No games found. Install some in Steam, or add programs from the file browser, in settings.</value>
+    <comment>In place of Library.NoGames on a PC</comment>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Nothing here matches the filter. BACK changes it.</value>
@@ -2655,6 +2679,42 @@ Restart now?</value>
     <value>This network is not secured. Anyone nearby can see what you send over it. Connect anyway?</value>
     <comment>Yes/No question; its title is the network's name</comment>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} free</value>
+    <comment>Under a drive; {0}: a size</comment>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, in Apps</value>
+    <comment>{0}: Pc.Files.Program or Pc.Files.Shortcut; the file was added to Apps</comment>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, in Games</value>
+    <comment>{0}: Pc.Files.Program or Pc.Files.Shortcut; the file was added to Games</comment>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Program</value>
+    <comment>Under an .exe file in the file browser on a PC</comment>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Shortcut</value>
+    <comment>Under a .lnk file in the file browser on a PC</comment>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Full screen</value>
+    <comment>Setting on a PC</comment>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Fill the screen, without a window. F11 changes it too.</value>
+    <comment>Under Pc.FullScreen</comment>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A type   X delete   START done   B cancel</value>
+    <comment>Buttons of the on-screen keyboard on a PC</comment>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam isn't installed</value>
+    <comment>Under Steam in settings on a PC</comment>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>This picture can't be shown.   {0}</value>
     <comment>Picture viewer status; {0} is the button legend line</comment>
@@ -2845,6 +2905,10 @@ Restart now?</value>
     <value>Type a name, a publisher or a title ID</value>
     <comment>Shown in the empty search box</comment>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Type a name</value>
+    <comment>In place of Search.Hint on a PC</comment>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Search</value>
     <comment>The console's own keyboard's title, when Y on the search page opens it</comment>
@@ -2928,6 +2992,10 @@ Restart now?</value>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Every file on the console's drives</value>
     <comment>Under Settings.FileBrowser</comment>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>The files on this PC. Adds programs and shortcuts to the library.</value>
+    <comment>In place of Settings.FileBrowser.Detail on a PC</comment>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Start the FTP server with Silverdash</value>
@@ -3017,6 +3085,10 @@ Restart now?</value>
     <value>Read every package again</value>
     <comment>Under Settings.RefreshLibrary</comment>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Look for games and apps again</value>
+    <comment>In place of Settings.RefreshLibrary.Detail on a PC</comment>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Reading...</value>
     <comment>Under Settings.RefreshLibrary while the library is read</comment>
@@ -3028,6 +3100,10 @@ Restart now?</value>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Exit Silverdash</value>
     <comment>Under Settings.ReturnToDashboard</comment>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Close Silverdash</value>
+    <comment>In place of Settings.ReturnToDashboard on a PC</comment>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Running as title</value>
@@ -4000,6 +4076,10 @@ Restart now?</value>
     <value>Saved in Silverdash for everyone on this console</value>
     <comment>Subtitle of a theme saved under a name</comment>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Saved in Silverdash</value>
+    <comment>In place of Theme.Saved.Subtitle on a PC</comment>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Colours of the first Xbox 360 dashboard, no wallpaper</value>
     <comment>Subtitle of the Blades colour schemes</comment>
@@ -4264,6 +4344,10 @@ Restart now?</value>
     <value>{0} on this console</value>
     <comment>{0} is a size such as 4.2 GB: the space the title takes</comment>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} on this PC</value>
+    <comment>In place of Title.SizeOnConsole on a PC; {0}: a size</comment>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>App</value>
     <comment>Where a title starts from: an app's package</comment>
@@ -4428,6 +4512,10 @@ Restart now?</value>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>A picture on the console's drives</value>
     <comment>Choice: pick a picture file</comment>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>A picture on this PC</value>
+    <comment>In place of Wallpaper.Picture on a PC</comment>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG or PNG, up to {0} MB</value>

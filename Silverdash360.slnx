@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Silverdash360/Silverdash360.csproj" />
+    <Project Path="src/Silverdash360.Pc/Silverdash360.Pc.csproj" />
   </Folder>
   <!-- The Xbox 360 ADK's libraries, from a clone beside this repo (the project's default Adk360Dir). -->
   <Folder Name="/Xbox360ADK/">

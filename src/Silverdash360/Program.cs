@@ -33,8 +33,9 @@ public class App : Application
     }
 }
 
-public static class Program
+public static partial class Program
 {
+#if !SILVERDASH_PC
     public static int Main(string[] args)
     {
         Log.Sink = line => Console.WriteLine("log: " + line);
@@ -61,6 +62,7 @@ public static class Program
         }
         return XboxApp.Run<App>(nativeCheck ? NativeCheck.View : Dashboard.Start, UseFonts);
     }
+#endif
 
     // Silverdash's fonts (tools/avalonia_fonts.py), in Fonts\ beside default.xex, in place of the kit's Inter: Noto Sans
     // for Latin, Greek and Cyrillic, and the Noto Sans CJK fonts for Chinese (Simplified and Traditional), Japanese and Korean, the console language's
@@ -102,6 +104,7 @@ public static class Program
         return language != null && (language.StartsWith("zh") || language == "ja" || language == "ko");
     }
 
+#if !SILVERDASH_PC
     // Before anything is drawn: the splash stays up while the files are copied. Where the install fails the dashboard
     // starts here, in the staging folder, so that its debug server can say why (app.location's installError).
     static void InstallStaged()
@@ -121,6 +124,7 @@ public static class Program
             Log.Write("Install marker unreadable: {0}", e.Message);
         }
     }
+#endif
 }
 
 /// <summary>The dashboard's services and pages.</summary>
@@ -164,20 +168,28 @@ public static class Dashboard
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);
+#if !SILVERDASH_PC
         // What the last update left (.old and .new files) and files a newer release replaced under another name.
         Context.Updates.CleanUp();
+#endif
+#if !SILVERDASH_PC
         // A profile signing in or out, as from the Guide, is shown, as 0.5.0 did (XNA's SignedIn and SignedOut).
         Guide.SigninChanged += ShowProfileChange;
+#endif
         // The store (Services/Store): plugins it installed or removed last time are put in place before they're read.
         Context.Store = new Silverdash360.Services.Store.StoreService(files);
+#if !SILVERDASH_PC
         Context.Store.Installer.ApplyPending();
+#endif
         // The plugins (PLUGINS.md): their plugin.json read before the shelves (a plugin may declare one), their
         // assemblies loaded before the shell, and started once the first frame is up.
         Silverdash360.Plugins.PluginRegistry.Discover(Context);
         Context.Shelves = Shelves.Create(Context);
+#if !SILVERDASH_PC
         // Their native images, and the shell's: the dashboard starts again here when there are new ones to compile.
         PluginImages.Prepare(ShellRegistry.ImagesWanted().Concat(Silverdash360.Plugins.PluginRegistry.ImagesWanted()));
         PluginImages.Prune(ShellRegistry.Ids.Concat(Silverdash360.Plugins.PluginRegistry.AssemblyNames()).ToList());
+#endif
         Silverdash360.Plugins.PluginRegistry.LoadAssemblies();
         XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
         Shell = ShellRegistry.Create(Context);
@@ -261,7 +273,9 @@ public static class Dashboard
             }
             Console.WriteLine("heartbeat: {0} frames, {1} presented", XboxApp.Frames, XboxApp.Presented);
         };
+#if !SILVERDASH_PC
         TimeSync.WatchSettings();
+#endif
         // FTP's user, password and start, and the debug server's setting, once settings are read (Settings.Load reads
         // them in the background), as 0.5.0 did.
         Settings.Loaded += ApplyLoadedSettings;
@@ -269,12 +283,20 @@ public static class Dashboard
         Settings.Load();
         // A file named debug-server beside default.xex turns the debug server on for this run, as a devkit run can't
         // pass arguments; at once, so a test can reach it before the settings are read.
+#if SILVERDASH_PC
+        if (PcOptions.DebugServer)
+#else
         if (System.IO.File.Exists("debug-server"))
+#endif
         {
             Silverdash360.Debugging.DebugServer.OnThisRun = true;
             Silverdash360.Debugging.DebugServer.Apply(Context);
         }
         library.Refresh();
+#if SILVERDASH_PC
+        Program.WatchSteam(library);
+        Context.System.Failed += Context.ShowStatus;
+#endif
         XboxApp.Mark("Dashboard.Start done");
         return Frame;
     }
@@ -313,12 +335,14 @@ public static class Dashboard
     // Settings.Loaded, on the UI thread.
     private static void ApplyLoadedSettings(object sender, EventArgs e)
     {
+#if !SILVERDASH_PC
         Context.Ftp.LoadSettings();
         if (Context.Ftp.AutoStart)
         {
             Silverdash360.Modules.BasicSettings.StartFtp(Context);
         }
         Silverdash360.Debugging.DebugServer.Apply(Context);
+#endif
     }
 
     // The FTP server's connections and errors, from its threads, in the footer.

@@ -858,6 +858,11 @@ namespace Silverdash360.Services
             bool executablesChanged = found.Count != knownExecutables.Count ||
                                       found.Any(e => !knownExecutables.ContainsKey(e.Path) ||
                                                      knownExecutables[e.Path].TitleId != e.TitleId);
+#if SILVERDASH_PC
+            // Built and saved each time: there's little of it, and what was played, renamed or moved between Games and
+            // Apps doesn't show in the list of executables.
+            executablesChanged = true;
+#endif
             List<ContentItem> sharedContent = content.Where(c => c.Owner == 0).ToList();
             List<ContentItem> ownContent = content.Where(c => c.Owner != 0).ToList();
             bool sharedChanged = outdated || appsChecked > 0 || executablesChanged ||
@@ -1576,6 +1581,9 @@ namespace Silverdash360.Services
                 }
                 TitleFor(byId, id).Content.Add(item);
             }
+#if SILVERDASH_PC
+            played = ProfileService.PlayedOf(played, found);
+#endif
             foreach (PlayedTitle p in played)
             {
                 TitleFor(byId, p.TitleId).Played = p;
@@ -1614,9 +1622,11 @@ namespace Silverdash360.Services
             at = Environment.TickCount;
             AddHomebrewPackages(homebrew, found, all);
             SplitGames(all);
+#if !SILVERDASH_PC
             TitleEntry dashboard = new TitleEntry(XboxDashboard.TitleId, "xex:" + XboxDashboard.Path);
             dashboard.Executables.Add(XboxDashboard);
             all.Add(dashboard);
+#endif
             int splitMs = Environment.TickCount - at;
             at = Environment.TickCount;
 

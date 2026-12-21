@@ -968,6 +968,9 @@
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>Не встановлено на цій консолі: {0}.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0}: не встановлено.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Запуск: {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>відкрити лоток</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A грати   START відомості   X пошук</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Пошук вмісту...</value>
   </data>
@@ -1358,6 +1364,9 @@
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, як на консолі</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, як у Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>мова</value>
   </data>
@@ -1375,6 +1384,9 @@
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Як на консолі</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Як у Windows</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Збережено. Перезапустіть Silverdash360, щоб побачити вибрану мову.</value>
@@ -1433,8 +1445,14 @@
   <data name="Library.NoApps" xml:space="preserve">
     <value>На цій консолі не знайдено застосунків.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Застосунків поки немає. Додайте програми та ярлики через огляд файлів у налаштуваннях.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>На цій консолі не знайдено ігор.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Ігор не знайдено. Установіть їх у Steam або додайте програми через огляд файлів у налаштуваннях.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Нічого не відповідає фільтру. BACK змінює його.</value>
@@ -2064,6 +2082,33 @@
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Ця мережа не захищена. Будь-хто поблизу може бачити, що ви через неї надсилаєте. Однаково підключитися?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>Вільно: {0}</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, у застосунках</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, в іграх</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Програма</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Ярлик</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>На весь екран</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Заповнює екран, без вікна. Перемикається й клавішею F11.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A ввести   X видалити   START готово   B скасувати</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam не встановлено</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Не вдається показати це зображення.   {0}</value>
   </data>
@@ -2208,6 +2253,9 @@
   <data name="Search.Hint" xml:space="preserve">
     <value>Введіть назву, видавця або ID гри</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Введіть назву</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Пошук</value>
   </data>
@@ -2276,6 +2324,9 @@
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Усі файли на дисках консолі</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Файли на цьому комп'ютері. Програми та ярлики можна додати до бібліотеки.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Запускати FTP-сервер із Silverdash</value>
@@ -2349,6 +2400,9 @@
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Заново прочитати всі пакети</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Шукати ігри й застосунки знову</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Читання...</value>
   </data>
@@ -2357,6 +2411,9 @@
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Вийти з Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Закрити Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>ID гри для запуску</value>
@@ -3126,6 +3183,9 @@
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Збережена в Silverdash для всіх на цій консолі</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Збережено в Silverdash</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Кольори першої панелі Xbox 360, без шпалер</value>
   </data>
@@ -3330,6 +3390,9 @@
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} на цій консолі</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} на цьому комп'ютері</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>Застосунок</value>
   </data>
@@ -3461,6 +3524,9 @@
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Зображення на дисках консолі</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Зображення на цьому комп'ютері</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG або PNG, до {0} МБ</value>

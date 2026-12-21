@@ -52,6 +52,10 @@ namespace Silverdash360.Pages
             public Kind Kind;
             public long Size;
             public MediaKind Media;
+#if SILVERDASH_PC
+            /// <summary>What a place at the root says in place of what kind of thing it is.</summary>
+            public string Subtitle;
+#endif
             public PackageHeader Package;
             // For a folder: Games or Apps when the library scans it.
             public string ScannedFor;
@@ -165,6 +169,12 @@ namespace Silverdash360.Pages
 
         private string Heading()
         {
+#if SILVERDASH_PC
+            if (!scanList && path != "/")
+            {
+                return ExecutableScanner.LocationOf(path);
+            }
+#endif
             return scanList ? Strings.Get("Files.Heading.ScanFolders") : path == "/" ? Strings.Get("Files.Heading.Drives") : path;
         }
 
@@ -245,6 +255,13 @@ namespace Silverdash360.Pages
         {
             List<Item> items = new List<Item>();
             List<KeyValuePair<string, string>> scanned = ExecutableScanner.ScanFolders();
+#if SILVERDASH_PC
+            List<KeyValuePair<string, string>> added = ExecutableScanner.Added();
+            if (folder == "/")
+            {
+                return Places();
+            }
+#endif
             foreach (FileEntry entry in Files.List(folder))
             {
                 Item item = new Item
@@ -267,12 +284,21 @@ namespace Silverdash360.Pages
                         item.Kind = Kind.Media;
                         item.Media = media.Value;
                     }
+#if SILVERDASH_PC
+                    else if (ExecutableScanner.IsProgram(entry.Name))
+                    {
+                        item.Kind = Kind.Executable;
+                        item.ScannedFor = added.Where(a => string.Equals(a.Key, item.Path, StringComparison.OrdinalIgnoreCase))
+                                               .Select(a => a.Value).FirstOrDefault();
+                    }
+#else
                     else if (entry.Name.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
                              entry.Name.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase))
                     {
                         // An original Xbox one (.xbe) starts in the console's emulator.
                         item.Kind = Kind.Executable;
                     }
+#endif
                     else if (entry.Name.IndexOf('.') < 0 && entry.Size >= PackageHeader.MinimumSize)
                     {
                         // Packages are named without an extension.
@@ -287,6 +313,37 @@ namespace Silverdash360.Pages
             }
             return items.OrderBy(i => i.Kind == Kind.Folder ? 0 : 1).ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase).ToList();
         }
+
+#if SILVERDASH_PC
+        // The PC's drives, and before them where its programs' shortcuts are: the desktop and the Start menu.
+        private List<Item> Places()
+        {
+            List<Item> items = new List<Item>();
+            foreach (Environment.SpecialFolder place in new[]
+            {
+                Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.CommonDesktopDirectory,
+                Environment.SpecialFolder.Programs, Environment.SpecialFolder.CommonPrograms,
+            })
+            {
+                string folder = Environment.GetFolderPath(place);
+                string placePath = string.IsNullOrEmpty(folder) ? null : Files.PathOf(folder);
+                if (placePath != null && System.IO.Directory.Exists(folder))
+                {
+                    string shown = PcArt.DisplayName(folder) ?? System.IO.Path.GetFileName(folder);
+                    items.Add(new Item { Name = shown, Path = placePath, Kind = Kind.Folder, Subtitle = folder });
+                }
+            }
+            foreach (Drive drive in Files.AvailableDrives)
+            {
+                items.Add(new Item
+                {
+                    Name = PcArt.DisplayName(drive.DevicePath + "\\") ?? drive.Name, Path = "/" + drive.Name, Kind = Kind.Folder,
+                    Subtitle = Strings.Format("Pc.Files.Free", SystemService.FormatSize(Files.FreeSpace(drive.Name))),
+                });
+            }
+            return items;
+        }
+#endif
 
         private void Open(Item item)
         {
@@ -318,7 +375,11 @@ namespace Silverdash360.Pages
                     StartPackage(item);
                     break;
                 default:
+#if SILVERDASH_PC
+                    Play(item);
+#else
                     StatusText.Text = Strings.Format("Files.CantOpen", item.Name);
+#endif
                     break;
             }
         }
@@ -359,6 +420,9 @@ namespace Silverdash360.Pages
         // the drive's media source, which serves files to the player.
         private void Play(Item item)
         {
+#if SILVERDASH_PC
+            StatusText.Text = Context.System.OpenFile(Files.DevicePath(item.Path), item.Name) ?? Strings.Format("Context.Starting", item.Name);
+#else
             string drive = item.Path.Split('/')[1];
             IMediaSource source = Context.Media.Find("drive:" + drive);
             if (source == null)
@@ -382,6 +446,7 @@ namespace Silverdash360.Pages
                 }
             }
             Context.PlayMedia(queue, chosen);
+#endif
         }
 
         private void StartExecutable(Item item)
@@ -394,7 +459,16 @@ namespace Silverdash360.Pages
                 DeviceFolder = Files.DevicePath(folder),
                 Name = item.Name,
             };
+#if SILVERDASH_PC
+            string error = Context.System.Launch(executable);
+            StatusText.Text = error ?? Strings.Format("Context.Starting", item.Name);
+            if (error == null && item.ScannedFor != null)
+            {
+                Context.Library.Refresh();
+            }
+#else
             StatusText.Text = Context.System.Launch(executable);
+#endif
         }
 
         // Started through the library's record of it, as a title's page
@@ -524,6 +598,10 @@ namespace Silverdash360.Pages
                         : Strings.Format("Files.AddedGames", name);
                 }
                 Context.Library.Refresh();
+#if SILVERDASH_PC
+                // The row says where it's listed.
+                folder = true;
+#endif
                 if (folder)
                 {
                     // Its row says whether it's scanned.
@@ -544,6 +622,9 @@ namespace Silverdash360.Pages
             {
                 case Kind.Folder:
                     row.Subtitle = item.Path.LastIndexOf('/') == 0 ? DriveMediaSource.NameOf(item.Name) : Strings.Get("Files.Row.Folder");
+#if SILVERDASH_PC
+                    row.Subtitle = item.Subtitle ?? Strings.Get("Files.Row.Folder");
+#endif
                     if (item.ScannedFor != null)
                     {
                         string place = item.Missing ? Strings.Get("Files.Row.NotConnected") : row.Subtitle;
@@ -558,8 +639,18 @@ namespace Silverdash360.Pages
                     row.Subtitle = MediaFormats.NameOf(item.Media);
                     break;
                 case Kind.Executable:
+#if SILVERDASH_PC
+                    row.Subtitle = Strings.Get(item.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? "Pc.Files.Shortcut" : "Pc.Files.Program");
+                    if (item.ScannedFor != null)
+                    {
+                        row.Subtitle = Strings.Format(IsApps(item.ScannedFor) ? "Pc.Files.InApps" : "Pc.Files.InGames", row.Subtitle);
+                    }
+                    string program = Files.DevicePath(item.Path);
+                    row.Art = done => Context.Images.Picture("icon:" + program, () => PcArt.Icon(program), image => done(image));
+#else
                     row.Subtitle = item.Name.EndsWith(".xbe", StringComparison.OrdinalIgnoreCase)
                         ? Strings.Get("Files.Row.OriginalXboxExecutable") : Strings.Get("Files.Row.Executable");
+#endif
                     break;
                 case Kind.Package:
                     row.Title = item.Package.DisplayName.Length > 0 ? item.Package.DisplayName : item.Name;

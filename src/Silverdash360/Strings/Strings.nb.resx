@@ -968,6 +968,9 @@ Start på nytt nå?</value>
   <data name="Context.NotInstalled" xml:space="preserve">
     <value>{0} er ikke installert på denne konsollen.</value>
   </data>
+  <data name="Context.NotInstalled.Pc" xml:space="preserve">
+    <value>{0} er ikke installert.</value>
+  </data>
   <data name="Context.Starting" xml:space="preserve">
     <value>Starter {0}...</value>
   </data>
@@ -1283,6 +1286,9 @@ Start på nytt nå?</value>
   <data name="Home.Legend.OpenTray" xml:space="preserve">
     <value>åpne skuffen</value>
   </data>
+  <data name="Home.Legend.Pc" xml:space="preserve">
+    <value>A spill   START detaljer   X søk</value>
+  </data>
   <data name="Home.Loading" xml:space="preserve">
     <value>Ser etter innhold...</value>
   </data>
@@ -1346,6 +1352,9 @@ Start på nytt nå?</value>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, som konsollen</value>
   </data>
+  <data name="Language.ConsoleValue.Pc" xml:space="preserve">
+    <value>{0}, som Windows</value>
+  </data>
   <data name="Language.Header" xml:space="preserve">
     <value>språk</value>
   </data>
@@ -1363,6 +1372,9 @@ Start på nytt nå?</value>
   </data>
   <data name="Language.SameAsConsole" xml:space="preserve">
     <value>Samme som konsollen</value>
+  </data>
+  <data name="Language.SameAsConsole.Pc" xml:space="preserve">
+    <value>Samme som Windows</value>
   </data>
   <data name="Language.StartAgainYourself" xml:space="preserve">
     <value>Lagret. Start Silverdash360 på nytt for å se det på det valgte språket.</value>
@@ -1409,8 +1421,14 @@ Start på nytt nå?</value>
   <data name="Library.NoApps" xml:space="preserve">
     <value>Fant ingen apper på denne konsollen.</value>
   </data>
+  <data name="Library.NoApps.Pc" xml:space="preserve">
+    <value>Ingen apper ennå. Legg til programmer og snarveier fra filutforskeren i innstillinger.</value>
+  </data>
   <data name="Library.NoGames" xml:space="preserve">
     <value>Fant ingen spill på denne konsollen.</value>
+  </data>
+  <data name="Library.NoGames.Pc" xml:space="preserve">
+    <value>Fant ingen spill. Installer noen i Steam, eller legg til programmer fra filutforskeren i innstillinger.</value>
   </data>
   <data name="Library.NoMatch" xml:space="preserve">
     <value>Ingenting her passer med filteret. BACK endrer det.</value>
@@ -2004,6 +2022,33 @@ Start på nytt nå?</value>
   <data name="Network.Wireless.Unsecured" xml:space="preserve">
     <value>Dette nettverket er ikke sikret. Alle i nærheten kan se hva du sender over det. Koble til likevel?</value>
   </data>
+  <data name="Pc.Files.Free" xml:space="preserve">
+    <value>{0} ledig</value>
+  </data>
+  <data name="Pc.Files.InApps" xml:space="preserve">
+    <value>{0}, i Apper</value>
+  </data>
+  <data name="Pc.Files.InGames" xml:space="preserve">
+    <value>{0}, i Spill</value>
+  </data>
+  <data name="Pc.Files.Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Pc.Files.Shortcut" xml:space="preserve">
+    <value>Snarvei</value>
+  </data>
+  <data name="Pc.FullScreen" xml:space="preserve">
+    <value>Fullskjerm</value>
+  </data>
+  <data name="Pc.FullScreen.Description" xml:space="preserve">
+    <value>Fyll skjermen, uten vindu. F11 bytter også.</value>
+  </data>
+  <data name="Pc.Keyboard.Legend" xml:space="preserve">
+    <value>A skriv   X slett   START ferdig   B avbryt</value>
+  </data>
+  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
+    <value>Steam er ikke installert</value>
+  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Dette bildet kan ikke vises.   {0}</value>
   </data>
@@ -2148,6 +2193,9 @@ Start på nytt nå?</value>
   <data name="Search.Hint" xml:space="preserve">
     <value>Skriv et navn, en utgiver eller en tittel-ID</value>
   </data>
+  <data name="Search.Hint.Pc" xml:space="preserve">
+    <value>Skriv et navn</value>
+  </data>
   <data name="Search.KeyboardTitle" xml:space="preserve">
     <value>Søk</value>
   </data>
@@ -2210,6 +2258,9 @@ Start på nytt nå?</value>
   </data>
   <data name="Settings.FileBrowser.Detail" xml:space="preserve">
     <value>Alle filer på konsollens stasjoner</value>
+  </data>
+  <data name="Settings.FileBrowser.Detail.Pc" xml:space="preserve">
+    <value>Filene på denne PC-en. Legger til programmer og snarveier i biblioteket.</value>
   </data>
   <data name="Settings.FtpAutoStart" xml:space="preserve">
     <value>Start FTP-serveren med Silverdash</value>
@@ -2277,6 +2328,9 @@ Start på nytt nå?</value>
   <data name="Settings.RefreshLibrary.Detail" xml:space="preserve">
     <value>Les alle pakker på nytt</value>
   </data>
+  <data name="Settings.RefreshLibrary.Detail.Pc" xml:space="preserve">
+    <value>Se etter spill og apper på nytt</value>
+  </data>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Leser...</value>
   </data>
@@ -2285,6 +2339,9 @@ Start på nytt nå?</value>
   </data>
   <data name="Settings.ReturnToDashboard.Detail" xml:space="preserve">
     <value>Avslutt Silverdash</value>
+  </data>
+  <data name="Settings.ReturnToDashboard.Pc" xml:space="preserve">
+    <value>Lukk Silverdash</value>
   </data>
   <data name="Settings.RunningAsTitle" xml:space="preserve">
     <value>Kjører som tittel</value>
@@ -3018,6 +3075,9 @@ Start på nytt nå?</value>
   <data name="Theme.Saved.Subtitle" xml:space="preserve">
     <value>Lagret i Silverdash for alle på denne konsollen</value>
   </data>
+  <data name="Theme.Saved.Subtitle.Pc" xml:space="preserve">
+    <value>Lagret i Silverdash</value>
+  </data>
   <data name="Theme.Scheme.Blades.Subtitle" xml:space="preserve">
     <value>Fargene fra det første Xbox 360-dashbordet, uten bakgrunnsbilde</value>
   </data>
@@ -3216,6 +3276,9 @@ Start på nytt nå?</value>
   <data name="Title.SizeOnConsole" xml:space="preserve">
     <value>{0} på denne konsollen</value>
   </data>
+  <data name="Title.SizeOnConsole.Pc" xml:space="preserve">
+    <value>{0} på denne PC-en</value>
+  </data>
   <data name="Title.Source.App" xml:space="preserve">
     <value>App</value>
   </data>
@@ -3341,6 +3404,9 @@ Start på nytt nå?</value>
   </data>
   <data name="Wallpaper.Picture" xml:space="preserve">
     <value>Et bilde på konsollens stasjoner</value>
+  </data>
+  <data name="Wallpaper.Picture.Pc" xml:space="preserve">
+    <value>Et bilde på denne PC-en</value>
   </data>
   <data name="Wallpaper.Picture.Subtitle" xml:space="preserve">
     <value>JPEG eller PNG, opptil {0} MB</value>

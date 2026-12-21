@@ -32,6 +32,13 @@ namespace Silverdash360.Pages
     {
         public const string Address = "/Pages/HubPage.xaml";
 
+        // Under the clock while the library is read.
+#if SILVERDASH_PC
+        private const string ReadingContent = "Library.Service.LookingForGamesAndApps";
+#else
+        private const string ReadingContent = "Hub.ReadingContent";
+#endif
+
         // A section is built out of sight, or redrawn, this long after the last move: it holds the UI thread a while.
         private const int PrepareQuietMs = 1500;
         // A wallpaper's decode waits this long after the last move, past the slide and a quick run of LB and RB.
@@ -206,7 +213,7 @@ namespace Silverdash360.Pages
         private void OnSectionShown(int index)
         {
             // The title named there was the section before's.
-            status.Text = context.Library.IsLoading ? Strings.Get("Hub.ReadingContent") : "";
+            status.Text = context.Library.IsLoading ? Strings.Get(ReadingContent) : "";
             ShowLegend();
             ShowWallpaper(false);
             RefreshShown();
@@ -271,7 +278,7 @@ namespace Silverdash360.Pages
                 StopProgressing();
                 progressPanel.IsVisible = false;
                 status.IsVisible = true;
-                if (status.Text == Strings.Get("Hub.ReadingContent"))
+                if (status.Text == Strings.Get(ReadingContent))
                 {
                     status.Text = "";
                 }
@@ -515,7 +522,12 @@ namespace Silverdash360.Pages
                 return;
             }
             gamertagText.Text = gamer.Gamertag;
+#if SILVERDASH_PC
+            // None on a PC: the name alone is in the middle.
+            gamerscoreText.IsVisible = false;
+#else
             gamerscoreText.Text = Strings.Format("Hub.Gamerscore", gamer.Gamerscore);
+#endif
             gamerInitials.Text = DashTheme.Initials(gamer.Gamertag);
             context.Images.GamerPicture(gamer, source =>
             {

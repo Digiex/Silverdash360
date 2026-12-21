@@ -106,8 +106,11 @@ namespace Silverdash360.Debugging
             {
                 new SystemCommands(server), new LibraryCommands(context), new ApiCommands(context), new NetCommands(context), new MediaCommands(context),
                 // Not on Avalonia yet: LayoutCommands, with the pages it looks at.
-                new UiCommands(context), new BenchCommands(context), new AppCommands(context),
-                new ThemeCommands(context), new SysCacheCommands(context), new LanguageCommands(), new DisplayCommands(),
+                new UiCommands(context), new BenchCommands(context),
+#if !SILVERDASH_PC
+                new AppCommands(context), new SysCacheCommands(context),
+#endif
+                new ThemeCommands(context), new LanguageCommands(), new DisplayCommands(),
                 new PluginCommands(context), new StoreCommands(context),
             })
             {

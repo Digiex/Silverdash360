@@ -42,6 +42,20 @@ namespace Silverdash360.Modules
                     Value = LanguageValue,
                     Change = done => context.OpenLanguage(),
                 },
+#if SILVERDASH_PC
+                new BasicSetting
+                {
+                    Title = Strings.Get("Pc.FullScreen"),
+                    Description = Strings.Get("Pc.FullScreen.Description"),
+                    Since = 1,
+                    Value = () => Strings.Get(Settings.GetBool(Program.FullScreenSetting, false) ? "Settings.On" : "Settings.Off"),
+                    Change = done =>
+                    {
+                        Adk360.Platform.XboxApp.ToggleFullScreen();
+                        done();
+                    },
+                },
+#else
                 new BasicSetting
                 {
                     Title = Strings.Get("Settings.ClockSync"),
@@ -91,6 +105,7 @@ namespace Silverdash360.Modules
                     Change = done => Ask(context, Strings.Get("Settings.FtpPassword"), Strings.Get("Settings.FtpPassword.Keyboard"), ftp.Password,
                                          value => { ftp.SetPassword(value); done(); }),
                 },
+#endif
             };
         }
 

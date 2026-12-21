@@ -54,6 +54,9 @@ namespace Silverdash360.Core
                     sinking = false;
                 }
             }
+#if SILVERDASH_PC
+            System.Diagnostics.Debug.WriteLine("[Silverdash] " + text);
+#else
             try
             {
                 Kernel.DbgPrint("%s\n", "[Silverdash] " + text);
@@ -62,6 +65,7 @@ namespace Silverdash360.Core
             {
                 // Logging must never take the dashboard down.
             }
+#endif
         }
 
         public static void Write(string format, params object[] args)

@@ -663,6 +663,12 @@ namespace Silverdash360.Services
         {
             string silverdash = Strings.Get("Theme.Scheme.Silverdash");
             string name = Current != null ? Current.Name : CurrentScheme != null ? CurrentScheme.Name : silverdash;
+#if SILVERDASH_PC
+            if (Setting == FollowDashboard)
+            {
+                return name;
+            }
+#endif
             if (Setting == FollowDashboard)
             {
                 if (Current == null && DashboardThemeIsBuiltIn)
@@ -1228,6 +1234,9 @@ namespace Silverdash360.Services
         // Mounts the dashboard's DashPack, from wherever the console keeps it.
         private static bool OpenDashPack()
         {
+#if SILVERDASH_PC
+            return false;
+#else
             foreach (string path in DashPackPaths)
             {
                 if (Xam.XamContentOpenFile(0xFF, PackMount, path, OpenPackageFlags, 0, 0, 0) == Xam.ErrorSuccess)
@@ -1237,6 +1246,7 @@ namespace Silverdash360.Services
             }
             Log.Write("The Xbox Dashboard's DashPack, with its built-in themes, isn't there");
             return false;
+#endif
         }
 
         // The built-in themes' numbers: the DashPack's ThemeN folders that
@@ -1294,6 +1304,10 @@ namespace Silverdash360.Services
             builtIn = -1;
             missing = null;
             id = null;
+#if SILVERDASH_PC
+            // There's no other dashboard to follow: Silverdash360's own look.
+            gamer = null;
+#endif
             if (gamer == null)
             {
                 return null;
