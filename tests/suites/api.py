@@ -85,7 +85,8 @@ def signin(t):
 
 @test('api')
 def content_enumeration(t):
-    library = t.library()
+    # All of it: the first library shown can be the last played titles alone, before the packages are read.
+    library = t.library(settled=True)
     content = t.call('xam.content')
     t.note('%d packages of %d titles in %d ms' % (content['count'], content['titles'], content['enumerateMs']))
     # The test library's packages (library.test) aren't the console's.
