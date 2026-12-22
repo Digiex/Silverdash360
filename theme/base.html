@@ -1,0 +1,113 @@
+{#- The docs site's frame, in Silverdash360's own look: the sections across the top, the page, the footer and the button
+    legend. Its look is assets/site.css, which the store's page has too (tools/site_words.py), and assets/docs.css.
+    w is the site's words in the page's language (tools/mkdocs_hooks.py). -#}
+{%- set web_codes = {'zh_TW': 'zh-Hant', 'zh_CN': 'zh-Hans'} -%}
+{%- set locale = i18n_page_locale if (i18n_page_locale is defined and page) else 'en' -%}
+{%- set store = config.extra.store ~ ('' if locale == 'en' else '?lang=' ~ locale) -%}
+{%- set ns = namespace(path=page.url if page else '') -%}
+{%- if locale != 'en' and ns.path.startswith(locale ~ '/') %}{% set ns.path = ns.path[locale|length + 1:] %}{% endif -%}
+{%- set home = page and page.file.src_uri.startswith('index.') -%}
+<!DOCTYPE html>
+<html lang="{{ web_codes.get(locale, locale) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page and not home %}{{ page.title }} - {% endif %}{{ config.site_name }}{% if home %}: {{ config.site_description }}{% endif %}</title>
+  <meta name="description" content="{{ config.site_description }}">
+  {%- if page and page.canonical_url %}
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  {%- endif %}
+  <link rel="icon" type="image/png" href="{{ 'assets/favicon.png'|url }}">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png'|url }}">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="{{ 'assets/site.css'|url }}">
+  <link rel="stylesheet" href="{{ 'assets/docs.css'|url }}">
+  {%- for path in config.extra_css %}
+  <link rel="stylesheet" href="{{ path|url }}">
+  {%- endfor %}
+  {%- if i18n_config is defined and page %}
+  {#- For search engines: the page in every language, and English for everyone else (x-default). And, on an English
+      page, the page in the visitor's language: picked before, or the first of the browser's languages the site has,
+      without asking. Never for a page in another language, nor for search engines' bots. #}
+    {%- for language in i18n_config.languages if language.build %}
+  <link rel="alternate" hreflang="{{ web_codes.get(language.locale, language.locale) }}" href="{{ config.site_url }}{{ '' if language.default else language.locale ~ '/' }}{{ ns.path }}">
+    {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ config.site_url }}{{ ns.path }}">
+    {%- if locale == 'en' %}
+  <script>
+    (function () {
+      var pages = {
+        {%- for language in i18n_config.languages if language.build and not language.default %}
+        {{ language.locale | tojson }}: {{ (base_url ~ '/' ~ language.locale ~ '/' ~ ns.path) | tojson }}{{ ',' if not loop.last }}
+        {%- endfor %}
+      };
+      var picked = null;
+      try { picked = window.localStorage.getItem('silverdash360-language'); } catch (e) { return; }
+      if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) { return; }
+      // The site's language for a browser's: Chinese by its script or
+      // region, Norwegian for nb, nn and no, else the language part.
+      function site(tag) {
+        var t = tag.toLowerCase(), main = t.split('-')[0];
+        if (main === 'zh') { return /hant|-tw|-hk|-mo/.test(t) ? 'zh_TW' : 'zh_CN'; }
+        if (main === 'no' || main === 'nn') { return 'nb'; }
+        return main;
+      }
+      var target = null;
+      if (picked) {
+        target = pages[picked] || null;
+      } else {
+        var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        for (var i = 0; i < wanted.length; i++) {
+          var code = site(wanted[i]);
+          if (code === 'en') { break; }
+          if (pages[code]) { target = pages[code]; break; }
+        }
+      }
+      if (target) { window.location.replace(target + window.location.hash); }
+    })();
+  </script>
+    {%- endif %}
+  {%- endif %}
+</head>
+<body{% if home %} class="home"{% endif %}>
+<a class="skip" href="#content">{{ page.title if page else config.site_name }}</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"/><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"/><circle cx="50" cy="50" r="24" stroke-width=".4"/><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"/><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"/></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="{{ nav.homepage.url|url }}">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="{{ nav.homepage.url|url }}"{% if home %} aria-current="page"{% endif %}>{{ w.home }}</a>
+    <a href="{{ store }}">{{ w.store }}</a>
+    <a href="{{ nav.pages[1].url|url }}"{% if page and not home %} aria-current="true"{% endif %}>{{ w.docs|lower if locale != 'de' else w.docs }}</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">{{ w.make_app }}</a>
+  </nav>
+  <div class="aside">
+    {%- if i18n_config is defined and page %}
+    <label class="vh" for="language-select">{{ w.language }}</label>
+    <select id="language-select" data-language>
+      {%- for language in i18n_config.languages if language.build %}
+      <option value="{{ base_url ~ '/' ~ ('' if language.default else language.locale ~ '/') ~ ns.path }}" lang="{{ web_codes.get(language.locale, language.locale) }}" data-locale="{{ language.locale }}"{% if language.locale == locale %} selected{% endif %}>{{ language.name }}</option>
+      {%- endfor %}
+    </select>
+    {%- endif %}
+    <a href="{{ config.repo_url }}">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
+{% block content %}{% endblock %}
+</main>
+<footer><div class="wrap"><p>{{ config.copyright }}</p><a href="https://digiex.net">digiex.net</a><a href="{{ config.repo_url }}">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad hidden><button type="button" tabindex="-1"><i class="a">A</i>{{ w.legend_a }}</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>{{ w.search }}</button>
+  <button type="button" data-do="language"><i class="y">Y</i>{{ w.language }}</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>{{ w.legend_sections }}</button>
+</div></div>
+<script>var base_url = {{ base_url|tojson }}, site_words = {{ {'none': w.no_results, 'locale': locale, 'store': store, 'index': config.extra.store ~ 'index.json', 'apps': w.apps, 'games': w.games, 'plugins': w.plugins, 'shells': w.shells}|tojson }};</script>
+<script src="{{ 'assets/site.js'|url }}"></script>
+{%- for script in config.extra_javascript %}
+{{ script|script_tag }}
+{%- endfor %}
+<script src="{{ 'assets/docs.js'|url }}"></script>
+</body>
+</html>

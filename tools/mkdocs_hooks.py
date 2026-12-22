@@ -8,6 +8,7 @@ import json
 import os
 import posixpath
 import re
+import sys
 
 REPO = "https://github.com/Digiex/Silverdash360"
 BRANCH = "master"
@@ -33,49 +34,63 @@ def on_page_markdown(markdown, page, config, files):
     return LINK.sub(rewrite, markdown)
 
 
-# The readthedocs theme's words, for the pages in each language
-# (mkdocs-static-i18n): its own translations leave some in English, and it
-# has none for many of the docs' languages. docs_theme_words.json has each
-# language's words, by the English ones.
+# The site's words in each language, as w in the templates (theme/): the design's, shared with the store's page
+# (tools/site_words.py), and those of the docs alone, from docs_theme_words.json by the English ones.
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import site_words  # noqa: E402
+
 with open(os.path.join(ROOT, "tools", "docs_theme_words.json"), encoding="utf-8") as _f:
     THEME_WORDS = json.load(_f)
 
 
-def _replacements(words):
-    """The theme's English in its HTML, and the language's in its place."""
-    w = lambda key: words.get(key, key)
-    return [
-        ('placeholder="Search docs"', 'placeholder="%s"' % w("Search docs")),
-        ('aria-label="Search docs"', 'aria-label="%s"' % w("Search docs")),
-        ('title="Type search term here"', 'title="%s"' % w("Type search term here")),
-        ("</span> Previous</a>", "</span> %s</a>" % w("Previous")),
-        (">&laquo; Previous</a>", ">&laquo; %s</a>" % w("Previous")),
-        (">« Previous</a>", ">« %s</a>" % w("Previous")),
-        (">Next <span", ">%s <span" % w("Next")),
-        (">Next &raquo;</a>", ">%s &raquo;</a>" % w("Next")),
-        (">Next »</a>", ">%s »</a>" % w("Next")),
-        ("> Edit on ", "> %s " % w("Edit on")),
-        (">Edit on ", ">%s " % w("Edit on")),
-        ('aria-label="Navigation menu"', 'aria-label="%s"' % w("Navigation menu")),
-        ('aria-label="Mobile navigation menu"', 'aria-label="%s"' % w("Mobile navigation menu")),
-        ("Built with <a", "%s <a" % w("Built with")),
-        ("</a> using a <a", "</a> %s <a" % w("using a")),
-        (">theme</a> provided by <a", ">%s</a> %s <a" % (w("theme"), w("provided by"))),
-        ('aria-label="Docs"', 'aria-label="%s"' % w("Docs")),
-        # The theme toggle's words (overrides/main.html).
-        ('data-auto="Automatic theme"', 'data-auto="%s"' % w("Automatic theme")),
-        ('data-light="Light theme"', 'data-light="%s"' % w("Light theme")),
-        ('data-dark="Dark theme"', 'data-dark="%s"' % w("Dark theme")),
-    ]
+def _words(locale):
+    own = THEME_WORDS.get(locale, {})
+    return dict(site_words.words(locale if locale in site_words.WORDS else "en"),
+                search_docs=own.get("Search docs", "Search docs"), previous=own.get("Previous", "Previous"),
+                next=own.get("Next", "Next"), edit=own.get("Edit on", "Edit on"),
+                no_results=own.get("No results found", "No results found"))
 
 
-def on_post_page(output, page, config):
-    locale = str(getattr(page.file, "locale", None) or "")
-    words = THEME_WORDS.get(locale)
-    if words:
-        for english, translated in _replacements(words):
-            output = output.replace(english, translated)
-    return output
+def on_env(env, config, files):
+    # The page with no language of its own (404.html).
+    env.globals["w"] = _words("en")
+    return env
+
+
+def on_page_context(context, page, config, nav):
+    context["w"] = _words(str(getattr(page.file, "locale", None) or "en"))
+    if _is_home(page):
+        def named(name):
+            return next(p for p in nav.pages if p.file.src_uri.split(".")[0] == name)
+        page.home.update(pc=named("pc"), help=named("getting-around"), store=named("store").title)
+    return context
+
+
+def _is_home(page):
+    return page.file.src_uri.split(".")[0] == "index"
+
+
+# The home page's Markdown reads well on GitHub too: a title, what Silverdash360 is, a table of pictures over their
+# captions, then the text. The template shows the parts each in its place: the games shelf in the first tile, the other
+# pictures in a grid, and the text under them.
+def on_page_content(html, page, config, files):
+    if not _is_home(page):
+        # A wide table scrolls on its own.
+        return html.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+    table = re.search(r"<table>.*?</table>", html, re.S)
+    lead = re.search(r"<p>(.*?)</p>", html, re.S)
+    cells = re.findall(r"<td[^>]*>(.*?)</td>", table.group(0), re.S)
+    shots, big = [], ""
+    for i in range(0, len(cells), 4):
+        for picture, caption in zip(cells[i:i + 2], cells[i + 2:i + 4]):
+            if "games-covers" in picture:
+                big = picture
+            else:
+                shots.append("<figure>%s<figcaption>%s</figcaption></figure>" % (picture, caption))
+    if not big or len(shots) < 3:
+        raise ValueError("%s: its table of pictures isn't as the home page shows it" % page.file.src_uri)
+    page.home = {"lead": lead.group(1), "big": big, "shots": "".join(shots)}
+    return html[table.end():]
 
 
 # The sitemap's language codes as the web has them (BCP 47), and English as

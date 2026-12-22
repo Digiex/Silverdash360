@@ -15,20 +15,16 @@ copyright: Silverdash360 is licensed under the PolyForm Noncommercial License 1.
 docs_dir: docs
 site_dir: site
 
+# The site's own theme, in Silverdash360's look (theme/). The store's page shares its design: after changing
+# theme/assets/site.css, site.js or the words, run tools/site_words.py.
 theme:
-  name: readthedocs
-  # The language switcher under the search box (overrides/main.html).
-  custom_dir: overrides
-  highlightjs: true
-  hljs_languages:
-    - powershell
-    - csharp
-    - python
-  navigation_depth: 3
-  collapse_navigation: true
+  name: null
+  custom_dir: theme
+  static_templates:
+    - 404.html
 
-extra_css:
-  - extra.css
+extra:
+  store: https://digiex.github.io/Silverdash360-Store/
 
 markdown_extensions:
   - toc:
@@ -62,9 +58,6 @@ plugins:
           name: español
           build: true
           site_description: Un panel para la Xbox 360
-          # The theme's own words (Previous, Next, Search docs...) in the language.
-          theme:
-            locale: es
           nav_translations:
             Home: Inicio
             Installing: Instalación
@@ -85,8 +78,6 @@ plugins:
           name: português
           build: true
           site_description: Um painel para o Xbox 360
-          theme:
-            locale: pt_BR
           nav_translations:
             Home: Início
             Installing: Instalação
@@ -107,8 +98,6 @@ plugins:
           name: Deutsch
           build: true
           site_description: "Ein Dashboard für die Xbox 360"
-          theme:
-            locale: de
           nav_translations:
             Home: "Startseite"
             Installing: "Installation"
@@ -129,8 +118,6 @@ plugins:
           name: Nederlands
           build: true
           site_description: "Een dashboard voor de Xbox 360"
-          theme:
-            locale: nl
           nav_translations:
             Home: "Home"
             Installing: "Installeren"
@@ -151,8 +138,6 @@ plugins:
           name: français
           build: true
           site_description: "Un tableau de bord pour la Xbox 360"
-          theme:
-            locale: fr
           nav_translations:
             Home: "Accueil"
             Installing: "Installation"
@@ -173,8 +158,6 @@ plugins:
           name: italiano
           build: true
           site_description: "Una dashboard per Xbox 360"
-          theme:
-            locale: it
           nav_translations:
             Home: "Inizio"
             Installing: "Installazione"
@@ -195,8 +178,6 @@ plugins:
           name: 日本語
           build: true
           site_description: "Xbox 360 用のダッシュボード"
-          theme:
-            locale: ja
           nav_translations:
             Home: "ホーム"
             Installing: "インストール"
@@ -237,8 +218,6 @@ plugins:
           name: 中文 (繁體)
           build: true
           site_description: "Xbox 360 的設定畫面"
-          theme:
-            locale: zh_TW
           nav_translations:
             Home: "首頁"
             Installing: "安裝"
@@ -259,8 +238,6 @@ plugins:
           name: 中文 (简体)
           build: true
           site_description: "Xbox 360 的操作面板"
-          theme:
-            locale: zh_CN
           nav_translations:
             Home: "主页"
             Installing: "安装"
@@ -281,8 +258,6 @@ plugins:
           name: polski
           build: true
           site_description: "Panel dla konsoli Xbox 360"
-          theme:
-            locale: pl
           nav_translations:
             Home: "Strona główna"
             Installing: "Instalacja"
@@ -303,8 +278,6 @@ plugins:
           name: русский
           build: true
           site_description: "Оболочка для Xbox 360"
-          theme:
-            locale: ru
           nav_translations:
             Home: "Главная"
             Installing: "Установка"
@@ -365,8 +338,6 @@ plugins:
           name: Türkçe
           build: true
           site_description: "Xbox 360 için bir pano"
-          theme:
-            locale: tr
           nav_translations:
             Home: "Ana sayfa"
             Installing: "Kurulum"
@@ -507,8 +478,6 @@ plugins:
           name: українська
           build: true
           site_description: "Оболонка для Xbox 360"
-          theme:
-            locale: uk
           nav_translations:
             Home: "Головна"
             Installing: "Установлення"
@@ -536,6 +505,7 @@ nav:
   - Home: index.md
   - Installing: install.md
   - Updating: updating.md
+  - On a PC: pc.md
   - Using it:
       - Getting around: getting-around.md
       - Games and apps: games-and-apps.md
@@ -547,4 +517,3 @@ nav:
   - Contributing: contributing.md
   - Translating: translating.md
   - Development: development.md
-  - On a PC: pc.md

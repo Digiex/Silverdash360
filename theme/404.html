@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Page not found</h1>
+<p class="lead">There's no page at this address. It may have moved.</p>
+<p style="margin-top:24px"><a class="button first" href="{{ nav.homepage.url|url }}">Silverdash360</a> <a class="button" href="{{ nav.pages[1].url|url }}">{{ nav.pages[1].title }}</a></p>
+{% endblock %}

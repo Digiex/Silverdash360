@@ -13,7 +13,9 @@ on:
       - 'mkdocs.yml'
       - 'tools/mkdocs_hooks.py'
       - 'tools/docs_theme_words.json'
-      - 'overrides/**'
+      - 'tools/site_words.py'
+      - 'src/Silverdash360/Strings/**'
+      - 'theme/**'
       - '.github/workflows/docs.yml'
   pull_request:
     paths:
@@ -21,7 +23,9 @@ on:
       - 'mkdocs.yml'
       - 'tools/mkdocs_hooks.py'
       - 'tools/docs_theme_words.json'
-      - 'overrides/**'
+      - 'tools/site_words.py'
+      - 'src/Silverdash360/Strings/**'
+      - 'theme/**'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 

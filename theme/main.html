@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{%- macro item(entry) %}
+  {%- if entry.children %}
+    <h2>{{ entry.title }}</h2>
+    {%- for child in entry.children %}{{ item(child) }}{% endfor %}
+    <div class="gap"></div>
+  {%- elif not entry.is_homepage and not entry.file.src_uri.startswith('index.') %}
+    {%- if entry.file.src_uri.startswith('contributing.') %}<div class="gap"></div>{% endif %}
+    <a href="{{ entry.url|url }}"{% if entry.active %} aria-current="page"{% endif %}>{{ entry.title }}</a>
+  {%- endif %}
+{%- endmacro %}
+
+{% block content %}
+{%- if home %}
+  <h1>{{ config.site_description }}</h1>
+  <p class="lead">{{ page.home.lead }}</p>
+  <div class="hub">
+    <div class="big">{{ page.home.big }}</div>
+    <a class="tile t1" href="{{ nav.pages[1].url|url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><b>{{ w.get_xbox }}</b><span>{{ nav.pages[1].title }}</span></a>
+    <a class="tile t2" href="{{ page.home.pc.url|url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></svg><b>{{ w.get_windows }}</b><span>{{ page.home.pc.title }}</span></a>
+    <a class="tile t3" href="{{ store }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM8 8a4 4 0 0 1 8 0"/></svg><b>{{ page.home.store }}</b><span>{{ w.games }}, {{ w.apps }}, {{ w.plugins }}</span></a>
+    <a class="tile t4" href="{{ page.home.help.url|url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg><b>{{ w.docs }}</b><span>{{ page.home.help.title }}</span></a>
+  </div>
+  <section id="in-store" hidden>
+    <div class="row-title"><h2>{{ page.home.store }}</h2><a href="{{ store }}">{{ w.more }}</a></div>
+    <ul class="covers"></ul>
+  </section>
+  <div class="row-title"></div>
+  <div class="shots">{{ page.home.shots }}</div>
+  <div class="doc home-text">{{ page.content }}</div>
+{%- else %}
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">{{ w.search_docs }}</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="{{ w.search_docs }}" data-search>
+      <div class="found" id="mkdocs-search-results"></div>
+    </div>
+    <details open><summary>{{ page.title }}</summary>
+    <nav aria-label="{{ w.docs }}">
+    {%- for entry in nav.items %}{{ item(entry) }}{% endfor %}
+    </nav></details>
+  </div>
+  <article class="doc">
+    {{ page.content }}
+    {%- if page.previous_page or page.next_page %}
+    <nav class="turn" aria-label="{{ w.previous }}, {{ w.next }}">
+      {%- if page.previous_page %}<a rel="prev" href="{{ page.previous_page.url|url }}"><small>{{ w.previous }}</small>{{ page.previous_page.title }}</a>{% endif %}
+      {%- if page.next_page %}<a rel="next" href="{{ page.next_page.url|url }}"><small>{{ w.next }}</small>{{ page.next_page.title }}</a>{% endif %}
+    </nav>
+    {%- endif %}
+    {%- if page.edit_url %}<p class="edit"><a href="{{ page.edit_url }}">{{ w.edit }} GitHub</a></p>{% endif %}
+  </article>
+  <aside class="toc" aria-label="{{ w.on_page }}">
+    {%- set headings = page.toc.items[0].children if page.toc.items|length == 1 else page.toc.items %}
+    {%- if headings %}
+    <h2>{{ w.on_page }}</h2>
+    {%- for heading in headings %}
+    <a href="{{ heading.url }}">{{ heading.title }}</a>
+    {%- for sub in heading.children %}
+    <a class="sub" href="{{ sub.url }}">{{ sub.title }}</a>
+    {%- endfor %}
+    {%- endfor %}
+    {%- endif %}
+  </aside>
+</div>
+{%- endif %}
+{% endblock %}
