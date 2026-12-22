@@ -22,7 +22,7 @@ namespace Silverdash360.Controls
         private sealed class Parts
         {
             public TitleEntry Title;
-            public Image Art;
+            public CoverArt Art;
             public Covers.Cover Cover;
             public TextBlock Name;
             public TextBlock Subtitle;
@@ -43,8 +43,6 @@ namespace Silverdash360.Controls
         // The Marketplace's box front (boxartlg.jpg).
         private const int ArtWidth = 219;
 
-        private bool artAtTop;
-
         /// <summary>
         /// Grows the selected tile, a little smaller than the box front,
         /// to show it at its own size, its corner on a whole pixel: scaling
@@ -57,8 +55,6 @@ namespace Silverdash360.Controls
             double wider = ArtWidth - tileWidth;
             double taller = tileHeight * Grow - tileHeight;
             GrowOrigin = new RelativePoint(Math.Round(wider / 2) / wider, Math.Round(taller / 2) / taller, RelativeUnit.Relative);
-            // The art's top on the tile's: centred, it would sit between pixels.
-            artAtTop = true;
         }
 
         public override Control Create(object item)
@@ -67,11 +63,7 @@ namespace Silverdash360.Controls
             Grid tile = NewTile(Theme.Panel);
             Parts tileParts = new Parts
             {
-                Art = new Image
-                {
-                    Stretch = Stretch.UniformToFill,
-                    VerticalAlignment = artAtTop ? VerticalAlignment.Top : VerticalAlignment.Center,
-                },
+                Art = new CoverArt(),
             };
             parts.Add(tile, tileParts);
             tile.Children.Add(tileParts.Art);

@@ -13,7 +13,7 @@
     <Compile Include="$(Silverdash360Src)Core\*.cs" />
     <Compile Include="$(Silverdash360Src)Services\**\*.cs" />
     <!-- The UI, on Avalonia and the kit's controls, folder by folder as it comes over. -->
-    <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" />
+    <Compile Include="$(Silverdash360Src)Controls\Theme.cs;$(Silverdash360Src)Controls\Covers.cs;$(Silverdash360Src)Controls\CoverArt.cs;$(Silverdash360Src)Controls\Tiles.cs;$(Silverdash360Src)Controls\ScrollingText.cs" />
     <Compile Include="$(Silverdash360Src)Modules\DashboardModule.cs;$(Silverdash360Src)Modules\DashboardContext.cs;$(Silverdash360Src)Modules\LibraryModule.cs;$(Silverdash360Src)Modules\HomeModule.cs;$(Silverdash360Src)Modules\ProfileModule.cs;$(Silverdash360Src)Modules\SettingsModule.cs;$(Silverdash360Src)Modules\MediaModule.cs;$(Silverdash360Src)Modules\StoreModule.cs;$(Silverdash360Src)Modules\BasicSettings.cs;$(Silverdash360Src)Modules\ShelfOptions.cs;$(Silverdash360Src)Modules\HomeView.axaml.cs;$(Silverdash360Src)Modules\ProfileView.axaml.cs;$(Silverdash360Src)Modules\MenuList.axaml.cs" />
     <Compile Include="$(Silverdash360Src)Shells\*.cs" />
     <Compile Include="$(Silverdash360Src)Plugins\*.cs" />
