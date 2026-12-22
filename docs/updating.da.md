@@ -1,4 +1,4 @@
-# Opdatering
+# Opdatering { #updating }
 
 Silverdash360 søger efter en ny version på GitHub nogle sekunder efter, at det er startet, når du har ladet controlleren være et øjeblik. Konsollen skal være på internettet; Xbox LIVE er ikke nødvendigt.
 
@@ -6,36 +6,44 @@ Når der er en ny version, viser det, hvad der er nyt i den, og spørger:
 
 | Valg | |
 |---|---|
-| **Opdater nu** | Downloader den nye version, installerer den og starter den. Det tager nogle sekunder. |
+| **Opdater nu** | Downloader den nye version, installerer den og starter den. |
 | **Senere** (eller B) | Spørger igen, næste gang Silverdash360 starter. |
 | **Spring denne version over** | Spørger ikke om denne version igen. En nyere tilbydes som sædvanlig. |
 
 **Søg efter opdateringer** i indstillingerne søger når som helst, og tilbyder også en version, du har sprunget over.
 
-## Sådan installeres en opdatering
+## Sådan installeres en opdatering { #how-an-update-installs }
 
-Opdateringen kontrolleres mod udgivelsen på GitHub, før noget ændres: dens størrelse og SHA-256 skal passe. Derefter lægger Silverdash360 hver ny fil ved siden af den, den erstatter, bytter dem om og starter igen. Udgivelsens native image, `Silverdash360.ni.dll` (Silverdash360's kode kompileret med [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen), som kører meget hurtigere), lægges kun ind, når konsollen har den runtime, den blev kompileret til, basispakkens; ellers udelader Silverdash360 den og kører uden, langsommere. Hvis et trin mislykkes, lægges de gamle filer tilbage, og det fortsætter som før. Dine indstillinger og dit bibliotek i mappen `Data` forbliver, som de er.
+Silverdash360 downloader udgivelsens `Silverdash360-Xbox360-<version>.zip` og kontrollerer den mod udgivelsen på GitHub, før noget ændres: dens størrelse og SHA-256 skal passe. Derefter lægger det hver ny fil ved siden af den, den erstatter, bytter dem om og starter igen. Zip-filen er hele Silverdash360, også den runtime, det kører på, og dets kompilerede kode, så alle dele udskiftes sammen. Hvis et trin mislykkes, lægges de gamle filer tilbage, og det fortsætter som før. Dine indstillinger og dit bibliotek i mappen `Data` forbliver, som de er.
 
-## Opdatering i hånden
+De filer, det erstatter, og biblioteksfiler, som den nye version ikke længere bruger, lægges i en mappe `bak` ved siden af `default.xex`. Den har den version, du havde, indtil den næste opdatering, så du kan [gå tilbage til den](troubleshooting.md#going-back-to-the-version-before). Du kan godt slette mappen.
 
-Uden internet på konsollen, eller for at holde en kopi af Silverdash360 på en pc opdateret, opdaterer du basispakken på en pc og kopierer den til konsollen. Ikke alle udgivelser har en ny basispakke, så også en netop downloadet basispakke skal opdateres.
+## Fra 0.5.0 eller ældre { #from-050-or-older }
 
-Automatisk, med basispakkens scripts: ved siden af dens mappe `Silverdash360` ligger `install_updates.cmd` og `install_updates.command`, der downloader den nyeste udgivelse fra GitHub, kontrollerer den og lægger dens filer i mappen.
+Versioner til og med 0.5.0 kører på Silverlight. Deres opdateringsfunktion kan ikke installere den nye version direkte, så det sker i to trin, som begge klarer sig selv:
 
-- **Windows 10 eller nyere**: dobbeltklik på `install_updates.cmd`.
-- **macOS 12 eller nyere**: dobbeltklik på `install_updates.command`. Hvis macOS siger, at det ikke kan tjekke den for skadelig software, så højreklik på den, vælg **Åbn** og derefter **Åbn** igen; eller kør `bash install_updates.command` i Terminal.
+1. Den gamle version tilbyder opdateringen som sædvanlig. **Opdater nu** installerer `AutoUpdate.zip` fra udgivelsen, en sidste Silverlight-version (0.5.1), hvis eneste opgave er at gå videre, og starter den.
+2. Nogle sekunder efter at hubben vises, downloader 0.5.1 `Silverdash360-Xbox360-<version>.zip`, installerer den uden at spørge og starter den nye version. Det tager et minut eller to, længere fra et USB-drev.
 
-Eller i hånden:
+Hvis du gik over til 0.5.1, før den nye version var ude, tilbyder den den som enhver anden opdatering, med valgene ovenfor.
 
-1. Download zip-filen til den [nyeste udgivelse](https://github.com/Digiex/Silverdash360/releases/latest) på GitHub, for eksempel `Silverdash360-0.5.0.zip`.
-2. Pak alt i den ud i mappen `Silverdash360`, og erstat de filer, der ligger der. `LICENSE.md`, `INSTALL.txt` og `NativeImage.txt` kan udelades.
+Lad konsollen være, indtil den nye version starter. Hvis noget går galt, for eksempel at netværket falder ud, siger 0.5.1 det og kører videre. Næste gang den starter, viser den opdateringsskærmen, og **Opdater nu** dér prøver igen. Hvis Silverdash360 lukker under skiftet i stedet for at starte igen, så start det selv: det fortsætter, hvor det var.
 
-Kopiér derefter mappen `Silverdash360` til konsollen oven i den gamle, og erstat dens filer. Dine indstillinger og dit bibliotek i dens mappe `Data` forbliver, som de er. Runtime-filerne er de samme i alle basispakker, så en ældre basispakke, der er opdateret på denne måde, er lige så god som en ny.
+Hvis skærmen forbliver sort eller frosset i mere end to minutter, når en version starter den næste, så sluk konsollen og tænd den igen; skiftet fortsætter af sig selv. Det er set på konsoller, der starter Silverdash360 med DashLaunch og indlæser et stealth-plugin (Proto).
 
-Hvis du installerede Silverdash360 over en runtime, du selv har lavet, i stedet for basispakken, og den ikke er den samme som den, `NativeImage.txt` angiver, så udelad `Silverdash360.ni.dll`: Silverdash360 starter ikke med den over en anden runtime. Det sørger scriptene selv for.
+Dine indstillinger, dit bibliotek og dine temaer følger med. Den gamle version, også dens runtime, ligger i mappen `bak`. Velkomstskærmen vises en gang til med de indstillinger, der er nye.
 
-Version 0.1.0 søger ikke efter opdateringer, så opdateringen fra den til 0.1.1 eller nyere sker i hånden én gang.
+## Opdatering i hånden { #updating-by-hand }
 
-## Hvilken version du har
+Uden internet på konsollen henter du opdateringen på en pc og kopierer filerne over:
 
-**Version** i indstillingerne viser den, for eksempel `0.1.1, build 50 (commit 80c3ccc)`.
+1. Download `Silverdash360-Xbox360-<version>.zip` fra den [nyeste udgivelse](https://github.com/Digiex/Silverdash360/releases/latest) på GitHub.
+2. Pak den ud, kopier dens filer over i mappen `Silverdash360` på konsollen, og erstat de filer, der ligger der.
+
+Dine indstillinger og dit bibliotek i dens mappe `Data` forbliver, som de er. Det virker fra alle ældre versioner, også dem til Silverlight.
+
+Den gamle basispakkes `install_updates.cmd` og `install_updates.command` virker også stadig: de bruger udgivelsens `Silverdash360-<version>.zip`, som har de samme filer.
+
+## Hvilken version du har { #which-version-you-have }
+
+**Version** i indstillingerne viser den, for eksempel `1.0.0, build 120 (commit 7e1b3a3)`.

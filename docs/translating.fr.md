@@ -52,7 +52,7 @@ Une console réglée sur un pays choisit son fichier, donc une console espagnole
 Ce qu'il faut garder tel quel :
 
 - `{0}`, `{1}` et ainsi de suite, les valeurs insérées : un nom, une taille, un nombre. Elles peuvent changer de place dans la phrase.
-- Dans les légendes des boutons en bas d'une page (`A select   B back`), les noms des boutons : `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` et `BACK`. Chaque élément commence par ses boutons, et trois espaces séparent les éléments : `A valitse   B takaisin`.
+- Dans les légendes des boutons en bas d'une page (`A select   B back`), les noms des boutons : `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` et `BACK`, ainsi que `LEFT`, `RIGHT`, `UP` et `DOWN`, qui sont dessinés comme des flèches. Après une touche ou un bouton de télécommande, ils sont affichés comme ceux de cet appareil. Chaque élément commence par ses boutons, et trois espaces séparent les éléments : `A valitse   B takaisin`. Une phrase qui nomme un bouton (`Press A to ...`) garde ce nom une seule fois, comme un mot à part, pour la même raison.
 - `Controls.Keyboard.Letters` correspond aux touches du clavier de recherche, dans l'ordre, dix par rangée : les lettres de votre langue, puis les chiffres, comme `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` pour le finnois ou le suédois. La recherche ignore les accents, donc des lettres simples trouvent aussi les noms accentués, et Y sur la page de recherche ouvre le clavier de la console elle-même pour tout le reste.
 - `Format.Date` et `Format.DateTime` indiquent comment une date s'écrit, au format personnalisé de .NET : `dd.MM.yyyy` et `dd.MM.yyyy HH:mm` pour le finnois. Laissez les lettres des parties (`dd`, `MM`, `yyyy`, `HH`, `mm`) et changez l'ordre et ce qui les sépare.
 

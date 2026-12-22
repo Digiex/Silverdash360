@@ -1,45 +1,38 @@
-# インストール
+# インストール { #installing }
 
-Silverdash360 は 2 つの部分に分かれています。実行に必要なものがすべて入ったベース パッケージ ([Digiex の Silverdash360 スレッド](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/)から) と、その上に重ねる最新アップデートのファイル ([GitHub](https://github.com/Digiex/Silverdash360/releases/latest) から) です。
+Silverdash360 は、[GitHub](https://github.com/Digiex/Silverdash360/releases/latest) からのダウンロード 1 つだけです。必要なものがすべて入ったフォルダーで、それを本体にコピーします。
 
-## 必要なもの
+## 必要なもの { #what-you-need }
 
 - **Homebrew を実行できる Xbox 360** (RGH または JTAG)。Silverdash360 は製品版の本体用に署名されていないので、製品版の本体では起動しません。
 - **本体にファイルをコピーする方法**。FTP クライアントや USB ドライブなど。
 
-## 1. ベース パッケージをダウンロードする
+## 1. ダウンロードする { #1-download-it }
 
-[Digiex の Silverdash360 スレッド](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/)の最初の投稿から、`Silverdash360-0.5.0-console.zip` などのベース パッケージをダウンロードして展開します。Silverdash360 に必要なものがすべて入った `Silverdash360` フォルダーがあります。
+[最新リリース](https://github.com/Digiex/Silverdash360/releases/latest) から **`Silverdash360-Xbox360-<version>.zip`** (`Silverdash360-Xbox360-1.0.0.zip` など) をダウンロードし、`Silverdash360` という名前の新しいフォルダーに展開します。
 
-<a id="2-add-the-latest-update"></a>
-## 2. 最新のアップデートを追加する
+!!! note "どのファイル?"
+    1 つのリリースには zip がいくつかあります。本体に新しくインストールするときや、手作業でアップデートするときに必要なのは `Silverdash360-Xbox360-<version>.zip` だけです。
 
-ベース パッケージはバージョンごとには更新されないので、最新バージョンのファイルを追加します。`Silverdash360` フォルダーの隣に、それを行う 2 つのスクリプトがあります。GitHub から最新リリースをダウンロードし、確認して、そのファイルをフォルダーに入れます:
+    - `AutoUpdate.zip` は、まだ Silverdash360 0.5.0 以前を使っている本体用です。そのアップデート機能が自動で取得し、新しいバージョンに移行します ([アップデート](updating.md#from-050-or-older) を参照)。手作業ではインストールしないでください。
+    - `Silverdash360-<version>.zip` は、以前のベース パッケージの `install_updates` スクリプト用で、中身は同じファイルです。必要ありません。
+    - `Silverdash360-Windows-<version>.zip` は PC 用の Silverdash360 です: [PC で使う](pc.md) を参照してください。
 
-- **Windows 10 以降**: `install_updates.cmd` をダブルクリックします。
-- **macOS 12 以降**: `install_updates.command` をダブルクリックします。macOS が悪質なソフトウェアかどうかを確認できないと表示した場合は、右クリックして **開く** を選び、もう一度 **開く** を選びます。または、ターミナルで `bash install_updates.command` を実行します。
+    Digiex のベース パッケージはもう必要ありません。zip にすべて入っています。ライセンスは `LICENSE.md` に、含まれているソフトウェアのライセンスは `THIRD-PARTY-NOTICES.md` と `licenses` フォルダーにあります。
 
-パッケージのランタイムがネイティブ イメージの作成対象と違う場合、スクリプトは本体でのアップデートと同じく、ネイティブ イメージを入れません。新しいリリースが出たら、フォルダーを本体にコピーする前に、もう一度実行してください。
-
-または手作業で:
-
-1. GitHub の [最新リリース](https://github.com/Digiex/Silverdash360/releases/latest) の zip (`Silverdash360-0.5.0.zip` など) をダウンロードします。
-2. 中身をすべてベース パッケージの `Silverdash360` フォルダーに展開し、既存のファイルを置き換えます。`LICENSE.md`、`INSTALL.txt`、`NativeImage.txt` は入れなくてもかまいません。
-
-最新リリースのバージョンがベース パッケージと同じなら、追加するものはありません。
-
-## 3. 本体にコピーする
+## 2. 本体にコピーする { #2-copy-it-to-the-console }
 
 `Silverdash360` フォルダーを、FTP または USB ドライブで本体のハード ドライブ (`Hdd1:\Apps\Silverdash360` など) にコピーします。
 
-## 4. 起動する
+## 3. 起動する { #3-start-it }
 
 ファイル マネージャーやランチャーで、そのフォルダーの `default.xex` を起動します。最初の起動では、Silverdash360 と一緒に FTP サーバーを起動するかなど、いくつかの基本的な設定をするようこそ画面が表示され ([ようこそ画面](settings.md#welcome-screen) を参照)、本体のすべてのパッケージを読み込みます。コレクションが大きいと 1、2 分かかります。読み込みが進むにつれてゲームとアプリが表示され、2 回目以降の起動はすぐです。
 
 Silverdash360 は設定、読み込んだライブラリ、ダウンロードしたボックスアートを、`default.xex` の隣の `Data` フォルダーに保存します。`Data` を削除すると、最初からやり直しになります。
 
-## 次へ
+## 次へ { #next }
 
 - 新しいバージョンは、指示すれば自動でインストールされます: [アップデート](updating.md) を参照してください。
 - 使い方は [操作方法](getting-around.md) を参照してください。
-- Silverdash360 を自分でビルドしたり、実行の土台となるアプリからベース パッケージを作ったりするには、[開発](development.md) を参照してください。
+- うまくいかないことがあれば、[トラブルシューティング](troubleshooting.md) を参照してください。
+- Silverdash360 を自分でビルドするには、[開発](development.md) を参照してください。

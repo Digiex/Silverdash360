@@ -14,17 +14,43 @@ Bir kaynak klasörler olarak açılır. LB ve RB bunları filtreler: tümü, mü
 
 ## Oynatma { #playing }
 
-Bir şarkıda veya videoda A onu, ardından klasördeki aynı türden diğerlerini konsolun kendi oynatma çubuğuyla oynatır; X ve Y öncekine ve sonrakine gider. Resimler sola ve sağa gider, A bir slayt gösterisi başlatır.
+Bir şarkıda veya videoda A onu, ardından klasördeki aynı türden diğerlerini oynatır. Oynatılırken:
+
+| Düğme | |
+|---|---|
+| A | Oynatır ve duraklatır |
+| LB ve RB | 10 saniye geri ve ileri |
+| X ve Y | Klasördeki önceki ve sonraki |
+| Sol ve sağ, sol çubuk veya LT ve RT | İlerleme çubuğu boyunca hareket eder; ne kadar çok iter veya çekerseniz o kadar hızlı; bıraktığınızda oradan oynatır |
+| Aşağı, ardından sol ve sağ | Çubuğun altındaki düğmelere gider; A birine basar, yukarı çubuğa döner |
+| Sağ çubuk, basılınca | Ayrıntıları gösterir ve gizler: biçimler, bit hızları ve kare hızları |
+| B | Geri gider |
+
+Denetimler bir düğmeye bastığınızda görünür ve dört saniyelik videodan sonra kaybolur. Bir video oynarken konsolun ekran koruyucusu kapalı kalır. Rehber açıkken video duraklar, kapattığınızda devam eder; müzik çalmayı sürdürür.
+
+**Uzaktan kumanda** da çalışır, Xbox'ınki veya Windows Media Center için olan biri: oynat, duraklat, durdur, atla, ileri sar ve geri sar düğmeleri oynatıcıda ve slayt gösterisinde adlarının söylediğini yapar. Silverdash360'ın diğer yerlerinde oynat, seçili olanı açar; atlama düğmeleri sonraki veya önceki bölüme gider; ileri ve geri sarma ise rafta bir ekran ilerler veya geriler: [Kontroller](getting-around.md#controls) bölümüne bakın.
+
+### Ses parçaları ve altyazılar { #audio-tracks-and-subtitles }
+
+Bir videoda birden çok ses parçası veya altyazı varsa, bunların düğmeleri çubuğun altında diğerlerinden sonra gelir. Birinde A, parçaları listeler. Silverdash360 seçtiğiniz dili hatırlar ve onu içeren sonraki videolarda kullanır; siz bir dil seçene kadar ses, varsa konsolun dilindedir ve altyazılar yalnızca zorunlu (forced) olarak işaretlenenler için gösterilir.
+
+Altyazılar dosyanın içinde (SRT, ASS, SSA, WebVTT ve MP4 metni) ya da videonun yanında aynı adı taşıyan ayrı bir dosyada olabilir; örneğin `Film.mkv` için `Film.srt` veya `Film.en.srt`. Düz metin olarak gösterilirler. DVD ve Blu-ray'lerdeki gibi resim olan altyazılar gösterilmez.
+
+Resimler sola ve sağa gider, A bir slayt gösterisi başlatır.
 
 ## Biçimler { #formats }
 
-Silverdash360, konsolun oynatıcısının çözebildiklerini oynatır: MP3, WMA ve M4A (AAC) müzik, WMV, MP4, M4V ve MOV (H.264) video, JPEG ve PNG resimler. AAC ve H.264 için konsolun İsteğe Bağlı Medya Güncelleştirmesi gerekir; konsol bunu ilk gerektiğinde yükler.
+- **Video**: içinde H.264, HEVC, MPEG-4, MPEG-2, VC-1, VP8, VP9 ve diğer yaygın video biçimleri olan MP4, M4V, MOV, MKV, WebM, AVI, WMV, MPEG, TS, VOB, FLV ve OGV dosyaları.
+- **Müzik**: MP3, M4A, AAC, FLAC, OGG, Opus, WMA, WAV, AIFF, AC-3 ve DTS.
+- **Resimler**: JPEG ve PNG.
 
-MKV ve AVI gibi başka biçimlerdeki dosyalar biçimleriyle birlikte soluk listelenir ve oynatılmaz. Konsolun kendi panosu AVI, MPEG-2 ve ses CD'lerini, uygulamaların kullanamadığı kendi oynatıcılarıyla oynatır.
+Bunlar için konsola hiçbir şey yüklenmesi gerekmez. RealMedia dosyaları soluk listelenir ve oynatılmaz.
+
+720p, HEVC dahil iyi oynar; 1080p dosyaya bağlıdır ve bit hızı yüksek bir dosya kare atlayabilir veya takılabilir. Windows Media biçimleri şimdiye kadar bir konsolda az denendi.
 
 ## Medya sunucuları { #media-servers }
 
-Bir medya sunucusunun dosyaları, onları konsolun oynatıcısı için getiren Silverdash360 üzerinden oynatılır. Sizinki listelenmiyorsa:
+Bir medya sunucusunun dosyaları doğrudan sunucudan oynatılır. Sunucu bir dosyayı birden çok biçimde sunduğunda Silverdash360, konsolun yetişebildiği ilkini alır. 15 saniye boyunca yanıt vermeyen bir sunucudan vazgeçilir, bağlantıyı kesen bir sunucuya ise yeniden sorulur. Sizinki listelenmiyorsa:
 
 - DLNA paylaşımının açık olduğunu denetleyin. Plex'te bu **Settings, DLNA, Enable the DLNA server**'dır.
 - Konsol ve sunucu aynı ağda olmalıdır ve ağın çok noktaya yayını (multicast) geçirmesi gerekir; bazı Wi-Fi kurulumları bunu engeller.

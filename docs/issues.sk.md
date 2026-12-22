@@ -10,9 +10,10 @@ Najprv si pozrite [Riešenie problémov](troubleshooting.md). Ak to tam nie je, 
 
 - **Čo sa stalo** a čo ste očakávali namiesto toho.
 - **Ako to vyvolať**: sekcia, stránka alebo titul a tlačidlá, ktoré ste stlačili.
-- **Verzia**: **Verzia** v nastaveniach, napríklad `0.1.2, build 77 (commit 3c4fe74)`. Oplatí sa najprv aktualizovať na [najnovšiu verziu](updating.md), pre prípad, že je to už opravené.
-- **Konzola**: **Verzia systému** v nastaveniach.
-- **Záznam**, ak môžete: `Data\Logs\silverdash.log.last` v priečinku Silverdash360 z behu, pri ktorom sa niečo pokazilo, alebo `silverdash.log`, kým ešte beží. Skopírujte ho cez [server FTP](settings.md#ftp-server) a pretiahnite ho do formulára. Je v ňom vaša menovka hráča a názvy vašich hier a aplikácií.
+- **Verzia**: **Verzia** v nastaveniach, napríklad `1.0.0, zostava 700 (commit 3c4fe74)`, a či to začalo po aktualizácii z 0.5.0 alebo staršej. Oplatí sa najprv aktualizovať na [najnovšiu verziu](updating.md), pre prípad, že je to už opravené.
+- **Konzola**: **Verzia systému** v nastaveniach a to, či ide o retailovú konzolu (RGH, JTAG), vývojársku súpravu alebo emulátor xenia.
+- **Štýl panela a pluginy**, ktoré máte, ak nejaké: oboje je v nastaveniach. Veľmi pomôže vedieť, či sa to deje aj bez nich: pozrite si [Riešenie problémov](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **Záznam**, ak môžete: `Data\Logs\silverdash.log.last` v priečinku Silverdash360 z behu, pri ktorom sa niečo pokazilo, alebo `silverdash.log`, kým ešte beží. Ak sa Silverdash360 sám zavrel alebo sa nespustí, pridajte `default.log` (alebo `default.log.last` z predchádzajúceho behu) vedľa `default.xex` a fotku správy, ktorú konzola zobrazila, ak nejakú zobrazila. Skopírujte ich cez [server FTP](settings.md#ftp-server) a pretiahnite ich do formulára. Je v nich vaša menovka hráča a názvy vašich hier a aplikácií.
 
 Pomôže aj snímka obrazovky alebo fotka obrazovky.
 

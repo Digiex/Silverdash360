@@ -5,7 +5,11 @@
 | Opción | |
 |---|---|
 | **Tema** | Los fondos y los colores: consulte [Temas](#themes) |
+| **Estilo del panel** | El hub propio de Silverdash360 u otro estilo instalado, aparece cuando hay alguno: consulte [Estilo del panel](#dashboard-style) |
+| La configuración propia de los plugins | Como la del plugin Weather, para los plugins que la tienen |
+| **Plugins** | Los plugins instalados, aparece cuando hay alguno: lo que agrega cada uno y su configuración, y un interruptor para desactivarlo. Consulte [La tienda](store.md) para obtenerlos |
 | **Idioma** | El idioma en el que está Silverdash360: el de la consola, como lo eligen sus propias aplicaciones, u otro para el que haya una traducción. Silverdash360 se reinicia en el elegido: consulte [Traducción](translating.md#which-language-is-shown) |
+| **Ajustar el reloj desde Internet** | Ajusta el reloj de la consola cuando está claramente equivocado: consulte [El reloj](#the-clock) |
 | **Configuración del sistema** | La configuración propia de la consola, como la tiene la Interfaz Xbox: consulte [Configuración del sistema](#system-settings) |
 | **Almacenamiento** | Todo lo almacenado, de mayor a menor |
 | **Buscar** | Encontrar un juego o una aplicación |
@@ -19,9 +23,9 @@
 | **Iniciar sesión** | Inicia sesión con un perfil |
 | **Versión del sistema**, **Hora de la consola** | Las de la consola |
 | **Se ejecuta como título**, **Se ejecuta desde** | El Id. de título con el que se ejecuta Silverdash360, y su carpeta |
-| **Versión** | La versión, la compilación y el commit de Silverdash360 |
+| **Versión** | La versión, la compilación y el commit de Silverdash360. También indica cuando faltan algunos de los archivos de Silverdash360: en ese caso, vuelva a instalarlo |
 | **Buscar actualizaciones** | Busca una nueva versión: consulte [Actualización](updating.md) |
-| **XboxNGen** | Aparece cuando el código de Silverdash360 se ejecuta compilado, como código nativo creado por [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) |
+| **Acerca de Silverdash360**, **Digiex**, **Creado con Xbox360ADK** | Dónde están en la web Silverdash360, sus creadores y el kit con el que está hecho |
 | **Volver a la Interfaz Xbox** | Sale de Silverdash360 al panel propio de la consola, como hace **Xbox Dashboard** en aplicaciones, incluso cuando Silverdash360 es el panel predeterminado |
 | **Servidor de depuración** | Para pruebas y desarrollo, desactivado a menos que usted lo active: consulte [Servidor de depuración](#debug-server). Con él activado, cualquier persona de su red puede controlar Silverdash360 |
 
@@ -56,11 +60,21 @@ Solo se muestra lo que tienen su cable, su televisor y su región, como en la In
 
 Dispositivos conectados todavía no está aquí, ni las pruebas de PC y de Windows Media Center de la Configuración de red, las redes ad hoc ni los puentes inalámbricos.
 
+## El reloj { #the-clock }
+
+Una consola que ha estado sin corriente puede volver con el reloj desfasado por años, y entonces no funciona ninguna conexión segura: ni carátulas, ni tienda, ni actualizaciones. Con **Ajustar el reloj desde Internet** activado, como lo está a menos que usted lo desactive, Silverdash360 consulta un servidor de hora de Internet cuando el reloj es anterior a su versión de Silverdash360, y lo ajusta. En los demás casos no toca el reloj. La zona horaria y el horario de verano son los de la configuración propia de la consola.
+
+Las horas y las fechas se escriben como lo hacen su idioma y su país, y el reloj del hub sigue el **Formato de hora** de la consola.
+
+## Estilo del panel { #dashboard-style }
+
+Un estilo del panel reemplaza todo el aspecto, con los mismos juegos, aplicaciones, contenido multimedia y configuración. **Estilo del panel** muestra los que hay en la carpeta de Silverdash360, y A en uno reinicia Silverdash360 con él. Un estilo nuevo se compila primero para la consola, lo que tarda un rato una sola vez. Si un estilo no se inicia, Silverdash360 muestra su propio hub, indica por qué y no vuelve a intentar ese estilo hasta que usted lo elija de nuevo o se actualice.
+
 ## Pantalla de bienvenida { #welcome-screen }
 
 ![Bienvenida](images/welcome.webp)
 
-La pantalla de bienvenida, **Bienvenido a Silverdash360**, se abre en el primer inicio con la configuración básica: si el servidor FTP se inicia con Silverdash360 y, cuando lo hace, su usuario y su contraseña. Se vuelve a abrir después de una actualización que agrega opciones básicas, con estas marcadas como **nuevo**. Continuar o B pasa a Silverdash360. **Pantalla de bienvenida** en configuración la abre en cualquier momento.
+La pantalla de bienvenida, **Bienvenido a Silverdash360**, se abre en el primer inicio con la configuración básica: el idioma, ajustar el reloj desde Internet y si el servidor FTP se inicia con Silverdash360, con su usuario y su contraseña cuando lo hace. Se vuelve a abrir después de una actualización que agrega opciones básicas, con estas marcadas como **nuevo**: así ocurre después de pasar de la 0.5.0 o anterior. Continuar o B pasa a Silverdash360. **Pantalla de bienvenida** en configuración la abre en cualquier momento.
 
 ## Temas { #themes }
 
@@ -90,7 +104,7 @@ Todo lo almacenado en la consola, de mayor a menor, por tipo: juegos, aplicacion
 
 ## Explorador de archivos { #file-browser }
 
-Todas las carpetas y todos los archivos de las unidades de la consola. A abre una carpeta, reproduce una canción, un video o una imagen, o inicia un `.xex`, o un `.xbe` de Xbox original en el emulador de la consola. Un paquete de contenido muestra su nombre y su imagen.
+Todas las carpetas y todos los archivos de las unidades de la consola. A abre una carpeta, reproduce una canción, un video o una imagen, o inicia un `.xex`, o un `.xbe` de Xbox original en el emulador de la consola. Un paquete de contenido muestra su nombre y su imagen. Un `.xex` o un `.xbe` muestra el icono de su juego o aplicación: el suyo propio cuando se puede leer el archivo, o si no el de la biblioteca o, con la consola conectada a Internet, el de x360db. Los archivos de la mayoría de los juegos están cifrados, así que los suyos vienen de estos dos últimos.
 
 Y en un `.xex` o un `.xbe` lo agrega a la biblioteca, esté donde esté: elija **Juegos** o **Aplicaciones** para el estante en el que aparece. Y en uno agregado antes lo pasa al otro estante, o **Quitar de la biblioteca** lo vuelve a quitar; el archivo en sí se queda donde está. Consulte [Qué aparece](games-and-apps.md#whats-listed).
 

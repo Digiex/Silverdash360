@@ -1,4 +1,4 @@
-# Güncelleştirme
+# Güncelleştirme { #updating }
 
 Silverdash360, başladıktan birkaç saniye sonra, kumandayı bir süre kullanmadığınızda GitHub'da yeni bir sürüm arar. Konsolun internete bağlı olması gerekir; Xbox LIVE gerekmez.
 
@@ -6,36 +6,44 @@ Yeni bir sürüm olduğunda, içindeki yenilikleri gösterir ve sorar:
 
 | Seçenek | |
 |---|---|
-| **Şimdi güncelleştir** | Yeni sürümü indirir, yükler ve başlatır. Birkaç saniye sürer. |
+| **Şimdi güncelleştir** | Yeni sürümü indirir, yükler ve başlatır. |
 | **Daha sonra** (veya B) | Silverdash360 bir sonraki başlatıldığında yeniden sorar. |
 | **Bu sürümü atla** | Bu sürüm için bir daha sormaz. Daha yeni bir sürüm her zamanki gibi sunulur. |
 
 Ayarlardaki **Güncelleştirmeleri denetle** istediğiniz zaman bakar ve atladığınız bir sürümü de sunar.
 
-## Güncelleştirme nasıl yüklenir
+## Güncelleştirme nasıl yüklenir { #how-an-update-installs }
 
-Hiçbir şey değiştirilmeden önce güncelleştirme GitHub'daki sürümle karşılaştırılır: boyutu ve SHA-256 değeri eşleşmelidir. Ardından Silverdash360 her yeni dosyayı yerine geçeceği dosyanın yanına koyar, ikisini değiştirir ve yeniden başlar. Sürümün yerel görüntüsü `Silverdash360.ni.dll` (Silverdash360'ın [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) ile derlenmiş kodu; çok daha hızlı çalışır), yalnızca konsolda derlendiği çalışma zamanı, yani temel paketinki varsa yüklenir; yoksa Silverdash360 onu dışarıda bırakır ve onsuz, daha yavaş çalışır. Bir adım başarısız olursa eski dosyalar geri konur ve her şey olduğu gibi devam eder. `Data` klasöründeki ayarlarınız ve kitaplığınız olduğu gibi kalır.
+Silverdash360, sürümün `Silverdash360-Xbox360-<version>.zip` dosyasını indirir ve hiçbir şeyi değiştirmeden önce onu GitHub'daki sürümle karşılaştırır: boyutu ve SHA-256 değeri eşleşmelidir. Ardından her yeni dosyayı yerine geçeceği dosyanın yanına koyar, ikisini değiştirir ve yeniden başlar. Zip, üzerinde çalıştığı çalışma zamanı ve derlenmiş kodu dahil Silverdash360'ın tamamıdır, bu yüzden her parça birlikte değiştirilir. Bir adım başarısız olursa eski dosyalar geri konur ve her şey olduğu gibi devam eder. `Data` klasöründeki ayarlarınız ve kitaplığınız olduğu gibi kalır.
 
-## Elle güncelleştirme
+Değiştirdiği dosyalar ve yeni sürümün artık kullanmadığı kitaplıklar, `default.xex` dosyasının yanındaki bir `bak` klasörüne gider. Bu klasör, bir sonraki güncelleştirmeye kadar önceki sürümünüzü tutar, böylece [ona geri dönebilirsiniz](troubleshooting.md#going-back-to-the-version-before). Klasörü silebilirsiniz.
 
-Konsol internete bağlı değilse ya da bir PC'deki Silverdash360 kopyasını güncel tutmak istiyorsanız, temel paketi bir PC'de güncelleştirin ve konsola kopyalayın. Her sürümün yeni bir temel paketi yoktur, bu yüzden yeni indirilmiş bir temel paketin de güncelleştirilmesi gerekir.
+## 0.5.0 veya daha eskisinden { #from-050-or-older }
 
-Temel paketin betikleriyle otomatik olarak: `Silverdash360` klasörünün yanında `install_updates.cmd` ve `install_updates.command` vardır; GitHub'dan en son sürümü indirir, denetler ve dosyalarını klasöre koyarlar.
+0.5.0'a kadar olan sürümler Silverlight üzerinde çalışır. Güncelleştiricileri yeni sürümü doğrudan yükleyemez, bu yüzden geçiş, ikisi de kendiliğinden olan iki adımda yapılır:
 
-- **Windows 10 veya üstü**: `install_updates.cmd` dosyasına çift tıklayın.
-- **macOS 12 veya üstü**: `install_updates.command` dosyasına çift tıklayın. macOS kötü amaçlı yazılım denetimi yapamadığını söylerse, dosyaya sağ tıklayın, **Aç**'ı seçin, sonra yine **Aç**'ı seçin; ya da Terminal'de `bash install_updates.command` komutunu çalıştırın.
+1. Eski sürüm güncelleştirmeyi her zamanki gibi sunar. **Şimdi güncelleştir**, sürümün `AutoUpdate.zip` dosyasını, yani tek işi geçişi yapmak olan son bir Silverlight sürümünü (0.5.1) yükler ve başlatır.
+2. Ana ekran göründükten birkaç saniye sonra 0.5.1, `Silverdash360-Xbox360-<version>.zip` dosyasını indirir, sormadan yükler ve yeni sürümü başlatır. Bu bir iki dakika, USB sürücüden daha uzun sürer.
 
-Ya da elle:
+0.5.1'e yeni sürüm çıkmadan önce geçtiyseniz, yeni sürümü yukarıdaki seçeneklerle herhangi bir güncelleştirme gibi sunar.
 
-1. GitHub'daki [en son sürümün](https://github.com/Digiex/Silverdash360/releases/latest) zip dosyasını, örneğin `Silverdash360-0.5.0.zip`, indirin.
-2. İçindeki her şeyi `Silverdash360` klasörüne ayıklayın ve oradaki dosyaları değiştirin. `LICENSE.md`, `INSTALL.txt` ve `NativeImage.txt` dışarıda bırakılabilir.
+Yeni sürüm başlayana kadar konsola dokunmayın. Ağın kesilmesi gibi bir sorun çıkarsa 0.5.1 bunu bildirir ve çalışmaya devam eder. Bir sonraki başlatılışında güncelleştirme ekranını gösterir ve oradaki **Şimdi güncelleştir** yeniden dener. Silverdash360 geçiş sırasında yeniden başlamak yerine kapanırsa onu kendiniz başlatın: kaldığı yerden devam eder.
 
-Ardından `Silverdash360` klasörünü konsola, eskisinin üzerine kopyalayın ve dosyalarını değiştirin. Klasörün `Data` klasöründeki ayarlarınız ve kitaplığınız olduğu gibi kalır. Çalışma zamanı dosyaları her temel pakette aynıdır, bu yüzden bu şekilde güncelleştirilen eski bir temel paket yenisi kadar iyidir.
+Bir sürüm sonrakini başlatırken ekran iki dakikadan uzun süre siyah veya donmuş kalırsa konsolu kapatıp yeniden açın; geçiş kendiliğinden devam eder. Bu, Silverdash360'ı DashLaunch ile başlatan ve bir stealth eklentisi (Proto) yükleyen konsollarda görülmüştür.
 
-Silverdash360'ı temel paket yerine kendi oluşturduğunuz bir çalışma zamanının üzerine kurduysanız ve bu, `NativeImage.txt` dosyasında yazanla aynı değilse, `Silverdash360.ni.dll` dosyasını dışarıda bırakın: Silverdash360 başka bir çalışma zamanı üzerinde bu dosyayla başlamaz. Betikler onu sizin yerinize dışarıda bırakır.
+Ayarlarınız, kitaplığınız ve temalarınız korunur. Eski sürüm, çalışma zamanı dahil, `bak` klasöründedir. Hoş geldiniz ekranı, yeni olan ayarlarla bir kez daha gösterilir.
 
-0.1.0 sürümü güncelleştirme aramaz, bu yüzden ondan 0.1.1 veya sonrasına güncelleştirme bir kez elle yapılır.
+## Elle güncelleştirme { #updating-by-hand }
 
-## Hangi sürüme sahipsiniz
+Konsol internete bağlı değilse, güncelleştirmeyi bir PC'de yapın ve dosyaları konsola kopyalayın:
 
-Ayarlardaki **Sürüm** bunu gösterir, örneğin `0.1.1, derleme 50 (commit 80c3ccc)`.
+1. GitHub'daki [en son sürümden](https://github.com/Digiex/Silverdash360/releases/latest) `Silverdash360-Xbox360-<version>.zip` dosyasını indirin.
+2. Ayıklayın ve dosyalarını konsoldaki `Silverdash360` klasörünün üzerine kopyalayıp oradaki dosyaları değiştirin.
+
+Klasörün `Data` klasöründeki ayarlarınız ve kitaplığınız olduğu gibi kalır. Bu, Silverlight sürümleri dahil, daha eski her sürümden çalışır.
+
+Eski temel paketin `install_updates.cmd` ve `install_updates.command` betikleri de hâlâ çalışır: sürümün, aynı dosyaları içeren `Silverdash360-<version>.zip` dosyasını alırlar.
+
+## Hangi sürüme sahipsiniz { #which-version-you-have }
+
+Ayarlardaki **Sürüm** bunu gösterir, örneğin `1.0.0, derleme 120 (commit 7e1b3a3)`.

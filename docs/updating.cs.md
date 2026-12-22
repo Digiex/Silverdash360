@@ -1,4 +1,4 @@
-# Aktualizace
+# Aktualizace { #updating }
 
 Silverdash360 hledá novou verzi na GitHubu několik sekund po spuštění, jakmile chvíli nebudete používat ovladač. Potřebuje, aby konzole byla připojená k internetu; Xbox LIVE nepotřebuje.
 
@@ -6,36 +6,44 @@ Když je k dispozici nová verze, ukáže, co je v ní nového, a zeptá se:
 
 | Volba | |
 |---|---|
-| **Aktualizovat nyní** | Stáhne novou verzi, nainstaluje ji a spustí. Trvá to několik sekund. |
+| **Aktualizovat nyní** | Stáhne novou verzi, nainstaluje ji a spustí. |
 | **Později** (nebo B) | Zeptá se znovu při příštím spuštění Silverdash360. |
 | **Přeskočit tuto verzi** | Na tuto verzi se už nezeptá. Novější verze se nabídne jako obvykle. |
 
 **Vyhledat aktualizace** v nastavení hledá kdykoli a nabídne i verzi, kterou jste přeskočili.
 
-## Jak se aktualizace instaluje
+## Jak se aktualizace instaluje { #how-an-update-installs }
 
-Než se cokoli změní, aktualizace se zkontroluje podle vydání na GitHubu: její velikost a SHA-256 se musí shodovat. Silverdash360 pak každý nový soubor uloží vedle toho, který nahrazuje, prohodí je a znovu se spustí. Nativní obraz vydání, `Silverdash360.ni.dll` (kód Silverdash360 zkompilovaný pomocí [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen), který běží mnohem rychleji), se nainstaluje jen tehdy, když má konzole runtime, pro který byl zkompilován, tedy ten ze základního balíčku; jinak ho Silverdash360 vynechá a běží bez něj, pomaleji. Pokud některý krok selže, vrátí se původní soubory a vše pokračuje jako předtím. Vaše nastavení a knihovna ve složce `Data` zůstanou, jak jsou.
+Silverdash360 stáhne z vydání `Silverdash360-Xbox360-<version>.zip`, a než se cokoli změní, zkontroluje ho podle vydání na GitHubu: jeho velikost a SHA-256 se musí shodovat. Pak každý nový soubor uloží vedle toho, který nahrazuje, prohodí je a znovu se spustí. Zip je celý Silverdash360 včetně runtimu, na kterém běží, a zkompilovaného kódu, takže se všechny části nahradí společně. Pokud některý krok selže, vrátí se původní soubory a vše pokračuje jako předtím. Vaše nastavení a knihovna ve složce `Data` zůstanou, jak jsou.
 
-## Ruční aktualizace
+Soubory, které nahradí, a knihovny, které nová verze už nepoužívá, se přesunou do složky `bak` vedle `default.xex`. Verze, kterou jste měli, v ní zůstane do příští aktualizace, takže se [k ní můžete vrátit](troubleshooting.md#going-back-to-the-version-before). Složku můžete smazat.
 
-Pokud konzole není připojená k internetu nebo chcete mít kopii Silverdash360 na PC aktuální, aktualizujte základní balíček na PC a zkopírujte ho do konzole. Ne každé vydání má nový základní balíček, takže i právě stažený základní balíček je potřeba aktualizovat.
+## Z verze 0.5.0 nebo starší { #from-050-or-older }
 
-Automaticky, skripty základního balíčku: vedle jeho složky `Silverdash360` jsou `install_updates.cmd` a `install_updates.command`, které stáhnou nejnovější vydání z GitHubu, zkontrolují ho a vloží jeho soubory do složky.
+Verze do 0.5.0 běží na platformě Silverlight. Jejich aktualizátor neumí novou verzi nainstalovat přímo, takže to probíhá ve dvou krocích, oba proběhnou samy:
 
-- **Windows 10 nebo novější**: poklepejte na `install_updates.cmd`.
-- **macOS 12 nebo novější**: poklepejte na `install_updates.command`. Pokud macOS hlásí, že ho nemůže zkontrolovat na škodlivý software, klikněte na něj pravým tlačítkem, zvolte **Otevřít** a pak znovu **Otevřít**; nebo spusťte `bash install_updates.command` v Terminálu.
+1. Stará verze nabídne aktualizaci jako obvykle. **Aktualizovat nyní** nainstaluje z vydání `AutoUpdate.zip`, poslední verzi pro Silverlight (0.5.1), jejímž jediným úkolem je přejít dál, a spustí ji.
+2. Několik sekund po zobrazení hubu stáhne verze 0.5.1 `Silverdash360-Xbox360-<version>.zip`, bez ptaní ho nainstaluje a spustí novou verzi. Trvá to minutu nebo dvě, z jednotky USB déle.
 
-Nebo ručně:
+Pokud jste na 0.5.1 přešli dřív, než nová verze vyšla, nabídne ji jako každou jinou aktualizaci, s volbami uvedenými výše.
 
-1. Stáhněte zip [nejnovějšího vydání](https://github.com/Digiex/Silverdash360/releases/latest) na GitHubu, například `Silverdash360-0.5.0.zip`.
-2. Rozbalte vše, co obsahuje, do složky `Silverdash360` a nahraďte soubory, které tam jsou. `LICENSE.md`, `INSTALL.txt` a `NativeImage.txt` můžete vynechat.
+Dokud se nová verze nespustí, nechte konzoli být. Pokud se něco pokazí, například vypadne síť, verze 0.5.1 to oznámí a běží dál. Při příštím spuštění ukáže obrazovku aktualizace a **Aktualizovat nyní** na ní to zkusí znovu. Pokud se Silverdash360 během přechodu zavře, místo aby se znovu spustil, spusťte ho sami: pokračuje tam, kde skončil.
 
-Pak zkopírujte složku `Silverdash360` do konzole přes tu starou a nahraďte její soubory. Vaše nastavení a knihovna v její složce `Data` zůstanou, jak jsou. Soubory runtimu jsou v každém základním balíčku stejné, takže starší základní balíček aktualizovaný tímto způsobem je stejně dobrý jako nový.
+Pokud obrazovka zůstane déle než dvě minuty černá nebo zamrzlá, když jedna verze spouští další, konzoli vypněte a znovu zapněte; přechod bude pokračovat sám. Stávalo se to na konzolích, které spouštějí Silverdash360 přes DashLaunch a načítají stealth plugin (Proto).
 
-Pokud jste Silverdash360 nainstalovali na runtime, který jste si vytvořili sami, a ne na základní balíček, a není stejný jako ten, který uvádí `NativeImage.txt`, vynechte `Silverdash360.ni.dll`: s ním se Silverdash360 na jiném runtimu nespustí. Skripty ho vynechají za vás.
+Vaše nastavení, knihovna a motivy zůstanou zachované. Stará verze včetně svého runtimu je ve složce `bak`. Uvítací obrazovka se ukáže ještě jednou, s nastaveními, která jsou nová.
 
-Verze 0.1.0 aktualizace nehledá, takže aktualizace z ní na 0.1.1 nebo novější se jednou provádí ručně.
+## Ruční aktualizace { #updating-by-hand }
 
-## Jakou verzi máte
+Pokud konzole není připojená k internetu, aktualizujte pomocí PC a soubory zkopírujte:
 
-Ukazuje ji **Verze** v nastavení, například `0.1.1, sestavení 50 (commit 80c3ccc)`.
+1. Stáhněte `Silverdash360-Xbox360-<version>.zip` z [nejnovějšího vydání](https://github.com/Digiex/Silverdash360/releases/latest) na GitHubu.
+2. Rozbalte ho a zkopírujte jeho soubory do složky `Silverdash360` v konzoli a nahraďte soubory, které tam jsou.
+
+Vaše nastavení a knihovna v její složce `Data` zůstanou, jak jsou. Funguje to z kterékoli starší verze, i z verzí pro Silverlight.
+
+Skripty `install_updates.cmd` a `install_updates.command` starého základního balíčku také stále fungují: vezmou si z vydání `Silverdash360-<version>.zip`, který obsahuje tytéž soubory.
+
+## Jakou verzi máte { #which-version-you-have }
+
+Ukazuje ji **Verze** v nastavení, například `1.0.0, sestavení 120 (commit 7e1b3a3)`.

@@ -1,44 +1,38 @@
-# Installation
+# Installation { #installing }
 
-Silverdash360 se compose de deux parties : un paquet de base avec tout ce qu'il faut pour le faire fonctionner, issu du [fil Silverdash360 sur Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), et les fichiers de la dernière mise à jour sur [GitHub](https://github.com/Digiex/Silverdash360/releases/latest), qui viennent par-dessus.
+Silverdash360 tient en un seul téléchargement sur [GitHub](https://github.com/Digiex/Silverdash360/releases/latest) : un dossier avec tout ce qu'il lui faut, que vous copiez sur la console.
 
-## Ce qu'il vous faut
+## Ce qu'il vous faut { #what-you-need }
 
 - **Une Xbox 360 qui exécute du homebrew** (RGH ou JTAG). Silverdash360 n'est pas signé pour une console du commerce, il ne démarre donc pas sur une telle console.
 - **Un moyen de copier des fichiers sur la console**, comme un client FTP ou un lecteur USB.
 
-## 1. Télécharger le paquet de base
+## 1. Le télécharger { #1-download-it }
 
-Téléchargez le paquet de base, par exemple `Silverdash360-0.5.0-console.zip`, depuis le premier message du [fil Silverdash360 sur Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), et extrayez-le. Il contient un dossier `Silverdash360` avec tout ce dont Silverdash360 a besoin.
+Sur la page de la [dernière version](https://github.com/Digiex/Silverdash360/releases/latest), téléchargez **`Silverdash360-Xbox360-<version>.zip`**, par exemple `Silverdash360-Xbox360-1.0.0.zip`, et extrayez-le dans un nouveau dossier nommé `Silverdash360`.
 
-## 2. Ajouter la dernière mise à jour
+!!! note "Quel fichier ?"
+    Une version comporte plusieurs zips. Pour une nouvelle installation sur la console, ou pour une mise à jour à la main, il vous faut seulement `Silverdash360-Xbox360-<version>.zip`.
 
-Le paquet de base n'est pas mis à jour à chaque version, ajoutez-y donc les fichiers de la plus récente. À côté de son dossier `Silverdash360` se trouvent deux scripts qui le font : ils téléchargent la dernière version publiée sur GitHub, la vérifient et placent ses fichiers dans le dossier :
+    - `AutoUpdate.zip` est destiné aux consoles qui utilisent encore Silverdash360 0.5.0 ou une version antérieure : leur programme de mise à jour le prend de lui-même et passe à la nouvelle version (consultez [Mise à jour](updating.md#from-050-or-older)). Ne l'installez pas à la main.
+    - `Silverdash360-<version>.zip` contient les mêmes fichiers, pour les scripts `install_updates` de l'ancien paquet de base. Vous n'en avez pas besoin.
+    - `Silverdash360-Windows-<version>.zip` est Silverdash360 pour PC : consultez [Sur un PC](pc.md).
 
-- **Windows 10 ou ultérieur** : double-cliquez sur `install_updates.cmd`.
-- **macOS 12 ou ultérieur** : double-cliquez sur `install_updates.command`. Si macOS indique qu'il ne peut pas vérifier l'absence de logiciel malveillant, faites un clic droit dessus, choisissez **Ouvrir**, puis de nouveau **Ouvrir** ; ou exécutez `bash install_updates.command` dans le Terminal.
+    Le paquet de base de Digiex n'est plus nécessaire : le zip contient tout, avec sa licence dans `LICENSE.md` et celles des logiciels qu'il contient dans `THIRD-PARTY-NOTICES.md` et le dossier `licenses`.
 
-Comme la mise à jour sur la console elle-même, ils laissent de côté les images natives lorsque le runtime du paquet n'est pas celui pour lequel elles ont été créées. Relancez l'un d'eux chaque fois qu'une version plus récente sort, avant de copier le dossier sur la console.
-
-Ou à la main :
-
-1. Téléchargez le zip de la [dernière version](https://github.com/Digiex/Silverdash360/releases/latest) sur GitHub, par exemple `Silverdash360-0.5.0.zip`.
-2. Extrayez tout son contenu dans le dossier `Silverdash360` du paquet de base, en remplaçant les fichiers qui s'y trouvent. `LICENSE.md`, `INSTALL.txt` et `NativeImage.txt` peuvent être laissés de côté.
-
-Si la dernière version est la même que celle du paquet de base, il n'y a rien à ajouter.
-
-## 3. Le copier sur la console
+## 2. Le copier sur la console { #2-copy-it-to-the-console }
 
 Copiez le dossier `Silverdash360` sur le disque dur de la console, par exemple dans `Hdd1:\Apps\Silverdash360`, par FTP ou depuis un lecteur USB.
 
-## 4. Le lancer
+## 3. Le lancer { #3-start-it }
 
-Lancez `default.xex` dans ce dossier avec votre gestionnaire de fichiers ou votre lanceur. Le premier démarrage vous accueille avec quelques paramètres de base, comme le démarrage du serveur FTP avec Silverdash360 (consultez [Écran d'accueil](settings.md#welcome-screen)), et lit tous les paquets de la console, ce qui prend une minute ou deux avec une grande collection ; les jeux et applications apparaissent au fur et à mesure, et les démarrages suivants sont rapides.
+Lancez `default.xex` dans ce dossier avec votre gestionnaire de fichiers ou votre lanceur. Le premier démarrage vous accueille avec quelques paramètres de base, comme le démarrage du serveur FTP avec Silverdash360 (consultez [Écran d'accueil](settings.md#welcome-screen)), et lit tous les paquets de la console, ce qui prend une minute ou deux avec une grande collection ; les jeux et applications apparaissent au fur et à mesure, et les démarrages suivants sont rapides.
 
 Silverdash360 garde ses paramètres, la bibliothèque qu'il a lue et les jaquettes qu'il a téléchargées dans un dossier `Data` à côté de `default.xex`. Si vous supprimez `Data`, il repart de zéro.
 
-## Ensuite
+## Ensuite { #next }
 
-- Les nouvelles versions s'installent d'elles-mêmes quand vous le décidez : consultez [Mise à jour](updating.md).
+- Les nouvelles versions s'installent d'elles-mêmes quand vous le décidez : consultez [Mise à jour](updating.md).
 - Pour prendre vos repères, consultez [Se déplacer](getting-around.md).
-- Pour compiler Silverdash360 vous-même, ou créer le paquet de base à partir de l'application sur laquelle il s'exécute, consultez [Développement](development.md).
+- Si quelque chose ne va pas, consultez [Dépannage](troubleshooting.md).
+- Pour compiler Silverdash360 vous-même, consultez [Développement](development.md).

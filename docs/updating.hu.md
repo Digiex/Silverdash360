@@ -1,4 +1,4 @@
-# Frissítés
+# Frissítés { #updating }
 
 A Silverdash360 néhány másodperccel az indulása után új verziót keres a GitHubon, amint egy kis ideig nem nyúlsz a kontrollerhez. Ehhez a konzolnak csatlakoznia kell az internetre; Xbox LIVE nem kell hozzá.
 
@@ -6,36 +6,44 @@ Ha van új verzió, megmutatja, mi újság benne, és megkérdezi:
 
 | Választás | |
 |---|---|
-| **Frissítés most** | Letölti az új verziót, telepíti és elindítja. Néhány másodpercig tart. |
+| **Frissítés most** | Letölti az új verziót, telepíti és elindítja. |
 | **Később** (vagy B) | A Silverdash360 következő indításakor újra megkérdezi. |
 | **Verzió kihagyása** | Erről a verzióról többé nem kérdez. Az újabbakat a szokásos módon felajánlja. |
 
 A beállításokban a **Frissítések keresése** bármikor keres, és a kihagyott verziót is felajánlja.
 
-## Hogyan települ egy frissítés
+## Hogyan települ egy frissítés { #how-an-update-installs }
 
-Mielőtt bármi megváltozna, a frissítést összeveti a GitHubon lévő kiadással: a méretének és az SHA-256 értékének egyeznie kell. Ezután a Silverdash360 minden új fájlt a lecserélendő mellé tesz, felcseréli őket, és újraindul. A kiadás natív képe (native image), a `Silverdash360.ni.dll` (a Silverdash360 kódja az [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) segítségével lefordítva, amely sokkal gyorsabban fut), csak akkor kerül fel, ha a konzolon az a runtime van, amelyhez fordították, vagyis az alapcsomagé; különben a Silverdash360 kihagyja, és nélküle fut, lassabban. Ha valamelyik lépés nem sikerül, visszakerülnek a régi fájlok, és minden úgy megy tovább, ahogy addig. A `Data` mappában lévő beállításaid és könyvtárad változatlanok maradnak.
+A Silverdash360 letölti a kiadás `Silverdash360-Xbox360-<version>.zip` fájlját, és mielőtt bármi megváltozna, összeveti a GitHubon lévő kiadással: a méretének és az SHA-256 értékének egyeznie kell. Ezután minden új fájlt a lecserélendő mellé tesz, felcseréli őket, és újraindul. A zip a teljes Silverdash360, a runtime-mal, amelyen fut, és a lefordított kódjával együtt, így minden része egyszerre cserélődik le. Ha valamelyik lépés nem sikerül, visszakerülnek a régi fájlok, és minden úgy megy tovább, ahogy addig. A `Data` mappában lévő beállításaid és könyvtárad változatlanok maradnak.
 
-## Frissítés kézzel
+A lecserélt fájlok, és azok a függvénytárak, amelyeket az új verzió már nem használ, a `default.xex` melletti `bak` mappába kerülnek. Ez a következő frissítésig megőrzi az addigi verziódat, így [vissza tudsz térni rá](troubleshooting.md#going-back-to-the-version-before). A mappa törölhető.
 
-Ha a konzol nincs az interneten, vagy egy PC-n lévő Silverdash360-példányt szeretnél naprakészen tartani, frissítsd az alapcsomagot egy PC-n, és másold a konzolra. Nem minden kiadáshoz készül új alapcsomag, ezért egy épp most letöltött alapcsomagot is frissíteni kell.
+## A 0.5.0-s vagy régebbi verzióról { #from-050-or-older }
 
-Automatikusan, az alapcsomag szkriptjeivel: a `Silverdash360` mappája mellett található az `install_updates.cmd` és az `install_updates.command`, amelyek letöltik a legújabb kiadást a GitHubról, ellenőrzik, és a fájljait a mappába teszik.
+A 0.5.0-s és az annál régebbi verziók Silverlighton futnak. A frissítőjük nem tudja közvetlenül telepíteni az új verziót, ezért a frissítés két lépésből áll, és mindkettő magától megy végbe:
 
-- **Windows 10 vagy újabb**: kattints duplán az `install_updates.cmd` fájlra.
-- **macOS 12 vagy újabb**: kattints duplán az `install_updates.command` fájlra. Ha a macOS azt írja, hogy nem tudja ellenőrizni, nem tartalmaz-e kártevőt, kattints rá a jobb gombbal, válaszd a **Megnyitás** lehetőséget, majd ismét a **Megnyitás** gombot; vagy futtasd a `bash install_updates.command` parancsot a Terminálban.
+1. A régi verzió a szokásos módon felajánlja a frissítést. A **Frissítés most** a kiadás `AutoUpdate.zip` fájlját telepíti, egy utolsó silverlightos verziót (0.5.1), amelynek egyetlen dolga az átállás, és elindítja.
+2. Néhány másodperccel a hub megjelenése után a 0.5.1 letölti a `Silverdash360-Xbox360-<version>.zip` fájlt, kérdés nélkül telepíti, és elindítja az új verziót. Ez egy-két percig tart, USB-meghajtóról tovább.
 
-Vagy kézzel:
+Ha még az új verzió megjelenése előtt tértél át a 0.5.1-re, az a többi frissítéshez hasonlóan ajánlja fel, a fenti választási lehetőségekkel.
 
-1. Töltsd le a [legújabb kiadás](https://github.com/Digiex/Silverdash360/releases/latest) zip fájlját a GitHubról, például a `Silverdash360-0.5.0.zip` fájlt.
-2. Csomagold ki a teljes tartalmát a `Silverdash360` mappába, felülírva az ott lévő fájlokat. A `LICENSE.md`, az `INSTALL.txt` és a `NativeImage.txt` kihagyható.
+Ne nyúlj a konzolhoz, amíg az új verzió el nem indul. Ha valami félresikerül, például megszakad a hálózat, a 0.5.1 szól róla, és tovább fut. A következő indításakor megjeleníti a frissítési képernyőt, és ott a **Frissítés most** újra megpróbálja. Ha a Silverdash360 az átállás közben újraindulás helyett bezárul, indítsd el te: onnan folytatja, ahol abbahagyta.
 
-Ezután másold a `Silverdash360` mappát a konzolra a régi fölé, felülírva a fájljait. A `Data` mappájában lévő beállításaid és könyvtárad változatlanok maradnak. A runtime fájljai minden alapcsomagban ugyanazok, így egy így frissített régebbi alapcsomag ugyanolyan jó, mint egy új.
+Ha a képernyő több mint két percig fekete marad vagy lefagy, amikor az egyik verzió a következőt indítja, kapcsold ki, majd be a konzolt; az átállás magától folytatódik. Ez olyan konzolokon fordult elő, amelyek DashLaunch-csal indítják a Silverdash360-at, és stealth plugint (Proto) töltenek be.
 
-Ha a Silverdash360-at nem az alapcsomagra, hanem egy saját készítésű runtime-ra telepítetted, és az nem egyezik a `NativeImage.txt` fájlban megadottal, hagyd ki a `Silverdash360.ni.dll` fájlt: a Silverdash360 nem indul el vele egy másik runtime-on. A szkriptek ezt maguktól kihagyják.
+A beállításaid, a könyvtárad és a témáid megmaradnak. A régi verzió a runtime-jával együtt a `bak` mappában van. Az üdvözlőképernyő még egyszer megjelenik, az új beállításokkal.
 
-A 0.1.0-s verzió nem keres frissítéseket, ezért az onnan 0.1.1-es vagy újabb verzióra történő frissítést egyszer kézzel kell elvégezni.
+## Frissítés kézzel { #updating-by-hand }
 
-## Melyik verziód van
+Ha a konzol nincs az interneten, töltsd le a frissítést egy PC-n, és másold át a fájlokat:
 
-A beállításokban a **Verzió** mutatja, például `0.1.1, build 50 (commit 80c3ccc)`.
+1. Töltsd le a `Silverdash360-Xbox360-<version>.zip` fájlt a GitHubról, a [legújabb kiadásból](https://github.com/Digiex/Silverdash360/releases/latest).
+2. Csomagold ki, és másold a fájljait a konzolon lévő `Silverdash360` mappába, felülírva az ott lévő fájlokat.
+
+A `Data` mappájában lévő beállításaid és könyvtárad változatlanok maradnak. Ez bármelyik régebbi verzióról működik, a silverlightosakról is.
+
+A régi alapcsomag `install_updates.cmd` és `install_updates.command` szkriptje is működik még: ezek a kiadás `Silverdash360-<version>.zip` fájlját töltik le, amelyben ugyanazok a fájlok vannak.
+
+## Melyik verziód van { #which-version-you-have }
+
+A beállításokban a **Verzió** mutatja, például `1.0.0, build 120 (commit 7e1b3a3)`.

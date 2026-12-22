@@ -1,6 +1,6 @@
-# Silverdash360
+# Silverdash360 { #silverdash360 }
 
-Silverdash360 är en dashboard för Xbox 360: den listar spelen och apparna på din konsol, med deras omslagsbilder, och startar dem. Den spelar också upp din musik, dina videor och bilder, från konsolens enheter och från mediaservrar i ditt nätverk, och delar konsolens enheter via FTP. Den är skriven i C# på konsolens egen Silverlight-plattform med [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 är en dashboard för Xbox 360: den listar spelen och apparna på din konsol, med deras omslagsbilder, och startar dem. Den spelar också upp din musik, dina videor och bilder, från konsolens enheter och från mediaservrar i ditt nätverk, och delar konsolens enheter via FTP. Den är skriven i C# på .NET 10 och Avalonia med [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 är en dashboard för Xbox 360: den listar spelen och apparna på 
 | ![Tema](images/theme.webp) | ![Temaredigerare](images/theme-editor.webp) |
 | Teman | Temaredigeraren |
 
-## Vad den gör
+## Vad den gör { #what-it-does }
 
 - **Spel och appar**: allt som är installerat på hårddisken och USB-enheter, Games on Demand, Arcade, Indie och demos, spel till original-Xbox och homebrew i mapparna `Apps` och `Games`, med omslagsbilder och butiksinformation från Xbox Marketplace. [Spel och appar](games-and-apps.md)
 - **Fortsätt spela**: titlarna du spelade senast, och skivan i enheten, på startsidan.
@@ -26,9 +26,9 @@ Silverdash360 är en dashboard för Xbox 360: den listar spelen och apparna på 
 - **Uppdateringar**: den säger till när det finns en ny version och installerar den. [Uppdatering](updating.md)
 - **Välkomstskärm**: de grundläggande inställningarna vid första starten, och de nya efter en uppdatering. [Inställningar](settings.md#welcome-screen)
 
-## Komma igång
+## Komma igång { #getting-started }
 
-1. [Installera den](install.md): den behöver en Xbox 360 som kör homebrew, baspaketet från Digiex och den senaste uppdateringen från GitHub.
+1. [Installera den](install.md): den behöver en Xbox 360 som kör homebrew, och en nedladdning från GitHub.
 2. Hitta runt: [Hitta runt](getting-around.md) visar kontrollerna.
 3. Om något inte stämmer, se [Felsökning](troubleshooting.md), och [rapportera det](issues.md) på GitHub om det inte finns där. Idéer till funktioner hör också hemma där.
 

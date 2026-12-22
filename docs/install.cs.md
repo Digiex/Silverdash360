@@ -1,44 +1,38 @@
-# Instalace
+# Instalace { #installing }
 
-Silverdash360 se skládá ze dvou částí: ze základního balíčku se vším, co potřebuje ke spuštění, z [vlákna Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), a ze souborů nejnovější aktualizace z [GitHubu](https://github.com/Digiex/Silverdash360/releases/latest), které se nakopírují přes něj.
+Silverdash360 se stahuje jako jeden soubor z [GitHubu](https://github.com/Digiex/Silverdash360/releases/latest): je to složka se vším, co potřebuje, kterou zkopírujete do konzole.
 
-## Co potřebujete
+## Co potřebujete { #what-you-need }
 
 - **Xbox 360, na kterém běží homebrew** (RGH nebo JTAG). Silverdash360 není podepsaný pro retailovou konzoli, takže se na ní nespustí.
 - **Způsob, jak kopírovat soubory do konzole**, například klienta FTP nebo jednotku USB.
 
-## 1. Stažení základního balíčku
+## 1. Stažení { #1-download-it }
 
-Stáhněte základní balíček, například `Silverdash360-0.5.0-console.zip`, z prvního příspěvku [vlákna Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) a rozbalte ho. Obsahuje složku `Silverdash360` se vším, co Silverdash360 potřebuje.
+Na stránce [nejnovějšího vydání](https://github.com/Digiex/Silverdash360/releases/latest) stáhněte **`Silverdash360-Xbox360-<version>.zip`**, například `Silverdash360-Xbox360-1.0.0.zip`, a rozbalte ho do nové složky s názvem `Silverdash360`.
 
-## 2. Přidání nejnovější aktualizace
+!!! note "Který soubor?"
+    Vydání má několik souborů zip. Pro novou instalaci do konzole nebo ruční aktualizaci potřebujete jen `Silverdash360-Xbox360-<version>.zip`.
 
-Základní balíček se neaktualizuje s každou verzí, proto do něj přidejte soubory té nejnovější. Vedle jeho složky `Silverdash360` jsou dva skripty, které to udělají: stáhnou nejnovější vydání z GitHubu, zkontrolují ho a vloží jeho soubory do složky:
+    - `AutoUpdate.zip` je pro konzole, na kterých ještě běží Silverdash360 0.5.0 nebo starší: jejich aktualizátor si ho vezme sám a přejde na novou verzi (viz [Aktualizace](updating.md#from-050-or-older)). Neinstalujte ho ručně.
+    - `Silverdash360-<version>.zip` obsahuje tytéž soubory pro skripty `install_updates` starého základního balíčku. Nepotřebujete ho.
+    - `Silverdash360-Windows-<version>.zip` je Silverdash360 pro PC: viz [Na PC](pc.md).
 
-- **Windows 10 nebo novější**: poklepejte na `install_updates.cmd`.
-- **macOS 12 nebo novější**: poklepejte na `install_updates.command`. Pokud macOS hlásí, že ho nemůže zkontrolovat na škodlivý software, klikněte na něj pravým tlačítkem, zvolte **Otevřít** a pak znovu **Otevřít**; nebo spusťte `bash install_updates.command` v Terminálu.
+    Základní balíček z Digiex už není potřeba: zip obsahuje vše, svou licenci v souboru `LICENSE.md` a licence softwaru, který je v něm, v souboru `THIRD-PARTY-NOTICES.md` a ve složce `licenses`.
 
-Nativní obrazy vynechají, stejně jako aktualizace v konzoli, když runtime balíčku není ten, pro který byly vytvořeny. Spusťte jeden z nich znovu pokaždé, když vyjde novější vydání, než složku zkopírujete do konzole.
-
-Nebo ručně:
-
-1. Stáhněte zip [nejnovějšího vydání](https://github.com/Digiex/Silverdash360/releases/latest) na GitHubu, například `Silverdash360-0.5.0.zip`.
-2. Rozbalte vše, co obsahuje, do složky `Silverdash360` základního balíčku a nahraďte soubory, které tam jsou. `LICENSE.md`, `INSTALL.txt` a `NativeImage.txt` můžete vynechat.
-
-Pokud má nejnovější vydání stejnou verzi jako základní balíček, není co přidávat.
-
-## 3. Zkopírování do konzole
+## 2. Zkopírování do konzole { #2-copy-it-to-the-console }
 
 Zkopírujte složku `Silverdash360` na pevný disk konzole, například do `Hdd1:\Apps\Silverdash360`, přes FTP nebo z jednotky USB.
 
-## 4. Spuštění
+## 3. Spuštění { #3-start-it }
 
 Spusťte `default.xex` v této složce svým správcem souborů nebo spouštěčem. Při prvním spuštění vás přivítá několika základními nastaveními, například spouštěním serveru FTP spolu se Silverdash360 (viz [Uvítací obrazovka](settings.md#welcome-screen)), a načte všechny balíčky v konzoli, což u velké sbírky trvá minutu nebo dvě; hry a aplikace přibývají postupně a další spuštění jsou rychlá.
 
 Silverdash360 ukládá svá nastavení, načtenou knihovnu a stažené obaly do složky `Data` vedle `default.xex`. Smazáním složky `Data` začne od začátku.
 
-## Dále
+## Dále { #next }
 
 - Nové verze se nainstalují samy, když to potvrdíte: viz [Aktualizace](updating.md).
 - Jak se v aplikaci zorientovat, najdete v části [Ovládání](getting-around.md).
-- Pokud chcete Silverdash360 sestavit sami nebo vytvořit základní balíček z aplikace, na které běží, viz [Vývoj](development.md).
+- Pokud něco nefunguje, jak má, viz [Řešení problémů](troubleshooting.md).
+- Pokud chcete Silverdash360 sestavit sami, viz [Vývoj](development.md).

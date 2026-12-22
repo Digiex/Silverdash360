@@ -1,6 +1,6 @@
 # Silverdash360
 
-A Silverdash360 egy irányítópult az Xbox 360-hoz: listázza a konzolodon lévő játékokat és alkalmazásokat a borítóikkal együtt, és elindítja őket. Lejátssza a zenéidet, videóidat és képeidet is a konzol meghajtóiról és a hálózatodon lévő médiakiszolgálókról, és FTP-n keresztül megosztja a konzol meghajtóit. C#-ban íródott, a konzol saját Silverlight platformjára, a [Silverlight360](https://github.com/Digiex/Silverlight360) segítségével.
+A Silverdash360 egy irányítópult az Xbox 360-hoz: listázza a konzolodon lévő játékokat és alkalmazásokat a borítóikkal együtt, és elindítja őket. Lejátssza a zenéidet, videóidat és képeidet is a konzol meghajtóiról és a hálózatodon lévő médiakiszolgálókról, és FTP-n keresztül megosztja a konzol meghajtóit. C#-ban íródott, .NET 10-re és Avaloniára, az [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) segítségével.
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ A Silverdash360 egy irányítópult az Xbox 360-hoz: listázza a konzolodon lév
 | ![Téma](images/theme.webp) | ![Témaszerkesztő](images/theme-editor.webp) |
 | Témák | A témaszerkesztő |
 
-## Mire jó
+## Mire jó { #what-it-does }
 
 - **Játékok és alkalmazások**: minden, ami a merevlemezre és az USB-meghajtókra van telepítve, Games on Demand, Arcade, Indie és demók, eredeti Xbox-játékok, valamint homebrew az `Apps` és `Games` mappákban, borítókkal és az Xbox Marketplace áruházi adataival. [Játékok és alkalmazások](games-and-apps.md)
 - **Folytatás**: a legutóbb játszott címeid és a meghajtóban lévő lemez a kezdőlapon.
@@ -26,9 +26,9 @@ A Silverdash360 egy irányítópult az Xbox 360-hoz: listázza a konzolodon lév
 - **Frissítések**: szól, ha új verzió érhető el, és telepíti. [Frissítés](updating.md)
 - **Üdvözlőképernyő**: az alapbeállítások az első indításkor, és az újak egy frissítés után. [Beállítások](settings.md#welcome-screen)
 
-## Első lépések
+## Első lépések { #getting-started }
 
-1. [Telepítsd](install.md): egy homebrew futtatására képes Xbox 360 kell hozzá, a Digiex alapcsomagja és a GitHubról a legújabb frissítés.
+1. [Telepítsd](install.md): egy homebrew futtatására képes Xbox 360 kell hozzá, és egyetlen letöltés a GitHubról.
 2. Ismerkedj meg vele: az [Eligazodás](getting-around.md) leírja a vezérlést.
 3. Ha valami nem stimmel, nézd meg a [Hibaelhárítás](troubleshooting.md) oldalt, és ha nincs ott, [jelentsd](issues.md) a GitHubon. Az ötletek új funkciókhoz is oda valók.
 

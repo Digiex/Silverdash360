@@ -5,7 +5,11 @@
 | Nastavenie | |
 |---|---|
 | **Motív** | Tapety a farby: pozrite si [Motívy](#themes) |
+| **Štýl panela** | Vlastný hub Silverdash360 alebo iný nainštalovaný štýl; zobrazí sa, keď nejaký je: pozrite si [Štýl panela](#dashboard-style) |
+| Vlastné nastavenia pluginov | Napríklad pluginu Weather, pri pluginoch, ktoré nejaké majú |
+| **Pluginy** | Nainštalované pluginy, zobrazia sa, keď nejaké sú: čo každý pridáva, jeho nastavenia a prepínač, ktorým ho vypnete. Ako ich získať, nájdete v časti [Obchod](store.md) |
 | **Jazyk** | Jazyk Silverdash360: jazyk konzoly, ako ho vyberajú jej vlastné aplikácie, alebo iný, pre ktorý existuje preklad. Silverdash360 sa znova spustí vo vybranom jazyku: pozrite si [Preklad](translating.md#which-language-is-shown) |
+| **Nastaviť hodiny z internetu** | Nastaví hodiny konzoly, keď idú zjavne zle: pozrite si [Hodiny](#the-clock) |
 | **Nastavenia systému** | Vlastné nastavenia konzoly, ako ich má Panel Xbox: pozrite si [Nastavenia systému](#system-settings) |
 | **Úložisko** | Všetko uložené, od najväčšieho |
 | **Hľadať** | Nájsť hru alebo aplikáciu |
@@ -19,9 +23,9 @@
 | **Prihlásiť sa** | Prihlási profil |
 | **Verzia systému**, **Čas konzoly** | Údaje konzoly |
 | **Beží ako titul**, **Beží z** | ID titulu, ako ktorý Silverdash360 beží, a jeho priečinok |
-| **Verzia** | Verzia, zostava a commit Silverdash360 |
+| **Verzia** | Verzia, zostava a commit Silverdash360. Oznámi aj to, keď niektoré súbory Silverdash360 chýbajú: vtedy ho nainštalujte znova |
 | **Vyhľadať aktualizácie** | Hľadá novú verziu: pozrite si [Aktualizácia](updating.md) |
-| **XboxNGen** | Zobrazí sa, keď kód Silverdash360 beží skompilovaný, ako natívny kód vytvorený pomocou [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) |
+| **O aplikácii Silverdash360**, **Digiex**, **Vytvorené pomocou Xbox360ADK** | Kde na webe nájdete Silverdash360, jeho tvorcov a súpravu, s ktorou je vytvorený |
 | **Návrat do Panela Xbox** | Opustí Silverdash360 a prejde do vlastného dashboardu konzoly, ako to robí **Xbox Dashboard** v aplikáciách, aj keď je Silverdash360 predvoleným dashboardom |
 | **Ladiaci server** | Na testovanie a vývoj, vypnutý, kým ho nezapnete: pozrite si [Ladiaci server](#debug-server). Keď je zapnutý, Silverdash360 môže ovládať ktokoľvek vo vašej sieti |
 
@@ -56,11 +60,21 @@ Zobrazí sa len to, čo má váš kábel, televízor a oblasť, ako v Paneli Xbo
 
 Pripojené zariadenia tu zatiaľ nie sú, ani testy PC a Windows Media Center z Nastavení siete, siete ad hoc a bezdrôtové mosty.
 
+## Hodiny { #the-clock }
+
+Konzola, ktorá bola bez napájania, sa môže zapnúť s hodinami o celé roky mimo, a potom nefunguje žiadne zabezpečené pripojenie: žiadne obaly, žiadny obchod, žiadne aktualizácie. Keď je **Nastaviť hodiny z internetu** zapnuté, čo je, kým ho nevypnete, Silverdash360 sa opýta internetového časového servera, keď sú hodiny staršie ako vaša verzia Silverdash360, a nastaví ich. Inak nechá hodiny tak. Časové pásmo a letný čas sú vlastné nastavenia konzoly.
+
+Časy a dátumy sa píšu tak, ako je zvykom vo vašom jazyku a krajine, a hodiny hubu sa riadia nastavením konzoly **Formát času**.
+
+## Štýl panela { #dashboard-style }
+
+Štýl panela nahradí celý vzhľad, s tými istými hrami, aplikáciami, médiami a nastaveniami. **Štýl panela** zobrazuje tie, ktoré sú v priečinku Silverdash360, a A na jednom z nich v ňom Silverdash360 znova spustí. Nový štýl sa najprv skompiluje pre konzolu, čo raz chvíľu trvá. Ak sa štýl nespustí, Silverdash360 zobrazí vlastný hub, povie prečo a daný štýl už neskúša, kým ho znova nevyberiete alebo sa neaktualizuje.
+
 ## Uvítacia obrazovka { #welcome-screen }
 
 ![Vitajte](images/welcome.webp)
 
-Uvítacia obrazovka, **Vitajte v Silverdash360**, sa otvorí pri prvom spustení so základnými nastaveniami: či sa server FTP spúšťa spolu so Silverdash360 a, ak áno, jeho meno používateľa a heslo. Znova sa otvorí po aktualizácii, ktorá pridá základné nastavenia, a tie označí ako **nové**. **Pokračovať** alebo B prejde do Silverdash360. **Uvítacia obrazovka** v nastaveniach ju otvorí kedykoľvek.
+Uvítacia obrazovka, **Vitajte v Silverdash360**, sa otvorí pri prvom spustení so základnými nastaveniami: jazyk, nastavenie hodín z internetu a to, či sa server FTP spúšťa spolu so Silverdash360 a, ak áno, jeho meno používateľa a heslo. Znova sa otvorí po aktualizácii, ktorá pridá základné nastavenia, a tie označí ako **nové**: teda aj po prechode z verzie 0.5.0 alebo staršej. Pokračovať alebo B prejde do Silverdash360. **Uvítacia obrazovka** v nastaveniach ju otvorí kedykoľvek.
 
 ## Motívy { #themes }
 
@@ -90,7 +104,7 @@ Všetko uložené v konzole, od najväčšieho, podľa druhu: hry, aplikácie, d
 
 ## Prehliadač súborov { #file-browser }
 
-Všetky priečinky a súbory na jednotkách konzoly. A otvorí priečinok, prehrá skladbu, video alebo obrázok, alebo spustí `.xex`, alebo `.xbe` pôvodného Xboxu v emulátore konzoly. Balík obsahu zobrazí svoj názov a obrázok.
+Všetky priečinky a súbory na jednotkách konzoly. A otvorí priečinok, prehrá skladbu, video alebo obrázok, alebo spustí `.xex`, alebo `.xbe` pôvodného Xboxu v emulátore konzoly. Balík obsahu zobrazí svoj názov a obrázok. Súbor `.xex` alebo `.xbe` zobrazí ikonu svojej hry alebo aplikácie: vlastnú, keď sa súbor dá prečítať, inak ikonu z knižnice, alebo keď je konzola online, z x360db. Súbory väčšiny hier sú zašifrované, takže ich ikony pochádzajú z tých dvoch posledných.
 
 Y na súbore `.xex` alebo `.xbe` ho pridá do knižnice, nech je kdekoľvek: vyberte **Hry** alebo **Aplikácie** podľa police, na ktorej sa má zobraziť. Y na súbore pridanom skôr ho presunie na druhú policu, alebo ho **Odstrániť z knižnice** znova vyberie; samotný súbor zostane tam, kde je. Pozrite si [Čo sa zobrazuje](games-and-apps.md#whats-listed).
 

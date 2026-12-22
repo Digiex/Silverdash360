@@ -5,7 +5,11 @@
 | Ayar | |
 |---|---|
 | **Tema** | Duvar kağıtları ve renkler: [Temalar](#themes) bölümüne bakın |
+| **Pano stili** | Silverdash360'ın kendi ana ekranı veya yüklü başka bir stil; bir stil varsa gösterilir: [Pano stili](#dashboard-style) bölümüne bakın |
+| Eklentilerin (plugin) kendi ayarları | Weather eklentisininki gibi, ayarı olan eklentiler için |
+| **Eklentiler** | Yüklü eklentiler (plugin); eklenti varsa gösterilir: her birinin ne eklediği, ayarları ve onu kapatan bir anahtar. Eklenti edinmek için [Mağaza](store.md) sayfasına bakın |
 | **Dil** | Silverdash360'ın dili: konsolun kendi uygulamalarının seçtiği gibi konsolunki ya da çevirisi olan başka bir dil. Silverdash360 seçilen dilde yeniden başlar: [Çeviri](translating.md#which-language-is-shown) sayfasına bakın |
+| **Saati Internet'ten ayarla** | Açıkça yanlış olduğunda konsolun saatini ayarlar: [Saat](#the-clock) bölümüne bakın |
 | **Sistem ayarları** | Konsolun kendi ayarları, Xbox Panosu'ndaki gibi: [Sistem ayarları](#system-settings) bölümüne bakın |
 | **Depolama** | Depolanan her şey, en büyüğü önce |
 | **Ara** | Bir oyun veya uygulama bulun |
@@ -19,9 +23,9 @@
 | **Oturum aç** | Bir profille oturum açar |
 | **Sistem sürümü**, **Konsol saati** | Konsolunkiler |
 | **Çalıştığı oyun kimliği**, **Çalıştığı yer** | Silverdash360'ın çalıştığı oyun kimliği ve klasörü |
-| **Sürüm** | Silverdash360'ın sürümü, derlemesi ve commit'i |
+| **Sürüm** | Silverdash360'ın sürümü, derlemesi ve commit'i. Silverdash360'ın bazı dosyaları eksik olduğunda bunu da söyler: o zaman yeniden yükleyin |
 | **Güncelleştirmeleri denetle** | Yeni bir sürüm arar: [Güncelleştirme](updating.md) sayfasına bakın |
-| **XboxNGen** | Silverdash360'ın kodu, [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen)'in oluşturduğu yerel kod olarak derlenmiş çalıştığında gösterilir |
+| **Silverdash360 hakkında**, **Digiex**, **Xbox360ADK ile yapıldı** | Silverdash360'ın, yapımcılarının ve yapıldığı kitin web'de nerede olduğu |
 | **Xbox Panosu'na dön** | Uygulamalardaki **Xbox Dashboard** gibi, Silverdash360'tan çıkıp konsolun kendi panosuna gider; Silverdash360 varsayılan pano olduğunda bile |
 | **Hata ayıklama sunucusu** | Test ve geliştirme için; siz açmadıkça kapalıdır: [Hata ayıklama sunucusu](#debug-server) bölümüne bakın. Açıkken ağınızdaki herkes Silverdash360'ı denetleyebilir |
 
@@ -56,11 +60,21 @@ Xbox Panosu'nda olduğu gibi yalnızca kablonuzun, TV'nizin ve bölgenizin sahip
 
 Bağlı Cihazlar henüz burada yok, Ağ Ayarları'nın PC ve Windows Media Center testleri, geçici (ad-hoc) ağlar ve kablosuz köprüler de yok.
 
+## Saat { #the-clock }
+
+Elektriksiz kalan bir konsol, saati yıllarca yanlış olarak açılabilir ve o zaman hiçbir güvenli bağlantı çalışmaz: görsel yok, mağaza yok, güncelleştirme yok. Siz kapatmadıkça açık olan **Saati Internet'ten ayarla** ile Silverdash360, saat Silverdash360 sürümünüzden eskiyse internetteki bir saat sunucusuna sorar ve saati ayarlar. Bunun dışında saate dokunmaz. Saat dilimi ve yaz saati konsolun kendi ayarlarıdır.
+
+Saatler ve tarihler dilinizin ve ülkenizin yazdığı biçimde yazılır, ana ekrandaki saat de konsolun **Saat Formatı** ayarına uyar.
+
+## Pano stili { #dashboard-style }
+
+Bir pano stili, içinde aynı oyunlar, uygulamalar, medya ve ayarlarla bütün görünümü değiştirir. **Pano stili**, Silverdash360'ın klasöründekileri listeler ve birinde A, Silverdash360'ı o stille yeniden başlatır. Yeni bir stil önce konsol için derlenir; bu, bir kereliğine biraz zaman alır. Bir stil başlamazsa Silverdash360 kendi ana ekranını gösterir, nedenini söyler ve siz onu yeniden seçene veya stil güncelleştirilene kadar o stili bir daha denemez.
+
 ## Hoş geldiniz ekranı { #welcome-screen }
 
 ![Hoş geldiniz](images/welcome.webp)
 
-Hoş geldiniz ekranı, **Silverdash360'a hoş geldiniz**, ilk başlatmada temel ayarlarla açılır: FTP sunucusunun Silverdash360 ile başlayıp başlamayacağı ve başlıyorsa kullanıcı adı ve parolası. Temel ayar ekleyen bir güncelleştirmeden sonra yeniden açılır, bu ayarlar **yeni** olarak işaretlenir. Devam et veya B ile Silverdash360'a geçilir. Ayarlardaki **Hoş geldiniz ekranı** onu istediğiniz zaman açar.
+Hoş geldiniz ekranı, **Silverdash360'a hoş geldiniz**, ilk başlatmada temel ayarlarla açılır: dil, saatin internetten ayarlanması ve FTP sunucusunun Silverdash360 ile başlayıp başlamayacağı, başlıyorsa kullanıcı adı ve parolasıyla birlikte. Temel ayar ekleyen bir güncelleştirmeden sonra yeniden açılır, bu ayarlar **yeni** olarak işaretlenir: 0.5.0 veya daha eskisinden geçtikten sonra da böyle olur. Devam et veya B ile Silverdash360'a geçilir. Ayarlardaki **Hoş geldiniz ekranı** onu istediğiniz zaman açar.
 
 ## Temalar { #themes }
 
@@ -90,7 +104,7 @@ Konsolda depolanan her şey, en büyüğü önce, türe göre: oyunlar, uygulama
 
 ## Dosya tarayıcısı { #file-browser }
 
-Konsolun sürücülerindeki tüm klasörler ve dosyalar. A bir klasörü açar; bir şarkıyı, videoyu veya resmi oynatır ya da bir `.xex` dosyasını veya konsolun öykünücüsünde bir Orijinal Xbox `.xbe` dosyasını başlatır. Bir içerik paketi adını ve resmini gösterir.
+Konsolun sürücülerindeki tüm klasörler ve dosyalar. A bir klasörü açar; bir şarkıyı, videoyu veya resmi oynatır ya da bir `.xex` dosyasını veya konsolun öykünücüsünde bir Orijinal Xbox `.xbe` dosyasını başlatır. Bir içerik paketi adını ve resmini gösterir. Bir `.xex` veya `.xbe`, oyununun veya uygulamasının simgesini gösterir: dosya okunabiliyorsa kendisininkini, okunamıyorsa kitaplıktakini ya da konsol çevrimiçiyse x360db'dekini. Çoğu oyunun dosyaları şifrelidir, bu yüzden onların simgeleri son ikisinden gelir.
 
 Bir `.xex` veya `.xbe` dosyasında Y, nerede olursa olsun onu kitaplığa ekler: listeleneceği raf için **Oyunlar** veya **Uygulamalar**'ı seçin. Daha önce eklenmiş bir dosyada Y onu diğer rafa taşır ya da **Kitaplıktan kaldır** onu yeniden çıkarır; dosyanın kendisi olduğu yerde kalır. [Neler listelenir](games-and-apps.md#whats-listed) bölümüne bakın.
 

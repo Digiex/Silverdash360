@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 is een dashboard voor de Xbox 360: het toont de games en apps op je console, met hun hoesjes, en start ze. Het speelt ook je muziek, video's en afbeeldingen af, van de stations van de console en van mediaservers in je netwerk, en deelt de stations van de console via FTP. Het is geschreven in C# op het eigen Silverlight-platform van de console, met [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 is een dashboard voor de Xbox 360: het toont de games en apps op je console, met hun hoesjes, en start ze. Het speelt ook je muziek, video's en afbeeldingen af, van de stations van de console en van mediaservers in je netwerk, en deelt de stations van de console via FTP. Het is geschreven in C# op .NET 10 en Avalonia, met de [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 is een dashboard voor de Xbox 360: het toont de games en apps op j
 | ![Thema](images/theme.webp) | ![Thema-editor](images/theme-editor.webp) |
 | Thema's | De thema-editor |
 
-## Wat het doet
+## Wat het doet { #what-it-does }
 
 - **Games en apps**: alles wat op de harde schijf en USB-stations is geïnstalleerd, Games on Demand, Arcade, Indie en demo's, games van de eerste Xbox, en homebrew in de mappen `Apps` en `Games`, met hoesjes en winkelgegevens uit de Xbox Marketplace. [Games en apps](games-and-apps.md)
 - **Verder spelen**: de titels die je het laatst hebt gespeeld, en de disc in het station, op de homepagina.
@@ -26,9 +26,9 @@ Silverdash360 is een dashboard voor de Xbox 360: het toont de games en apps op j
 - **Updates**: het laat weten wanneer er een nieuwe versie is en installeert die. [Bijwerken](updating.md)
 - **Welkomstscherm**: de basisinstellingen bij de eerste start, en de nieuwe na een update. [Instellingen](settings.md#welcome-screen)
 
-## Aan de slag
+## Aan de slag { #getting-started }
 
-1. [Installeer het](install.md): je hebt een Xbox 360 nodig die homebrew draait, het basispakket van Digiex en de nieuwste update van GitHub.
+1. [Installeer het](install.md): je hebt een Xbox 360 nodig die homebrew draait, en één download van GitHub.
 2. Wegwijs worden: [Rondkijken](getting-around.md) legt de bediening uit.
 3. Als er iets niet klopt, kijk dan bij [Problemen oplossen](troubleshooting.md), en [meld het](issues.md) op GitHub als het daar niet staat. Ideeën voor functies horen daar ook.
 

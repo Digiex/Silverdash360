@@ -72,6 +72,7 @@ plugins:
             Using it: "Uso"
             Getting around: "Cómo moverse"
             Games and apps: "Juegos y aplicaciones"
+            The store: "La tienda"
             Media: "Multimedia"
             Settings: "Configuración"
             Troubleshooting: "Solución de problemas"
@@ -79,6 +80,7 @@ plugins:
             Contributing: "Contribuir"
             Translating: "Traducción"
             Development: "Desarrollo"
+            On a PC: "En una PC"
         - locale: pt
           name: português
           build: true
@@ -92,6 +94,7 @@ plugins:
             Using it: "Uso"
             Getting around: "Navegação"
             Games and apps: "Jogos e aplicativos"
+            The store: "A loja"
             Media: "Mídia"
             Settings: "Configurações"
             Troubleshooting: "Solução de problemas"
@@ -99,6 +102,7 @@ plugins:
             Contributing: "Como contribuir"
             Translating: "Tradução"
             Development: "Desenvolvimento"
+            On a PC: "Em um PC"
         - locale: de
           name: Deutsch
           build: true
@@ -112,6 +116,7 @@ plugins:
             Using it: "Benutzung"
             Getting around: "Bedienung"
             Games and apps: "Spiele und Apps"
+            The store: "Der Store"
             Media: "Medien"
             Settings: "Einstellungen"
             Troubleshooting: "Fehlerbehebung"
@@ -119,6 +124,7 @@ plugins:
             Contributing: "Mitwirken"
             Translating: "Übersetzen"
             Development: "Entwicklung"
+            On a PC: "Auf einem PC"
         - locale: nl
           name: Nederlands
           build: true
@@ -132,6 +138,7 @@ plugins:
             Using it: "Gebruik"
             Getting around: "Rondkijken"
             Games and apps: "Games en apps"
+            The store: "De winkel"
             Media: "Media"
             Settings: "Instellingen"
             Troubleshooting: "Problemen oplossen"
@@ -139,6 +146,7 @@ plugins:
             Contributing: "Bijdragen"
             Translating: "Vertalen"
             Development: "Ontwikkeling"
+            On a PC: "Op een pc"
         - locale: fr
           name: français
           build: true
@@ -152,6 +160,7 @@ plugins:
             Using it: "Utilisation"
             Getting around: "Se déplacer"
             Games and apps: "Jeux et applications"
+            The store: "La boutique"
             Media: "Médias"
             Settings: "Paramètres"
             Troubleshooting: "Dépannage"
@@ -159,6 +168,7 @@ plugins:
             Contributing: "Contribuer"
             Translating: "Traduire"
             Development: "Développement"
+            On a PC: "Sur un PC"
         - locale: it
           name: italiano
           build: true
@@ -172,6 +182,7 @@ plugins:
             Using it: "Uso"
             Getting around: "Muoversi"
             Games and apps: "Giochi e app"
+            The store: "Il negozio"
             Media: "Multimedia"
             Settings: "Impostazioni"
             Troubleshooting: "Risoluzione dei problemi"
@@ -179,6 +190,7 @@ plugins:
             Contributing: "Contribuire"
             Translating: "Traduzione"
             Development: "Sviluppo"
+            On a PC: "Su un PC"
         - locale: ja
           name: 日本語
           build: true
@@ -192,6 +204,7 @@ plugins:
             Using it: "使い方"
             Getting around: "操作方法"
             Games and apps: "ゲームとアプリ"
+            The store: "ストア"
             Media: "メディア"
             Settings: "設定"
             Troubleshooting: "トラブルシューティング"
@@ -199,6 +212,7 @@ plugins:
             Contributing: "コントリビュート"
             Translating: "翻訳"
             Development: "開発"
+            On a PC: "PC で使う"
         - locale: ko
           name: 한국어
           build: true
@@ -210,6 +224,7 @@ plugins:
             Using it: "사용하기"
             Getting around: "둘러보기"
             Games and apps: "게임과 앱"
+            The store: "스토어"
             Media: "미디어"
             Settings: "설정"
             Troubleshooting: "문제 해결"
@@ -217,6 +232,7 @@ plugins:
             Contributing: "기여하기"
             Translating: "번역하기"
             Development: "개발"
+            On a PC: "PC에서 사용"
         - locale: zh_TW
           name: 中文 (繁體)
           build: true
@@ -230,6 +246,7 @@ plugins:
             Using it: "使用"
             Getting around: "基本操作"
             Games and apps: "遊戲和應用程式"
+            The store: "商店"
             Media: "媒體"
             Settings: "設定"
             Troubleshooting: "疑難排解"
@@ -237,6 +254,7 @@ plugins:
             Contributing: "參與貢獻"
             Translating: "翻譯"
             Development: "開發"
+            On a PC: "在 PC 上使用"
         - locale: zh_CN
           name: 中文 (简体)
           build: true
@@ -250,6 +268,7 @@ plugins:
             Using it: "使用"
             Getting around: "基本操作"
             Games and apps: "游戏和应用程序"
+            The store: "商店"
             Media: "媒体"
             Settings: "设置"
             Troubleshooting: "故障排除"
@@ -257,6 +276,7 @@ plugins:
             Contributing: "参与贡献"
             Translating: "翻译"
             Development: "开发"
+            On a PC: "在 PC 上使用"
         - locale: pl
           name: polski
           build: true
@@ -270,6 +290,7 @@ plugins:
             Using it: "Korzystanie"
             Getting around: "Poruszanie się"
             Games and apps: "Gry i aplikacje"
+            The store: "Sklep"
             Media: "Multimedia"
             Settings: "Ustawienia"
             Troubleshooting: "Rozwiązywanie problemów"
@@ -277,6 +298,7 @@ plugins:
             Contributing: "Współtworzenie"
             Translating: "Tłumaczenie"
             Development: "Rozwój"
+            On a PC: "Na komputerze PC"
         - locale: ru
           name: русский
           build: true
@@ -290,6 +312,7 @@ plugins:
             Using it: "Использование"
             Getting around: "Управление"
             Games and apps: "Игры и приложения"
+            The store: "Магазин"
             Media: "Мультимедиа"
             Settings: "Настройки"
             Troubleshooting: "Устранение неполадок"
@@ -297,6 +320,7 @@ plugins:
             Contributing: "Участие в разработке"
             Translating: "Перевод"
             Development: "Разработка"
+            On a PC: "На ПК"
         - locale: sv
           name: svenska
           build: true
@@ -308,6 +332,7 @@ plugins:
             Using it: "Användning"
             Getting around: "Hitta runt"
             Games and apps: "Spel och appar"
+            The store: "Butiken"
             Media: "Media"
             Settings: "Inställningar"
             Troubleshooting: "Felsökning"
@@ -315,6 +340,7 @@ plugins:
             Contributing: "Bidra"
             Translating: "Översätta"
             Development: "Utveckling"
+            On a PC: "På en dator"
         - locale: nb
           name: norsk (bokmål)
           build: true
@@ -326,6 +352,7 @@ plugins:
             Using it: "Bruk"
             Getting around: "Finne frem"
             Games and apps: "Spill og apper"
+            The store: "Butikken"
             Media: "Medier"
             Settings: "Innstillinger"
             Troubleshooting: "Feilsøking"
@@ -333,6 +360,7 @@ plugins:
             Contributing: "Bidra"
             Translating: "Oversette"
             Development: "Utvikling"
+            On a PC: "På en PC"
         - locale: tr
           name: Türkçe
           build: true
@@ -346,6 +374,7 @@ plugins:
             Using it: "Kullanım"
             Getting around: "Gezinme"
             Games and apps: "Oyunlar ve uygulamalar"
+            The store: "Mağaza"
             Media: "Medya"
             Settings: "Ayarlar"
             Troubleshooting: "Sorun giderme"
@@ -353,6 +382,7 @@ plugins:
             Contributing: "Katkıda bulunma"
             Translating: "Çeviri"
             Development: "Geliştirme"
+            On a PC: "PC'de"
         - locale: da
           name: dansk
           build: true
@@ -364,6 +394,7 @@ plugins:
             Using it: "Brug"
             Getting around: "Find rundt"
             Games and apps: "Spil og apps"
+            The store: "Butikken"
             Media: "Medier"
             Settings: "Indstillinger"
             Troubleshooting: "Fejlfinding"
@@ -371,6 +402,7 @@ plugins:
             Contributing: "Bidrag"
             Translating: "Oversættelse"
             Development: "Udvikling"
+            On a PC: "På en pc"
         - locale: fi
           name: suomi
           build: true
@@ -382,6 +414,7 @@ plugins:
             Using it: "Käyttö"
             Getting around: "Liikkuminen"
             Games and apps: "Pelit ja sovellukset"
+            The store: "Kauppa"
             Media: "Media"
             Settings: "Asetukset"
             Troubleshooting: "Vianmääritys"
@@ -389,6 +422,7 @@ plugins:
             Contributing: "Osallistuminen"
             Translating: "Kääntäminen"
             Development: "Kehitys"
+            On a PC: "PC:llä"
         - locale: el
           name: Ελληνικά
           build: true
@@ -400,6 +434,7 @@ plugins:
             Using it: "Χρήση"
             Getting around: "Πλοήγηση"
             Games and apps: "Παιχνίδια και εφαρμογές"
+            The store: "Το κατάστημα"
             Media: "Πολυμέσα"
             Settings: "Ρυθμίσεις"
             Troubleshooting: "Αντιμετώπιση προβλημάτων"
@@ -407,6 +442,7 @@ plugins:
             Contributing: "Συνεισφορά"
             Translating: "Μετάφραση"
             Development: "Ανάπτυξη"
+            On a PC: "Σε PC"
         - locale: hu
           name: magyar
           build: true
@@ -418,6 +454,7 @@ plugins:
             Using it: "Használat"
             Getting around: "Eligazodás"
             Games and apps: "Játékok és alkalmazások"
+            The store: "Az áruház"
             Media: "Média"
             Settings: "Beállítások"
             Troubleshooting: "Hibaelhárítás"
@@ -425,6 +462,7 @@ plugins:
             Contributing: "Közreműködés"
             Translating: "Fordítás"
             Development: "Fejlesztés"
+            On a PC: "PC-n"
         - locale: sk
           name: slovenčina
           build: true
@@ -436,6 +474,7 @@ plugins:
             Using it: "Používanie"
             Getting around: "Ovládanie"
             Games and apps: "Hry a aplikácie"
+            The store: "Obchod"
             Media: "Médiá"
             Settings: "Nastavenia"
             Troubleshooting: "Riešenie problémov"
@@ -443,6 +482,7 @@ plugins:
             Contributing: "Prispievanie"
             Translating: "Preklad"
             Development: "Vývoj"
+            On a PC: "Na PC"
         - locale: cs
           name: čeština
           build: true
@@ -454,6 +494,7 @@ plugins:
             Using it: "Používání"
             Getting around: "Ovládání"
             Games and apps: "Hry a aplikace"
+            The store: "Obchod"
             Media: "Média"
             Settings: "Nastavení"
             Troubleshooting: "Řešení problémů"
@@ -461,6 +502,7 @@ plugins:
             Contributing: "Přispívání"
             Translating: "Překlady"
             Development: "Vývoj"
+            On a PC: "Na PC"
         - locale: uk
           name: українська
           build: true
@@ -474,6 +516,7 @@ plugins:
             Using it: "Користування"
             Getting around: "Керування"
             Games and apps: "Ігри та застосунки"
+            The store: "Магазин"
             Media: "Медіа"
             Settings: "Налаштування"
             Troubleshooting: "Усунення несправностей"
@@ -481,6 +524,7 @@ plugins:
             Contributing: "Участь у розробці"
             Translating: "Переклад"
             Development: "Розробка"
+            On a PC: "На ПК"
   # Click a screenshot to see it large, and step through a page's with the arrows.
   - glightbox:
       touchNavigation: true

@@ -10,9 +10,10 @@ Veja primeiro a [Solução de problemas](troubleshooting.md). Se não estiver l�
 
 - **O que aconteceu**, e o que você esperava em vez disso.
 - **Como fazer acontecer**: a seção, a página ou o título, e os botões que você apertou.
-- **A versão**: **Versão** nas configurações, como `0.1.2, compilação 77 (commit 3c4fe74)`. Vale a pena atualizar antes para a [versão mais recente](updating.md), caso já tenha sido corrigido.
-- **O console**: **Versão do sistema** nas configurações.
-- **O log**, se puder: `Data\Logs\silverdash.log.last` na pasta do Silverdash360, da execução que deu errado, ou `silverdash.log` enquanto ele ainda está rodando. Copie-o com o [servidor FTP](settings.md#ftp-server) e arraste-o para o formulário. Ele tem a sua gamertag e os nomes dos seus jogos e aplicativos.
+- **A versão**: **Versão** nas configurações, como `1.0.0, compilação 700 (commit 3c4fe74)`, e se isso começou depois de uma atualização da 0.5.0 ou anterior. Vale a pena atualizar antes para a [versão mais recente](updating.md), caso já tenha sido corrigido.
+- **O console**: **Versão do sistema** nas configurações, e se é um console de varejo (RGH, JTAG), um kit de desenvolvimento ou o emulador xenia.
+- **O estilo do painel e os plugins** que você tem, se houver: ambos estão nas configurações. Saber se ainda acontece sem eles ajuda muito: veja [Solução de problemas](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **O log**, se puder: `Data\Logs\silverdash.log.last` na pasta do Silverdash360, da execução que deu errado, ou `silverdash.log` enquanto ele ainda está rodando. Se o Silverdash360 se fechou sozinho ou não inicia, acrescente o `default.log` (ou o `default.log.last`, da execução anterior), ao lado do `default.xex`, e uma foto da mensagem que o console mostrou, se mostrou. Copie-os com o [servidor FTP](settings.md#ftp-server) e arraste-os para o formulário. Eles têm a sua gamertag e os nomes dos seus jogos e aplicativos.
 
 Uma captura de tela ou uma foto da tela também ajuda.
 

@@ -52,7 +52,7 @@ Konsola ustawiona na dany kraj wybiera jego plik, więc hiszpańska konsola w Hi
 Co zostawić bez zmian:
 
 - `{0}`, `{1}` i tak dalej, czyli wstawiane wartości: nazwa, rozmiar, liczba. Mogą się przesuwać w zdaniu.
-- W legendach przycisków na dole strony (`A select   B back`) nazwy przycisków: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` i `BACK`. Każdy element zaczyna się od swoich przycisków, a trzy spacje oddzielają elementy: `A valitse   B takaisin`.
+- W legendach przycisków na dole strony (`A select   B back`) nazwy przycisków: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` i `BACK` oraz `LEFT`, `RIGHT`, `UP` i `DOWN`, które są rysowane jako strzałki. Po użyciu klawisza lub przycisku pilota są pokazywane jako przyciski tego urządzenia. Każdy element zaczyna się od swoich przycisków, a trzy spacje oddzielają elementy: `A valitse   B takaisin`. Zdanie, które wymienia przycisk (`Press A to ...`), z tego samego powodu zachowuje jego nazwę raz, jako osobne słowo.
 - `Controls.Keyboard.Letters` to klawisze klawiatury wyszukiwania, po kolei, dziesięć w rzędzie: litery twojego języka, potem cyfry, na przykład `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` dla fińskiego lub szwedzkiego. Wyszukiwanie ignoruje znaki diakrytyczne, więc zwykłe litery znajdują też nazwy z nimi, a Y na stronie wyszukiwania otwiera własną klawiaturę konsoli dla całej reszty.
 - `Format.Date` i `Format.DateTime` to sposób zapisu daty, w niestandardowym formacie .NET: `dd.MM.yyyy` i `dd.MM.yyyy HH:mm` dla fińskiego. Zostaw litery części (`dd`, `MM`, `yyyy`, `HH`, `mm`) i zmieniaj ich kolejność oraz to, co jest między nimi.
 

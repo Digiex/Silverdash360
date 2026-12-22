@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 to panel dla konsoli Xbox 360: wyświetla gry i aplikacje na twojej konsoli, z ich okładkami, i je uruchamia. Odtwarza też twoją muzykę, wideo i obrazy, z dysków konsoli i z serwerów multimediów w twojej sieci, oraz udostępnia dyski konsoli przez FTP. Jest napisany w C# na własnej platformie Silverlight konsoli, z użyciem [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 to panel dla konsoli Xbox 360: wyświetla gry i aplikacje na twojej konsoli, z ich okładkami, i je uruchamia. Odtwarza też twoją muzykę, wideo i obrazy, z dysków konsoli i z serwerów multimediów w twojej sieci, oraz udostępnia dyski konsoli przez FTP. Jest napisany w C# na .NET 10 i Avalonia, z użyciem [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 to panel dla konsoli Xbox 360: wyświetla gry i aplikacje na twoje
 | ![Temat](images/theme.webp) | ![Edytor tematów](images/theme-editor.webp) |
 | Tematy | Edytor tematów |
 
-## Co robi
+## Co robi { #what-it-does }
 
 - **Gry i aplikacje**: wszystko, co jest zainstalowane na dysku twardym i dyskach USB, Games on Demand, Arcade, Indie i wersje demo, gry z pierwszej konsoli Xbox oraz homebrew w folderach `Apps` i `Games`, z okładkami i szczegółami ze sklepu Xbox Marketplace. [Gry i aplikacje](games-and-apps.md)
 - **Wróć do gry**: tytuły, w które grałeś ostatnio, i płyta w napędzie, na stronie głównej.
@@ -26,9 +26,9 @@ Silverdash360 to panel dla konsoli Xbox 360: wyświetla gry i aplikacje na twoje
 - **Aktualizacje**: informuje, gdy jest nowa wersja, i ją instaluje. [Aktualizacja](updating.md)
 - **Ekran powitalny**: podstawowe ustawienia przy pierwszym uruchomieniu i nowe ustawienia po aktualizacji. [Ustawienia](settings.md#welcome-screen)
 
-## Pierwsze kroki
+## Pierwsze kroki { #getting-started }
 
-1. [Zainstaluj go](install.md): potrzebujesz konsoli Xbox 360 z obsługą homebrew, pakietu bazowego z Digiex i najnowszej aktualizacji z GitHub.
+1. [Zainstaluj go](install.md): potrzebujesz konsoli Xbox 360 z obsługą homebrew i jednego pliku do pobrania z GitHub.
 2. Naucz się poruszać: [Poruszanie się](getting-around.md) opisuje sterowanie.
 3. Jeśli coś jest nie tak, zajrzyj do [Rozwiązywania problemów](troubleshooting.md), a jeśli tego tam nie ma, [zgłoś to](issues.md) na GitHub. Pomysły na nowe funkcje też trafiają tam.
 

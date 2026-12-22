@@ -52,7 +52,7 @@ Egy országra állított konzol az ország fájlját választja, így egy spanyo
 Amit változatlanul kell hagyni:
 
 - A `{0}`, `{1}` és így tovább, a beillesztett értékek: egy név, egy méret, egy szám. A mondaton belül áthelyezhetők.
-- Az oldalak alján lévő gombfeliratokban (`A select   B back`) a gombok neve: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` és `BACK`. Minden elem a gombjaival kezdődik, az elemeket pedig három szóköz választja el: `A valitse   B takaisin`.
+- Az oldalak alján lévő gombfeliratokban (`A select   B back`) a gombok neve: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` és `BACK`, valamint a `LEFT`, a `RIGHT`, az `UP` és a `DOWN`, amelyek nyilakként jelennek meg. Egy billentyű vagy egy távirányítógomb megnyomása után annak az eszköznek a gombjaiként látszanak. Minden elem a gombjaival kezdődik, az elemeket pedig három szóköz választja el: `A valitse   B takaisin`. Egy gombot megnevező mondat (`Press A to ...`) ugyanezért egyszer, önálló szóként tartalmazza a nevét.
 - A `Controls.Keyboard.Letters` a keresőbillentyűzet billentyűi, sorrendben, soronként tíz: a nyelved betűi, majd a számjegyek, például `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` a finnhez vagy a svédhez. A keresés figyelmen kívül hagyja az ékezeteket, így az ékezet nélküli betűk az ékezetes neveket is megtalálják, a keresőoldalon pedig az Y minden máshoz megnyitja a konzol saját billentyűzetét.
 - A `Format.Date` és a `Format.DateTime` azt adja meg, hogyan íródik egy dátum, a .NET egyéni formátumában: `dd.MM.yyyy` és `dd.MM.yyyy HH:mm` a finnhez. A részek betűit (`dd`, `MM`, `yyyy`, `HH`, `mm`) hagyd meg, és a sorrendjüket és a közöttük lévő jeleket változtasd.
 

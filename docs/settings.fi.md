@@ -5,7 +5,11 @@
 | Asetus | |
 |---|---|
 | **Teema** | Taustakuvat ja värit: katso [Teemat](#themes) |
+| **Dashboardin tyyli** | Silverdash360:n oma hub tai jokin muu asennettu tyyli, näytetään, kun sellainen on: katso [Dashboardin tyyli](#dashboard-style) |
+| Liitännäisten omat asetukset | Esimerkiksi Weather-liitännäisen asetukset, niille liitännäisille, joilla niitä on |
+| **Liitännäiset** | Asennetut liitännäiset, näytetään, kun niitä on: mitä kukin lisää, sen asetukset ja kytkin, jolla sen saa pois käytöstä. Niiden hankkimisesta kerrotaan sivulla [Kauppa](store.md) |
 | **Kieli** | Kieli, jolla Silverdash360 näytetään: konsolin kieli, kuten konsolin omat sovellukset sen valitsevat, tai jokin muu, jolle on käännös. Silverdash360 käynnistyy uudelleen valitulla kielellä: katso [Kääntäminen](translating.md#which-language-is-shown) |
+| **Aseta kello internetistä** | Asettaa konsolin kellon, kun se on selvästi väärässä: katso [Kello](#the-clock) |
 | **Järjestelmäasetukset** | Konsolin omat asetukset, kuten Xbox Dashboardissa: katso [Järjestelmäasetukset](#system-settings) |
 | **Tallennustila** | Kaikki tallennettu, suurin ensin |
 | **Haku** | Etsi peli tai sovellus |
@@ -19,9 +23,9 @@
 | **Kirjaudu sisään** | Kirjaa profiilin sisään |
 | **Järjestelmän versio**, **Konsolin aika** | Konsolin omat |
 | **Käynnissä nimikkeenä**, **Käynnissä kansiosta** | Title ID, jona Silverdash360 toimii, ja sen kansio |
-| **Versio** | Silverdash360:n versio, koontiversio ja commit |
+| **Versio** | Silverdash360:n versio, koontiversio ja commit. Se kertoo myös, jos osa Silverdash360:n tiedostoista puuttuu: asenna se silloin uudelleen |
 | **Etsi päivityksiä** | Etsii uutta versiota: katso [Päivittäminen](updating.md) |
-| **XboxNGen** | Näytetään, kun Silverdash360:n koodi toimii käännettynä, [XboxNGenin](https://github.com/Digiex/Silverlight360-XboxNGen) tekemänä natiivikoodina |
+| **Tietoja Silverdash360:sta**, **Digiex**, **Tehty Xbox360ADK:lla** | Missä Silverdash360, sen tekijät ja sen tekemiseen käytetty kehityspaketti ovat verkossa |
 | **Palaa Xbox Dashboardiin** | Poistuu Silverdash360:sta konsolin omaan dashboardiin, kuten **Xbox Dashboard** sovelluksissa tekee, silloinkin kun Silverdash360 on oletusdashboard |
 | **Virheenkorjauspalvelin** | Testaukseen ja kehitykseen, pois päältä, ellet laita sitä päälle: katso [Virheenkorjauspalvelin](#debug-server). Kun se on päällä, kuka tahansa verkossasi voi ohjata Silverdash360:tä |
 
@@ -56,11 +60,21 @@ Vain se näytetään, mitä kaapelillasi, televisiollasi ja alueellasi on, kuten
 
 Liitetyt laitteet eivät ole vielä täällä, eivätkä verkkoasetusten PC- ja Windows Media Center -testit, ad-hoc-verkot ja langattomat sillat.
 
+## Kello { #the-clock }
+
+Kun konsoli on ollut ilman virtaa, sen kello voi olla vuosia väärässä, eikä mikään suojattu yhteys silloin toimi: ei kuvia, ei kauppaa, ei päivityksiä. Kun **Aseta kello internetistä** on päällä, kuten se on, ellet ota sitä pois, Silverdash360 kysyy ajan internetin aikapalvelimelta, jos kello on vanhempi kuin Silverdash360-versiosi, ja asettaa kellon. Muuten se ei koske kelloon. Aikavyöhyke ja kesäaika ovat konsolin omia asetuksia.
+
+Kellonajat ja päivämäärät kirjoitetaan kielesi ja maasi tapaan, ja hubin kello noudattaa konsolin asetusta **Ajan muoto**.
+
+## Dashboardin tyyli { #dashboard-style }
+
+Dashboardin tyyli vaihtaa koko ulkoasun, mutta pelit, sovellukset, media ja asetukset ovat siinä samat. **Dashboardin tyyli** luettelee Silverdash360:n kansiossa olevat tyylit, ja A tyylin kohdalla käynnistää Silverdash360:n uudelleen siinä. Uusi tyyli käännetään ensin konsolille, mikä vie kerran jonkin aikaa. Jos tyyli ei käynnisty, Silverdash360 näyttää oman hubinsa, kertoo syyn eikä yritä sitä tyyliä uudelleen, ennen kuin valitset sen taas tai se päivitetään.
+
 ## Tervetulonäyttö { #welcome-screen }
 
 ![Tervetuloa](images/welcome.webp)
 
-Tervetulonäyttö, **Tervetuloa Silverdash360:een**, avautuu ensimmäisellä käynnistyskerralla perusasetusten kanssa: käynnistyykö FTP-palvelin Silverdash360:n kanssa ja, kun se käynnistyy, sen käyttäjänimi ja salasana. Se avautuu uudelleen päivityksen jälkeen, joka lisää perusasetuksia, ja ne on merkitty sanalla **uusi**. Jatka tai B vie eteenpäin Silverdash360:een. **Tervetulonäyttö** asetuksissa avaa sen milloin tahansa.
+Tervetulonäyttö, **Tervetuloa Silverdash360:een**, avautuu ensimmäisellä käynnistyskerralla perusasetusten kanssa: kieli, kellon asettaminen internetistä ja se, käynnistyykö FTP-palvelin Silverdash360:n kanssa, sekä sen käyttäjänimi ja salasana, kun se käynnistyy. Se avautuu uudelleen päivityksen jälkeen, joka lisää perusasetuksia, ja ne on merkitty sanalla **uusi**: niin myös, kun on siirrytty versiosta 0.5.0 tai vanhemmasta. Jatka tai B vie eteenpäin Silverdash360:een. **Tervetulonäyttö** asetuksissa avaa sen milloin tahansa.
 
 ## Teemat { #themes }
 
@@ -90,7 +104,7 @@ Kaikki konsoliin tallennettu, suurin ensin, lajeittain: pelit, sovellukset, lis�
 
 ## Tiedostoselain { #file-browser }
 
-Jokainen kansio ja tiedosto konsolin asemilla. A avaa kansion, toistaa kappaleen, videon tai kuvan tai käynnistää `.xex`:n tai alkuperäisen Xboxin `.xbe`:n konsolin emulaattorissa. Sisältöpaketti näyttää nimensä ja kuvansa.
+Jokainen kansio ja tiedosto konsolin asemilla. A avaa kansion, toistaa kappaleen, videon tai kuvan tai käynnistää `.xex`:n tai alkuperäisen Xboxin `.xbe`:n konsolin emulaattorissa. Sisältöpaketti näyttää nimensä ja kuvansa. `.xex` tai `.xbe` näyttää pelinsä tai sovelluksensa kuvakkeen: omansa, kun tiedoston voi lukea, tai muuten kirjaston tai, kun konsoli on verkossa, x360db:n kuvakkeen. Useimpien pelien tiedostot on salattu, joten niiden kuvakkeet tulevat kahdesta viimeksi mainitusta.
 
 Y `.xex`:n tai `.xbe`:n kohdalla lisää sen kirjastoon, missä tahansa se on: valitse **Pelit** tai **Sovellukset** hyllyksi, jolla se näytetään. Y aiemmin lisätyn kohdalla siirtää sen toiselle hyllylle, tai **Poista kirjastosta** poistaa sen taas; itse tiedosto pysyy paikallaan. Katso [Mitä hyllyillä on](games-and-apps.md#whats-listed).
 

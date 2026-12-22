@@ -10,9 +10,10 @@ Najpierw zajrzyj do [Rozwiązywania problemów](troubleshooting.md). Jeśli tego
 
 - **Co się stało** i czego oczekiwałeś zamiast tego.
 - **Jak to wywołać**: sekcję, stronę lub tytuł oraz przyciski, które naciskałeś.
-- **Wersję**: **Wersja** w ustawieniach, na przykład `0.1.2, kompilacja 77 (commit 3c4fe74)`. Warto najpierw zaktualizować do [najnowszej wersji](updating.md), bo może to już być naprawione.
-- **Konsolę**: **Wersja systemu** w ustawieniach.
-- **Dziennik**, jeśli możesz: `Data\Logs\silverdash.log.last` w folderze Silverdash360, z uruchomienia, w którym coś poszło nie tak, albo `silverdash.log`, gdy wciąż działa. Skopiuj go przez [serwer FTP](settings.md#ftp-server) i przeciągnij do formularza. Zawiera twój gamertag oraz nazwy twoich gier i aplikacji.
+- **Wersję**: **Wersja** w ustawieniach, na przykład `1.0.0, kompilacja 700 (commit 3c4fe74)`, i czy zaczęło się to po aktualizacji z 0.5.0 lub starszej. Warto najpierw zaktualizować do [najnowszej wersji](updating.md), bo może to już być naprawione.
+- **Konsolę**: **Wersja systemu** w ustawieniach oraz to, czy jest to konsola detaliczna (RGH, JTAG), zestaw deweloperski czy emulator xenia.
+- **Styl panelu i wtyczki**, które masz, jeśli jakieś masz: jedno i drugie jest w ustawieniach. Bardzo pomaga informacja, czy bez nich nadal się to dzieje: zobacz [Rozwiązywanie problemów](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **Dziennik**, jeśli możesz: `Data\Logs\silverdash.log.last` w folderze Silverdash360, z uruchomienia, w którym coś poszło nie tak, albo `silverdash.log`, gdy wciąż działa. Jeśli Silverdash360 sam się zamknął lub się nie uruchamia, dodaj `default.log` (lub `default.log.last`, z poprzedniego uruchomienia) obok `default.xex` oraz zdjęcie komunikatu, który pokazała konsola, jeśli jakiś był. Skopiuj je przez [serwer FTP](settings.md#ftp-server) i przeciągnij do formularza. Zawierają twój gamertag oraz nazwy twoich gier i aplikacji.
 
 Pomaga też zrzut ekranu lub zdjęcie ekranu.
 

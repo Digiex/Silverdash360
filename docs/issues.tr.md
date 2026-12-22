@@ -10,9 +10,10 @@ Bir tane açmadan önce, zaten orada olup olmadığına bakmak için [açık kon
 
 - **Ne oldu** ve bunun yerine ne bekliyordunuz.
 - **Nasıl tekrarlanır**: bölüm, sayfa veya oyun ve bastığınız düğmeler.
-- **Sürüm**: ayarlardaki **Sürüm**, örneğin `0.1.2, derleme 77 (commit 3c4fe74)`. Düzeltilmiş olabileceği için önce [en son sürüme](updating.md) güncelleştirmeye değer.
-- **Konsol**: ayarlardaki **Sistem sürümü**.
-- **Günlük**, yapabiliyorsanız: Silverdash360'ın klasöründeki, sorunun yaşandığı çalıştırmadan kalan `Data\Logs\silverdash.log.last` ya da hâlâ çalışıyorsa `silverdash.log`. [FTP sunucusu](settings.md#ftp-server) ile kopyalayın ve forma sürükleyin. İçinde oyuncu etiketiniz ve oyunlarınızla uygulamalarınızın adları vardır.
+- **Sürüm**: ayarlardaki **Sürüm**, örneğin `1.0.0, derleme 700 (commit 3c4fe74)`, ve sorunun 0.5.0 veya daha eskisinden bir güncelleştirmeden sonra başlayıp başlamadığı. Düzeltilmiş olabileceği için önce [en son sürüme](updating.md) güncelleştirmeye değer.
+- **Konsol**: ayarlardaki **Sistem sürümü** ve bunun perakende bir konsol mu (RGH, JTAG), bir geliştirme kiti mi yoksa xenia öykünücüsü mü olduğu.
+- Varsa kullandığınız **pano stili ve eklentiler (plugin)**: ikisi de ayarlardadır. Sorunun onlar olmadan da yaşanıp yaşanmadığını bilmek çok yardımcı olur: [Sorun giderme](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style) sayfasına bakın.
+- **Günlük**, yapabiliyorsanız: Silverdash360'ın klasöründeki, sorunun yaşandığı çalıştırmadan kalan `Data\Logs\silverdash.log.last` ya da hâlâ çalışıyorsa `silverdash.log`. Silverdash360 kendiliğinden kapandıysa veya başlamıyorsa, `default.xex` dosyasının yanındaki `default.log` dosyasını (veya bir önceki çalıştırmadan kalan `default.log.last` dosyasını) ve konsol bir ileti gösterdiyse onun fotoğrafını ekleyin. [FTP sunucusu](settings.md#ftp-server) ile kopyalayın ve forma sürükleyin. İçlerinde oyuncu etiketiniz ve oyunlarınızla uygulamalarınızın adları vardır.
 
 Bir ekran görüntüsü veya ekranın fotoğrafı da yardımcı olur.
 

@@ -52,7 +52,7 @@ Een console die op een land is ingesteld, kiest het bestand daarvan, dus een Spa
 Wat je laat zoals het is:
 
 - `{0}`, `{1}` enzovoort, de waarden die worden ingevuld: een naam, een grootte, een aantal. Ze mogen binnen de zin verschuiven.
-- In de knoppenlegenda's onderaan een pagina (`A select   B back`) de namen van de knoppen: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` en `BACK`. Elk item begint met zijn knoppen, en drie spaties scheiden de items: `A valitse   B takaisin`.
+- In de knoppenlegenda's onderaan een pagina (`A select   B back`) de namen van de knoppen: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` en `BACK`, en `LEFT`, `RIGHT`, `UP` en `DOWN`, die als pijlen worden getekend. Na een toets of een knop van een afstandsbediening worden ze getoond als die van dat apparaat. Elk item begint met zijn knoppen, en drie spaties scheiden de items: `A valitse   B takaisin`. Een zin die een knop noemt (`Press A to ...`), behoudt om dezelfde reden de naam één keer, als los woord.
 - `Controls.Keyboard.Letters` zijn de toetsen van het zoektoetsenbord, op volgorde, tien per rij: de letters van je taal, en daarna de cijfers, zoals `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` voor Fins of Zweeds. Zoeken negeert accenten, dus gewone letters vinden ook namen met accenten, en Y op de zoekpagina opent het eigen toetsenbord van de console voor al het andere.
 - `Format.Date` en `Format.DateTime` zijn hoe een datum wordt geschreven, in de aangepaste notatie van .NET: `dd.MM.yyyy` en `dd.MM.yyyy HH:mm` voor Fins. Laat de letters voor de delen (`dd`, `MM`, `yyyy`, `HH`, `mm`) staan en wijzig de volgorde en wat ertussen staat.
 

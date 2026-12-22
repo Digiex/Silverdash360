@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 es un panel para la Xbox 360: muestra los juegos y aplicaciones de la consola, con sus carátulas, y los inicia. También reproduce su música, videos e imágenes, desde las unidades de la consola y desde servidores multimedia de su red, y comparte las unidades de la consola por FTP. Está escrito en C# sobre la propia plataforma Silverlight de la consola con [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 es un panel para la Xbox 360: muestra los juegos y aplicaciones de la consola, con sus carátulas, y los inicia. También reproduce su música, videos e imágenes, desde las unidades de la consola y desde servidores multimedia de su red, y comparte las unidades de la consola por FTP. Está escrito en C# sobre .NET 10 y Avalonia con el [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 es un panel para la Xbox 360: muestra los juegos y aplicaciones de
 | ![Tema](images/theme.webp) | ![Editor de temas](images/theme-editor.webp) |
 | Temas | El editor de temas |
 
-## Qué hace
+## Qué hace { #what-it-does }
 
 - **Juegos y aplicaciones**: todo lo instalado en el disco duro y en las unidades USB, Juegos bajo demanda, Arcade, Indie y demos, juegos de la Xbox original y homebrew en las carpetas `Apps` y `Games`, con carátulas y detalles de la tienda del Xbox Marketplace. [Juegos y aplicaciones](games-and-apps.md)
 - **Seguir jugando**: los últimos títulos que jugó, y el disco de la unidad, en la página de inicio.
@@ -26,9 +26,9 @@ Silverdash360 es un panel para la Xbox 360: muestra los juegos y aplicaciones de
 - **Actualizaciones**: avisa cuando hay una nueva versión y la instala. [Actualización](updating.md)
 - **Pantalla de bienvenida**: la configuración básica en el primer inicio, y las opciones nuevas después de una actualización. [Configuración](settings.md#welcome-screen)
 
-## Primeros pasos
+## Primeros pasos { #getting-started }
 
-1. [Instálelo](install.md): necesita una Xbox 360 que ejecute homebrew, el paquete base de Digiex y la última actualización de GitHub.
+1. [Instálelo](install.md): necesita una Xbox 360 que ejecute homebrew y una sola descarga de GitHub.
 2. Aprenda a moverse: [Cómo moverse](getting-around.md) explica los controles.
 3. Si algo no funciona bien, consulte [Solución de problemas](troubleshooting.md), y [notifíquelo](issues.md) en GitHub si no aparece allí. Las ideas para nuevas funciones también van allí.
 

@@ -52,7 +52,7 @@ Maahan asetettu konsoli valitsee sen tiedoston, joten espanjankielinen konsoli E
 Mitä pidetään ennallaan:
 
 - `{0}`, `{1}` ja niin edelleen, lisättävät arvot: nimi, koko, määrä. Niitä voi siirtää lauseen sisällä.
-- Sivun alareunan painikeselitteissä (`A select   B back`) painikkeiden nimet: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` ja `BACK`. Jokainen kohta alkaa painikkeillaan, ja kolme välilyöntiä erottaa kohdat: `A valitse   B takaisin`.
+- Sivun alareunan painikeselitteissä (`A select   B back`) painikkeiden nimet: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` ja `BACK`, sekä `LEFT`, `RIGHT`, `UP` ja `DOWN`, jotka piirretään nuolina. Näppäimen tai kaukosäätimen painikkeen jälkeen ne näytetään sen laitteen omina. Jokainen kohta alkaa painikkeillaan, ja kolme välilyöntiä erottaa kohdat: `A valitse   B takaisin`. Lause, jossa mainitaan painike (`Press A to ...`), säilyttää nimen kerran, omana sananaan, samasta syystä.
 - `Controls.Keyboard.Letters` on hakunäppäimistön näppäimet järjestyksessä, kymmenen riviä kohden: kielesi kirjaimet ja sitten numerot, kuten `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` suomelle tai ruotsille. Haku ohittaa tarkkeet, joten tavalliset kirjaimet löytävät myös tarkkeelliset nimet, ja Y hakusivulla avaa konsolin oman näppäimistön kaikkea muuta varten.
 - `Format.Date` ja `Format.DateTime` ovat tapa, jolla päivämäärä kirjoitetaan, .NETin mukautetussa muodossa: `dd.MM.yyyy` ja `dd.MM.yyyy HH:mm` suomelle. Jätä osien kirjaimet (`dd`, `MM`, `yyyy`, `HH`, `mm`) ja muuta järjestystä ja niiden välissä olevaa.
 

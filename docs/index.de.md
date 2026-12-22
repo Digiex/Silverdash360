@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 ist ein Dashboard für die Xbox 360: Es zeigt die Spiele und Apps auf Ihrer Konsole mit ihren Covern an und startet sie. Es spielt auch Ihre Musik, Videos und Bilder ab, von den Laufwerken der Konsole und von Medienservern in Ihrem Netzwerk, und gibt die Laufwerke der Konsole über FTP frei. Es ist in C# auf der konsoleneigenen Silverlight-Plattform mit [Silverlight360](https://github.com/Digiex/Silverlight360) geschrieben.
+Silverdash360 ist ein Dashboard für die Xbox 360: Es zeigt die Spiele und Apps auf Ihrer Konsole mit ihren Covern an und startet sie. Es spielt auch Ihre Musik, Videos und Bilder ab, von den Laufwerken der Konsole und von Medienservern in Ihrem Netzwerk, und gibt die Laufwerke der Konsole über FTP frei. Es ist in C# auf .NET 10 und Avalonia mit dem [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) geschrieben.
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 ist ein Dashboard für die Xbox 360: Es zeigt die Spiele und Apps 
 | ![Thema](images/theme.webp) | ![Themen-Editor](images/theme-editor.webp) |
 | Themen | Der Themen-Editor |
 
-## Was es kann
+## Was es kann { #what-it-does }
 
 - **Spiele und Apps**: alles, was auf der Festplatte und auf USB-Laufwerken installiert ist, Games on Demand, Arcade, Indie und Demos, Spiele der ersten Xbox und Homebrew in den Ordnern `Apps` und `Games`, mit Covern und Store-Details aus dem Xbox Marketplace. [Spiele und Apps](games-and-apps.md)
 - **Weiterspielen**: die zuletzt gespielten Titel und die Disc im Laufwerk, auf der Startseite.
@@ -26,9 +26,9 @@ Silverdash360 ist ein Dashboard für die Xbox 360: Es zeigt die Spiele und Apps 
 - **Updates**: Es meldet, wenn es eine neue Version gibt, und installiert sie. [Aktualisieren](updating.md)
 - **Willkommensbildschirm**: die grundlegenden Einstellungen beim ersten Start und die neuen nach einem Update. [Einstellungen](settings.md#welcome-screen)
 
-## Erste Schritte
+## Erste Schritte { #getting-started }
 
-1. [Installieren Sie es](install.md): Sie brauchen eine Xbox 360, auf der Homebrew läuft, das Basispaket von Digiex und das neueste Update von GitHub.
+1. [Installieren Sie es](install.md): Sie brauchen eine Xbox 360, auf der Homebrew läuft, und einen Download von GitHub.
 2. Finden Sie sich zurecht: [Bedienung](getting-around.md) erklärt die Steuerung.
 3. Wenn etwas nicht stimmt, lesen Sie [Fehlerbehebung](troubleshooting.md), und [melden Sie es](issues.md) auf GitHub, wenn es dort nicht steht. Ideen für Funktionen gehören auch dorthin.
 

@@ -5,7 +5,11 @@
 | Impostazione | |
 |---|---|
 | **Tema** | Gli sfondi e i colori: vedi [Temi](#themes) |
+| **Stile della dashboard** | L'hub di Silverdash360 o un altro stile installato, compare quando ce n'è uno: vedi [Stile della dashboard](#dashboard-style) |
+| Le impostazioni proprie dei plugin | Come quelle del plugin Weather, per i plugin che ne hanno |
+| **Plugin** | I plugin installati, compare quando ce ne sono: cosa aggiunge ciascuno e le sue impostazioni, e un interruttore per disattivarlo. Vedi [Il negozio](store.md) per ottenerli |
 | **Lingua** | La lingua in cui è Silverdash360: quella della console, scelta come la scelgono le sue app, o un'altra per cui esiste una traduzione. Silverdash360 si riavvia in quella scelta: vedi [Traduzione](translating.md#which-language-is-shown) |
+| **Imposta l'orologio da Internet** | Imposta l'orologio della console quando è chiaramente sbagliato: vedi [L'orologio](#the-clock) |
 | **Impostazioni di sistema** | Le impostazioni della console stessa, come le ha Xbox Dashboard: vedi [Impostazioni di sistema](#system-settings) |
 | **Periferiche di memorizzazione** | Tutto ciò che è memorizzato, dal più grande |
 | **Cerca** | Trova un gioco o un'app |
@@ -19,9 +23,9 @@
 | **Accedi** | Esegue l'accesso con un profilo |
 | **Versione del sistema**, **Ora della console** | Quelle della console |
 | **In esecuzione come titolo**, **In esecuzione da** | L'ID del titolo con cui gira Silverdash360, e la sua cartella |
-| **Versione** | La versione, la build e il commit di Silverdash360 |
+| **Versione** | La versione, la build e il commit di Silverdash360. Dice anche quando mancano alcuni dei file di Silverdash360: in quel caso, installala di nuovo |
 | **Cerca aggiornamenti** | Cerca una nuova versione: vedi [Aggiornamento](updating.md) |
-| **XboxNGen** | Compare quando il codice di Silverdash360 gira compilato, come codice nativo creato da [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) |
+| **Informazioni su Silverdash360**, **Digiex**, **Creato con Xbox360ADK** | Dove si trovano sul web Silverdash360, chi la crea e il kit con cui è fatta |
 | **Torna a Xbox Dashboard** | Lascia Silverdash360 per la dashboard della console stessa, come fa **Xbox Dashboard** in app, anche dove Silverdash360 è la dashboard predefinita |
 | **Server di debug** | Per test e sviluppo, disattivato finché non lo attivi: vedi [Server di debug](#debug-server). Quando è attivo, chiunque sulla tua rete può controllare Silverdash360 |
 
@@ -56,11 +60,21 @@ Compare solo ciò che hanno il tuo cavo, la tua TV e la tua regione, come in Xbo
 
 Dispositivi collegati non c'è ancora, né i test PC e Windows Media Center delle Impostazioni di rete, le reti ad hoc e i bridge wireless.
 
+## L'orologio { #the-clock }
+
+Una console rimasta senza corrente può riaccendersi con l'orologio sbagliato di anni, e allora non funziona nessuna connessione sicura: niente copertine, niente negozio, niente aggiornamenti. Con **Imposta l'orologio da Internet** attivo, com'è finché non lo disattivi, Silverdash360 interroga un server dell'ora su Internet quando l'orologio è indietro rispetto alla tua versione di Silverdash360, e lo imposta. Altrimenti non tocca l'orologio. Il fuso orario e l'ora legale sono quelli delle impostazioni della console stessa.
+
+Ore e date sono scritte come si usa nella tua lingua e nel tuo paese, e l'orologio dell'hub segue il **Formato ora** della console.
+
+## Stile della dashboard { #dashboard-style }
+
+Uno stile della dashboard sostituisce tutto l'aspetto, con gli stessi giochi, app, contenuti multimediali e impostazioni. **Stile della dashboard** elenca quelli nella cartella di Silverdash360, e A su uno riavvia Silverdash360 con quello stile. Un nuovo stile viene prima compilato per la console, cosa che richiede un po' di tempo una volta sola. Se uno stile non si avvia, Silverdash360 mostra il proprio hub, dice perché e non riprova quello stile finché non lo scegli di nuovo o non viene aggiornato.
+
 ## Schermata di benvenuto { #welcome-screen }
 
 ![Benvenuto](images/welcome.webp)
 
-La schermata di benvenuto, **Benvenuto in Silverdash360**, si apre al primo avvio con le impostazioni di base: se il server FTP si avvia con Silverdash360 e, se sì, il suo nome utente e la sua password. Si apre di nuovo dopo un aggiornamento che aggiunge impostazioni di base, con quelle segnate come **nuovo**. Continua o B prosegue verso Silverdash360. **Schermata di benvenuto** nelle impostazioni la apre in qualsiasi momento.
+La schermata di benvenuto, **Benvenuto in Silverdash360**, si apre al primo avvio con le impostazioni di base: la lingua, l'impostazione dell'orologio da Internet e se il server FTP si avvia con Silverdash360, con il suo nome utente e la sua password in quel caso. Si apre di nuovo dopo un aggiornamento che aggiunge impostazioni di base, con quelle segnate come **nuovo**: succede quindi dopo il passaggio dalla 0.5.0 o precedente. Continua o B prosegue verso Silverdash360. **Schermata di benvenuto** nelle impostazioni la apre in qualsiasi momento.
 
 ## Temi { #themes }
 
@@ -90,7 +104,7 @@ Tutto ciò che è memorizzato sulla console, dal più grande, per tipo: giochi, 
 
 ## Esplora file { #file-browser }
 
-Tutte le cartelle e i file sulle unità della console. A apre una cartella, riproduce un brano, un video o un'immagine, o avvia un `.xex`, o un `.xbe` della prima Xbox nell'emulatore della console. Un pacchetto di contenuti mostra il suo nome e la sua immagine.
+Tutte le cartelle e i file sulle unità della console. A apre una cartella, riproduce un brano, un video o un'immagine, o avvia un `.xex`, o un `.xbe` della prima Xbox nell'emulatore della console. Un pacchetto di contenuti mostra il suo nome e la sua immagine. Un `.xex` o un `.xbe` mostra l'icona del suo gioco o della sua app: la propria quando il file si può leggere, altrimenti quella della raccolta o, con la console connessa a Internet, quella di x360db. I file della maggior parte dei giochi sono crittografati, quindi le loro vengono da queste ultime due.
 
 Y su un `.xex` o un `.xbe` lo aggiunge alla raccolta, ovunque si trovi: scegli **Giochi** o **App** per lo scaffale in cui viene elencato. Y su uno aggiunto in precedenza lo sposta sull'altro scaffale, oppure **Rimuovi dalla raccolta** lo toglie di nuovo; il file stesso resta dov'è. Vedi [Cosa viene elencato](games-and-apps.md#whats-listed).
 

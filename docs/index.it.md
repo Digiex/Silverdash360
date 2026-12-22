@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 è una dashboard per Xbox 360: elenca i giochi e le app della tua console, con le loro copertine, e li avvia. Riproduce anche la tua musica, i tuoi video e le tue immagini, dalle unità della console e dai server multimediali della tua rete, e condivide le unità della console via FTP. È scritta in C# sulla piattaforma Silverlight della console stessa, con [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 è una dashboard per Xbox 360: elenca i giochi e le app della tua console, con le loro copertine, e li avvia. Riproduce anche la tua musica, i tuoi video e le tue immagini, dalle unità della console e dai server multimediali della tua rete, e condivide le unità della console via FTP. È scritta in C# su .NET 10 e Avalonia, con [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 è una dashboard per Xbox 360: elenca i giochi e le app della tua 
 | ![Tema](images/theme.webp) | ![Editor dei temi](images/theme-editor.webp) |
 | Temi | L'editor dei temi |
 
-## Cosa fa
+## Cosa fa { #what-it-does }
 
 - **Giochi e app**: tutto ciò che è installato sul disco rigido e sulle unità USB, Games on Demand, Arcade, Indie e demo, giochi della prima Xbox, e homebrew nelle cartelle `Apps` e `Games`, con copertine e dettagli dello store dall'Xbox Marketplace. [Giochi e app](games-and-apps.md)
 - **Riprendi a giocare**: gli ultimi titoli che hai giocato, e il disco nell'unità, nella pagina iniziale.
@@ -26,9 +26,9 @@ Silverdash360 è una dashboard per Xbox 360: elenca i giochi e le app della tua 
 - **Aggiornamenti**: ti avvisa quando c'è una nuova versione e la installa. [Aggiornamento](updating.md)
 - **Schermata di benvenuto**: le impostazioni di base al primo avvio, e quelle nuove dopo un aggiornamento. [Impostazioni](settings.md#welcome-screen)
 
-## Per iniziare
+## Per iniziare { #getting-started }
 
-1. [Installala](install.md): serve una Xbox 360 che esegue homebrew, il pacchetto base da Digiex e l'ultimo aggiornamento da GitHub.
+1. [Installala](install.md): serve una Xbox 360 che esegue homebrew e un solo download da GitHub.
 2. Orientati: [Muoversi](getting-around.md) spiega i comandi.
 3. Se qualcosa non va, consulta [Risoluzione dei problemi](troubleshooting.md), e [segnalalo](issues.md) su GitHub se non è lì. Anche le idee per nuove funzioni vanno lì.
 

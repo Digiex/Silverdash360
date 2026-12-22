@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 是 Xbox 360 的儀表板：它列出主機上的遊戲和應用程式，附上封面，並啟動它們。它也能播放主機磁碟機和網路上媒體伺服器中的音樂、影片和圖片，並透過 FTP 分享主機的磁碟機。它以 C# 撰寫，透過 [Silverlight360](https://github.com/Digiex/Silverlight360) 在主機本身的 Silverlight 平台上執行。
+Silverdash360 是 Xbox 360 的儀表板：它列出主機上的遊戲和應用程式，附上封面，並啟動它們。它也能播放主機磁碟機和網路上媒體伺服器中的音樂、影片和圖片，並透過 FTP 分享主機的磁碟機。它以 C# 撰寫，透過 [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) 在 .NET 10 和 Avalonia 上執行。
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 是 Xbox 360 的儀表板：它列出主機上的遊戲和應用�
 | ![主題](images/theme.webp) | ![主題編輯器](images/theme-editor.webp) |
 | 主題 | 主題編輯器 |
 
-## 功能
+## 功能 { #what-it-does }
 
 - **遊戲和應用程式**：硬碟和 USB 磁碟機上安裝的所有內容，包括隨選遊戲、Arcade、獨立製作遊戲和試玩版、Xbox 第一代遊戲，以及 `Apps` 和 `Games` 資料夾中的自製內容，並附上 Xbox Marketplace 的封面和商店詳細資料。[遊戲和應用程式](games-and-apps.md)
 - **繼續遊玩**：首頁上顯示您最近玩過的項目，以及光碟機中的光碟。
@@ -26,9 +26,9 @@ Silverdash360 是 Xbox 360 的儀表板：它列出主機上的遊戲和應用�
 - **更新**：有新版本時會通知您並安裝。[更新](updating.md)
 - **歡迎畫面**：第一次啟動時的基本設定，以及更新後的新設定。[設定](settings.md#welcome-screen)
 
-## 開始使用
+## 開始使用 { #getting-started }
 
-1. [安裝](install.md)：需要可執行自製程式的 Xbox 360、Digiex 的基本套件，以及 GitHub 上的最新更新。
+1. [安裝](install.md)：需要可執行自製程式的 Xbox 360，以及從 GitHub 下載的一個檔案。
 2. 熟悉操作：[基本操作](getting-around.md) 介紹了控制方式。
 3. 如果有問題，請參閱 [疑難排解](troubleshooting.md)；如果那裡沒有，請到 GitHub 上 [回報](issues.md)。功能建議也請提交到那裡。
 

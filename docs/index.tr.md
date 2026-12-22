@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360, Xbox 360 için bir panodur: konsolunuzdaki oyunları ve uygulamaları kapak görselleriyle listeler ve başlatır. Ayrıca müziklerinizi, videolarınızı ve resimlerinizi konsolun sürücülerinden ve ağınızdaki medya sunucularından oynatır, konsolun sürücülerini de FTP üzerinden paylaşır. Konsolun kendi Silverlight platformu üzerinde, [Silverlight360](https://github.com/Digiex/Silverlight360) ile C# dilinde yazılmıştır.
+Silverdash360, Xbox 360 için bir panodur: konsolunuzdaki oyunları ve uygulamaları kapak görselleriyle listeler ve başlatır. Ayrıca müziklerinizi, videolarınızı ve resimlerinizi konsolun sürücülerinden ve ağınızdaki medya sunucularından oynatır, konsolun sürücülerini de FTP üzerinden paylaşır. .NET 10 ve Avalonia üzerinde, [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) ile C# dilinde yazılmıştır.
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360, Xbox 360 için bir panodur: konsolunuzdaki oyunları ve uygulamal
 | ![Tema](images/theme.webp) | ![Tema düzenleyici](images/theme-editor.webp) |
 | Temalar | Tema düzenleyici |
 
-## Neler yapar
+## Neler yapar { #what-it-does }
 
 - **Oyunlar ve uygulamalar**: sabit diskte ve USB sürücülerde yüklü olan her şey; İsteğe Bağlı Oyunlar, Arcade, Indie ve demolar, Orijinal Xbox oyunları ve `Apps` ile `Games` klasörlerindeki homebrew, Xbox Marketplace'ten kapak görselleri ve mağaza ayrıntılarıyla birlikte. [Oyunlar ve uygulamalar](games-and-apps.md)
 - **Kaldığın yerden devam et**: en son oynadığınız oyunlar ve sürücüdeki disk, ana sayfada.
@@ -26,9 +26,9 @@ Silverdash360, Xbox 360 için bir panodur: konsolunuzdaki oyunları ve uygulamal
 - **Güncelleştirmeler**: yeni bir sürüm çıktığında size bildirir ve yükler. [Güncelleştirme](updating.md)
 - **Hoş geldiniz ekranı**: ilk başlatmada temel ayarlar, bir güncelleştirmeden sonra da yeni ayarlar. [Ayarlar](settings.md#welcome-screen)
 
-## Başlarken
+## Başlarken { #getting-started }
 
-1. [Kurun](install.md): homebrew çalıştıran bir Xbox 360, Digiex'ten temel paket ve GitHub'dan en son güncelleştirme gerekir.
+1. [Kurun](install.md): homebrew çalıştıran bir Xbox 360 ve GitHub'dan tek bir indirme gerekir.
 2. Yolunuzu bulun: kontroller [Gezinme](getting-around.md) sayfasında.
 3. Bir şey yolunda gitmiyorsa [Sorun giderme](troubleshooting.md) sayfasına bakın, orada yoksa GitHub'da [bildirin](issues.md). Özellik fikirleri de oraya.
 

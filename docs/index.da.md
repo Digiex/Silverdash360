@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 er et dashboard til Xbox 360: det viser spillene og apps på din konsol, med deres omslagsbilleder, og starter dem. Det afspiller også din musik, dine videoer og billeder, fra konsollens drev og fra medieservere på dit netværk, og deler konsollens drev over FTP. Det er skrevet i C# på konsollens egen Silverlight-platform med [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 er et dashboard til Xbox 360: det viser spillene og apps på din konsol, med deres omslagsbilleder, og starter dem. Det afspiller også din musik, dine videoer og billeder, fra konsollens drev og fra medieservere på dit netværk, og deler konsollens drev over FTP. Det er skrevet i C# på .NET 10 og Avalonia med [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 er et dashboard til Xbox 360: det viser spillene og apps på din k
 | ![Tema](images/theme.webp) | ![Temaeditor](images/theme-editor.webp) |
 | Temaer | Temaeditoren |
 
-## Hvad det gør
+## Hvad det gør { #what-it-does }
 
 - **Spil og apps**: alt, der er installeret på harddisken og USB-drev, Games on Demand, Arcade, Indie og demoer, spil til original Xbox og homebrew i mapperne `Apps` og `Games`, med omslagsbilleder og butiksoplysninger fra Xbox Marketplace. [Spil og apps](games-and-apps.md)
 - **Fortsæt**: de titler, du spillede sidst, og disken i drevet, på startsiden.
@@ -26,9 +26,9 @@ Silverdash360 er et dashboard til Xbox 360: det viser spillene og apps på din k
 - **Opdateringer**: det siger til, når der er en ny version, og installerer den. [Opdatering](updating.md)
 - **Velkomstskærm**: de grundlæggende indstillinger ved første start, og de nye efter en opdatering. [Indstillinger](settings.md#welcome-screen)
 
-## Kom i gang
+## Kom i gang { #getting-started }
 
-1. [Installer det](install.md): det kræver en Xbox 360, der kører homebrew, basispakken fra Digiex og den nyeste opdatering fra GitHub.
+1. [Installer det](install.md): det kræver en Xbox 360, der kører homebrew, og én download fra GitHub.
 2. Find rundt: [Find rundt](getting-around.md) viser betjeningen.
 3. Hvis noget ikke er, som det skal være, så se [Fejlfinding](troubleshooting.md), og [rapporter det](issues.md) på GitHub, hvis det ikke står der. Idéer til funktioner hører også til der.
 

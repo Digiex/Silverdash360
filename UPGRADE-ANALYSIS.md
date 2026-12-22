@@ -4,7 +4,7 @@ Date: 2026-12-13
 
 ## Status of every item
 
-As of 2026-12-21: 42 fixed, 28 partly, 3 with the code done but not tested, 1 as intended, 22 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked, and docs fixed only in English.
+As of 2026-12-22: 46 fixed, 25 partly, 3 with the code done but not tested, 1 as intended, 21 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked.
 
 | Item | What | Severity | Fixed | Note |
 |---|---|---|---|---|
@@ -84,12 +84,12 @@ As of 2026-12-21: 42 fixed, 28 partly, 3 with the code done but not tested, 1 as
 | [4.19](#risk-relay) | The plugin relay replays plugin headers to anyone who holds a run's token, and caps HLS at 3 Mbit/s | Low | No |  |
 | [4.20](#risk-plugin-strings) | The bundled plugins have no translations, and plugin text outside the font subsets shows boxes | Low | No |  |
 | [4.21](#risk-log-growth) | `default.log` grows without limit, and past 1 MB a heartbeat line can stall the UI thread | Low | **Yes** |  |
-| [5.1](#docs-install) | The installing page, README and site home still send users to the Silverlight base package, and nothing says which of the three release zips to download | High | Partial | English done; translations old |
-| [5.2](#docs-updating) | updating.md does not describe the move from 0.5.0 and still gives XboxNGen and NativeImage.txt advice that is now harmful | High | Partial | English done; translations old |
-| [5.3](#docs-troubleshooting) | Troubleshooting checks for Silverlight runtime files, and covers none of the Avalonia build's failures, escape hatches or new files | High | Partial | English done; translations old |
-| [5.4](#docs-media) | The media docs, in all languages, still describe the Silverlight player | Medium | Partial | English text done; translations and screenshots old |
-| [5.5](#docs-settings) | The settings and getting-around pages are out of date: XboxNGen is still listed, new entries are missing, there are now seven sections, and the keyboard is described wrongly | Medium | Partial | English done; translations old |
-| [5.6](#docs-translations) | The store page has no translations and its menu label is untranslated, and the planned doc rewrites need a full translation pass | Medium | No |  |
+| [5.1](#docs-install) | The installing page, README and site home still send users to the Silverlight base package, and nothing says which of the three release zips to download | High | **Yes** | |
+| [5.2](#docs-updating) | updating.md does not describe the move from 0.5.0 and still gives XboxNGen and NativeImage.txt advice that is now harmful | High | **Yes** | |
+| [5.3](#docs-troubleshooting) | Troubleshooting checks for Silverlight runtime files, and covers none of the Avalonia build's failures, escape hatches or new files | High | **Yes** | |
+| [5.4](#docs-media) | The media docs, in all languages, still describe the Silverlight player | Medium | Partial | Text done in every language; screenshots old |
+| [5.5](#docs-settings) | The settings and getting-around pages are out of date: XboxNGen is still listed, new entries are missing, there are now seven sections, and the keyboard is described wrongly | Medium | **Yes** | Settings screenshots not retaken |
+| [5.6](#docs-translations) | The store page has no translations and its menu label is untranslated, and the planned doc rewrites need a full translation pass | Medium | Partial | The menu labels are translated; the store and PC pages are English everywhere |
 | [5.7](#docs-translating) | The translating guide describes Silverlight fonts, platform strings and deleted tools, and the clipping check translators relied on is gone | Medium | No |  |
 | [5.8](#docs-dev) | The development and contributing docs give the Silverlight build steps and name tools that are gone | Medium | No |  |
 | [5.9](#docs-release) | Release tooling lacks 0.5.0's guards: no notes, no asset upload or order check, no clean-tree or version check, no zip validation, and it builds against a local ADK clone | Medium | **Yes** |  |
@@ -1494,7 +1494,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-install"></a>
 **5.1 The installing page, README and site home still send users to the Silverlight base package, and nothing says which of the three release zips to download**
 
-- **Status:** Fixed in English (917f50c). The translated pages still have the old text.
+- **Status:** Fixed in English (917f50c). The translated pages have it too since 2026-12-22, in all 22 languages.
 - **Severity:** High
 - **Who it affects:** Every new user.
 - **What happens:**
@@ -1512,7 +1512,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-updating"></a>
 **5.2 updating.md does not describe the move from 0.5.0 and still gives XboxNGen and NativeImage.txt advice that is now harmful**
 
-- **Status:** Fixed in English (917f50c). The translated pages still have the old text.
+- **Status:** Fixed in English (917f50c). The translated pages have it too since 2026-12-22, in all 22 languages.
 - **Severity:** High
 - **Who it affects:** Every 0.5.0 user, and users who update by hand.
 - **What happens:**
@@ -1535,7 +1535,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-troubleshooting"></a>
 **5.3 Troubleshooting checks for Silverlight runtime files, and covers none of the Avalonia build's failures, escape hatches or new files**
 
-- **Status:** Fixed in English (2026-12-16, b5a8fd7): `docs/troubleshooting.md` is rewritten for the Avalonia build, with `plugins-off`, `shell-hub`, the restart for compiling a plugin, `display-mode.txt`, the clock, video, the files in `Data` and the logs. The translated pages still have the old text.
+- **Status:** Fixed in English (2026-12-16, b5a8fd7): `docs/troubleshooting.md` is rewritten for the Avalonia build, with `plugins-off`, `shell-hub`, the restart for compiling a plugin, `display-mode.txt`, the clock, video, the files in `Data` and the logs. The translated pages have it too since 2026-12-22, in all 22 languages.
 - **Severity:** High
 - **Who it affects:** Users whose install fails.
 - **What happens:**
@@ -1566,7 +1566,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-media"></a>
 **5.4 The media docs, in all languages, still describe the Silverlight player**
 
-- **Status:** Partly fixed (2026-12-16, b5a8fd7): the English text describes the new player, its formats and the media servers. The screenshots and the translated pages are still old.
+- **Status:** Partly fixed (2026-12-16, b5a8fd7): the English text describes the new player, its formats and the media servers. The translated pages do too since 2026-12-22. The screenshots are still old.
 - **Severity:** Medium
 - **Who it affects:** Media users.
 - **What happens:**
@@ -1581,7 +1581,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-settings"></a>
 **5.5 The settings and getting-around pages are out of date: XboxNGen is still listed, new entries are missing, there are now seven sections, and the keyboard is described wrongly**
 
-- **Status:** Fixed in English (2026-12-16, 0b7e7f1): settings.md and getting-around.md describe the settings, styles, plugins, clock, sections, keyboard and remote as they are. The translated pages still have the old text.
+- **Status:** Fixed in English (2026-12-16, 0b7e7f1): settings.md and getting-around.md describe the settings, styles, plugins, clock, sections, keyboard and remote as they are. The translated pages have it too since 2026-12-22, in all 22 languages.
 - **Severity:** Medium
 - **Who it affects:** All users.
 - **What happens:**

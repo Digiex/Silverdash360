@@ -10,9 +10,10 @@ Se [Feilsøking](troubleshooting.md) først. Hvis det ikke står der, [rapporter
 
 - **Hva som skjedde**, og hva du ventet i stedet.
 - **Hvordan få det til å skje**: delen, siden eller tittelen, og knappene du trykket på.
-- **Versjonen**: **Versjon** i innstillingene, for eksempel `0.1.2, build 77 (commit 3c4fe74)`. Det lønner seg å oppdatere til den [nyeste versjonen](updating.md) først, i tilfelle det allerede er rettet.
-- **Konsollen**: **Systemversjon** i innstillingene.
-- **Loggen**, hvis du kan: `Data\Logs\silverdash.log.last` i mappen til Silverdash360, fra kjøringen som gikk galt, eller `silverdash.log` mens det fortsatt kjører. Kopier den av med [FTP-serveren](settings.md#ftp-server), og dra den inn i skjemaet. Den inneholder gamertaggen din og navnene på spillene og appene dine.
+- **Versjonen**: **Versjon** i innstillingene, for eksempel `1.0.0, bygg 700 (commit 3c4fe74)`, og om det begynte etter en oppdatering fra 0.5.0 eller eldre. Det lønner seg å oppdatere til den [nyeste versjonen](updating.md) først, i tilfelle det allerede er rettet.
+- **Konsollen**: **Systemversjon** i innstillingene, og om det er en vanlig konsoll (RGH, JTAG), en utviklingskonsoll eller emulatoren xenia.
+- **Dashbordstilen og programtilleggene** du har, hvis noen: begge står i innstillingene. Det hjelper mye å vite om det skjer uten dem også: se [Feilsøking](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **Loggen**, hvis du kan: `Data\Logs\silverdash.log.last` i mappen til Silverdash360, fra kjøringen som gikk galt, eller `silverdash.log` mens det fortsatt kjører. Hvis Silverdash360 lukket seg selv eller ikke starter, legg ved `default.log` (eller `default.log.last`, fra forrige kjøring) ved siden av `default.xex`, og et bilde av meldingen konsollen viste, hvis den gjorde det. Kopier dem av med [FTP-serveren](settings.md#ftp-server), og dra dem inn i skjemaet. De inneholder gamertaggen din og navnene på spillene og appene dine.
 
 Et skjermbilde eller et bilde av skjermen hjelper også.
 

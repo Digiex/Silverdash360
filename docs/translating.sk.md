@@ -52,7 +52,7 @@ Konzola nastavená na krajinu vyberie jej súbor, takže španielska konzola v �
 Čo treba nechať, ako je:
 
 - `{0}`, `{1}` a tak ďalej, vkladané hodnoty: názov, veľkosť, počet. V rámci vety sa môžu presúvať.
-- V legendách tlačidiel v dolnej časti stránky (`A select   B back`) názvy tlačidiel: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` a `BACK`. Každá položka začína svojimi tlačidlami a položky oddeľujú tri medzery: `A valitse   B takaisin`.
+- V legendách tlačidiel v dolnej časti stránky (`A select   B back`) názvy tlačidiel: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` a `BACK` a tiež `LEFT`, `RIGHT`, `UP` a `DOWN`, ktoré sa kreslia ako šípky. Po stlačení klávesu alebo tlačidla diaľkového ovládača sa zobrazujú ako tlačidlá daného zariadenia. Každá položka začína svojimi tlačidlami a položky oddeľujú tri medzery: `A valitse   B takaisin`. Veta, ktorá uvádza tlačidlo (`Press A to ...`), z rovnakého dôvodu ponechá jeho názov raz, ako samostatné slovo.
 - `Controls.Keyboard.Letters` sú klávesy klávesnice hľadania, v poradí, desať v riadku: písmená vášho jazyka a potom číslice, napríklad `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` pre fínčinu alebo švédčinu. Hľadanie ignoruje diakritiku, takže písmená bez diakritiky nájdu aj názvy s diakritikou, a Y na stránke hľadania otvorí vlastnú klávesnicu konzoly na všetko ostatné.
 - `Format.Date` a `Format.DateTime` určujú, ako sa píše dátum, vo vlastnom formáte .NET: `dd.MM.yyyy` a `dd.MM.yyyy HH:mm` pre fínčinu. Písmená pre časti (`dd`, `MM`, `yyyy`, `HH`, `mm`) nechajte a meňte ich poradie a to, čo je medzi nimi.
 

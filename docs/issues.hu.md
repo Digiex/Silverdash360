@@ -10,9 +10,10 @@ Először nézd meg a [Hibaelhárítás](troubleshooting.md) oldalt. Ha nincs ot
 
 - **Mi történt**, és mit vártál helyette.
 - **Hogyan idézhető elő**: a rész, az oldal vagy a cím, és a gombok, amelyeket megnyomtál.
-- **A verzió**: a beállításokban a **Verzió**, például `0.1.2, build 77 (commit 3c4fe74)`. Érdemes előbb a [legújabb verzióra](updating.md) frissíteni, hátha már javították.
-- **A konzol**: a beállításokban a **Rendszerverzió**.
-- **A napló**, ha tudod: a Silverdash360 mappájában a `Data\Logs\silverdash.log.last` a hibás futásból, vagy a `silverdash.log`, amíg még fut. Másold le az [FTP-kiszolgálóval](settings.md#ftp-server), és húzd bele az űrlapba. Benne van a gamertaged, valamint a játékaid és alkalmazásaid neve.
+- **A verzió**: a beállításokban a **Verzió**, például `1.0.0, build 700 (commit 3c4fe74)`, és hogy a hiba egy 0.5.0-s vagy régebbi verzióról való frissítés után kezdődött-e. Érdemes előbb a [legújabb verzióra](updating.md) frissíteni, hátha már javították.
+- **A konzol**: a beállításokban a **Rendszerverzió**, és hogy bolti konzol (RGH, JTAG), fejlesztői készlet vagy a xenia emulátor-e.
+- **Az irányítópult stílusa és a beépülő modulok**, ha vannak: mindkettő a beállításokban látható. Sokat segít, ha tudjuk, hogy nélkülük is előfordul-e: lásd: [Hibaelhárítás](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **A napló**, ha tudod: a Silverdash360 mappájában a `Data\Logs\silverdash.log.last` a hibás futásból, vagy a `silverdash.log`, amíg még fut. Ha a Silverdash360 magától bezárult vagy nem indul el, add hozzá a `default.xex` melletti `default.log` fájlt (vagy az előző futásból a `default.log.last` fájlt), és egy fényképet a konzol üzenetéről, ha volt ilyen. Másold le őket az [FTP-kiszolgálóval](settings.md#ftp-server), és húzd bele őket az űrlapba. Bennük van a gamertaged, valamint a játékaid és alkalmazásaid neve.
 
 Egy képernyőkép vagy egy fénykép a képernyőről is segít.
 

@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 is a dashboard for the Xbox 360: it lists the games and apps on your console, with their box art, and starts them. It also plays your music, videos and pictures, from the console's drives and from media servers on your network, and shares the console's drives over FTP. It's written in C# on the console's own Silverlight platform with [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 is a dashboard for the Xbox 360: it lists the games and apps on your console, with their box art, and starts them. It also plays your music, videos and pictures, from the console's drives and from media servers on your network, and shares the console's drives over FTP. It's written in C# on .NET 10 and Avalonia, with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|

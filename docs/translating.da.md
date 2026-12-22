@@ -52,7 +52,7 @@ En konsol, der er indstillet til et land, vælger dets fil, så en spansk konsol
 Hvad der skal blive, som det er:
 
 - `{0}`, `{1}` og så videre, de værdier, der sættes ind: et navn, en størrelse, et antal. De kan flyttes inden for sætningen.
-- I knapforklaringerne nederst på en side (`A select   B back`) knappernes navne: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` og `BACK`. Hvert punkt starter med sine knapper, og tre mellemrum adskiller punkterne: `A valitse   B takaisin`.
+- I knapforklaringerne nederst på en side (`A select   B back`) knappernes navne: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` og `BACK` samt `LEFT`, `RIGHT`, `UP` og `DOWN`, der tegnes som pile. Efter en tast eller en knap på en fjernbetjening vises de som den enheds. Hvert punkt starter med sine knapper, og tre mellemrum adskiller punkterne: `A valitse   B takaisin`. En sætning, der nævner en knap (`Press A to ...`), beholder af samme grund navnet én gang, som et ord for sig selv.
 - `Controls.Keyboard.Letters` er søgetastaturets taster, i rækkefølge, ti pr. række: dit sprogs bogstaver og derefter cifrene, for eksempel `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` for finsk eller svensk. Søgning ser bort fra accenter, så almindelige bogstaver også finder navne med accenter, og Y på søgesiden åbner konsollens eget tastatur til alt andet.
 - `Format.Date` og `Format.DateTime` er, hvordan en dato skrives, i .NET's brugerdefinerede format: `dd.MM.yyyy` og `dd.MM.yyyy HH:mm` for finsk. Lad bogstaverne for delene (`dd`, `MM`, `yyyy`, `HH`, `mm`) være, og ændr rækkefølgen og det, der står imellem dem.
 

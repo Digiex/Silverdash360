@@ -1,4 +1,4 @@
-# Päivittäminen
+# Päivittäminen { #updating }
 
 Silverdash360 etsii uutta versiota GitHubista muutama sekunti käynnistymisensä jälkeen, kun olet jättänyt ohjaimen hetkeksi rauhaan. Konsolin on oltava yhteydessä internetiin; Xbox LIVEä se ei tarvitse.
 
@@ -6,36 +6,44 @@ Kun uusi versio on saatavilla, se näyttää, mitä siinä on uutta, ja kysyy:
 
 | Valinta | |
 |---|---|
-| **Päivitä nyt** | Lataa uuden version, asentaa sen ja käynnistää sen. Se vie muutaman sekunnin. |
+| **Päivitä nyt** | Lataa uuden version, asentaa sen ja käynnistää sen. |
 | **Myöhemmin** (tai B) | Kysyy uudelleen, kun Silverdash360 käynnistyy seuraavan kerran. |
 | **Ohita tämä versio** | Ei kysy tästä versiosta enää. Uudempaa tarjotaan tavalliseen tapaan. |
 
 **Etsi päivityksiä** asetuksissa etsii milloin tahansa ja tarjoaa myös ohittamasi version.
 
-## Miten päivitys asentuu
+## Miten päivitys asentuu { #how-an-update-installs }
 
-Päivitys tarkistetaan GitHubin julkaisua vasten ennen kuin mitään muutetaan: sen koon ja SHA-256:n on täsmättävä. Sitten Silverdash360 sijoittaa jokaisen uuden tiedoston korvattavan tiedoston viereen, vaihtaa ne keskenään ja käynnistyy uudelleen. Julkaisun native image, `Silverdash360.ni.dll` (Silverdash360:n koodi käännettynä [XboxNGenillä](https://github.com/Digiex/Silverlight360-XboxNGen), joka toimii paljon nopeammin), asennetaan vain, kun konsolissa on se runtime, jolle se käännettiin, eli peruspaketin; muuten Silverdash360 jättää sen pois ja toimii ilman sitä, hitaammin. Jos jokin vaihe epäonnistuu, vanhat tiedostot palautetaan ja se jatkaa kuten ennenkin. Asetuksesi ja kirjastosi `Data`-kansiossa pysyvät ennallaan.
+Silverdash360 lataa julkaisun tiedoston `Silverdash360-Xbox360-<version>.zip` ja tarkistaa sen GitHubin julkaisua vasten ennen kuin mitään muutetaan: sen koon ja SHA-256:n on täsmättävä. Sitten se sijoittaa jokaisen uuden tiedoston korvattavan tiedoston viereen, vaihtaa ne keskenään ja käynnistyy uudelleen. Zipissä on koko Silverdash360, myös sen käyttämä runtime ja sen käännetty koodi, joten kaikki osat vaihtuvat yhdessä. Jos jokin vaihe epäonnistuu, vanhat tiedostot palautetaan ja se jatkaa kuten ennenkin. Asetuksesi ja kirjastosi `Data`-kansiossa pysyvät ennallaan.
 
-## Päivittäminen käsin
+Korvatut tiedostot ja kirjastot, joita uusi versio ei enää käytä, siirtyvät `bak`-kansioon `default.xex`:n viereen. Siinä on edellinen versiosi seuraavaan päivitykseen asti, joten voit [palata siihen](troubleshooting.md#going-back-to-the-version-before). Voit poistaa kansion.
 
-Jos konsoli ei ole internetissä tai haluat pitää PC:llä olevan Silverdash360-kopion ajan tasalla, päivitä peruspaketti PC:llä ja kopioi se konsolille. Kaikilla julkaisuilla ei ole uutta peruspakettia, joten juuri ladattukin peruspaketti pitää päivittää.
+## Versiosta 0.5.0 tai vanhemmasta { #from-050-or-older }
 
-Automaattisesti peruspaketin skripteillä: sen `Silverdash360`-kansion vieressä ovat `install_updates.cmd` ja `install_updates.command`, jotka lataavat uusimman julkaisun GitHubista, tarkistavat sen ja kopioivat sen tiedostot kansioon.
+Versiot 0.5.0:aan asti toimivat Silverlightilla. Niiden päivitystoiminto ei osaa asentaa uutta versiota suoraan, joten päivitys tehdään kahdessa vaiheessa, jotka molemmat sujuvat itsestään:
 
-- **Windows 10 tai uudempi**: kaksoisnapsauta `install_updates.cmd`.
-- **macOS 12 tai uudempi**: kaksoisnapsauta `install_updates.command`. Jos macOS sanoo, ettei se voi tarkistaa sitä haittaohjelmien varalta, napsauta sitä hiiren oikealla painikkeella, valitse **Avaa** ja sitten uudelleen **Avaa**; tai suorita `bash install_updates.command` Päätteessä.
+1. Vanha versio tarjoaa päivitystä tavalliseen tapaan. **Päivitä nyt** asentaa julkaisusta tiedoston `AutoUpdate.zip`, viimeisen Silverlight-version (0.5.1), jonka ainoa tehtävä on siirtyä eteenpäin, ja käynnistää sen.
+2. Muutama sekunti hubin ilmestymisen jälkeen 0.5.1 lataa tiedoston `Silverdash360-Xbox360-<version>.zip`, asentaa sen kysymättä ja käynnistää uuden version. Se vie minuutin tai kaksi, USB-asemalta kauemmin.
 
-Tai käsin:
+Jos siirryit versioon 0.5.1 ennen uuden version ilmestymistä, se tarjoaa sitä kuten mitä tahansa päivitystä, yllä olevin valinnoin.
 
-1. Lataa [uusimman julkaisun](https://github.com/Digiex/Silverdash360/releases/latest) zip GitHubista, esimerkiksi `Silverdash360-0.5.0.zip`.
-2. Pura kaikki sen sisältö `Silverdash360`-kansioon ja korvaa siellä olevat tiedostot. `LICENSE.md`, `INSTALL.txt` ja `NativeImage.txt` voi jättää pois.
+Jätä konsoli rauhaan, kunnes uusi versio käynnistyy. Jos jokin menee vikaan, esimerkiksi verkkoyhteys katkeaa, 0.5.1 kertoo siitä ja jatkaa toimintaansa. Seuraavalla käynnistyskerralla se näyttää päivitysnäytön, ja siellä **Päivitä nyt** yrittää uudelleen. Jos Silverdash360 sulkeutuu siirtymisen aikana eikä käynnisty uudelleen, käynnistä se itse: se jatkaa siitä, mihin jäi.
 
-Kopioi sitten `Silverdash360`-kansio konsolille vanhan päälle ja korvaa sen tiedostot. Asetuksesi ja kirjastosi sen `Data`-kansiossa pysyvät ennallaan. Runtimen tiedostot ovat samat jokaisessa peruspaketissa, joten näin päivitetty vanhempi peruspaketti on yhtä hyvä kuin uusi.
+Jos näyttö pysyy mustana tai jumissa yli kaksi minuuttia, kun versio käynnistää seuraavan, sammuta konsoli ja käynnistä se uudelleen; siirtyminen jatkuu itsestään. Näin on käynyt konsoleissa, jotka käynnistävät Silverdash360:n DashLaunchilla ja lataavat stealth-liitännäisen (Proto).
 
-Jos asensit Silverdash360:n itse tekemäsi runtimen päälle peruspaketin sijaan, eikä se ole sama kuin `NativeImage.txt`:n mainitsema, jätä `Silverdash360.ni.dll` pois: Silverdash360 ei käynnisty sen kanssa toisen runtimen päällä. Skriptit jättävät sen pois puolestasi.
+Asetuksesi, kirjastosi ja teemasi siirtyvät mukana. Vanha versio runtimeineen on `bak`-kansiossa. Tervetulonäyttö näkyy vielä kerran, ja siinä ovat uudet asetukset.
 
-Versio 0.1.0 ei etsi päivityksiä, joten päivitys siitä versioon 0.1.1 tai uudempaan tehdään kerran käsin.
+## Päivittäminen käsin { #updating-by-hand }
 
-## Mikä versio sinulla on
+Jos konsoli ei ole internetissä, lataa päivitys PC:llä ja kopioi tiedostot konsolille:
 
-**Versio** asetuksissa näyttää sen, esimerkiksi `0.1.1, koontiversio 50 (commit 80c3ccc)`.
+1. Lataa `Silverdash360-Xbox360-<version>.zip` [uusimmasta julkaisusta](https://github.com/Digiex/Silverdash360/releases/latest) GitHubista.
+2. Pura se ja kopioi sen tiedostot konsolin `Silverdash360`-kansioon siellä olevien tiedostojen päälle.
+
+Asetuksesi ja kirjastosi sen `Data`-kansiossa pysyvät ennallaan. Tämä toimii mistä tahansa vanhemmasta versiosta, myös Silverlight-versioista.
+
+Myös vanhan peruspaketin `install_updates.cmd` ja `install_updates.command` toimivat yhä: ne käyttävät julkaisun tiedostoa `Silverdash360-<version>.zip`, jossa on samat tiedostot.
+
+## Mikä versio sinulla on { #which-version-you-have }
+
+**Versio** asetuksissa näyttää sen, esimerkiksi `1.0.0, koontiversio 120 (commit 7e1b3a3)`.

@@ -10,9 +10,10 @@
 
 - **发生了什么**，以及你原本预期的结果。
 - **如何重现**：版块、页面或项目，以及你按下的按钮。
-- **版本**：设置中的 **版本**，例如 `0.1.2，构建 77 (提交 3c4fe74)`。值得先更新到 [最新版本](updating.md)，因为问题可能已经修复。
-- **主机**：设置中的 **系统版本**。
-- **日志**，如果可以的话：Silverdash360 文件夹中出问题那次运行的 `Data\Logs\silverdash.log.last`，或仍在运行时的 `silverdash.log`。用 [FTP 服务器](settings.md#ftp-server) 把它复制出来，然后拖到表单中。其中包含你的玩家代号以及你的游戏和应用程序名称。
+- **版本**：设置中的 **版本**，例如 `1.0.0，构建 700 (提交 3c4fe74)`，以及问题是否在从 0.5.0 或更早版本更新后才出现。值得先更新到 [最新版本](updating.md)，因为问题可能已经修复。
+- **主机**：设置中的 **系统版本**，以及它是零售版主机（RGH、JTAG）、开发机还是 xenia 模拟器。
+- 你使用的 **仪表板样式和插件**（如果有）：两者都在设置中。说明没有它们时是否仍会出现问题，会很有帮助：请参阅 [故障排除](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style)。
+- **日志**，如果可以的话：Silverdash360 文件夹中出问题那次运行的 `Data\Logs\silverdash.log.last`，或仍在运行时的 `silverdash.log`。如果 Silverdash360 自行退出或无法启动，请加上 `default.xex` 旁边的 `default.log`（或上一次运行的 `default.log.last`）；如果主机显示了消息，也请附上照片。用 [FTP 服务器](settings.md#ftp-server) 把它们复制出来，然后拖到表单中。其中包含你的玩家代号以及你的游戏和应用程序名称。
 
 屏幕截图或屏幕的照片也很有帮助。
 

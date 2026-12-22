@@ -52,7 +52,7 @@ Una console impostata su un paese sceglie il suo file, quindi una console spagno
 Cosa lasciare com'è:
 
 - `{0}`, `{1}` e così via, i valori inseriti: un nome, una dimensione, un numero. Possono spostarsi all'interno della frase.
-- Nelle legende dei pulsanti in fondo a una pagina (`A select   B back`), i nomi dei pulsanti: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` e `BACK`. Ogni voce inizia con i suoi pulsanti, e tre spazi separano le voci: `A valitse   B takaisin`.
+- Nelle legende dei pulsanti in fondo a una pagina (`A select   B back`), i nomi dei pulsanti: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` e `BACK`, e `LEFT`, `RIGHT`, `UP` e `DOWN`, che vengono disegnati come frecce. Dopo un tasto o un pulsante di un telecomando, vengono mostrati come quelli di quel dispositivo. Ogni voce inizia con i suoi pulsanti, e tre spazi separano le voci: `A valitse   B takaisin`. Una frase che nomina un pulsante (`Press A to ...`) mantiene il nome una volta, come parola a sé, per lo stesso motivo.
 - `Controls.Keyboard.Letters` sono i tasti della tastiera di ricerca, in ordine, dieci per riga: le lettere della tua lingua, poi le cifre, come `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` per il finlandese o lo svedese. La ricerca ignora gli accenti, quindi le lettere semplici trovano anche i nomi accentati, e Y nella pagina di ricerca apre la tastiera della console stessa per tutto il resto.
 - `Format.Date` e `Format.DateTime` sono il modo in cui si scrive una data, nel formato personalizzato di .NET: `dd.MM.yyyy` e `dd.MM.yyyy HH:mm` per il finlandese. Lascia le lettere delle parti (`dd`, `MM`, `yyyy`, `HH`, `mm`) e cambia l'ordine e ciò che c'è tra loro.
 

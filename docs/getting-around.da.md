@@ -1,6 +1,6 @@
 # Find rundt { #getting-around }
 
-Silverdash360 har seks sektioner hen over toppen: **hjem**, **spil**, **apps**, **medier**, **mig** og **indstillinger**. LB og RB går fra den ene til den næste med det samme, og rundt fra indstillinger til hjem. Bevæger du dig forbi venstre eller højre ende af en sektion, kommer du også til den næste, men kun som en bevægelse for sig: holder du D-pad'en eller pinden, eller trykker igen og igen for at løbe en hylde igennem, stopper det ved hyldens ende, og et tryk efter en kort pause fortsætter. Linjen nederst siger, hvad knapperne gør, der hvor du er.
+Silverdash360 har syv sektioner hen over toppen: **hjem**, **spil**, **apps**, **butik**, **medier**, **mig** og **indstillinger**. Et plugin kan tilføje sin egen. [Butikken](store.md) har homebrew, du kan installere. LB og RB går fra den ene til den næste med det samme, og rundt fra indstillinger til hjem. Bevæger du dig forbi venstre eller højre ende af en sektion, kommer du også til den næste, men kun som en bevægelse for sig: holder du D-pad'en eller pinden, eller trykker igen og igen for at løbe en hylde igennem, stopper det ved hyldens ende, og et tryk efter en kort pause fortsætter. Linjen nederst siger, hvad knapperne gør, der hvor du er.
 
 ![Hjem](images/home.webp)
 
@@ -18,6 +18,24 @@ Silverdash360 har seks sektioner hen over toppen: **hjem**, **spil**, **apps**, 
 | LB, RB | Skift sektion, og lister og filtre på andre sider |
 | LT, RT | En skærm tilbage eller frem på hylderne |
 
+Et USB-tastatur, Xbox-mediefjernbetjeninger og fjernbetjeninger til Windows Media Center virker også og kan alt det, en controller kan:
+
+| Controller | Tastatur | Xbox-mediefjernbetjening | Media Center-fjernbetjening |
+|---|---|---|---|
+| D-pad | Piletaster | Pile | Pile |
+| A | Enter, mellemrum | OK, A, Afspil | OK, CH +, Afspil, grøn |
+| B | Escape, Backspace | Tilbage, B | Tilbage, Live-tv, rød |
+| X | F1 | X | CH -, blå |
+| Y | F2 | Y | Guide, gul |
+| LB, RB | F3, F4 | Forrige, Næste | Afspil igen, Spring over |
+| LT, RT | Page Up, Page Down | Spol tilbage, Spol frem, eller CH +, CH - | Spol tilbage, Spol frem |
+| START | F5 | Info, Display | Info |
+| BACK | F6, menutast | Dvd-menu | Dvd-menu |
+
+Linjen nederst og de tekster, der nævner en knap, følger det, du sidst brugte: efter en tast viser de tasterne, efter en knap på en fjernbetjening fjernbetjeningens, og efter controlleren controllerens igen. De to slags fjernbetjeninger sender stort set de samme signaler, så X og Y vises på begge måder, indtil du trykker på en knap, som kun den ene af dem har. Title på en fjernbetjening går til hjem.
+
+Overalt, hvor der er noget at skrive, for eksempel i søgning, skriver et tastatur og et chatpad på controlleren direkte i det, og Backspace sletter. Mens noget afspilles, styrer en fjernbetjenings knapper afspilleren: se [Afspilning](media.md#playing).
+
 ## Hjem { #home }
 
 **Fortsæt** har de titler, du spillede sidst, med disken i drevet først. A starter en titel, og START viser dens detaljer. Under den har **apps** de installerede apps. Y åbner og lukker diskskuffen.
@@ -32,7 +50,7 @@ Silverdash360 virker, uden at nogen er logget på: spillene, apps og medierne er
 
 ## Søg { #search }
 
-X åbner søgning fra hjem og hylderne. Skriv med skærmtastaturet (A skriver, X sletter), og resultaterne opdateres, mens du skriver: titler efter navn, udgiver eller titel-id. Tasterne er sprogets bogstaver. Y åbner konsollens eget tastatur med alle bogstaver og tegn; det, du skriver der, går ind i søgningen. Accenter tæller ikke, så `pokemon` finder Pokémon. Gå til højre for at komme til resultaterne.
+X åbner søgning fra hjem og hylderne. Skriv med skærmtastaturet (A skriver, X sletter), et USB-tastatur eller et chatpad, og resultaterne opdateres, mens du skriver: titler efter navn, udgiver eller titel-id. Skærmtastaturet har bogstaverne i det sprog, Silverdash360 er på. Y åbner konsollens eget tastatur med alle bogstaver og tegn; det, du skriver der, går ind i søgningen. Accenter tæller ikke, så `pokemon` finder Pokémon. Gå til højre for at komme til resultaterne.
 
 ![Søg](images/search.webp)
 

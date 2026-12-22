@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360 je dashboard pro Xbox 360: zobrazuje hry a aplikace na konzoli s jejich obaly a spouští je. Také přehrává vaši hudbu, videa a obrázky z jednotek konzole a z mediálních serverů ve vaší síti a sdílí jednotky konzole přes FTP. Je napsaný v C# na vlastní platformě Silverlight konzole pomocí [Silverlight360](https://github.com/Digiex/Silverlight360).
+Silverdash360 je dashboard pro Xbox 360: zobrazuje hry a aplikace na konzoli s jejich obaly a spouští je. Také přehrává vaši hudbu, videa a obrázky z jednotek konzole a z mediálních serverů ve vaší síti a sdílí jednotky konzole přes FTP. Je napsaný v C# na .NET 10 a Avalonia pomocí [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 je dashboard pro Xbox 360: zobrazuje hry a aplikace na konzoli s j
 | ![Motiv](images/theme.webp) | ![Editor motivů](images/theme-editor.webp) |
 | Motivy | Editor motivů |
 
-## Co umí
+## Co umí { #what-it-does }
 
 - **Hry a aplikace**: vše, co je nainstalované na pevném disku a na jednotkách USB, Games on Demand, Arcade, Indie a dema, hry pro původní Xbox a homebrew ve složkách `Apps` a `Games`, s obaly a údaji z obchodu Xbox Marketplace. [Hry a aplikace](games-and-apps.md)
 - **Zpět do hry**: tituly, které jste hráli naposledy, a disk v mechanice, na domovské stránce.
@@ -26,9 +26,9 @@ Silverdash360 je dashboard pro Xbox 360: zobrazuje hry a aplikace na konzoli s j
 - **Aktualizace**: oznámí, když je k dispozici nová verze, a nainstaluje ji. [Aktualizace](updating.md)
 - **Uvítací obrazovka**: základní nastavení při prvním spuštění a nová nastavení po aktualizaci. [Nastavení](settings.md#welcome-screen)
 
-## Začínáme
+## Začínáme { #getting-started }
 
-1. [Nainstalujte ho](install.md): potřebuje Xbox 360, na kterém běží homebrew, základní balíček z Digiex a nejnovější aktualizaci z GitHubu.
+1. [Nainstalujte ho](install.md): potřebuje Xbox 360, na kterém běží homebrew, a jeden soubor ke stažení z GitHubu.
 2. Zorientujte se: stránka [Ovládání](getting-around.md) popisuje ovládání.
 3. Pokud něco nefunguje, jak má, podívejte se do [Řešení problémů](troubleshooting.md), a pokud to tam není, [nahlaste to](issues.md) na GitHubu. Patří tam i nápady na nové funkce.
 

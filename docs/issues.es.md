@@ -10,9 +10,10 @@ Consulte primero [Solución de problemas](troubleshooting.md). Si no aparece all
 
 - **Qué pasó**, y qué esperaba en su lugar.
 - **Cómo hacer que pase**: la sección, la página o el título, y los botones que presionó.
-- **La versión**: **Versión** en configuración, como `0.1.2, compilación 77 (commit 3c4fe74)`. Vale la pena actualizar primero a la [última versión](updating.md), por si ya está corregido.
-- **La consola**: **Versión del sistema** en configuración.
-- **El registro**, si puede: `Data\Logs\silverdash.log.last` en la carpeta de Silverdash360, de la ejecución que falló, o `silverdash.log` mientras todavía se está ejecutando. Cópielo con el [servidor FTP](settings.md#ftp-server) y arrástrelo al formulario. Contiene su gamertag y los nombres de sus juegos y aplicaciones.
+- **La versión**: **Versión** en configuración, como `1.0.0, compilación 700 (commit 3c4fe74)`, y si empezó después de una actualización desde la 0.5.0 o anterior. Vale la pena actualizar primero a la [última versión](updating.md), por si ya está corregido.
+- **La consola**: **Versión del sistema** en configuración, y si es una consola retail (RGH, JTAG), un kit de desarrollo o el emulador xenia.
+- **El estilo del panel y los plugins** que tiene, si los hay: ambos están en configuración. Ayuda mucho saber si sigue pasando sin ellos: consulte [Solución de problemas](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **El registro**, si puede: `Data\Logs\silverdash.log.last` en la carpeta de Silverdash360, de la ejecución que falló, o `silverdash.log` mientras todavía se está ejecutando. Si Silverdash360 se cerró solo o no se inicia, agregue `default.log` (o `default.log.last`, de la ejecución anterior), junto a `default.xex`, y una foto del mensaje que mostró la consola, si lo hizo. Cópielos con el [servidor FTP](settings.md#ftp-server) y arrástrelos al formulario. Contienen su gamertag y los nombres de sus juegos y aplicaciones.
 
 Una captura de pantalla o una foto de la pantalla también ayuda.
 

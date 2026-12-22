@@ -1,6 +1,6 @@
 # Se déplacer { #getting-around }
 
-Silverdash360 a six sections en haut de l'écran : **accueil**, **jeux**, **applications**, **médias**, **moi** et **paramètres**. LB et RB passent de l'une à l'autre d'un coup, et reviennent de paramètres à accueil. Aller au-delà du bord gauche ou droit d'une section passe aussi à la suivante, mais seulement par un mouvement à part : maintenir la croix directionnelle ou le stick, ou appuyer encore et encore pour parcourir une étagère, s'arrête au bout de l'étagère, et un appui après une courte pause continue. La barre du bas indique ce que font les boutons là où vous êtes.
+Silverdash360 a sept sections en haut de l'écran : **accueil**, **jeux**, **applications**, **boutique**, **médias**, **moi** et **paramètres**. Un plugin peut ajouter la sienne. [La boutique](store.md) propose du homebrew à installer. LB et RB passent de l'une à l'autre d'un coup, et reviennent de paramètres à accueil. Aller au-delà du bord gauche ou droit d'une section passe aussi à la suivante, mais seulement par un mouvement à part : maintenir la croix directionnelle ou le stick, ou appuyer encore et encore pour parcourir une étagère, s'arrête au bout de l'étagère, et un appui après une courte pause continue. La barre du bas indique ce que font les boutons là où vous êtes.
 
 ![Accueil](images/home.webp)
 
@@ -18,6 +18,24 @@ Silverdash360 a six sections en haut de l'écran : **accueil**, **jeux**, **appl
 | LB, RB | Changer de section, et de liste et de filtre sur les autres pages |
 | LT, RT | Un écran en arrière ou en avant sur les étagères |
 
+Un clavier USB, les télécommandes multimédias de la Xbox et celles pour Windows Media Center fonctionnent aussi, et font tout ce que fait une manette :
+
+| Manette | Clavier | Télécommande multimédia Xbox | Télécommande Media Center |
+|---|---|---|---|
+| Croix directionnelle | Touches fléchées | Flèches | Flèches |
+| A | Entrée, Espace | OK, A, Lecture | OK, CH +, Lecture, vert |
+| B | Échap, Retour arrière | Retour, B | Retour, TV en direct, rouge |
+| X | F1 | X | CH -, bleu |
+| Y | F2 | Y | Guide, jaune |
+| LB, RB | F3, F4 | Précédent, Suivant | Revoir, Avancer |
+| LT, RT | Page précédente, Page suivante | Retour rapide, Avance rapide, ou CH +, CH - | Retour rapide, Avance rapide |
+| START | F5 | Info, Affichage | Info |
+| BACK | F6, touche Menu | Menu DVD | Menu DVD |
+
+La barre du bas, et les textes qui nomment un bouton, suivent ce que vous avez utilisé en dernier : après une touche, ils affichent les touches, après un bouton de télécommande ceux de la télécommande, et après la manette de nouveau ceux de la manette. Les deux types de télécommande envoient en grande partie les mêmes signaux, X et Y sont donc affichés des deux façons jusqu'à ce que vous appuyiez sur un bouton que seul l'un d'eux possède. Titre sur une télécommande va à accueil.
+
+Partout où il y a quelque chose à taper, comme dans la recherche, un clavier et un chatpad sur la manette y écrivent directement, et Retour arrière efface. Pendant une lecture, les boutons d'une télécommande commandent le lecteur : consultez [Lecture](media.md#playing).
+
 ## Accueil { #home }
 
 **Reprendre** contient les derniers titres joués, avec le disque du lecteur en premier. A lance un titre, et START affiche ses détails. En dessous, **applications** contient les applications installées. Y ouvre et ferme le lecteur.
@@ -32,7 +50,7 @@ Silverdash360 fonctionne sans personne de connecté : les jeux, les applications
 
 ## Rechercher { #search }
 
-X ouvre la recherche depuis accueil et les étagères. Tapez avec le clavier à l'écran (A tape, X efface), et les résultats se mettent à jour pendant la saisie : les titres par nom, éditeur ou ID de titre. Ses touches sont les lettres de la langue. Y ouvre le clavier de la console elle-même, avec toutes les lettres et tous les symboles ; ce que vous y tapez va dans la recherche. Les accents ne comptent pas, donc `pokemon` trouve Pokémon. Allez à droite pour les résultats.
+X ouvre la recherche depuis accueil et les étagères. Tapez avec le clavier à l'écran (A tape, X efface), un clavier USB ou un chatpad, et les résultats se mettent à jour pendant la saisie : les titres par nom, éditeur ou ID de titre. Le clavier à l'écran a les lettres de la langue de Silverdash360. Y ouvre le clavier de la console elle-même, avec toutes les lettres et tous les symboles ; ce que vous y tapez va dans la recherche. Les accents ne comptent pas, donc `pokemon` trouve Pokémon. Allez à droite pour les résultats.
 
 ![Rechercher](images/search.webp)
 

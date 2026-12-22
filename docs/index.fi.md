@@ -1,6 +1,6 @@
-# Silverdash360
+# Silverdash360 { #silverdash360 }
 
-Silverdash360 on Xbox 360:n dashboard: se näyttää konsolisi pelit ja sovellukset kansikuvineen ja käynnistää ne. Se toistaa myös musiikkisi, videosi ja kuvasi konsolin asemilta ja verkkosi mediapalvelimilta, ja jakaa konsolin asemat FTP:n kautta. Se on kirjoitettu C#:lla konsolin omalle Silverlight-alustalle käyttäen [Silverlight360](https://github.com/Digiex/Silverlight360)-projektia.
+Silverdash360 on Xbox 360:n dashboard: se näyttää konsolisi pelit ja sovellukset kansikuvineen ja käynnistää ne. Se toistaa myös musiikkisi, videosi ja kuvasi konsolin asemilta ja verkkosi mediapalvelimilta, ja jakaa konsolin asemat FTP:n kautta. Se on kirjoitettu C#:lla .NET 10:lle ja Avalonialle käyttäen [Xbox360ADK](https://github.com/Digiex/Xbox360ADK):ta.
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360 on Xbox 360:n dashboard: se näyttää konsolisi pelit ja sovelluk
 | ![Teema](images/theme.webp) | ![Teemaeditori](images/theme-editor.webp) |
 | Teemat | Teemaeditori |
 
-## Mitä se tekee
+## Mitä se tekee { #what-it-does }
 
 - **Pelit ja sovellukset**: kaikki kiintolevylle ja USB-asemille asennettu, Games on Demand, Arcade, Indie ja demot, alkuperäisen Xboxin pelit sekä homebrew `Apps`- ja `Games`-kansioissa, kansikuvineen ja Xbox Marketplacen kauppatietoineen. [Pelit ja sovellukset](games-and-apps.md)
 - **Jatka pelaamista**: viimeksi pelaamasi nimikkeet ja asemassa oleva levy kotisivulla.
@@ -26,9 +26,9 @@ Silverdash360 on Xbox 360:n dashboard: se näyttää konsolisi pelit ja sovelluk
 - **Päivitykset**: se kertoo, kun uusi versio on saatavilla, ja asentaa sen. [Päivittäminen](updating.md)
 - **Tervetulonäyttö**: perusasetukset ensimmäisellä käynnistyskerralla ja uudet asetukset päivityksen jälkeen. [Asetukset](settings.md#welcome-screen)
 
-## Aloittaminen
+## Aloittaminen { #getting-started }
 
-1. [Asenna se](install.md): tarvitset Xbox 360:n, joka ajaa homebrew'ta, Digiexin peruspaketin ja uusimman päivityksen GitHubista.
+1. [Asenna se](install.md): tarvitset Xbox 360:n, joka ajaa homebrew'ta, ja yhden latauksen GitHubista.
 2. Opettele liikkumaan: [Liikkuminen](getting-around.md) kertoo ohjaimen käytön.
 3. Jos jokin ei toimi oikein, katso [Vianmääritys](troubleshooting.md), ja [ilmoita siitä](issues.md) GitHubissa, jos sitä ei löydy sieltä. Myös ominaisuusideat kuuluvat sinne.
 

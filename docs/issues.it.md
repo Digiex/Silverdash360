@@ -10,9 +10,10 @@ Consulta prima [Risoluzione dei problemi](troubleshooting.md). Se non è lì, [s
 
 - **Cosa è successo**, e cosa ti aspettavi invece.
 - **Come farlo succedere**: la sezione, la pagina o il titolo, e i pulsanti che hai premuto.
-- **La versione**: **Versione** nelle impostazioni, come `0.1.2, build 77 (commit 3c4fe74)`. Conviene prima aggiornare all'[ultima versione](updating.md), nel caso sia già risolto.
-- **La console**: **Versione del sistema** nelle impostazioni.
-- **Il log**, se puoi: `Data\Logs\silverdash.log.last` nella cartella di Silverdash360, dell'esecuzione andata male, o `silverdash.log` mentre è ancora in esecuzione. Copialo con il [server FTP](settings.md#ftp-server) e trascinalo nel modulo. Contiene il tuo gamertag e i nomi dei tuoi giochi e delle tue app.
+- **La versione**: **Versione** nelle impostazioni, come `1.0.0, build 700 (commit 3c4fe74)`, e se è iniziato dopo un aggiornamento dalla 0.5.0 o precedente. Conviene prima aggiornare all'[ultima versione](updating.md), nel caso sia già risolto.
+- **La console**: **Versione del sistema** nelle impostazioni, e se è una console retail (RGH, JTAG), un kit di sviluppo o l'emulatore xenia.
+- **Lo stile della dashboard e i plugin** che hai, se ce ne sono: entrambi sono nelle impostazioni. Aiuta molto sapere se succede ancora senza di essi: vedi [Risoluzione dei problemi](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **Il log**, se puoi: `Data\Logs\silverdash.log.last` nella cartella di Silverdash360, dell'esecuzione andata male, o `silverdash.log` mentre è ancora in esecuzione. Se Silverdash360 si è chiusa da sola o non si avvia, aggiungi `default.log` (o `default.log.last`, dell'esecuzione precedente), accanto a `default.xex`, e una foto del messaggio mostrato dalla console, se c'era. Copiali con il [server FTP](settings.md#ftp-server) e trascinali nel modulo. Contengono il tuo gamertag e i nomi dei tuoi giochi e delle tue app.
 
 Anche una schermata o una foto dello schermo è utile.
 

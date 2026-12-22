@@ -5,7 +5,11 @@
 | Ustawienie | |
 |---|---|
 | **Temat** | Tapety i kolory: zobacz [Tematy](#themes) |
+| **Styl panelu** | Własny hub Silverdash360 lub inny zainstalowany styl, pokazywane, gdy jakiś jest: zobacz [Styl panelu](#dashboard-style) |
+| Własne ustawienia wtyczek | Na przykład wtyczki Weather, dla wtyczek, które je mają |
+| **Wtyczki** | Zainstalowane wtyczki, pokazywane, gdy jakieś są: co każda dodaje, jej ustawienia i przełącznik do jej wyłączenia. Jak je zdobyć, zobacz [Sklep](store.md) |
 | **Język** | Język, w którym jest Silverdash360: język konsoli, wybrany tak jak wybierają go jej własne aplikacje, lub inny, dla którego jest tłumaczenie. Silverdash360 uruchamia się ponownie w wybranym: zobacz [Tłumaczenie](translating.md#which-language-is-shown) |
+| **Ustaw zegar z internetu** | Ustawia zegar konsoli, gdy jest wyraźnie zły: zobacz [Zegar](#the-clock) |
 | **Ustawienia systemu** | Własne ustawienia konsoli, takie jak w interfejsie głównym konsoli Xbox: zobacz [Ustawienia systemu](#system-settings) |
 | **Pamięć** | Wszystko, co jest zapisane, od największych |
 | **Szukaj** | Znajdź grę lub aplikację |
@@ -19,9 +23,9 @@
 | **Zaloguj się** | Loguje profil |
 | **Wersja systemu**, **Czas konsoli** | Dane konsoli |
 | **Działa jako tytuł**, **Uruchomiono z** | ID tytułu, jako który działa Silverdash360, i jego folder |
-| **Wersja** | Wersja, kompilacja i commit Silverdash360 |
+| **Wersja** | Wersja, kompilacja i commit Silverdash360. Informuje też, gdy brakuje części plików Silverdash360: wtedy zainstaluj go ponownie |
 | **Sprawdź aktualizacje** | Szuka nowej wersji: zobacz [Aktualizacja](updating.md) |
-| **XboxNGen** | Pokazywane, gdy kod Silverdash360 działa skompilowany, jako kod natywny utworzony przez [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) |
+| **O Silverdash360**, **Digiex**, **Zbudowano z Xbox360ADK** | Gdzie w internecie są Silverdash360, jego twórcy i zestaw, z którego użyciem powstał |
 | **Wróć do interfejsu głównego konsoli Xbox** | Opuszcza Silverdash360 i przechodzi do własnego panelu konsoli, tak jak **Xbox Dashboard** w aplikacjach, nawet gdy Silverdash360 jest panelem domyślnym |
 | **Serwer debugowania** | Do testów i rozwoju, wyłączony, dopóki go nie włączysz: zobacz [Serwer debugowania](#debug-server). Gdy jest włączony, każdy w twojej sieci może sterować Silverdash360 |
 
@@ -56,11 +60,21 @@ Pokazywane jest tylko to, co mają twój kabel, telewizor i region, tak jak w in
 
 Nie ma tu jeszcze Podłączonych urządzeń ani testów komputera i Windows Media Center z Ustawień sieci, sieci ad hoc i mostków bezprzewodowych.
 
+## Zegar { #the-clock }
+
+Konsola, która była bez zasilania, może włączyć się z zegarem przestawionym o całe lata, a wtedy nie działa żadne bezpieczne połączenie: nie ma okładek, sklepu ani aktualizacji. Gdy **Ustaw zegar z internetu** jest włączone, a jest, dopóki go nie wyłączysz, Silverdash360 pyta internetowy serwer czasu, gdy zegar wskazuje datę wcześniejszą niż twoja wersja Silverdash360, i go ustawia. W innych przypadkach nie rusza zegara. Strefa czasowa i czas letni to własne ustawienia konsoli.
+
+Godziny i daty są zapisywane tak, jak w twoim języku i kraju, a zegar huba kieruje się ustawieniem konsoli **Format godziny**.
+
+## Styl panelu { #dashboard-style }
+
+Styl panelu zastępuje cały wygląd, z tymi samymi grami, aplikacjami, multimediami i ustawieniami. **Styl panelu** pokazuje te, które są w folderze Silverdash360, a A na jednym z nich uruchamia Silverdash360 ponownie z tym stylem. Nowy styl jest najpierw kompilowany dla konsoli, co za pierwszym razem chwilę trwa. Jeśli styl się nie uruchomi, Silverdash360 pokazuje własny hub, mówi dlaczego i nie próbuje tego stylu ponownie, dopóki nie wybierzesz go znowu lub nie zostanie zaktualizowany.
+
 ## Ekran powitalny { #welcome-screen }
 
 ![Ekran powitalny](images/welcome.webp)
 
-Ekran powitalny, **Witamy w Silverdash360**, otwiera się przy pierwszym uruchomieniu z podstawowymi ustawieniami: czy serwer FTP uruchamia się z Silverdash360, a gdy tak, jego nazwa użytkownika i hasło. Otwiera się ponownie po aktualizacji, która dodaje podstawowe ustawienia, z nimi oznaczonymi jako **nowe**. Kontynuuj lub B przechodzi do Silverdash360. **Ekran powitalny** w ustawieniach otwiera go w dowolnym momencie.
+Ekran powitalny, **Witamy w Silverdash360**, otwiera się przy pierwszym uruchomieniu z podstawowymi ustawieniami: język, ustawianie zegara z internetu oraz to, czy serwer FTP uruchamia się z Silverdash360, a gdy tak, jego nazwa użytkownika i hasło. Otwiera się ponownie po aktualizacji, która dodaje podstawowe ustawienia, z nimi oznaczonymi jako **nowe**: dzieje się tak też po przejściu z wersji 0.5.0 lub starszej. Kontynuuj lub B przechodzi do Silverdash360. **Ekran powitalny** w ustawieniach otwiera go w dowolnym momencie.
 
 ## Tematy { #themes }
 
@@ -90,7 +104,7 @@ Wszystko, co jest zapisane na konsoli, od największych, według rodzaju: gry, a
 
 ## Przeglądarka plików { #file-browser }
 
-Wszystkie foldery i pliki na dyskach konsoli. A otwiera folder, odtwarza utwór, wideo lub obraz albo uruchamia `.xex` lub `.xbe` z pierwszej konsoli Xbox w emulatorze konsoli. Pakiet z zawartością pokazuje swoją nazwę i obrazek.
+Wszystkie foldery i pliki na dyskach konsoli. A otwiera folder, odtwarza utwór, wideo lub obraz albo uruchamia `.xex` lub `.xbe` z pierwszej konsoli Xbox w emulatorze konsoli. Pakiet z zawartością pokazuje swoją nazwę i obrazek. `.xex` lub `.xbe` pokazuje ikonę swojej gry lub aplikacji: własną, gdy plik można odczytać, a w przeciwnym razie z biblioteki lub, gdy konsola ma połączenie z internetem, z x360db. Pliki większości gier są zaszyfrowane, więc ich ikony pochodzą z tych dwóch ostatnich.
 
 Y na `.xex` lub `.xbe` dodaje go do biblioteki, gdziekolwiek jest: wybierz **Gry** lub **Aplikacje**, aby wskazać półkę, na której ma być. Y na wcześniej dodanym przenosi go na drugą półkę, a **Usuń z biblioteki** znowu go usuwa; sam plik zostaje tam, gdzie jest. Zobacz [Co jest na liście](games-and-apps.md#whats-listed).
 

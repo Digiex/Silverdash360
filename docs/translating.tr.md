@@ -52,7 +52,7 @@ Bir ülkeye ayarlı konsol o ülkenin dosyasını seçer; böylece İspanya'daki
 Olduğu gibi bırakılacaklar:
 
 - `{0}`, `{1}` vb., yerleştirilen değerler: bir ad, bir boyut, bir sayı. Cümle içinde yer değiştirebilirler.
-- Bir sayfanın altındaki düğme açıklamalarında (`A select   B back`), düğmelerin adları: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` ve `BACK`. Her öğe düğmeleriyle başlar ve öğeleri üç boşluk ayırır: `A valitse   B takaisin`.
+- Bir sayfanın altındaki düğme açıklamalarında (`A select   B back`), düğmelerin adları: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` ve `BACK`; ayrıca ok olarak çizilen `LEFT`, `RIGHT`, `UP` ve `DOWN`. Bir tuştan veya uzaktan kumanda düğmesinden sonra o aygıtınkiler olarak gösterilirler. Her öğe düğmeleriyle başlar ve öğeleri üç boşluk ayırır: `A valitse   B takaisin`. Bir düğmenin adını anan bir cümle (`Press A to ...`) aynı nedenle bu adı bir kez, ayrı bir sözcük olarak korur.
 - `Controls.Keyboard.Letters`, arama klavyesinin tuşlarıdır, sırayla, satır başına on tane: dilinizin harfleri, ardından rakamlar, örneğin Fince veya İsveççe için `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789`. Arama aksanları dikkate almaz, bu yüzden düz harfler aksanlı adları da bulur; arama sayfasında Y, geri kalan her şey için konsolun kendi klavyesini açar.
 - `Format.Date` ve `Format.DateTime`, bir tarihin .NET'in özel biçiminde nasıl yazıldığıdır: Fince için `dd.MM.yyyy` ve `dd.MM.yyyy HH:mm`. Parçaların harflerini (`dd`, `MM`, `yyyy`, `HH`, `mm`) bırakın, sıralarını ve aralarındakini değiştirin.
 

@@ -10,9 +10,10 @@ Kijk eerst bij [Problemen oplossen](troubleshooting.md). Als het daar niet staat
 
 - **Wat er gebeurde**, en wat je in plaats daarvan verwachtte.
 - **Hoe je het laat gebeuren**: de sectie, pagina of titel, en de knoppen die je indrukte.
-- **De versie**: **Versie** in de instellingen, zoals `0.1.2, build 77 (commit 3c4fe74)`. Eerst bijwerken naar de [nieuwste versie](updating.md) is de moeite waard, voor het geval het al is opgelost.
-- **De console**: **Systeemversie** in de instellingen.
-- **Het logboek**, als het kan: `Data\Logs\silverdash.log.last` in de map van Silverdash360, van de keer dat het misging, of `silverdash.log` terwijl het nog draait. Kopieer het eraf met de [FTP-server](settings.md#ftp-server) en sleep het in het formulier. Je gamertag en de namen van je games en apps staan erin.
+- **De versie**: **Versie** in de instellingen, zoals `1.0.0, build 700 (commit 3c4fe74)`, en of het begon na een update vanaf 0.5.0 of ouder. Eerst bijwerken naar de [nieuwste versie](updating.md) is de moeite waard, voor het geval het al is opgelost.
+- **De console**: **Systeemversie** in de instellingen, en of het een retailconsole (RGH, JTAG), een developmentkit of de emulator xenia is.
+- **De dashboardstijl en de plug-ins** die je hebt, als je die hebt: beide staan in de instellingen. Of het zonder die ook nog gebeurt, helpt veel: zie [Problemen oplossen](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **Het logboek**, als het kan: `Data\Logs\silverdash.log.last` in de map van Silverdash360, van de keer dat het misging, of `silverdash.log` terwijl het nog draait. Als Silverdash360 vanzelf sloot of niet start, voeg dan `default.log` (of `default.log.last`, van de keer daarvoor) naast `default.xex` toe, en een foto van de melding die de console toonde, als die er was. Kopieer ze eraf met de [FTP-server](settings.md#ftp-server) en sleep ze in het formulier. Je gamertag en de namen van je games en apps staan erin.
 
 Een schermafbeelding of een foto van het scherm helpt ook.
 

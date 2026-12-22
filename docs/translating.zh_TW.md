@@ -52,7 +52,7 @@ Silverlight 平台附帶的控制項，例如影片播放器的控制列，也�
 需要保持原樣的內容：
 
 - `{0}`、`{1}` 等，即放入的值：名稱、大小、數量。它們可以在句子中移動位置。
-- 頁面底部的按鈕說明 (`A select   B back`) 中的按鈕名稱：`A`、`B`、`X`、`Y`、`LB`、`RB`、`LT`、`RT`、`START` 和 `BACK`。每個項目都以其按鈕開頭，項目之間以三個空格分隔：`A valitse   B takaisin`。
+- 頁面底部的按鈕說明 (`A select   B back`) 中的按鈕名稱：`A`、`B`、`X`、`Y`、`LB`、`RB`、`LT`、`RT`、`START` 和 `BACK`，以及會繪製成箭號的 `LEFT`、`RIGHT`、`UP` 和 `DOWN`。按過鍵盤或遙控器的按鈕後，它們會顯示為該裝置的按鈕。每個項目都以其按鈕開頭，項目之間以三個空格分隔：`A valitse   B takaisin`。提到按鈕的句子 (`Press A to ...`) 也出於同樣的原因，只保留一次按鈕名稱，並讓它作為獨立的詞。
 - `Controls.Keyboard.Letters` 是搜尋鍵盤的按鍵，依序排列，每列十個：您的語言的字母，然後是數字，例如芬蘭文或瑞典文的 `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789`。搜尋會忽略重音，因此一般字母也能找到帶重音的名稱，而在搜尋頁面上按 Y 會開啟主機本身的鍵盤，可輸入其他任何字元。
 - `Format.Date` 和 `Format.DateTime` 是日期的寫法，使用 .NET 的自訂格式：芬蘭文為 `dd.MM.yyyy` 和 `dd.MM.yyyy HH:mm`。保留代表各部分的字母（`dd`、`MM`、`yyyy`、`HH`、`mm`），只變更其順序和中間的符號。
 

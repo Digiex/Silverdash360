@@ -5,7 +5,11 @@
 | Configuração | |
 |---|---|
 | **Tema** | Os papéis de parede e as cores: veja [Temas](#themes) |
+| **Estilo do painel** | O hub do próprio Silverdash360 ou outro estilo instalado, aparece quando há algum: veja [Estilo do painel](#dashboard-style) |
+| As configurações dos próprios plugins | Como as do plugin Weather, para os plugins que têm alguma |
+| **Plugins** | Os plugins instalados, aparece quando há algum: o que cada um acrescenta e as configurações dele, e uma chave para desativá-lo. Veja [A loja](store.md) para obtê-los |
 | **Idioma** | O idioma em que o Silverdash360 está: o do console, como os próprios aplicativos dele o escolhem, ou outro para o qual haja uma tradução. O Silverdash360 reinicia no escolhido: veja [Tradução](translating.md#which-language-is-shown) |
+| **Ajustar o relógio pela Internet** | Ajusta o relógio do console quando ele está claramente errado: veja [O relógio](#the-clock) |
 | **Configurações do sistema** | As configurações do próprio console, como o Menu Xbox as tem: veja [Configurações do sistema](#system-settings) |
 | **Armazenamento** | Tudo o que está armazenado, do maior para o menor |
 | **Procurar** | Encontrar um jogo ou aplicativo |
@@ -19,9 +23,9 @@
 | **Entrar** | Conecta um perfil |
 | **Versão do sistema**, **Hora do console** | As do console |
 | **Executando como título**, **Executando de** | O ID de título com que o Silverdash360 roda, e a pasta dele |
-| **Versão** | A versão, a compilação e o commit do Silverdash360 |
+| **Versão** | A versão, a compilação e o commit do Silverdash360. Também avisa quando faltam alguns dos arquivos do Silverdash360: nesse caso, instale-o de novo |
 | **Procurar atualizações** | Procura uma versão nova: veja [Atualização](updating.md) |
-| **XboxNGen** | Aparece quando o código do Silverdash360 roda compilado, como código nativo criado pelo [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) |
+| **Sobre o Silverdash360**, **Digiex**, **Feito com o Xbox360ADK** | Onde estão na web o Silverdash360, quem o faz e o kit com que ele é feito |
 | **Voltar ao Menu Xbox** | Sai do Silverdash360 para o painel do próprio console, como faz o **Xbox Dashboard** nos aplicativos, mesmo quando o Silverdash360 é o painel padrão |
 | **Servidor de depuração** | Para testes e desenvolvimento, desligado a não ser que você o ligue: veja [Servidor de depuração](#debug-server). Com ele ligado, qualquer pessoa na sua rede pode controlar o Silverdash360 |
 
@@ -56,11 +60,21 @@ Só aparece o que o seu cabo, a sua TV e a sua região têm, como no Menu Xbox: 
 
 Dispositivos Conectados ainda não está aqui, nem os testes de PC e Windows Media Center das Configurações de Rede, as redes ad hoc e as pontes sem fio.
 
+## O relógio { #the-clock }
+
+Um console que ficou sem energia pode voltar com o relógio errado por anos, e aí nenhuma conexão segura funciona: nada de capas, loja nem atualizações. Com **Ajustar o relógio pela Internet** ligado, como está a não ser que você o desligue, o Silverdash360 consulta um servidor de horário da Internet quando o relógio está antes da data da sua versão do Silverdash360, e o ajusta. Fora isso, ele não mexe no relógio. O fuso horário e o horário de verão são os das configurações do próprio console.
+
+As horas e as datas são escritas como no seu idioma e no seu país, e o relógio do hub segue o **Formato de Hora** do console.
+
+## Estilo do painel { #dashboard-style }
+
+Um estilo do painel substitui o visual inteiro, com os mesmos jogos, aplicativos, mídia e configurações nele. **Estilo do painel** lista os que estão na pasta do Silverdash360, e o A em um deles reinicia o Silverdash360 nele. Um estilo novo é compilado antes para o console, o que demora um pouco, uma única vez. Se um estilo não iniciar, o Silverdash360 mostra o próprio hub, diz por quê e não tenta esse estilo de novo até você escolhê-lo outra vez ou ele ser atualizado.
+
 ## Tela de boas-vindas { #welcome-screen }
 
 ![Boas-vindas](images/welcome.webp)
 
-A tela de boas-vindas, **Bem-vindo ao Silverdash360**, abre no primeiro início com as configurações básicas: se o servidor FTP inicia com o Silverdash360 e, quando ele inicia, o nome de usuário e a senha dele. Ela abre de novo depois de uma atualização que acrescenta configurações básicas, com elas marcadas como **novo**. Continuar ou B segue para o Silverdash360. **Tela de boas-vindas** nas configurações a abre a qualquer momento.
+A tela de boas-vindas, **Bem-vindo ao Silverdash360**, abre no primeiro início com as configurações básicas: o idioma, o ajuste do relógio pela Internet e se o servidor FTP inicia com o Silverdash360, com o nome de usuário e a senha dele quando ele inicia. Ela abre de novo depois de uma atualização que acrescenta configurações básicas, com elas marcadas como **novo**: é o que acontece depois de vir da 0.5.0 ou anterior. Continuar ou B segue para o Silverdash360. **Tela de boas-vindas** nas configurações a abre a qualquer momento.
 
 ## Temas { #themes }
 
@@ -90,7 +104,7 @@ Tudo o que está armazenado no console, do maior para o menor, por tipo: jogos, 
 
 ## Navegador de arquivos { #file-browser }
 
-Todas as pastas e arquivos nas unidades do console. O A abre uma pasta, reproduz uma música, um vídeo ou uma foto, ou inicia um `.xex`, ou um `.xbe` do Xbox original no emulador do console. Um pacote de conteúdo mostra o nome e a imagem dele.
+Todas as pastas e arquivos nas unidades do console. O A abre uma pasta, reproduz uma música, um vídeo ou uma foto, ou inicia um `.xex`, ou um `.xbe` do Xbox original no emulador do console. Um pacote de conteúdo mostra o nome e a imagem dele. Um `.xex` ou `.xbe` mostra o ícone do jogo ou aplicativo dele: o próprio quando o arquivo pode ser lido, ou então o da biblioteca ou, com o console conectado à Internet, o do x360db. Os arquivos da maioria dos jogos são criptografados, então os ícones deles vêm desses dois últimos.
 
 O Y em um `.xex` ou `.xbe` o adiciona à biblioteca, onde quer que ele esteja: escolha **Jogos** ou **Aplicativos** para a estante em que ele aparece. O Y em um adicionado antes o passa para a outra estante, ou **Remover da biblioteca** o tira de novo; o arquivo em si fica onde está. Veja [O que aparece](games-and-apps.md#whats-listed).
 

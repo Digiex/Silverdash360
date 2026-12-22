@@ -5,7 +5,11 @@
 | Beállítás | |
 |---|---|
 | **Téma** | A háttérképek és a színek: lásd: [Témák](#themes) |
+| **Irányítópult stílusa** | A Silverdash360 saját hubja vagy egy másik telepített stílus; akkor látszik, ha van ilyen: lásd: [Irányítópult stílusa](#dashboard-style) |
+| A beépülő modulok saját beállításai | Például az időjárás-modulé, azoknál a moduloknál, amelyeknek vannak |
+| **Beépülő modulok** | A telepített beépülő modulok; akkor látszik, ha vannak: mit ad hozzá mindegyik, a beállításai, és egy kapcsoló a kikapcsolásához. A beszerzésükről lásd: [Az áruház](store.md) |
 | **Nyelv** | A Silverdash360 nyelve: a konzolé, ahogy a konzol saját alkalmazásai választják, vagy egy másik, amelyhez van fordítás. A Silverdash360 a kiválasztott nyelven indul újra: lásd: [Fordítás](translating.md#which-language-is-shown) |
+| **Óra beállítása az internetről** | Beállítja a konzol óráját, ha az nyilvánvalóan rossz: lásd: [Az óra](#the-clock) |
 | **Rendszerbeállítások** | A konzol saját beállításai, ahogy az Xbox irányítópultban vannak: lásd: [Rendszerbeállítások](#system-settings) |
 | **Tárhely** | Minden, ami tárolva van, a legnagyobbtól kezdve |
 | **Keresés** | Egy játék vagy alkalmazás megkeresése |
@@ -19,9 +23,9 @@
 | **Bejelentkezés** | Bejelentkeztet egy profilt |
 | **Rendszerverzió**, **Konzol ideje** | A konzolé |
 | **Futó cím**, **Futás helye** | A címazonosító (title ID), amelyként a Silverdash360 fut, és a mappája |
-| **Verzió** | A Silverdash360 verziója, buildje és commitja |
+| **Verzió** | A Silverdash360 verziója, buildje és commitja. Azt is jelzi, ha a Silverdash360 néhány fájlja hiányzik: ilyenkor telepítsd újra |
 | **Frissítések keresése** | Új verziót keres: lásd: [Frissítés](updating.md) |
-| **XboxNGen** | Akkor látszik, ha a Silverdash360 kódja lefordítva, az [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) által készített natív kódként fut |
+| **A Silverdash360 névjegye**, **Digiex**, **Készült az Xbox360ADK-val** | Hol található a weben a Silverdash360, a készítői és a készlet, amellyel készült |
 | **Vissza az Xbox irányítópultra** | Kilép a Silverdash360-ból a konzol saját irányítópultjára, ahogy az alkalmazások között az **Xbox Dashboard** is, akkor is, ha a Silverdash360 az alapértelmezett irányítópult |
 | **Hibakereső kiszolgáló** | Teszteléshez és fejlesztéshez, ki van kapcsolva, amíg be nem kapcsolod: lásd: [Hibakereső kiszolgáló](#debug-server). Bekapcsolva a hálózatodon bárki irányíthatja a Silverdash360-at |
 
@@ -56,11 +60,21 @@ Csak az látszik, amit a kábeled, a tévéd és a régiód lehetővé tesz, aho
 
 A Csatlakoztatott eszközök még nincs itt, és a Hálózati beállítások PC- és Windows Media Center-tesztjei, az ad hoc hálózatok és a vezeték nélküli hidak sem.
 
+## Az óra { #the-clock }
+
+Ha egy konzol áram nélkül volt, az órája évekkel eltérhet, és ilyenkor egyetlen biztonságos kapcsolat sem működik: nincsenek borítók, nincs áruház, nincsenek frissítések. Ha az **Óra beállítása az internetről** be van kapcsolva, és be van, hacsak ki nem kapcsolod, a Silverdash360 egy internetes időkiszolgálótól kérdezi meg az időt, amikor az óra régebbi időt mutat, mint a Silverdash360-verziód, és beállítja. Máskor nem nyúl az órához. Az időzóna és a nyári időszámítás a konzol saját beállítása marad.
+
+Az időt és a dátumot a nyelved és az országod szokása szerint írja, a hub órája pedig a konzol **Időformátum** beállítását követi.
+
+## Irányítópult stílusa { #dashboard-style }
+
+Egy irányítópult-stílus a teljes megjelenést lecseréli, ugyanazokkal a játékokkal, alkalmazásokkal, médiával és beállításokkal. Az **Irányítópult stílusa** a Silverdash360 mappájában lévő stílusokat listázza, és az A az egyiken azzal indítja újra a Silverdash360-at. Egy új stílust először lefordít a konzolra, ami egyszer eltart egy ideig. Ha egy stílus nem indul el, a Silverdash360 a saját hubját mutatja, megmondja, miért, és nem próbálja újra azt a stílust, amíg újra ki nem választod, vagy nem frissül.
+
 ## Üdvözlőképernyő { #welcome-screen }
 
 ![Üdvözlés](images/welcome.webp)
 
-Az üdvözlőképernyő, az **Üdvözöl a Silverdash360**, az első indításkor nyílik meg az alapbeállításokkal: hogy az FTP-kiszolgáló a Silverdash360-nal együtt induljon-e, és ha igen, a felhasználóneve és a jelszava. Egy olyan frissítés után, amely alapbeállításokat ad hozzá, újra megnyílik, és ezeket **új** jelöléssel mutatja. A **Tovább** vagy a B továbbvisz a Silverdash360-ba. A beállításokban az **Üdvözlőképernyő** bármikor megnyitja.
+Az üdvözlőképernyő, az **Üdvözöl a Silverdash360**, az első indításkor nyílik meg az alapbeállításokkal: a nyelv, az óra beállítása az internetről, és hogy az FTP-kiszolgáló a Silverdash360-nal együtt induljon-e, és ha igen, a felhasználóneve és a jelszava. Egy olyan frissítés után, amely alapbeállításokat ad hozzá, újra megnyílik, és ezeket **új** jelöléssel mutatja: így a 0.5.0-s vagy régebbi verzióról való átállás után is. A **Tovább** vagy a B továbbvisz a Silverdash360-ba. A beállításokban az **Üdvözlőképernyő** bármikor megnyitja.
 
 ## Témák { #themes }
 
@@ -90,7 +104,7 @@ Minden, ami a konzolon tárolva van, a legnagyobbtól kezdve, fajták szerint: j
 
 ## Fájlböngésző { #file-browser }
 
-A konzol meghajtóinak minden mappája és fájlja. Az A megnyit egy mappát, lejátszik egy dalt, videót vagy képet, vagy elindít egy `.xex` fájlt, vagy egy eredeti Xbox `.xbe` fájlt a konzol emulátorában. Egy tartalomcsomag a nevét és a képét mutatja.
+A konzol meghajtóinak minden mappája és fájlja. Az A megnyit egy mappát, lejátszik egy dalt, videót vagy képet, vagy elindít egy `.xex` fájlt, vagy egy eredeti Xbox `.xbe` fájlt a konzol emulátorában. Egy tartalomcsomag a nevét és a képét mutatja. Egy `.xex` vagy `.xbe` a játéka vagy alkalmazása ikonját mutatja: a sajátját, ha a fájl olvasható, különben a könyvtárban lévőt, vagy ha a konzol csatlakozik az internetre, az x360db-ben lévőt. A legtöbb játék fájljai titkosítottak, ezért az ő ikonjuk az utóbbi kettőből származik.
 
 Az Y egy `.xex` vagy `.xbe` fájlon hozzáadja a könyvtárhoz, bárhol is van: válaszd a **Játékok** vagy az **Alkalmazások** lehetőséget annak a polcnak, amelyen szerepelni fog. Az Y egy korábban hozzáadott fájlon átteszi a másik polcra, vagy az **Eltávolítás a könyvtárból** ismét kiveszi; maga a fájl ott marad, ahol van. Lásd: [Mi szerepel a listán](games-and-apps.md#whats-listed).
 

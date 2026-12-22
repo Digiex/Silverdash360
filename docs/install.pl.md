@@ -1,44 +1,38 @@
-# Instalacja
+# Instalacja { #installing }
 
-Silverdash360 składa się z dwóch części: pakietu bazowego ze wszystkim, czego potrzebuje do działania, z [wątku Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/), oraz plików najnowszej aktualizacji z [GitHub](https://github.com/Digiex/Silverdash360/releases/latest), które kopiuje się na niego.
+Silverdash360 to jeden plik do pobrania z [GitHub](https://github.com/Digiex/Silverdash360/releases/latest): folder ze wszystkim, czego potrzebuje, który kopiujesz na konsolę.
 
-## Czego potrzebujesz
+## Czego potrzebujesz { #what-you-need }
 
 - **Konsoli Xbox 360 z obsługą homebrew** (RGH lub JTAG). Silverdash360 nie jest podpisany dla konsoli detalicznej, więc się na niej nie uruchomi.
 - **Sposobu na skopiowanie plików na konsolę**, na przykład klienta FTP lub dysku USB.
 
-## 1. Pobierz pakiet bazowy
+## 1. Pobierz go { #1-download-it }
 
-Pobierz pakiet bazowy, na przykład `Silverdash360-0.5.0-console.zip`, z pierwszego posta [wątku Silverdash360 na Digiex](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) i rozpakuj go. Zawiera folder `Silverdash360` ze wszystkim, czego potrzebuje Silverdash360.
+Ze strony [najnowszego wydania](https://github.com/Digiex/Silverdash360/releases/latest) pobierz **`Silverdash360-Xbox360-<version>.zip`**, na przykład `Silverdash360-Xbox360-1.0.0.zip`, i rozpakuj go do nowego folderu o nazwie `Silverdash360`.
 
-## 2. Dodaj najnowszą aktualizację
+!!! note "Który plik?"
+    Wydanie ma kilka plików zip. Do nowej instalacji na konsoli lub do ręcznej aktualizacji potrzebujesz tylko `Silverdash360-Xbox360-<version>.zip`.
 
-Pakiet bazowy nie jest aktualizowany przy każdej wersji, więc dodaj do niego pliki najnowszej. Obok jego folderu `Silverdash360` są dwa skrypty, które to robią: pobierają najnowsze wydanie z GitHub, sprawdzają je i umieszczają jego pliki w folderze:
+    - `AutoUpdate.zip` jest dla konsol, na których wciąż działa Silverdash360 0.5.0 lub starszy: ich aktualizator sam go pobiera i przechodzi na nową wersję (zobacz [Aktualizacja](updating.md#from-050-or-older)). Nie instaluj go ręcznie.
+    - `Silverdash360-<version>.zip` to te same pliki dla skryptów `install_updates` ze starego pakietu bazowego. Nie potrzebujesz go.
+    - `Silverdash360-Windows-<version>.zip` to Silverdash360 na komputer PC: zobacz [Na komputerze PC](pc.md).
 
-- **Windows 10 lub nowszy**: kliknij dwukrotnie `install_updates.cmd`.
-- **macOS 12 lub nowszy**: kliknij dwukrotnie `install_updates.command`. Jeśli macOS informuje, że nie może sprawdzić, czy plik nie zawiera złośliwego oprogramowania, kliknij go prawym przyciskiem, wybierz **Otwórz**, a potem ponownie **Otwórz**; albo uruchom `bash install_updates.command` w Terminalu.
+    Pakiet bazowy z Digiex nie jest już potrzebny: plik zip ma wszystko, ze swoją licencją w `LICENSE.md`, a licencjami zawartego w nim oprogramowania w `THIRD-PARTY-NOTICES.md` i folderze `licenses`.
 
-Tak jak aktualizacja na samej konsoli, pomijają obrazy natywne, gdy środowisko uruchomieniowe pakietu nie jest tym, dla którego zostały utworzone. Uruchom jeden z nich ponownie za każdym razem, gdy pojawi się nowsze wydanie, przed skopiowaniem folderu na konsolę.
-
-Albo ręcznie:
-
-1. Pobierz plik zip [najnowszego wydania](https://github.com/Digiex/Silverdash360/releases/latest) z GitHub, na przykład `Silverdash360-0.5.0.zip`.
-2. Rozpakuj całą jego zawartość do folderu `Silverdash360` pakietu bazowego, zastępując istniejące pliki. `LICENSE.md`, `INSTALL.txt` i `NativeImage.txt` można pominąć.
-
-Jeśli najnowsze wydanie ma tę samą wersję co pakiet bazowy, nie ma nic do dodania.
-
-## 3. Skopiuj go na konsolę
+## 2. Skopiuj go na konsolę { #2-copy-it-to-the-console }
 
 Skopiuj folder `Silverdash360` na dysk twardy konsoli, na przykład do `Hdd1:\Apps\Silverdash360`, przez FTP lub z dysku USB.
 
-## 4. Uruchom go
+## 3. Uruchom go { #3-start-it }
 
 Uruchom `default.xex` z tego folderu za pomocą menedżera plików lub launchera. Przy pierwszym uruchomieniu wita cię kilkoma podstawowymi ustawieniami, takimi jak uruchamianie serwera FTP razem z Silverdash360 (zobacz [Ekran powitalny](settings.md#welcome-screen)), i odczytuje każdy pakiet na konsoli, co przy dużej kolekcji trwa minutę lub dwie; gry i aplikacje pojawiają się w miarę postępu, a kolejne uruchomienia są szybkie.
 
 Silverdash360 przechowuje swoje ustawienia, odczytaną bibliotekę i pobrane okładki w folderze `Data` obok `default.xex`. Usunięcie folderu `Data` sprawia, że zaczyna od nowa.
 
-## Dalej
+## Dalej { #next }
 
 - Nowe wersje instalują się same, gdy się na to zgodzisz: zobacz [Aktualizacja](updating.md).
 - Aby nauczyć się poruszać, zobacz [Poruszanie się](getting-around.md).
-- Aby samodzielnie zbudować Silverdash360 lub utworzyć pakiet bazowy z aplikacji, na której działa, zobacz [Rozwój](development.md).
+- Jeśli coś jest nie tak, zobacz [Rozwiązywanie problemów](troubleshooting.md).
+- Aby samodzielnie zbudować Silverdash360, zobacz [Rozwój](development.md).

@@ -5,7 +5,11 @@
 | Paramètre | |
 |---|---|
 | **Thème** | Les fonds d'écran et les couleurs : consultez [Thèmes](#themes) |
+| **Style du tableau de bord** | L'écran principal de Silverdash360 lui-même ou un autre style installé, affiché quand il y en a un : consultez [Style du tableau de bord](#dashboard-style) |
+| Les paramètres propres aux plugins | Comme ceux du plugin Weather, pour les plugins qui en ont |
+| **Plugins** | Les plugins installés, affiché quand il y en a : ce que chacun ajoute et ses paramètres, et un interrupteur pour le désactiver. Consultez [La boutique](store.md) pour en obtenir |
 | **Langue** | La langue de Silverdash360 : celle de la console, comme ses propres applications la choisissent, ou une autre pour laquelle il existe une traduction. Silverdash360 redémarre dans celle choisie : consultez [Traduire](translating.md#which-language-is-shown) |
+| **Régler l'horloge par Internet** | Règle l'horloge de la console quand elle est manifestement fausse : consultez [L'horloge](#the-clock) |
 | **Paramètres système** | Les paramètres de la console elle-même, comme l'Interface Xbox les présente : consultez [Paramètres système](#system-settings) |
 | **Stockage** | Tout ce qui est stocké, du plus grand au plus petit |
 | **Rechercher** | Trouver un jeu ou une application |
@@ -19,9 +23,9 @@
 | **Se connecter** | Connecte un profil |
 | **Version du système**, **Heure de la console** | Celles de la console |
 | **Exécuté en tant que titre**, **Exécuté depuis** | L'ID de titre sous lequel Silverdash360 s'exécute, et son dossier |
-| **Version** | La version, le build et le commit de Silverdash360 |
+| **Version** | La version, le build et le commit de Silverdash360. Indique aussi quand certains fichiers de Silverdash360 manquent : réinstallez-le alors |
 | **Rechercher des mises à jour** | Cherche une nouvelle version : consultez [Mise à jour](updating.md) |
-| **XboxNGen** | Affiché quand le code de Silverdash360 s'exécute compilé, en code natif produit par [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) |
+| **À propos de Silverdash360**, **Digiex**, **Conçu avec Xbox360ADK** | Où se trouvent sur le Web Silverdash360, ses auteurs et le kit avec lequel il est fait |
 | **Revenir à l'Interface Xbox** | Quitte Silverdash360 pour le tableau de bord de la console, comme **Interface Xbox** dans applications, même là où Silverdash360 est le tableau de bord par défaut |
 | **Serveur de débogage** | Pour les tests et le développement, désactivé sauf si vous l'activez : consultez [Serveur de débogage](#debug-server). Quand il est activé, n'importe qui sur votre réseau peut contrôler Silverdash360 |
 
@@ -56,11 +60,21 @@ Seul ce que votre câble, votre TV et votre région proposent est affiché, comm
 
 Périphériques connectés n'est pas encore là, pas plus que les tests PC et Windows Media Center des Paramètres réseau, les réseaux ad hoc et les ponts sans fil.
 
+## L'horloge { #the-clock }
+
+Une console restée sans alimentation peut se rallumer avec une horloge décalée de plusieurs années, et alors aucune connexion sécurisée ne fonctionne : pas de jaquettes, pas de boutique, pas de mises à jour. Avec **Régler l'horloge par Internet** activé, comme il l'est sauf si vous le désactivez, Silverdash360 interroge un serveur de temps sur Internet quand l'horloge est antérieure à votre version de Silverdash360, et la règle. Sinon, il ne touche pas à l'horloge. Le fuseau horaire et l'heure d'été sont les réglages de la console elle-même.
+
+Les heures et les dates sont écrites comme le veulent votre langue et votre pays, et l'horloge de l'écran principal suit le **Format de l'heure** de la console.
+
+## Style du tableau de bord { #dashboard-style }
+
+Un style du tableau de bord remplace toute l'apparence, avec les mêmes jeux, applications, médias et paramètres dedans. **Style du tableau de bord** liste ceux du dossier de Silverdash360, et A sur l'un d'eux redémarre Silverdash360 avec lui. Un nouveau style est d'abord compilé pour la console, ce qui prend un moment, une seule fois. Si un style ne démarre pas, Silverdash360 affiche son propre écran principal, dit pourquoi, et n'essaie plus ce style tant que vous ne le choisissez pas de nouveau ou qu'il n'est pas mis à jour.
+
 ## Écran d'accueil { #welcome-screen }
 
 ![Bienvenue](images/welcome.webp)
 
-L'écran d'accueil, **Bienvenue dans Silverdash360**, s'ouvre au premier démarrage avec les paramètres de base : si le serveur FTP démarre avec Silverdash360 et, dès que c'est le cas, son nom d'utilisateur et son mot de passe. Il s'ouvre de nouveau après une mise à jour qui ajoute des paramètres de base, ceux-ci marqués **nouveau**. Continuer ou B passe à Silverdash360. **Écran d'accueil** dans les paramètres l'ouvre à tout moment.
+L'écran d'accueil, **Bienvenue dans Silverdash360**, s'ouvre au premier démarrage avec les paramètres de base : la langue, le réglage de l'horloge par Internet, et si le serveur FTP démarre avec Silverdash360, avec son nom d'utilisateur et son mot de passe dès que c'est le cas. Il s'ouvre de nouveau après une mise à jour qui ajoute des paramètres de base, ceux-ci marqués **nouveau** : c'est donc le cas après le passage depuis la 0.5.0 ou une version antérieure. Continuer ou B passe à Silverdash360. **Écran d'accueil** dans les paramètres l'ouvre à tout moment.
 
 ## Thèmes { #themes }
 
@@ -90,7 +104,7 @@ Tout ce qui est stocké sur la console, du plus grand au plus petit, par type : 
 
 ## Explorateur de fichiers { #file-browser }
 
-Chaque dossier et chaque fichier des lecteurs de la console. A ouvre un dossier, lit un morceau, une vidéo ou une image, ou lance un `.xex`, ou un `.xbe` de la première Xbox dans l'émulateur de la console. Un paquet de contenu affiche son nom et son image.
+Chaque dossier et chaque fichier des lecteurs de la console. A ouvre un dossier, lit un morceau, une vidéo ou une image, ou lance un `.xex`, ou un `.xbe` de la première Xbox dans l'émulateur de la console. Un paquet de contenu affiche son nom et son image. Un `.xex` ou un `.xbe` affiche l'icône de son jeu ou de son application : la sienne quand le fichier peut être lu, ou sinon celle de la bibliothèque ou, si la console est en ligne, celle de x360db. Les fichiers de la plupart des jeux sont chiffrés, leurs icônes viennent donc de ces deux dernières sources.
 
 Y sur un `.xex` ou un `.xbe` l'ajoute à la bibliothèque, où qu'il soit : choisissez **Jeux** ou **Applications** pour l'étagère où il est listé. Y sur un fichier ajouté auparavant le fait passer sur l'autre étagère, ou **Retirer de la bibliothèque** l'enlève de nouveau ; le fichier lui-même reste où il est. Consultez [Ce qui est affiché](games-and-apps.md#whats-listed).
 

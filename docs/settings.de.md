@@ -5,7 +5,11 @@
 | Einstellung | |
 |---|---|
 | **Thema** | Die Hintergrundbilder und Farben: siehe [Themen](#themes) |
+| **Dashboard-Stil** | Der eigene Hub von Silverdash360 oder ein anderer installierter Stil, wird angezeigt, wenn es einen gibt: siehe [Dashboard-Stil](#dashboard-style) |
+| Die eigenen Einstellungen der Plug-ins | Etwa die des Plug-ins Weather, bei Plug-ins, die welche haben |
+| **Plug-ins** | Die installierten Plug-ins, wird angezeigt, wenn es welche gibt: was jedes hinzufügt, seine Einstellungen und ein Schalter, um es auszuschalten. Woher Sie sie bekommen, steht unter [Der Store](store.md) |
 | **Sprache** | Die Sprache von Silverdash360: die der Konsole, so wie ihre eigenen Apps sie wählen, oder eine andere, für die es eine Übersetzung gibt. Silverdash360 startet in der gewählten neu: siehe [Übersetzen](translating.md#which-language-is-shown) |
+| **Uhr über das Internet stellen** | Stellt die Uhr der Konsole, wenn sie eindeutig falsch geht: siehe [Die Uhr](#the-clock) |
 | **Systemeinstellungen** | Die Einstellungen der Konsole, wie die Xbox Steuerung sie hat: siehe [Systemeinstellungen](#system-settings) |
 | **Speicher** | Alles Gespeicherte, das Größte zuerst |
 | **Suche** | Ein Spiel oder eine App finden |
@@ -19,9 +23,9 @@
 | **Anmelden** | Meldet ein Profil an |
 | **Systemversion**, **Konsolenzeit** | Die der Konsole |
 | **Läuft als Titel**, **Läuft aus** | Die Titel-ID, als die Silverdash360 läuft, und sein Ordner |
-| **Version** | Version, Build und Commit von Silverdash360 |
+| **Version** | Version, Build und Commit von Silverdash360. Zeigt auch an, wenn Dateien von Silverdash360 fehlen: Installieren Sie es dann neu |
 | **Nach Updates suchen** | Sucht nach einer neuen Version: siehe [Aktualisieren](updating.md) |
-| **XboxNGen** | Wird angezeigt, wenn der Code von Silverdash360 kompiliert läuft, als nativer Code, den [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) erzeugt hat |
+| **Über Silverdash360**, **Digiex**, **Erstellt mit Xbox360ADK** | Wo Silverdash360, seine Entwickler und das Kit, mit dem es erstellt ist, im Web zu finden sind |
 | **Zurück zur Xbox Steuerung** | Verlässt Silverdash360 zur Xbox Steuerung, wie **Xbox Dashboard** unter den Apps, auch dort, wo Silverdash360 das Standard-Dashboard ist |
 | **Debug-Server** | Für Tests und Entwicklung, aus, solange Sie ihn nicht einschalten: siehe [Debug-Server](#debug-server). Wenn er an ist, kann jeder in Ihrem Netzwerk Silverdash360 steuern |
 
@@ -56,11 +60,21 @@ Es wird nur angezeigt, was Ihr Kabel, Ihr Fernseher und Ihre Region haben, wie i
 
 Angeschlossene Geräte gibt es hier noch nicht, ebenso wenig die PC- und Windows Media Center-Tests der Netzwerkeinstellungen, Ad-hoc-Netzwerke und WLAN-Bridges.
 
+## Die Uhr { #the-clock }
+
+Bei einer Konsole, die ohne Strom war, kann die Uhr danach um Jahre falsch gehen, und dann funktioniert keine sichere Verbindung: keine Cover, kein Store, keine Updates. Wenn **Uhr über das Internet stellen** eingeschaltet ist, und das ist es, solange Sie es nicht ausschalten, fragt Silverdash360 einen Zeitserver im Internet, wenn die Zeit der Uhr älter ist als Ihre Version von Silverdash360, und stellt sie. Sonst lässt es die Uhr in Ruhe. Zeitzone und Sommerzeit sind die Einstellungen der Konsole.
+
+Uhrzeiten und Daten werden so geschrieben, wie es in Ihrer Sprache und Ihrem Land üblich ist, und die Uhr im Hub richtet sich nach dem **Zeitformat** der Konsole.
+
+## Dashboard-Stil { #dashboard-style }
+
+Ein Dashboard-Stil ersetzt das ganze Aussehen, mit denselben Spielen, Apps, Medien und Einstellungen darin. **Dashboard-Stil** führt die Stile im Ordner von Silverdash360 auf, und A auf einem startet Silverdash360 darin neu. Ein neuer Stil wird zuerst für die Konsole kompiliert, was einmal eine Weile dauert. Wenn ein Stil nicht startet, zeigt Silverdash360 seinen eigenen Hub, nennt den Grund und versucht es mit diesem Stil erst wieder, wenn Sie ihn erneut wählen oder er aktualisiert wurde.
+
 ## Willkommensbildschirm { #welcome-screen }
 
 ![Willkommen](images/welcome.webp)
 
-Der Willkommensbildschirm, **Willkommen bei Silverdash360**, öffnet sich beim ersten Start mit den grundlegenden Einstellungen: ob der FTP-Server mit Silverdash360 startet und, wenn ja, sein Benutzername und Passwort. Er öffnet sich erneut nach einem Update, das grundlegende Einstellungen hinzufügt, und diese sind als **neu** markiert. Weiter oder B geht zu Silverdash360. **Willkommensbildschirm** in den Einstellungen öffnet ihn jederzeit.
+Der Willkommensbildschirm, **Willkommen bei Silverdash360**, öffnet sich beim ersten Start mit den grundlegenden Einstellungen: die Sprache, das Stellen der Uhr über das Internet und ob der FTP-Server mit Silverdash360 startet, und wenn ja, sein Benutzername und Passwort. Er öffnet sich erneut nach einem Update, das grundlegende Einstellungen hinzufügt, und diese sind als **neu** markiert: so auch nach dem Umstieg von 0.5.0 oder älter. Weiter oder B geht zu Silverdash360. **Willkommensbildschirm** in den Einstellungen öffnet ihn jederzeit.
 
 ## Themen { #themes }
 
@@ -90,7 +104,7 @@ Alles, was auf der Konsole gespeichert ist, das Größte zuerst, nach Art: Spiel
 
 ## Datei-Browser { #file-browser }
 
-Alle Ordner und Dateien auf den Laufwerken der Konsole. A öffnet einen Ordner, spielt ein Lied, Video oder Bild ab oder startet eine `.xex`, oder eine `.xbe` der ersten Xbox im Emulator der Konsole. Ein Inhaltspaket zeigt seinen Namen und sein Bild.
+Alle Ordner und Dateien auf den Laufwerken der Konsole. A öffnet einen Ordner, spielt ein Lied, Video oder Bild ab oder startet eine `.xex`, oder eine `.xbe` der ersten Xbox im Emulator der Konsole. Ein Inhaltspaket zeigt seinen Namen und sein Bild. Eine `.xex` oder `.xbe` zeigt das Symbol ihres Spiels oder ihrer App: ihr eigenes, wenn die Datei gelesen werden kann, sonst das aus der Bibliothek oder, wenn die Konsole online ist, das von x360db. Die Dateien der meisten Spiele sind verschlüsselt, ihre Symbole kommen also aus den beiden letzten.
 
 Y auf einer `.xex` oder `.xbe` fügt sie der Bibliothek hinzu, wo immer sie liegt: Wählen Sie **Spiele** oder **Apps** für das Regal, in dem sie aufgeführt wird. Y auf einer, die schon hinzugefügt ist, verschiebt sie in das andere Regal, oder **Aus Bibliothek entfernen** nimmt sie wieder heraus; die Datei selbst bleibt, wo sie ist. Siehe [Was aufgeführt wird](games-and-apps.md#whats-listed).
 

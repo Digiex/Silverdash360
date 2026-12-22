@@ -52,7 +52,7 @@ Eine auf ein Land eingestellte Konsole wählt dessen Datei, eine spanische Konso
 Was so bleibt, wie es ist:
 
 - `{0}`, `{1}` und so weiter, die eingesetzten Werte: ein Name, eine Größe, eine Anzahl. Sie können sich im Satz verschieben.
-- In den Tastenlegenden unten auf einer Seite (`A select   B back`) die Namen der Tasten: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` und `BACK`. Jeder Eintrag beginnt mit seinen Tasten, und drei Leerzeichen trennen die Einträge: `A valitse   B takaisin`.
+- In den Tastenlegenden unten auf einer Seite (`A select   B back`) die Namen der Tasten: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` und `BACK`, sowie `LEFT`, `RIGHT`, `UP` und `DOWN`, die als Pfeile gezeichnet werden. Nach einer Taste der Tastatur oder einer Fernbedienung erscheinen sie als die dieses Geräts. Jeder Eintrag beginnt mit seinen Tasten, und drei Leerzeichen trennen die Einträge: `A valitse   B takaisin`. Ein Satz, der eine Taste nennt (`Press A to ...`), behält aus demselben Grund den Namen einmal bei, als eigenes Wort.
 - `Controls.Keyboard.Letters` sind die Tasten der Suchtastatur, der Reihe nach, zehn pro Zeile: die Buchstaben Ihrer Sprache, dann die Ziffern, etwa `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` für Finnisch oder Schwedisch. Die Suche ignoriert Akzente, einfache Buchstaben finden also auch Namen mit Akzenten, und Y auf der Suchseite öffnet die Tastatur der Konsole für alles andere.
 - `Format.Date` und `Format.DateTime` sind die Schreibweise eines Datums, im benutzerdefinierten Format von .NET: `dd.MM.yyyy` und `dd.MM.yyyy HH:mm` für Finnisch. Lassen Sie die Buchstaben für die Teile (`dd`, `MM`, `yyyy`, `HH`, `mm`) und ändern Sie die Reihenfolge und das, was dazwischen steht.
 

@@ -5,7 +5,11 @@
 | Instelling | |
 |---|---|
 | **Thema** | De achtergronden en kleuren: zie [Thema's](#themes) |
+| **Dashboardstijl** | De eigen hub van Silverdash360 of een andere geïnstalleerde stijl, verschijnt als er een is: zie [Dashboardstijl](#dashboard-style) |
+| De eigen instellingen van de plug-ins | Zoals die van de plug-in Weather, voor plug-ins die ze hebben |
+| **Plug-ins** | De geïnstalleerde plug-ins, verschijnt als er zijn: wat elk toevoegt, de instellingen ervan en een schakelaar om hem uit te zetten. Zie [De winkel](store.md) om ze te krijgen |
 | **Taal** | De taal van Silverdash360: die van de console, zoals de eigen apps van de console die kiezen, of een andere waarvoor een vertaling is. Silverdash360 start opnieuw in de gekozen taal: zie [Vertalen](translating.md#which-language-is-shown) |
+| **De klok via internet instellen** | Stelt de klok van de console in als die duidelijk verkeerd staat: zie [De klok](#the-clock) |
 | **Systeeminstellingen** | De eigen instellingen van de console, zoals het Xbox Dashboard ze heeft: zie [Systeeminstellingen](#system-settings) |
 | **Opslag** | Alles wat is opgeslagen, het grootste eerst |
 | **Zoeken** | Een game of app vinden |
@@ -19,9 +23,9 @@
 | **Aanmelden** | Meldt een profiel aan |
 | **Systeemversie**, **Consoletijd** | Die van de console |
 | **Draait als titel**, **Draait vanaf** | De titel-ID waarmee Silverdash360 draait, en de map ervan |
-| **Versie** | De versie, build en commit van Silverdash360 |
+| **Versie** | De versie, build en commit van Silverdash360. Het staat er ook bij als er bestanden van Silverdash360 ontbreken: installeer het dan opnieuw |
 | **Zoeken naar updates** | Zoekt naar een nieuwe versie: zie [Bijwerken](updating.md) |
-| **XboxNGen** | Verschijnt als de code van Silverdash360 gecompileerd draait, als native code die [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) heeft gemaakt |
+| **Over Silverdash360**, **Digiex**, **Gemaakt met Xbox360ADK** | Waar Silverdash360, de makers ervan en de kit waarmee het is gemaakt op het web staan |
 | **Terug naar het Xbox Dashboard** | Verlaat Silverdash360 voor het eigen dashboard van de console, zoals **Xbox Dashboard** in apps doet, ook als Silverdash360 het standaarddashboard is |
 | **Debugserver** | Voor testen en ontwikkeling, uit tenzij je hem aanzet: zie [Debugserver](#debug-server). Als hij aan staat, kan iedereen op je netwerk Silverdash360 bedienen |
 
@@ -56,11 +60,21 @@ Alleen wat je kabel, tv en regio hebben, wordt getoond, zoals in het Xbox Dashbo
 
 Connected Devices zit er nog niet in, en ook niet de pc- en Windows Media Center-tests, ad-hocnetwerken en draadloze bridges van Netwerkinstellingen.
 
+## De klok { #the-clock }
+
+Een console die zonder stroom heeft gezeten, kan terugkomen met een klok die jaren verkeerd staat, en dan werkt geen enkele beveiligde verbinding: geen hoesjes, geen winkel, geen updates. Met **De klok via internet instellen** aan, en dat is zo tenzij je het uitzet, vraagt Silverdash360 de tijd aan een tijdserver op internet als de klok ouder is dan jouw versie van Silverdash360, en stelt het de klok in. Anders blijft het van de klok af. De tijdzone en de zomertijd zijn de eigen instellingen van de console.
+
+Tijden en datums worden geschreven zoals in jouw taal en land gebruikelijk is, en de klok van de hub volgt de **Tijdnotatie** van de console.
+
+## Dashboardstijl { #dashboard-style }
+
+Een dashboardstijl vervangt het hele uiterlijk, met dezelfde games, apps, media en instellingen erin. **Dashboardstijl** toont de stijlen in de map van Silverdash360, en A op een ervan start Silverdash360 opnieuw in die stijl. Een nieuwe stijl wordt eerst voor de console gecompileerd, wat eenmalig een tijdje duurt. Als een stijl niet start, toont Silverdash360 zijn eigen hub, zegt het waarom, en probeert het die stijl niet opnieuw tot je hem weer kiest of hij is bijgewerkt.
+
 ## Welkomstscherm { #welcome-screen }
 
 ![Welkom](images/welcome.webp)
 
-Het welkomstscherm, **Welkom bij Silverdash360**, opent bij de eerste start met de basisinstellingen: of de FTP-server met Silverdash360 start en, als dat zo is, de gebruikersnaam en het wachtwoord ervan. Het opent opnieuw na een update die basisinstellingen toevoegt, met die instellingen gemarkeerd als **nieuw**. Doorgaan of B gaat verder naar Silverdash360. **Welkomstscherm** in de instellingen opent het op elk moment.
+Het welkomstscherm, **Welkom bij Silverdash360**, opent bij de eerste start met de basisinstellingen: de taal, de klok via internet instellen, en of de FTP-server met Silverdash360 start, met de gebruikersnaam en het wachtwoord ervan als dat zo is. Het opent opnieuw na een update die basisinstellingen toevoegt, met die instellingen gemarkeerd als **nieuw**: zo ook na de overstap vanaf 0.5.0 of ouder. Doorgaan of B gaat verder naar Silverdash360. **Welkomstscherm** in de instellingen opent het op elk moment.
 
 ## Thema's { #themes }
 
@@ -90,7 +104,7 @@ Alles wat op de console is opgeslagen, het grootste eerst, per soort: games, app
 
 ## Bestandsbrowser { #file-browser }
 
-Alle mappen en bestanden op de stations van de console. A opent een map, speelt een nummer, video of afbeelding af, of start een `.xex`, of een `.xbe` van de originele Xbox in de emulator van de console. Een contentpakket toont zijn naam en afbeelding.
+Alle mappen en bestanden op de stations van de console. A opent een map, speelt een nummer, video of afbeelding af, of start een `.xex`, of een `.xbe` van de originele Xbox in de emulator van de console. Een contentpakket toont zijn naam en afbeelding. Een `.xex` of `.xbe` toont het pictogram van zijn game of app: het eigen pictogram als het bestand kan worden gelezen, of anders dat uit de bibliotheek of, als de console online is, dat van x360db. De bestanden van de meeste games zijn versleuteld, dus hun pictogrammen komen uit die laatste twee.
 
 Y op een `.xex` of `.xbe` voegt het toe aan de bibliotheek, waar het ook staat: kies **Games** of **Apps** voor de plank waarop het komt. Y op een bestand dat al eerder is toegevoegd, zet het op de andere plank, of **Uit bibliotheek verwijderen** haalt het er weer uit; het bestand zelf blijft waar het is. Zie [Wat er staat](games-and-apps.md#whats-listed).
 

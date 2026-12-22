@@ -1,6 +1,6 @@
 # Silverdash360
 
-Silverdash360은 Xbox 360용 대시보드입니다. 본체에 있는 게임과 앱을 박스 아트와 함께 보여 주고 실행합니다. 본체의 드라이브와 네트워크의 미디어 서버에서 음악, 비디오, 사진을 재생하고, 본체의 드라이브를 FTP로 공유하기도 합니다. 본체 자체의 Silverlight 플랫폼에서 [Silverlight360](https://github.com/Digiex/Silverlight360)을 사용해 C#으로 작성되었습니다.
+Silverdash360은 Xbox 360용 대시보드입니다. 본체에 있는 게임과 앱을 박스 아트와 함께 보여 주고 실행합니다. 본체의 드라이브와 네트워크의 미디어 서버에서 음악, 비디오, 사진을 재생하고, 본체의 드라이브를 FTP로 공유하기도 합니다. .NET 10과 Avalonia에서 [Xbox360ADK](https://github.com/Digiex/Xbox360ADK)를 사용해 C#으로 작성되었습니다.
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Silverdash360은 Xbox 360용 대시보드입니다. 본체에 있는 게임과 �
 | ![테마](images/theme.webp) | ![테마 편집기](images/theme-editor.webp) |
 | 테마 | 테마 편집기 |
 
-## 기능
+## 기능 { #what-it-does }
 
 - **게임과 앱**: 하드 드라이브와 USB 드라이브에 설치된 모든 것. 주문형 게임, 아케이드, 인디, 데모, Xbox 1 게임, `Apps` 및 `Games` 폴더의 홈브루까지, Xbox 마켓플레이스의 박스 아트와 스토어 세부 정보와 함께 보여 줍니다. [게임과 앱](games-and-apps.md)
 - **최근 플레이**: 마지막으로 플레이한 타이틀과 드라이브에 들어 있는 디스크를 홈 페이지에 보여 줍니다.
@@ -26,9 +26,9 @@ Silverdash360은 Xbox 360용 대시보드입니다. 본체에 있는 게임과 �
 - **업데이트**: 새 버전이 나오면 알려 주고 설치합니다. [업데이트](updating.md)
 - **시작 화면**: 처음 시작할 때는 기본 설정을, 업데이트 후에는 새 설정을 보여 줍니다. [설정](settings.md#welcome-screen)
 
-## 시작하기
+## 시작하기 { #getting-started }
 
-1. [설치합니다](install.md): 홈브루를 실행하는 Xbox 360, Digiex의 기본 패키지, GitHub의 최신 업데이트가 필요합니다.
+1. [설치합니다](install.md): 홈브루를 실행하는 Xbox 360과 GitHub에서 받는 다운로드 하나가 필요합니다.
 2. 사용법을 익힙니다: 조작법은 [둘러보기](getting-around.md)에 있습니다.
 3. 무언가 제대로 되지 않으면 [문제 해결](troubleshooting.md)을 보고, 거기에 없으면 GitHub에 [알려 주세요](issues.md). 기능 아이디어도 그곳에 남겨 주세요.
 

@@ -10,9 +10,10 @@ Se [Fejlfinding](troubleshooting.md) først. Hvis det ikke står der, så [rappo
 
 - **Hvad der skete**, og hvad du forventede i stedet.
 - **Hvordan det fremkaldes**: sektionen, siden eller titlen, og de knapper, du trykkede på.
-- **Versionen**: **Version** i indstillingerne, for eksempel `0.1.2, build 77 (commit 3c4fe74)`. Det er værd at opdatere til den [nyeste version](updating.md) først, hvis det allerede er rettet.
-- **Konsollen**: **Systemversion** i indstillingerne.
-- **Loggen**, hvis du kan: `Data\Logs\silverdash.log.last` i Silverdash360's mappe, fra den kørsel, der gik galt, eller `silverdash.log`, mens det stadig kører. Kopiér den over med [FTP-serveren](settings.md#ftp-server), og træk den ind i formularen. Den indeholder dit gamertag og navnene på dine spil og apps.
+- **Versionen**: **Version** i indstillingerne, for eksempel `1.0.0, build 700 (commit 3c4fe74)`, og om det begyndte efter en opdatering fra 0.5.0 eller ældre. Det er værd at opdatere til den [nyeste version](updating.md) først, hvis det allerede er rettet.
+- **Konsollen**: **Systemversion** i indstillingerne, og om det er en almindelig konsol (RGH, JTAG), et udviklingskit eller emulatoren xenia.
+- **Dashboardstilen og de plugins**, du har, hvis du har nogen: begge dele står i indstillingerne. Det hjælper meget at vide, om det stadig sker uden dem: se [Fejlfinding](troubleshooting.md#it-stopped-starting-after-a-plugin-or-a-dashboard-style).
+- **Loggen**, hvis du kan: `Data\Logs\silverdash.log.last` i Silverdash360's mappe, fra den kørsel, der gik galt, eller `silverdash.log`, mens det stadig kører. Hvis Silverdash360 lukkede af sig selv eller ikke starter, så tilføj `default.log` (eller `default.log.last` fra den forrige kørsel) ved siden af `default.xex` og et foto af den meddelelse, konsollen viste, hvis den gjorde. Kopiér dem over med [FTP-serveren](settings.md#ftp-server), og træk dem ind i formularen. De indeholder dit gamertag og navnene på dine spil og apps.
 
 Et skærmbillede eller et foto af skærmen hjælper også.
 

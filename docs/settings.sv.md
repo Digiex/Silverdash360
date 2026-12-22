@@ -5,7 +5,11 @@
 | Inställning | |
 |---|---|
 | **Tema** | Bakgrundsbilderna och färgerna: se [Teman](#themes) |
+| **Dashboardstil** | Silverdash360:s egen hubb eller en annan stil som är installerad, visas när det finns någon: se [Dashboardstil](#dashboard-style) |
+| Pluginernas egna inställningar | Till exempel Weather-pluginens, för de pluginer som har några |
+| **Pluginer** | De installerade pluginerna, visas när det finns några: vad var och en lägger till och dess inställningar, och ett reglage för att stänga av den. Se [Butiken](store.md) för hur du skaffar dem |
 | **Språk** | Språket Silverdash360 visas på: konsolens, så som dess egna appar väljer det, eller ett annat som det finns en översättning till. Silverdash360 startar om på det valda: se [Översätta](translating.md#which-language-is-shown) |
+| **Ställ klockan från internet** | Ställer konsolens klocka när den går tydligt fel: se [Klockan](#the-clock) |
 | **Systeminställningar** | Konsolens egna inställningar, så som Xbox Dashboard har dem: se [Systeminställningar](#system-settings) |
 | **Lagring** | Allt som är lagrat, störst först |
 | **Sök** | Hitta ett spel eller en app |
@@ -19,9 +23,9 @@
 | **Logga in** | Loggar in en profil |
 | **Systemversion**, **Konsolens tid** | Konsolens |
 | **Körs som titel**, **Körs från** | Titel-ID:t som Silverdash360 körs som, och dess mapp |
-| **Version** | Silverdash360:s version, bygge och commit |
+| **Version** | Silverdash360:s version, bygge och commit. Den säger också till när några av Silverdash360:s filer saknas: installera den då igen |
 | **Sök efter uppdateringar** | Letar efter en ny version: se [Uppdatering](updating.md) |
-| **XboxNGen** | Visas när Silverdash360:s kod körs kompilerad, som maskinkod som [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) har gjort |
+| **Om Silverdash360**, **Digiex**, **Byggt med Xbox360ADK** | Var Silverdash360, dess skapare och utvecklingspaketet den är gjord med finns på webben |
 | **Tillbaka till Xbox Dashboard** | Lämnar Silverdash360 för konsolens egen dashboard, som **Xbox Dashboard** i appar gör, även där Silverdash360 är standarddashboard |
 | **Felsökningsserver** | För testning och utveckling, av om du inte slår på den: se [Felsökningsserver](#debug-server). När den är på kan vem som helst i ditt nätverk styra Silverdash360 |
 
@@ -56,11 +60,21 @@ Bara det som din kabel, din TV och din region har visas, som i Xbox Dashboard: P
 
 Anslutna enheter finns inte här än, inte heller Nätverksinställningars tester för PC och Windows Media Center, ad hoc-nätverk och trådlösa bryggor.
 
+## Klockan { #the-clock }
+
+En konsol som har varit utan ström kan komma tillbaka med en klocka som går flera år fel, och då fungerar ingen säker anslutning: inga bilder, ingen butik, inga uppdateringar. Med **Ställ klockan från internet** på, som det är om du inte stänger av det, frågar Silverdash360 en tidsserver på internet när klockan är äldre än din version av Silverdash360, och ställer den. Annars låter den klockan vara. Tidszonen och sommartiden är konsolens egna inställningar.
+
+Tider och datum skrivs så som ditt språk och land gör, och hubbens klocka följer konsolens **Tidsformat**.
+
+## Dashboardstil { #dashboard-style }
+
+En dashboardstil byter ut hela utseendet, med samma spel, appar, media och inställningar i. **Dashboardstil** listar de som finns i Silverdash360:s mapp, och A på en startar om Silverdash360 i den. En ny stil kompileras först för konsolen, vilket tar en stund en gång. Om en stil inte startar visar Silverdash360 sin egen hubb, säger varför och provar inte den stilen igen förrän du väljer den på nytt eller den uppdateras.
+
 ## Välkomstskärm { #welcome-screen }
 
 ![Välkommen](images/welcome.webp)
 
-Välkomstskärmen, **Välkommen till Silverdash360**, öppnas vid första starten med de grundläggande inställningarna: om FTP-servern startar med Silverdash360 och, när den gör det, dess användarnamn och lösenord. Den öppnas igen efter en uppdatering som lägger till grundläggande inställningar, med dem märkta **ny**. Fortsätt eller B går vidare till Silverdash360. **Välkomstskärm** i inställningarna öppnar den när som helst.
+Välkomstskärmen, **Välkommen till Silverdash360**, öppnas vid första starten med de grundläggande inställningarna: språket, att ställa klockan från internet och om FTP-servern startar med Silverdash360, med dess användarnamn och lösenord när den gör det. Den öppnas igen efter en uppdatering som lägger till grundläggande inställningar, med dem märkta **ny**: så även efter övergången från 0.5.0 eller äldre. Fortsätt eller B går vidare till Silverdash360. **Välkomstskärm** i inställningarna öppnar den när som helst.
 
 ## Teman { #themes }
 
@@ -90,7 +104,7 @@ Allt som är lagrat på konsolen, störst först, efter sort: spel, appar, spelt
 
 ## Filbläddrare { #file-browser }
 
-Alla mappar och filer på konsolens enheter. A öppnar en mapp, spelar upp en låt, en video eller en bild, eller startar en `.xex`, eller en `.xbe` för original-Xbox i konsolens emulator. Ett innehållspaket visar sitt namn och sin bild.
+Alla mappar och filer på konsolens enheter. A öppnar en mapp, spelar upp en låt, en video eller en bild, eller startar en `.xex`, eller en `.xbe` för original-Xbox i konsolens emulator. Ett innehållspaket visar sitt namn och sin bild. En `.xex` eller `.xbe` visar ikonen för sitt spel eller sin app: sin egen när filen kan läsas, annars bibliotekets eller, när konsolen är ansluten till internet, den från x360db. De flesta spels filer är krypterade, så deras ikoner kommer från de två sistnämnda.
 
 Y på en `.xex` eller `.xbe` lägger till den i biblioteket, var den än ligger: välj **Spel** eller **Appar** för hyllan den listas på. Y på en som lagts till tidigare flyttar den till den andra hyllan, eller så tar **Ta bort från biblioteket** bort den igen; själva filen ligger kvar där den är. Se [Det här listas](games-and-apps.md#whats-listed).
 

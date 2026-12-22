@@ -52,7 +52,7 @@ Um console configurado para um país escolhe o arquivo dele, então um console e
 O que deve ficar como está:
 
 - `{0}`, `{1}` e assim por diante, os valores que são inseridos: um nome, um tamanho, uma contagem. Eles podem mudar de lugar na frase.
-- Nas legendas de botões na parte de baixo de uma página (`A select   B back`), os nomes dos botões: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` e `BACK`. Cada item começa com os seus botões, e três espaços separam os itens: `A valitse   B takaisin`.
+- Nas legendas de botões na parte de baixo de uma página (`A select   B back`), os nomes dos botões: `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `START` e `BACK`, e `LEFT`, `RIGHT`, `UP` e `DOWN`, que são desenhados como setas. Depois de uma tecla ou de um botão de um controle remoto, eles aparecem como os desse aparelho. Cada item começa com os seus botões, e três espaços separam os itens: `A valitse   B takaisin`. Uma frase que cita um botão (`Press A to ...`) mantém o nome uma vez, como uma palavra à parte, pelo mesmo motivo.
 - `Controls.Keyboard.Letters` são as teclas do teclado de pesquisa, em ordem, dez por fileira: as letras do seu idioma e depois os dígitos, como `ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ0123456789` para o finlandês ou o sueco. A pesquisa ignora os acentos, então letras simples também encontram nomes com acento, e o Y na página de pesquisa abre o teclado do próprio console para todo o resto.
 - `Format.Date` e `Format.DateTime` são como uma data é escrita, no formato personalizado do .NET: `dd.MM.yyyy` e `dd.MM.yyyy HH:mm` para o finlandês. Deixe as letras das partes (`dd`, `MM`, `yyyy`, `HH`, `mm`) e mude a ordem e o que há entre elas.
 
