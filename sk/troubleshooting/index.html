@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/sk/troubleshooting/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Riešenie problémov - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Rie\u0161enie probl\u00e9mov";
-        var mkdocs_page_input_path = "troubleshooting.sk.md";
-        var mkdocs_page_url = "/Silverdash360/sk/troubleshooting/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="sk"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riešenie problémov - Silverdash360</title>
   <meta name="description" content="Dashboard pre Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/sk/troubleshooting/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/">
@@ -55,165 +39,113 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Riešenie problémov</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">domov</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=sk">obchod</a>
+    <a href="../install/" aria-current="true">dokumentácia</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">vytvoriť aplikáciu</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Jazyk</label>
+    <select id="language-select" data-language="">
+      <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
+      <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk" selected="">slovenčina</option>
+      <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Hľadať v dokumentácii" aria-label="Hľadať v dokumentácii" title="Sem zadajte hľadaný výraz">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
-          <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk" selected="">slovenčina</option>
-          <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../troubleshooting/" hreflang="en">English</a>
-          <a href="../../es/troubleshooting/" hreflang="es">español</a>
-          <a href="../../pt/troubleshooting/" hreflang="pt">português</a>
-          <a href="../../de/troubleshooting/" hreflang="de">Deutsch</a>
-          <a href="../../nl/troubleshooting/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/troubleshooting/" hreflang="fr">français</a>
-          <a href="../../it/troubleshooting/" hreflang="it">italiano</a>
-          <a href="../../ja/troubleshooting/" hreflang="ja">日本語</a>
-          <a href="../../ko/troubleshooting/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/troubleshooting/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/troubleshooting/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/troubleshooting/" hreflang="pl">polski</a>
-          <a href="../../ru/troubleshooting/" hreflang="ru">русский</a>
-          <a href="../../sv/troubleshooting/" hreflang="sv">svenska</a>
-          <a href="../../nb/troubleshooting/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/troubleshooting/" hreflang="tr">Türkçe</a>
-          <a href="../../da/troubleshooting/" hreflang="da">dansk</a>
-          <a href="../../fi/troubleshooting/" hreflang="fi">suomi</a>
-          <a href="../../el/troubleshooting/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/troubleshooting/" hreflang="hu">magyar</a>
-          <a href="../../cs/troubleshooting/" hreflang="cs">čeština</a>
-          <a href="../../uk/troubleshooting/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Hľadať v dokumentácii</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Hľadať v dokumentácii" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigačná ponuka">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Domov</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Inštalácia</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Aktualizácia</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Používanie</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Ovládanie</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Hry a aplikácie</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Médiá</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Nastavenia</a>
-                  </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Riešenie problémov</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Nespustí sa alebo sa vráti do dashboardu konzoly</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-game-or-app-is-missing">Chýba hra alebo aplikácia</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#an-add-on-save-or-downloaded-video-is-missing">Chýba doplnok, uložená hra alebo stiahnuté video</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-box-art-or-the-theme-is-missing">Chýba obal alebo motív</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-video-doesnt-play">Video sa neprehrá</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-media-server-isnt-listed">Mediálny server sa nezobrazuje</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#starting-afresh">Začať odznova</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problémy a nápady</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Prispievanie</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Preklad</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">Vývoj</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobilná navigačná ponuka">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentácia"></a></li>
-      <li class="breadcrumb-item active">Riešenie problémov</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.sk.md">Upraviť na Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="troubleshooting">Riešenie problémov<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+    <details open=""><summary>Riešenie problémov</summary>
+    <nav aria-label="Dokumentácia">
+    <a href="../install/">Inštalácia</a>
+    <a href="../updating/">Aktualizácia</a>
+    <a href="../pc/">Na PC</a>
+    <h2>Používanie</h2>
+    <a href="../getting-around/">Ovládanie</a>
+    <a href="../games-and-apps/">Hry a aplikácie</a>
+    <a href="../store/">Obchod</a>
+    <a href="../media/">Médiá</a>
+    <a href="../settings/">Nastavenia</a>
+    <div class="gap"></div>
+    <a href="./" aria-current="page">Riešenie problémov</a>
+    <a href="../issues/">Problémy a nápady</a><div class="gap"></div>
+    <a href="../contributing/">Prispievanie</a>
+    <a href="../translating/">Preklad</a>
+    <a href="../development/">Vývoj</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="troubleshooting">Riešenie problémov<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
 <h2 id="it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Nespustí sa alebo sa vráti do dashboardu konzoly<a class="headerlink" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard" title="Permanent link">¶</a></h2>
 <ul>
-<li>Skontrolujte, či má priečinok všetko zo základného balíka (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> a ostatné) a cez ne súbory aktualizácie (<code>Silverdash360.dll</code>, <code>AppManifest.xaml</code>, <code>XboxAppManifest.xml</code>). Pozrite si <a href="../install/">Inštalácia</a>.</li>
-<li>Runtime, ktorý ste si vytvorili sami, musí pochádzať z Plex v0.0.0.7: pozrite si <a href="../development/#the-runtime">Runtime</a>.</li>
+<li>Skontrolujte, či má priečinok všetky súbory zo <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code>, napríklad <code>default.xex</code>, <code>Silverdash360.dll</code>, súbory končiace sa na <code>.ni.dll</code> a priečinky <code>Fonts</code> a <code>ssl</code>. Keď sa niektorý súbor stratil, pomôže znova skopírovať celý obsah zipu cez priečinok. Pozrite si <a href="../install/">Inštalácia</a>.</li>
 <li>Konzola musí spúšťať homebrew.</li>
+<li>Ak sa spúšťal, kým ste nepridali plugin alebo nezmenili štýl panela, pozrite si ďalšiu časť. Ak len nič nezobrazuje, pozrite si <a href="#no-picture-after-changing-the-display-mode">Žiadny obraz</a>.</li>
+<li><code>default.log</code> vedľa <code>default.xex</code> hovorí, ako ďaleko sa dostal: pozrite si <a href="#logs">Záznamy</a>.</li>
 </ul>
+<h2 id="it-stopped-starting-after-a-plugin-or-a-dashboard-style">Prestal sa spúšťať po pridaní pluginu alebo zmene štýlu panela<a class="headerlink" href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style" title="Permanent link">¶</a></h2>
+<p>Vložte vedľa <code>default.xex</code> prázdny súbor s jedným z týchto názvov, cez FTP alebo na PC, a spustite ho znova:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Súbor</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins-off</code></td>
+<td>Spustí sa bez všetkých pluginov</td>
+</tr>
+<tr>
+<td><code>shell-hub</code></td>
+<td>Spustí sa s vlastným hubom Silverdash360, nech <strong>Štýl panela</strong> hovorí čokoľvek</td>
+</tr>
+</tbody>
+</table></div>
+<p>Potom v nastaveniach plugin vypnite alebo vyberte iný štýl, prípadne plugin odstráňte v obchode, a súbor odstráňte. Kým ho neodstránite, každé spustenie prebehne bez nich.</p>
+<p>Názvy nemajú žiadnu príponu: Windows môže k novému súboru pridať <code>.txt</code>, preto v Prieskumníkovi zapnite <strong>Prípony názvov súborov</strong>, aby ste ju videli.</p>
+<h2 id="it-starts-twice-after-adding-a-plugin">Po pridaní pluginu sa spustí dvakrát<a class="headerlink" href="#it-starts-twice-after-adding-a-plugin" title="Permanent link">¶</a></h2>
+<p>Nové a aktualizované pluginy a štýly panela sa pri prvom použití skompilujú pre konzolu. Silverdash360 oznámi, ktoré to sú, všetky ich skompiluje a sám sa znova spustí. Dovtedy nechajte konzolu zapnutú. Stane sa to raz pre každú verziu pluginu a raz pre všetky po aktualizácii samotného Silverdash360.</p>
+<p>Každý sa skúša najviac dvakrát. Ten, ktorý sa nedá skompilovať, beží aj tak, len pomalšie.</p>
+<h2 id="no-picture-after-changing-the-display-mode">Žiadny obraz po zmene režimu zobrazenia<a class="headerlink" href="#no-picture-after-changing-the-display-mode" title="Permanent link">¶</a></h2>
+<p>Nové rozlíšenie sa po 10 sekundách vráti na pôvodné, ak nepotvrdíte, že ho vidíte, takže najprv počkajte.</p>
+<p>Režim, ktorý ste si ponechali, sa používa pri každom spustení Silverdash360, aj po prenesení konzoly k inému televízoru. Ak ho ten televízor nedokáže zobraziť, obraz pri spustení Silverdash360 zmizne a v iných aplikáciách sa vráti. Odstránením súboru <code>display-mode.txt</code> v jeho priečinku <code>Data</code> sa vrátite k vlastnému nastaveniu konzoly. So zapnutým <a href="../settings/#debug-server">ladiacim serverom</a> urobí to isté z PC príkaz <code>display.clear</code>.</p>
 <h2 id="a-game-or-app-is-missing">Chýba hra alebo aplikácia<a class="headerlink" href="#a-game-or-app-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>Police zobrazujú len nainštalované tituly. BACK na polici, <strong>Zobraziť</strong>, <strong>Všetko</strong> zobrazí aj ostatné.</li>
@@ -222,6 +154,11 @@
 </ul>
 <h2 id="an-add-on-save-or-downloaded-video-is-missing">Chýba doplnok, uložená hra alebo stiahnuté video<a class="headerlink" href="#an-add-on-save-or-downloaded-video-is-missing" title="Permanent link">¶</a></h2>
 <p>Pri spustení sa hľadajú len nové hry, aplikácie a motívy. Doplnky, aktualizácie a uložené hry titulu sa znova načítajú, keď otvoríte jeho stránku; <strong>Obnoviť knižnicu</strong> v nastaveniach načíta všetko, aj stiahnuté videá.</p>
+<h2 id="art-the-store-or-updates-dont-load">Obaly, obchod alebo aktualizácie sa nenačítajú<a class="headerlink" href="#art-the-store-or-updates-dont-load" title="Permanent link">¶</a></h2>
+<ul>
+<li>Skontrolujte dátum a čas konzoly. Zabezpečené pripojenia sa odmietajú, keď sú hodiny o celé roky mimo, čo sa stáva, keď bola konzola bez napájania. <strong>Nastaviť hodiny z internetu</strong> v nastaveniach, predvolene zapnuté, ich nastaví, keď sú staršie ako vaša verzia Silverdash360; zle idúce hodiny s neskorším dátumom si nevšimne, takže tie nastavte v nastaveniach konzoly.</li>
+<li>Konzola musí byť pripojená na internet. Xbox LIVE nepotrebuje a môže zostať zablokovaný.</li>
+</ul>
 <h2 id="the-box-art-or-the-theme-is-missing">Chýba obal alebo motív<a class="headerlink" href="#the-box-art-or-the-theme-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>Obal pochádza z x360db, alebo inak z Xbox Marketplace, pri prvom zobrazení titulu, takže konzola musí byť raz pripojená na internet. Titul, ktorý nemá ani jeden, dostane obal podľa svojho druhu.</li>
@@ -229,12 +166,16 @@
 <li>Každý profil má vlastný motív a rovnako aj stav bez prihlásenia: pozrite si <a href="../settings/#themes">Motívy</a>.</li>
 </ul>
 <h2 id="a-video-doesnt-play">Video sa neprehrá<a class="headerlink" href="#a-video-doesnt-play" title="Permanent link">¶</a></h2>
-<p>Formáty, ktoré konzola prehrá, nájdete v časti <a href="../media/#formats">Médiá</a>. Súbory MKV a AVI sa zobrazujú, ale nedajú sa prehrať.</p>
+<ul>
+<li><strong>Toto video je chránené proti kopírovaniu</strong>: niektoré videá zakúpené na Xbox LIVE sú zašifrované a prehrá ich len vlastný dashboard konzoly.</li>
+<li>Formáty nájdete v časti <a href="../media/#formats">Médiá</a>. Súbor, ktorý je v zozname stlmený, je vo formáte, ktorý Silverdash360 nedokáže prehrať, napríklad RealMedia.</li>
+<li>Konzola dekóduje video bez pomoci grafického čipu, takže súbory 1080p s vysokým dátovým tokom sa môžu trhať. Verzia súboru v 720p sa prehráva plynulejšie.</li>
+</ul>
 <h2 id="a-media-server-isnt-listed">Mediálny server sa nezobrazuje<a class="headerlink" href="#a-media-server-isnt-listed" title="Permanent link">¶</a></h2>
 <p>Pozrite si <a href="../media/#media-servers">Mediálne servery</a>.</p>
 <h2 id="starting-afresh">Začať odznova<a class="headerlink" href="#starting-afresh" title="Permanent link">¶</a></h2>
 <p>Silverdash360 ukladá svoje nastavenia, načítanú knižnicu, obaly a svoje záznamy do priečinka <code>Data</code> vedľa svojho súboru <code>default.xex</code>. Odstráňte priečinok alebo súbor v ňom, aby sa spustil bez neho:</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>V <code>Data</code></th>
@@ -253,6 +194,22 @@
 <tr>
 <td><code>Profiles</code></td>
 <td>Vlastné balíky každého profilu, napríklad jeho uložené hry a motívy, jeden súbor na profil</td>
+</tr>
+<tr>
+<td><code>recent.txt</code></td>
+<td>Čo ste naposledy hrali zo Silverdash360</td>
+</tr>
+<tr>
+<td><code>Plugins</code></td>
+<td>Čo si ukladá každý plugin, jeden priečinok na plugin</td>
+</tr>
+<tr>
+<td><code>store-index.json</code></td>
+<td>Zoznam aplikácií obchodu, ako bol naposledy stiahnutý</td>
+</tr>
+<tr>
+<td><code>display-mode.txt</code></td>
+<td>Režim zobrazenia, ktorý ste si ponechali a ktorý vlastné nastavenia konzoly nedokážu uložiť</td>
 </tr>
 <tr>
 <td><code>ThemeChoice</code></td>
@@ -275,64 +232,126 @@
 <td>Stiahnuté obaly a údaje z obchodu</td>
 </tr>
 <tr>
+<td><code>Screenshots</code></td>
+<td>Snímky obrazovky vytvorené cez ladiaci server</td>
+</tr>
+<tr>
 <td><code>Logs</code></td>
-<td>Čo robil: <code>silverdash.log</code> pre tento beh, <code>silverdash.log.last</code> pre predchádzajúci</td>
+<td>Čo robil: pozrite si <a href="#logs">Záznamy</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="logs">Záznamy<a class="headerlink" href="#logs" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>Data\Logs\silverdash.log</code> zaznamenáva, čo Silverdash360 robil v tomto behu, a <code>silverdash.log.last</code> v predchádzajúcom. Zapisujú sa priebežne, takže po páde sú až do tej chvíle úplné.</li>
+<li><code>default.log</code> vedľa <code>default.xex</code> obsahuje tie isté riadky a k nim riadky samotného runtimu, ešte z času, kým nebeží sám Silverdash360. Doň sa pozrite, keď sa nespustí. Ten z predchádzajúceho behu je <code>default.log.last</code>.</li>
+<li>Keď sa Silverdash360 sám ukončí pre chybu, konzola zobrazí správu s tým, čo sa pokazilo, s kódom ukončenia a s tým, do ktorého záznamu sa pozrieť: hneď alebo pri ďalšom spustení Silverdash360. Jej fotka pomôže pri nahlásení problému. Niektoré pády nezanechajú žiadnu správu, len záznam.</li>
+</ul>
+<h2 id="whats-in-the-folder">Čo je v priečinku<a class="headerlink" href="#whats-in-the-folder" title="Permanent link">¶</a></h2>
+<p>Priečinok obsahuje Silverdash360 a všetko, na čom beží. Okrem súborov zo zipu v ňom môže byť:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>V priečinku</th>
+<th></th>
+<th>Dá sa odstrániť</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data</code></td>
+<td>Vaše nastavenia, knižnica a obaly: pozrite si <a href="#starting-afresh">Začať odznova</a></td>
+<td>Áno, ale začne odznova</td>
+</tr>
+<tr>
+<td><code>bak</code></td>
+<td>Verzia pred poslednou aktualizáciou: pozrite si <a href="#going-back-to-the-version-before">Návrat</a></td>
+<td>Áno</td>
+</tr>
+<tr>
+<td><code>last-exit.txt</code></td>
+<td>Prečo sa posledný beh sám ukončil, pre správu pri ďalšom spustení, ktoré ho odstráni</td>
+<td>Áno</td>
+</tr>
+<tr>
+<td><code>default.log.last</code></td>
+<td><code>default.log</code> z predchádzajúceho behu</td>
+<td>Áno</td>
+</tr>
+<tr>
+<td><code>_release</code></td>
+<td>Rozbaľovaná aktualizácia</td>
+<td>Áno, ak neprebieha aktualizácia. Každé spustenie ju odstráni</td>
+</tr>
+<tr>
+<td><code>_update</code></td>
+<td>Zostava odoslaná vývojárskymi nástrojmi</td>
+<td>Áno</td>
+</tr>
+<tr>
+<td><code>aot</code></td>
+<td>Pluginy skompilované pre túto konzolu</td>
+<td>Áno. Pri ďalšom použití sa skompilujú znova</td>
+</tr>
+<tr>
+<td><code>Plugins</code>, <code>Shells</code></td>
+<td>Pluginy a štýly panela</td>
+<td>Len ak ich chcete odobrať. Tie, ktoré nainštaloval obchod, sa odoberajú v obchode</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ostatné ponechajte: súbory <code>.dll</code> vrátane <code>.ni.dll</code>, <code>Assets</code>, <code>Fonts</code>, <code>ssl</code> (certifikáty, ktorými sa overujú zabezpečené pripojenia) a <code>files.txt</code> a <code>ni.txt</code>, zoznamy, podľa ktorých sa riadi aktualizácia.</p>
+<h2 id="going-back-to-the-version-before">Návrat na predchádzajúcu verziu<a class="headerlink" href="#going-back-to-the-version-before" title="Permanent link">¶</a></h2>
+<p>Aktualizácia ukladá verziu, ktorú nahrádza, do priečinka <code>bak</code> vedľa <code>default.xex</code>. Ak sa k nej chcete vrátiť, cez FTP z PC alebo správcom súborov v konzole, kým Silverdash360 nebeží:</p>
+<ol>
+<li>V priečinku <code>Silverdash360</code> odstráňte <code>default.xex</code> a všetky súbory <code>.dll</code> vedľa neho.</li>
+<li>Skopírujte všetko z priečinka <code>bak</code> do priečinka <code>Silverdash360</code> a nahraďte súbory, ktoré tam sú.</li>
+<li>Spustite <code>default.xex</code>.</li>
+</ol>
+<p>Vaše nastavenia v <code>Data</code> zostanú. <code>bak</code> uchováva len poslednú verziu, a to do ďalšej aktualizácie. Aktualizácia skopírovaním súborov z PC tam uloží len nadbytočné knižnice, takže ak sa možno budete chcieť vrátiť, najprv si priečinok z konzoly skopírujte.</p>
+<h3 id="going-back-to-050">Na 0.5.0, verziu pre Silverlight<a class="headerlink" href="#going-back-to-050" title="Permanent link">¶</a></h3>
+<p>Po prechode z verzie 0.5.0 alebo staršej obsahuje <code>bak</code> celú verziu 0.5.1, poslednú pre Silverlight: kroky vyššie ju znova spustia. Na svojej obrazovke aktualizácie ponúka novú verziu a <strong>Preskočiť túto verziu</strong> tam zabezpečí, že sa prestane pýtať. Z priečinka <code>bak</code> zmizne po prvej aktualizácii samotnej novej verzie. Potom skopírujte starý základný balík so <code>Silverdash360-0.5.0.zip</code> z <a href="https://github.com/Digiex/Silverdash360/releases">vydaní</a> do vlastného priečinka, nie cez novú verziu.</p>
+<h2 id="in-xenia">V emulátore xenia<a class="headerlink" href="#in-xenia" title="Permanent link">¶</a></h2>
+<p>V emulátore xenia sa Silverdash360 dá spustiť na obzretie, ale nefunguje tam všetko: nikto nie je prihlásený, obchod nemá jednotku, na ktorú by inštaloval, klávesnica konzoly sa neotvorí a stránka Displej v <strong>Nastavenia systému</strong> môže beh ukončiť.</p>
+<h2 id="still-stuck">Stále to nefunguje<a class="headerlink" href="#still-stuck" title="Permanent link">¶</a></h2>
 <p>Keď nič z tohto nepomôže, <a href="../issues/#reporting-a-problem">nahláste problém</a> na GitHube; pomôže <code>Logs\silverdash.log.last</code> z behu, pri ktorom sa niečo pokazilo.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../settings/" class="btn btn-neutral float-left" title="Nastavenia"><span class="icon icon-circle-arrow-left"></span> Predchádzajúca</a>
-        <a href="../issues/" class="btn btn-neutral float-right" title="Problémy a nápady">Ďalšia <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Vytvorené pomocou <a href="https://www.mkdocs.org/">MkDocs</a> s <a href="https://github.com/readthedocs/sphinx_rtd_theme">motívom</a> od <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../settings/" style="color: #fcfcfc">« Predchádzajúca</a></span>
-    
-    
-      <span><a href="../issues/" style="color: #fcfcfc">Ďalšia »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="Predchádzajúca, Ďalšia"><a rel="prev" href="../settings/"><small>Predchádzajúca</small>Nastavenia</a><a rel="next" href="../issues/"><small>Ďalšia</small>Problémy a nápady</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.sk.md">Upraviť na GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Na tejto stránke">
+    <h2>Na tejto stránke</h2>
+    <a href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Nespustí sa alebo sa vráti do dashboardu konzoly</a>
+    <a href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style">Prestal sa spúšťať po pridaní pluginu alebo zmene štýlu panela</a>
+    <a href="#it-starts-twice-after-adding-a-plugin">Po pridaní pluginu sa spustí dvakrát</a>
+    <a href="#no-picture-after-changing-the-display-mode">Žiadny obraz po zmene režimu zobrazenia</a>
+    <a href="#a-game-or-app-is-missing">Chýba hra alebo aplikácia</a>
+    <a href="#an-add-on-save-or-downloaded-video-is-missing">Chýba doplnok, uložená hra alebo stiahnuté video</a>
+    <a href="#art-the-store-or-updates-dont-load">Obaly, obchod alebo aktualizácie sa nenačítajú</a>
+    <a href="#the-box-art-or-the-theme-is-missing">Chýba obal alebo motív</a>
+    <a href="#a-video-doesnt-play">Video sa neprehrá</a>
+    <a href="#a-media-server-isnt-listed">Mediálny server sa nezobrazuje</a>
+    <a href="#starting-afresh">Začať odznova</a>
+    <a href="#logs">Záznamy</a>
+    <a href="#whats-in-the-folder">Čo je v priečinku</a>
+    <a href="#going-back-to-the-version-before">Návrat na predchádzajúcu verziu</a>
+    <a class="sub" href="#going-back-to-050">Na 0.5.0, verziu pre Silverlight</a>
+    <a href="#in-xenia">V emulátore xenia</a>
+    <a href="#still-stuck">Stále to nefunguje</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>vybrať</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Hľadať</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Jazyk</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>sekcie</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Aplik\u00e1cie", "games": "Hry", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "sk", "none": "Ni\u010d sa nena\u0161lo", "plugins": "Pluginy", "shells": "\u0160t\u00fdly panela", "store": "https://digiex.github.io/Silverdash360-Store/?lang=sk"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/hu/troubleshooting/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Hibaelhárítás - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Hibaelh\u00e1r\u00edt\u00e1s";
-        var mkdocs_page_input_path = "troubleshooting.hu.md";
-        var mkdocs_page_url = "/Silverdash360/hu/troubleshooting/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="hu"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hibaelhárítás - Silverdash360</title>
   <meta name="description" content="Irányítópult az Xbox 360-hoz">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/hu/troubleshooting/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/">
@@ -55,165 +39,113 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Hibaelhárítás</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">kezdőlap</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=hu">áruház</a>
+    <a href="../install/" aria-current="true">dokumentáció</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">készíts appot</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Nyelv</label>
+    <select id="language-select" data-language="">
+      <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
+      <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu" selected="">magyar</option>
+      <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Keresés a dokumentációban" aria-label="Keresés a dokumentációban" title="Írd ide a keresett kifejezést">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
-          <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu" selected="">magyar</option>
-          <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../troubleshooting/" hreflang="en">English</a>
-          <a href="../../es/troubleshooting/" hreflang="es">español</a>
-          <a href="../../pt/troubleshooting/" hreflang="pt">português</a>
-          <a href="../../de/troubleshooting/" hreflang="de">Deutsch</a>
-          <a href="../../nl/troubleshooting/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/troubleshooting/" hreflang="fr">français</a>
-          <a href="../../it/troubleshooting/" hreflang="it">italiano</a>
-          <a href="../../ja/troubleshooting/" hreflang="ja">日本語</a>
-          <a href="../../ko/troubleshooting/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/troubleshooting/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/troubleshooting/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/troubleshooting/" hreflang="pl">polski</a>
-          <a href="../../ru/troubleshooting/" hreflang="ru">русский</a>
-          <a href="../../sv/troubleshooting/" hreflang="sv">svenska</a>
-          <a href="../../nb/troubleshooting/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/troubleshooting/" hreflang="tr">Türkçe</a>
-          <a href="../../da/troubleshooting/" hreflang="da">dansk</a>
-          <a href="../../fi/troubleshooting/" hreflang="fi">suomi</a>
-          <a href="../../el/troubleshooting/" hreflang="el">Ελληνικά</a>
-          <a href="../../sk/troubleshooting/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/troubleshooting/" hreflang="cs">čeština</a>
-          <a href="../../uk/troubleshooting/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Keresés a dokumentációban</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Keresés a dokumentációban" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigációs menü">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Kezdőlap</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Telepítés</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Frissítés</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Használat</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Eligazodás</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Játékok és alkalmazások</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Média</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Beállítások</a>
-                  </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Hibaelhárítás</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Nem indul el, vagy visszalép a konzol irányítópultjára</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-game-or-app-is-missing">Hiányzik egy játék vagy alkalmazás</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#an-add-on-save-or-downloaded-video-is-missing">Hiányzik egy kiegészítő, mentés vagy letöltött videó</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-box-art-or-the-theme-is-missing">Hiányzik a borító vagy a téma</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-video-doesnt-play">Nem játszik le egy videót</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-media-server-isnt-listed">Nem szerepel egy médiakiszolgáló</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#starting-afresh">Újrakezdés</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Hibák és ötletek</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Közreműködés</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Fordítás</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">Fejlesztés</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobil navigációs menü">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentáció"></a></li>
-      <li class="breadcrumb-item active">Hibaelhárítás</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.hu.md">Szerkesztés itt: Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="troubleshooting">Hibaelhárítás<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+    <details open=""><summary>Hibaelhárítás</summary>
+    <nav aria-label="Dokumentáció">
+    <a href="../install/">Telepítés</a>
+    <a href="../updating/">Frissítés</a>
+    <a href="../pc/">PC-n</a>
+    <h2>Használat</h2>
+    <a href="../getting-around/">Eligazodás</a>
+    <a href="../games-and-apps/">Játékok és alkalmazások</a>
+    <a href="../store/">Az áruház</a>
+    <a href="../media/">Média</a>
+    <a href="../settings/">Beállítások</a>
+    <div class="gap"></div>
+    <a href="./" aria-current="page">Hibaelhárítás</a>
+    <a href="../issues/">Hibák és ötletek</a><div class="gap"></div>
+    <a href="../contributing/">Közreműködés</a>
+    <a href="../translating/">Fordítás</a>
+    <a href="../development/">Fejlesztés</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="troubleshooting">Hibaelhárítás<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
 <h2 id="it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Nem indul el, vagy visszalép a konzol irányítópultjára<a class="headerlink" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard" title="Permanent link">¶</a></h2>
 <ul>
-<li>Ellenőrizd, hogy a mappában megvan-e minden az alapcsomagból (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> és a többi), és fölöttük a frissítés fájljai (<code>Silverdash360.dll</code>, <code>AppManifest.xaml</code>, <code>XboxAppManifest.xml</code>). Lásd: <a href="../install/">Telepítés</a>.</li>
-<li>Egy saját készítésű runtime-nak a Plex v0.0.0.7-ből kell származnia: lásd: <a href="../development/#the-runtime">A runtime</a>.</li>
+<li>Ellenőrizd, hogy a mappában megvan-e a <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> minden fájlja, például a <code>default.xex</code>, a <code>Silverdash360.dll</code>, a <code>.ni.dll</code> végű fájlok, valamint a <code>Fonts</code> és az <code>ssl</code> mappa. Ha egy fájl eltűnt, segít, ha a zip teljes tartalmát újra a mappába másolod. Lásd: <a href="../install/">Telepítés</a>.</li>
 <li>A konzolnak homebrew futtatására képesnek kell lennie.</li>
+<li>Ha addig elindult, amíg nem adtál hozzá egy beépülő modult, vagy nem váltottál irányítópult-stílust, lásd a következő részt. Ha csak nem látszik semmi, lásd: <a href="#no-picture-after-changing-the-display-mode">Nincs kép</a>.</li>
+<li>A <code>default.xex</code> melletti <code>default.log</code> megmutatja, meddig jutott: lásd: <a href="#logs">Naplók</a>.</li>
 </ul>
+<h2 id="it-stopped-starting-after-a-plugin-or-a-dashboard-style">Egy beépülő modul vagy irányítópult-stílus óta nem indul el<a class="headerlink" href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style" title="Permanent link">¶</a></h2>
+<p>Tegyél a <code>default.xex</code> mellé egy üres fájlt az alábbi nevek egyikével, FTP-n keresztül vagy egy PC-n, és indítsd el újra:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fájl</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins-off</code></td>
+<td>Beépülő modulok nélkül indul</td>
+</tr>
+<tr>
+<td><code>shell-hub</code></td>
+<td>A Silverdash360 saját hubjával indul, bármi legyen is az <strong>Irányítópult stílusa</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ezután kapcsold ki a beépülő modult vagy válassz másik stílust a beállításokban, vagy távolítsd el a beépülő modult az áruházban, majd töröld a fájlt. Amíg nem törlöd, minden indítás nélkülük történik.</p>
+<p>A neveknek nincs kiterjesztésük: a Windows egy új fájlhoz hozzáteheti a <code>.txt</code> végződést, ezért kapcsold be a Fájlkezelőben a <strong>Fájlnévkiterjesztések</strong> lehetőséget, hogy lásd.</p>
+<h2 id="it-starts-twice-after-adding-a-plugin">Kétszer indul el egy beépülő modul hozzáadása után<a class="headerlink" href="#it-starts-twice-after-adding-a-plugin" title="Permanent link">¶</a></h2>
+<p>Az új és a frissített beépülő modulokat és irányítópult-stílusokat az első használatukkor lefordítja a konzolra. A Silverdash360 kiírja, melyiket, lefordítja mindet, és magától újraindul. Addig hagyd bekapcsolva a konzolt. Ez egy beépülő modul minden verziójánál egyszer történik meg, a Silverdash360 frissítése után pedig egyszer az összesnél.</p>
+<p>Mindegyikkel legfeljebb kétszer próbálkozik. Amelyiket nem lehet lefordítani, az is fut, csak lassabban.</p>
+<h2 id="no-picture-after-changing-the-display-mode">Nincs kép a megjelenítési mód módosítása után<a class="headerlink" href="#no-picture-after-changing-the-display-mode" title="Permanent link">¶</a></h2>
+<p>Egy új felbontás 10 másodperc után visszaáll a régire, ha nem jelzed, hogy látod a képet, ezért először várj.</p>
+<p>A megtartott módot a Silverdash360 minden indításakor használja, akkor is, ha a konzol közben egy másik tévéhez került. Ha az a tévé nem tudja megjeleníteni, a kép a Silverdash360 indulásakor eltűnik, más alkalmazásokban pedig visszajön. A konzol saját beállításához való visszatéréshez töröld a <code>Data</code> mappájából a <code>display-mode.txt</code> fájlt. Ha a <a href="../settings/#debug-server">hibakereső kiszolgáló</a> be van kapcsolva, a <code>display.clear</code> egy PC-ről ugyanezt teszi.</p>
 <h2 id="a-game-or-app-is-missing">Hiányzik egy játék vagy alkalmazás<a class="headerlink" href="#a-game-or-app-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>A polcok csak a telepített címeket mutatják. A polcon a BACK, <strong>Megjelenítés</strong>, <strong>Minden</strong> a többit is megmutatja.</li>
@@ -222,6 +154,11 @@
 </ul>
 <h2 id="an-add-on-save-or-downloaded-video-is-missing">Hiányzik egy kiegészítő, mentés vagy letöltött videó<a class="headerlink" href="#an-add-on-save-or-downloaded-video-is-missing" title="Permanent link">¶</a></h2>
 <p>Induláskor csak új játékokat, alkalmazásokat és témákat keres. Egy cím kiegészítőit, frissítéseit és mentéseit akkor olvassa be újra, amikor megnyitod az oldalát; a beállításokban a <strong>Könyvtár frissítése</strong> mindent beolvas, a letöltött videókat is.</p>
+<h2 id="art-the-store-or-updates-dont-load">Nem töltődnek be a borítók, az áruház vagy a frissítések<a class="headerlink" href="#art-the-store-or-updates-dont-load" title="Permanent link">¶</a></h2>
+<ul>
+<li>Ellenőrizd a konzol dátumát és idejét. A biztonságos kapcsolatok meghiúsulnak, ha az óra éveket téved, ami akkor fordul elő, ha a konzol áram nélkül volt. A beállításokban az <strong>Óra beállítása az internetről</strong>, amely alapértelmezés szerint be van kapcsolva, beállítja az órát, ha az régebbi időt mutat, mint a Silverdash360-verziód; az ennél későbbi hibás időt nem veszi észre, ezért azt a konzol beállításaiban állítsd be.</li>
+<li>A konzolnak csatlakoznia kell az internetre. Xbox LIVE nem kell hozzá, és az Xbox LIVE letiltva is maradhat.</li>
+</ul>
 <h2 id="the-box-art-or-the-theme-is-missing">Hiányzik a borító vagy a téma<a class="headerlink" href="#the-box-art-or-the-theme-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>A borító az x360db-ből jön, vagy ha onnan nem, az Xbox Marketplace-ről, amikor egy cím először megjelenik, ezért a konzolnak egyszer internetre kell csatlakoznia. Egy cím, amely egyikben sincs meg, a fajtájának megfelelő borítót kap.</li>
@@ -229,12 +166,16 @@
 <li>Minden profilnak saját témája van, és a bejelentkezés nélküli állapotnak is: lásd: <a href="../settings/#themes">Témák</a>.</li>
 </ul>
 <h2 id="a-video-doesnt-play">Nem játszik le egy videót<a class="headerlink" href="#a-video-doesnt-play" title="Permanent link">¶</a></h2>
-<p>A konzol által lejátszott formátumokat lásd a <a href="../media/#formats">Média</a> oldalon. Az MKV és az AVI fájlok megjelennek a listán, de nem játszhatók le.</p>
+<ul>
+<li><strong>Ez a videó másolásvédett</strong>: néhány, az Xbox LIVE-on vásárolt videó titkosított, és ezeket csak a konzol saját irányítópultja tudja lejátszani.</li>
+<li>A formátumokat lásd a <a href="../media/#formats">Média</a> oldalon. A listán halványan megjelenő fájl olyan formátumú, amelyet a Silverdash360 nem tud lejátszani, ilyen például a RealMedia.</li>
+<li>A konzol a grafikus chip segítsége nélkül dekódolja a videót, ezért a nagy bitrátájú 1080p-s fájlok akadozhatnak. Ugyanannak a fájlnak a 720p-s változata simábban megy.</li>
+</ul>
 <h2 id="a-media-server-isnt-listed">Nem szerepel egy médiakiszolgáló<a class="headerlink" href="#a-media-server-isnt-listed" title="Permanent link">¶</a></h2>
 <p>Lásd: <a href="../media/#media-servers">Médiakiszolgálók</a>.</p>
 <h2 id="starting-afresh">Újrakezdés<a class="headerlink" href="#starting-afresh" title="Permanent link">¶</a></h2>
 <p>A Silverdash360 a beállításait, a beolvasott könyvtárat, a borítókat és a naplóit a <code>default.xex</code> melletti <code>Data</code> mappában tárolja. Töröld a mappát, vagy egy fájlt belőle, hogy nélküle induljon:</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>A <code>Data</code> mappában</th>
@@ -253,6 +194,22 @@
 <tr>
 <td><code>Profiles</code></td>
 <td>Minden profil saját csomagjai, például a mentései és témái, profilonként egy fájl</td>
+</tr>
+<tr>
+<td><code>recent.txt</code></td>
+<td>Amit mostanában a Silverdash360-ból játszottál</td>
+</tr>
+<tr>
+<td><code>Plugins</code></td>
+<td>Amit az egyes beépülő modulok tárolnak, modulonként egy mappa</td>
+</tr>
+<tr>
+<td><code>store-index.json</code></td>
+<td>Az áruház alkalmazáslistája, ahogy legutóbb letöltötte</td>
+</tr>
+<tr>
+<td><code>display-mode.txt</code></td>
+<td>Egy megtartott megjelenítési mód, amelyet a konzol saját beállításai nem tudnak tárolni</td>
 </tr>
 <tr>
 <td><code>ThemeChoice</code></td>
@@ -275,64 +232,126 @@
 <td>A letöltött borítók és áruházi adatok</td>
 </tr>
 <tr>
+<td><code>Screenshots</code></td>
+<td>A hibakereső kiszolgálón keresztül készített képernyőképek</td>
+</tr>
+<tr>
 <td><code>Logs</code></td>
-<td>Amit csinált: <code>silverdash.log</code> az aktuális futásról, <code>silverdash.log.last</code> az előzőről</td>
+<td>Amit csinált: lásd: <a href="#logs">Naplók</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="logs">Naplók<a class="headerlink" href="#logs" title="Permanent link">¶</a></h2>
+<ul>
+<li>A <code>Data\Logs\silverdash.log</code> azt tartalmazza, amit a Silverdash360 az aktuális futás során csinált, a <code>silverdash.log.last</code> pedig azt, amit az előzőben. Működés közben íródnak, így egy összeomlás után addig a pontig minden megvan bennük.</li>
+<li>A <code>default.xex</code> melletti <code>default.log</code> ugyanezeket a sorokat és a runtime saját sorait tartalmazza, már a Silverdash360 elindulása előttről is. Ezt érdemes megnézni, ha nem indul el. Az előző futásé a <code>default.log.last</code>.</li>
+<li>Ha a Silverdash360 hiba miatt magától leáll, a konzol egy üzenetben megmutatja, mi romlott el, mi a kilépési kód, és melyik naplót érdemes megnézni: azonnal, vagy a Silverdash360 következő indításakor. Egy fénykép róla sokat segít a hibajelentésben. Néhány összeomlás után nem marad üzenet, csak a napló.</li>
+</ul>
+<h2 id="whats-in-the-folder">Mi van a mappában<a class="headerlink" href="#whats-in-the-folder" title="Permanent link">¶</a></h2>
+<p>A mappában a Silverdash360 van, és minden, amin fut. A zip fájljain kívül ezek lehetnek benne:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>A mappában</th>
+<th></th>
+<th>Törölhető</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data</code></td>
+<td>A beállításaid, a könyvtárad és a borítók: lásd: <a href="#starting-afresh">Újrakezdés</a></td>
+<td>Igen, de elölről kezdi</td>
+</tr>
+<tr>
+<td><code>bak</code></td>
+<td>A legutóbbi frissítés előtti verzió: lásd: <a href="#going-back-to-the-version-before">Visszatérés</a></td>
+<td>Igen</td>
+</tr>
+<tr>
+<td><code>last-exit.txt</code></td>
+<td>Miért állt le magától az előző futás, a következő indításkor megjelenő üzenethez; az az indítás törli is</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td><code>default.log.last</code></td>
+<td>Az előző futás <code>default.log</code> fájlja</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td><code>_release</code></td>
+<td>Egy éppen kicsomagolt frissítés</td>
+<td>Igen, ha épp nem fut frissítés. Minden indítás törli</td>
+</tr>
+<tr>
+<td><code>_update</code></td>
+<td>A fejlesztői eszközök által küldött build</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td><code>aot</code></td>
+<td>Az ehhez a konzolhoz lefordított beépülő modulok</td>
+<td>Igen. A következő használatukkor újra lefordítja őket</td>
+</tr>
+<tr>
+<td><code>Plugins</code>, <code>Shells</code></td>
+<td>Beépülő modulok és irányítópult-stílusok</td>
+<td>Csak ha el akarod távolítani őket. Az áruházból telepítetteket az áruház távolítja el</td>
+</tr>
+</tbody>
+</table></div>
+<p>A többit tartsd meg: a <code>.dll</code> fájlokat, a <code>.ni.dll</code> fájlokat is, az <code>Assets</code>, a <code>Fonts</code> és az <code>ssl</code> mappát (az utóbbiban vannak a tanúsítványok, amelyekkel a biztonságos kapcsolatokat ellenőrzi), valamint a <code>files.txt</code> és a <code>ni.txt</code> fájlt, a listákat, amelyek alapján egy frissítés dolgozik.</p>
+<h2 id="going-back-to-the-version-before">Visszatérés az előző verzióra<a class="headerlink" href="#going-back-to-the-version-before" title="Permanent link">¶</a></h2>
+<p>Egy frissítés a lecserélt verziót a <code>default.xex</code> melletti <code>bak</code> mappába teszi. Így térhetsz vissza rá FTP-n keresztül egy PC-ről vagy egy fájlkezelővel a konzolon, amíg a Silverdash360 nem fut:</p>
+<ol>
+<li>A <code>Silverdash360</code> mappában töröld a <code>default.xex</code> fájlt és mellőle az összes <code>.dll</code> fájlt.</li>
+<li>Másolj mindent a <code>bak</code> mappából a <code>Silverdash360</code> mappába, felülírva az ott lévő fájlokat.</li>
+<li>Indítsd el a <code>default.xex</code> fájlt.</li>
+</ol>
+<p>A <code>Data</code> mappában lévő beállításaid megmaradnak. A <code>bak</code> csak a legutóbbi verziót őrzi, a következő frissítésig. Ha PC-ről másolt fájlokkal frissítesz, csak a feleslegessé vált függvénytárak kerülnek oda, ezért ha később esetleg vissza akarsz térni, előbb másold le a mappát a konzolról.</p>
+<h3 id="going-back-to-050">A 0.5.0-ra, a silverlightos verzióra<a class="headerlink" href="#going-back-to-050" title="Permanent link">¶</a></h3>
+<p>A 0.5.0-s vagy régebbi verzióról való átállás után a <code>bak</code> mappában teljes egészében ott van a 0.5.1, az utolsó silverlightos verzió: a fenti lépésekkel újra elindul. A frissítési képernyőjén felajánlja az új verziót, ahol a <strong>Verzió kihagyása</strong> eléri, hogy ne kérdezzen többet. Az új verzió saját első frissítése után már nincs a <code>bak</code> mappában. Azután a régi alapcsomagot másold fel a <a href="https://github.com/Digiex/Silverdash360/releases">kiadások</a> között található <code>Silverdash360-0.5.0.zip</code> tartalmával együtt egy külön mappába, ne az új verzióra.</p>
+<h2 id="in-xenia">A xeniában<a class="headerlink" href="#in-xenia" title="Permanent link">¶</a></h2>
+<p>A xenia emulátorban körül lehet nézni a Silverdash360-ban, de ott nem minden működik: senki sincs bejelentkezve, az áruháznak nincs meghajtója, amelyre telepíthetne, a konzol billentyűzete nem nyílik meg, a <strong>Rendszerbeállítások</strong> Kijelző oldala pedig leállíthatja a futást.</p>
+<h2 id="still-stuck">Ha semmi sem segít<a class="headerlink" href="#still-stuck" title="Permanent link">¶</a></h2>
 <p>Ha az itt leírtak nem segítenek, <a href="../issues/#reporting-a-problem">jelentsd a problémát</a> a GitHubon; a hibás futásból származó <code>Logs\silverdash.log.last</code> sokat segít.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../settings/" class="btn btn-neutral float-left" title="Beállítások"><span class="icon icon-circle-arrow-left"></span> Előző</a>
-        <a href="../issues/" class="btn btn-neutral float-right" title="Hibák és ötletek">Következő <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Készült ezzel: <a href="https://www.mkdocs.org/">MkDocs</a> – a felhasznált <a href="https://github.com/readthedocs/sphinx_rtd_theme">téma</a> forrása: <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../settings/" style="color: #fcfcfc">« Előző</a></span>
-    
-    
-      <span><a href="../issues/" style="color: #fcfcfc">Következő »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="Előző, Következő"><a rel="prev" href="../settings/"><small>Előző</small>Beállítások</a><a rel="next" href="../issues/"><small>Következő</small>Hibák és ötletek</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.hu.md">Szerkesztés itt: GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Ezen az oldalon">
+    <h2>Ezen az oldalon</h2>
+    <a href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Nem indul el, vagy visszalép a konzol irányítópultjára</a>
+    <a href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style">Egy beépülő modul vagy irányítópult-stílus óta nem indul el</a>
+    <a href="#it-starts-twice-after-adding-a-plugin">Kétszer indul el egy beépülő modul hozzáadása után</a>
+    <a href="#no-picture-after-changing-the-display-mode">Nincs kép a megjelenítési mód módosítása után</a>
+    <a href="#a-game-or-app-is-missing">Hiányzik egy játék vagy alkalmazás</a>
+    <a href="#an-add-on-save-or-downloaded-video-is-missing">Hiányzik egy kiegészítő, mentés vagy letöltött videó</a>
+    <a href="#art-the-store-or-updates-dont-load">Nem töltődnek be a borítók, az áruház vagy a frissítések</a>
+    <a href="#the-box-art-or-the-theme-is-missing">Hiányzik a borító vagy a téma</a>
+    <a href="#a-video-doesnt-play">Nem játszik le egy videót</a>
+    <a href="#a-media-server-isnt-listed">Nem szerepel egy médiakiszolgáló</a>
+    <a href="#starting-afresh">Újrakezdés</a>
+    <a href="#logs">Naplók</a>
+    <a href="#whats-in-the-folder">Mi van a mappában</a>
+    <a href="#going-back-to-the-version-before">Visszatérés az előző verzióra</a>
+    <a class="sub" href="#going-back-to-050">A 0.5.0-ra, a silverlightos verzióra</a>
+    <a href="#in-xenia">A xeniában</a>
+    <a href="#still-stuck">Ha semmi sem segít</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>kiválasztás</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Keresés</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Nyelv</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>részek</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Alkalmaz\u00e1sok", "games": "J\u00e1t\u00e9kok", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "hu", "none": "Nincs tal\u00e1lat", "plugins": "Be\u00e9p\u00fcl\u0151 modulok", "shells": "Ir\u00e1ny\u00edt\u00f3pult-st\u00edlusok", "store": "https://digiex.github.io/Silverdash360-Store/?lang=hu"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/ko/troubleshooting/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>문제 해결 - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "\ubb38\uc81c \ud574\uacb0";
-        var mkdocs_page_input_path = "troubleshooting.ko.md";
-        var mkdocs_page_url = "/Silverdash360/ko/troubleshooting/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>문제 해결 - Silverdash360</title>
   <meta name="description" content="Xbox 360용 대시보드">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/ko/troubleshooting/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/">
@@ -55,165 +39,113 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">문제 해결</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">홈</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=ko">스토어</a>
+    <a href="../install/" aria-current="true">문서</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">앱 만들기</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">언어</label>
+    <select id="language-select" data-language="">
+      <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
+      <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko" selected="">한국어</option>
+      <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="문서 검색" aria-label="문서 검색" title="검색어를 입력하세요">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
-          <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko" selected="">한국어</option>
-          <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../troubleshooting/" hreflang="en">English</a>
-          <a href="../../es/troubleshooting/" hreflang="es">español</a>
-          <a href="../../pt/troubleshooting/" hreflang="pt">português</a>
-          <a href="../../de/troubleshooting/" hreflang="de">Deutsch</a>
-          <a href="../../nl/troubleshooting/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/troubleshooting/" hreflang="fr">français</a>
-          <a href="../../it/troubleshooting/" hreflang="it">italiano</a>
-          <a href="../../ja/troubleshooting/" hreflang="ja">日本語</a>
-          <a href="../../zh_TW/troubleshooting/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/troubleshooting/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/troubleshooting/" hreflang="pl">polski</a>
-          <a href="../../ru/troubleshooting/" hreflang="ru">русский</a>
-          <a href="../../sv/troubleshooting/" hreflang="sv">svenska</a>
-          <a href="../../nb/troubleshooting/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/troubleshooting/" hreflang="tr">Türkçe</a>
-          <a href="../../da/troubleshooting/" hreflang="da">dansk</a>
-          <a href="../../fi/troubleshooting/" hreflang="fi">suomi</a>
-          <a href="../../el/troubleshooting/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/troubleshooting/" hreflang="hu">magyar</a>
-          <a href="../../sk/troubleshooting/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/troubleshooting/" hreflang="cs">čeština</a>
-          <a href="../../uk/troubleshooting/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">문서 검색</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="문서 검색" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="탐색 메뉴">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">홈</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">설치</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">업데이트</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">사용하기</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">둘러보기</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">게임과 앱</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">미디어</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">설정</a>
-                  </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">문제 해결</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">시작되지 않거나 본체의 대시보드로 돌아감</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-game-or-app-is-missing">게임이나 앱이 없음</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#an-add-on-save-or-downloaded-video-is-missing">추가 콘텐츠, 저장된 게임, 다운로드한 비디오가 없음</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-box-art-or-the-theme-is-missing">박스 아트나 테마가 없음</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-video-doesnt-play">비디오가 재생되지 않음</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-media-server-isnt-listed">미디어 서버가 표시되지 않음</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#starting-afresh">처음부터 다시 시작</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">문제와 아이디어</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">기여하기</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">번역하기</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">개발</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="모바일 탐색 메뉴">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="문서"></a></li>
-      <li class="breadcrumb-item active">문제 해결</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.ko.md">편집: Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="troubleshooting">문제 해결<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+    <details open=""><summary>문제 해결</summary>
+    <nav aria-label="문서">
+    <a href="../install/">설치</a>
+    <a href="../updating/">업데이트</a>
+    <a href="../pc/">PC에서 사용</a>
+    <h2>사용하기</h2>
+    <a href="../getting-around/">둘러보기</a>
+    <a href="../games-and-apps/">게임과 앱</a>
+    <a href="../store/">스토어</a>
+    <a href="../media/">미디어</a>
+    <a href="../settings/">설정</a>
+    <div class="gap"></div>
+    <a href="./" aria-current="page">문제 해결</a>
+    <a href="../issues/">문제와 아이디어</a><div class="gap"></div>
+    <a href="../contributing/">기여하기</a>
+    <a href="../translating/">번역하기</a>
+    <a href="../development/">개발</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="troubleshooting">문제 해결<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
 <h2 id="it-doesnt-start-or-goes-back-to-the-consoles-dashboard">시작되지 않거나 본체의 대시보드로 돌아감<a class="headerlink" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard" title="Permanent link">¶</a></h2>
 <ul>
-<li>폴더에 기본 패키지의 모든 것(<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> 등)과 그 위에 업데이트의 파일(<code>Silverdash360.dll</code>, <code>AppManifest.xaml</code>, <code>XboxAppManifest.xml</code>)이 있는지 확인하세요. <a href="../install/">설치</a>를 참조하세요.</li>
-<li>직접 만든 런타임은 Plex v0.0.0.7에서 만들어야 합니다: <a href="../development/#the-runtime">런타임</a>을 참조하세요.</li>
+<li>폴더에 <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code>의 모든 파일이 있는지 확인하세요. <code>default.xex</code>, <code>Silverdash360.dll</code>, <code>.ni.dll</code>로 끝나는 파일, <code>Fonts</code> 및 <code>ssl</code> 폴더 등입니다. 없어진 파일이 있으면 zip의 내용 전체를 폴더 위에 다시 복사하면 해결됩니다. <a href="../install/">설치</a>를 참조하세요.</li>
 <li>본체가 홈브루를 실행해야 합니다.</li>
+<li>플러그인을 추가하거나 대시보드 스타일을 바꾸기 전에는 시작되었다면 다음 항목을 참조하세요. 화면에 아무것도 나오지 않을 뿐이라면 <a href="#no-picture-after-changing-the-display-mode">화면이 나오지 않음</a>을 참조하세요.</li>
+<li><code>default.xex</code> 옆의 <code>default.log</code>에 어디까지 진행되었는지 나와 있습니다: <a href="#logs">로그</a>를 참조하세요.</li>
 </ul>
+<h2 id="it-stopped-starting-after-a-plugin-or-a-dashboard-style">플러그인이나 대시보드 스타일 이후로 시작되지 않음<a class="headerlink" href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style" title="Permanent link">¶</a></h2>
+<p>FTP나 PC에서 다음 이름 중 하나로 된 빈 파일을 <code>default.xex</code> 옆에 넣고 다시 시작하세요.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins-off</code></td>
+<td>플러그인 없이 시작합니다</td>
+</tr>
+<tr>
+<td><code>shell-hub</code></td>
+<td><strong>대시보드 스타일</strong> 설정과 관계없이 Silverdash360 자체의 허브로 시작합니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>그런 다음 설정에서 플러그인을 끄거나 다른 스타일을 고르거나, 스토어에서 플러그인을 제거하고 그 파일을 삭제하세요. 삭제하기 전까지는 항상 플러그인이나 스타일 없이 시작합니다.</p>
+<p>이 이름에는 확장명이 없습니다. Windows가 새 파일에 <code>.txt</code>를 붙일 수 있으므로, 파일 탐색기에서 <strong>파일 확장명</strong>을 켜서 확인하세요.</p>
+<h2 id="it-starts-twice-after-adding-a-plugin">플러그인을 추가한 뒤 두 번 시작됨<a class="headerlink" href="#it-starts-twice-after-adding-a-plugin" title="Permanent link">¶</a></h2>
+<p>새로 설치하거나 업데이트한 플러그인과 대시보드 스타일은 처음 사용할 때 본체용으로 컴파일됩니다. Silverdash360은 어느 것인지 알려 주고, 모두 컴파일한 다음 저절로 다시 시작합니다. 그때까지 본체를 켜 두세요. 플러그인의 버전마다 한 번, 그리고 Silverdash360 자체를 업데이트한 뒤 모든 플러그인에 대해 한 번 일어납니다.</p>
+<p>각각 최대 두 번까지 시도합니다. 컴파일할 수 없는 것도 실행되지만 더 느립니다.</p>
+<h2 id="no-picture-after-changing-the-display-mode">디스플레이 모드를 바꾼 뒤 화면이 나오지 않음<a class="headerlink" href="#no-picture-after-changing-the-display-mode" title="Permanent link">¶</a></h2>
+<p>새 해상도는 보인다고 답하지 않으면 10초 뒤에 이전 해상도로 돌아가므로, 먼저 기다려 보세요.</p>
+<p>유지하기로 한 모드는 본체를 다른 TV로 옮긴 뒤에도 Silverdash360을 시작할 때마다 사용됩니다. 그 TV가 표시할 수 없는 모드이면 Silverdash360이 시작될 때 화면이 사라지고 다른 앱에서는 다시 나옵니다. 본체 자체의 설정으로 돌아가려면 <code>Data</code> 폴더의 <code>display-mode.txt</code>를 삭제하세요. <a href="../settings/#debug-server">디버그 서버</a>가 켜져 있으면 PC에서 <code>display.clear</code>로 같은 일을 할 수 있습니다.</p>
 <h2 id="a-game-or-app-is-missing">게임이나 앱이 없음<a class="headerlink" href="#a-game-or-app-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>선반에는 설치된 타이틀만 표시됩니다. 선반에서 BACK, <strong>표시</strong>, <strong>전체</strong>를 고르면 나머지도 보여 줍니다.</li>
@@ -222,6 +154,11 @@
 </ul>
 <h2 id="an-add-on-save-or-downloaded-video-is-missing">추가 콘텐츠, 저장된 게임, 다운로드한 비디오가 없음<a class="headerlink" href="#an-add-on-save-or-downloaded-video-is-missing" title="Permanent link">¶</a></h2>
 <p>시작할 때는 새 게임, 앱, 테마만 찾습니다. 타이틀의 추가 콘텐츠, 업데이트, 저장된 게임은 그 페이지를 열 때 다시 읽으며, 설정의 <strong>라이브러리 새로 고침</strong>은 다운로드한 비디오까지 모든 것을 읽습니다.</p>
+<h2 id="art-the-store-or-updates-dont-load">박스 아트, 스토어, 업데이트를 불러오지 못함<a class="headerlink" href="#art-the-store-or-updates-dont-load" title="Permanent link">¶</a></h2>
+<ul>
+<li>본체의 날짜와 시간을 확인하세요. 시계가 몇 년씩 어긋나 있으면 보안 연결이 거부되며, 본체에 전원이 끊겨 있었을 때 그렇게 됩니다. 설정의 <strong>인터넷에서 시계 맞추기</strong>(기본값은 켜짐)는 시계가 사용 중인 Silverdash360 버전보다 이전이면 시계를 맞춥니다. 그보다 앞서 있는 잘못된 시계는 알아채지 못하므로 본체의 설정에서 맞추세요.</li>
+<li>본체가 인터넷에 연결되어 있어야 합니다. Xbox LIVE는 필요 없으며 차단된 채로 두어도 됩니다.</li>
+</ul>
 <h2 id="the-box-art-or-the-theme-is-missing">박스 아트나 테마가 없음<a class="headerlink" href="#the-box-art-or-the-theme-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>박스 아트는 타이틀이 처음 표시될 때 x360db에서, 없으면 Xbox 마켓플레이스에서 가져오므로, 본체가 한 번은 인터넷에 연결되어야 합니다. 어느 쪽에도 없는 타이틀은 종류별 표지를 받습니다.</li>
@@ -229,12 +166,16 @@
 <li>프로필마다 각자의 테마가 있고, 아무도 로그인하지 않았을 때도 마찬가지입니다: <a href="../settings/#themes">테마</a>를 참조하세요.</li>
 </ul>
 <h2 id="a-video-doesnt-play">비디오가 재생되지 않음<a class="headerlink" href="#a-video-doesnt-play" title="Permanent link">¶</a></h2>
-<p>본체가 재생하는 형식은 <a href="../media/#formats">미디어</a>를 참조하세요. MKV와 AVI 파일은 표시되지만 재생할 수 없습니다.</p>
+<ul>
+<li><strong>이 비디오는 복사 방지되어 있어...</strong>라고 표시됨: Xbox LIVE에서 구입한 일부 비디오는 암호화되어 있으며, 본체 자체의 대시보드에서만 재생할 수 있습니다.</li>
+<li>형식은 <a href="../media/#formats">미디어</a>를 참조하세요. 흐리게 표시되는 파일은 RealMedia처럼 Silverdash360이 재생할 수 없는 형식입니다.</li>
+<li>본체는 그래픽 칩의 도움 없이 비디오를 디코딩하므로, 비트 전송률이 높은 1080p 파일은 끊길 수 있습니다. 같은 비디오의 720p 버전이 더 매끄럽게 재생됩니다.</li>
+</ul>
 <h2 id="a-media-server-isnt-listed">미디어 서버가 표시되지 않음<a class="headerlink" href="#a-media-server-isnt-listed" title="Permanent link">¶</a></h2>
 <p><a href="../media/#media-servers">미디어 서버</a>를 참조하세요.</p>
 <h2 id="starting-afresh">처음부터 다시 시작<a class="headerlink" href="#starting-afresh" title="Permanent link">¶</a></h2>
 <p>Silverdash360은 설정, 읽은 라이브러리, 박스 아트, 로그를 <code>default.xex</code> 옆의 <code>Data</code> 폴더에 보관합니다. 폴더나 그 안의 파일을 삭제하면 그것 없이 시작합니다.</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th><code>Data</code> 안</th>
@@ -253,6 +194,22 @@
 <tr>
 <td><code>Profiles</code></td>
 <td>저장된 게임과 테마 같은 각 프로필 자체의 패키지. 프로필마다 파일 하나</td>
+</tr>
+<tr>
+<td><code>recent.txt</code></td>
+<td>최근에 Silverdash360에서 플레이한 것</td>
+</tr>
+<tr>
+<td><code>Plugins</code></td>
+<td>각 플러그인이 보관하는 것. 플러그인마다 폴더 하나</td>
+</tr>
+<tr>
+<td><code>store-index.json</code></td>
+<td>마지막으로 다운로드한 스토어의 앱 목록</td>
+</tr>
+<tr>
+<td><code>display-mode.txt</code></td>
+<td>유지하기로 한 디스플레이 모드 중 본체 자체의 설정에 저장할 수 없는 것</td>
 </tr>
 <tr>
 <td><code>ThemeChoice</code></td>
@@ -275,64 +232,126 @@
 <td>다운로드한 박스 아트와 스토어 세부 정보</td>
 </tr>
 <tr>
+<td><code>Screenshots</code></td>
+<td>디버그 서버로 찍은 스크린샷</td>
+</tr>
+<tr>
 <td><code>Logs</code></td>
-<td>한 일의 기록: 이번 실행은 <code>silverdash.log</code>, 그 전 실행은 <code>silverdash.log.last</code></td>
+<td>한 일의 기록: <a href="#logs">로그</a> 참조</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="logs">로그<a class="headerlink" href="#logs" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>Data\Logs\silverdash.log</code>는 이번 실행에서 Silverdash360이 한 일이고, <code>silverdash.log.last</code>는 그 전 실행의 것입니다. 실행하는 동안 바로바로 기록되므로, 충돌하더라도 그 시점까지의 내용은 온전히 남습니다.</li>
+<li><code>default.xex</code> 옆의 <code>default.log</code>에는 같은 줄과 함께, Silverdash360 자체가 실행되기 전부터의 런타임 기록도 있습니다. 시작되지 않을 때 볼 로그입니다. 그 전 실행의 것은 <code>default.log.last</code>입니다.</li>
+<li>Silverdash360이 오류 때문에 저절로 종료되면, 무엇이 잘못되었는지와 종료 코드, 살펴볼 로그를 알려 주는 메시지가 본체에 표시됩니다. 바로 표시되거나 다음에 Silverdash360을 시작할 때 표시됩니다. 이 메시지의 사진은 문제를 알릴 때 도움이 됩니다. 충돌에 따라서는 메시지 없이 로그만 남기도 합니다.</li>
+</ul>
+<h2 id="whats-in-the-folder">폴더에 있는 것<a class="headerlink" href="#whats-in-the-folder" title="Permanent link">¶</a></h2>
+<p>폴더에는 Silverdash360과 그 실행에 필요한 모든 것이 있습니다. zip에서 나온 파일 외에 다음이 있을 수 있습니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>폴더 안</th>
+<th></th>
+<th>삭제해도 되는지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data</code></td>
+<td>설정, 라이브러리, 박스 아트: <a href="#starting-afresh">처음부터 다시 시작</a> 참조</td>
+<td>예, 단 처음부터 다시 시작합니다</td>
+</tr>
+<tr>
+<td><code>bak</code></td>
+<td>마지막 업데이트 전의 버전: <a href="#going-back-to-the-version-before">이전 버전으로 되돌리기</a> 참조</td>
+<td>예</td>
+</tr>
+<tr>
+<td><code>last-exit.txt</code></td>
+<td>지난 실행이 저절로 종료된 이유. 다음에 시작할 때 메시지에 쓰이고 그때 삭제됩니다</td>
+<td>예</td>
+</tr>
+<tr>
+<td><code>default.log.last</code></td>
+<td>그 전 실행의 <code>default.log</code></td>
+<td>예</td>
+</tr>
+<tr>
+<td><code>_release</code></td>
+<td>압축을 푸는 중인 업데이트</td>
+<td>예, 업데이트가 진행 중이 아닐 때. 시작할 때마다 삭제됩니다</td>
+</tr>
+<tr>
+<td><code>_update</code></td>
+<td>개발자 도구가 보낸 빌드</td>
+<td>예</td>
+</tr>
+<tr>
+<td><code>aot</code></td>
+<td>이 본체용으로 컴파일한 플러그인</td>
+<td>예. 다음에 사용할 때 다시 컴파일됩니다</td>
+</tr>
+<tr>
+<td><code>Plugins</code>, <code>Shells</code></td>
+<td>플러그인과 대시보드 스타일</td>
+<td>제거하려는 경우에만. 스토어에서 설치한 것은 스토어가 제거해 줍니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>나머지는 그대로 두세요: <code>.ni.dll</code>을 포함한 <code>.dll</code> 파일, <code>Assets</code>, <code>Fonts</code>, <code>ssl</code>(보안 연결을 확인하는 인증서), 그리고 업데이트가 기준으로 삼는 목록인 <code>files.txt</code>와 <code>ni.txt</code>입니다.</p>
+<h2 id="going-back-to-the-version-before">이전 버전으로 되돌리기<a class="headerlink" href="#going-back-to-the-version-before" title="Permanent link">¶</a></h2>
+<p>업데이트는 바뀌는 버전을 <code>default.xex</code> 옆의 <code>bak</code> 폴더에 넣습니다. 그 버전으로 돌아가려면 Silverdash360이 실행되고 있지 않을 때 PC에서 FTP로, 또는 본체의 파일 관리자로 다음과 같이 하세요.</p>
+<ol>
+<li><code>Silverdash360</code> 폴더에서 <code>default.xex</code>와 그 옆의 모든 <code>.dll</code> 파일을 삭제합니다.</li>
+<li><code>bak</code>의 모든 것을 <code>Silverdash360</code> 폴더로 복사하여 기존 파일을 바꿉니다.</li>
+<li><code>default.xex</code>를 시작합니다.</li>
+</ol>
+<p><code>Data</code>의 설정은 그대로 남습니다. <code>bak</code>에는 바로 전 버전만, 다음 업데이트까지만 보관됩니다. PC에서 파일을 복사해 업데이트하면 더는 쓰지 않는 라이브러리 파일만 들어가므로, 나중에 되돌릴 수도 있다면 먼저 폴더를 본체에서 복사해 두세요.</p>
+<h3 id="going-back-to-050">Silverlight 버전인 0.5.0으로<a class="headerlink" href="#going-back-to-050" title="Permanent link">¶</a></h3>
+<p>0.5.0 이하에서 옮긴 뒤에는 마지막 Silverlight 버전인 0.5.1이 <code>bak</code>에 온전히 들어 있어, 위의 단계로 다시 시작할 수 있습니다. 0.5.1은 업데이트 화면에서 새 버전을 제안하며, 거기서 <strong>이 버전 건너뛰기</strong>를 고르면 더는 묻지 않습니다. 새 버전 자체를 처음 업데이트하고 나면 0.5.1은 <code>bak</code>에서 사라집니다. 그 뒤에는 예전 기본 패키지에 <a href="https://github.com/Digiex/Silverdash360/releases">릴리스</a>의 <code>Silverdash360-0.5.0.zip</code>을 더해, 새 버전 위가 아니라 별도의 폴더에 복사하세요.</p>
+<h2 id="in-xenia">xenia에서<a class="headerlink" href="#in-xenia" title="Permanent link">¶</a></h2>
+<p>xenia 에뮬레이터에서 Silverdash360을 실행해 둘러볼 수 있지만 모든 것이 작동하지는 않습니다. 아무도 로그인되어 있지 않고, 스토어에는 설치할 드라이브가 없으며, 본체의 키보드가 열리지 않고, <strong>시스템 설정</strong>의 디스플레이 페이지에서 실행이 종료될 수 있습니다.</p>
+<h2 id="still-stuck">그래도 해결되지 않으면<a class="headerlink" href="#still-stuck" title="Permanent link">¶</a></h2>
 <p>여기 있는 방법으로 해결되지 않으면 GitHub에 <a href="../issues/#reporting-a-problem">문제를 알려 주세요</a>. 문제가 생긴 실행의 <code>Logs\silverdash.log.last</code>가 도움이 됩니다.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../settings/" class="btn btn-neutral float-left" title="설정"><span class="icon icon-circle-arrow-left"></span> 이전</a>
-        <a href="../issues/" class="btn btn-neutral float-right" title="문제와 아이디어">다음 <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  빌드: <a href="https://www.mkdocs.org/">MkDocs</a> / <a href="https://github.com/readthedocs/sphinx_rtd_theme">테마</a> 제공: <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../settings/" style="color: #fcfcfc">« 이전</a></span>
-    
-    
-      <span><a href="../issues/" style="color: #fcfcfc">다음 »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="이전, 다음"><a rel="prev" href="../settings/"><small>이전</small>설정</a><a rel="next" href="../issues/"><small>다음</small>문제와 아이디어</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.ko.md">편집: GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="이 페이지의 내용">
+    <h2>이 페이지의 내용</h2>
+    <a href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">시작되지 않거나 본체의 대시보드로 돌아감</a>
+    <a href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style">플러그인이나 대시보드 스타일 이후로 시작되지 않음</a>
+    <a href="#it-starts-twice-after-adding-a-plugin">플러그인을 추가한 뒤 두 번 시작됨</a>
+    <a href="#no-picture-after-changing-the-display-mode">디스플레이 모드를 바꾼 뒤 화면이 나오지 않음</a>
+    <a href="#a-game-or-app-is-missing">게임이나 앱이 없음</a>
+    <a href="#an-add-on-save-or-downloaded-video-is-missing">추가 콘텐츠, 저장된 게임, 다운로드한 비디오가 없음</a>
+    <a href="#art-the-store-or-updates-dont-load">박스 아트, 스토어, 업데이트를 불러오지 못함</a>
+    <a href="#the-box-art-or-the-theme-is-missing">박스 아트나 테마가 없음</a>
+    <a href="#a-video-doesnt-play">비디오가 재생되지 않음</a>
+    <a href="#a-media-server-isnt-listed">미디어 서버가 표시되지 않음</a>
+    <a href="#starting-afresh">처음부터 다시 시작</a>
+    <a href="#logs">로그</a>
+    <a href="#whats-in-the-folder">폴더에 있는 것</a>
+    <a href="#going-back-to-the-version-before">이전 버전으로 되돌리기</a>
+    <a class="sub" href="#going-back-to-050">Silverlight 버전인 0.5.0으로</a>
+    <a href="#in-xenia">xenia에서</a>
+    <a href="#still-stuck">그래도 해결되지 않으면</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>선택</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>검색</button>
+  <button type="button" data-do="language"><i class="y">Y</i>언어</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>섹션</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "\uc571", "games": "\uac8c\uc784", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "ko", "none": "\uacb0\uacfc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "plugins": "\ud50c\ub7ec\uadf8\uc778", "shells": "\uc178", "store": "https://digiex.github.io/Silverdash360-Store/?lang=ko"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

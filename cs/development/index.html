@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/cs/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Vývoj - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "V\u00fdvoj";
-        var mkdocs_page_input_path = "development.cs.md";
-        var mkdocs_page_url = "/Silverdash360/cs/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="cs"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vývoj - Silverdash360</title>
   <meta name="description" content="Dashboard pro Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/cs/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Vývoj</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">domů</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=cs">obchod</a>
+    <a href="../install/" aria-current="true">dokumentace</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">vytvořit aplikaci</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Jazyk</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs" selected="">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Hledat v dokumentaci" aria-label="Hledat v dokumentaci" title="Sem zadejte hledaný výraz">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs" selected="">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Hledat v dokumentaci</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Hledat v dokumentaci" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigační nabídka">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Domů</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Instalace</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Aktualizace</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Používání</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Ovládání</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Hry a aplikace</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Média</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Nastavení</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Řešení problémů</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problémy a nápady</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Přispívání</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Překlady</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Vývoj</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Sestavení</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">Runtime</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Vydání</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">Dokumentace</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Ladicí server a testy</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">Spuštění v xenia-edge</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Snímky obrazovky pro dokumentaci</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">Testovací knihovna</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">Jak to funguje</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Rozšíření</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobilní navigační nabídka">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentace"></a></li>
-      <li class="breadcrumb-item active">Vývoj</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.cs.md">Upravit na Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">Vývoj<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360 je napsaný v C# a XAML pro platformu Silverlight Xboxu 360 a sestavuje se pomocí SDK <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a>.</p>
+    <details open=""><summary>Vývoj</summary>
+    <nav aria-label="Dokumentace">
+    <a href="../install/">Instalace</a>
+    <a href="../updating/">Aktualizace</a>
+    <a href="../pc/">Na PC</a>
+    <h2>Používání</h2>
+    <a href="../getting-around/">Ovládání</a>
+    <a href="../games-and-apps/">Hry a aplikace</a>
+    <a href="../store/">Obchod</a>
+    <a href="../media/">Média</a>
+    <a href="../settings/">Nastavení</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Řešení problémů</a>
+    <a href="../issues/">Problémy a nápady</a><div class="gap"></div>
+    <a href="../contributing/">Přispívání</a>
+    <a href="../translating/">Překlady</a>
+    <a href="./" aria-current="page">Vývoj</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">Vývoj<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360 je napsaný v C# a XAML na .NET 10 a Avalonii a pro Xbox 360 se sestavuje pomocí <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a>.</p>
 <h2 id="building">Sestavení<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Potřebujete to, co potřebuje Silverlight360 (viz jeho <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">průvodce začátkem</a>), včetně profilu runtimu (viz <a href="#the-runtime">Runtime</a>). Nejdřív, jednou po naklonování, v PowerShellu:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>Potřebujete Windows, <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> a Xbox360ADK ve složce s názvem <code>Xbox360ADK</code> vedle tohoto repozitáře, nebo kdekoli jinde, když jeho složku uvádí proměnná prostředí <code>ADK360</code>. Zip z <a href="https://github.com/Digiex/Xbox360ADK/releases">vydání</a> ADK už obsahuje sestavený runtime konzole; pro klon jeho repozitáře je potřeba ho <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">sestavit ze zdrojového kódu</a>. Kompilace předem potřebuje také <a href="https://github.com/has207/xenia-edge">xenia-edge</a>, jehož umístění ADK jednou zadáte z jeho složky v PowerShellu:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Najde Silverlight360: <code>-Sdk &lt;folder&gt;</code>, proměnnou prostředí <code>SILVERLIGHT360</code>, poslední konfiguraci nebo klon <code>Silverlight360</code> vedle tohoto repozitáře; když nenajde žádný, nabídne, že ho tam naklonuje (<code>-CloneSdk</code> bez ptaní). Pak spustí vlastní <code>tools\Configure.ps1</code> ze Silverlight360, který zkontroluje MSBuild, Silverlight 3 SDK a profil runtimu, získá XboxNGen a najde xenia-edge (nebo nabídne jeho stažení); <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> a <code>-NonInteractive</code> se předají jemu. Potom stáhne vydání <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>, které balíček potřebuje pro HTTPS, zkontroluje ho podle jeho SHA-256 a rozbalí do <code>lib\Silverlight360.Https</code> (git ho ignoruje). Nakonec zkontroluje, co potřebují ostatní nástroje tohoto repozitáře, vše nepovinné, protože sestavení nic z toho nepotřebuje: Python 3.7 nebo novější pro <code>tools\deploy.py</code>, <code>tools\screenshot.py</code> a testy, GitHub CLI pro <code>tools\Release.ps1</code> a MkDocs pro dokumentaci. Co našel, zapíše do <code>config.json</code> (git ho ignoruje), takže ostatní nástroje nepotřebují <code>-Sdk</code>; <code>.\tools\Configure.ps1 -Show</code> ho vypíše. Spusťte ho znovu po instalaci něčeho, co hlásí jako chybějící, nebo pro aktualizaci XboxNGen.</p>
-<p>Potom:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>Potom ze stejné složky:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>Každé sestavení je jedno ze dvou:</p>
+<p>Balíček je v <code>src\Silverdash360\bin\Release\xbox\</code>: je v něm vše, na čem Silverdash360 běží, takže složku zkopírujte do konzole a spusťte její <code>default.xex</code>.</p>
 <ul>
-<li><code>-Debug</code> se spouští se zapnutým ladicím serverem (viz níže) a skončí v <code>src\Silverdash360\bin\Debug\xbox\</code>. Používají ho <code>tools\deploy.py</code>, <code>tools\Run.ps1</code> a testy.</li>
-<li><code>-Release</code> se spouští s vypnutým ladicím serverem, dokud ho Nastavení &gt; <strong>Ladicí server</strong> nezapne, a skončí v <code>src\Silverdash360\bin\Release\xbox\</code>. Sestavení pro ostatní jsou tato. <code>tools\Run.ps1 -Release</code> ho spustí.</li>
+<li><code>-Aot</code> zkompiluje kód předem do nativních obrazů, souborů <code>.ni.dll</code>. Kompilátor je vlastní kompilátor konzole, takže běží v xenii, nebo s <code>-CompileOn Devkit</code> na vývojářské konzoli. <code>aot-assemblies.txt</code> uvádí sestavení, která kompiluje, a <code>app.aotprofile</code> metody. Viz stránka <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a> v dokumentaci ADK.</li>
+<li>Bez něj je sestavení rychlejší a nepotřebuje xenii, ale konzole kompiluje kód za běhu: Silverdash360 se tak spouštěl 18 sekund, oproti asi 5.</li>
+<li>Ladicí server je vypnutý, dokud ho Nastavení &gt; <strong>Ladicí server</strong> nezapne. Soubor s názvem <code>debug-server</code> vedle <code>default.xex</code> ho pro testování zapne při každém spuštění, dokud tam je. Server nemá heslo, takže tento soubor do sestavení pro ostatní nedávejte.</li>
 </ul>
-<p>Obě zkompilují <code>Silverdash360.dll</code> do nativního obrazu <code>Silverdash360.ni.dll</code> pomocí <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> (stejně jako ve výchozím stavu <code>Build-XboxApp.ps1</code> ze SDK; viz jeho stránka <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">native images</a>), takže kód dashboardu běží zkompilovaný místo přes interpret IL runtimu: na konzoli běží jeho benchmarky desítkykrát až stovkykrát rychleji. To asi minutu spouští <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (commit 1198c6b nebo novější), ten, který nastavil <code>tools\Configure.ps1</code>, a nejde to, dokud běží jiný xenia-edge. <code>-NoNGen</code> sestaví bez obrazu, rychleji; takový balíček běží interpretovaně. Obraz není podepsaný, což konzole, na kterých Silverdash360 běží, dovolují.</p>
-<p>Obraz je vázaný na přesně ten <code>Silverdash360.dll</code>, ze kterého vznikl: obraz ponechaný vedle novějšího <code>Silverdash360.dll</code> zastaví runtime hned při spuštění. Sestavení má vždy odpovídající obraz, nebo žádný, a <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code> i aktualizace v aplikaci přejmenují nebo smažou nainstalovaný obraz, když to, co nahrávají, žádný nemá. Nastavení ukazuje <strong>XboxNGen</strong>, dokud je obraz načtený, jak žádá licence XboxNGen.</p>
-<p><code>-AppOnly</code> zapíše jen vlastní soubory Silverdash360, bez runtimu, ale s nativním obrazem, do <code>bin\&lt;Debug|Release&gt;\app\</code>. Obraz se nejdřív vytvoří v celém balíčku, který zůstane v <code>bin\&lt;Debug|Release&gt;\xbox\</code>, a hodí se jen k runtimu vytvořenému ze stejné dárcovské aplikace jako profil SDK (z Plexu, stejně jako ten v základním balíčku); <code>-NoNGen</code> ho vynechá. <code>-Sdk</code> vybere jiné SDK, než které našel <code>Configure.ps1</code>, stejně jako proměnná prostředí <code>SILVERLIGHT360</code>.</p>
-<p>Balíček běží jako titul, ze kterého pochází profil runtimu SDK (ve výchozím stavu Plex), takže se spouští jako tato aplikace. Ladicí server naslouchá na portu 4601 bez hesla, a proto ho sestavení Release nechávají vypnutý: jeho zapnutí umožní komukoli v síti ovládat dashboard.</p>
-<h2 id="the-runtime">Runtime<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360 běží na platformě Silverlight, se kterou byly dodávány vlastní aplikace konzole: na runtimu (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> a další) a jeho sestaveních frameworku. Patří Microsoftu a dárcovské aplikaci, takže vydání na GitHubu obsahují jen vlastní soubory Silverdash360 a uživatelé dostanou runtime se základním balíčkem z <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">vlákna na Digiex</a> (viz <a href="../install/">Instalace</a>). Chcete-li sestavit Silverdash360 nebo vytvořit základní balíček, vytvořte si runtime sami z rozbalené aplikace Plex pro Xbox 360, verze 0.0.0.7; <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">průvodce začátkem Silverlight360</a> říká, kde ji získat a jak ji rozbalit. V PowerShellu ve složce Silverlight360:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>Runtime je složka <code>runtime\plex-2015\package</code>, kterou vytvoří, jednou pro všechny verze Silverdash360. Sestavení spojí ji a soubory Silverdash360 dohromady; totéž udělá zkopírování souborů zipu vydání přes kopii této složky. <code>default.xex</code> balíčku je ten z platformy, upravený tak, aby neobsahoval titul dárcovské aplikace, takže se spustí jen na konzoli, na které běží homebrew.</p>
-<h2 id="releases">Vydání<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p><code>Release.ps1</code> vytvoří sestavení Release vlastních souborů Silverdash360 (<code>Build.ps1 -Release -AppOnly</code>, těch, které uvádí <code>XboxAppOnly</code> ze SDK), zabalí je do zipu s <code>INSTALL.txt</code> a zveřejní zip ve vydáních na GitHubu s commity od posledního vydání jako poznámkami. Zip neobsahuje <code>default.xex</code>, runtime ani sestavení frameworku, ani jejich obrazy: ty patří Microsoftu a dárcovské aplikaci a skript se zastaví, pokud tam některý je, takže ten, kdo ho instaluje, ho nakopíruje přes základní balíček nebo vlastní profil runtimu.</p>
-<p>Zip vždy obsahuje i nativní obraz svého <code>Silverdash360.dll</code>, který sestavení vytvoří v celém balíčku Release, a <code>NativeImage.txt</code>, runtime, vůči kterému byl obraz vytvořen: každý z nativních obrazů runtimu a <code>xcoreclr.dll</code>, s jeho velikostí. Runtime základního balíčku je právě ten (z Plexu). Aktualizace v aplikaci nainstaluje obraz jen tehdy, když soubory ve složce dashboardu odpovídají záznamu; jinak obraz vynechá a dashboard běží interpretovaně. <code>INSTALL.txt</code> říká, že ho přes jiný runtime máte vynechat ručně.</p>
-<p>Každé vydání má vyšší verzi než předchozí, se značkou <code>v&lt;version&gt;</code>. Je to <code>Silverdash360Version</code> v <code>Silverdash360.csproj</code>, když je vyšší než verze posledního vydání, takže vedlejší nebo hlavní verzi lze nastavit ručně; jinak skript zvýší číslo opravy posledního vydání (nebo část, kterou určí <code>-Bump Minor</code> nebo <code>-Bump Major</code>). Nová verze se zapíše commitem do souboru projektu a ten commit se pushne, takže se vydání sestaví a označí z něj; vše před ním už musí být commitnuté a pushnuté. Název vydání obsahuje číslo sestavení, které ukazuje nastavení. Skript potřebuje přihlášené GitHub CLI (<code>gh</code>). <code>-DryRun</code> ukáže verzi, sestaví zip a ukáže poznámky, bez commitu, pushe nebo zveřejnění. <code>-Highlight 'Huge performance improvements'</code> vloží řádky na začátek poznámek, nad commity; obrazovka aktualizace ukazuje první řádky poznámek. <code>-NotesFile &lt;file&gt;</code> použije místo commitů soubor Markdown s poznámkami napsanými pro uživatele dashboardu; obrazovka aktualizace ukazuje jeho prvních 12 řádků jako prostý text, takže to nejdůležitější dejte na začátek, každé na jeden řádek.</p>
-<p><code>.\tools\Release.ps1 -Console</code> vytvoří základní balíček, který nabízí <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">vlákno na Digiex</a>, a nic nevydává: celý balíček Release, včetně runtimu, ve složce <code>Silverdash360</code> (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>) ke zkopírování do konzole. Obsahuje soubory dárcovské aplikace a Microsoftu, takže se zveřejňuje na Digiex, a ne na GitHubu. Vedle složky obsahuje <code>install_updates.cmd</code> a <code>install_updates.command</code> (<code>tools\package</code>), které stáhnou nejnovější vydání z GitHubu a vloží jeho soubory do složky stejně jako vlastní aktualizace dashboardu: zkontrolované podle SHA-256 z GitHubu, bez <code>INSTALL.txt</code> a bez nativních obrazů přes jiný runtime, než uvádí <code>NativeImage.txt</code>.</p>
+<p>Verze pro PC je samostatný projekt: viz <a href="../pc/#building-it">Na PC</a>. <a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> obsahuje poznámky o tom, jak verze pro konzoli vznikla a co se měřilo, a <a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> je o vytváření pluginů a stylů panelu.</p>
+<h2 id="releasing">Vydávání<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>Testy projdou na konzoli, i na běžné, nejen vývojářské (<code>tests/run_tests.py</code>), se sestavením, které se bude vydávat.</li>
+<li><code>docs</code> a obrázky v ní popisují, co nová verze dělá, a <code>Silverdash360Version</code> v souboru projektu je nová verze. Udělejte commit.</li>
+<li><code>AutoUpdate.zip</code> je z větve <code>silverlight-autoupdate</code> (její <code>AUTOUPDATE.md</code>), poslední verze pro Silverlight, která převede konzole s verzí 0.5.0 nebo starší na tuto; v každém vydání je stejný.</li>
+<li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> sestaví zipy do <code>dist</code> a zkontroluje je: vše je commitnuté, verze je vyšší než u posledního vydání, balíček je z tohoto commitu, jsou v něm jeho nativní obrazy a licence a nic v něm nezůstalo po testování. <code>-Trial</code> změní nálezy ve varování, pro zipy, které zůstanou na vašem PC. <code>.\tools\Release-Windows.ps1</code> sestaví zip pro PC, <code>Silverdash360-Windows-&lt;version&gt;.zip</code> (64bitové Windows, s vlastním .NET a s <code>files.txt</code>, který uvádí každý soubor), se stejnými kontrolami; aktualizace verze pro PC přijímá jen tento.</li>
+<li>Vyplňte <code>dist\release-notes.md</code>. Obrazovka aktualizace ve verzi 0.5.0 ukazuje prvních 12 řádků jako prostý text, takže na začátek patří, jak aktualizace probíhá.</li>
+<li>Označte commit značkou <code>v&lt;version&gt;</code>, pushněte ji a vytvořte vydání jako koncept se čtyřmi zipy a jejich soubory <code>.sha256</code>. Zkontrolujte, že <code>AutoUpdate.zip</code> je podle názvu první: 0.5.0 vezme první zip, který tam je.</li>
+<li>Vyzkoušejte ho, než bude veřejné: server na PC, který odpovídá stejně jako GitHub, a <code>update.check</code> s jeho adresou na konzoli (<code>update.url</code> ve verzi 0.5.1, viz <code>AUTOUPDATE.md</code>).</li>
+<li>Zveřejněte koncept. Uschovejte <code>Silverdash360-&lt;version&gt;-build.txt</code>: obsahuje commity a runtime, ze kterých bylo vydání sestaveno.</li>
+</ol>
 <h2 id="the-documentation">Dokumentace<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>Tento web je složka <code>docs</code>, sestavená pomocí <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>). Push do <code>master</code>, který ji mění, ji zveřejní na GitHub Pages (<code>.github/workflows/docs.yml</code>). Náhled:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">Ladicí server a testy<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>Když je ladicí server zapnutý (v sestavení Debug od spuštění; v sestavení Release, jakmile ho Nastavení &gt; <strong>Ladicí server</strong> zapne), přijímá příkazy na portu TCP 4601, každý na jednom řádku, a odpovídá řádkem JSON: co obsahuje knihovna, přímo volané funkce konzole, paměť, protokol, co je na obrazovce, stisky tlačítek, snímkové frekvence a benchmarky vlastní práce dashboardu. Nastavení ukazuje jeho adresu. Nastavení se ukládá, takže sestavení nasazené přes takové, které ho má zapnuté, se spustí se zapnutým; nemá heslo, takže dokud je zapnutý, může dashboard ovládat kdokoli v síti.</p>
+<p>Když je ladicí server zapnutý (jakmile ho Nastavení &gt; <strong>Ladicí server</strong> zapne, nebo od spuštění se souborem <code>debug-server</code> vedle <code>default.xex</code>), přijímá příkazy na portu TCP 4601, každý na jednom řádku, a odpovídá řádkem JSON: co obsahuje knihovna, přímo volané funkce konzole, paměť, protokol, co je na obrazovce, stisky tlačítek, snímkové frekvence a benchmarky vlastní práce dashboardu. Nastavení ukazuje jeho adresu. Nastavení se ukládá, takže sestavení nasazené přes takové, které ho má zapnuté, se spustí se zapnutým; nemá heslo, takže dokud je zapnutý, může dashboard ovládat kdokoli v síti.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>Zjistí, odkud dashboard běží (jinak <code>/Hdd1/Apps/Silverdash360</code>), nahraje jen změněné soubory, spustí nové sestavení přes přípravnou složku, aby se nepřepsal žádný běžící soubor, zkontroluje, že naběhlo, a spustí testy zadané za <code>--</code>. Viz <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>.</p>
 <h2 id="running-in-xenia-edge">Spuštění v xenia-edge<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>S hotovým sestavením, ze složky ADK:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p><code>-ContentRoot</code> dá xenii vlastní složku obsahu, takže dashboard lze vyzkoušet na známé sadě balíčků, aniž by se sahalo na obsah xenie (viz <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>). Dashboard potřebuje níže uvedené funkce XAM, které xenia-edge zatím nemá; jsou ve větvi <code>pr-dashboard-content</code>, která má být navržena do xenia-edge.</p>
-<table>
-<thead>
-<tr>
-<th>Funkce</th>
-<th>K čemu ji dashboard používá</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Všechny balíčky všech titulů, jak je zobrazuje dashboard konzole</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>Názvy, popis a grafika z hlavičky balíčku</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Spuštění balíčku</td>
-</tr>
-</tbody>
-</table>
-<p>Pevný disk xenie má jen svou složku <code>Content</code>, takže sestavení spuštěné z <code>bin\Debug\xbox</code> nemůže ukládat svou knihovnu, grafiku ani protokoly. Aby je ukládalo, nainstalujte ho do složky obsahu: <code>-Install</code> zkopíruje sestavení do <code>&lt;ContentRoot&gt;\Silverdash360</code> a spustí ho odtud, kde se dashboard najde jako <code>/Hdd1/Content/Silverdash360</code> a ukládá svá data do <code>Data</code> vedle sebe. <code>-Fresh</code> nejdřív smaže tuto <code>Data</code>, jako při nové instalaci.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>Průběžně vypisuje protokol dashboardu a po zadaném počtu sekund xenii zastaví. Dashboard čte své balíčky funkcemi konzole, které starší verze xenia-edge nemají, takže použijte aktuální. Nastavení systému tam nemůže číst nastavení konzole.</p>
+<p>xenia dává spouštěnému titulu vlastní jednotku, takže dashboard nepozná, odkud běží, a pevný disk xenie má jen svou složku <code>Content</code>. Aby si ukládal nastavení, knihovnu a grafiku, zkopírujte balíček do <code>Content\Silverdash360</code> ve složce obsahu xenie a spusťte ho odtud: dashboard se najde jako <code>/Hdd1/Content/Silverdash360</code> a ukládá svá data do <code>Data</code> vedle sebe. Chcete-li začít jako při nové instalaci, <code>Data</code> smažte.</p>
 <h3 id="screenshots-for-the-docs">Snímky obrazovky pro dokumentaci<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code> pořizuje snímky obrazovky pro dokumentaci ze spuštěného dashboardu; <code>tools/Screenshots.ps1</code> to dělá v xenii, jeden jazyk po druhém, jako konzole nastavená na daný jazyk a zemi, kde se jím mluví, s tituly testovací knihovny:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p><code>tools/docs_screenshots.py</code> pořizuje snímky obrazovky pro dokumentaci ze spuštěného dashboardu se zapnutým ladicím serverem, na konzoli nebo v xenii, jeden jazyk po druhém. <code>--test-library</code> pro ně naplní police tituly testovací knihovny:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>Anglické jsou <code>docs/images/&lt;name&gt;.webp</code>, ostatní <code>&lt;name&gt;.&lt;language&gt;.webp</code>, které zobrazují stránky dokumentace v daném jazyce (<a href="../translating/#translating-the-docs">Překlad dokumentace</a>).</p>
 <h3 id="the-test-library">Testovací knihovna<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>Abyste mohli vyzkoušet rozhraní s knihovnou libovolné velikosti tam, kde je nainstalováno málo, například v xenii, mají sestavení Debug testovací knihovnu: vymyšlené balíčky pro skutečné tituly, zobrazené spolu s vlastními balíčky konzole. Police, filtry, hledání, úložiště a stránky titulů s nimi zacházejí jako se skutečnými balíčky a jejich obaly a údaje pocházejí z x360db a xdb podle ID titulu, stejně jako u každého titulu. Nic z nich není na jednotce, takže spuštění jednoho z nich jen oznámí, že je v testovací knihovně, a neukládají se do mezipaměti knihovny.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>Abyste mohli vyzkoušet rozhraní s knihovnou libovolné velikosti tam, kde je nainstalováno málo, například v xenii, je tu testovací knihovna: vymyšlené balíčky pro skutečné tituly, zobrazené spolu s vlastními balíčky konzole. Police, filtry, hledání, úložiště a stránky titulů s nimi zacházejí jako se skutečnými balíčky a jejich obaly a údaje pocházejí z x360db a xdb podle ID titulu, stejně jako u každého titulu. Nic z nich není na jednotce, takže spuštění jednoho z nich jen oznámí, že je v testovací knihovně, a neukládají se do mezipaměti knihovny.</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code> (nebo <code>library.test</code> ladicího serveru, i na konzoli) přijímá, kolik titulů každého druhu: hry pro Xbox 360, Arcade, Indie a XNA, hry pro původní Xbox a aplikace, tady až 50 od každého, nebo <code>all</code> pro všechny, asi 7 000, nebo <code>off</code>. <code>library.test</code> hned znovu načte knihovnu. V xenii se držte zhruba 300 od každého druhu: s více se xenia při načítání knihovny zastaví s „Overflowed stackpoints“, což konzole nedělá (ukáže 1 000 od každého druhu, asi 3 800 titulů, vedle svých vlastních). Prvních 12 her má každá doplněk, aktualizaci titulu a uloženou hru, pro obsah stránky titulu. Jsou na vlastním úložném zařízení, <strong>Testovací knihovna</strong> ve volbách polic.</p>
+<p>Potřebuje <code>tests/library/TestLibrary.tsv</code> zkopírovaný vedle <code>default.xex</code>, protože balíčky ho neobsahují. <code>library.test</code> ladicího serveru přijímá, kolik titulů každého druhu: hry pro Xbox 360, Arcade, Indie a XNA, hry pro původní Xbox a aplikace, tady až 50 od každého, nebo <code>all</code> pro všechny, asi 7 000, nebo <code>off</code>. <code>library.test</code> hned znovu načte knihovnu. V xenii se držte zhruba 300 od každého druhu: s více se xenia při načítání knihovny zastaví s „Overflowed stackpoints“, což konzole nedělá (ukáže 1 000 od každého druhu, asi 3 800 titulů, vedle svých vlastních). Prvních 12 her má každá doplněk, aktualizaci titulu a uloženou hru, pro obsah stránky titulu. Jsou na vlastním úložném zařízení, <strong>Testovací knihovna</strong> ve volbách polic.</p>
 <p>Tituly jsou <code>tests/library/TestLibrary.tsv</code>, který vytváří <code>tools/test_library.py</code>: hry pro Xbox 360 z <code>games.json</code> z x360db, hry pro původní Xbox z xdb a aplikace z rozbaleného výpisu aplikací (<code>--apps &lt;folder&gt;</code>, složka každé aplikace s jejím <code>default.xex</code>, čtená pomocí xextool). Spusťte ho znovu, abyste tituly aktualizovali.</p>
-<p>Chcete-li při spuštění přihlásit profil, předejte <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> v <code>-ExtraArgs</code>; xenia si zadané příznaky ukládá do své konfigurace, takže tento řádek tam smažte, chcete-li zase začínat bez přihlášení. Přihlášení a odhlášení za běhu dashboardu je v nabídce Profile xenie.</p>
-<p>Dashboard zapisuje, co dělá, do protokolu xenie jako <code>(DbgPrint) [Silverdash] ...</code>. Pro server FTP spusťte s <code>--systemlink_transport=off</code> (například <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): jinak sokety dashboardu přenáší emulace System Link xenie a na PC nic nenaslouchá. xenia přesune port 21 na 10021 a pevný disk tam má jen svou složku <code>Content</code>.</p>
+<p>Chcete-li při spuštění přihlásit profil, spusťte xenii s <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code>; xenia si zadané příznaky ukládá do své konfigurace, takže tento řádek tam smažte, chcete-li zase začínat bez přihlášení. Přihlášení a odhlášení za běhu dashboardu je v nabídce Profile xenie.</p>
+<p>Pro ladicí server a server FTP spusťte xenii s <code>--systemlink_transport=off</code>, pokud tuto volbu má: jinak sokety dashboardu přenáší emulace System Link xenie a na PC nic nenaslouchá. xenia přesune port 21 na 10021 a pevný disk tam má jen svou složku <code>Content</code>.</p>
 <h2 id="how-it-works">Jak to funguje<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Vše je v C#. Vlastní funkce konzole se volají přes <code>DllImport</code> podle ordinálu, se strukturami předávanými jako připnuté buffery big-endian: <code>NativeBuffer</code> a <code>BigEndian</code> ze společné knihovny Silverlight360, Silverlight360.Common (<a href="https://digiex.github.io/Silverlight360/common-library/">její dokumentace</a>), na kterou odkazuje sestavení SDK a kterou balí vedle <code>Silverdash360.dll</code>, s vlastním nativním obrazem.</p>
+<p>Vše je v C#. Vlastní funkce konzole se volají přes <code>DllImport</code> podle ordinálu, se strukturami předávanými jako připnuté buffery big-endian: <code>NativeBuffer</code> a <code>BigEndian</code>, v <code>Common/</code>. To, co má konzole společné pro každou aplikaci, tedy obrazovka, ovladače, průvodce, mřížky dlaždic, klávesnice na obrazovce a přehrávač médií, je z Xbox360ADK.</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>Knihovna se čte stejně, jako ji čte dashboard konzole:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>Metadata</strong>: <code>XamContentGetMetaDataInternal</code> pro každý balíček, pro názvy, popis, vydavatele, verzi, velikost a miniatury.</li>
 <li><strong>Profil</strong>: <code>XamUserGetSigninInfo</code>, <code>XamUserReadProfileSettings</code> pro kartu hráče, <code>XamUserCreateTitlesPlayedEnumerator</code> a <code>XamUserCreateAchievementEnumerator</code> a <code>XamReadTile</code> pro dlaždice her a obrázky hráčů.</li>
 <li><strong>Spouštění</strong>: <code>XamContentLaunchImageInternalEx</code> se záznamem balíčku, po kontrole, že není částečně stažený ani poškozený. Spustitelný soubor ze složky Apps nebo Games se spouští přes <code>XamLoaderLaunchTitleEx</code> s příznaky 0 a se svou složkou jako jednotkou D:.</li>
-<li><strong>FTP</strong>: Winsock konzole (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) ve vlastních vláknech a souborová volání jádra na cestách zařízení jednotek.</li>
+<li><strong>FTP</strong>: blokující sokety <code>Socket</code> z .NET (<code>Services/NetSockets.cs</code>, přes sokety xsdk na Winsocku konzole) ve vlastních vláknech, kde každé čekání je <code>Poll</code> dlouhý nejvýše 250 ms, aby ho zavření soketu ukončilo, a souborová volání jádra na cestách zařízení jednotek.</li>
 </ol>
 <p><code>LibraryCache</code> ukládá záznamy a metadata hlaviček do složky <code>Data</code> ve složce, kde je dashboard nainstalovaný: balíčky konzole a spustitelné soubory z Apps a Games, stejné bez ohledu na to, kdo je přihlášený, do <code>library.bin</code> a vlastní balíčky každého profilu (jeho uložené hry a motivy) do <code>Profiles\&lt;offline XUID&gt;.bin</code>. Balíček patří profilu, když ho našel výčet profilu, ať jeho záznam uvádí jakýkoli XUID. Při spuštění se nejdřív ukáže uložená knihovna, balíčky konzole s balíčky přihlášeného profilu. Pak se znovu vypíšou jen typy, které spouštějí hry a aplikace, s instalacemi disků a motivy: na konzoli stojí každý vypsaný typ přes 2 s, ať má balíčků jakkoli málo, plus asi 16 ms na balíček, a těchto je několik set z tisíců. Devět typů se vypisuje najednou, každý ve vlastním vlákně, protože se výpisy konzole překrývají: 25 s jeden po druhém, 13 s najednou (<code>library.types</code> ladicího serveru měří obojí). Doplňky, uložené hry, předměty avatara, videa a ostatní zůstávají tak, jak byly uloženy; stránka titulu znovu vypíše balíčky tohoto titulu (doplněk obsahující aplikaci, jako je Air Band, si ponechá, co se v něm našlo) a <strong>Obnovit knihovnu</strong> v nastavení vypíše vše. Hlavičky se čtou jen u balíčků, které soubory neznají. Když není nikdo přihlášený, zobrazí se jen balíčky konzole. Přihlášení nebo odhlášení profilu z průvodce změní jen část profilu: přečte se soubor a výčet nového profilu, tituly, kterých se dotýká nový i starý profil, se sestaví znovu (nebo zkopírují, když se mění jen jejich statistiky hraní a uložené hry), a balíčky konzole zůstanou, jak jsou. Přihlášení během obnovování obnovování pozastaví, dokud se profil nezobrazí. <code>library.profile</code> ladicího serveru měří tento krok po krocích a porovnává ho s úplným sestavením. Čtení knihovny, grafiky a Marketplace se pozastaví, když se uživatel pohybuje (<code>UiIdle</code>), a uložení se zapíše do nového souboru dřív, než se nahradí starý, takže spuštění hry uprostřed ho neztratí.</p>
 <p><strong>Motivy</strong>: používaný motiv se ukládá pro každý profil do <code>Data\CurrentTheme\&lt;offline XUID&gt;</code>: jeho tapety a barvy odvozené z první z nich, s <code>theme.txt</code>, který motiv pojmenovává (<code>package:&lt;title&gt;/&lt;file&gt;</code> nebo <code>builtin:&lt;n&gt;</code>). Spuštění přečte jen volbu motivu profilu; když pojmenovává uložený motiv, tapety a barvy pocházejí odtud, bez připojení balíčku nebo opětovného vzorkování tapety. Soubory motivů se nemění, takže se porovnává jen název. Seznam vestavěných motivů se čte z DashPacku (<code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code> na konzoli) jen tehdy, když ho výběr motivu potřebuje. Obrázkový motiv vytvořený v Panelu Xbox uchovává tapetu jako surové pixely, ne jako JPEG: <code>RGB</code>, šířka a výška jako slova big-endian, pak bajty červené, zelené a modré po řádcích; <code>WallpaperImage</code> je na pozadí převede na pixely <code>WriteableBitmap</code>. Vybraný motiv patří také každému profilu i stavu bez přihlášení, v <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code>; bez výběru se sleduje motiv Panelu Xbox, což je pro stav bez přihlášení vlastní vzhled Silverdash. Motivy z editoru se ukládají pro každý profil do <code>Data\CustomTheme</code> a, uložené pro všechny, do <code>Data\SavedThemes</code>.</p>
-<p><strong>Média</strong>: přehrávač platformy přehrává jen z URI, takže dashboard mu soubor na jednotce poskytuje přes HTTP přímo na konzoli (port 4602, s klíčem vymyšleným při každém spuštění v každé URL). Soubory mediálního serveru jdou přes stejný server, protože přehrávač nepřehraje z jiného počítače. Mediální servery se hledají vyhledáváním SSDP a procházejí přes jejich ContentDirectory; <code>tests/dlna_server.py</code> je malý server na vyzkoušení.</p>
-<p><strong>Grafika</strong> (<code>Services/MarketplaceArt.cs</code>): obal, pozadí, banner a dlaždice pocházejí nejdřív z <a href="https://github.com/xenia-manager/x360db">x360db</a>, z jeho vlastních kopií na GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; u hry pro původní Xbox pod jejím vydáním Xbox Originals, jak ho má Marketplace), uložené jako <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, pro to, co už není uložené z Marketplace (grafika uložená odtud zůstává). Obal hry pro původní Xbox, který x360db nemá, pochází z <a href="https://github.com/xemu-project/xdb">xdb</a>, miniatura jejího obalu 256 × 365 (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, takže 4D530002 je <code>MS/002</code>), pod vlastním ID hry, uložená jako <code>xdb-boxartlg.jpg</code>; bez nich, a pro snímky obrazovky, z Xbox Marketplace (<code>download.xbox.com</code> a katalog, přes HTTP). Údaje titulu (název, popis, žánr, vývojář, vydavatel a datum vydání) pocházejí také z <code>info.json</code> z x360db, uložené jako <code>x360db-info.json</code>, a z katalogu jen u titulu, který x360db nemá. GitHub poskytuje jen HTTPS. <code>HttpWebRequest</code> platformy umí HTTPS, ale jen se starými certifikačními autoritami konzole (dnes dosáhne na <code>api.github.com</code> a GitHub Pages, ne na <code>github.com</code> nebo <code>example.com</code>) a na vlákně UI, takže jde přes <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>: libcurl na Mbed TLS s TLS 1.2 a 1.3, jako <code>https360.dll</code> vedle <code>default.xex</code> s <code>cacert.pem</code>, kořenovými certifikáty Mozilly, volaný přes <code>HttpsClient</code> v <code>Silverlight360.Https.dll</code>, na který projekt odkazuje. Aplikace ho spouští s haldou 16 MB (<code>App.xaml.cs</code>), ne s 96 MB knihovny. <code>tools\Configure.ps1</code> je stahuje z jeho vydání na GitHubu, zkontrolované podle jeho SHA-256, do <code>lib/Silverlight360.Https</code> (git ho ignoruje); novější vydání je změna <code>$httpsVersion</code> a <code>$httpsSha256</code> tamtéž. Načítá se na 0x8D000000, adrese volné v procesu aplikace Silverlight na konzoli. Soubor, který zdroj nemá, zanechá značku <code>.missing</code>, na kterou se znovu ptá po 7 dnech, a zdroj, který není dosažitelný, se na 2 minuty vynechá, aniž by zdržoval ten druhý. <code>net.https &lt;url&gt;</code> ladicího serveru provede požadavek přes Silverlight360.Https. <code>net.dropin</code> zaregistruje náhradu <code>HttpsRequestCreator</code> ze Silverlight360.Https pro <code>https://</code> až do příštího spuštění dashboardu, takže <code>net.fetch</code> (<code>HttpWebRequest</code>) a <code>net.webclient</code> (GET přes <code>WebClient</code>, nebo s tělem POST) jdou přes ni; samotný dashboard ji neregistruje.</p>
-<p><strong>Nastavení systému</strong> (<code>Services/ConsoleSettings.cs</code>): Nastavení konzole z Panelu Xbox (dash 2.0.17559), čtená a zapisovaná stejně jako v něm: nastavení XConfig přes <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (uživatelská kategorie 3, kategorie Xbox 7), volby ovladače videa (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> a systémový řadič pro dálkové ovládání. Nastavení sítě (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) jde přes síťovou konfiguraci xamu (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, pak <code>XnpConfig</code>; xam ji uchovává šifrovanou v kategorii XConfig 5) a volby bezdrátového adaptéru (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Statistiky sítě měří sokety konzole, ozvěnou UDP na <code>x1ds.xboxlive.com:3074</code>, odesláním na <code>networktest.xboxlive.com</code> a stažením přes HTTP z <code>speedtest.xboxlive.com</code>, stejně jako Panel Xbox. Informace o systému (<code>Services/SystemInfo.cs</code>) čtou sériové číslo a ID konzole přes <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, verze jádra z jeho exportů a kódy podpory tak, jak je sestavuje Panel Xbox, kromě E a P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> shodí konzoli, když ho aplikace zavolá, takže tyto dva jsou vynechané. U displeje HDMI nebo DVI přidá seznam rozlišení režimy, které dává <code>VdEnumerateVideoModes</code>, ale ten volá zpět do spravovaného kódu, což runtime konzole odmítne (displej xenie se tak daleko nikdy nedostane); místo toho se zobrazí seznam HDTV. Rozlišení se zaznamená přes <code>VdSetDisplayModeOverride</code> pro příští spuštění displeje. Jeho seznamy, 83 časových pásem, 42 místních nastavení a seznamy jazyků, jsou v <code>ConsoleSettingsTables.cs</code>. Panel Xbox uvádí nastavení videa do provozu resetem vlastního displeje; Silverdash360 se místo toho znovu spustí a u rozlišení si uchová původní v <code>Data\display-trial.txt</code>, aby ho vrátil, pokud spuštění v novém není do 10 sekund potvrzeno. Když se znovu spustí ze stránky nastavení, vrátí se na tu stránku přes sekci Nastavení a Nastavení systému (<code>Data\settings-return.txt</code>), takže B vede zpět stejnou cestou. Příkazy nastavení systémového řadiče (0x95 pro Dálkové ovládání) se posílají bez bufferu pro odpověď: <code>HalSendSMCMessage</code> čeká na odpověď s drženým jádrem a ony žádnou neposílají. <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> a <code>xconfig.av</code> ladicího serveru je čtou.</p>
-<p><strong>Aktualizace</strong>: nejnovější vydání pochází z API GitHubu přes HTTPS pomocí Silverlight360.Https (viz <strong>Grafika</strong>), na vlákně na pozadí, a zip ze stažení vydání, po přesměrování do úložiště souborů GitHubu. 0.1.4 a starší stahují přes <code>HttpWebRequest</code> platformy, který dosáhne na API GitHubu s vlastními certifikačními autoritami konzole; Silverlight360.Https udrží aktualizace funkční, kdyby se certifikáty GitHubu přesunuly k autoritě, kterou konzole nezná. Zip se zkontroluje podle velikosti a SHA-256 vydání, jeho soubory se zapíšou vedle souborů dashboardu jako <code>.new</code>, každý běžící soubor se přejmenuje na <code>.old</code> (systém to u používaného souboru dovolí) a nový se dá na jeho místo; selhání vrátí staré. Nativní obraz vydání se nainstaluje jen přes runtime, který zaznamenává jeho <code>NativeImage.txt</code>; jinak aktualizace přejmenuje i nainstalovaný <code>Silverdash360.ni.dll</code> na <code>.old</code> a dashboard běží interpretovaně. Dashboard se znovu spustí a příští spuštění smaže soubory <code>.old</code>. Sestavení Debug samy nehledají; <code>update.check</code>, <code>update.verify</code> a <code>update.install</code> ladicího serveru to testují.</p>
+<p><strong>Média</strong>: hudba a videa se přehrávají přes <code>MediaPlayer</code> z ADK (FFmpeg, v <code>adkmedia.dll</code>, který se načte, když se poprvé něco přehrává), který soubor na jednotce otevírá podle cesty zařízení a soubor mediálního serveru podle jeho URL. <code>LocalMediaServer</code>, server HTTP přímo na konzoli (port 4602, s klíčem vymyšleným při každém spuštění v každé URL), poskytuje obrázky a streamy, které předávají pluginy. Mediální servery se hledají vyhledáváním SSDP a procházejí přes jejich ContentDirectory; <code>tests/dlna_server.py</code> je malý server na vyzkoušení.</p>
+<p><strong>Grafika</strong> (<code>Services/MarketplaceArt.cs</code>): obal, pozadí, banner a dlaždice pocházejí nejdřív z <a href="https://github.com/xenia-manager/x360db">x360db</a>, z jeho vlastních kopií na GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; u hry pro původní Xbox pod jejím vydáním Xbox Originals, jak ho má Marketplace), uložené jako <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, pro to, co už není uložené z Marketplace (grafika uložená odtud zůstává). Obal hry pro původní Xbox, který x360db nemá, pochází z <a href="https://github.com/xemu-project/xdb">xdb</a>, miniatura jejího obalu 256 × 365 (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, takže 4D530002 je <code>MS/002</code>), pod vlastním ID hry, uložená jako <code>xdb-boxartlg.jpg</code>; bez nich, a pro snímky obrazovky, z Xbox Marketplace (<code>download.xbox.com</code> a katalog, přes HTTP). Údaje titulu (název, popis, žánr, vývojář, vydavatel a datum vydání) pocházejí také z <code>info.json</code> z x360db, uložené jako <code>x360db-info.json</code>, a z katalogu jen u titulu, který x360db nemá. HTTPS jde přes <code>HttpClient</code> z .NET (<code>Compat/Https.cs</code>), s TLS z OpenSSL v <code>default.xex</code> a kořenovými certifikáty Mozilly v <code>ssl\cert.pem</code>. Soubor, který zdroj nemá, zanechá značku <code>.missing</code>, na kterou se znovu ptá po 7 dnech, a zdroj, který není dosažitelný, se na 2 minuty vynechá, aniž by zdržoval ten druhý. <code>net.https &lt;url&gt;</code> ladicího serveru provede požadavek stejným způsobem.</p>
+<p><strong>Nastavení systému</strong> (<code>Services/ConsoleSettings.cs</code>): Nastavení konzole z Panelu Xbox (dash 2.0.17559), čtená a zapisovaná stejně jako v něm: nastavení XConfig přes <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (uživatelská kategorie 3, kategorie Xbox 7), volby ovladače videa (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> a systémový řadič pro dálkové ovládání. Nastavení sítě (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) jde přes síťovou konfiguraci xamu (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, pak <code>XnpConfig</code>; xam ji uchovává šifrovanou v kategorii XConfig 5) a volby bezdrátového adaptéru (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Statistiky sítě měří sokety konzole, ozvěnou UDP na <code>x1ds.xboxlive.com:3074</code>, odesláním na <code>networktest.xboxlive.com</code> a stažením přes HTTP z <code>speedtest.xboxlive.com</code>, stejně jako Panel Xbox. Informace o systému (<code>Services/SystemInfo.cs</code>) čtou sériové číslo a ID konzole přes <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, verze jádra z jeho exportů a kódy podpory tak, jak je sestavuje Panel Xbox, kromě E a P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> shodí konzoli, když ho aplikace zavolá, takže tyto dva jsou vynechané. U displeje HDMI nebo DVI přidá seznam rozlišení režimy, které dává <code>VdEnumerateVideoModes</code>, a když je nelze vypsat, zobrazí se místo toho seznam HDTV. Rozlišení se zaznamená přes <code>VdSetDisplayModeOverride</code> a <code>VdSetDisplayMode</code> pak přepne výstup do režimu, který vyplývá z nastavení a tohoto přepsání. Jádro přepsání zapomene, když titul skončí, a režim určí jen z nastavení, a ta na HDMI dávají jen režimy 60 Hz; proto se režim, který nedávají (576p, 720p nebo 1080p při 50 Hz, nebo zkoušené časování), uchovává v <code>Data\display-mode.txt</code> a nastaví se znovu při každém spuštění, než se otevře displej (<code>Services/DisplayModes.cs</code>), a zahodí se, když se změní kabel. Jeho seznamy, 83 časových pásem, 42 místních nastavení a seznamy jazyků, jsou v <code>ConsoleSettingsTables.cs</code>. Silverdash360 se pak znovu spustí, aby otevřel displej v nové velikosti, a u rozlišení si uchová původní v <code>Data\display-trial.txt</code>, aby ho vrátil, pokud spuštění v novém není do 10 sekund potvrzeno. Když se znovu spustí ze stránky nastavení, vrátí se na tu stránku přes sekci Nastavení a Nastavení systému (<code>Data\settings-return.txt</code>), takže B vede zpět stejnou cestou. Příkazy nastavení systémového řadiče (0x95 pro Dálkové ovládání) se posílají bez bufferu pro odpověď: <code>HalSendSMCMessage</code> čeká na odpověď s drženým jádrem a ony žádnou neposílají. <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> a <code>xconfig.av</code> ladicího serveru je čtou. <code>display.state</code> vrací režim výstupu, kabel, příznaky videa a režimy, které displej podporuje; <code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> nastaví jakýkoli režim, pro který má jádro při dané frekvenci časování, stejně jako nastavení displeje (nastavení rozlišení a časování kabelu, 0x2B), řekne, jestli ho dávají samotná nastavení, začne ho používat a dashboard znovu spustí (s <code>test</code> se jen zeptá); <code>display.state</code> ukazuje platné přepsání; <code>display.regs &lt;index&gt; [count]</code> čte registry řadiče displeje; <code>display.clear</code> zruší přepsání i uložený režim.</p>
+<p><strong>Aktualizace</strong>: nejnovější vydání pochází z API GitHubu přes HTTPS, na vlákně na pozadí, a jeho <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> se stáhne do <code>_release</code> ve složce dashboardu, zkontroluje podle velikosti a SHA-256 vydání a rozbalí tamtéž. Každý soubor se pak přejmenováním dostane na své místo a ten, který nahrazuje, se přesune do <code>bak</code> (systém to u používaného souboru dovolí), spolu s knihovnami DLL, které <code>files.txt</code> nové verze neuvádí, protože runtime konzole načítá každou DLL ve složce; selhání vrátí staré. Dashboard se pak znovu spustí. <code>update.check</code>, <code>update.verify</code> a <code>update.install</code> ladicího serveru to testují.</p>
 <h2 id="extending-it">Rozšíření<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>Jiný vzhled</strong>: implementujte <code>IDashboardShell</code> a přidejte ho přes <code>ShellRegistry.Register</code> pod nějakým id; nastavení <code>Shell</code> ho vybere při příštím spuštění (když id nezná, spustí se hub). Styl má svou domovskou stránku a libovolné vlastní stránky a své sekce pojmenovává podle id pro ladicí server a <code>ShellFlows</code>; seznamy v <code>Lists/</code> kreslí po svém a společné stránky otevírá přes <code>DashboardContext</code>. Vytvořte <code>ShellFlows</code> a oznamujte, kdy se domovská stránka zobrazí a opustí, aby se uvítací obrazovka, zkouška displeje a aktualizace nabízely stejně jako v hubu. Styl lze také sestavit zvlášť, jako plugin: jedno sestavení v <code>Shells\</code> vedle <code>default.xex</code> s <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code>, které odkazuje na sestavení Silverdash, aniž by ho kopírovalo (příkladem je repozitář Silverdash360-Blades). Nastavení pak nabídne „Styl panelu“; soubor s názvem <code>shell-hub</code> vedle <code>default.xex</code> spustí hub, ať nastavení říká cokoli.</li>
 <li><strong>Nová sekce hubu</strong>: implementujte <code>IDashboardModule</code> (nebo odvoďte od <code>DashboardModule</code>) a přidejte ji do <code>ModuleRegistry</code>, nebo zavolejte <code>ModuleRegistry.Register</code> před zobrazením hubu. Sekce poskytuje zobrazení, záhlaví, pořadí a legendu a levý a pravý okraj směrového ovladače předává hubu přes <code>ForwardEdges</code>.</li>
 <li><strong>Nové základní nastavení</strong>: přidejte <code>BasicSetting</code> do <code>BasicSettings.All</code> se <code>Since</code> o jedna vyšším než nejnovější. Nastavení ho zobrazí a uvítací obrazovka se jednou otevře po aktualizaci, která ho přinese, s ním označeným jako nové.</li>
 <li><strong>Rozlišení dalších aplikací od her</strong>: přidejte <code>ITitleClassifier</code> do <code>Library.Classifiers</code>. Klasifikátory se ptají v pořadí a vyhrává první odpověď.</li>
 <li><strong>Další zdroj obsahu</strong>: implementujte <code>IContentSource</code>, například pro výpis balíčků ze síťové sdílené složky, a předejte ho <code>Library</code>.</li>
-<li><strong>Nové zobrazení titulů</strong>: <code>TileGrid</code> přijímá jakýkoli <code>ITileTemplate</code>. <code>RowTemplate</code> vytváří řádky z popisu <code>RowData</code> a <code>CoverTileTemplate</code> vytváří obaly.</li>
+<li><strong>Nové zobrazení titulů</strong>: <code>TileGrid</code> z ADK přijímá jakýkoli <code>ITileTemplate</code>. Jeho <code>RowTemplate</code> vytváří řádky z popisu <code>RowData</code> a zdejší <code>CoverTileTemplate</code> vytváří obaly.</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Překlady"><span class="icon icon-circle-arrow-left"></span> Předchozí</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Vytvořeno pomocí <a href="https://www.mkdocs.org/">MkDocs</a> s <a href="https://github.com/readthedocs/sphinx_rtd_theme">motivem</a> od <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« Předchozí</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="Předchozí, Další"><a rel="prev" href="../translating/"><small>Předchozí</small>Překlady</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.cs.md">Upravit na GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Na této stránce">
+    <h2>Na této stránce</h2>
+    <a href="#building">Sestavení</a>
+    <a href="#releasing">Vydávání</a>
+    <a href="#the-documentation">Dokumentace</a>
+    <a href="#debug-server-and-tests">Ladicí server a testy</a>
+    <a href="#running-in-xenia-edge">Spuštění v xenia-edge</a>
+    <a class="sub" href="#screenshots-for-the-docs">Snímky obrazovky pro dokumentaci</a>
+    <a class="sub" href="#the-test-library">Testovací knihovna</a>
+    <a href="#how-it-works">Jak to funguje</a>
+    <a href="#extending-it">Rozšíření</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>vybrat</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Hledat</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Jazyk</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>sekce</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Aplikace", "games": "Hry", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "cs", "none": "Nic nenalezeno", "plugins": "Pluginy", "shells": "Styly panelu", "store": "https://digiex.github.io/Silverdash360-Store/?lang=cs"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

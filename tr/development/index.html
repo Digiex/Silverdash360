@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="tr"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/tr/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Geliştirme - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Geli\u015ftirme";
-        var mkdocs_page_input_path = "development.tr.md";
-        var mkdocs_page_url = "/Silverdash360/tr/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geliştirme - Silverdash360</title>
   <meta name="description" content="Xbox 360 için bir pano">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/tr/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Geliştirme</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">ana sayfa</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=tr">mağaza</a>
+    <a href="../install/" aria-current="true">belgeler</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">uygulama yap</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Dil</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr" selected="">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Belgelerde ara" aria-label="Belgelerde ara" title="Arama terimini buraya yazın">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr" selected="">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Belgelerde ara</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Belgelerde ara" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Gezinme menüsü">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Ana sayfa</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Kurulum</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Güncelleştirme</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Kullanım</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Gezinme</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Oyunlar ve uygulamalar</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Medya</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Ayarlar</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Sorun giderme</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Sorunlar ve fikirler</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Katkıda bulunma</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Çeviri</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Geliştirme</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Derleme</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">Çalışma zamanı</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Sürümler</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">Belgeler</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Hata ayıklama sunucusu ve testler</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">xenia-edge'de çalıştırma</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Belgeler için ekran görüntüleri</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">Test kitaplığı</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">Nasıl çalışır</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Genişletme</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobil gezinme menüsü">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Belgeler"></a></li>
-      <li class="breadcrumb-item active">Geliştirme</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.tr.md">Düzenle: Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">Geliştirme<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360, Xbox 360'ın Silverlight platformu için C# ve XAML ile yazılmıştır ve <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK'sıyla derlenir.</p>
+    <details open=""><summary>Geliştirme</summary>
+    <nav aria-label="Belgeler">
+    <a href="../install/">Kurulum</a>
+    <a href="../updating/">Güncelleştirme</a>
+    <a href="../pc/">PC'de</a>
+    <h2>Kullanım</h2>
+    <a href="../getting-around/">Gezinme</a>
+    <a href="../games-and-apps/">Oyunlar ve uygulamalar</a>
+    <a href="../store/">Mağaza</a>
+    <a href="../media/">Medya</a>
+    <a href="../settings/">Ayarlar</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Sorun giderme</a>
+    <a href="../issues/">Sorunlar ve fikirler</a><div class="gap"></div>
+    <a href="../contributing/">Katkıda bulunma</a>
+    <a href="../translating/">Çeviri</a>
+    <a href="./" aria-current="page">Geliştirme</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">Geliştirme<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360, .NET 10 ve Avalonia üzerinde C# ve XAML ile yazılmıştır ve Xbox 360 için <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a> ile derlenir.</p>
 <h2 id="building">Derleme<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Silverlight360'ın ihtiyaç duyduklarına (<a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">başlangıç kılavuzuna</a> bakın), bir çalışma zamanı profili dahil (<a href="#the-runtime">Çalışma zamanı</a> bölümüne bakın), ihtiyacınız var. Önce, klonladıktan sonra bir kez, PowerShell'de:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>Windows'a, <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a>'sına ve bu deponun yanındaki <code>Xbox360ADK</code> adlı bir klasörde (ya da klasörünü <code>ADK360</code> ortam değişkeni gösteriyorsa herhangi bir yerde) Xbox360ADK'ya ihtiyacınız var. Kitin <a href="https://github.com/Digiex/Xbox360ADK/releases">sürümlerindeki</a> zip dosyasında konsolun çalışma zamanı derlenmiş olarak bulunur; deposunun bir klonu ise <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">kaynaktan derlenmiş</a> bir çalışma zamanı gerektirir. Önceden derleme (ahead of time) için ayrıca <a href="https://github.com/has207/xenia-edge">xenia-edge</a> gerekir; yeri kite bir kez, PowerShell'de kitin klasöründen bildirilir:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Silverlight360'ı bulur: <code>-Sdk &lt;folder&gt;</code>, <code>SILVERLIGHT360</code> ortam değişkeni, son yapılandırma ya da bu deponun yanındaki bir <code>Silverlight360</code> klonu; hiçbiri yoksa oraya klonlamayı önerir (<code>-CloneSdk</code> ile sormadan). Ardından Silverlight360'ın kendi <code>tools\Configure.ps1</code> betiğini çalıştırır; bu betik MSBuild'i, Silverlight 3 SDK'sını ve çalışma zamanı profilini denetler, XboxNGen'i alır ve xenia-edge'i bulur (ya da indirmeyi önerir); <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> ve <code>-NonInteractive</code> ona iletilir. Sonra paketin HTTPS için ihtiyaç duyduğu <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> sürümünü indirir, SHA-256 değerine göre denetler ve <code>lib\Silverlight360.Https</code> içine açar (git bunu yok sayar). Son olarak bu deponun diğer araçlarının ihtiyaç duyduklarını denetler; derleme bunların hiçbirine ihtiyaç duymadığı için hepsi isteğe bağlıdır: <code>tools\deploy.py</code>, <code>tools\screenshot.py</code> ve testler için Python 3.7 veya üstü, <code>tools\Release.ps1</code> için GitHub CLI ve belgeler için MkDocs. Bulduklarını <code>config.json</code> dosyasına yazar (git bunu yok sayar), böylece diğer araçların <code>-Sdk</code> gerekmez; <code>.\tools\Configure.ps1 -Show</code> bunu yazdırır. Eksik olduğunu bildirdiği bir şeyi yükledikten sonra ya da XboxNGen'i güncellemek için yeniden çalıştırın.</p>
-<p>Ardından:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>Ardından aynı klasörden:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>Her derleme iki türden biridir:</p>
+<p>Paket <code>src\Silverdash360\bin\Release\xbox\</code> içindedir: Silverdash360'ın çalışmak için ihtiyaç duyduğu her şey oradadır, bu yüzden klasörü konsola kopyalayın ve <code>default.xex</code> dosyasını başlatın.</p>
 <ul>
-<li><code>-Debug</code> hata ayıklama sunucusu açık başlar (aşağıya bakın) ve <code>src\Silverdash360\bin\Debug\xbox\</code> içine yazılır. <code>tools\deploy.py</code>, <code>tools\Run.ps1</code> ve testler bunu kullanır.</li>
-<li><code>-Release</code> hata ayıklama sunucusu kapalı başlar, ta ki Ayarlar &gt; <strong>Hata ayıklama sunucusu</strong> onu açana kadar, ve <code>src\Silverdash360\bin\Release\xbox\</code> içine yazılır. Başkaları için yapılan derlemeler bunlardır. <code>tools\Run.ps1 -Release</code> bunu çalıştırır.</li>
+<li><code>-Aot</code>, kodu önceden yerel görüntülere, yani <code>.ni.dll</code> dosyalarına derler. Derleyici konsolun kendi derleyicisidir, bu yüzden xenia'da ya da <code>-CompileOn Devkit</code> ile bir geliştirme kitinde çalışır. <code>aot-assemblies.txt</code> derlediği bütünleştirilmiş kodları (assembly), <code>app.aotprofile</code> ise yöntemleri listeler. Kitin <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a> sayfasına bakın.</li>
+<li>Bu seçenek olmadan derleme daha hızlıdır ve xenia gerektirmez, ama konsol kodu çalışırken derler: Silverdash360'ın başlaması bu şekilde 18 saniye sürdü, önceden derlenmişken ise yaklaşık 5.</li>
+<li>Hata ayıklama sunucusu, Ayarlar &gt; <strong>Hata ayıklama sunucusu</strong> onu açana kadar kapalıdır. <code>default.xex</code> dosyasının yanındaki <code>debug-server</code> adlı bir dosya, orada olduğu sürece onu her çalıştırmada açar; bu, test içindir. Sunucunun parolası yoktur, bu yüzden dosyayı başkaları için olan derlemelerde bırakmayın.</li>
 </ul>
-<p>Her ikisi de <code>Silverdash360.dll</code> dosyasını <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> ile bir yerel görüntüye, <code>Silverdash360.ni.dll</code>, derler (SDK'nın <code>Build-XboxApp.ps1</code> betiğinin varsayılan olarak yaptığı gibi; onun <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">yerel görüntüler</a> sayfasına bakın); böylece panonun kodu, çalışma zamanının IL yorumlayıcısı yerine derlenmiş olarak çalışır: bir konsolda kıyaslamaları onlarca ila yüzlerce kat daha hızlı çalışır. Bu, <code>tools\Configure.ps1</code> betiğinin kurduğu <a href="https://github.com/has207/xenia-edge">xenia-edge</a>'i (commit 1198c6b veya sonrası) bir dakika kadar çalıştırır ve başka bir xenia-edge çalışırken bunu yapamaz. <code>-NoNGen</code> görüntü olmadan, daha hızlı derler; o paket yorumlanarak çalışır. Görüntü imzasızdır; Silverdash360'ın çalıştığı konsollar buna izin verir.</p>
-<p>Bir görüntü, yapıldığı <code>Silverdash360.dll</code> dosyasının tam olarak kendisine bağlıdır: daha yeni bir <code>Silverdash360.dll</code> yanında bırakılan bir görüntü, çalışma zamanını başlarken durdurur. Bir derlemede her zaman eşleşen bir görüntü vardır ya da hiç yoktur; <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code> ve uygulama içi güncelleştirme, koydukları şeyde görüntü yoksa yüklü bir görüntüyü yeniden adlandırır veya siler. XboxNGen'in lisansının istediği gibi, görüntü yüklüyken ayarlar <strong>XboxNGen</strong>'i listeler.</p>
-<p><code>-AppOnly</code>, Silverdash360'ın yalnızca kendi dosyalarını, çalışma zamanı olmadan ama yerel görüntüyle birlikte, <code>bin\&lt;Debug|Release&gt;\app\</code> içine yazar. Görüntü önce <code>bin\&lt;Debug|Release&gt;\xbox\</code> içinde kalan paketin tamamında yapılır ve yalnızca SDK'nın profiliyle aynı kaynak (donor) uygulamadan (temel paketinki gibi Plex'inkinden) yapılmış bir çalışma zamanına uyar; <code>-NoNGen</code> onu dışarıda bırakır. <code>-Sdk</code>, <code>SILVERLIGHT360</code> ortam değişkeninin yaptığı gibi, <code>Configure.ps1</code> betiğinin bulduğundan başka bir SDK seçer.</p>
-<p>Paket, SDK'nın çalışma zamanı profilinin geldiği oyun kimliğiyle (varsayılan olarak Plex) çalışır, bu yüzden o uygulama gibi başlatılır. Hata ayıklama sunucusu 4601 numaralı bağlantı noktasını parolasız dinler; Release derlemelerinin onu kapalı bırakmasının nedeni budur: onu açmak ağdaki herkesin panoyu denetlemesine izin verir.</p>
-<h2 id="the-runtime">Çalışma zamanı<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360, konsolun kendi uygulamalarının birlikte geldiği Silverlight platformunda çalışır: çalışma zamanı (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> ve diğerleri) ve framework derlemeleri. Bunlar Microsoft'a ve kaynak (donor) uygulamaya aittir, bu yüzden GitHub sürümlerinde yalnızca Silverdash360'ın kendi dosyaları vardır; kullanıcılar çalışma zamanını <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex konusundaki</a> temel paketle alır (<a href="../install/">Kurulum</a> sayfasına bakın). Silverdash360'ı derlemek veya temel paketi oluşturmak için çalışma zamanını Xbox 360 için Plex uygulamasının ayıklanmış 0.0.0.7 sürümünden kendiniz oluşturun; <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360 başlangıç kılavuzu</a> onu nereden alacağınızı ve nasıl ayıklayacağınızı anlatır. Silverlight360 klasöründe PowerShell'de:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>Çalışma zamanı, oluşturduğu <code>runtime\plex-2015\package</code> klasörüdür; Silverdash360'ın her sürümü için bir kez. Bir derleme onu ve Silverdash360'ın dosyalarını bir araya getirir; bir sürüm zip dosyasının dosyalarını o klasörün bir kopyasının üzerine kopyalamak da aynısını yapar. Paketin <code>default.xex</code> dosyası platformunkidir, kaynak uygulamanın oyun kimliğini çıkaracak şekilde değiştirilmiştir, bu yüzden yalnızca homebrew çalıştıran bir konsolda başlar.</p>
-<h2 id="releases">Sürümler<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p><code>Release.ps1</code>, Silverdash360'ın kendi dosyalarının (<code>Build.ps1 -Release -AppOnly</code>, SDK'nın <code>XboxAppOnly</code> listesindekiler) bir Release derlemesini yapar, onları bir <code>INSTALL.txt</code> ile birlikte zipler ve zip dosyasını, son sürümden bu yana yapılan commit'leri notları olarak kullanıp GitHub Releases'te yayımlar. Zip dosyasında <code>default.xex</code>, çalışma zamanı veya framework derlemeleri, ya da bunların görüntüleri yoktur: bunlar Microsoft'a ve kaynak uygulamaya aittir ve biri oradaysa betik durur; bu yüzden onu yükleyen, temel paketin veya kendi çalışma zamanı profilinin üzerine koyar.</p>
-<p>Zip dosyasında ayrıca her zaman, derlemenin tüm Release paketinde yaptığı, kendi <code>Silverdash360.dll</code> dosyasının yerel görüntüsü ve görüntünün karşısında yapıldığı çalışma zamanını kaydeden <code>NativeImage.txt</code> vardır: çalışma zamanının her yerel görüntüsü ve <code>xcoreclr.dll</code>, boyutlarıyla. Temel paketin çalışma zamanı budur (Plex'inki). Uygulama içi güncelleştirme, görüntüyü yalnızca panonun klasöründeki dosyalar kayıtla eşleştiğinde yükler; yoksa görüntüyü dışarıda bırakır ve pano yorumlanarak çalışır. <code>INSTALL.txt</code>, başka bir çalışma zamanı üzerine onu elle dışarıda bırakmayı söyler.</p>
-<p>Her sürümün sürüm numarası bir öncekinden yüksektir ve <code>v&lt;version&gt;</code> olarak etiketlenir. Bu, son sürümünkinden yüksek olduğunda <code>Silverdash360.csproj</code> içindeki <code>Silverdash360Version</code> değeridir, böylece küçük veya büyük bir sürüm elle ayarlanabilir; yoksa betik son sürümün yama numarasını (ya da <code>-Bump Minor</code> veya <code>-Bump Major</code>'ın adlandırdığı kısmı) artırır. Yeni bir sürüm proje dosyasına commit edilir ve o commit push edilir, böylece sürüm ondan derlenip etiketlenir; ondan önceki her şeyin zaten commit edilip push edilmiş olması gerekir. Sürümün başlığında ayarların gösterdiği derleme numarası vardır. Betik, oturum açılmış GitHub CLI (<code>gh</code>) gerektirir. <code>-DryRun</code> sürümü gösterir, zip dosyasını derler ve notları gösterir; commit, push veya yayımlama yapmaz. <code>-Highlight 'Huge performance improvements'</code> notların en üstüne, commit'lerin üstüne satırlar koyar; güncelleştirme ekranı notların ilk satırlarını gösterir. <code>-NotesFile &lt;file&gt;</code>, commit'ler yerine panonun kullanıcıları için yazılmış bir Markdown not dosyası kullanır; güncelleştirme ekranı onun ilk 12 satırını düz metin olarak gösterir, bu yüzden en önemli olanı, her biri bir satır olmak üzere, başa koyun.</p>
-<p><code>.\tools\Release.ps1 -Console</code>, <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex konusunun</a> sunduğu temel paketi oluşturur ve hiçbir şey yayımlamaz: konsola kopyalanmak üzere, çalışma zamanı dahil tüm Release paketi, bir <code>Silverdash360</code> klasöründe (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>). İçinde kaynak uygulamanın ve Microsoft'un dosyaları vardır, bu yüzden GitHub yerine Digiex'te yayımlanır. Klasörün yanında <code>install_updates.cmd</code> ve <code>install_updates.command</code> (<code>tools\package</code>) vardır; bunlar en son GitHub sürümünü indirir ve dosyalarını panonun kendi güncelleştirmesinin yaptığı gibi klasöre koyar: GitHub'ın SHA-256 değerine göre denetlenmiş, <code>INSTALL.txt</code> olmadan ve <code>NativeImage.txt</code> dosyasının listelediğinden başka bir çalışma zamanı üzerine yerel görüntüler olmadan.</p>
+<p>PC sürümü kendi başına bir projedir: <a href="../pc/#building-it">PC'de</a> sayfasına bakın. <a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> konsol sürümünün nasıl ortaya çıktığına ve nelerin ölçüldüğüne dair notlar içerir, <a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> ise eklenti ve pano stili yapmayı anlatır.</p>
+<h2 id="releasing">Sürüm yayımlama<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>Testler, çıkacak derlemeyle bir konsolda, perakende konsollarda da geçer (<code>tests/run_tests.py</code>).</li>
+<li><code>docs</code> ve resimleri yeni sürümün ne yaptığını anlatır, proje dosyasındaki <code>Silverdash360Version</code> da yeni sürümdür. Commit edin.</li>
+<li><code>AutoUpdate.zip</code>, <code>silverlight-autoupdate</code> dalınınkidir (oradaki <code>AUTOUPDATE.md</code>): 0.5.0 veya öncesindeki konsolları bu sürüme geçiren, Silverlight için son sürüm; her sürümde aynıdır.</li>
+<li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> zip dosyalarını <code>dist</code> içinde oluşturur ve denetler: her şey commit edilmiş, sürüm numarası son sürümünkinden yüksek, paket bu commit'in, yerel görüntüleri ve lisansları yerinde, içinde bir testten kalan hiçbir şey yok. <code>-Trial</code>, PC'nizde kalacak zip dosyaları için bulduklarını uyarıya dönüştürür. <code>.\tools\Release-Windows.ps1</code>, PC'ninkini, yani <code>Silverdash360-Windows-&lt;version&gt;.zip</code> dosyasını (kendi .NET'iyle 64 bit Windows ve her dosyayı adlandıran <code>files.txt</code>) aynı denetimlerle oluşturur; PC derlemesinin uygulama içi güncelleştirmesi yalnızca onu alır.</li>
+<li><code>dist\release-notes.md</code> dosyasını doldurun. 0.5.0'ın güncelleştirme ekranı ilk 12 satırı düz metin olarak gösterir, bu yüzden güncelleştirmenin nasıl ilerlediği en başta yer alır.</li>
+<li>Commit'i <code>v&lt;version&gt;</code> olarak etiketleyin, etiketi push edin ve sürümü dört zip dosyası ve onların <code>.sha256</code> dosyalarıyla taslak olarak oluşturun. <code>AutoUpdate.zip</code> dosyasının ada göre ilk sırada olduğunu denetleyin: 0.5.0 bulduğu ilk zip dosyasını alır.</li>
+<li>Herkese açılmadan önce deneyin: PC'de GitHub gibi yanıt veren bir sunucu ve bir konsolda onun adresiyle <code>update.check</code> (0.5.1'de <code>update.url</code>, <code>AUTOUPDATE.md</code> dosyasına bakın).</li>
+<li>Taslağı yayımlayın. <code>Silverdash360-&lt;version&gt;-build.txt</code> dosyasını saklayın: sürümün derlendiği commit'ler ve çalışma zamanı ondadır.</li>
+</ol>
 <h2 id="the-documentation">Belgeler<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>Bu site, <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>) ile derlenen <code>docs</code> klasörüdür. <code>master</code>'a onu değiştiren bir push, onu GitHub Pages'te yayımlar (<code>.github/workflows/docs.yml</code>). Önizlemek için:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">Hata ayıklama sunucusu ve testler<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>Hata ayıklama sunucusu açıkken (bir Debug derlemesinde başlangıçtan itibaren; bir Release derlemesinde Ayarlar &gt; <strong>Hata ayıklama sunucusu</strong> onu açtığında), TCP 4601 numaralı bağlantı noktasında her biri bir satır olan komutlar alır ve bir satır JSON ile yanıt verir: kitaplığın içerdikleri, doğrudan çağrılan konsol işlevleri, bellek, günlük, ekrandakiler, düğme basışları, kare hızları ve panonun kendi işlerinin kıyaslamaları. Ayarlar adresini gösterir. Ayar saklanır, bu yüzden ayarı açık olan bir derlemenin üzerine dağıtılan bir derleme de açık başlar; parolası yoktur, bu yüzden açıkken ağdaki herkes panoyu denetleyebilir.</p>
+<p>Hata ayıklama sunucusu açıkken (Ayarlar &gt; <strong>Hata ayıklama sunucusu</strong> onu açtığında ya da <code>default.xex</code> yanındaki bir <code>debug-server</code> dosyasıyla başlangıçtan itibaren), TCP 4601 numaralı bağlantı noktasında her biri bir satır olan komutlar alır ve bir satır JSON ile yanıt verir: kitaplığın içerdikleri, doğrudan çağrılan konsol işlevleri, bellek, günlük, ekrandakiler, düğme basışları, kare hızları ve panonun kendi işlerinin kıyaslamaları. Ayarlar adresini gösterir. Ayar saklanır, bu yüzden ayarı açık olan bir derlemenin üzerine dağıtılan bir derleme de açık başlar; parolası yoktur, bu yüzden açıkken ağdaki herkes panoyu denetleyebilir.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>Panonun nereden çalıştığını bulur (yoksa <code>/Hdd1/Apps/Silverdash360</code>), yalnızca değişen dosyaları yükler, çalışan hiçbir dosyanın üzerine yazılmaması için yeni derlemeyi bir hazırlık klasörü üzerinden başlatır, açıldığını denetler ve <code>--</code> sonrasında verilen testleri çalıştırır. <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Bir derlemeyi dağıtma</a> bölümüne bakın.</p>
 <h2 id="running-in-xenia-edge">xenia-edge'de çalıştırma<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>Bir derleme yaptıktan sonra, kitin klasöründen:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p><code>-ContentRoot</code>, xenia'ya kendine ait bir içerik klasörü verir, böylece pano, xenia'nınkine dokunmadan bilinen bir paket kümesi üzerinde denenebilir (<a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a> sayfasına bakın). Pano, xenia-edge'de henüz olmayan aşağıdaki XAM işlevlerine ihtiyaç duyar; bunlar xenia-edge'e önerilmek üzere <code>pr-dashboard-content</code> dalındadır.</p>
-<table>
-<thead>
-<tr>
-<th>İşlev</th>
-<th>Panonun ne için kullandığı</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Konsolun panosunun listelediği gibi, her oyunun her paketi</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>Bir paket başlığının adları, açıklaması ve görseli</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Bir paketi başlatma</td>
-</tr>
-</tbody>
-</table>
-<p>xenia'nın sabit diskinde yalnızca <code>Content</code> klasörü vardır, bu yüzden <code>bin\Debug\xbox</code> içinden çalıştırılan bir derleme kitaplığını, görsellerini veya günlüklerini kaydedemez. Kaydetmesi için onu içerik klasörünün altına yükleyin: <code>-Install</code> derlemeyi <code>&lt;ContentRoot&gt;\Silverdash360</code> içine kopyalar ve oradan çalıştırır; pano orada kendini <code>/Hdd1/Content/Silverdash360</code> olarak bulur ve verilerini yanındaki <code>Data</code> içinde tutar. <code>-Fresh</code>, yeni bir kurulum gibi, önce o <code>Data</code> klasörünü siler.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>Panonun günlüğünü yazıldıkça gösterir ve verilen saniye sonunda xenia'yı durdurur. Pano, paketlerini konsolun xenia-edge'in eski sürümlerinde bulunmayan işlevleriyle okur, bu yüzden güncel bir sürüm kullanın. Sistem ayarları orada konsolun ayarlarını okuyamaz.</p>
+<p>xenia başlattığı oyuna kendine ait bir sürücü verir, bu yüzden pano nereden çalıştığını anlayamaz; xenia'nın sabit diskinde de yalnızca <code>Content</code> klasörü vardır. Ayarlarını, kitaplığını ve görsellerini saklaması için paketi xenia'nın içerik klasöründeki <code>Content\Silverdash360</code> içine kopyalayın ve oradan çalıştırın: pano kendini <code>/Hdd1/Content/Silverdash360</code> olarak bulur ve verilerini yanındaki <code>Data</code> içinde tutar. Yeni bir kurulum gibi başlamak için <code>Data</code> klasörünü silin.</p>
 <h3 id="screenshots-for-the-docs">Belgeler için ekran görüntüleri<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code>, belgelerin ekran görüntülerini çalışan bir panodan alır; <code>tools/Screenshots.ps1</code> bunu xenia'da, her seferinde bir dil, o dile ve o dili konuşan bir ülkeye ayarlı bir konsol gibi, test kitaplığının oyunlarıyla yapar:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p><code>tools/docs_screenshots.py</code>, belgelerin ekran görüntülerini hata ayıklama sunucusu açıkken çalışan bir panodan, bir konsolda veya xenia'da, her seferinde bir dil olmak üzere alır. <code>--test-library</code>, bunlar için rafları test kitaplığının oyunlarıyla doldurur:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>İngilizce olanlar <code>docs/images/&lt;name&gt;.webp</code>, diğerleri ise <code>&lt;name&gt;.&lt;language&gt;.webp</code> olur; belgelerin o dildeki sayfaları bunları gösterir (<a href="../translating/#translating-the-docs">Belgeleri çevirme</a>).</p>
 <h3 id="the-test-library">Test kitaplığı<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>Arayüzü, xenia'da olduğu gibi az şeyin yüklü olduğu bir yerde her boyutta bir kitaplıkla denemek için Debug derlemelerinde bir test kitaplığı vardır: gerçek oyunlar için uydurulmuş paketler, konsolun kendi paketleriyle birlikte listelenir. Raflar, filtreler, arama, depolama ve oyun sayfaları bunlara gerçek paketler gibi davranır, kapak görselleri ve ayrıntıları da her oyununki gibi oyun kimliğine göre x360db ve xdb'den gelir. Hiçbiri bir sürücüde değildir, bu yüzden birini başlatmak yalnızca test kitaplığında olduğunu söyler ve kitaplık önbelleğinde tutulmazlar.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>Arayüzü, xenia'da olduğu gibi az şeyin yüklü olduğu bir yerde her boyutta bir kitaplıkla denemek için bir test kitaplığı vardır: gerçek oyunlar için uydurulmuş paketler, konsolun kendi paketleriyle birlikte listelenir. Raflar, filtreler, arama, depolama ve oyun sayfaları bunlara gerçek paketler gibi davranır, kapak görselleri ve ayrıntıları da her oyununki gibi oyun kimliğine göre x360db ve xdb'den gelir. Hiçbiri bir sürücüde değildir, bu yüzden birini başlatmak yalnızca test kitaplığında olduğunu söyler ve kitaplık önbelleğinde tutulmazlar.</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code> (ya da konsolda da hata ayıklama sunucusunun <code>library.test</code> komutu) her türden kaç oyun olacağını alır: Xbox 360 oyunları, Arcade, Indie ve XNA, Orijinal Xbox oyunları ve uygulamalar; burada her biri en fazla 50, ya da hepsi için <code>all</code>, yaklaşık 7.000, veya <code>off</code>. <code>library.test</code> kitaplığı hemen yeniden okur. xenia'da her türden 300 kadarla sınırlı kalın: daha fazlasıyla xenia, kitaplık okunurken "Overflowed stackpoints" ile durur; bir konsolda bu olmaz (kendi paketlerinin yanında her türden 1.000, yaklaşık 3.800 oyun gösterir). İlk 12 oyunun her birinde, oyun sayfasının içeriği için bir eklenti, bir oyun güncelleştirmesi ve bir kayıt vardır. Bunlar kendilerine ait bir depolama cihazındadır: rafların seçeneklerindeki <strong>Test kitaplığı</strong>.</p>
+<p>Paketlerde bulunmadığı için <code>tests/library/TestLibrary.tsv</code> dosyasının <code>default.xex</code> yanına kopyalanması gerekir. Hata ayıklama sunucusunun <code>library.test</code> komutu her türden kaç oyun olacağını alır: Xbox 360 oyunları, Arcade, Indie ve XNA, Orijinal Xbox oyunları ve uygulamalar; burada her biri en fazla 50, ya da hepsi için <code>all</code>, yaklaşık 7.000, veya <code>off</code>. <code>library.test</code> kitaplığı hemen yeniden okur. xenia'da her türden 300 kadarla sınırlı kalın: daha fazlasıyla xenia, kitaplık okunurken "Overflowed stackpoints" ile durur; bir konsolda bu olmaz (kendi paketlerinin yanında her türden 1.000, yaklaşık 3.800 oyun gösterir). İlk 12 oyunun her birinde, oyun sayfasının içeriği için bir eklenti, bir oyun güncelleştirmesi ve bir kayıt vardır. Bunlar kendilerine ait bir depolama cihazındadır: rafların seçeneklerindeki <strong>Test kitaplığı</strong>.</p>
 <p>Oyunlar, <code>tools/test_library.py</code> betiğinin oluşturduğu <code>tests/library/TestLibrary.tsv</code> dosyasındadır: x360db'nin <code>games.json</code> dosyasından Xbox 360 oyunları, xdb'den Orijinal Xbox oyunları ve ayıklanmış bir uygulama dökümünden uygulamalar (<code>--apps &lt;folder&gt;</code>, her uygulamanın <code>default.xex</code> içeren klasörü, xextool ile okunur). Oyunları güncellemek için yeniden çalıştırın.</p>
-<p>Başlangıçta bir profille oturum açmak için <code>-ExtraArgs</code> içinde <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> verin; xenia kendisine verilen bayrakları yapılandırmasında tutar, bu yüzden yeniden kimse oturum açmamış başlamak için oradaki o satırı temizleyin. Pano çalışırken oturum açmak ve kapatmak xenia'nın Profile menüsünden yapılır.</p>
-<p>Pano yaptıklarını xenia'nın günlüğüne <code>(DbgPrint) [Silverdash] ...</code> olarak yazar. FTP sunucusu için <code>--systemlink_transport=off</code> ile çalıştırın (örneğin <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): yoksa xenia'nın System Link öykünmesi panonun soketlerini taşır ve PC'de hiçbir şey dinlemez. xenia 21 numaralı bağlantı noktasını 10021'e taşır ve sabit diskte orada yalnızca <code>Content</code> klasörü vardır.</p>
+<p>Başlangıçta bir profille oturum açmak için xenia'yı <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> ile başlatın; xenia kendisine verilen bayrakları yapılandırmasında tutar, bu yüzden yeniden kimse oturum açmamış başlamak için oradaki o satırı temizleyin. Pano çalışırken oturum açmak ve kapatmak xenia'nın Profile menüsünden yapılır.</p>
+<p>Hata ayıklama sunucusu ve FTP sunucusu için xenia'yı, bu seçeneği varsa, <code>--systemlink_transport=off</code> ile başlatın: yoksa xenia'nın System Link öykünmesi panonun soketlerini taşır ve PC'de hiçbir şey dinlemez. xenia 21 numaralı bağlantı noktasını 10021'e taşır ve sabit diskte orada yalnızca <code>Content</code> klasörü vardır.</p>
 <h2 id="how-it-works">Nasıl çalışır<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Her şey C#'tır. Konsolun kendi işlevleri sıra numarasıyla <code>DllImport</code> kullanılarak çağrılır; yapılar sabitlenmiş big-endian arabellekler olarak geçirilir: <code>NativeBuffer</code> ve <code>BigEndian</code>, Silverlight360'ın ortak kitaplığı Silverlight360.Common'dan (<a href="https://digiex.github.io/Silverlight360/common-library/">belgeleri</a>); SDK'nın derlemesi buna başvurur ve onu kendi yerel görüntüsüyle birlikte <code>Silverdash360.dll</code> dosyasının yanına paketler.</p>
+<p>Her şey C#'tır. Konsolun kendi işlevleri sıra numarasıyla <code>DllImport</code> kullanılarak çağrılır; yapılar sabitlenmiş big-endian arabellekler olarak geçirilir: <code>NativeBuffer</code> ve <code>BigEndian</code>, <code>Common/</code> içinde. Konsolun her uygulama için ortak olan yanları, yani ekranı, kumandaları, Rehber'i, kutucuk ızgaraları, ekran klavyesi ve medya oynatıcısı, Xbox360ADK'nındır.</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>Kitaplık, konsolun panosunun okuduğu gibi okunur:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>Meta veriler</strong>: adlar, açıklama, yayıncı, sürüm, boyut ve küçük resimler için paket başına <code>XamContentGetMetaDataInternal</code>.</li>
 <li><strong>Profil</strong>: <code>XamUserGetSigninInfo</code>, oyuncu kartı için <code>XamUserReadProfileSettings</code>, <code>XamUserCreateTitlesPlayedEnumerator</code> ve <code>XamUserCreateAchievementEnumerator</code>, oyun kutucukları ve oyuncu resimleri için <code>XamReadTile</code>.</li>
 <li><strong>Başlatma</strong>: kısmen indirilmiş veya bozuk olmadığı denetlendikten sonra paketin kaydıyla <code>XamContentLaunchImageInternalEx</code>. Bir Apps veya Games klasöründeki yürütülebilir dosya, klasörü D: sürücüsü olarak, <code>XamLoaderLaunchTitleEx</code> ve 0 bayraklarıyla başlar.</li>
-<li><strong>FTP</strong>: konsolun Winsock'u (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) kendi iş parçacıklarında ve çekirdeğin sürücülerin aygıt yolları üzerindeki dosya çağrıları.</li>
+<li><strong>FTP</strong>: kendi iş parçacıklarında .NET'in engelleyen (blocking) <code>Socket</code>'leri (<code>Services/NetSockets.cs</code>, konsolun Winsock'u üzerindeki xsdk soketleriyle); bir soketi kapatmanın beklemeyi durdurması için her bekleme en fazla 250 ms'lik bir <code>Poll</code>'dur; ve çekirdeğin sürücülerin aygıt yolları üzerindeki dosya çağrıları.</li>
 </ol>
 <p><code>LibraryCache</code>, kayıtları ve başlık meta verilerini panonun yüklü olduğu klasörün <code>Data</code> klasöründe tutar: konsolun paketleri ile Apps ve Games yürütülebilir dosyaları, kim oturum açmış olursa olsun aynı, <code>library.bin</code> içinde; her profilin kendi paketleri (kayıtları ve temaları) <code>Profiles\&lt;offline XUID&gt;.bin</code> içinde. Bir paket, kaydının XUID'si ne derse desin, profilin listelemesi onu bulduğunda profilindir. Başlatmada önce kaydedilmiş kitaplık, konsolun paketleri oturum açan profilinkilerle birlikte gösterilir. Ardından yalnızca oyun ve uygulama başlatan türler, disk kurulumları ve temalarla birlikte yeniden listelenir: bir konsolda listelenen her tür, ne kadar az paketi olursa olsun 2 saniyeden fazla, artı paket başına yaklaşık 16 ms sürer, ve bunlar binlerce paketin birkaç yüzüdür. Konsolun listelemeleri örtüştüğü için dokuz tür aynı anda, her biri bir iş parçacığında listelenir: art arda 25 s, aynı anda 13 s (hata ayıklama sunucusunun <code>library.types</code> komutu ikisini de ölçer). Eklentiler, kayıtlar, avatar öğeleri, videolar ve geri kalanlar kaydedildiği gibi kalır; bir oyunun sayfası o oyunun paketlerini yeniden listeler (Air Band gibi bir uygulama içeren bir eklenti, içinde bulunanı korur) ve ayarlardaki <strong>Kitaplığı yenile</strong> her şeyi listeler. Yalnızca dosyaların bilmediği paketlerin başlıkları okunur. Kimse oturum açmamışken yalnızca konsolunkiler gösterilir. Rehber'den bir profilin oturum açması veya kapatması yalnızca profilin kısmını değiştirir: yeni profilin dosyası ve listelemesi okunur, onun ve eski profilin dokunduğu oyunlar yeniden oluşturulur (ya da yalnızca oynama istatistikleri ve kayıtları değiştiğinde kopyalanır) ve konsolun paketleri olduğu gibi kalır. Yenileme sırasında oturum açmak, profil gösterilene kadar yenilemeyi duraklatır. Hata ayıklama sunucusunun <code>library.profile</code> komutu bunu adım adım ölçer ve tam bir oluşturmayla karşılaştırır. Kitaplığın, görsellerin ve Marketplace'in okunması kullanıcı hareket ederken duraklar (<code>UiIdle</code>) ve bir kayıt, eskisi değiştirilmeden önce yeni bir dosyaya yazılır, böylece işlemin ortasında bir oyun başlatmak onu kaybettirmez.</p>
 <p><strong>Temalar</strong>: kullanılan tema profil başına <code>Data\CurrentTheme\&lt;offline XUID&gt;</code> içinde tutulur: duvar kağıtları ve birincisinden çıkarılan renkler, temayı adlandıran <code>theme.txt</code> ile (<code>package:&lt;title&gt;/&lt;file&gt;</code> veya <code>builtin:&lt;n&gt;</code>). Bir başlatma yalnızca profilin tema seçimini okur; saklanan temayı adlandırdığında duvar kağıtları ve renkler oradan gelir, paket bağlanmadan veya bir duvar kağıdından yeniden örnek alınmadan. Tema dosyaları değişmez, bu yüzden karşılaştırılan yalnızca addır. Yerleşik temaların listesi DashPack'ten (konsolda <code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code>) yalnızca tema seçici onu istediğinde okunur. Xbox Panosu'nda yapılan bir resim teması, duvar kağıdını JPEG yerine ham pikseller olarak tutar: <code>RGB</code>, big-endian sözcükler olarak genişlik ve yükseklik, ardından her seferinde bir satır kırmızı, yeşil ve mavi baytlar; <code>WallpaperImage</code> bunları arka planda bir <code>WriteableBitmap</code>'in piksellerine dönüştürür. Seçilen tema da her profilin ve kimsenin oturum açmadığı durumun kendisinedir, <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code> içinde; seçimi olmayan Xbox Panosu'nun temasını izler, bu da kimse oturum açmamışken Silverdash'in kendi görünümüdür. Düzenleyiciden gelen temalar profil başına <code>Data\CustomTheme</code> içinde, herkes için kaydedilenler de <code>Data\SavedThemes</code> içinde tutulur.</p>
-<p><strong>Medya</strong>: platformun oynatıcısı yalnızca bir URI'den oynatır, bu yüzden pano bir sürücüdeki dosyayı ona konsolun kendisinde HTTP üzerinden sunar (4602 numaralı bağlantı noktası, her URL'de her başlatmada uydurulan bir anahtarla). Oynatıcı başka bir makineden oynatmadığı için bir medya sunucusunun dosyaları da aynı sunucudan geçer. Medya sunucuları bir SSDP aramasıyla bulunur ve ContentDirectory'leri üzerinden gezilir; <code>tests/dlna_server.py</code> bunu denemek için küçük bir sunucudur.</p>
-<p><strong>Görseller</strong> (<code>Services/MarketplaceArt.cs</code>): kapak görseli, arka plan, afiş ve kutucuk, Marketplace'ten zaten tutulmayanlar için (ondan tutulan görsel kalır), önce <a href="https://github.com/xenia-manager/x360db">x360db</a>'nin GitHub Pages üzerindeki kendi kopyalarından gelir (<code>titles/&lt;title ID&gt;/artwork/</code>; bir Orijinal Xbox oyununun görselleri, Marketplace'teki gibi, Xbox Originals sürümünün altında) ve <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code> olarak tutulur. x360db'de olmayan bir Orijinal Xbox oyununun kapak görseli, oyunun kendi kimliği altında, <a href="https://github.com/xemu-project/xdb">xdb</a>'den, kapağının 256 x 365 küçük resminden gelir (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, yani 4D530002 <code>MS/002</code>'dir) ve <code>xdb-boxartlg.jpg</code> olarak tutulur; bunlar olmadan ve ekran görüntüleri için ise Xbox Marketplace'ten (<code>download.xbox.com</code> ve katalog, HTTP üzerinden) gelir. Bir oyunun ayrıntıları (adı, açıklaması, türü, geliştiricisi, yayıncısı ve çıkış tarihi) da x360db'nin <code>info.json</code> dosyasından gelir ve <code>x360db-info.json</code> olarak tutulur; katalogdan yalnızca x360db'de olmayan bir oyun için gelir. GitHub yalnızca HTTPS sunar. Platformun <code>HttpWebRequest</code> sınıfı HTTPS yapar, ama yalnızca konsolun eski sertifika yetkilileriyle (bugün <code>api.github.com</code> ve GitHub Pages'e ulaşır, <code>github.com</code> veya <code>example.com</code>'a ulaşmaz) ve arayüz iş parçacığında; bu yüzden <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> üzerinden geçer: TLS 1.2 ve 1.3 ile Mbed TLS üzerinde libcurl, <code>default.xex</code> yanında <code>https360.dll</code> olarak, Mozilla'nın kök sertifikaları olan <code>cacert.pem</code> ile birlikte; projenin başvurduğu <code>Silverlight360.Https.dll</code> içindeki <code>HttpsClient</code> üzerinden çağrılır. Uygulama onu kitaplığın 96 MB'ı yerine 16 MB'lık bir yığınla başlatır (<code>App.xaml.cs</code>). <code>tools\Configure.ps1</code> bunları GitHub sürümünden, SHA-256 değerine göre denetlenmiş olarak <code>lib/Silverlight360.Https</code> içine indirir (git bunu yok sayar); daha yeni bir sürüm, oradaki <code>$httpsVersion</code> ve <code>$httpsSha256</code> değerlerinin değiştirilmesidir. 0x8D000000 adresine yüklenir; bu, konsolda bir Silverlight uygulamasının işleminde boş olan bir taban adresidir. Bir kaynağın sahip olmadığı bir dosya bir <code>.missing</code> işareti bırakır ve 7 gün sonra yeniden sorulur; ulaşılamayan bir kaynak, diğerini bekletmeden 2 dakika boyunca bırakılır. Hata ayıklama sunucusunun <code>net.https &lt;url&gt;</code> komutu Silverlight360.Https üzerinden bir istek yapar. <code>net.dropin</code>, pano yeniden başlayana kadar <code>https://</code> için Silverlight360.Https'in yerine geçen bileşenini (<code>HttpsRequestCreator</code>) kaydeder, böylece <code>net.fetch</code> (bir <code>HttpWebRequest</code>) ve <code>net.webclient</code> (bir <code>WebClient</code> GET'i ya da gövdeyle bir POST) onun üzerinden geçer; panonun kendisi onu kaydetmez.</p>
-<p><strong>Sistem ayarları</strong> (<code>Services/ConsoleSettings.cs</code>): Xbox Panosu'nun Konsol Ayarları (pano 2.0.17559) onun yaptığı gibi okunur ve yazılır: <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> üzerinden XConfig ayarları (kullanıcı kategorisi 3, Xbox kategorisi 7), video sürücüsünün seçenekleri (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> ve uzaktan kumanda için sistem denetleyicisi. Ağ Ayarları (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) xam'ın ağ yapılandırmasından (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, ardından <code>XnpConfig</code>; xam onu XConfig kategorisi 5'te şifreli tutar) ve kablosuz bağdaştırıcının seçeneklerinden (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>) geçer; Ağ İstatistikleri, Xbox Panosu'nun yaptığı gibi konsolun soketleriyle ölçer: <code>x1ds.xboxlive.com:3074</code> adresine bir UDP yankısı, <code>networktest.xboxlive.com</code> adresine bir yükleme ve <code>speedtest.xboxlive.com</code> adresinden bir HTTP indirmesi. Sistem Bilgileri (<code>Services/SystemInfo.cs</code>), seri numarasını ve konsol kimliğini <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> ile, çekirdeğin sürümlerini dışa aktarımlarından, destek kodlarını da E ve P dışında Xbox Panosu'nun oluşturduğu gibi okur: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> bir uygulama onu çağırdığında konsolu çökertir, bu yüzden bu ikisi dışarıda bırakılır. HDMI veya DVI bir ekran için çözünürlük listesi <code>VdEnumerateVideoModes</code>'un verdiği modları ekler, ama bu yönetilen koda geri çağrı yapar ve konsolun çalışma zamanı bunu reddeder (xenia'nın ekranı hiçbir zaman oraya kadar gelmez); bunun yerine HDTV listesi gösterilir. Bir çözünürlük, ekranın bir sonraki başlatması için <code>VdSetDisplayModeOverride</code> ile kaydedilir. Listeleri, yani 83 saat dilimi, 42 yerel ayar ve dil listeleri, <code>ConsoleSettingsTables.cs</code> içindedir. Xbox Panosu bir video ayarını kendi ekranını sıfırlayarak kullanmaya başlar; Silverdash360 ise yeniden başlar, bir çözünürlük için de yeni çözünürlükteki başlatma 10 saniye içinde onaylanmazsa geri koymak üzere eskisini <code>Data\display-trial.txt</code> içinde tutar. Bir ayarlar sayfasından yeniden başlatıldığında, Ayarlar bölümü ve Sistem ayarları üzerinden o sayfaya geri döner (<code>Data\settings-return.txt</code>), böylece B aynı yoldan geri gelir. Sistem denetleyicisinin ayar komutları (Uzaktan Kumanda'nın 0x95'i) yanıt arabelleği olmadan gönderilir: <code>HalSendSMCMessage</code> çekirdek tutulurken bir yanıt bekler ve bunlar yanıt göndermez. Hata ayıklama sunucusunun <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> ve <code>xconfig.av</code> komutları bunları okur.</p>
-<p><strong>Güncelleştirmeler</strong>: en son sürüm, GitHub'ın API'sinden HTTPS üzerinden Silverlight360.Https ile (bkz. <strong>Görseller</strong>), bir arka plan iş parçacığında gelir; zip dosyası ise sürümün indirmesinden, GitHub'ın dosya depolamasına yönlendirmesi izlenerek gelir. 0.1.4 ve öncesi, GitHub'ın API'sine konsolun kendi sertifika yetkilileriyle ulaşan platformun <code>HttpWebRequest</code> sınıfıyla getirir; Silverlight360.Https, GitHub'ın sertifikaları konsolun bilmediği bir yetkiliye geçerse güncelleştirmelerin çalışmaya devam etmesini sağlar. Zip dosyası sürümün boyutuna ve SHA-256 değerine göre denetlenir, dosyaları panonunkilerin yanına <code>.new</code> olarak yazılır, çalışan her dosya <code>.old</code> olarak yeniden adlandırılır (sistem kullanımdaki bir dosya için buna izin verir) ve yenisi onun yerine konur; bir hata eskilerini geri koyar. Bir sürümün yerel görüntüsü yalnızca <code>NativeImage.txt</code> dosyasının kaydettiği çalışma zamanının üzerine konur; o olmadan güncelleştirme yüklü bir <code>Silverdash360.ni.dll</code> dosyasını da <code>.old</code> olarak yeniden adlandırır ve pano yorumlanarak çalışır. Pano yeniden başlar ve bir sonraki başlatma <code>.old</code> dosyalarını siler. Debug derlemeleri kendiliğinden bakmaz; hata ayıklama sunucusunun <code>update.check</code>, <code>update.verify</code> ve <code>update.install</code> komutları bunu test eder.</p>
+<p><strong>Medya</strong>: müzik ve videolar kitin <code>MediaPlayer</code>'ı ile oynatılır (FFmpeg, <code>adkmedia.dll</code> içinde, ilk kez bir şey oynatıldığında yüklenir); bir sürücüdeki dosyayı aygıt yoluyla, bir medya sunucusununkini URL'siyle açar. Konsolun kendisindeki bir HTTP sunucusu olan <code>LocalMediaServer</code> (4602 numaralı bağlantı noktası, her URL'de her başlatmada uydurulan bir anahtarla) resimleri ve eklentilerin aktardığı akışları sunar. Medya sunucuları bir SSDP aramasıyla bulunur ve ContentDirectory'leri üzerinden gezilir; <code>tests/dlna_server.py</code> bunu denemek için küçük bir sunucudur.</p>
+<p><strong>Görseller</strong> (<code>Services/MarketplaceArt.cs</code>): kapak görseli, arka plan, afiş ve kutucuk, Marketplace'ten zaten tutulmayanlar için (ondan tutulan görsel kalır), önce <a href="https://github.com/xenia-manager/x360db">x360db</a>'nin GitHub Pages üzerindeki kendi kopyalarından gelir (<code>titles/&lt;title ID&gt;/artwork/</code>; bir Orijinal Xbox oyununun görselleri, Marketplace'teki gibi, Xbox Originals sürümünün altında) ve <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code> olarak tutulur. x360db'de olmayan bir Orijinal Xbox oyununun kapak görseli, oyunun kendi kimliği altında, <a href="https://github.com/xemu-project/xdb">xdb</a>'den, kapağının 256 x 365 küçük resminden gelir (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, yani 4D530002 <code>MS/002</code>'dir) ve <code>xdb-boxartlg.jpg</code> olarak tutulur; bunlar olmadan ve ekran görüntüleri için ise Xbox Marketplace'ten (<code>download.xbox.com</code> ve katalog, HTTP üzerinden) gelir. Bir oyunun ayrıntıları (adı, açıklaması, türü, geliştiricisi, yayıncısı ve çıkış tarihi) da x360db'nin <code>info.json</code> dosyasından gelir ve <code>x360db-info.json</code> olarak tutulur; katalogdan yalnızca x360db'de olmayan bir oyun için gelir. HTTPS, <code>default.xex</code> içindeki OpenSSL'in TLS'i ve <code>ssl\cert.pem</code> içindeki Mozilla kök sertifikalarıyla .NET'in <code>HttpClient</code> sınıfından (<code>Compat/Https.cs</code>) geçer. Bir kaynağın sahip olmadığı bir dosya bir <code>.missing</code> işareti bırakır ve 7 gün sonra yeniden sorulur; ulaşılamayan bir kaynak, diğerini bekletmeden 2 dakika boyunca bırakılır. Hata ayıklama sunucusunun <code>net.https &lt;url&gt;</code> komutu aynı yolla bir istek yapar.</p>
+<p><strong>Sistem ayarları</strong> (<code>Services/ConsoleSettings.cs</code>): Xbox Panosu'nun Konsol Ayarları (pano 2.0.17559) onun yaptığı gibi okunur ve yazılır: <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> üzerinden XConfig ayarları (kullanıcı kategorisi 3, Xbox kategorisi 7), video sürücüsünün seçenekleri (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> ve uzaktan kumanda için sistem denetleyicisi. Ağ Ayarları (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) xam'ın ağ yapılandırmasından (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, ardından <code>XnpConfig</code>; xam onu XConfig kategorisi 5'te şifreli tutar) ve kablosuz bağdaştırıcının seçeneklerinden (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>) geçer; Ağ İstatistikleri, Xbox Panosu'nun yaptığı gibi konsolun soketleriyle ölçer: <code>x1ds.xboxlive.com:3074</code> adresine bir UDP yankısı, <code>networktest.xboxlive.com</code> adresine bir yükleme ve <code>speedtest.xboxlive.com</code> adresinden bir HTTP indirmesi. Sistem Bilgileri (<code>Services/SystemInfo.cs</code>), seri numarasını ve konsol kimliğini <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> ile, çekirdeğin sürümlerini dışa aktarımlarından, destek kodlarını da E ve P dışında Xbox Panosu'nun oluşturduğu gibi okur: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> bir uygulama onu çağırdığında konsolu çökertir, bu yüzden bu ikisi dışarıda bırakılır. HDMI veya DVI bir ekran için çözünürlük listesi <code>VdEnumerateVideoModes</code>'un verdiği modları ekler; bunlar listelenemediğinde yerlerine HDTV listesi gösterilir. Bir çözünürlük <code>VdSetDisplayModeOverride</code> ile kaydedilir, ardından <code>VdSetDisplayMode</code> çıkışı ayarların ve bu geçersiz kılmanın verdiği moda geçirir. Çekirdek, bir oyun sona erdiğinde geçersiz kılmayı unutur ve modu yalnızca ayarlardan belirler; HDMI'da bunlar yalnızca 60 Hz modları verir. Bu yüzden vermedikleri bir mod (50 Hz'de 576p, 720p veya 1080p ya da denenmekte olan bir zamanlama) <code>Data\display-mode.txt</code> içinde tutulur, her başlatmada ekran açılmadan önce yeniden ayarlanır (<code>Services/DisplayModes.cs</code>) ve kablo değiştiğinde bırakılır. Listeleri, yani 83 saat dilimi, 42 yerel ayar ve dil listeleri, <code>ConsoleSettingsTables.cs</code> içindedir. Ardından Silverdash360 ekranını yeni boyutta açmak için yeniden başlar, bir çözünürlük için de yeni çözünürlükteki başlatma 10 saniye içinde onaylanmazsa geri koymak üzere eskisini <code>Data\display-trial.txt</code> içinde tutar. Bir ayarlar sayfasından yeniden başlatıldığında, Ayarlar bölümü ve Sistem ayarları üzerinden o sayfaya geri döner (<code>Data\settings-return.txt</code>), böylece B aynı yoldan geri gelir. Sistem denetleyicisinin ayar komutları (Uzaktan Kumanda'nın 0x95'i) yanıt arabelleği olmadan gönderilir: <code>HalSendSMCMessage</code> çekirdek tutulurken bir yanıt bekler ve bunlar yanıt göndermez. Hata ayıklama sunucusunun <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> ve <code>xconfig.av</code> komutları bunları okur. <code>display.state</code> çıkışın modunu, kabloyu, video bayraklarını ve ekranın kabul ettiği modları verir; <code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code>, çekirdeğin o hızda zamanlamasına sahip olduğu herhangi bir modu, görüntü ayarlarının yaptığı gibi ayarlar (çözünürlük ayarı ve kablonun zamanlaması, 0x2B), ayarların onu tek başına verip vermediğini söyler, onu kullanıma alır ve yeniden başlar (<code>test</code> ile yalnızca sorar); <code>display.state</code> yürürlükteki geçersiz kılmayı gösterir; <code>display.regs &lt;index&gt; [count]</code> ekran denetleyicisinin yazmaçlarını okur; <code>display.clear</code> geçersiz kılmayı ve kayıtlı modu temizler.</p>
+<p><strong>Güncelleştirmeler</strong>: en son sürüm, GitHub'ın API'sinden HTTPS üzerinden, bir arka plan iş parçacığında gelir; sürümün <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> dosyası panonun klasöründeki <code>_release</code> içine indirilir, sürümün boyutuna ve SHA-256 değerine göre denetlenir ve orada açılır. Ardından her dosya yeniden adlandırılarak yerine konur, yerini aldığı dosya da <code>bak</code> içine taşınır (sistem kullanımdaki bir dosya için buna izin verir); konsolun çalışma zamanı klasördeki her DLL'i yüklediği için yeni sürümün <code>files.txt</code> dosyasının adlandırmadığı DLL'ler de taşınır. Bir hata eskilerini geri koyar. Sonra pano yeniden başlar. Hata ayıklama sunucusunun <code>update.check</code>, <code>update.verify</code> ve <code>update.install</code> komutları bunu test eder.</p>
 <h2 id="extending-it">Genişletme<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>Başka bir görünüm</strong>: <code>IDashboardShell</code> arayüzünü uygulayın ve <code>ShellRegistry.Register</code> ile bir kimlik altında ekleyin; <code>Shell</code> ayarı onu bir sonraki başlatmada seçer (kimliği tanımıyorsa hub başlar). Bir kabuğun ana sayfası ve istediği kadar kendi sayfası vardır; bölümlerini hata ayıklama sunucusu ve <code>ShellFlows</code> için kimlikle adlandırır, <code>Lists/</code> içindeki listeleri kendi tarzında çizer ve ortak sayfaları <code>DashboardContext</code> üzerinden açar. Bir <code>ShellFlows</code> oluşturun ve ana sayfanın ne zaman gösterildiğini ve ne zaman terk edildiğini ona bildirin; böylece hoş geldiniz ekranı, görüntü denemesi ve güncelleştirmeler hub'daki gibi sunulur. Bir kabuk ayrıca eklenti olarak ayrı da derlenebilir: <code>default.xex</code> yanındaki <code>Shells\</code> içinde, <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code> içeren ve Silverdash'in derlemesine onu kopyalamadan başvuran tek bir assembly (Silverdash360-Blades deposu böyle bir kabuktur). O zaman ayarlar "Pano stili" seçeneğini sunar; <code>default.xex</code> yanındaki <code>shell-hub</code> adlı bir dosya, ayar ne derse desin hub'ı başlatır.</li>
 <li><strong>Yeni bir hub bölümü</strong>: <code>IDashboardModule</code> arayüzünü uygulayın (veya <code>DashboardModule</code> sınıfından türetin) ve <code>ModuleRegistry</code>'ye ekleyin ya da hub gösterilmeden önce <code>ModuleRegistry.Register</code> çağırın. Bir bölüm bir görünüm, bir başlık, bir sıra ve bir açıklama verir ve D-pad'in sol ve sağ kenarlarını <code>ForwardEdges</code> ile hub'a devreder.</li>
 <li><strong>Yeni bir temel ayar</strong>: <code>BasicSettings.All</code> listesine, <code>Since</code> değeri en yenisinden bir fazla olan bir <code>BasicSetting</code> ekleyin. Ayarlar onu listeler, hoş geldiniz ekranı da onu getiren güncelleştirmeden sonra bir kez, onu yeni olarak işaretleyerek açılır.</li>
 <li><strong>Daha fazla uygulamayı oyunlardan ayırma</strong>: <code>Library.Classifiers</code> listesine bir <code>ITitleClassifier</code> ekleyin. Sınıflandırıcılara sırayla sorulur ve ilk yanıt kazanır.</li>
 <li><strong>Başka bir içerik kaynağı</strong>: örneğin bir ağ paylaşımından paket listelemek için <code>IContentSource</code> arayüzünü uygulayın ve onu <code>Library</code>'ye geçirin.</li>
-<li><strong>Oyunların yeni bir görünümü</strong>: <code>TileGrid</code> herhangi bir <code>ITileTemplate</code> alır. <code>RowTemplate</code> bir <code>RowData</code> tanımından satırlar, <code>CoverTileTemplate</code> ise kapaklar oluşturur.</li>
+<li><strong>Oyunların yeni bir görünümü</strong>: kitin <code>TileGrid</code>'i herhangi bir <code>ITileTemplate</code> alır. Onun <code>RowTemplate</code>'i bir <code>RowData</code> tanımından satırlar, buradaki <code>CoverTileTemplate</code> ise kapaklar oluşturur.</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Çeviri"><span class="icon icon-circle-arrow-left"></span> Önceki</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Oluşturan: <a href="https://www.mkdocs.org/">MkDocs</a> / <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> sağlayan: <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« Önceki</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="Önceki, Sonraki"><a rel="prev" href="../translating/"><small>Önceki</small>Çeviri</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.tr.md">Düzenle: GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Bu sayfada">
+    <h2>Bu sayfada</h2>
+    <a href="#building">Derleme</a>
+    <a href="#releasing">Sürüm yayımlama</a>
+    <a href="#the-documentation">Belgeler</a>
+    <a href="#debug-server-and-tests">Hata ayıklama sunucusu ve testler</a>
+    <a href="#running-in-xenia-edge">xenia-edge'de çalıştırma</a>
+    <a class="sub" href="#screenshots-for-the-docs">Belgeler için ekran görüntüleri</a>
+    <a class="sub" href="#the-test-library">Test kitaplığı</a>
+    <a href="#how-it-works">Nasıl çalışır</a>
+    <a href="#extending-it">Genişletme</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>seç</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Ara</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Dil</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>bölümler</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Uygulamalar", "games": "Oyunlar", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "tr", "none": "Sonu\u00e7 bulunamad\u0131", "plugins": "Eklentiler", "shells": "Kabuklar", "store": "https://digiex.github.io/Silverdash360-Store/?lang=tr"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

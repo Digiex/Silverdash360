@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="ja"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/ja/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>開発 - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "\u958b\u767a";
-        var mkdocs_page_input_path = "development.ja.md";
-        var mkdocs_page_url = "/Silverdash360/ja/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>開発 - Silverdash360</title>
   <meta name="description" content="Xbox 360 用のダッシュボード">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/ja/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">開発</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">ホーム</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=ja">ストア</a>
+    <a href="../install/" aria-current="true">ドキュメント</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">アプリを作る</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">言語</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja" selected="">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="ドキュメントを検索" aria-label="ドキュメントを検索" title="検索語を入力">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja" selected="">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">ドキュメントを検索</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="ドキュメントを検索" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="ナビゲーション メニュー">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">ホーム</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">インストール</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">アップデート</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">使い方</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">操作方法</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">ゲームとアプリ</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">メディア</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">設定</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">トラブルシューティング</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">問題とアイデア</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">コントリビュート</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">翻訳</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">開発</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">ビルド</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">ランタイム</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">リリース</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">ドキュメント</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">デバッグ サーバーとテスト</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">xenia-edge での実行</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">ドキュメント用のスクリーンショット</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">テスト ライブラリ</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">しくみ</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">拡張する</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="モバイル ナビゲーション メニュー">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="ドキュメント"></a></li>
-      <li class="breadcrumb-item active">開発</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.ja.md">編集: Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">開発<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360 は Xbox 360 の Silverlight プラットフォーム用の C# と XAML で、<a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK でビルドします。</p>
+    <details open=""><summary>開発</summary>
+    <nav aria-label="ドキュメント">
+    <a href="../install/">インストール</a>
+    <a href="../updating/">アップデート</a>
+    <a href="../pc/">PC で使う</a>
+    <h2>使い方</h2>
+    <a href="../getting-around/">操作方法</a>
+    <a href="../games-and-apps/">ゲームとアプリ</a>
+    <a href="../store/">ストア</a>
+    <a href="../media/">メディア</a>
+    <a href="../settings/">設定</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">トラブルシューティング</a>
+    <a href="../issues/">問題とアイデア</a><div class="gap"></div>
+    <a href="../contributing/">コントリビュート</a>
+    <a href="../translating/">翻訳</a>
+    <a href="./" aria-current="page">開発</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">開発<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360 は .NET 10 と Avalonia 上の C# と XAML で、<a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a> で Xbox 360 用にビルドします。</p>
 <h2 id="building">ビルド<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Silverlight360 に必要なもの (その <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">入門ガイド</a> を参照) が必要で、ランタイム プロファイルも含みます (<a href="#the-runtime">ランタイム</a> を参照)。最初に、クローンした後に一度だけ、PowerShell で次を実行します:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>必要なものは、Windows、<a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a>、そして Xbox360ADK です。Xbox360ADK は、このリポジトリの隣の <code>Xbox360ADK</code> という名前のフォルダーに置くか、別の場所に置いて <code>ADK360</code> 環境変数でそのフォルダーを指定します。キットの <a href="https://github.com/Digiex/Xbox360ADK/releases">リリース</a> の zip には、本体用のランタイムがビルド済みで入っています。リポジトリをクローンした場合は、ランタイムを <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">ソースからビルド</a> する必要があります。事前コンパイルには <a href="https://github.com/has207/xenia-edge">xenia-edge</a> も必要です。その場所は、キットのフォルダーで、PowerShell で一度だけキットに設定します:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Silverlight360 を探します: <code>-Sdk &lt;folder&gt;</code>、<code>SILVERLIGHT360</code> 環境変数、前回の構成、またはこのリポジトリの隣にある <code>Silverlight360</code> のクローン。どれもなければ、そこにクローンすることを提案します (<code>-CloneSdk</code> で確認なし)。次に Silverlight360 自身の <code>tools\Configure.ps1</code> を実行し、MSBuild、Silverlight 3 SDK、ランタイム プロファイルを確認し、XboxNGen を取得し、xenia-edge を探します (またはダウンロードを提案します)。<code>-MsBuild</code>、<code>-Xenia</code>、<code>-DonorApp</code>、<code>-Tag</code>、<code>-DownloadXenia</code>、<code>-SkipXboxNGen</code>、<code>-NonInteractive</code> はそちらに渡されます。次に、パッケージが HTTPS に使う <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> のリリースをダウンロードし、SHA-256 と照合して <code>lib\Silverlight360.Https</code> に展開します (git はこれを無視します)。最後に、このリポジトリのほかのツールに必要なものを確認します。ビルドにはどれも不要なので、すべて省略可能です: <code>tools\deploy.py</code>、<code>tools\screenshot.py</code>、テスト用の Python 3.7 以降、<code>tools\Release.ps1</code> 用の GitHub CLI、ドキュメント用の MkDocs。見つかったものは <code>config.json</code> に書かれるので (git はこれを無視します)、ほかのツールに <code>-Sdk</code> は不要です。<code>.\tools\Configure.ps1 -Show</code> で内容を表示します。足りないと表示されたものをインストールした後や、XboxNGen を更新するときは、もう一度実行してください。</p>
-<p>次に:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>次に、同じフォルダーで:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>ビルドは 2 種類のどちらかです:</p>
+<p>パッケージは <code>src\Silverdash360\bin\Release\xbox\</code> にできます。Silverdash360 の実行に必要なものはすべて入っているので、フォルダーを本体にコピーして、その <code>default.xex</code> を起動します。</p>
 <ul>
-<li><code>-Debug</code> はデバッグ サーバーがオンの状態で起動し (下記を参照)、<code>src\Silverdash360\bin\Debug\xbox\</code> に出力されます。<code>tools\deploy.py</code>、<code>tools\Run.ps1</code>、テストはこれを使います。</li>
-<li><code>-Release</code> は、設定 &gt; <strong>デバッグ サーバー</strong> でオンにするまでデバッグ サーバーがオフの状態で起動し、<code>src\Silverdash360\bin\Release\xbox\</code> に出力されます。ほかの人向けのビルドはこれです。<code>tools\Run.ps1 -Release</code> で実行します。</li>
+<li><code>-Aot</code> は、コードを事前にネイティブ イメージ (<code>.ni.dll</code> ファイル) にコンパイルします。コンパイラーは本体自身のものなので、xenia で、または <code>-CompileOn Devkit</code> を付けて開発機で実行します。<code>aot-assemblies.txt</code> にはコンパイルするアセンブリ、<code>app.aotprofile</code> にはメソッドが並んでいます。キットの <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">事前コンパイル</a> のページを参照してください。</li>
+<li>付けない場合、ビルドは速くなり xenia も不要ですが、本体は実行しながらコードをコンパイルします: Silverdash360 の起動は、約 5 秒に対して、この方法では 18 秒かかりました。</li>
+<li>デバッグ サーバーは、設定 &gt; <strong>デバッグ サーバー</strong> でオンにするまでオフです。<code>default.xex</code> の隣に <code>debug-server</code> という名前のファイルを置くと、ファイルがある間は起動のたびにオンになります。テスト用です。パスワードはないので、ほかの人向けのビルドにはこのファイルを入れないでください。</li>
 </ul>
-<p>どちらも <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> で <code>Silverdash360.dll</code> をネイティブ イメージ <code>Silverdash360.ni.dll</code> にコンパイルします (SDK の <code>Build-XboxApp.ps1</code> が既定で行うのと同じです。その <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">ネイティブ イメージ</a> のページを参照)。これでダッシュボードのコードは、ランタイムの IL インタープリターを通さずコンパイル済みで動きます: 本体では、ベンチマークが数十倍から数百倍速くなります。これには <code>tools\Configure.ps1</code> が設定した <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (コミット 1198c6b 以降) を 1 分ほど実行するので、別の xenia-edge の実行中はできません。<code>-NoNGen</code> ではイメージなしで、より速くビルドします。そのパッケージはインタープリターで動きます。イメージは署名されていませんが、Silverdash360 が動く本体ではそれが許されます。</p>
-<p>イメージは、もとになったまさにその <code>Silverdash360.dll</code> に結び付いています: 新しい <code>Silverdash360.dll</code> の隣に古いイメージが残っていると、ランタイムは起動時に止まります。ビルドには必ず一致するイメージがあるか、何もありません。<code>tools\deploy.py</code>、<code>tools\Run.ps1 -Install</code>、アプリ内のアップデートは、入れるものにイメージがないとき、インストール済みのイメージの名前を変えるか削除します。XboxNGen のライセンスに従い、イメージが読み込まれている間は設定に <strong>XboxNGen</strong> が表示されます。</p>
-<p><code>-AppOnly</code> は、Silverdash360 自身のファイルだけを、ランタイムなしでネイティブ イメージ付きで <code>bin\&lt;Debug|Release&gt;\app\</code> に書き出します。イメージはまずパッケージ全体の中で作られ、それは <code>bin\&lt;Debug|Release&gt;\xbox\</code> に残ります。イメージは、SDK のプロファイルと同じドナー アプリ (ベース パッケージと同じ Plex のもの) から作ったランタイムにだけ合います。<code>-NoNGen</code> ではイメージを入れません。<code>-Sdk</code> は、<code>SILVERLIGHT360</code> 環境変数と同じく、<code>Configure.ps1</code> が見つけたものとは別の SDK を選びます。</p>
-<p>パッケージは SDK のランタイム プロファイルのもとになったタイトル (既定では Plex) として実行されるので、そのアプリと同じように起動します。デバッグ サーバーはパスワードなしでポート 4601 で待ち受けるので、Release ビルドではオフにしています: オンにすると、ネットワーク上の誰でもダッシュボードを操作できます。</p>
-<h2 id="the-runtime">ランタイム<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360 は、本体のアプリに付属していた Silverlight プラットフォーム上で動きます: ランタイム (<code>default.xex</code>、<code>xcoreclr.dll</code>、<code>agcore.dll</code> など) とそのフレームワークのアセンブリです。これらは Microsoft とドナー アプリのものなので、GitHub のリリースには Silverdash360 自身のファイルしかなく、ユーザーはランタイムを <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex のスレッド</a> のベース パッケージで入手します (<a href="../install/">インストール</a> を参照)。Silverdash360 をビルドしたり、ベース パッケージを作ったりするには、展開した Xbox 360 用 Plex アプリのバージョン 0.0.0.7 から、ランタイムを自分で作ります。どこで入手してどう展開するかは <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360 の入門ガイド</a> にあります。Silverlight360 のフォルダーで、PowerShell で次を実行します:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>ランタイムはこれが作る <code>runtime\plex-2015\package</code> フォルダーで、Silverdash360 のどのバージョンにも一度作れば足ります。ビルドはそれと Silverdash360 のファイルを組み合わせます。リリースの zip のファイルをそのフォルダーのコピーの上に重ねても同じです。パッケージの <code>default.xex</code> はプラットフォームのもので、ドナー アプリのタイトルを外すよう変更してあるので、Homebrew を実行できる本体でだけ起動します。</p>
-<h2 id="releases">リリース<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p><code>Release.ps1</code> は Silverdash360 自身のファイル (<code>Build.ps1 -Release -AppOnly</code>、SDK の <code>XboxAppOnly</code> が挙げるもの) の Release ビルドを作り、<code>INSTALL.txt</code> と一緒に zip にし、前回のリリース以降のコミットをノートにして、GitHub Releases に zip を公開します。zip には <code>default.xex</code>、ランタイム、フレームワークのアセンブリも、それらのイメージも入っていません: これらは Microsoft とドナー アプリのものなので、どれかがあるとスクリプトは止まります。インストールする人は、それをベース パッケージか自分のランタイム プロファイルの上に重ねます。</p>
-<p>zip には必ず、<code>Silverdash360.dll</code> のネイティブ イメージ (ビルドが Release パッケージ全体の中で作るもの) と、<code>NativeImage.txt</code> (イメージの作成対象のランタイム: ランタイムの各ネイティブ イメージと <code>xcoreclr.dll</code> とそのサイズ) も入っています。ベース パッケージのランタイムはそれ (Plex のもの) です。アプリ内のアップデートは、ダッシュボードのフォルダーのファイルが記録と一致するときだけイメージを入れます。そうでなければイメージを入れず、ダッシュボードはインタープリターで動きます。<code>INSTALL.txt</code> には、別のランタイムの上では手作業でそれを入れないように書いてあります。</p>
-<p>各リリースは前回より高いバージョンで、<code>v&lt;version&gt;</code> のタグが付きます。それは、前回のリリースより高ければ <code>Silverdash360.csproj</code> の <code>Silverdash360Version</code> なので、マイナー バージョンやメジャー バージョンは手で設定できます。そうでなければ、スクリプトが前回のリリースのパッチ番号 (または <code>-Bump Minor</code> か <code>-Bump Major</code> で指定した部分) を上げます。新しいバージョンはプロジェクト ファイルにコミットされ、そのコミットがプッシュされるので、リリースはそこからビルドされ、タグが付けられます。それより前のものはすべてコミットとプッシュが済んでいる必要があります。リリースのタイトルには、設定に表示されるビルド番号が入ります。スクリプトにはサインインした GitHub CLI (<code>gh</code>) が必要です。<code>-DryRun</code> は、コミット、プッシュ、公開をせずに、バージョンを表示し、zip をビルドし、ノートを表示します。<code>-Highlight 'Huge performance improvements'</code> は、ノートの先頭、コミットの上に行を入れます。アップデート画面にはノートの最初の行が表示されます。<code>-NotesFile &lt;file&gt;</code> は、コミットの代わりに、ダッシュボードのユーザー向けに書いた Markdown のノートのファイルを使います。アップデート画面はその最初の 12 行をプレーン テキストで表示するので、最も大事なことを 1 行ずつ先頭に書いてください。</p>
-<p><code>.\tools\Release.ps1 -Console</code> は、<a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex のスレッド</a> で配布するベース パッケージを作り、何もリリースしません: ランタイムを含む Release パッケージ全体を、本体にコピーするための <code>Silverdash360</code> フォルダー (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>) に入れたものです。ドナー アプリと Microsoft のファイルが入っているので、GitHub ではなく Digiex に投稿します。フォルダーの隣には <code>install_updates.cmd</code> と <code>install_updates.command</code> (<code>tools\package</code>) があり、GitHub の最新リリースをダウンロードして、ダッシュボード自身のアップデートと同じようにそのファイルをフォルダーに入れます: GitHub の SHA-256 と照合し、<code>INSTALL.txt</code> は入れず、<code>NativeImage.txt</code> に書かれたものと違うランタイムの上ではネイティブ イメージを入れません。</p>
+<p>PC 用のバージョンは別のプロジェクトです: <a href="../pc/#building-it">PC で使う</a> を参照してください。<a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> には本体用のバージョンができるまでの経緯と測定結果のメモがあり、<a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> はプラグインとダッシュボードのスタイルの作り方を説明しています。</p>
+<h2 id="releasing">リリース<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>公開するビルドそのもので、本体でのテスト (<code>tests/run_tests.py</code>) が通ること。製品版の本体でも確認します。</li>
+<li><code>docs</code> とその画像が新しいバージョンの動作に合っていて、プロジェクト ファイルの <code>Silverdash360Version</code> が新しいバージョンになっていること。コミットします。</li>
+<li><code>AutoUpdate.zip</code> は <code>silverlight-autoupdate</code> ブランチのもの (その <code>AUTOUPDATE.md</code> を参照) です。Silverlight 用の最後のバージョンで、0.5.0 以前の本体をこのバージョンに移行します。どのリリースでも同じものです。</li>
+<li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> は、zip を <code>dist</code> にビルドして確認します: すべてコミット済みであること、バージョンが前回のリリースより高いこと、パッケージがこのコミットのものであること、ネイティブ イメージとライセンスがそろっていること、テストで使ったものが残っていないこと。<code>-Trial</code> は、見つかった問題を警告に変えます。自分の PC にとどめる zip 用です。<code>.\tools\Release-Windows.ps1</code> は、同じ確認をして PC 用の <code>Silverdash360-Windows-&lt;version&gt;.zip</code> (専用の .NET が付いた 64 ビット Windows 用で、<code>files.txt</code> にすべてのファイル名が書かれています) をビルドします。PC 用ビルドのアップデート機能は、この zip だけを受け付けます。</li>
+<li><code>dist\release-notes.md</code> を書きます。0.5.0 のアップデート画面は最初の 12 行をプレーン テキストで表示するので、アップデートがどう進むかを先頭に書きます。</li>
+<li>コミットに <code>v&lt;version&gt;</code> のタグを付けてプッシュし、4 つの zip とその <code>.sha256</code> ファイルを付けて、リリースを下書きとして作ります。名前順で <code>AutoUpdate.zip</code> が最初になることを確認してください: 0.5.0 は最初に見つけた zip を使います。</li>
+<li>公開前に試します: GitHub と同じように応答するサーバーを PC で動かし、本体でそのアドレスを付けて <code>update.check</code> を実行します (0.5.1 では <code>update.url</code>。<code>AUTOUPDATE.md</code> を参照)。</li>
+<li>下書きを公開します。<code>Silverdash360-&lt;version&gt;-build.txt</code> は保管しておいてください: リリースのビルドに使ったコミットとランタイムが書かれています。</li>
+</ol>
 <h2 id="the-documentation">ドキュメント<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>このサイトは <code>docs</code> フォルダーで、<a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>) でビルドします。それを変更する <code>master</code> へのプッシュで、GitHub Pages に公開されます (<code>.github/workflows/docs.yml</code>)。プレビューするには:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">デバッグ サーバーとテスト<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>デバッグ サーバーがオンの間 (Debug ビルドでは起動時から、Release ビルドでは設定 &gt; <strong>デバッグ サーバー</strong> でオンにしてから)、TCP ポート 4601 で 1 行ずつコマンドを受け付け、JSON の 1 行で応答します: ライブラリの内容、本体の関数の直接呼び出し、メモリー、ログ、画面の内容、ボタンの入力、フレーム レート、ダッシュボード自身の処理のベンチマーク。設定にそのアドレスが表示されます。この設定は保存されるので、オンになっているビルドの上に配置したビルドはオンの状態で起動します。パスワードはないので、オンの間はネットワーク上の誰でもダッシュボードを操作できます。</p>
+<p>デバッグ サーバーがオンの間 (設定 &gt; <strong>デバッグ サーバー</strong> でオンにしてから、または <code>default.xex</code> の隣に <code>debug-server</code> ファイルがあれば起動時から)、TCP ポート 4601 で 1 行ずつコマンドを受け付け、JSON の 1 行で応答します: ライブラリの内容、本体の関数の直接呼び出し、メモリー、ログ、画面の内容、ボタンの入力、フレーム レート、ダッシュボード自身の処理のベンチマーク。設定にそのアドレスが表示されます。この設定は保存されるので、オンになっているビルドの上に配置したビルドはオンの状態で起動します。パスワードはないので、オンの間はネットワーク上の誰でもダッシュボードを操作できます。</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>ダッシュボードがどこから実行されているかを調べ (なければ <code>/Hdd1/Apps/Silverdash360</code>)、変わったファイルだけをアップロードし、実行中のファイルを上書きしないようステージング フォルダーを通して新しいビルドを起動し、起動したことを確認して、<code>--</code> の後に指定したテストを実行します。<a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">ビルドの配置</a> を参照してください。</p>
 <h2 id="running-in-xenia-edge">xenia-edge での実行<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>ビルドができたら、キットのフォルダーで次を実行します:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p><code>-ContentRoot</code> は xenia に専用のコンテンツ フォルダーを与えるので、xenia のものに触れずに、決まったパッケージの組み合わせでダッシュボードを試せます (<a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">xenia でのテスト</a> を参照)。ダッシュボードには下の XAM 関数が必要ですが、xenia-edge にはまだありません。これらは <code>pr-dashboard-content</code> ブランチにあり、xenia-edge に提案する予定です。</p>
-<table>
-<thead>
-<tr>
-<th>関数</th>
-<th>ダッシュボードでの用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>本体のダッシュボードと同じく、すべてのタイトルのすべてのパッケージ</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>パッケージのヘッダーの名前、説明、アート</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>パッケージの起動</td>
-</tr>
-</tbody>
-</table>
-<p>xenia のハード ドライブには <code>Content</code> フォルダーしかないので、<code>bin\Debug\xbox</code> から実行したビルドはライブラリ、アート、ログを保存できません。保存させるには、コンテンツ フォルダーの下にインストールします: <code>-Install</code> はビルドを <code>&lt;ContentRoot&gt;\Silverdash360</code> にコピーしてそこから実行します。ダッシュボードは自分の場所を <code>/Hdd1/Content/Silverdash360</code> と認識し、その隣の <code>Data</code> にデータを保存します。<code>-Fresh</code> は、新しいインストールのように、先にその <code>Data</code> を削除します。</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>ダッシュボードのログを書き込まれるそばから表示し、指定した秒数が過ぎると xenia を止めます。ダッシュボードは、古いバージョンの xenia-edge にはない本体の関数でパッケージを読み込むので、最新のものを使ってください。xenia では、システム設定は本体の設定を読み込めません。</p>
+<p>xenia は起動するタイトルに専用のドライブを与えるので、ダッシュボードは自分がどこから実行されているかを判別できません。また、xenia のハード ドライブには <code>Content</code> フォルダーしかありません。設定、ライブラリ、アートを保存させるには、パッケージを xenia のコンテンツ フォルダーの <code>Content\Silverdash360</code> にコピーして、そこから実行します: ダッシュボードは自分の場所を <code>/Hdd1/Content/Silverdash360</code> と認識し、その隣の <code>Data</code> にデータを保存します。新しいインストールとして起動するには、<code>Data</code> を削除します。</p>
 <h3 id="screenshots-for-the-docs">ドキュメント用のスクリーンショット<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code> は実行中のダッシュボードからドキュメントのスクリーンショットを撮ります。<code>tools/Screenshots.ps1</code> は xenia でそれを行い、1 言語ずつ、その言語とその言語を話す国に設定した本体として、テスト ライブラリのタイトルで撮ります:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p><code>tools/docs_screenshots.py</code> は、本体か xenia で、デバッグ サーバーをオンにして実行中のダッシュボードから、ドキュメントのスクリーンショットを 1 言語ずつ撮ります。<code>--test-library</code> は、そのために棚をテスト ライブラリのタイトルで埋めます:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>英語のものは <code>docs/images/&lt;name&gt;.webp</code>、ほかは <code>&lt;name&gt;.&lt;language&gt;.webp</code> で、その言語のドキュメントのページに表示されます (<a href="../translating/#translating-the-docs">ドキュメントの翻訳</a>)。</p>
 <h3 id="the-test-library">テスト ライブラリ<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>xenia のようにインストールされているものが少ない環境でも、任意の大きさのライブラリで UI を試せるよう、Debug ビルドにはテスト ライブラリがあります: 実在のタイトルの架空のパッケージで、本体自身のものと一緒に表示されます。棚、フィルター、検索、ストレージ、タイトルのページはそれを本物のパッケージとして扱い、そのボックスアートと詳細は、ほかのタイトルと同じくタイトル ID で x360db と xdb から取得します。どれもドライブには存在しないので、起動してもテスト ライブラリのものだと表示されるだけで、ライブラリのキャッシュにも保存されません。</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>xenia のようにインストールされているものが少ない環境でも、任意の大きさのライブラリで UI を試せるよう、テスト ライブラリがあります: 実在のタイトルの架空のパッケージで、本体自身のものと一緒に表示されます。棚、フィルター、検索、ストレージ、タイトルのページはそれを本物のパッケージとして扱い、そのボックスアートと詳細は、ほかのタイトルと同じくタイトル ID で x360db と xdb から取得します。どれもドライブには存在しないので、起動してもテスト ライブラリのものだと表示されるだけで、ライブラリのキャッシュにも保存されません。</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code> (または本体でも使えるデバッグ サーバーの <code>library.test</code>) は、種類ごとのタイトル数を受け取ります: Xbox 360 ゲーム、アーケード、インディーズと XNA、初代 Xbox のゲーム、アプリで、ここではそれぞれ 50 まで、または約 7,000 のすべてなら <code>all</code>、なしなら <code>off</code> です。<code>library.test</code> はすぐにライブラリを読み込み直します。xenia では種類ごとに 300 程度にとどめてください: それより多いと、ライブラリを読み込む間に xenia が "Overflowed stackpoints" で止まります。本体ではそうならず、本体自身のものと一緒に種類ごとに 1,000、約 3,800 タイトルを表示します。最初の 12 本のゲームには、タイトルのページのコンテンツ用に、それぞれ追加コンテンツ、タイトル アップデート、セーブ データが 1 つずつあります。これらは専用のストレージ デバイスにあり、棚のオプションでは <strong>テスト ライブラリ</strong> です。</p>
+<p>パッケージには入っていないので、<code>tests/library/TestLibrary.tsv</code> を <code>default.xex</code> の隣にコピーしておく必要があります。デバッグ サーバーの <code>library.test</code> は、種類ごとのタイトル数を受け取ります: Xbox 360 ゲーム、アーケード、インディーズと XNA、初代 Xbox のゲーム、アプリで、ここではそれぞれ 50 まで、または約 7,000 のすべてなら <code>all</code>、なしなら <code>off</code> です。<code>library.test</code> はすぐにライブラリを読み込み直します。xenia では種類ごとに 300 程度にとどめてください: それより多いと、ライブラリを読み込む間に xenia が "Overflowed stackpoints" で止まります。本体ではそうならず、本体自身のものと一緒に種類ごとに 1,000、約 3,800 タイトルを表示します。最初の 12 本のゲームには、タイトルのページのコンテンツ用に、それぞれ追加コンテンツ、タイトル アップデート、セーブ データが 1 つずつあります。これらは専用のストレージ デバイスにあり、棚のオプションでは <strong>テスト ライブラリ</strong> です。</p>
 <p>タイトルは <code>tests/library/TestLibrary.tsv</code> で、<code>tools/test_library.py</code> が作ります: Xbox 360 のゲームは x360db の <code>games.json</code> から、初代 Xbox のゲームは xdb から、アプリは展開したアプリのダンプ (<code>--apps &lt;folder&gt;</code>、各アプリのフォルダーとその <code>default.xex</code> を xextool で読みます) からです。タイトルを最新にするには、もう一度実行します。</p>
-<p>起動時にプロフィールでサインインさせるには、<code>-ExtraArgs</code> で <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> を渡します。xenia は渡されたフラグを構成に保存するので、誰もサインインしていない状態で起動し直すには、そこのその行を消します。ダッシュボードの実行中のサインインとサインアウトは、xenia の Profile メニューで行います。</p>
-<p>ダッシュボードは動作を xenia のログに <code>(DbgPrint) [Silverdash] ...</code> として書き出します。FTP サーバーを使うには、<code>--systemlink_transport=off</code> を付けて実行します (例: <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): そうしないと xenia のシステム リンクのエミュレーションがダッシュボードのソケットを運んでしまい、PC 側で何も待ち受けません。xenia ではポート 21 が 10021 に移り、ハード ドライブには <code>Content</code> フォルダーしかありません。</p>
+<p>起動時にプロフィールでサインインさせるには、<code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> を付けて xenia を起動します。xenia は渡されたフラグを構成に保存するので、誰もサインインしていない状態で起動し直すには、そこのその行を消します。ダッシュボードの実行中のサインインとサインアウトは、xenia の Profile メニューで行います。</p>
+<p>デバッグ サーバーと FTP サーバーを使うには、そのオプションがあれば <code>--systemlink_transport=off</code> を付けて xenia を起動します: そうしないと xenia のシステム リンクのエミュレーションがダッシュボードのソケットを運んでしまい、PC 側で何も待ち受けません。xenia ではポート 21 が 10021 に移り、ハード ドライブには <code>Content</code> フォルダーしかありません。</p>
 <h2 id="how-it-works">しくみ<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>すべて C# です。本体自身の関数は、序数による <code>DllImport</code> で呼び出し、構造体は固定したビッグ エンディアンのバッファーで渡します: Silverlight360 の共通ライブラリ Silverlight360.Common (<a href="https://digiex.github.io/Silverlight360/common-library/">そのドキュメント</a>) の <code>NativeBuffer</code> と <code>BigEndian</code> です。SDK のビルドがこれを参照し、独自のネイティブ イメージと一緒に <code>Silverdash360.dll</code> の隣にパッケージします。</p>
+<p>すべて C# です。本体自身の関数は、序数による <code>DllImport</code> で呼び出し、構造体は固定したビッグ エンディアンのバッファーで渡します: <code>Common/</code> の <code>NativeBuffer</code> と <code>BigEndian</code> です。画面、コントローラー、ガイド、タイルのグリッド、スクリーン キーボード、メディア プレーヤーといった、どのアプリにも共通する本体の機能は、Xbox360ADK のものです。</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>ライブラリは、本体のダッシュボードと同じ方法で読み込みます:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>メタデータ</strong>: パッケージごとの <code>XamContentGetMetaDataInternal</code> で、名前、説明、発売元、バージョン、サイズ、サムネイルを取得します。</li>
 <li><strong>プロフィール</strong>: <code>XamUserGetSigninInfo</code>、ゲーマー カード用の <code>XamUserReadProfileSettings</code>、<code>XamUserCreateTitlesPlayedEnumerator</code> と <code>XamUserCreateAchievementEnumerator</code>、ゲームのタイルとゲーマー アイコン用の <code>XamReadTile</code>。</li>
 <li><strong>起動</strong>: パッケージのレコードで <code>XamContentLaunchImageInternalEx</code> を使います。その前に、ダウンロードが途中でないか、壊れていないかを確認します。Apps フォルダーや Games フォルダーの実行ファイルは、<code>XamLoaderLaunchTitleEx</code> とフラグ 0 で、そのフォルダーを D: ドライブにして起動します。</li>
-<li><strong>FTP</strong>: 本体の Winsock (<code>NetDll_socket</code>、<code>bind</code>、<code>listen</code>、<code>accept</code>、...) を専用のスレッドで使い、ドライブのデバイス パスに対してカーネルのファイル呼び出しを使います。</li>
+<li><strong>FTP</strong>: .NET のブロッキング <code>Socket</code> (<code>Services/NetSockets.cs</code>、本体の Winsock 上にある xsdk のソケット経由) を専用のスレッドで使い、ソケットを閉じれば止まるよう、待機は毎回最大 250 ミリ秒の <code>Poll</code> で行います。ファイルには、ドライブのデバイス パスに対するカーネルのファイル呼び出しを使います。</li>
 </ol>
 <p><code>LibraryCache</code> は、レコードとヘッダーのメタデータを、ダッシュボードがインストールされているフォルダーの <code>Data</code> フォルダーに保存します: 本体のパッケージと Apps と Games の実行ファイル (誰がサインインしていても同じもの) は <code>library.bin</code> に、各プロフィールのパッケージ (そのセーブ データとテーマ) は <code>Profiles\&lt;offline XUID&gt;.bin</code> に保存します。パッケージは、レコードの XUID が何であれ、プロフィールの列挙で見つかればそのプロフィールのものです。起動時にはまず保存したライブラリを、本体のパッケージとサインインしているプロフィールのものを合わせて表示します。その後、ゲームとアプリを起動する種類だけを、ディスクのインストールとテーマと一緒に、もう一度列挙します: 本体では、列挙する種類ごとに、パッケージがいくつであっても 2 秒以上かかり、さらにパッケージ 1 つにつき約 16 ミリ秒かかります。そしてこれらは数千のうちの数百です。9 つの種類は、本体の列挙が重なり合うので、それぞれ 1 スレッドで同時に列挙します: 順番に行うと 25 秒、同時なら 13 秒です (デバッグ サーバーの <code>library.types</code> で両方を計れます)。追加コンテンツ、セーブ データ、アバター アイテム、ビデオなどは保存したままです。タイトルのページはそのタイトルのパッケージをもう一度列挙し (Air Band のようにアプリを含む追加コンテンツは、その中で見つかったものを保持します)、設定の <strong>ライブラリを更新</strong> はすべてを列挙します。ヘッダーを読むのは、ファイルが知らないパッケージだけです。誰もサインインしていないときは、本体のものだけを表示します。ガイドからプロフィールがサインインやサインアウトをすると、プロフィールの部分だけが変わります: 新しいプロフィールのファイルと列挙を読み、そのプロフィールと前のプロフィールに関わるタイトルを作り直し (プレイの統計とセーブ データだけが変わる場合はコピーし)、本体のパッケージはそのままです。更新中のサインインでは、プロフィールが表示されるまで更新を一時停止します。デバッグ サーバーの <code>library.profile</code> で、その処理を段階ごとに計り、全体を作り直した場合と照合します。ライブラリ、アート、マーケットプレースの読み込みは、ユーザーが操作している間は一時停止し (<code>UiIdle</code>)、保存は古いファイルを置き換える前に新しいファイルに書くので、途中でゲームを起動しても失われません。</p>
 <p><strong>テーマ</strong>: 使用中のテーマは、プロフィールごとに <code>Data\CurrentTheme\&lt;offline XUID&gt;</code> に保存されます: その壁紙と、1 枚目から算出した色、テーマの名前を書いた <code>theme.txt</code> (<code>package:&lt;title&gt;/&lt;file&gt;</code> または <code>builtin:&lt;n&gt;</code>) です。起動時にはプロフィールのテーマの選択だけを読み、それが保存したテーマを指していれば、パッケージをマウントしたり壁紙から色を取り直したりせずに、壁紙と色をそこから取得します。テーマのファイルは変わらないので、比べるのは名前だけです。内蔵テーマの一覧は、テーマの選択画面が必要とするときだけ DashPack (本体では <code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code>) から読みます。Xbox ダッシュボードで作ったピクチャー テーマは、壁紙を JPEG ではなく生のピクセルで保存します: <code>RGB</code>、ビッグ エンディアンのワードで幅と高さ、その後に 1 行ずつ赤、緑、青のバイトです。<code>WallpaperImage</code> がバックグラウンドでそれを <code>WriteableBitmap</code> のピクセルに変換します。選んだテーマもプロフィールごと、そして誰もサインインしていないときの分が、<code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code> にあります。選んでいなければ Xbox ダッシュボードのテーマに従い、誰もサインインしていないときは Silverdash 自身の外観になります。エディターで作ったテーマは、プロフィールごとに <code>Data\CustomTheme</code> に、全員用に保存したものは <code>Data\SavedThemes</code> に保存されます。</p>
-<p><strong>メディア</strong>: プラットフォームのプレーヤーは URI からしか再生しないので、ダッシュボードはドライブ上のファイルを本体自身の上の HTTP (ポート 4602、すべての URL に起動ごとに作るキー付き) でプレーヤーに渡します。プレーヤーは別のマシンからは再生しないので、メディア サーバーのファイルも同じサーバーを通します。メディア サーバーは SSDP の検索で見つけ、その ContentDirectory で閲覧します。<code>tests/dlna_server.py</code> は試すための小さなサーバーです。</p>
-<p><strong>アート</strong> (<code>Services/MarketplaceArt.cs</code>): ボックスアート、背景、バナー、タイルは、まず <a href="https://github.com/xenia-manager/x360db">x360db</a> の GitHub Pages 上にあるそれ自身のコピー (<code>titles/&lt;title ID&gt;/artwork/</code>。初代 Xbox のゲームは、マーケットプレースにあるとおり、その Xbox Originals のリリースの下) から取得し、<code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code> として保存します。マーケットプレースからのものがすでに保存されているものは除きます (保存済みのものはそのまま残ります)。x360db にない初代 Xbox のゲームのボックスアートは <a href="https://github.com/xemu-project/xdb">xdb</a> から、そのカバーの 256 x 365 のサムネイル (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>。つまり 4D530002 は <code>MS/002</code>) をゲーム自身の ID で取得し、<code>xdb-boxartlg.jpg</code> として保存します。それらがない場合と、スクリーンショットは、Xbox マーケットプレース (<code>download.xbox.com</code> とカタログ、HTTP 経由) から取得します。タイトルの詳細 (名前、説明、ジャンル、開発元、発売元、発売日) も x360db の <code>info.json</code> から取得して <code>x360db-info.json</code> として保存し、x360db にないタイトルの場合だけカタログから取得します。GitHub は HTTPS でしか配信しません。プラットフォームの <code>HttpWebRequest</code> は HTTPS を扱えますが、本体の古い認証局でしか使えず (現在 <code>api.github.com</code> と GitHub Pages には届きますが、<code>github.com</code> や <code>example.com</code> には届きません)、UI スレッドでしか動かないので、<a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> を通します: TLS 1.2 と 1.3 に対応した Mbed TLS 上の libcurl で、<code>default.xex</code> の隣に <code>https360.dll</code> と <code>cacert.pem</code> (Mozilla のルート証明書) として置き、プロジェクトが参照する <code>Silverlight360.Https.dll</code> の <code>HttpsClient</code> を通して呼び出します。アプリはライブラリの 96 MB ではなく 16 MB のヒープでこれを起動します (<code>App.xaml.cs</code>)。<code>tools\Configure.ps1</code> はこれらを GitHub のリリースからダウンロードし、SHA-256 と照合して <code>lib/Silverlight360.Https</code> に置きます (git はこれを無視します)。新しいリリースにするには、そこの <code>$httpsVersion</code> と <code>$httpsSha256</code> を変更します。読み込まれるのは 0x8D000000 で、本体の Silverlight アプリのプロセスで空いているベースです。ソースにないファイルには <code>.missing</code> マーカーが残り、7 日後にもう一度問い合わせます。届かないソースは、もう一方を待たせずに 2 分間そのままにします。デバッグ サーバーの <code>net.https &lt;url&gt;</code> は Silverlight360.Https を通してリクエストします。<code>net.dropin</code> は、ダッシュボードが再起動するまで <code>https://</code> 用に Silverlight360.Https のドロップイン (<code>HttpsRequestCreator</code>) を登録するので、<code>net.fetch</code> (<code>HttpWebRequest</code>) と <code>net.webclient</code> (<code>WebClient</code> の GET、本文付きなら POST) がそれを通ります。ダッシュボード自体はこれを登録しません。</p>
-<p><strong>システム設定</strong> (<code>Services/ConsoleSettings.cs</code>): Xbox ダッシュボード (dash 2.0.17559) の本体の設定を、それと同じ方法で読み書きします: <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> による XConfig の設定 (ユーザー カテゴリ 3、Xbox カテゴリ 7)、ビデオ ドライバーのオプション (<code>VdSetOption</code>)、<code>XAudioSetSpeakerConfig</code>、<code>XamSetCountry</code>、<code>NtSetSystemTime</code>、<code>XamSetConsoleFriendlyName</code>、そしてリモコン用のシステム コントローラーです。ネットワークの設定 (<code>Services/NetworkSettings.cs</code>、<code>Native/XNet.cs</code>) は、xam のネットワーク構成 (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>、次に <code>XnpConfig</code>。xam はこれを XConfig のカテゴリ 5 に暗号化して保存します) と、ワイヤレス アダプターのオプション (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>) を通します。ネットワーク情報は、Xbox ダッシュボードと同じく本体のソケットで測ります: <code>x1ds.xboxlive.com:3074</code> への UDP エコー、<code>networktest.xboxlive.com</code> へのアップロード、<code>speedtest.xboxlive.com</code> からの HTTP ダウンロードです。システム情報 (<code>Services/SystemInfo.cs</code>) は、<code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> でシリアル番号と本体 ID を、カーネルのエクスポートからそのバージョンを読み、サポート コードは Xbox ダッシュボードと同じ方法で組み立てます。ただし E と P は除きます: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> はアプリが呼び出すと本体を落とすので、その 2 つは省いています。HDMI や DVI のディスプレイでは、解像度の一覧に <code>VdEnumerateVideoModes</code> が返すモードを加えますが、それはマネージ コードにコールバックするので本体のランタイムが拒否します (xenia のディスプレイはそこまで行きません)。代わりに HDTV の一覧を表示します。解像度は、ディスプレイの次の起動用に <code>VdSetDisplayModeOverride</code> で記録します。一覧 (83 のタイム ゾーン、42 の国や地域、言語の一覧) は <code>ConsoleSettingsTables.cs</code> にあります。Xbox ダッシュボードはビデオの設定を反映するために自身のディスプレイをリセットしますが、Silverdash360 は代わりに再起動し、解像度の場合は、新しい解像度での起動が 10 秒以内に確認されなければ戻せるよう、古い解像度を <code>Data\display-trial.txt</code> に保存します。設定のページから再起動した場合は、設定セクションとシステム設定を通ってそのページに戻るので (<code>Data\settings-return.txt</code>)、B で同じ道を戻れます。システム コントローラーの設定コマンド (リモコンの 0x95) は応答バッファーなしで送ります: <code>HalSendSMCMessage</code> はカーネルを保持したまま応答を待ちますが、それらは応答を返しません。デバッグ サーバーの <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> と <code>xconfig.av</code> でそれらを読めます。</p>
-<p><strong>アップデート</strong>: 最新のリリースは、バックグラウンドのスレッドで、Silverlight360.Https (<strong>アート</strong> を参照) を通して HTTPS で GitHub の API から取得し、zip はリリースのダウンロードから、GitHub のファイル ストレージへのリダイレクトに従って取得します。0.1.4 以前はプラットフォームの <code>HttpWebRequest</code> で取得しており、それは本体自身の認証局で GitHub の API に届きます。GitHub の証明書が本体の知らない認証局に移っても、Silverlight360.Https があればアップデートは動き続けます。zip はリリースのサイズと SHA-256 と照合され、そのファイルはダッシュボードのファイルの隣に <code>.new</code> として書かれ、実行中の各ファイルは <code>.old</code> に名前を変え (使用中のファイルでもシステムはそれを許します)、新しいファイルがその場所に入ります。失敗すると古いファイルが戻されます。リリースのネイティブ イメージは、その <code>NativeImage.txt</code> が記録するランタイムの上でだけ入ります。入らない場合、アップデートはインストール済みの <code>Silverdash360.ni.dll</code> も <code>.old</code> に名前を変え、ダッシュボードはインタープリターで動きます。ダッシュボードは再起動し、次の起動で <code>.old</code> ファイルを削除します。Debug ビルドは自分からは探しません。デバッグ サーバーの <code>update.check</code>、<code>update.verify</code>、<code>update.install</code> でテストします。</p>
+<p><strong>メディア</strong>: 音楽とビデオはキットの <code>MediaPlayer</code> (<code>adkmedia.dll</code> に入った FFmpeg。最初に何かを再生するときに読み込まれます) で再生し、ドライブ上のファイルはデバイス パスで、メディア サーバーのファイルは URL で開きます。本体自身の上の HTTP サーバー <code>LocalMediaServer</code> (ポート 4602、すべての URL に起動ごとに作るキー付き) は、画像と、プラグインが中継するストリームを配信します。メディア サーバーは SSDP の検索で見つけ、その ContentDirectory で閲覧します。<code>tests/dlna_server.py</code> は試すための小さなサーバーです。</p>
+<p><strong>アート</strong> (<code>Services/MarketplaceArt.cs</code>): ボックスアート、背景、バナー、タイルは、まず <a href="https://github.com/xenia-manager/x360db">x360db</a> の GitHub Pages 上にあるそれ自身のコピー (<code>titles/&lt;title ID&gt;/artwork/</code>。初代 Xbox のゲームは、マーケットプレースにあるとおり、その Xbox Originals のリリースの下) から取得し、<code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code> として保存します。マーケットプレースからのものがすでに保存されているものは除きます (保存済みのものはそのまま残ります)。x360db にない初代 Xbox のゲームのボックスアートは <a href="https://github.com/xemu-project/xdb">xdb</a> から、そのカバーの 256 x 365 のサムネイル (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>。つまり 4D530002 は <code>MS/002</code>) をゲーム自身の ID で取得し、<code>xdb-boxartlg.jpg</code> として保存します。それらがない場合と、スクリーンショットは、Xbox マーケットプレース (<code>download.xbox.com</code> とカタログ、HTTP 経由) から取得します。タイトルの詳細 (名前、説明、ジャンル、開発元、発売元、発売日) も x360db の <code>info.json</code> から取得して <code>x360db-info.json</code> として保存し、x360db にないタイトルの場合だけカタログから取得します。HTTPS は .NET の <code>HttpClient</code> (<code>Compat/Https.cs</code>) を通し、TLS は <code>default.xex</code> に入っている OpenSSL、ルート証明書は <code>ssl\cert.pem</code> にある Mozilla のものを使います。ソースにないファイルには <code>.missing</code> マーカーが残り、7 日後にもう一度問い合わせます。届かないソースは、もう一方を待たせずに 2 分間そのままにします。デバッグ サーバーの <code>net.https &lt;url&gt;</code> は、同じ方法でリクエストします。</p>
+<p><strong>システム設定</strong> (<code>Services/ConsoleSettings.cs</code>): Xbox ダッシュボード (dash 2.0.17559) の本体の設定を、それと同じ方法で読み書きします: <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> による XConfig の設定 (ユーザー カテゴリ 3、Xbox カテゴリ 7)、ビデオ ドライバーのオプション (<code>VdSetOption</code>)、<code>XAudioSetSpeakerConfig</code>、<code>XamSetCountry</code>、<code>NtSetSystemTime</code>、<code>XamSetConsoleFriendlyName</code>、そしてリモコン用のシステム コントローラーです。ネットワークの設定 (<code>Services/NetworkSettings.cs</code>、<code>Native/XNet.cs</code>) は、xam のネットワーク構成 (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>、次に <code>XnpConfig</code>。xam はこれを XConfig のカテゴリ 5 に暗号化して保存します) と、ワイヤレス アダプターのオプション (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>) を通します。ネットワーク情報は、Xbox ダッシュボードと同じく本体のソケットで測ります: <code>x1ds.xboxlive.com:3074</code> への UDP エコー、<code>networktest.xboxlive.com</code> へのアップロード、<code>speedtest.xboxlive.com</code> からの HTTP ダウンロードです。システム情報 (<code>Services/SystemInfo.cs</code>) は、<code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> でシリアル番号と本体 ID を、カーネルのエクスポートからそのバージョンを読み、サポート コードは Xbox ダッシュボードと同じ方法で組み立てます。ただし E と P は除きます: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> はアプリが呼び出すと本体を落とすので、その 2 つは省いています。HDMI や DVI のディスプレイでは、解像度の一覧に <code>VdEnumerateVideoModes</code> が返すモードを加え、モードを取得できないときは代わりに HDTV の一覧を表示します。解像度は <code>VdSetDisplayModeOverride</code> で記録し、続いて <code>VdSetDisplayMode</code> が、設定とオーバーライドから決まるモードに出力を切り替えます。カーネルはタイトルが終わるとオーバーライドを忘れて設定だけからモードを決め、HDMI ではそれで選ばれるのは 60 Hz のモードだけです。そのため、設定だけでは選ばれないモード (50 Hz の 576p、720p、1080p、または試用中のタイミング) は <code>Data\display-mode.txt</code> に保存し、起動のたびにディスプレイを開く前にもう一度設定し (<code>Services/DisplayModes.cs</code>)、ケーブルが変わると破棄します。一覧 (83 のタイム ゾーン、42 の国や地域、言語の一覧) は <code>ConsoleSettingsTables.cs</code> にあります。その後、Silverdash360 は新しいサイズでディスプレイを開くために再起動し、解像度の場合は、新しい解像度での起動が 10 秒以内に確認されなければ戻せるよう、古い解像度を <code>Data\display-trial.txt</code> に保存します。設定のページから再起動した場合は、設定セクションとシステム設定を通ってそのページに戻るので (<code>Data\settings-return.txt</code>)、B で同じ道を戻れます。システム コントローラーの設定コマンド (リモコンの 0x95) は応答バッファーなしで送ります: <code>HalSendSMCMessage</code> はカーネルを保持したまま応答を待ちますが、それらは応答を返しません。デバッグ サーバーの <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> と <code>xconfig.av</code> でそれらを読めます。<code>display.state</code> は、出力のモード、ケーブル、ビデオのフラグ、ディスプレイが対応するモードを返します。<code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> は、カーネルにそのレートのタイミングがあるモードなら何でも、画面の設定と同じ方法 (解像度の設定とケーブルのタイミング、0x2B) で設定し、設定だけでそのモードになるかどうかを示し、反映して再起動します (<code>test</code> を付けると問い合わせるだけです)。<code>display.state</code> は有効なオーバーライドを表示し、<code>display.regs &lt;index&gt; [count]</code> はディスプレイ コントローラーのレジスターを読み、<code>display.clear</code> はオーバーライドと保存したモードを消去します。</p>
+<p><strong>アップデート</strong>: 最新のリリースは、バックグラウンドのスレッドで、HTTPS で GitHub の API から取得します。その <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> をダッシュボードのフォルダーの <code>_release</code> にダウンロードし、リリースのサイズと SHA-256 と照合して、そこに展開します。次に、各ファイルを名前の変更で本来の場所に入れ、置き換えられるファイルを <code>bak</code> に移します (使用中のファイルでもシステムはそれを許します)。本体のランタイムはフォルダー内のすべての DLL を読み込むので、新しいバージョンの <code>files.txt</code> に名前のない DLL も一緒に移します。失敗すると古いファイルが戻されます。その後、ダッシュボードは再起動します。デバッグ サーバーの <code>update.check</code>、<code>update.verify</code>、<code>update.install</code> でテストします。</p>
 <h2 id="extending-it">拡張する<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>別の外観</strong>: <code>IDashboardShell</code> を実装し、<code>ShellRegistry.Register</code> で ID を付けて追加します。<code>Shell</code> の設定で、次の起動時に使うものを選びます (知らない ID ならハブが起動します)。シェルは自分のホーム ページと独自のページを持ち、デバッグ サーバーと <code>ShellFlows</code> のためにセクションに ID で名前を付けます。<code>Lists/</code> の一覧は独自の方法で描き、共通のページは <code>DashboardContext</code> を通して開きます。<code>ShellFlows</code> を作り、ホーム ページの表示と終了を知らせると、ようこそ画面、画面設定の試用の確認、アップデートがハブと同じように案内されます。シェルはプラグインとして別にビルドすることもできます: <code>default.xex</code> の隣の <code>Shells\</code> に置く 1 つのアセンブリで、<code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code> を付け、Silverdash のビルドをコピーせずに参照します (Silverdash360-Blades リポジトリがその例です)。すると、設定に「ダッシュボードのスタイル」が表示されます。<code>default.xex</code> の隣に <code>shell-hub</code> という名前のファイルを置くと、設定にかかわらずハブが起動します。</li>
 <li><strong>新しいハブのセクション</strong>: <code>IDashboardModule</code> を実装し (または <code>DashboardModule</code> から派生し)、<code>ModuleRegistry</code> に追加するか、ハブが表示される前に <code>ModuleRegistry.Register</code> を呼び出します。セクションは、ビュー、ヘッダー、順序、ボタンの説明を提供し、<code>ForwardEdges</code> で方向パッドの左右の端をハブに渡します。</li>
 <li><strong>新しい基本設定</strong>: <code>Since</code> を最新のものより 1 つ大きくして、<code>BasicSettings.All</code> に <code>BasicSetting</code> を追加します。設定にそれが表示され、それを含むアップデートの後にようこそ画面が一度開き、新しいものとして表示されます。</li>
 <li><strong>アプリとゲームの区別を増やす</strong>: <code>Library.Classifiers</code> に <code>ITitleClassifier</code> を追加します。分類器は順に尋ねられ、最初の答えが採用されます。</li>
 <li><strong>別のコンテンツ ソース</strong>: <code>IContentSource</code> を実装し (たとえばネットワーク共有からパッケージを一覧にするため)、<code>Library</code> に渡します。</li>
-<li><strong>タイトルの新しい表示方法</strong>: <code>TileGrid</code> はどんな <code>ITileTemplate</code> でも受け取ります。<code>RowTemplate</code> は <code>RowData</code> の記述から行を作り、<code>CoverTileTemplate</code> はカバーを作ります。</li>
+<li><strong>タイトルの新しい表示方法</strong>: キットの <code>TileGrid</code> はどんな <code>ITileTemplate</code> でも受け取ります。キットの <code>RowTemplate</code> は <code>RowData</code> の記述から行を作り、このリポジトリの <code>CoverTileTemplate</code> はカバーを作ります。</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="翻訳"><span class="icon icon-circle-arrow-left"></span> 前へ</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  ビルド: <a href="https://www.mkdocs.org/">MkDocs</a> / <a href="https://github.com/readthedocs/sphinx_rtd_theme">テーマ</a> 提供: <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« 前へ</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="前へ, 次へ"><a rel="prev" href="../translating/"><small>前へ</small>翻訳</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.ja.md">編集: GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="このページの内容">
+    <h2>このページの内容</h2>
+    <a href="#building">ビルド</a>
+    <a href="#releasing">リリース</a>
+    <a href="#the-documentation">ドキュメント</a>
+    <a href="#debug-server-and-tests">デバッグ サーバーとテスト</a>
+    <a href="#running-in-xenia-edge">xenia-edge での実行</a>
+    <a class="sub" href="#screenshots-for-the-docs">ドキュメント用のスクリーンショット</a>
+    <a class="sub" href="#the-test-library">テスト ライブラリ</a>
+    <a href="#how-it-works">しくみ</a>
+    <a href="#extending-it">拡張する</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>選ぶ</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>検索</button>
+  <button type="button" data-do="language"><i class="y">Y</i>言語</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>セクション</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "\u30a2\u30d7\u30ea", "games": "\u30b2\u30fc\u30e0", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "ja", "none": "\u7d50\u679c\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093", "plugins": "\u30d7\u30e9\u30b0\u30a4\u30f3", "shells": "\u30b7\u30a7\u30eb", "store": "https://digiex.github.io/Silverdash360-Store/?lang=ja"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

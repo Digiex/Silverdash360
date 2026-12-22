@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="de"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/de/troubleshooting/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Fehlerbehebung - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Fehlerbehebung";
-        var mkdocs_page_input_path = "troubleshooting.de.md";
-        var mkdocs_page_url = "/Silverdash360/de/troubleshooting/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fehlerbehebung - Silverdash360</title>
   <meta name="description" content="Ein Dashboard für die Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/de/troubleshooting/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/">
@@ -55,165 +39,113 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Fehlerbehebung</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">startseite</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=de">store</a>
+    <a href="../install/" aria-current="true">Dokumentation</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">App entwickeln</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Sprache</label>
+    <select id="language-select" data-language="">
+      <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
+      <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/troubleshooting/" lang="de" data-locale="de" selected="">Deutsch</option>
+      <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" title="Suchbegriff hier eingeben">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
-          <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/troubleshooting/" lang="de" data-locale="de" selected="">Deutsch</option>
-          <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../troubleshooting/" hreflang="en">English</a>
-          <a href="../../es/troubleshooting/" hreflang="es">español</a>
-          <a href="../../pt/troubleshooting/" hreflang="pt">português</a>
-          <a href="../../nl/troubleshooting/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/troubleshooting/" hreflang="fr">français</a>
-          <a href="../../it/troubleshooting/" hreflang="it">italiano</a>
-          <a href="../../ja/troubleshooting/" hreflang="ja">日本語</a>
-          <a href="../../ko/troubleshooting/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/troubleshooting/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/troubleshooting/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/troubleshooting/" hreflang="pl">polski</a>
-          <a href="../../ru/troubleshooting/" hreflang="ru">русский</a>
-          <a href="../../sv/troubleshooting/" hreflang="sv">svenska</a>
-          <a href="../../nb/troubleshooting/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/troubleshooting/" hreflang="tr">Türkçe</a>
-          <a href="../../da/troubleshooting/" hreflang="da">dansk</a>
-          <a href="../../fi/troubleshooting/" hreflang="fi">suomi</a>
-          <a href="../../el/troubleshooting/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/troubleshooting/" hreflang="hu">magyar</a>
-          <a href="../../sk/troubleshooting/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/troubleshooting/" hreflang="cs">čeština</a>
-          <a href="../../uk/troubleshooting/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Dokumentation durchsuchen</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Dokumentation durchsuchen" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigationsmenü">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Startseite</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Installation</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Aktualisieren</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Benutzung</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Bedienung</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Spiele und Apps</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Medien</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Einstellungen</a>
-                  </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Fehlerbehebung</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Es startet nicht oder kehrt zum Dashboard der Konsole zurück</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-game-or-app-is-missing">Ein Spiel oder eine App fehlt</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#an-add-on-save-or-downloaded-video-is-missing">Ein Add-on, Spielstand oder heruntergeladenes Video fehlt</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-box-art-or-the-theme-is-missing">Das Cover oder das Thema fehlt</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-video-doesnt-play">Ein Video wird nicht abgespielt</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-media-server-isnt-listed">Ein Medienserver wird nicht aufgeführt</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#starting-afresh">Von vorn beginnen</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Probleme und Ideen</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Mitwirken</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Übersetzen</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">Entwicklung</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobiles Navigationsmenü">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentation"></a></li>
-      <li class="breadcrumb-item active">Fehlerbehebung</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.de.md">Bearbeiten auf Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="troubleshooting">Fehlerbehebung<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+    <details open=""><summary>Fehlerbehebung</summary>
+    <nav aria-label="Dokumentation">
+    <a href="../install/">Installation</a>
+    <a href="../updating/">Aktualisieren</a>
+    <a href="../pc/">Auf einem PC</a>
+    <h2>Benutzung</h2>
+    <a href="../getting-around/">Bedienung</a>
+    <a href="../games-and-apps/">Spiele und Apps</a>
+    <a href="../store/">Der Store</a>
+    <a href="../media/">Medien</a>
+    <a href="../settings/">Einstellungen</a>
+    <div class="gap"></div>
+    <a href="./" aria-current="page">Fehlerbehebung</a>
+    <a href="../issues/">Probleme und Ideen</a><div class="gap"></div>
+    <a href="../contributing/">Mitwirken</a>
+    <a href="../translating/">Übersetzen</a>
+    <a href="../development/">Entwicklung</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="troubleshooting">Fehlerbehebung<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
 <h2 id="it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Es startet nicht oder kehrt zum Dashboard der Konsole zurück<a class="headerlink" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard" title="Permanent link">¶</a></h2>
 <ul>
-<li>Prüfen Sie, ob der Ordner alles aus dem Basispaket enthält (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> und den Rest) und die Dateien des Updates darüber (<code>Silverdash360.dll</code>, <code>AppManifest.xaml</code>, <code>XboxAppManifest.xml</code>). Siehe <a href="../install/">Installation</a>.</li>
-<li>Eine selbst erstellte Laufzeitumgebung muss aus Plex v0.0.0.7 stammen: siehe <a href="../development/#the-runtime">Die Laufzeitumgebung</a>.</li>
+<li>Prüfen Sie, ob der Ordner alle Dateien aus <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> enthält, etwa <code>default.xex</code>, <code>Silverdash360.dll</code>, die Dateien, die auf <code>.ni.dll</code> enden, und die Ordner <code>Fonts</code> und <code>ssl</code>. Fehlt eine Datei, hilft es, den ganzen Inhalt der ZIP-Datei noch einmal über den Ordner zu kopieren. Siehe <a href="../install/">Installation</a>.</li>
 <li>Auf der Konsole muss Homebrew laufen.</li>
+<li>Wenn es noch startete, bevor Sie ein Plug-in hinzugefügt oder den Dashboard-Stil geändert haben, lesen Sie den nächsten Abschnitt. Wenn nur nichts zu sehen ist, siehe <a href="#no-picture-after-changing-the-display-mode">Kein Bild</a>.</li>
+<li><code>default.log</code> neben <code>default.xex</code> zeigt, wie weit es gekommen ist: siehe <a href="#logs">Protokolle</a>.</li>
 </ul>
+<h2 id="it-stopped-starting-after-a-plugin-or-a-dashboard-style">Es startet nach einem Plug-in oder Dashboard-Stil nicht mehr<a class="headerlink" href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style" title="Permanent link">¶</a></h2>
+<p>Legen Sie über FTP oder an einem PC eine leere Datei mit einem dieser Namen neben <code>default.xex</code> und starten Sie es erneut:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Datei</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins-off</code></td>
+<td>Startet ohne Plug-ins</td>
+</tr>
+<tr>
+<td><code>shell-hub</code></td>
+<td>Startet mit dem eigenen Hub von Silverdash360, egal was bei <strong>Dashboard-Stil</strong> eingestellt ist</td>
+</tr>
+</tbody>
+</table></div>
+<p>Schalten Sie dann das Plug-in in den Einstellungen aus, wählen Sie dort einen anderen Stil oder entfernen Sie das Plug-in im Store, und löschen Sie die Datei. Bis sie gelöscht ist, läuft jeder Start ohne sie.</p>
+<p>Die Namen haben keine Endung: Windows hängt an eine neue Datei möglicherweise <code>.txt</code> an. Schalten Sie im Explorer <strong>Dateinamenerweiterungen</strong> ein, um das zu sehen.</p>
+<h2 id="it-starts-twice-after-adding-a-plugin">Es startet nach dem Hinzufügen eines Plug-ins zweimal<a class="headerlink" href="#it-starts-twice-after-adding-a-plugin" title="Permanent link">¶</a></h2>
+<p>Neue und aktualisierte Plug-ins und Dashboard-Stile werden für die Konsole kompiliert, wenn sie zum ersten Mal verwendet werden. Silverdash360 zeigt an, welche es sind, kompiliert sie alle und startet von selbst neu. Lassen Sie die Konsole so lange eingeschaltet. Das geschieht einmal für jede Version eines Plug-ins und einmal für alle, nachdem Silverdash360 selbst aktualisiert wurde.</p>
+<p>Für jedes gibt es höchstens zwei Versuche. Eines, das sich nicht kompilieren lässt, läuft trotzdem, nur langsamer.</p>
+<h2 id="no-picture-after-changing-the-display-mode">Kein Bild nach dem Ändern des Anzeigemodus<a class="headerlink" href="#no-picture-after-changing-the-display-mode" title="Permanent link">¶</a></h2>
+<p>Eine neue Auflösung wird nach 10 Sekunden auf die alte zurückgesetzt, wenn Sie nicht bestätigen, dass Sie sie sehen. Warten Sie also zuerst ab.</p>
+<p>Ein Modus, den Sie behalten haben, wird bei jedem Start von Silverdash360 verwendet, auch wenn die Konsole inzwischen an einem anderen Fernseher hängt. Kann dieser ihn nicht anzeigen, verschwindet das Bild, wenn Silverdash360 startet, und kommt in anderen Apps wieder. Löschen Sie <code>display-mode.txt</code> im Ordner <code>Data</code>, um zur Einstellung der Konsole zurückzukehren. Wenn der <a href="../settings/#debug-server">Debug-Server</a> eingeschaltet ist, bewirkt <code>display.clear</code> dasselbe von einem PC aus.</p>
 <h2 id="a-game-or-app-is-missing">Ein Spiel oder eine App fehlt<a class="headerlink" href="#a-game-or-app-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>Die Regale zeigen nur installierte Titel. BACK im Regal, <strong>Anzeigen</strong>, <strong>Alles</strong> zeigt auch den Rest.</li>
@@ -222,6 +154,11 @@
 </ul>
 <h2 id="an-add-on-save-or-downloaded-video-is-missing">Ein Add-on, Spielstand oder heruntergeladenes Video fehlt<a class="headerlink" href="#an-add-on-save-or-downloaded-video-is-missing" title="Permanent link">¶</a></h2>
 <p>Ein Start sucht nur nach neuen Spielen, Apps und Themen. Die Add-ons, Updates und Spielstände eines Titels werden erneut gelesen, wenn Sie seine Seite öffnen; <strong>Bibliothek aktualisieren</strong> in den Einstellungen liest alles, auch heruntergeladene Videos.</p>
+<h2 id="art-the-store-or-updates-dont-load">Cover, der Store oder Updates werden nicht geladen<a class="headerlink" href="#art-the-store-or-updates-dont-load" title="Permanent link">¶</a></h2>
+<ul>
+<li>Prüfen Sie Datum und Uhrzeit der Konsole. Sichere Verbindungen werden abgelehnt, wenn die Uhr um Jahre falsch geht, was vorkommt, wenn eine Konsole ohne Strom war. <strong>Uhr über das Internet stellen</strong> in den Einstellungen, standardmäßig eingeschaltet, stellt sie, wenn ihre Zeit älter ist als Ihre Version von Silverdash360; eine falsche Uhr, deren Zeit danach liegt, wird nicht bemerkt. Stellen Sie sie dann in den Einstellungen der Konsole.</li>
+<li>Die Konsole muss mit dem Internet verbunden sein. Xbox LIVE braucht sie nicht, und Xbox LIVE kann blockiert bleiben.</li>
+</ul>
 <h2 id="the-box-art-or-the-theme-is-missing">Das Cover oder das Thema fehlt<a class="headerlink" href="#the-box-art-or-the-theme-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>Cover kommen von x360db, sonst vom Xbox Marketplace, wenn ein Titel zum ersten Mal angezeigt wird, die Konsole braucht also einmal Internet. Ein Titel, den keiner von beiden hat, bekommt ein Cover seiner Art.</li>
@@ -229,12 +166,16 @@
 <li>Jedes Profil hat sein eigenes Thema, und „niemand angemeldet“ auch: siehe <a href="../settings/#themes">Themen</a>.</li>
 </ul>
 <h2 id="a-video-doesnt-play">Ein Video wird nicht abgespielt<a class="headerlink" href="#a-video-doesnt-play" title="Permanent link">¶</a></h2>
-<p>Unter <a href="../media/#formats">Medien</a> stehen die Formate, die die Konsole abspielt. MKV- und AVI-Dateien werden aufgeführt, können aber nicht abgespielt werden.</p>
+<ul>
+<li><strong>Dieses Video ist kopiergeschützt</strong>: Manche auf Xbox LIVE gekauften Videos sind verschlüsselt, und nur das eigene Dashboard der Konsole kann sie abspielen.</li>
+<li>Unter <a href="../media/#formats">Medien</a> stehen die Formate. Eine abgeblendet aufgeführte Datei hat eines, das Silverdash360 nicht abspielen kann, etwa RealMedia.</li>
+<li>Die Konsole dekodiert Videos ohne Hilfe ihres Grafikchips, daher können 1080p-Dateien mit hoher Bitrate ruckeln. Eine 720p-Version der Datei läuft flüssiger.</li>
+</ul>
 <h2 id="a-media-server-isnt-listed">Ein Medienserver wird nicht aufgeführt<a class="headerlink" href="#a-media-server-isnt-listed" title="Permanent link">¶</a></h2>
 <p>Siehe <a href="../media/#media-servers">Medienserver</a>.</p>
 <h2 id="starting-afresh">Von vorn beginnen<a class="headerlink" href="#starting-afresh" title="Permanent link">¶</a></h2>
 <p>Silverdash360 speichert seine Einstellungen, die gelesene Bibliothek, die Cover und seine Protokolle im Ordner <code>Data</code> neben seiner <code>default.xex</code>. Löschen Sie den Ordner oder eine Datei darin, um ohne sie zu starten:</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>In <code>Data</code></th>
@@ -253,6 +194,22 @@
 <tr>
 <td><code>Profiles</code></td>
 <td>Die eigenen Pakete jedes Profils, etwa seine Spielstände und Themen, eine Datei pro Profil</td>
+</tr>
+<tr>
+<td><code>recent.txt</code></td>
+<td>Was Sie zuletzt aus Silverdash360 gespielt haben</td>
+</tr>
+<tr>
+<td><code>Plugins</code></td>
+<td>Was jedes Plug-in speichert, ein Ordner pro Plug-in</td>
+</tr>
+<tr>
+<td><code>store-index.json</code></td>
+<td>Die Liste der Apps im Store, wie zuletzt heruntergeladen</td>
+</tr>
+<tr>
+<td><code>display-mode.txt</code></td>
+<td>Ein von Ihnen behaltener Anzeigemodus, den die Einstellungen der Konsole nicht speichern können</td>
 </tr>
 <tr>
 <td><code>ThemeChoice</code></td>
@@ -275,64 +232,126 @@
 <td>Die heruntergeladenen Cover und Store-Details</td>
 </tr>
 <tr>
+<td><code>Screenshots</code></td>
+<td>Über den Debug-Server aufgenommene Screenshots</td>
+</tr>
+<tr>
 <td><code>Logs</code></td>
-<td>Was es getan hat: <code>silverdash.log</code> für diesen Lauf, <code>silverdash.log.last</code> für den davor</td>
+<td>Was es getan hat: siehe <a href="#logs">Protokolle</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="logs">Protokolle<a class="headerlink" href="#logs" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>Data\Logs\silverdash.log</code> enthält, was Silverdash360 in diesem Lauf getan hat, und <code>silverdash.log.last</code>, was es im Lauf davor getan hat. Sie werden laufend geschrieben und sind daher auch nach einem Absturz bis zu diesem Punkt vollständig.</li>
+<li><code>default.log</code> neben <code>default.xex</code> enthält dieselben Zeilen und die der Laufzeitumgebung, schon bevor Silverdash360 selbst läuft. Dort sehen Sie nach, wenn es nicht startet. Das aus dem Lauf davor ist <code>default.log.last</code>.</li>
+<li>Wenn sich Silverdash360 wegen eines Fehlers von selbst beendet, zeigt die Konsole eine Meldung mit der Ursache, dem Exitcode und dem Protokoll, in dem Sie nachsehen können: sofort oder beim nächsten Start von Silverdash360. Ein Foto davon hilft in einer Problemmeldung. Manche Abstürze hinterlassen keine Meldung, nur das Protokoll.</li>
+</ul>
+<h2 id="whats-in-the-folder">Was im Ordner liegt<a class="headerlink" href="#whats-in-the-folder" title="Permanent link">¶</a></h2>
+<p>Der Ordner enthält Silverdash360 und alles, worauf es läuft. Neben den Dateien aus der ZIP-Datei kann er Folgendes enthalten:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Im Ordner</th>
+<th></th>
+<th>Kann gelöscht werden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data</code></td>
+<td>Ihre Einstellungen, Ihre Bibliothek und die Cover: siehe <a href="#starting-afresh">Von vorn beginnen</a></td>
+<td>Ja, aber es beginnt dann von vorn</td>
+</tr>
+<tr>
+<td><code>bak</code></td>
+<td>Die Version vor dem letzten Update: siehe <a href="#going-back-to-the-version-before">Zurückkehren</a></td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><code>last-exit.txt</code></td>
+<td>Warum sich der letzte Lauf von selbst beendet hat, für die Meldung beim nächsten Start, der die Datei löscht</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><code>default.log.last</code></td>
+<td><code>default.log</code> aus dem Lauf davor</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><code>_release</code></td>
+<td>Ein Update, das gerade entpackt wird</td>
+<td>Ja, solange kein Update läuft. Jeder Start löscht ihn</td>
+</tr>
+<tr>
+<td><code>_update</code></td>
+<td>Ein Build, den die Werkzeuge der Entwickler geschickt haben</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><code>aot</code></td>
+<td>Für diese Konsole kompilierte Plug-ins</td>
+<td>Ja. Sie werden bei der nächsten Verwendung neu kompiliert</td>
+</tr>
+<tr>
+<td><code>Plugins</code>, <code>Shells</code></td>
+<td>Plug-ins und Dashboard-Stile</td>
+<td>Nur um sie zu entfernen. Bei denen, die der Store installiert hat, erledigt er das</td>
+</tr>
+</tbody>
+</table></div>
+<p>Behalten Sie den Rest: die <code>.dll</code>-Dateien, auch die mit <code>.ni.dll</code>, <code>Assets</code>, <code>Fonts</code>, <code>ssl</code> (die Zertifikate, mit denen sichere Verbindungen geprüft werden) sowie <code>files.txt</code> und <code>ni.txt</code>, die Listen, nach denen sich ein Update richtet.</p>
+<h2 id="going-back-to-the-version-before">Zur vorherigen Version zurückkehren<a class="headerlink" href="#going-back-to-the-version-before" title="Permanent link">¶</a></h2>
+<p>Ein Update legt die Version, die es ersetzt, in den Ordner <code>bak</code> neben <code>default.xex</code>. So kehren Sie über FTP von einem PC aus oder mit einem Dateimanager auf der Konsole zu ihr zurück, während Silverdash360 nicht läuft:</p>
+<ol>
+<li>Löschen Sie im Ordner <code>Silverdash360</code> die <code>default.xex</code> und alle <code>.dll</code>-Dateien daneben.</li>
+<li>Kopieren Sie alles aus <code>bak</code> in den Ordner <code>Silverdash360</code> und ersetzen Sie die vorhandenen Dateien.</li>
+<li>Starten Sie <code>default.xex</code>.</li>
+</ol>
+<p>Ihre Einstellungen in <code>Data</code> bleiben. <code>bak</code> behält nur die letzte Version, bis zum nächsten Update. Wenn Sie aktualisieren, indem Sie Dateien von einem PC kopieren, landen dort nur übrig gebliebene Bibliotheken. Kopieren Sie den Ordner also vorher von der Konsole herunter, wenn Sie vielleicht zurückkehren möchten.</p>
+<h3 id="going-back-to-050">Zu 0.5.0, der Silverlight-Version<a class="headerlink" href="#going-back-to-050" title="Permanent link">¶</a></h3>
+<p>Nach dem Umstieg von 0.5.0 oder älter enthält <code>bak</code> die vollständige 0.5.1, die letzte Silverlight-Version: Mit den Schritten oben startet sie wieder. Sie bietet die neue Version auf ihrem Update-Bildschirm an; <strong>Diese Version überspringen</strong> sorgt dort dafür, dass sie nicht mehr fragt. Nach dem ersten eigenen Update der neuen Version ist sie nicht mehr in <code>bak</code>. Kopieren Sie danach das alte Basispaket mit <code>Silverdash360-0.5.0.zip</code> aus den <a href="https://github.com/Digiex/Silverdash360/releases">Veröffentlichungen</a> in einen eigenen Ordner, nicht über die neue Version.</p>
+<h2 id="in-xenia">In xenia<a class="headerlink" href="#in-xenia" title="Permanent link">¶</a></h2>
+<p>Im Emulator xenia läuft Silverdash360, um sich umzusehen, aber nicht alles funktioniert dort: Niemand ist angemeldet, der Store hat kein Laufwerk zum Installieren, die Tastatur der Konsole öffnet sich nicht, und die Seite Anzeige in den <strong>Systemeinstellungen</strong> kann den Lauf beenden.</p>
+<h2 id="still-stuck">Immer noch ein Problem?<a class="headerlink" href="#still-stuck" title="Permanent link">¶</a></h2>
 <p>Wenn nichts davon hilft, <a href="../issues/#reporting-a-problem">melden Sie das Problem</a> auf GitHub; <code>Logs\silverdash.log.last</code> aus dem Lauf, bei dem etwas schiefging, hilft.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../settings/" class="btn btn-neutral float-left" title="Einstellungen"><span class="icon icon-circle-arrow-left"></span> Zurück</a>
-        <a href="../issues/" class="btn btn-neutral float-right" title="Probleme und Ideen">Weiter <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Erstellt mit <a href="https://www.mkdocs.org/">MkDocs</a> mit einem <a href="https://github.com/readthedocs/sphinx_rtd_theme">Theme</a> von <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../settings/" style="color: #fcfcfc">« Zurück</a></span>
-    
-    
-      <span><a href="../issues/" style="color: #fcfcfc">Weiter »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="Zurück, Weiter"><a rel="prev" href="../settings/"><small>Zurück</small>Einstellungen</a><a rel="next" href="../issues/"><small>Weiter</small>Probleme und Ideen</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.de.md">Bearbeiten auf GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Auf dieser Seite">
+    <h2>Auf dieser Seite</h2>
+    <a href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Es startet nicht oder kehrt zum Dashboard der Konsole zurück</a>
+    <a href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style">Es startet nach einem Plug-in oder Dashboard-Stil nicht mehr</a>
+    <a href="#it-starts-twice-after-adding-a-plugin">Es startet nach dem Hinzufügen eines Plug-ins zweimal</a>
+    <a href="#no-picture-after-changing-the-display-mode">Kein Bild nach dem Ändern des Anzeigemodus</a>
+    <a href="#a-game-or-app-is-missing">Ein Spiel oder eine App fehlt</a>
+    <a href="#an-add-on-save-or-downloaded-video-is-missing">Ein Add-on, Spielstand oder heruntergeladenes Video fehlt</a>
+    <a href="#art-the-store-or-updates-dont-load">Cover, der Store oder Updates werden nicht geladen</a>
+    <a href="#the-box-art-or-the-theme-is-missing">Das Cover oder das Thema fehlt</a>
+    <a href="#a-video-doesnt-play">Ein Video wird nicht abgespielt</a>
+    <a href="#a-media-server-isnt-listed">Ein Medienserver wird nicht aufgeführt</a>
+    <a href="#starting-afresh">Von vorn beginnen</a>
+    <a href="#logs">Protokolle</a>
+    <a href="#whats-in-the-folder">Was im Ordner liegt</a>
+    <a href="#going-back-to-the-version-before">Zur vorherigen Version zurückkehren</a>
+    <a class="sub" href="#going-back-to-050">Zu 0.5.0, der Silverlight-Version</a>
+    <a href="#in-xenia">In xenia</a>
+    <a href="#still-stuck">Immer noch ein Problem?</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>auswählen</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Suche</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Sprache</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>Bereiche</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Apps", "games": "Spiele", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "de", "none": "Keine Ergebnisse gefunden", "plugins": "Plug-ins", "shells": "Stile", "store": "https://digiex.github.io/Silverdash360-Store/?lang=de"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

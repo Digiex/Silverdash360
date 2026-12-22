@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="zh_CN"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/zh_CN/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>开发 - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "\u5f00\u53d1";
-        var mkdocs_page_input_path = "development.zh_CN.md";
-        var mkdocs_page_url = "/Silverdash360/zh_CN/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="zh-Hans"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开发 - Silverdash360</title>
   <meta name="description" content="Xbox 360 的操作面板">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/zh_CN/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">开发</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">主页</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=zh_CN">商店</a>
+    <a href="../install/" aria-current="true">文档</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">制作应用</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">语言</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN" selected="">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" title="在此输入搜索词">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN" selected="">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">搜索文档</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="搜索文档" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">主页</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">安装</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">更新</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">使用</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">基本操作</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">游戏和应用程序</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">媒体</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">设置</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">故障排除</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">问题和建议</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">参与贡献</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">翻译</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">开发</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">构建</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">运行时</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">版本</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">文档</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">调试服务器和测试</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">在 xenia-edge 中运行</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">文档的屏幕截图</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">测试收藏库</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">工作原理</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">扩展</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="移动版导航菜单">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="文档"></a></li>
-      <li class="breadcrumb-item active">开发</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.zh_CN.md">编辑于 Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">开发<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360 是用 C# 和 XAML 为 Xbox 360 的 Silverlight 平台编写的，并用 <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK 构建。</p>
+    <details open=""><summary>开发</summary>
+    <nav aria-label="文档">
+    <a href="../install/">安装</a>
+    <a href="../updating/">更新</a>
+    <a href="../pc/">在 PC 上使用</a>
+    <h2>使用</h2>
+    <a href="../getting-around/">基本操作</a>
+    <a href="../games-and-apps/">游戏和应用程序</a>
+    <a href="../store/">商店</a>
+    <a href="../media/">媒体</a>
+    <a href="../settings/">设置</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">故障排除</a>
+    <a href="../issues/">问题和建议</a><div class="gap"></div>
+    <a href="../contributing/">参与贡献</a>
+    <a href="../translating/">翻译</a>
+    <a href="./" aria-current="page">开发</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">开发<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360 是基于 .NET 10 和 Avalonia 的 C# 和 XAML，用 <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a> 为 Xbox 360 构建。</p>
 <h2 id="building">构建<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>你需要 Silverlight360 所需的一切（请参阅其 <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">入门指南</a>），包括运行时配置文件（请参阅 <a href="#the-runtime">运行时</a>）。首先，在克隆仓库后，在 PowerShell 中运行一次：</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>你需要 Windows、<a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> 和 Xbox360ADK。请把 Xbox360ADK 放在此仓库旁边名为 <code>Xbox360ADK</code> 的文件夹中，或放在任意位置，并用 <code>ADK360</code> 环境变量指明其文件夹。套件 <a href="https://github.com/Digiex/Xbox360ADK/releases">版本页面</a> 上的 zip 已包含构建好的主机运行时；如果是克隆其仓库，则需要 <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">从源代码构建</a> 运行时。预先编译还需要 <a href="https://github.com/has207/xenia-edge">xenia-edge</a>，只需在套件的文件夹中用 PowerShell 告诉套件一次它的位置：</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>它会查找 Silverlight360：<code>-Sdk &lt;folder&gt;</code>、<code>SILVERLIGHT360</code> 环境变量、上次的配置，或此仓库旁边的 <code>Silverlight360</code> 克隆；都没有时，它会提议把它克隆到那里（<code>-CloneSdk</code> 则不询问）。接着它会运行 Silverlight360 自身的 <code>tools\Configure.ps1</code>，检查 MSBuild、Silverlight 3 SDK 和运行时配置文件，获取 XboxNGen 并查找 xenia-edge（或提议下载它）；<code>-MsBuild</code>、<code>-Xenia</code>、<code>-DonorApp</code>、<code>-Tag</code>、<code>-DownloadXenia</code>、<code>-SkipXboxNGen</code> 和 <code>-NonInteractive</code> 会传给它。然后它会下载 <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> 的版本（包需要它才能使用 HTTPS），用其 SHA-256 校验，并解压到 <code>lib\Silverlight360.Https</code>（git 会忽略它）。最后它会检查此仓库其他工具需要的东西，这些全都是可选的，构建完全不需要：<code>tools\deploy.py</code>、<code>tools\screenshot.py</code> 和测试需要 Python 3.7 或更高版本，<code>tools\Release.ps1</code> 需要 GitHub CLI，文档需要 MkDocs。它找到的内容会写入 <code>config.json</code>（git 会忽略它），因此其他工具不需要 <code>-Sdk</code>；<code>.\tools\Configure.ps1 -Show</code> 会把它打印出来。安装了它报告缺少的东西后，或要更新 XboxNGen 时，请再运行一次。</p>
-<p>然后：</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>然后，在同一个文件夹中：</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>每个构建都是以下两种之一：</p>
+<p>包位于 <code>src\Silverdash360\bin\Release\xbox\</code>：Silverdash360 运行所需的一切都在其中，因此只需把该文件夹复制到主机上，并启动其中的 <code>default.xex</code>。</p>
 <ul>
-<li><code>-Debug</code> 启动时调试服务器为开启（请参阅下文），输出到 <code>src\Silverdash360\bin\Debug\xbox\</code>。<code>tools\deploy.py</code>、<code>tools\Run.ps1</code> 和测试会使用它。</li>
-<li><code>-Release</code> 启动时调试服务器为关闭，直到 设置 &gt; <strong>调试服务器</strong> 开启它，输出到 <code>src\Silverdash360\bin\Release\xbox\</code>。提供给他人的构建就是这种。<code>tools\Run.ps1 -Release</code> 会运行它。</li>
+<li><code>-Aot</code> 会预先把代码编译为原生映像，即 <code>.ni.dll</code> 文件。编译器是主机自身的，因此它在 xenia 中运行，或用 <code>-CompileOn Devkit</code> 在开发机上运行。<code>aot-assemblies.txt</code> 列出要编译的程序集，<code>app.aotprofile</code> 则列出方法。请参阅套件的 <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a> 页面。</li>
+<li>不使用它时，构建更快，也不需要 xenia，但主机会在运行时才编译代码：Silverdash360 这样启动需要 18 秒，而预先编译后约为 5 秒。</li>
+<li>调试服务器默认关闭，直到在 设置 &gt; <strong>调试服务器</strong> 开启它。在 <code>default.xex</code> 旁边放一个名为 <code>debug-server</code> 的文件，只要文件还在，每次运行都会开启它，供测试使用。它没有密码，因此给其他人的构建中不要包含这个文件。</li>
 </ul>
-<p>两者都会用 <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> 将 <code>Silverdash360.dll</code> 编译为原生映像 <code>Silverdash360.ni.dll</code>（与 SDK 的 <code>Build-XboxApp.ps1</code> 默认的做法相同；请参阅其 <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">原生映像</a> 页面），让仪表板的代码以编译后的形式运行，而不是通过运行时的 IL 解释器：在主机上，其基准测试的速度快了数十到数百倍。这会运行 <code>tools\Configure.ps1</code> 设置的 <a href="https://github.com/has207/xenia-edge">xenia-edge</a>（提交 1198c6b 或更高版本）一分钟左右，且在另一个 xenia-edge 运行时无法进行。<code>-NoNGen</code> 会在不制作映像的情况下构建，速度更快；该包会以解释方式运行。映像未经签名，而 Silverdash360 运行的主机允许这样做。</p>
-<p>映像与制作它的 <code>Silverdash360.dll</code> 完全绑定：留在较新的 <code>Silverdash360.dll</code> 旁边的旧映像，会让运行时在启动时停止。构建一定会有匹配的映像，或者完全没有，而当 <code>tools\deploy.py</code>、<code>tools\Run.ps1 -Install</code> 和应用内更新所放入的内容没有映像时，它们会将已安装的映像重命名或删除。加载映像时，设置中会列出 <strong>XboxNGen</strong>，这是 XboxNGen 的许可证所要求的。</p>
-<p><code>-AppOnly</code> 只会将 Silverdash360 自身的文件写入 <code>bin\&lt;Debug|Release&gt;\app\</code>，不含运行时，但包含原生映像。映像会先在整个包中制作，该包会留在 <code>bin\&lt;Debug|Release&gt;\xbox\</code> 中，且只适用于从与 SDK 配置文件相同的捐赠应用程序所制作的运行时（Plex 的，与基础包相同）；<code>-NoNGen</code> 会将它省略。<code>-Sdk</code> 可选择 <code>Configure.ps1</code> 找到的 SDK 以外的其他 SDK，与 <code>SILVERLIGHT360</code> 环境变量的作用相同。</p>
-<p>包会以 SDK 运行时配置文件来源的项目（默认为 Plex）的身份运行，因此启动方式与该应用程序相同。调试服务器在端口 4601 上监听，没有密码，这就是 Release 构建将它关闭的原因：开启它会让网络上的任何人都能控制仪表板。</p>
-<h2 id="the-runtime">运行时<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360 在主机自身的应用程序所附带的 Silverlight 平台上运行：运行时（<code>default.xex</code>、<code>xcoreclr.dll</code>、<code>agcore.dll</code> 等）及其框架程序集。它们属于 Microsoft 和捐赠应用程序，因此 GitHub 上的版本只包含 Silverdash360 自身的文件，用户则从 <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex 帖子</a> 的基础包获取运行时（请参阅 <a href="../install/">安装</a>）。如需构建 Silverdash360 或制作基础包，请从已解压的 Xbox 360 版 Plex 应用程序 0.0.0.7 版自行制作运行时；<a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360 入门指南</a> 说明了从哪里获取以及如何解压。在 Silverlight360 文件夹中的 PowerShell 运行：</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>运行时就是它制作的 <code>runtime\plex-2015\package</code> 文件夹，只需制作一次，适用于 Silverdash360 的每个版本。构建会把它与 Silverdash360 的文件放在一起；把版本 zip 中的文件复制到该文件夹的副本上也一样。包的 <code>default.xex</code> 是平台的，经过修改以去掉捐赠应用程序的项目，因此只能在能运行自制程序的主机上启动。</p>
-<h2 id="releases">版本<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p><code>Release.ps1</code> 会制作 Silverdash360 自身文件的 Release 构建（<code>Build.ps1 -Release -AppOnly</code>，即 SDK 的 <code>XboxAppOnly</code> 列出的文件），将它们连同 <code>INSTALL.txt</code> 压缩成 zip，并在 GitHub Releases 上发布，以上个版本之后的提交作为说明。zip 中没有 <code>default.xex</code>、运行时或框架程序集，也没有它们的映像：这些属于 Microsoft 和捐赠应用程序，若其中有任何一个，脚本就会停止，因此安装的人要把它覆盖在基础包或自己的运行时配置文件上。</p>
-<p>zip 中也一定会有其 <code>Silverdash360.dll</code> 的原生映像（由构建在整个 Release 包中制作），以及 <code>NativeImage.txt</code>，即制作映像时所针对的运行时：运行时的每个原生映像和 <code>xcoreclr.dll</code>，以及各自的大小。基础包的运行时就是这个（Plex 的）。应用内更新只有在仪表板文件夹中的文件与记录一致时，才会安装映像；否则会将映像省略，仪表板会以解释方式运行。<code>INSTALL.txt</code> 会说明在其他运行时上要手动将它省略。</p>
-<p>每个版本的版本号都比上一个高，并标记为 <code>v&lt;version&gt;</code>。当 <code>Silverdash360.csproj</code> 中的 <code>Silverdash360Version</code> 高于上一个版本时，就使用它，因此可以手动设置次版本或主版本；否则脚本会将上一个版本的修订号加一（或加在 <code>-Bump Minor</code> 或 <code>-Bump Major</code> 指定的部分）。新版本会提交到项目文件并推送该提交，让版本从它构建和标记；在此之前的所有内容都必须已提交并推送。版本的标题包含设置中显示的构建号。脚本需要已登录的 GitHub CLI (<code>gh</code>)。<code>-DryRun</code> 会显示版本、构建 zip 并显示说明，但不会提交、推送或发布。<code>-Highlight 'Huge performance improvements'</code> 会在说明顶部、提交的上方加入几行文字；更新界面会显示说明的前几行。<code>-NotesFile &lt;file&gt;</code> 会使用为仪表板用户编写的 Markdown 说明文件，而不是提交；更新界面会以纯文本显示其前 12 行，因此请把最重要的内容放在最前面，每项一行。</p>
-<p><code>.\tools\Release.ps1 -Console</code> 会制作 <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex 帖子</a> 提供的基础包，不会发布任何版本：整个 Release 包，包括运行时，放在一个 <code>Silverdash360</code> 文件夹中（<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>），用来复制到主机。它包含捐赠应用程序和 Microsoft 的文件，因此发布在 Digiex 上，而不是 GitHub 上。在文件夹旁边有 <code>install_updates.cmd</code> 和 <code>install_updates.command</code> (<code>tools\package</code>)，它们会下载最新的 GitHub 版本，并像仪表板自身的更新一样把其文件放入文件夹：用 GitHub 的 SHA-256 校验，不含 <code>INSTALL.txt</code>，并且在运行时与 <code>NativeImage.txt</code> 所列的不同时不放入原生映像。</p>
+<p>PC 版本是一个单独的项目：请参阅 <a href="../pc/#building-it">在 PC 上使用</a>。<a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> 记录了主机版本的由来和测量结果，<a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> 则介绍如何制作插件和仪表板样式。</p>
+<h2 id="releasing">发布<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>用即将发布的构建在主机上运行测试 (<code>tests/run_tests.py</code>)，包括零售版主机，并且全部通过。</li>
+<li><code>docs</code> 及其图片符合新版本的行为，并且项目文件中的 <code>Silverdash360Version</code> 是新版本。提交。</li>
+<li><code>AutoUpdate.zip</code> 来自 <code>silverlight-autoupdate</code> 分支（请参阅其 <code>AUTOUPDATE.md</code>），是 Silverlight 的最后一个版本，会把 0.5.0 或更早版本的主机迁移到这个版本；每次发布中它都相同。</li>
+<li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> 会把各个 zip 构建到 <code>dist</code> 中并进行检查：所有内容都已提交、版本高于上次发布的版本、包来自这次提交、原生映像和许可证都在其中，并且没有留下任何测试内容。<code>-Trial</code> 会把发现的问题改为警告，用于只留在你自己 PC 上的 zip。<code>.\tools\Release-Windows.ps1</code> 会以相同的检查构建 PC 版的 <code>Silverdash360-Windows-&lt;version&gt;.zip</code>（64 位 Windows，自带 .NET，并用 <code>files.txt</code> 列出每个文件）；PC 版的更新程序只接受这一个。</li>
+<li>填写 <code>dist\release-notes.md</code>。0.5.0 的更新界面会以纯文本显示前 12 行，因此要先写更新如何进行。</li>
+<li>为提交添加 <code>v&lt;version&gt;</code> 标签，推送标签，并将发布创建为草稿，附上四个 zip 及其 <code>.sha256</code> 文件。检查按名称排序时 <code>AutoUpdate.zip</code> 是否排在第一个：0.5.0 会使用它遇到的第一个 zip。</li>
+<li>公开之前先试用：在 PC 上运行一个像 GitHub 那样响应的服务器，并在主机上用其地址执行 <code>update.check</code>（0.5.1 上为 <code>update.url</code>，请参阅 <code>AUTOUPDATE.md</code>）。</li>
+<li>发布草稿。请保留 <code>Silverdash360-&lt;version&gt;-build.txt</code>：其中记录了构建此版本所用的提交和运行时。</li>
+</ol>
 <h2 id="the-documentation">文档<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>这个网站就是 <code>docs</code> 文件夹，用 <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>) 构建。推送到 <code>master</code> 且更改了它时，会将它发布到 GitHub Pages (<code>.github/workflows/docs.yml</code>)。如需预览：</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">调试服务器和测试<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>调试服务器开启时（Debug 构建从启动起就开启；Release 构建则在 设置 &gt; <strong>调试服务器</strong> 开启它之后），它会在 TCP 端口 4601 上接受命令，每个命令一行，并以一行 JSON 响应：收藏库的内容、直接调用的主机函数、内存、日志、屏幕上的内容、按钮按下、帧率，以及仪表板自身工作的基准测试。设置中会显示其地址。此设置会被保存，因此部署在已开启它的构建上的新构建，启动时也会开启它；它没有密码，因此开启时网络上的任何人都能控制仪表板。</p>
+<p>调试服务器开启时（在 设置 &gt; <strong>调试服务器</strong> 开启它之后；如果 <code>default.xex</code> 旁边有 <code>debug-server</code> 文件，则从启动起就开启），它会在 TCP 端口 4601 上接受命令，每个命令一行，并以一行 JSON 响应：收藏库的内容、直接调用的主机函数、内存、日志、屏幕上的内容、按钮按下、帧率，以及仪表板自身工作的基准测试。设置中会显示其地址。此设置会被保存，因此部署在已开启它的构建上的新构建，启动时也会开启它；它没有密码，因此开启时网络上的任何人都能控制仪表板。</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>它会找出仪表板的运行位置（否则为 <code>/Hdd1/Apps/Silverdash360</code>），只上传有更改的文件，通过暂存文件夹启动新构建，以免覆盖运行中的文件，检查它是否已启动，然后运行 <code>--</code> 之后指定的测试。请参阅 <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>。</p>
 <h2 id="running-in-xenia-edge">在 xenia-edge 中运行<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>完成构建后，在套件的文件夹中运行：</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p><code>-ContentRoot</code> 会为 xenia 提供专用的内容文件夹，让仪表板可以在一组已知的内容包上试用，而不影响 xenia 自己的内容（请参阅 <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>）。仪表板需要下列 XAM 函数，xenia-edge 目前还没有；它们位于 <code>pr-dashboard-content</code> 分支，准备向 xenia-edge 提出。</p>
-<table>
-<thead>
-<tr>
-<th>函数</th>
-<th>仪表板的用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>每个项目的每个内容包，与主机的操作面板列出的相同</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>内容包标头中的名称、说明和图片</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>启动内容包</td>
-</tr>
-</tbody>
-</table>
-<p>xenia 的硬盘只有其 <code>Content</code> 文件夹，因此从 <code>bin\Debug\xbox</code> 运行的构建无法保存其收藏库、图片或日志。如需让它保存，请将它安装在内容文件夹下：<code>-Install</code> 会把构建复制到 <code>&lt;ContentRoot&gt;\Silverdash360</code> 并从那里运行，仪表板会发现自己位于 <code>/Hdd1/Content/Silverdash360</code>，并把数据保存在旁边的 <code>Data</code> 中。<code>-Fresh</code> 会先删除那个 <code>Data</code>，就像全新安装一样。</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>它会在仪表板写入日志时随即显示，并在指定的秒数后停止 xenia。仪表板读取内容包时使用的主机函数，在较旧版本的 xenia-edge 中并不存在，因此请使用最新版本。在那里，系统设置无法读取主机的设置。</p>
+<p>xenia 会为它启动的项目提供单独的驱动器，因此仪表板无法得知自己从哪里运行，而 xenia 的硬盘只有其 <code>Content</code> 文件夹。如需让它保存设置、收藏库和图片，请把包复制到 xenia 内容文件夹中的 <code>Content\Silverdash360</code>，并从那里运行：仪表板会发现自己位于 <code>/Hdd1/Content/Silverdash360</code>，并把数据保存在旁边的 <code>Data</code> 中。删除 <code>Data</code> 即可像全新安装一样启动。</p>
 <h3 id="screenshots-for-the-docs">文档的屏幕截图<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code> 会从运行中的仪表板截取文档的屏幕截图；<code>tools/Screenshots.ps1</code> 会在 xenia 中进行，一次一种语言，就像主机设为该语言和使用该语言的国家一样，并使用测试收藏库的项目：</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p><code>tools/docs_screenshots.py</code> 会从主机上或 xenia 中运行且已开启调试服务器的仪表板截取文档的屏幕截图，一次一种语言。<code>--test-library</code> 会为此用测试收藏库的项目填满排列：</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>英文的是 <code>docs/images/&lt;name&gt;.webp</code>，其他语言的是 <code>&lt;name&gt;.&lt;language&gt;.webp</code>，由该语言的文档页面显示（<a href="../translating/#translating-the-docs">翻译文档</a>）。</p>
 <h3 id="the-test-library">测试收藏库<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>为了在安装内容很少的地方（例如 xenia）用任意大小的收藏库试用 UI，Debug 构建提供测试收藏库：为真实项目虚构的内容包，与主机自身的内容包一起列出。排列、筛选、搜索、存储和项目页面会把它们当作真实的内容包，其封面和详细信息也会按 Title ID 从 x360db 和 xdb 获取，与任何项目相同。它们并不存在于任何驱动器上，因此启动其中一个只会说明它在测试收藏库中，而且它们不会保存在收藏库缓存中。</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>为了在安装内容很少的地方（例如 xenia）用任意大小的收藏库试用 UI，这里提供测试收藏库：为真实项目虚构的内容包，与主机自身的内容包一起列出。排列、筛选、搜索、存储和项目页面会把它们当作真实的内容包，其封面和详细信息也会按 Title ID 从 x360db 和 xdb 获取，与任何项目相同。它们并不存在于任何驱动器上，因此启动其中一个只会说明它在测试收藏库中，而且它们不会保存在收藏库缓存中。</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code>（或调试服务器的 <code>library.test</code>，在主机上也可使用）接受每种类型的项目数量：Xbox 360 游戏、Arcade、特色游戏和 XNA、第一代 Xbox 游戏和应用程序，这里每种最多 50 个，或 <code>all</code> 表示全部，约 7,000 个，或 <code>off</code>。<code>library.test</code> 会立即重新读取收藏库。在 xenia 中，每种类型请保持在 300 个左右：超过时，xenia 会在读取收藏库期间以 "Overflowed stackpoints" 停止，主机则不会（主机上每种类型显示 1,000 个，约 3,800 个项目，与其自身的项目并列）。前 12 款游戏各有一个附加内容、一个游戏更新和一个存档，供项目页面的内容使用。它们位于专用的存储设备上，即排列选项中的 <strong>测试收藏库</strong>。</p>
+<p>它需要把 <code>tests/library/TestLibrary.tsv</code> 复制到 <code>default.xex</code> 旁边，因为包中没有这个文件。调试服务器的 <code>library.test</code> 接受每种类型的项目数量：Xbox 360 游戏、Arcade、特色游戏和 XNA、第一代 Xbox 游戏和应用程序，这里每种最多 50 个，或 <code>all</code> 表示全部，约 7,000 个，或 <code>off</code>。<code>library.test</code> 会立即重新读取收藏库。在 xenia 中，每种类型请保持在 300 个左右：超过时，xenia 会在读取收藏库期间以 "Overflowed stackpoints" 停止，主机则不会（主机上每种类型显示 1,000 个，约 3,800 个项目，与其自身的项目并列）。前 12 款游戏各有一个附加内容、一个游戏更新和一个存档，供项目页面的内容使用。它们位于专用的存储设备上，即排列选项中的 <strong>测试收藏库</strong>。</p>
 <p>这些项目位于 <code>tests/library/TestLibrary.tsv</code>，由 <code>tools/test_library.py</code> 制作：Xbox 360 游戏来自 x360db 的 <code>games.json</code>，第一代 Xbox 游戏来自 xdb，应用程序则来自已解压的应用程序转储（<code>--apps &lt;folder&gt;</code>，每个应用程序的文件夹及其 <code>default.xex</code>，用 xextool 读取）。再运行一次即可更新这些项目。</p>
-<p>如需在启动时登录档案，请在 <code>-ExtraArgs</code> 中传入 <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code>；xenia 会把收到的标志保存在其配置中，因此要清除那一行，才能再次以没有人登录的状态启动。仪表板运行时的登录和注销，使用 xenia 的 Profile 菜单。</p>
-<p>仪表板会把它所做的事以 <code>(DbgPrint) [Silverdash] ...</code> 写入 xenia 的日志。如需使用 FTP 服务器，请用 <code>--systemlink_transport=off</code> 运行（例如 <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>）：否则 xenia 的 System Link 模拟会承载仪表板的套接字，PC 上就不会有任何东西在监听。xenia 会把端口 21 移到 10021，而那里的硬盘只有其 <code>Content</code> 文件夹。</p>
+<p>如需在启动时登录档案，请用 <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> 启动 xenia；xenia 会把收到的标志保存在其配置中，因此要清除那一行，才能再次以没有人登录的状态启动。仪表板运行时的登录和注销，使用 xenia 的 Profile 菜单。</p>
+<p>如需使用调试服务器和 FTP 服务器，请用 <code>--systemlink_transport=off</code> 启动 xenia（如果它有这个选项）：否则 xenia 的 System Link 模拟会承载仪表板的套接字，PC 上就不会有任何东西在监听。xenia 会把端口 21 移到 10021，而那里的硬盘只有其 <code>Content</code> 文件夹。</p>
 <h2 id="how-it-works">工作原理<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>一切都是 C#。主机自身的函数通过按序号的 <code>DllImport</code> 调用，结构以固定的大端缓冲区传递：<code>NativeBuffer</code> 和 <code>BigEndian</code>，来自 Silverlight360 的通用库 Silverlight360.Common（<a href="https://digiex.github.io/Silverlight360/common-library/">其文档</a>），SDK 的构建会引用它，并把它与其自己的原生映像一起打包在 <code>Silverdash360.dll</code> 旁边。</p>
+<p>一切都是 C#。主机自身的函数通过按序号的 <code>DllImport</code> 调用，结构以固定的大端缓冲区传递：<code>Common/</code> 中的 <code>NativeBuffer</code> 和 <code>BigEndian</code>。主机上任何应用程序都通用的部分，即屏幕、手柄、指南、图块网格、屏幕键盘和媒体播放器，则来自 Xbox360ADK。</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>收藏库的读取方式与主机的操作面板相同：</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>元数据</strong>：对每个内容包使用 <code>XamContentGetMetaDataInternal</code>，获取名称、说明、发行商、版本、大小和缩略图。</li>
 <li><strong>档案</strong>：<code>XamUserGetSigninInfo</code>、用于玩家名片的 <code>XamUserReadProfileSettings</code>、<code>XamUserCreateTitlesPlayedEnumerator</code> 和 <code>XamUserCreateAchievementEnumerator</code>，以及用于游戏图标和玩家图片的 <code>XamReadTile</code>。</li>
 <li><strong>启动</strong>：在确认内容包没有部分下载或损坏后，用内容包的记录调用 <code>XamContentLaunchImageInternalEx</code>。来自 Apps 或 Games 文件夹的可执行文件，用 <code>XamLoaderLaunchTitleEx</code> 和标志 0 启动，并以其文件夹作为 D: 驱动器。</li>
-<li><strong>FTP</strong>：主机的 Winsock（<code>NetDll_socket</code>、<code>bind</code>、<code>listen</code>、<code>accept</code>...）在专用的线程上运行，并在驱动器的设备路径上使用内核的文件调用。</li>
+<li><strong>FTP</strong>：在专用的线程上使用 .NET 的阻塞式 <code>Socket</code>（<code>Services/NetSockets.cs</code>，经由 xsdk 在主机 Winsock 上的套接字），每次等待都是最多 250 毫秒的 <code>Poll</code>，因此关闭套接字就能让它停止；并在驱动器的设备路径上使用内核的文件调用。</li>
 </ol>
 <p><code>LibraryCache</code> 会把记录和标头元数据保存在仪表板安装文件夹的 <code>Data</code> 文件夹中：主机的内容包以及 Apps 和 Games 的可执行文件，无论谁登录都相同，保存在 <code>library.bin</code> 中；每个档案自己的内容包（其存档和主题）则保存在 <code>Profiles\&lt;offline XUID&gt;.bin</code> 中。只要档案的枚举找到了某个内容包，它就属于该档案，无论其记录中的 XUID 是什么。启动时会先显示已保存的收藏库，即主机的内容包加上已登录档案的内容包。接着只重新列出会启动游戏和应用程序的类型，以及光盘安装和主题：在主机上，每列出一种类型就要花费超过 2 秒，无论它有多少内容包，另外每个内容包约 16 毫秒，而这些类型的内容包只占数千个中的几百个。这九种类型会同时列出，每种一个线程，因为主机的枚举可以重叠：依次进行要 25 秒，同时进行只要 13 秒（调试服务器的 <code>library.types</code> 会为两者计时）。附加内容、存档、虚拟形象物品、视频等则保持已保存的状态；项目的页面会重新列出该项目的内容包（包含应用程序的附加内容，例如 Air Band，会保留在其中找到的内容），而设置中的 <strong>刷新收藏库</strong> 会列出所有内容。只有文件中没有记录的内容包才会读取其标头。没有人登录时，只会显示主机的内容包。从指南登录或注销档案时，只会更改档案的部分：读取新档案的文件和枚举，重新构建它和旧档案涉及的项目（只有游玩统计和存档更改时则复制），主机的内容包则保持不变。在刷新期间登录，会暂停刷新，直到显示档案为止。调试服务器的 <code>library.profile</code> 会逐步为该过程计时，并与完整构建的结果比对。读取收藏库、图片和 Marketplace 会在用户移动时暂停 (<code>UiIdle</code>)，而保存时会先写入新文件再替换旧文件，因此在中途启动游戏也不会丢失数据。</p>
 <p><strong>主题</strong>：正在使用的主题会按档案保存在 <code>Data\CurrentTheme\&lt;offline XUID&gt;</code> 中：其壁纸和从第一张壁纸算出的色彩，并用 <code>theme.txt</code> 指出主题的名称（<code>package:&lt;title&gt;/&lt;file&gt;</code> 或 <code>builtin:&lt;n&gt;</code>）。启动时只会读取档案的主题选择；当它指向保存的主题时，壁纸和色彩会从那里获取，不必挂载内容包或重新采样壁纸。主题文件不会更改，因此只需比对名称。内置主题的列表只有在主题选择器需要时，才会从 DashPack（主机上为 <code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code>）读取。在 Xbox 操作面板中制作的图片主题，会以原始像素而不是 JPEG 保存其壁纸：<code>RGB</code>、以大端字表示的宽度和高度，然后是逐行的红、绿、蓝字节；<code>WallpaperImage</code> 会在后台把它们转换为 <code>WriteableBitmap</code> 的像素。选择的主题也是每个档案各自的，没有人登录时也有自己的，保存在 <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code> 中；没有选择的档案会跟随 Xbox 操作面板的主题，而没有人登录时则是 Silverdash 自身的外观。编辑器中的主题按档案保存在 <code>Data\CustomTheme</code> 中，为所有人保存的则保存在 <code>Data\SavedThemes</code> 中。</p>
-<p><strong>媒体</strong>：平台的播放器只能从 URI 播放，因此仪表板会在主机自身通过 HTTP 将驱动器上的文件提供给它（端口 4602，每个 URL 中都有每次启动时生成的密钥）。媒体服务器的文件也会经过同一个服务器，因为播放器不会从其他机器播放。媒体服务器通过 SSDP 搜索找到，并通过其 ContentDirectory 浏览；<code>tests/dlna_server.py</code> 是一个用来试用的小型服务器。</p>
-<p><strong>图片</strong> (<code>Services/MarketplaceArt.cs</code>)：封面、背景、横幅和图标优先来自 <a href="https://github.com/xenia-manager/x360db">x360db</a>，即其在 GitHub Pages 上的副本（<code>titles/&lt;title ID&gt;/artwork/</code>；第一代 Xbox 游戏的图片位于其 Xbox Originals 版本之下，与 Marketplace 相同），保存为 <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>，用于尚未保存来自 Marketplace 版本的内容（已保存的 Marketplace 图片会保留）。x360db 没有的第一代 Xbox 游戏封面来自 <a href="https://github.com/xemu-project/xdb">xdb</a>，即其封面的 256 x 365 缩略图（<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>，因此 4D530002 是 <code>MS/002</code>），使用游戏自身的 ID，保存为 <code>xdb-boxartlg.jpg</code>；两者都没有时，以及屏幕截图，则来自 Xbox Marketplace（<code>download.xbox.com</code> 和目录，通过 HTTP）。项目的详细信息（其名称、说明、类型、开发商、发行商和发行日期）也来自 x360db 的 <code>info.json</code>，保存为 <code>x360db-info.json</code>，只有 x360db 没有的项目才来自目录。GitHub 只提供 HTTPS。平台的 <code>HttpWebRequest</code> 支持 HTTPS，但只能使用主机旧有的证书颁发机构（目前可连接到 <code>api.github.com</code> 和 GitHub Pages，但连接不到 <code>github.com</code> 或 <code>example.com</code>），而且只能在 UI 线程上使用，因此改为通过 <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>：基于 Mbed TLS、支持 TLS 1.2 和 1.3 的 libcurl，以 <code>https360.dll</code> 的形式与 <code>cacert.pem</code>（Mozilla 的根证书）一起放在 <code>default.xex</code> 旁边，通过项目引用的 <code>Silverlight360.Https.dll</code> 中的 <code>HttpsClient</code> 调用。应用程序以 16 MB 的堆启动它 (<code>App.xaml.cs</code>)，而不是库的 96 MB。<code>tools\Configure.ps1</code> 会从其 GitHub 版本下载它们，用其 SHA-256 校验，放入 <code>lib/Silverlight360.Https</code>（git 会忽略它）；更新的版本只需更改那里的 <code>$httpsVersion</code> 和 <code>$httpsSha256</code>。它加载于 0x8D000000，这是主机上 Silverlight 应用程序进程中空闲的基址。来源没有的文件会留下 <code>.missing</code> 标记，7 天后再次查询，而无法连接的来源会暂停 2 分钟，不会拖慢另一个来源。调试服务器的 <code>net.https &lt;url&gt;</code> 会通过 Silverlight360.Https 发出请求。<code>net.dropin</code> 会为 <code>https://</code> 注册 Silverlight360.Https 的替代组件 (<code>HttpsRequestCreator</code>)，直到仪表板重新启动，让 <code>net.fetch</code>（<code>HttpWebRequest</code>）和 <code>net.webclient</code>（<code>WebClient</code> GET，有正文时则为 POST）通过它进行；仪表板本身不会注册它。</p>
-<p><strong>系统设置</strong> (<code>Services/ConsoleSettings.cs</code>)：以 Xbox 操作面板的主机设置（dash 2.0.17559）的方式读取和写入：通过 <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> 访问 XConfig 设置（用户类别 3、Xbox 类别 7）、视频驱动程序的选项 (<code>VdSetOption</code>)、<code>XAudioSetSpeakerConfig</code>、<code>XamSetCountry</code>、<code>NtSetSystemTime</code>、<code>XamSetConsoleFriendlyName</code>，以及用于遥控器的系统控制器。网络设置（<code>Services/NetworkSettings.cs</code>、<code>Native/XNet.cs</code>）通过 xam 的网络配置（<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>，然后是 <code>XnpConfig</code>；xam 把它以加密形式保存在 XConfig 类别 5 中）以及无线网卡的选项（<code>XNetGetOpt</code>/<code>XNetSetOpt</code>）进行；网络统计用主机的套接字进行测量，即对 <code>x1ds.xboxlive.com:3074</code> 的 UDP 回显、对 <code>networktest.xboxlive.com</code> 的上传，以及从 <code>speedtest.xboxlive.com</code> 的 HTTP 下载，与 Xbox 操作面板相同。系统信息 (<code>Services/SystemInfo.cs</code>) 用 <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> 读取序列号和主机 ID，从内核的导出读取其版本，并以 Xbox 操作面板的方式组成客服代码，但 E 和 P 除外：应用程序调用 <code>XamPackageManagerGetAuthoritativeManifestVersion</code> 时会让主机崩溃，因此省略这两个代码。对于 HDMI 或 DVI 显示器，分辨率列表会加入 <code>VdEnumerateVideoModes</code> 提供的模式，但它会回调托管代码，而主机的运行时拒绝这样做（xenia 的显示器根本走不到这一步）；因此改为显示 HDTV 列表。分辨率会用 <code>VdSetDisplayModeOverride</code> 记录，供显示器下次启动时使用。其列表，即 83 个时区、42 个区域和语言列表，位于 <code>ConsoleSettingsTables.cs</code> 中。Xbox 操作面板会重置自己的显示来应用视频设置；Silverdash360 则改为重新启动，而对于分辨率，会把旧的分辨率保存在 <code>Data\display-trial.txt</code> 中，除非在 10 秒内确认以新分辨率启动，否则就恢复旧的分辨率。从设置页面重新启动时，它会经由设置版块和系统设置 (<code>Data\settings-return.txt</code>) 回到该页面，因此 B 会沿原路返回。系统控制器的设置命令（遥控的 0x95）不使用回复缓冲区：<code>HalSendSMCMessage</code> 会在占用内核的情况下等待回复，而这些命令不会发送回复。调试服务器的 <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> 和 <code>xconfig.av</code> 会读取它们。</p>
-<p><strong>更新</strong>：最新版本是在后台线程上，通过 Silverlight360.Https（请参阅 <strong>图片</strong>）以 HTTPS 从 GitHub 的 API 获取，zip 则从版本的下载地址获取，并跟随其重定向到 GitHub 的文件存储。0.1.4 和更早的版本通过平台的 <code>HttpWebRequest</code> 获取，它能用主机自身的证书颁发机构连接到 GitHub 的 API；如果 GitHub 的证书改用主机不认识的颁发机构，Silverlight360.Https 仍能让更新正常工作。zip 会用版本的大小和 SHA-256 校验，其文件以 <code>.new</code> 的名称写在仪表板的文件旁边，每个运行中的文件重命名为 <code>.old</code>（系统允许对使用中的文件这样做），再把新文件放到其位置；失败时会把旧文件放回。版本的原生映像只有在其 <code>NativeImage.txt</code> 记录的运行时上才会放入；没有映像时，更新也会把已安装的 <code>Silverdash360.ni.dll</code> 重命名为 <code>.old</code>，仪表板会以解释方式运行。仪表板会重新启动，下次启动时会删除 <code>.old</code> 文件。Debug 构建不会自行检查更新；调试服务器的 <code>update.check</code>、<code>update.verify</code> 和 <code>update.install</code> 可用来测试。</p>
+<p><strong>媒体</strong>：音乐和视频通过套件的 <code>MediaPlayer</code>（FFmpeg，位于 <code>adkmedia.dll</code>，首次播放内容时加载）播放，它用设备路径打开驱动器上的文件，用 URL 打开媒体服务器的文件。<code>LocalMediaServer</code> 是主机自身上的 HTTP 服务器（端口 4602，每个 URL 中都有每次启动时生成的密钥），用来提供图片和插件中转的流。媒体服务器通过 SSDP 搜索找到，并通过其 ContentDirectory 浏览；<code>tests/dlna_server.py</code> 是一个用来试用的小型服务器。</p>
+<p><strong>图片</strong> (<code>Services/MarketplaceArt.cs</code>)：封面、背景、横幅和图标优先来自 <a href="https://github.com/xenia-manager/x360db">x360db</a>，即其在 GitHub Pages 上的副本（<code>titles/&lt;title ID&gt;/artwork/</code>；第一代 Xbox 游戏的图片位于其 Xbox Originals 版本之下，与 Marketplace 相同），保存为 <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>，用于尚未保存来自 Marketplace 版本的内容（已保存的 Marketplace 图片会保留）。x360db 没有的第一代 Xbox 游戏封面来自 <a href="https://github.com/xemu-project/xdb">xdb</a>，即其封面的 256 x 365 缩略图（<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>，因此 4D530002 是 <code>MS/002</code>），使用游戏自身的 ID，保存为 <code>xdb-boxartlg.jpg</code>；两者都没有时，以及屏幕截图，则来自 Xbox Marketplace（<code>download.xbox.com</code> 和目录，通过 HTTP）。项目的详细信息（其名称、说明、类型、开发商、发行商和发行日期）也来自 x360db 的 <code>info.json</code>，保存为 <code>x360db-info.json</code>，只有 x360db 没有的项目才来自目录。HTTPS 通过 .NET 的 <code>HttpClient</code> (<code>Compat/Https.cs</code>) 进行，TLS 来自 <code>default.xex</code> 中的 OpenSSL，根证书则是 <code>ssl\cert.pem</code> 中 Mozilla 的根证书。来源没有的文件会留下 <code>.missing</code> 标记，7 天后再次查询，而无法连接的来源会暂停 2 分钟，不会拖慢另一个来源。调试服务器的 <code>net.https &lt;url&gt;</code> 会以相同的方式发出请求。</p>
+<p><strong>系统设置</strong> (<code>Services/ConsoleSettings.cs</code>)：以 Xbox 操作面板的主机设置（dash 2.0.17559）的方式读取和写入：通过 <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> 访问 XConfig 设置（用户类别 3、Xbox 类别 7）、视频驱动程序的选项 (<code>VdSetOption</code>)、<code>XAudioSetSpeakerConfig</code>、<code>XamSetCountry</code>、<code>NtSetSystemTime</code>、<code>XamSetConsoleFriendlyName</code>，以及用于遥控器的系统控制器。网络设置（<code>Services/NetworkSettings.cs</code>、<code>Native/XNet.cs</code>）通过 xam 的网络配置（<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>，然后是 <code>XnpConfig</code>；xam 把它以加密形式保存在 XConfig 类别 5 中）以及无线网卡的选项（<code>XNetGetOpt</code>/<code>XNetSetOpt</code>）进行；网络统计用主机的套接字进行测量，即对 <code>x1ds.xboxlive.com:3074</code> 的 UDP 回显、对 <code>networktest.xboxlive.com</code> 的上传，以及从 <code>speedtest.xboxlive.com</code> 的 HTTP 下载，与 Xbox 操作面板相同。系统信息 (<code>Services/SystemInfo.cs</code>) 用 <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> 读取序列号和主机 ID，从内核的导出读取其版本，并以 Xbox 操作面板的方式组成客服代码，但 E 和 P 除外：应用程序调用 <code>XamPackageManagerGetAuthoritativeManifestVersion</code> 时会让主机崩溃，因此省略这两个代码。对于 HDMI 或 DVI 显示器，分辨率列表会加入 <code>VdEnumerateVideoModes</code> 提供的模式，无法列出这些模式时，则改为显示 HDTV 列表。分辨率会用 <code>VdSetDisplayModeOverride</code> 记录，然后 <code>VdSetDisplayMode</code> 会把输出切换到由设置和覆盖值决定的模式。项目结束时，内核会忘记覆盖值，只根据设置来决定模式，而在 HDMI 上，这样只会得到 60 Hz 的模式；因此设置无法得到的模式（50 Hz 的 576p、720p 或 1080p，或试用中的时序）会保存在 <code>Data\display-mode.txt</code> 中，每次启动时在打开显示之前重新设置 (<code>Services/DisplayModes.cs</code>)，并在更换线缆时丢弃。其列表，即 83 个时区、42 个区域和语言列表，位于 <code>ConsoleSettingsTables.cs</code> 中。然后 Silverdash360 会重新启动，以新的大小打开显示，而对于分辨率，会把旧的分辨率保存在 <code>Data\display-trial.txt</code> 中，除非在 10 秒内确认以新分辨率启动，否则就恢复旧的分辨率。从设置页面重新启动时，它会经由设置版块和系统设置 (<code>Data\settings-return.txt</code>) 回到该页面，因此 B 会沿原路返回。系统控制器的设置命令（遥控的 0x95）不使用回复缓冲区：<code>HalSendSMCMessage</code> 会在占用内核的情况下等待回复，而这些命令不会发送回复。调试服务器的 <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> 和 <code>xconfig.av</code> 会读取它们。<code>display.state</code> 会给出输出的模式、线缆、视频标志和显示器接受的模式；<code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> 会设置内核在该刷新率下有时序的任何模式，方式与显示设置相同（分辨率设置和线缆的时序，0x2B），说明仅凭设置能否得到该模式，应用它并重新启动（加上 <code>test</code> 时只查询）；<code>display.state</code> 会显示生效中的覆盖值；<code>display.regs &lt;index&gt; [count]</code> 会读取显示控制器的寄存器；<code>display.clear</code> 会清除覆盖值和已保存的模式。</p>
+<p><strong>更新</strong>：最新版本是在后台线程上，以 HTTPS 从 GitHub 的 API 获取，其 <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> 会下载到仪表板文件夹中的 <code>_release</code>，用版本的大小和 SHA-256 校验，并在那里解压。接着每个文件通过重命名放到其位置，被它替换的文件则移入 <code>bak</code>（系统允许对使用中的文件这样做）；新版本的 <code>files.txt</code> 中没有列出的 DLL 也会一并移入，因为主机的运行时会加载文件夹中的每个 DLL。失败时会把旧文件放回。然后仪表板会重新启动。调试服务器的 <code>update.check</code>、<code>update.verify</code> 和 <code>update.install</code> 可用来测试。</p>
 <h2 id="extending-it">扩展<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>其他外观</strong>：实现 <code>IDashboardShell</code>，并用 <code>ShellRegistry.Register</code> 以一个 ID 添加它；<code>Shell</code> 设置会选择下次启动时使用的外观（如果不是它认识的 ID，则启动中心）。外壳有自己的主页和任意数量的自有页面，并用 ID 命名其版块，供调试服务器和 <code>ShellFlows</code> 使用；它以自己的方式绘制 <code>Lists/</code> 中的列表，并通过 <code>DashboardContext</code> 打开共用页面。创建一个 <code>ShellFlows</code>，并告知何时显示和离开主页，这样欢迎界面、显示试用和更新就会像在中心里一样提供。外壳也可以作为插件单独构建：在 <code>default.xex</code> 旁边的 <code>Shells\</code> 中放一个程序集，带有 <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code>，并引用 Silverdash 的构建而不复制它（Silverdash360-Blades 仓库就是一例）。这时设置中会出现“仪表板样式”；<code>default.xex</code> 旁边有名为 <code>shell-hub</code> 的文件时，无论设置为何都会启动中心。</li>
 <li><strong>新的中心版块</strong>：实现 <code>IDashboardModule</code>（或派生自 <code>DashboardModule</code>）并把它添加到 <code>ModuleRegistry</code>，或在显示中心之前调用 <code>ModuleRegistry.Register</code>。版块要提供视图、标题、顺序和按钮说明，并用 <code>ForwardEdges</code> 把方向键的左右边缘交给中心。</li>
 <li><strong>新的基本设置</strong>：将 <code>BasicSetting</code> 添加到 <code>BasicSettings.All</code>，并将 <code>Since</code> 设为比最新的高一。设置会列出它，而欢迎界面会在带来它的更新之后打开一次，并将它标记为新。</li>
 <li><strong>区分更多应用程序和游戏</strong>：将 <code>ITitleClassifier</code> 添加到 <code>Library.Classifiers</code>。分类器会按顺序询问，第一个答案为准。</li>
 <li><strong>其他内容来源</strong>：实现 <code>IContentSource</code>，例如列出网络共享上的内容包，并把它传给 <code>Library</code>。</li>
-<li><strong>新的项目视图</strong>：<code>TileGrid</code> 接受任何 <code>ITileTemplate</code>。<code>RowTemplate</code> 会根据 <code>RowData</code> 描述制作行，而 <code>CoverTileTemplate</code> 会制作封面。</li>
+<li><strong>新的项目视图</strong>：套件的 <code>TileGrid</code> 接受任何 <code>ITileTemplate</code>。套件的 <code>RowTemplate</code> 会根据 <code>RowData</code> 描述制作行，而这里的 <code>CoverTileTemplate</code> 会制作封面。</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="翻译"><span class="icon icon-circle-arrow-left"></span> 上一页</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  使用 <a href="https://www.mkdocs.org/">MkDocs</a> 构建， <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a> 来自 <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« 上一页</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="上一页, 下一页"><a rel="prev" href="../translating/"><small>上一页</small>翻译</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.zh_CN.md">编辑于 GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="本页内容">
+    <h2>本页内容</h2>
+    <a href="#building">构建</a>
+    <a href="#releasing">发布</a>
+    <a href="#the-documentation">文档</a>
+    <a href="#debug-server-and-tests">调试服务器和测试</a>
+    <a href="#running-in-xenia-edge">在 xenia-edge 中运行</a>
+    <a class="sub" href="#screenshots-for-the-docs">文档的屏幕截图</a>
+    <a class="sub" href="#the-test-library">测试收藏库</a>
+    <a href="#how-it-works">工作原理</a>
+    <a href="#extending-it">扩展</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>选择</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>搜索</button>
+  <button type="button" data-do="language"><i class="y">Y</i>语言</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>版块</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "\u5e94\u7528\u7a0b\u5e8f", "games": "\u6e38\u620f", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "zh_CN", "none": "\u672a\u627e\u5230\u7ed3\u679c", "plugins": "\u63d2\u4ef6", "shells": "\u5916\u58f3", "store": "https://digiex.github.io/Silverdash360-Store/?lang=zh_CN"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

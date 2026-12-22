@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/cs/updating/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Aktualizace - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Aktualizace";
-        var mkdocs_page_input_path = "updating.cs.md";
-        var mkdocs_page_url = "/Silverdash360/cs/updating/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="cs"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aktualizace - Silverdash360</title>
   <meta name="description" content="Dashboard pro Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/cs/updating/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/updating/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/updating/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/updating/">
@@ -55,154 +39,81 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Aktualizace</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">domů</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=cs">obchod</a>
+    <a href="../install/" aria-current="true">dokumentace</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">vytvořit aplikaci</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Jazyk</label>
+    <select id="language-select" data-language="">
+      <option value="../../updating/" lang="en" data-locale="en">English</option>
+      <option value="../../es/updating/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/updating/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/updating/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/updating/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/updating/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/updating/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/updating/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/updating/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/updating/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/updating/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/updating/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/updating/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/updating/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/updating/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/updating/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/updating/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/updating/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/updating/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/updating/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/updating/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/updating/" lang="cs" data-locale="cs" selected="">čeština</option>
+      <option value="../../uk/updating/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Hledat v dokumentaci" aria-label="Hledat v dokumentaci" title="Sem zadejte hledaný výraz">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../updating/" lang="en" data-locale="en">English</option>
-          <option value="../../es/updating/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/updating/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/updating/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/updating/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/updating/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/updating/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/updating/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/updating/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/updating/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/updating/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/updating/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/updating/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/updating/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/updating/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/updating/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/updating/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/updating/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/updating/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/updating/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/updating/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/updating/" lang="cs" data-locale="cs" selected="">čeština</option>
-          <option value="../../uk/updating/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../updating/" hreflang="en">English</a>
-          <a href="../../es/updating/" hreflang="es">español</a>
-          <a href="../../pt/updating/" hreflang="pt">português</a>
-          <a href="../../de/updating/" hreflang="de">Deutsch</a>
-          <a href="../../nl/updating/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/updating/" hreflang="fr">français</a>
-          <a href="../../it/updating/" hreflang="it">italiano</a>
-          <a href="../../ja/updating/" hreflang="ja">日本語</a>
-          <a href="../../ko/updating/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/updating/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/updating/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/updating/" hreflang="pl">polski</a>
-          <a href="../../ru/updating/" hreflang="ru">русский</a>
-          <a href="../../sv/updating/" hreflang="sv">svenska</a>
-          <a href="../../nb/updating/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/updating/" hreflang="tr">Türkçe</a>
-          <a href="../../da/updating/" hreflang="da">dansk</a>
-          <a href="../../fi/updating/" hreflang="fi">suomi</a>
-          <a href="../../el/updating/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/updating/" hreflang="hu">magyar</a>
-          <a href="../../sk/updating/" hreflang="sk">slovenčina</a>
-          <a href="../../uk/updating/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Hledat v dokumentaci</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Hledat v dokumentaci" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigační nabídka">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Domů</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Instalace</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Aktualizace</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#jak-se-aktualizace-instaluje">Jak se aktualizace instaluje</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#rucni-aktualizace">Ruční aktualizace</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#jakou-verzi-mate">Jakou verzi máte</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Používání</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Ovládání</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Hry a aplikace</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Média</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Nastavení</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Řešení problémů</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problémy a nápady</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Přispívání</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Překlady</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">Vývoj</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobilní navigační nabídka">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentace"></a></li>
-      <li class="breadcrumb-item active">Aktualizace</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/updating.cs.md">Upravit na Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="aktualizace">Aktualizace<a class="headerlink" href="#aktualizace" title="Permanent link">¶</a></h1>
+    <details open=""><summary>Aktualizace</summary>
+    <nav aria-label="Dokumentace">
+    <a href="../install/">Instalace</a>
+    <a href="./" aria-current="page">Aktualizace</a>
+    <a href="../pc/">Na PC</a>
+    <h2>Používání</h2>
+    <a href="../getting-around/">Ovládání</a>
+    <a href="../games-and-apps/">Hry a aplikace</a>
+    <a href="../store/">Obchod</a>
+    <a href="../media/">Média</a>
+    <a href="../settings/">Nastavení</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Řešení problémů</a>
+    <a href="../issues/">Problémy a nápady</a><div class="gap"></div>
+    <a href="../contributing/">Přispívání</a>
+    <a href="../translating/">Překlady</a>
+    <a href="../development/">Vývoj</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="updating">Aktualizace<a class="headerlink" href="#updating" title="Permanent link">¶</a></h1>
 <p>Silverdash360 hledá novou verzi na GitHubu několik sekund po spuštění, jakmile chvíli nebudete používat ovladač. Potřebuje, aby konzole byla připojená k internetu; Xbox LIVE nepotřebuje.</p>
 <p>Když je k dispozici nová verze, ukáže, co je v ní nového, a zeptá se:</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Volba</th>
@@ -212,7 +123,7 @@
 <tbody>
 <tr>
 <td><strong>Aktualizovat nyní</strong></td>
-<td>Stáhne novou verzi, nainstaluje ji a spustí. Trvá to několik sekund.</td>
+<td>Stáhne novou verzi, nainstaluje ji a spustí.</td>
 </tr>
 <tr>
 <td><strong>Později</strong> (nebo B)</td>
@@ -223,79 +134,55 @@
 <td>Na tuto verzi se už nezeptá. Novější verze se nabídne jako obvykle.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Vyhledat aktualizace</strong> v nastavení hledá kdykoli a nabídne i verzi, kterou jste přeskočili.</p>
-<h2 id="jak-se-aktualizace-instaluje">Jak se aktualizace instaluje<a class="headerlink" href="#jak-se-aktualizace-instaluje" title="Permanent link">¶</a></h2>
-<p>Než se cokoli změní, aktualizace se zkontroluje podle vydání na GitHubu: její velikost a SHA-256 se musí shodovat. Silverdash360 pak každý nový soubor uloží vedle toho, který nahrazuje, prohodí je a znovu se spustí. Nativní obraz vydání, <code>Silverdash360.ni.dll</code> (kód Silverdash360 zkompilovaný pomocí <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a>, který běží mnohem rychleji), se nainstaluje jen tehdy, když má konzole runtime, pro který byl zkompilován, tedy ten ze základního balíčku; jinak ho Silverdash360 vynechá a běží bez něj, pomaleji. Pokud některý krok selže, vrátí se původní soubory a vše pokračuje jako předtím. Vaše nastavení a knihovna ve složce <code>Data</code> zůstanou, jak jsou.</p>
-<h2 id="rucni-aktualizace">Ruční aktualizace<a class="headerlink" href="#rucni-aktualizace" title="Permanent link">¶</a></h2>
-<p>Pokud konzole není připojená k internetu nebo chcete mít kopii Silverdash360 na PC aktuální, aktualizujte základní balíček na PC a zkopírujte ho do konzole. Ne každé vydání má nový základní balíček, takže i právě stažený základní balíček je potřeba aktualizovat.</p>
-<p>Automaticky, skripty základního balíčku: vedle jeho složky <code>Silverdash360</code> jsou <code>install_updates.cmd</code> a <code>install_updates.command</code>, které stáhnou nejnovější vydání z GitHubu, zkontrolují ho a vloží jeho soubory do složky.</p>
-<ul>
-<li><strong>Windows 10 nebo novější</strong>: poklepejte na <code>install_updates.cmd</code>.</li>
-<li><strong>macOS 12 nebo novější</strong>: poklepejte na <code>install_updates.command</code>. Pokud macOS hlásí, že ho nemůže zkontrolovat na škodlivý software, klikněte na něj pravým tlačítkem, zvolte <strong>Otevřít</strong> a pak znovu <strong>Otevřít</strong>; nebo spusťte <code>bash install_updates.command</code> v Terminálu.</li>
-</ul>
-<p>Nebo ručně:</p>
+<h2 id="how-an-update-installs">Jak se aktualizace instaluje<a class="headerlink" href="#how-an-update-installs" title="Permanent link">¶</a></h2>
+<p>Silverdash360 stáhne z vydání <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code>, a než se cokoli změní, zkontroluje ho podle vydání na GitHubu: jeho velikost a SHA-256 se musí shodovat. Pak každý nový soubor uloží vedle toho, který nahrazuje, prohodí je a znovu se spustí. Zip je celý Silverdash360 včetně runtimu, na kterém běží, a zkompilovaného kódu, takže se všechny části nahradí společně. Pokud některý krok selže, vrátí se původní soubory a vše pokračuje jako předtím. Vaše nastavení a knihovna ve složce <code>Data</code> zůstanou, jak jsou.</p>
+<p>Soubory, které nahradí, a knihovny, které nová verze už nepoužívá, se přesunou do složky <code>bak</code> vedle <code>default.xex</code>. Verze, kterou jste měli, v ní zůstane do příští aktualizace, takže se <a href="../troubleshooting/#going-back-to-the-version-before">k ní můžete vrátit</a>. Složku můžete smazat.</p>
+<h2 id="from-050-or-older">Z verze 0.5.0 nebo starší<a class="headerlink" href="#from-050-or-older" title="Permanent link">¶</a></h2>
+<p>Verze do 0.5.0 běží na platformě Silverlight. Jejich aktualizátor neumí novou verzi nainstalovat přímo, takže to probíhá ve dvou krocích, oba proběhnou samy:</p>
 <ol>
-<li>Stáhněte zip <a href="https://github.com/Digiex/Silverdash360/releases/latest">nejnovějšího vydání</a> na GitHubu, například <code>Silverdash360-0.5.0.zip</code>.</li>
-<li>Rozbalte vše, co obsahuje, do složky <code>Silverdash360</code> a nahraďte soubory, které tam jsou. <code>LICENSE.md</code>, <code>INSTALL.txt</code> a <code>NativeImage.txt</code> můžete vynechat.</li>
+<li>Stará verze nabídne aktualizaci jako obvykle. <strong>Aktualizovat nyní</strong> nainstaluje z vydání <code>AutoUpdate.zip</code>, poslední verzi pro Silverlight (0.5.1), jejímž jediným úkolem je přejít dál, a spustí ji.</li>
+<li>Několik sekund po zobrazení hubu stáhne verze 0.5.1 <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code>, bez ptaní ho nainstaluje a spustí novou verzi. Trvá to minutu nebo dvě, z jednotky USB déle.</li>
 </ol>
-<p>Pak zkopírujte složku <code>Silverdash360</code> do konzole přes tu starou a nahraďte její soubory. Vaše nastavení a knihovna v její složce <code>Data</code> zůstanou, jak jsou. Soubory runtimu jsou v každém základním balíčku stejné, takže starší základní balíček aktualizovaný tímto způsobem je stejně dobrý jako nový.</p>
-<p>Pokud jste Silverdash360 nainstalovali na runtime, který jste si vytvořili sami, a ne na základní balíček, a není stejný jako ten, který uvádí <code>NativeImage.txt</code>, vynechte <code>Silverdash360.ni.dll</code>: s ním se Silverdash360 na jiném runtimu nespustí. Skripty ho vynechají za vás.</p>
-<p>Verze 0.1.0 aktualizace nehledá, takže aktualizace z ní na 0.1.1 nebo novější se jednou provádí ručně.</p>
-<h2 id="jakou-verzi-mate">Jakou verzi máte<a class="headerlink" href="#jakou-verzi-mate" title="Permanent link">¶</a></h2>
-<p>Ukazuje ji <strong>Verze</strong> v nastavení, například <code>0.1.1, sestavení 50 (commit 80c3ccc)</code>.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../install/" class="btn btn-neutral float-left" title="Instalace"><span class="icon icon-circle-arrow-left"></span> Předchozí</a>
-        <a href="../getting-around/" class="btn btn-neutral float-right" title="Ovládání">Další <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Vytvořeno pomocí <a href="https://www.mkdocs.org/">MkDocs</a> s <a href="https://github.com/readthedocs/sphinx_rtd_theme">motivem</a> od <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../install/" style="color: #fcfcfc">« Předchozí</a></span>
-    
-    
-      <span><a href="../getting-around/" style="color: #fcfcfc">Další »</a></span>
-    
-  </span>
+<p>Pokud jste na 0.5.1 přešli dřív, než nová verze vyšla, nabídne ji jako každou jinou aktualizaci, s volbami uvedenými výše.</p>
+<p>Dokud se nová verze nespustí, nechte konzoli být. Pokud se něco pokazí, například vypadne síť, verze 0.5.1 to oznámí a běží dál. Při příštím spuštění ukáže obrazovku aktualizace a <strong>Aktualizovat nyní</strong> na ní to zkusí znovu. Pokud se Silverdash360 během přechodu zavře, místo aby se znovu spustil, spusťte ho sami: pokračuje tam, kde skončil.</p>
+<p>Pokud obrazovka zůstane déle než dvě minuty černá nebo zamrzlá, když jedna verze spouští další, konzoli vypněte a znovu zapněte; přechod bude pokračovat sám. Stávalo se to na konzolích, které spouštějí Silverdash360 přes DashLaunch a načítají stealth plugin (Proto).</p>
+<p>Vaše nastavení, knihovna a motivy zůstanou zachované. Stará verze včetně svého runtimu je ve složce <code>bak</code>. Uvítací obrazovka se ukáže ještě jednou, s nastaveními, která jsou nová.</p>
+<h2 id="updating-by-hand">Ruční aktualizace<a class="headerlink" href="#updating-by-hand" title="Permanent link">¶</a></h2>
+<p>Pokud konzole není připojená k internetu, aktualizujte pomocí PC a soubory zkopírujte:</p>
+<ol>
+<li>Stáhněte <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> z <a href="https://github.com/Digiex/Silverdash360/releases/latest">nejnovějšího vydání</a> na GitHubu.</li>
+<li>Rozbalte ho a zkopírujte jeho soubory do složky <code>Silverdash360</code> v konzoli a nahraďte soubory, které tam jsou.</li>
+</ol>
+<p>Vaše nastavení a knihovna v její složce <code>Data</code> zůstanou, jak jsou. Funguje to z kterékoli starší verze, i z verzí pro Silverlight.</p>
+<p>Skripty <code>install_updates.cmd</code> a <code>install_updates.command</code> starého základního balíčku také stále fungují: vezmou si z vydání <code>Silverdash360-&lt;version&gt;.zip</code>, který obsahuje tytéž soubory.</p>
+<h2 id="which-version-you-have">Jakou verzi máte<a class="headerlink" href="#which-version-you-have" title="Permanent link">¶</a></h2>
+<p>Ukazuje ji <strong>Verze</strong> v nastavení, například <code>1.0.0, sestavení 120 (commit 7e1b3a3)</code>.</p>
+    <nav class="turn" aria-label="Předchozí, Další"><a rel="prev" href="../install/"><small>Předchozí</small>Instalace</a><a rel="next" href="../pc/"><small>Další</small>Na PC</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/updating.cs.md">Upravit na GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Na této stránce">
+    <h2>Na této stránce</h2>
+    <a href="#how-an-update-installs">Jak se aktualizace instaluje</a>
+    <a href="#from-050-or-older">Z verze 0.5.0 nebo starší</a>
+    <a href="#updating-by-hand">Ruční aktualizace</a>
+    <a href="#which-version-you-have">Jakou verzi máte</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>vybrat</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Hledat</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Jazyk</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>sekce</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Aplikace", "games": "Hry", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "cs", "none": "Nic nenalezeno", "plugins": "Pluginy", "shells": "Styly panelu", "store": "https://digiex.github.io/Silverdash360-Store/?lang=cs"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/es/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Desarrollo - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Desarrollo";
-        var mkdocs_page_input_path = "development.es.md";
-        var mkdocs_page_url = "/Silverdash360/es/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desarrollo - Silverdash360</title>
   <meta name="description" content="Un panel para la Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/es/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Desarrollo</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">inicio</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=es">tienda</a>
+    <a href="../install/" aria-current="true">documentación</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">crear una app</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Idioma</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es" selected="">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" title="Escriba lo que busca">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es" selected="">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Buscar en la documentación</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Buscar en la documentación" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menú de navegación">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Inicio</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Instalación</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Actualización</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Uso</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Cómo moverse</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Juegos y aplicaciones</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Multimedia</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Configuración</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Solución de problemas</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problemas e ideas</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Contribuir</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Traducción</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Desarrollo</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Compilación</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">El runtime</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Versiones</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">La documentación</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Servidor de depuración y pruebas</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">Ejecución en xenia-edge</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Capturas de pantalla para la documentación</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">La biblioteca de prueba</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">Cómo funciona</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Ampliarlo</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación móvil">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Desarrollo</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.es.md">Editar en Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">Desarrollo<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360 está escrito en C# y XAML para la plataforma Silverlight de la Xbox 360, y se compila con el SDK de <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a>.</p>
+    <details open=""><summary>Desarrollo</summary>
+    <nav aria-label="Documentación">
+    <a href="../install/">Instalación</a>
+    <a href="../updating/">Actualización</a>
+    <a href="../pc/">En una PC</a>
+    <h2>Uso</h2>
+    <a href="../getting-around/">Cómo moverse</a>
+    <a href="../games-and-apps/">Juegos y aplicaciones</a>
+    <a href="../store/">La tienda</a>
+    <a href="../media/">Multimedia</a>
+    <a href="../settings/">Configuración</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Solución de problemas</a>
+    <a href="../issues/">Problemas e ideas</a><div class="gap"></div>
+    <a href="../contributing/">Contribuir</a>
+    <a href="../translating/">Traducción</a>
+    <a href="./" aria-current="page">Desarrollo</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">Desarrollo<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360 está escrito en C# y XAML sobre .NET 10 y Avalonia, y se compila para la Xbox 360 con el <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a>.</p>
 <h2 id="building">Compilación<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Necesita lo que necesita Silverlight360 (consulte su <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">guía de primeros pasos</a>), incluido un perfil de runtime (consulte <a href="#the-runtime">El runtime</a>). Primero, una vez después de clonar, en PowerShell:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>Necesita Windows, el <a href="https://dotnet.microsoft.com/download/dotnet/10.0">SDK de .NET 10</a> y el Xbox360ADK en una carpeta llamada <code>Xbox360ADK</code> junto a este repositorio, o en cualquier otro lugar si la variable de entorno <code>ADK360</code> indica su carpeta. El zip del kit que está en sus <a href="https://github.com/Digiex/Xbox360ADK/releases">versiones</a> ya trae compilado el runtime de la consola; un clon de su repositorio necesita uno <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">compilado desde el código fuente</a>. La compilación anticipada también necesita <a href="https://github.com/has207/xenia-edge">xenia-edge</a>, cuya ubicación se le indica al kit una sola vez, desde su carpeta en PowerShell:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Encuentra Silverlight360: <code>-Sdk &lt;folder&gt;</code>, la variable de entorno <code>SILVERLIGHT360</code>, la última configuración, o un clon de <code>Silverlight360</code> junto a este repositorio; si no hay ninguno, ofrece clonarlo allí (<code>-CloneSdk</code> sin preguntar). Luego ejecuta el propio <code>tools\Configure.ps1</code> de Silverlight360, que comprueba MSBuild, el SDK de Silverlight 3 y el perfil de runtime, obtiene XboxNGen y encuentra xenia-edge (u ofrece descargarlo); <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> y <code>-NonInteractive</code> se le pasan a él. Después descarga la versión de <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>, que el paquete necesita para HTTPS, la comprueba con su SHA-256 y la descomprime en <code>lib\Silverlight360.Https</code> (git la ignora). Por último comprueba lo que necesitan las demás herramientas de este repositorio, todo opcional, ya que para compilar no hace falta nada de ello: Python 3.7 o posterior para <code>tools\deploy.py</code>, <code>tools\screenshot.py</code> y las pruebas, la CLI de GitHub para <code>tools\Release.ps1</code> y MkDocs para la documentación. Lo que encontró va a <code>config.json</code> (git lo ignora), así que las demás herramientas no necesitan <code>-Sdk</code>; <code>.\tools\Configure.ps1 -Show</code> lo muestra. Vuelva a ejecutarlo después de instalar algo que indica que falta, o para actualizar XboxNGen.</p>
-<p>Luego:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>Luego, desde la misma carpeta:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>Cada compilación es de uno de dos tipos:</p>
+<p>El paquete queda en <code>src\Silverdash360\bin\Release\xbox\</code>: contiene todo lo que Silverdash360 necesita para ejecutarse, así que copie la carpeta a la consola e inicie su <code>default.xex</code>.</p>
 <ul>
-<li><code>-Debug</code> se inicia con el servidor de depuración activado (consulte más abajo) y queda en <code>src\Silverdash360\bin\Debug\xbox\</code>. <code>tools\deploy.py</code>, <code>tools\Run.ps1</code> y las pruebas la usan.</li>
-<li><code>-Release</code> se inicia con el servidor de depuración desactivado, hasta que Configuración &gt; <strong>Servidor de depuración</strong> lo activa, y queda en <code>src\Silverdash360\bin\Release\xbox\</code>. Las compilaciones para otras personas son de este tipo. <code>tools\Run.ps1 -Release</code> la ejecuta.</li>
+<li><code>-Aot</code> compila el código de forma anticipada en imágenes nativas, los archivos <code>.ni.dll</code>. El compilador es el de la propia consola, así que se ejecuta en xenia, o en un kit de desarrollo con <code>-CompileOn Devkit</code>. <code>aot-assemblies.txt</code> enumera los ensamblados que compila y <code>app.aotprofile</code> los métodos. Consulte la página <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a> del kit.</li>
+<li>Sin esa opción, la compilación es más rápida y no necesita xenia, pero la consola compila el código mientras lo ejecuta: así, Silverdash360 tardaba 18 segundos en iniciarse, frente a unos 5.</li>
+<li>El servidor de depuración está desactivado hasta que Configuración &gt; <strong>Servidor de depuración</strong> lo activa. Un archivo llamado <code>debug-server</code> junto a <code>default.xex</code> lo activa en cada ejecución mientras esté ahí, para hacer pruebas. No tiene contraseña, así que no incluya ese archivo en las compilaciones para otras personas.</li>
 </ul>
-<p>Ambas compilan <code>Silverdash360.dll</code> a una imagen nativa, <code>Silverdash360.ni.dll</code>, con <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> (como lo hace de forma predeterminada el <code>Build-XboxApp.ps1</code> del SDK; consulte su página de <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">imágenes nativas</a>), así que el código del panel se ejecuta compilado en lugar de a través del intérprete de IL del runtime: en una consola sus benchmarks se ejecutan de decenas a cientos de veces más rápido. Eso ejecuta <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (commit 1198c6b o posterior), el que configuró <code>tools\Configure.ps1</code>, durante un minuto más o menos, y no puede hacerlo mientras se ejecuta otro xenia-edge. <code>-NoNGen</code> compila sin la imagen, más rápido; ese paquete se ejecuta interpretado. La imagen no está firmada, lo que permiten las consolas en las que se ejecuta Silverdash360.</p>
-<p>Una imagen está ligada al <code>Silverdash360.dll</code> exacto a partir del cual se creó: una que queda junto a un <code>Silverdash360.dll</code> más reciente detiene el runtime al iniciarse. Una compilación siempre tiene una que coincide o ninguna, y <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code> y la actualización desde la aplicación cambian el nombre de una imagen instalada o la eliminan cuando lo que instalan no tiene ninguna. Configuración muestra <strong>XboxNGen</strong> mientras la imagen está cargada, como pide la licencia de XboxNGen.</p>
-<p><code>-AppOnly</code> escribe solo los archivos propios de Silverdash360, sin el runtime pero con la imagen nativa, en <code>bin\&lt;Debug|Release&gt;\app\</code>. La imagen se crea primero en el paquete completo, que queda en <code>bin\&lt;Debug|Release&gt;\xbox\</code>, y solo sirve para un runtime creado a partir de la misma aplicación donante que el perfil del SDK (la de Plex, como la del paquete base); <code>-NoNGen</code> la deja fuera. <code>-Sdk</code> elige otro SDK distinto del que encontró <code>Configure.ps1</code>, como lo hace la variable de entorno <code>SILVERLIGHT360</code>.</p>
-<p>El paquete se ejecuta como el título del que vino el perfil de runtime del SDK (Plex de forma predeterminada), así que se inicia como esa aplicación. El servidor de depuración escucha en el puerto 4601 sin contraseña, por eso las compilaciones Release lo dejan desactivado: activarlo permite que cualquier persona de la red controle el panel.</p>
-<h2 id="the-runtime">El runtime<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360 se ejecuta sobre la plataforma Silverlight con la que se distribuyeron las propias aplicaciones de la consola: el runtime (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> y el resto) y sus ensamblados del framework. Son de Microsoft y de la aplicación donante, así que las versiones en GitHub solo tienen los archivos propios de Silverdash360, y los usuarios obtienen el runtime con el paquete base del <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">hilo de Digiex</a> (consulte <a href="../install/">Instalación</a>). Para compilar Silverdash360, o para crear el paquete base, cree el runtime usted mismo a partir de la aplicación de Plex para Xbox 360, versión 0.0.0.7, extraída; la <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">guía de primeros pasos de Silverlight360</a> explica dónde obtenerla y cómo extraerla. En PowerShell, en la carpeta de Silverlight360:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>El runtime es la carpeta <code>runtime\plex-2015\package</code> que crea, una vez para todas las versiones de Silverdash360. Una compilación junta ese runtime y los archivos de Silverdash360; lo mismo hace copiar los archivos del zip de una versión sobre una copia de esa carpeta. El <code>default.xex</code> del paquete es el de la plataforma, modificado para quitar el título de la aplicación donante, así que solo se inicia en una consola que ejecuta homebrew.</p>
-<h2 id="releases">Versiones<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p><code>Release.ps1</code> hace una compilación Release de los archivos propios de Silverdash360 (<code>Build.ps1 -Release -AppOnly</code>, los que indica el <code>XboxAppOnly</code> del SDK), los comprime en un zip con un <code>INSTALL.txt</code> y publica el zip en GitHub Releases con los commits desde la última versión como notas. El zip no tiene <code>default.xex</code>, runtime ni ensamblados del framework, ni imágenes de ellos: son de Microsoft y de la aplicación donante, y el script se detiene si hay alguno, así que quien lo instala lo coloca sobre el paquete base o sobre un perfil de runtime propio.</p>
-<p>El zip siempre tiene también la imagen nativa de su <code>Silverdash360.dll</code>, que la compilación crea en el paquete Release completo, y <code>NativeImage.txt</code>, el runtime con el que se creó la imagen: cada una de las imágenes nativas del runtime y <code>xcoreclr.dll</code>, con su tamaño. El runtime del paquete base es ese (el de Plex). La actualización desde la aplicación solo instala la imagen cuando los archivos de la carpeta del panel coinciden con el registro; si no, deja fuera la imagen y el panel se ejecuta interpretado. <code>INSTALL.txt</code> indica dejarla fuera a mano sobre otro runtime.</p>
-<p>Cada versión tiene un número mayor que la anterior, con la etiqueta <code>v&lt;version&gt;</code>. Es el <code>Silverdash360Version</code> de <code>Silverdash360.csproj</code> cuando es mayor que el de la última versión, así que una versión menor o mayor se puede fijar a mano; si no, el script sube el número de parche de la última versión (o la parte que indique <code>-Bump Minor</code> o <code>-Bump Major</code>). Una versión nueva se guarda en un commit en el archivo del proyecto y ese commit se envía con push, así que la versión se compila y se etiqueta a partir de él; todo lo anterior tiene que estar ya en commits y enviado. El título de la versión tiene el número de compilación que muestra configuración. El script necesita la CLI de GitHub (<code>gh</code>) con sesión iniciada. <code>-DryRun</code> muestra la versión, compila el zip y muestra las notas, sin hacer commit, push ni publicar. <code>-Highlight 'Huge performance improvements'</code> pone líneas al principio de las notas, encima de los commits; la pantalla de actualización muestra las primeras líneas de las notas. <code>-NotesFile &lt;file&gt;</code> usa un archivo Markdown de notas escritas para los usuarios del panel en lugar de los commits; la pantalla de actualización muestra sus primeras 12 líneas como texto simple, así que ponga primero lo más importante, una línea cada cosa.</p>
-<p><code>.\tools\Release.ps1 -Console</code> crea el paquete base que ofrece el <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">hilo de Digiex</a>, y no publica nada: el paquete Release completo, con el runtime incluido, en una carpeta <code>Silverdash360</code> (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>) para copiar a la consola. Tiene los archivos de la aplicación donante y de Microsoft, así que se publica en Digiex y no en GitHub. Junto a la carpeta tiene <code>install_updates.cmd</code> e <code>install_updates.command</code> (<code>tools\package</code>), que descargan la última versión de GitHub y colocan sus archivos en la carpeta como lo hace la propia actualización del panel: comprobados con el SHA-256 de GitHub, sin <code>INSTALL.txt</code>, y sin las imágenes nativas sobre un runtime distinto del que indica <code>NativeImage.txt</code>.</p>
+<p>La versión para PC es un proyecto aparte: consulte <a href="../pc/#building-it">En una PC</a>. <a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> tiene notas sobre cómo se llegó a la versión de la consola y qué se midió, y <a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> trata de cómo crear plugins y estilos del panel.</p>
+<h2 id="releasing">Publicar una versión<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>Las pruebas pasan en una consola, también en las retail (<code>tests/run_tests.py</code>), con la compilación que se va a publicar.</li>
+<li><code>docs</code> y sus imágenes reflejan lo que hace la versión nueva, y <code>Silverdash360Version</code> en el archivo del proyecto es la versión nueva. Haga un commit.</li>
+<li><code>AutoUpdate.zip</code> es el de la rama <code>silverlight-autoupdate</code> (su <code>AUTOUPDATE.md</code>), la última versión para Silverlight, que pasa a esta las consolas que tienen la 0.5.0 o una anterior; es el mismo en todas las versiones.</li>
+<li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> crea los zips en <code>dist</code> y los comprueba: que todo esté en commits, que la versión sea mayor que la última publicada, que el paquete sea de este commit, que estén sus imágenes nativas y sus licencias, y que no quede en él nada de una prueba. <code>-Trial</code> convierte lo que encuentra en advertencias, para zips que se quedan en su PC. <code>.\tools\Release-Windows.ps1</code> crea el de la PC, <code>Silverdash360-Windows-&lt;version&gt;.zip</code> (Windows de 64 bits con su propio .NET, y <code>files.txt</code> con el nombre de cada archivo), con las mismas comprobaciones; el actualizador de la versión para PC solo acepta ese.</li>
+<li>Complete <code>dist\release-notes.md</code>. La pantalla de actualización de la 0.5.0 muestra las primeras 12 líneas como texto simple, así que lo primero es explicar cómo se hace la actualización.</li>
+<li>Etiquete el commit con <code>v&lt;version&gt;</code>, envíe la etiqueta con push y cree la versión como borrador con los cuatro zips y sus archivos <code>.sha256</code>. Compruebe que <code>AutoUpdate.zip</code> sea el primero por nombre: la 0.5.0 toma el primer zip que haya.</li>
+<li>Pruébela antes de que sea pública: un servidor en la PC que responda como lo hace GitHub, y <code>update.check</code> con su dirección en una consola (<code>update.url</code> en la 0.5.1, consulte <code>AUTOUPDATE.md</code>).</li>
+<li>Publique el borrador. Conserve <code>Silverdash360-&lt;version&gt;-build.txt</code>: contiene los commits y el runtime con los que se compiló la versión.</li>
+</ol>
 <h2 id="the-documentation">La documentación<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>Este sitio es la carpeta <code>docs</code>, compilada con <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>). Un push a <code>master</code> que la cambia la publica en GitHub Pages (<code>.github/workflows/docs.yml</code>). Para obtener una vista previa:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">Servidor de depuración y pruebas<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>Mientras el servidor de depuración está activado (desde el inicio en una compilación Debug; en una compilación Release en cuanto Configuración &gt; <strong>Servidor de depuración</strong> lo activa), recibe comandos en el puerto TCP 4601, uno por línea, y responde con una línea de JSON: lo que contiene la biblioteca, las funciones propias de la consola llamadas directamente, la memoria, el registro, lo que hay en pantalla, pulsaciones de botones, velocidades de fotogramas y benchmarks del trabajo propio del panel. Configuración muestra su dirección. La opción se guarda, así que una compilación instalada sobre una que la tiene activada se inicia con ella activada; no tiene contraseña, así que cualquier persona de la red puede controlar el panel mientras está activada.</p>
+<p>Mientras el servidor de depuración está activado (en cuanto Configuración &gt; <strong>Servidor de depuración</strong> lo activa, o desde el inicio con un archivo <code>debug-server</code> junto a <code>default.xex</code>), recibe comandos en el puerto TCP 4601, uno por línea, y responde con una línea de JSON: lo que contiene la biblioteca, las funciones propias de la consola llamadas directamente, la memoria, el registro, lo que hay en pantalla, pulsaciones de botones, velocidades de fotogramas y benchmarks del trabajo propio del panel. Configuración muestra su dirección. La opción se guarda, así que una compilación instalada sobre una que la tiene activada se inicia con ella activada; no tiene contraseña, así que cualquier persona de la red puede controlar el panel mientras está activada.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>Encuentra desde dónde se ejecuta el panel (si no, <code>/Hdd1/Apps/Silverdash360</code>), sube solo los archivos que cambiaron, inicia la compilación nueva a través de una carpeta de preparación para que no se sobrescriba ningún archivo en ejecución, comprueba que arrancó y ejecuta las pruebas indicadas después de <code>--</code>. Consulte <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>.</p>
 <h2 id="running-in-xenia-edge">Ejecución en xenia-edge<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>Con una compilación hecha, desde la carpeta del kit:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p><code>-ContentRoot</code> le da a xenia una carpeta de contenido propia, para poder probar el panel con un conjunto conocido de paquetes sin tocar los de xenia (consulte <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>). El panel necesita las funciones de XAM de abajo, que xenia-edge todavía no tiene; están en la rama <code>pr-dashboard-content</code>, para proponerlas a xenia-edge.</p>
-<table>
-<thead>
-<tr>
-<th>Función</th>
-<th>Para qué la usa el panel</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Todos los paquetes de todos los títulos, como los muestra el panel de la consola</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>Los nombres, la descripción y las imágenes del encabezado de un paquete</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Iniciar un paquete</td>
-</tr>
-</tbody>
-</table>
-<p>El disco duro de xenia solo tiene su carpeta <code>Content</code>, así que una compilación ejecutada desde <code>bin\Debug\xbox</code> no puede guardar su biblioteca, sus imágenes ni sus registros. Para que los guarde, instálela en la carpeta de contenido: <code>-Install</code> copia la compilación a <code>&lt;ContentRoot&gt;\Silverdash360</code> y la ejecuta desde allí, donde el panel se encuentra a sí mismo como <code>/Hdd1/Content/Silverdash360</code> y guarda sus datos en <code>Data</code> junto a él. <code>-Fresh</code> elimina primero ese <code>Data</code>, como en una instalación nueva.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>Muestra el registro del panel a medida que se escribe y detiene xenia después de los segundos indicados. El panel lee sus paquetes con funciones de la consola que las versiones anteriores de xenia-edge no tienen, así que use una actual. Configuración del sistema no puede leer allí la configuración de la consola.</p>
+<p>xenia le da al título que inicia una unidad propia, así que el panel no puede saber desde dónde se ejecuta, y el disco duro de xenia solo tiene su carpeta <code>Content</code>. Para que conserve su configuración, su biblioteca y sus imágenes, copie el paquete a <code>Content\Silverdash360</code> en la carpeta de contenido de xenia y ejecútelo desde allí: el panel se encuentra a sí mismo como <code>/Hdd1/Content/Silverdash360</code> y guarda sus datos en <code>Data</code> junto a él. Elimine <code>Data</code> para empezar como en una instalación nueva.</p>
 <h3 id="screenshots-for-the-docs">Capturas de pantalla para la documentación<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code> toma las capturas de pantalla de la documentación de un panel en ejecución; <code>tools/Screenshots.ps1</code> lo hace en xenia, un idioma a la vez, como una consola configurada en ese idioma y en un país que lo habla, con los títulos de la biblioteca de prueba:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p><code>tools/docs_screenshots.py</code> toma las capturas de pantalla de la documentación de un panel en ejecución con el servidor de depuración activado, en una consola o en xenia, un idioma a la vez. <code>--test-library</code> llena los estantes con los títulos de la biblioteca de prueba para ellas:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>Las de inglés son <code>docs/images/&lt;name&gt;.webp</code>, las demás <code>&lt;name&gt;.&lt;language&gt;.webp</code>, que muestran las páginas de la documentación en ese idioma (<a href="../translating/#translating-the-docs">Traducir la documentación</a>).</p>
 <h3 id="the-test-library">La biblioteca de prueba<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>Para probar la interfaz con una biblioteca de cualquier tamaño donde hay poco instalado, como en xenia, las compilaciones Debug tienen una biblioteca de prueba: paquetes inventados para títulos reales, que aparecen junto a los de la consola. Los estantes, los filtros, la búsqueda, el almacenamiento y las páginas de títulos los tratan como paquetes reales, y sus carátulas y detalles vienen de x360db y xdb por Id. de título, como los de cualquier título. Nada de ellos está en una unidad, así que iniciar uno solo indica que está en la biblioteca de prueba, y no se guardan en la caché de la biblioteca.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>Para probar la interfaz con una biblioteca de cualquier tamaño donde hay poco instalado, como en xenia, hay una biblioteca de prueba: paquetes inventados para títulos reales, que aparecen junto a los de la consola. Los estantes, los filtros, la búsqueda, el almacenamiento y las páginas de títulos los tratan como paquetes reales, y sus carátulas y detalles vienen de x360db y xdb por Id. de título, como los de cualquier título. Nada de ellos está en una unidad, así que iniciar uno solo indica que está en la biblioteca de prueba, y no se guardan en la caché de la biblioteca.</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code> (o el <code>library.test</code> del servidor de depuración, también en una consola) recibe cuántos títulos de cada tipo: juegos de Xbox 360, Arcade, Indie y XNA, juegos de Xbox original y aplicaciones, hasta 50 de cada uno aquí, o <code>all</code> para todos, unos 7000, u <code>off</code>. <code>library.test</code> vuelve a leer la biblioteca al instante. En xenia, no pase de unos 300 de cada tipo: con más, xenia se detiene con "Overflowed stackpoints" mientras se lee la biblioteca, algo que no pasa en una consola (muestra 1000 de cada tipo, unos 3800 títulos, junto a los suyos). Los primeros 12 juegos tienen cada uno un complemento, una actualización del título y una partida guardada, para el contenido de la página del título. Están en un dispositivo de almacenamiento propio, <strong>Biblioteca de prueba</strong> en las opciones de los estantes.</p>
+<p>Necesita que <code>tests/library/TestLibrary.tsv</code> se copie junto a <code>default.xex</code>, ya que los paquetes no lo tienen. El <code>library.test</code> del servidor de depuración recibe cuántos títulos de cada tipo: juegos de Xbox 360, Arcade, Indie y XNA, juegos de Xbox original y aplicaciones, hasta 50 de cada uno aquí, o <code>all</code> para todos, unos 7000, u <code>off</code>. <code>library.test</code> vuelve a leer la biblioteca al instante. En xenia, no pase de unos 300 de cada tipo: con más, xenia se detiene con "Overflowed stackpoints" mientras se lee la biblioteca, algo que no pasa en una consola (muestra 1000 de cada tipo, unos 3800 títulos, junto a los suyos). Los primeros 12 juegos tienen cada uno un complemento, una actualización del título y una partida guardada, para el contenido de la página del título. Están en un dispositivo de almacenamiento propio, <strong>Biblioteca de prueba</strong> en las opciones de los estantes.</p>
 <p>Los títulos son <code>tests/library/TestLibrary.tsv</code>, que crea <code>tools/test_library.py</code>: los juegos de Xbox 360 del <code>games.json</code> de x360db, los juegos de Xbox original de xdb, y las aplicaciones de un volcado de aplicaciones extraído (<code>--apps &lt;folder&gt;</code>, la carpeta de cada aplicación con su <code>default.xex</code>, leída con xextool). Vuelva a ejecutarlo para actualizar los títulos.</p>
-<p>Para iniciar sesión con un perfil al iniciar, pase <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> en <code>-ExtraArgs</code>; xenia guarda en su configuración los indicadores que recibe, así que borre esa línea allí para volver a iniciar sin nadie con sesión iniciada. Iniciar y cerrar sesión mientras el panel se ejecuta se hace en el menú Profile de xenia.</p>
-<p>El panel escribe lo que hace en el registro de xenia como <code>(DbgPrint) [Silverdash] ...</code>. Para el servidor FTP, ejecútelo con <code>--systemlink_transport=off</code> (por ejemplo <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): si no, la emulación de System Link de xenia lleva los sockets del panel y nada escucha en la PC. xenia mueve el puerto 21 al 10021, y el disco duro allí solo tiene su carpeta <code>Content</code>.</p>
+<p>Para iniciar sesión con un perfil al iniciar, inicie xenia con <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code>; xenia guarda en su configuración los indicadores que recibe, así que borre esa línea allí para volver a iniciar sin nadie con sesión iniciada. Iniciar y cerrar sesión mientras el panel se ejecuta se hace en el menú Profile de xenia.</p>
+<p>Para el servidor de depuración y el servidor FTP, inicie xenia con <code>--systemlink_transport=off</code>, si tiene esa opción: si no, la emulación de System Link de xenia lleva los sockets del panel y nada escucha en la PC. xenia mueve el puerto 21 al 10021, y el disco duro allí solo tiene su carpeta <code>Content</code>.</p>
 <h2 id="how-it-works">Cómo funciona<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Todo es C#. Las funciones propias de la consola se llaman con <code>DllImport</code> por ordinal, con las estructuras pasadas como búferes big-endian fijados: <code>NativeBuffer</code> y <code>BigEndian</code>, de la biblioteca común de Silverlight360, Silverlight360.Common (<a href="https://digiex.github.io/Silverlight360/common-library/">su documentación</a>), a la que hace referencia la compilación del SDK y que empaqueta junto a <code>Silverdash360.dll</code>, con su propia imagen nativa.</p>
+<p>Todo es C#. Las funciones propias de la consola se llaman con <code>DllImport</code> por ordinal, con las estructuras pasadas como búferes big-endian fijados: <code>NativeBuffer</code> y <code>BigEndian</code>, en <code>Common/</code>. Lo que la consola tiene en común para cualquier aplicación, su pantalla, los controles, la Guía, las cuadrículas de iconos, el teclado en pantalla y el reproductor multimedia, es del Xbox360ADK.</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>La biblioteca se lee como la lee el panel de la consola:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>Metadatos</strong>: <code>XamContentGetMetaDataInternal</code> por paquete, para los nombres, la descripción, el editor, la versión, el tamaño y las miniaturas.</li>
 <li><strong>Perfil</strong>: <code>XamUserGetSigninInfo</code>, <code>XamUserReadProfileSettings</code> para la tarjeta de jugador, <code>XamUserCreateTitlesPlayedEnumerator</code> y <code>XamUserCreateAchievementEnumerator</code>, y <code>XamReadTile</code> para los iconos de juegos y las imágenes de jugador.</li>
 <li><strong>Inicio de títulos</strong>: <code>XamContentLaunchImageInternalEx</code> con el registro del paquete, después de comprobar que no está descargado en parte ni dañado. Un ejecutable de una carpeta Apps o Games se inicia con <code>XamLoaderLaunchTitleEx</code> y los indicadores 0, con su carpeta como la unidad D:.</li>
-<li><strong>FTP</strong>: el Winsock de la consola (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) en hilos propios, y las llamadas de archivos del kernel en las rutas de dispositivo de las unidades.</li>
+<li><strong>FTP</strong>: los <code>Socket</code> con bloqueo de .NET (<code>Services/NetSockets.cs</code>, sobre los sockets de xsdk en el Winsock de la consola) en hilos propios, con cada espera hecha con un <code>Poll</code> de 250 ms como máximo para que cerrar un socket la detenga, y las llamadas de archivos del kernel en las rutas de dispositivo de las unidades.</li>
 </ol>
-<p><code>LibraryCache</code> guarda los registros y los metadatos de los encabezados en la carpeta <code>Data</code> de la carpeta en la que está instalado el panel: los paquetes de la consola y los ejecutables de Apps y Games, los mismos sea quien sea quien tenga sesión iniciada, en <code>library.bin</code>, y los paquetes propios de cada perfil (sus partidas guardadas y sus temas) en <code>Profiles\&lt;offline XUID&gt;.bin</code>. Un paquete es del perfil cuando la enumeración del perfil lo encontró, diga lo que diga el XUID de su registro. Al iniciarse se muestra primero la biblioteca guardada, los paquetes de la consola con los del perfil con sesión iniciada. Luego solo se vuelven a listar los tipos que inician juegos y aplicaciones, con las instalaciones de discos y los temas: en una consola cada tipo listado cuesta más de 2 s por pocos paquetes que tenga, más unos 16 ms por paquete, y esos son unos pocos cientos de miles. Los nueve tipos se listan a la vez, un hilo cada uno, ya que los listados de la consola se solapan: 25 s uno tras otro, 13 s a la vez (el <code>library.types</code> del servidor de depuración mide ambos). Los complementos, las partidas guardadas, los elementos de avatar, los videos y el resto se quedan como se guardaron; la página de un título vuelve a listar los paquetes de ese título (un complemento que contiene una aplicación, como Air Band, conserva lo que se encontró en él), y <strong>Actualizar biblioteca</strong> en configuración lo lista todo. Solo se leen los encabezados de los paquetes que los archivos no conocen. Sin nadie con sesión iniciada, solo se muestran los de la consola. Un perfil que inicia o cierra sesión desde la Guía cambia solo la parte del perfil: se leen el archivo y la enumeración del perfil nuevo, los títulos que tocan él y el perfil anterior se vuelven a crear (o se copian, cuando solo cambian sus estadísticas de juego y sus partidas guardadas), y los paquetes de la consola se quedan como están. Un inicio de sesión durante una actualización pausa la actualización hasta que se muestra el perfil. El <code>library.profile</code> del servidor de depuración mide ese paso a paso y lo compara con una creación completa. La lectura de la biblioteca, las imágenes y el Marketplace se pausan mientras el usuario se mueve (<code>UiIdle</code>), y un guardado se escribe en un archivo nuevo antes de reemplazar el anterior, así que iniciar un juego a mitad no lo pierde.</p>
+<p><code>LibraryCache</code> guarda los registros y los metadatos de los encabezados en la carpeta <code>Data</code> de la carpeta en la que está instalado el panel: los paquetes de la consola y los ejecutables de Apps y Games, los mismos sea quien sea quien tenga sesión iniciada, en <code>library.bin</code>, y los paquetes propios de cada perfil (sus partidas guardadas y sus temas) en <code>Profiles\&lt;offline XUID&gt;.bin</code>. Un paquete es del perfil cuando la enumeración del perfil lo encontró, diga lo que diga el XUID de su registro. Al iniciarse se muestra primero la biblioteca guardada, los paquetes de la consola con los del perfil con sesión iniciada. Luego solo se vuelven a listar los tipos que inician juegos y aplicaciones, con las instalaciones de discos y los temas: en una consola cada tipo listado cuesta más de 2 s por pocos paquetes que tenga, más unos 16 ms por paquete, y esos son unos pocos cientos entre miles. Los nueve tipos se listan a la vez, un hilo cada uno, ya que los listados de la consola se solapan: 25 s uno tras otro, 13 s a la vez (el <code>library.types</code> del servidor de depuración mide ambos). Los complementos, las partidas guardadas, los elementos de avatar, los videos y el resto se quedan como se guardaron; la página de un título vuelve a listar los paquetes de ese título (un complemento que contiene una aplicación, como Air Band, conserva lo que se encontró en él), y <strong>Actualizar biblioteca</strong> en configuración lo lista todo. Solo se leen los encabezados de los paquetes que los archivos no conocen. Sin nadie con sesión iniciada, solo se muestran los de la consola. Un perfil que inicia o cierra sesión desde la Guía cambia solo la parte del perfil: se leen el archivo y la enumeración del perfil nuevo, los títulos que tocan él y el perfil anterior se vuelven a crear (o se copian, cuando solo cambian sus estadísticas de juego y sus partidas guardadas), y los paquetes de la consola se quedan como están. Un inicio de sesión durante una actualización pausa la actualización hasta que se muestra el perfil. El <code>library.profile</code> del servidor de depuración mide ese paso a paso y lo compara con una creación completa. La lectura de la biblioteca, las imágenes y el Marketplace se pausan mientras el usuario se mueve (<code>UiIdle</code>), y un guardado se escribe en un archivo nuevo antes de reemplazar el anterior, así que iniciar un juego a mitad no lo pierde.</p>
 <p><strong>Temas</strong>: el tema en uso se guarda por perfil en <code>Data\CurrentTheme\&lt;offline XUID&gt;</code>: sus fondos y los colores calculados a partir del primero, con <code>theme.txt</code> que nombra el tema (<code>package:&lt;title&gt;/&lt;file&gt;</code> o <code>builtin:&lt;n&gt;</code>). Un inicio solo lee la elección de tema del perfil; cuando nombra el tema guardado, los fondos y los colores vienen de allí, sin montar el paquete ni volver a muestrear un fondo. Los archivos de tema no cambian, así que solo se compara el nombre. La lista de los temas integrados se lee del DashPack (<code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code> en una consola) solo cuando el selector de temas la necesita. Un tema de imágenes creado en la Interfaz Xbox guarda su fondo como píxeles sin procesar en lugar de un JPEG: <code>RGB</code>, el ancho y el alto como palabras big-endian, y luego bytes de rojo, verde y azul fila por fila; <code>WallpaperImage</code> los convierte en los píxeles de un <code>WriteableBitmap</code> en segundo plano. El tema elegido también es de cada perfil, y del caso sin nadie con sesión iniciada, en <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code>; uno sin elección sigue el tema de la Interfaz Xbox, que sin nadie con sesión iniciada es el aspecto propio de Silverdash. Los temas del editor se guardan por perfil en <code>Data\CustomTheme</code> y, los guardados para todos, en <code>Data\SavedThemes</code>.</p>
-<p><strong>Multimedia</strong>: el reproductor de la plataforma solo reproduce desde un URI, así que el panel le sirve un archivo de una unidad por HTTP en la propia consola (puerto 4602, con una clave generada en cada inicio en cada URL). Los archivos de un servidor multimedia pasan por el mismo servidor, ya que el reproductor no reproduce desde otra máquina. Los servidores multimedia se encuentran con una búsqueda SSDP y se exploran a través de su ContentDirectory; <code>tests/dlna_server.py</code> es uno pequeño para probarlo.</p>
-<p><strong>Imágenes</strong> (<code>Services/MarketplaceArt.cs</code>): la carátula, el fondo, el banner y el icono vienen primero de <a href="https://github.com/xenia-manager/x360db">x360db</a>, de sus propias copias en GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; las de un juego de Xbox original en su versión de Xbox Originals, como la tiene el Marketplace), guardadas como <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, para lo que no está ya guardado del Marketplace (las imágenes guardadas de allí se quedan). La carátula de un juego de Xbox original que x360db no tiene viene de <a href="https://github.com/xemu-project/xdb">xdb</a>, la miniatura de 256 por 365 de su portada (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, así que 4D530002 es <code>MS/002</code>), con el Id. propio del juego, guardada como <code>xdb-boxartlg.jpg</code>; sin ellos, y para las capturas de pantalla, del Xbox Marketplace (<code>download.xbox.com</code> y el catálogo, por HTTP). Los detalles de un título (su nombre, descripción, género, desarrollador, editor y fecha de lanzamiento) también vienen del <code>info.json</code> de x360db, guardado como <code>x360db-info.json</code>, y del catálogo solo para un título que x360db no tiene. GitHub solo sirve HTTPS. El <code>HttpWebRequest</code> de la plataforma hace HTTPS, pero solo con las antiguas autoridades de certificación de la consola (hoy llega a <code>api.github.com</code> y a GitHub Pages, no a <code>github.com</code> ni a <code>example.com</code>) y en el hilo de la interfaz, así que pasa por <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>: libcurl sobre Mbed TLS con TLS 1.2 y 1.3, como <code>https360.dll</code> junto a <code>default.xex</code> con <code>cacert.pem</code>, los certificados raíz de Mozilla, llamado a través de <code>HttpsClient</code> en <code>Silverlight360.Https.dll</code>, al que hace referencia el proyecto. La aplicación lo inicia con un heap de 16 MB (<code>App.xaml.cs</code>), no los 96 MB de la biblioteca. <code>tools\Configure.ps1</code> los descarga de su versión en GitHub, comprobados con su SHA-256, en <code>lib/Silverlight360.Https</code> (git lo ignora); una versión más reciente es un cambio de <code>$httpsVersion</code> y <code>$httpsSha256</code> allí. Se carga en 0x8D000000, una base libre en el proceso de una aplicación Silverlight en la consola. Un archivo que una fuente no tiene deja una marca <code>.missing</code>, que se vuelve a pedir después de 7 días, y una fuente a la que no se puede llegar se deja 2 minutos sin retrasar la otra. El <code>net.https &lt;url&gt;</code> del servidor de depuración hace una solicitud a través de Silverlight360.Https. <code>net.dropin</code> registra el reemplazo directo de Silverlight360.Https (<code>HttpsRequestCreator</code>) para <code>https://</code> hasta que el panel se reinicia, así que <code>net.fetch</code> (un <code>HttpWebRequest</code>) y <code>net.webclient</code> (un GET de <code>WebClient</code>, o con un cuerpo un POST) pasan por él; el panel en sí no lo registra.</p>
-<p><strong>Configuración del sistema</strong> (<code>Services/ConsoleSettings.cs</code>): la Configuración de la consola de la Interfaz Xbox (dash 2.0.17559) leída y escrita como lo hace ella: las opciones de XConfig mediante <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (categoría de usuario 3, categoría Xbox 7), las opciones del controlador de video (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> y el controlador del sistema para el control remoto. La Configuración de red (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) pasa por la configuración de red de xam (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, luego <code>XnpConfig</code>; xam la guarda cifrada en la categoría 5 de XConfig) y las opciones del adaptador inalámbrico (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Estadísticas de red mide con los sockets de la consola, un eco UDP a <code>x1ds.xboxlive.com:3074</code>, una subida a <code>networktest.xboxlive.com</code> y una descarga HTTP desde <code>speedtest.xboxlive.com</code>, como lo hace la Interfaz Xbox. Información del sistema (<code>Services/SystemInfo.cs</code>) lee el número de serie y el Id. de la consola con <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, las versiones del kernel de sus exportaciones, y los códigos de soporte como los construye la Interfaz Xbox, excepto E y P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> hace caer la consola cuando una aplicación la llama, así que esos dos se omiten. Para una pantalla HDMI o DVI, la lista de resoluciones agrega los modos que da <code>VdEnumerateVideoModes</code>, pero eso vuelve a llamar a código administrado, lo que el runtime de la consola rechaza (la pantalla de xenia nunca llega tan lejos); en su lugar se muestra la lista HDTV. Una resolución se registra con <code>VdSetDisplayModeOverride</code> para el siguiente inicio de la pantalla. Sus listas, las 83 zonas horarias, las 42 configuraciones regionales y las listas de idiomas, están en <code>ConsoleSettingsTables.cs</code>. La Interfaz Xbox aplica una opción de video reiniciando su propia pantalla; Silverdash360 se reinicia en su lugar, y para una resolución guarda la anterior en <code>Data\display-trial.txt</code> para restaurarla a menos que el inicio en la nueva se confirme en 10 segundos. Al reiniciarse desde una página de configuración, vuelve a esa página a través de la sección Configuración y Configuración del sistema (<code>Data\settings-return.txt</code>), así que B regresa por el mismo camino. Los comandos de ajuste del controlador del sistema (el 0x95 de Control remoto) se envían sin búfer de respuesta: <code>HalSendSMCMessage</code> espera una respuesta con el kernel retenido, y ellos no envían ninguna. El <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> y el <code>xconfig.av</code> del servidor de depuración los leen.</p>
-<p><strong>Actualizaciones</strong>: la última versión viene de la API de GitHub por HTTPS a través de Silverlight360.Https (consulte <strong>Imágenes</strong>), en un hilo en segundo plano, y el zip de la descarga de la versión, siguiendo su redirección al almacenamiento de archivos de GitHub. La 0.1.4 y anteriores descargan a través del <code>HttpWebRequest</code> de la plataforma, que llega a la API de GitHub con las autoridades de certificación propias de la consola; Silverlight360.Https mantiene las actualizaciones funcionando si los certificados de GitHub pasan a una autoridad que la consola no conoce. El zip se comprueba con el tamaño y el SHA-256 de la versión, sus archivos se escriben junto a los del panel como <code>.new</code>, cada archivo en ejecución se renombra a <code>.old</code> (el sistema lo permite para un archivo en uso) y el nuevo se pone en su lugar; un fallo vuelve a poner los anteriores. La imagen nativa de una versión solo se instala sobre el runtime que registra su <code>NativeImage.txt</code>; sin ella, la actualización también renombra a <code>.old</code> un <code>Silverdash360.ni.dll</code> instalado, y el panel se ejecuta interpretado. El panel se reinicia, y el siguiente inicio elimina los archivos <code>.old</code>. Las compilaciones Debug no buscan por sí solas; el <code>update.check</code>, el <code>update.verify</code> y el <code>update.install</code> del servidor de depuración lo prueban.</p>
+<p><strong>Multimedia</strong>: la música y los videos se reproducen con el <code>MediaPlayer</code> del kit (FFmpeg, en <code>adkmedia.dll</code>, que se carga cuando se reproduce algo por primera vez), que abre un archivo de una unidad por su ruta de dispositivo y uno de un servidor multimedia por su URL. <code>LocalMediaServer</code>, un servidor HTTP en la propia consola (puerto 4602, con una clave generada en cada inicio en cada URL), sirve las imágenes y las transmisiones que retransmiten los plugins. Los servidores multimedia se encuentran con una búsqueda SSDP y se exploran a través de su ContentDirectory; <code>tests/dlna_server.py</code> es uno pequeño para probarlo.</p>
+<p><strong>Imágenes</strong> (<code>Services/MarketplaceArt.cs</code>): la carátula, el fondo, el banner y el icono vienen primero de <a href="https://github.com/xenia-manager/x360db">x360db</a>, de sus propias copias en GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; las de un juego de Xbox original en su versión de Xbox Originals, como la tiene el Marketplace), guardadas como <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, para lo que no está ya guardado del Marketplace (las imágenes guardadas de allí se quedan). La carátula de un juego de Xbox original que x360db no tiene viene de <a href="https://github.com/xemu-project/xdb">xdb</a>, la miniatura de 256 por 365 de su portada (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, así que 4D530002 es <code>MS/002</code>), con el Id. propio del juego, guardada como <code>xdb-boxartlg.jpg</code>; sin ellos, y para las capturas de pantalla, del Xbox Marketplace (<code>download.xbox.com</code> y el catálogo, por HTTP). Los detalles de un título (su nombre, descripción, género, desarrollador, editor y fecha de lanzamiento) también vienen del <code>info.json</code> de x360db, guardado como <code>x360db-info.json</code>, y del catálogo solo para un título que x360db no tiene. HTTPS pasa por el <code>HttpClient</code> de .NET (<code>Compat/Https.cs</code>), con el TLS del OpenSSL de <code>default.xex</code> y los certificados raíz de Mozilla en <code>ssl\cert.pem</code>. Un archivo que una fuente no tiene deja una marca <code>.missing</code>, que se vuelve a pedir después de 7 días, y una fuente a la que no se puede llegar se deja 2 minutos sin retrasar la otra. El <code>net.https &lt;url&gt;</code> del servidor de depuración hace una solicitud del mismo modo.</p>
+<p><strong>Configuración del sistema</strong> (<code>Services/ConsoleSettings.cs</code>): la Configuración de la consola de la Interfaz Xbox (dash 2.0.17559) leída y escrita como lo hace ella: las opciones de XConfig mediante <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (categoría de usuario 3, categoría Xbox 7), las opciones del controlador de video (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> y el controlador del sistema para el control remoto. La Configuración de red (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) pasa por la configuración de red de xam (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, luego <code>XnpConfig</code>; xam la guarda cifrada en la categoría 5 de XConfig) y las opciones del adaptador inalámbrico (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Estadísticas de red mide con los sockets de la consola, un eco UDP a <code>x1ds.xboxlive.com:3074</code>, una subida a <code>networktest.xboxlive.com</code> y una descarga HTTP desde <code>speedtest.xboxlive.com</code>, como lo hace la Interfaz Xbox. Información del sistema (<code>Services/SystemInfo.cs</code>) lee el número de serie y el Id. de la consola con <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, las versiones del kernel de sus exportaciones, y los códigos de soporte como los construye la Interfaz Xbox, excepto E y P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> hace caer la consola cuando una aplicación la llama, así que esos dos se omiten. Para una pantalla HDMI o DVI, la lista de resoluciones agrega los modos que da <code>VdEnumerateVideoModes</code>, y cuando no se pueden obtener, se muestra en su lugar la lista HDTV. Una resolución se registra con <code>VdSetDisplayModeOverride</code> como modo forzado, y <code>VdSetDisplayMode</code> pone entonces la salida en el modo que resulta de la configuración y de ese modo forzado. El kernel olvida el modo forzado cuando un título termina y calcula el modo solo a partir de la configuración, y por HDMI esta solo da modos de 60 Hz; por eso, un modo que no da (576p, 720p o 1080p a 50 Hz, o una temporización en prueba) se guarda en <code>Data\display-mode.txt</code> y se vuelve a establecer en cada inicio antes de que se abra la pantalla (<code>Services/DisplayModes.cs</code>), y se descarta cuando cambia el cable. Sus listas, las 83 zonas horarias, las 42 configuraciones regionales y las listas de idiomas, están en <code>ConsoleSettingsTables.cs</code>. Silverdash360 se reinicia entonces, para abrir su pantalla con el tamaño nuevo, y para una resolución guarda la anterior en <code>Data\display-trial.txt</code> para restaurarla a menos que el inicio en la nueva se confirme en 10 segundos. Al reiniciarse desde una página de configuración, vuelve a esa página a través de la sección Configuración y Configuración del sistema (<code>Data\settings-return.txt</code>), así que B regresa por el mismo camino. Los comandos de ajuste del controlador del sistema (el 0x95 de Control remoto) se envían sin búfer de respuesta: <code>HalSendSMCMessage</code> espera una respuesta con el kernel retenido, y ellos no envían ninguna. El <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> y el <code>xconfig.av</code> del servidor de depuración los leen. <code>display.state</code> da el modo de la salida, el cable, los indicadores de video y los modos que acepta la pantalla; <code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> establece cualquier modo para el que el kernel tenga una temporización a esa frecuencia, como lo hace la configuración de pantalla (la opción de resolución y la temporización del cable, 0x2B), dice si la configuración por sí sola lo da, lo pone en uso y reinicia (con <code>test</code>, solo pregunta); <code>display.state</code> muestra el modo forzado vigente; <code>display.regs &lt;index&gt; [count]</code> lee los registros del controlador de pantalla; <code>display.clear</code> borra el modo forzado y el modo guardado.</p>
+<p><strong>Actualizaciones</strong>: la última versión viene de la API de GitHub por HTTPS, en un hilo en segundo plano, y su <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> se descarga en <code>_release</code> en la carpeta del panel, se comprueba con el tamaño y el SHA-256 de la versión, y se descomprime allí. Luego cada archivo se pone en su lugar cambiándole el nombre y el que reemplaza se mueve a <code>bak</code> (el sistema lo permite para un archivo en uso), junto con las DLL que el <code>files.txt</code> de la versión nueva no nombra, ya que el runtime de la consola carga todas las DLL de la carpeta; un fallo vuelve a poner los anteriores. Después el panel se reinicia. El <code>update.check</code>, el <code>update.verify</code> y el <code>update.install</code> del servidor de depuración lo prueban.</p>
 <h2 id="extending-it">Ampliarlo<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>Otro aspecto</strong>: implemente <code>IDashboardShell</code> y agréguelo con <code>ShellRegistry.Register</code> con un id; la opción <code>Shell</code> lo elige en el siguiente inicio (si no conoce el id, se inicia el hub). Un shell tiene su página de inicio y las páginas propias que quiera, y nombra sus secciones por id para el servidor de depuración y <code>ShellFlows</code>; dibuja a su manera las listas de <code>Lists/</code> y abre las páginas compartidas a través de <code>DashboardContext</code>. Cree un <code>ShellFlows</code> e indíquele cuándo se muestra y cuándo se deja la página de inicio, para que la pantalla de bienvenida, la prueba de pantalla y las actualizaciones se ofrezcan como en el hub. Un shell también se puede compilar aparte, como plugin: un ensamblado en <code>Shells\</code> junto a <code>default.xex</code> con <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code>, que haga referencia a la compilación de Silverdash sin copiarla (el repositorio Silverdash360-Blades es uno). Configuración ofrece entonces "Estilo del panel"; un archivo llamado <code>shell-hub</code> junto a <code>default.xex</code> inicia el hub diga lo que diga la opción.</li>
 <li><strong>Una nueva sección del hub</strong>: implemente <code>IDashboardModule</code> (o derive de <code>DashboardModule</code>) y agréguela a <code>ModuleRegistry</code>, o llame a <code>ModuleRegistry.Register</code> antes de que se muestre el hub. Una sección proporciona una vista, un encabezado, un orden y una leyenda, y le pasa al hub los bordes izquierdo y derecho del pad direccional con <code>ForwardEdges</code>.</li>
 <li><strong>Una nueva opción básica</strong>: agregue un <code>BasicSetting</code> a <code>BasicSettings.All</code> con <code>Since</code> uno mayor que el más reciente. Configuración la muestra, y la pantalla de bienvenida se abre una vez después de la actualización que la trae, con ella marcada como nueva.</li>
 <li><strong>Distinguir más aplicaciones de los juegos</strong>: agregue un <code>ITitleClassifier</code> a <code>Library.Classifiers</code>. Los clasificadores se consultan en orden y gana la primera respuesta.</li>
 <li><strong>Otra fuente de contenido</strong>: implemente <code>IContentSource</code>, por ejemplo para mostrar paquetes de un recurso compartido de red, y páselo a <code>Library</code>.</li>
-<li><strong>Una nueva vista de títulos</strong>: <code>TileGrid</code> acepta cualquier <code>ITileTemplate</code>. <code>RowTemplate</code> crea filas a partir de una descripción <code>RowData</code>, y <code>CoverTileTemplate</code> crea portadas.</li>
+<li><strong>Una nueva vista de títulos</strong>: el <code>TileGrid</code> del kit acepta cualquier <code>ITileTemplate</code>. Su <code>RowTemplate</code> crea filas a partir de una descripción <code>RowData</code>, y el <code>CoverTileTemplate</code> de aquí crea portadas.</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Traducción"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Hecho con <a href="https://www.mkdocs.org/">MkDocs</a> con un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> de <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« Anterior</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="Anterior, Siguiente"><a rel="prev" href="../translating/"><small>Anterior</small>Traducción</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.es.md">Editar en GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="En esta página">
+    <h2>En esta página</h2>
+    <a href="#building">Compilación</a>
+    <a href="#releasing">Publicar una versión</a>
+    <a href="#the-documentation">La documentación</a>
+    <a href="#debug-server-and-tests">Servidor de depuración y pruebas</a>
+    <a href="#running-in-xenia-edge">Ejecución en xenia-edge</a>
+    <a class="sub" href="#screenshots-for-the-docs">Capturas de pantalla para la documentación</a>
+    <a class="sub" href="#the-test-library">La biblioteca de prueba</a>
+    <a href="#how-it-works">Cómo funciona</a>
+    <a href="#extending-it">Ampliarlo</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>seleccionar</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Buscar</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Idioma</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>secciones</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Aplicaciones", "games": "Juegos", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "es", "none": "No results found", "plugins": "Plugins", "shells": "Estilos", "store": "https://digiex.github.io/Silverdash360-Store/?lang=es"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

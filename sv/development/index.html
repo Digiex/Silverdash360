@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/sv/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Utveckling - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Utveckling";
-        var mkdocs_page_input_path = "development.sv.md";
-        var mkdocs_page_url = "/Silverdash360/sv/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="sv"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utveckling - Silverdash360</title>
   <meta name="description" content="En dashboard för Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/sv/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Utveckling</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">start</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=sv">butik</a>
+    <a href="../install/" aria-current="true">dokumentation</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">gör en app</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Språk</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv" selected="">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Sök i dokumentationen" aria-label="Sök i dokumentationen" title="Skriv sökord här">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv" selected="">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Sök i dokumentationen</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Sök i dokumentationen" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigeringsmeny">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Start</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Installation</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Uppdatering</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Användning</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Hitta runt</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Spel och appar</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Inställningar</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Felsökning</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problem och idéer</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Bidra</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Översätta</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Utveckling</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Bygga</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">Runtime</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Versioner</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">Dokumentationen</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Felsökningsserver och tester</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">Köra i xenia-edge</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Skärmbilder till dokumentationen</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">Testbiblioteket</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">Så fungerar den</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Bygga ut den</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobil navigeringsmeny">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentation"></a></li>
-      <li class="breadcrumb-item active">Utveckling</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.sv.md">Redigera på Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">Utveckling<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Silverdash360 är C# och XAML för Xbox 360:s Silverlight-plattform, byggd med <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a>-SDK:n.</p>
+    <details open=""><summary>Utveckling</summary>
+    <nav aria-label="Dokumentation">
+    <a href="../install/">Installation</a>
+    <a href="../updating/">Uppdatering</a>
+    <a href="../pc/">På en dator</a>
+    <h2>Användning</h2>
+    <a href="../getting-around/">Hitta runt</a>
+    <a href="../games-and-apps/">Spel och appar</a>
+    <a href="../store/">Butiken</a>
+    <a href="../media/">Media</a>
+    <a href="../settings/">Inställningar</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Felsökning</a>
+    <a href="../issues/">Problem och idéer</a><div class="gap"></div>
+    <a href="../contributing/">Bidra</a>
+    <a href="../translating/">Översätta</a>
+    <a href="./" aria-current="page">Utveckling</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">Utveckling<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Silverdash360 är C# och XAML på .NET 10 och Avalonia, byggd för Xbox 360 med <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a>.</p>
 <h2 id="building">Bygga<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Du behöver det som Silverlight360 behöver (se dess <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">kom igång-guide</a>), inklusive en runtimeprofil (se <a href="#the-runtime">Runtime</a>). Först, en gång efter kloningen, i PowerShell:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>Du behöver Windows, <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> och Xbox360ADK i en mapp som heter <code>Xbox360ADK</code> bredvid det här kodförrådet, eller var som helst om miljövariabeln <code>ADK360</code> anger dess mapp. Zip-filen bland ADK:ns <a href="https://github.com/Digiex/Xbox360ADK/releases">versioner</a> har konsolens runtime färdigbyggd; en klon av dess kodförråd behöver en som är <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">byggd från källkoden</a>. För att kompilera i förväg behövs också <a href="https://github.com/has207/xenia-edge">xenia-edge</a>, som du anger för ADK:n en gång, från ADK:ns mapp i PowerShell:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Den hittar Silverlight360: <code>-Sdk &lt;folder&gt;</code>, miljövariabeln <code>SILVERLIGHT360</code>, den senaste konfigurationen eller en klon <code>Silverlight360</code> bredvid det här kodförrådet; om ingen finns erbjuder den sig att klona den där (<code>-CloneSdk</code> utan att fråga). Sedan kör den Silverlight360:s egen <code>tools\Configure.ps1</code>, som kontrollerar MSBuild, Silverlight 3 SDK och runtimeprofilen, hämtar XboxNGen och hittar xenia-edge (eller erbjuder sig att ladda ned den); <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> och <code>-NonInteractive</code> skickas vidare till den. Sedan laddar den ned versionen av <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>, som paketet behöver för HTTPS, kontrollerar den mot dess SHA-256 och packar upp den i <code>lib\Silverlight360.Https</code> (git ignorerar den). Sist kontrollerar den vad det här kodförrådets andra verktyg behöver, allt valfritt, eftersom bygget inte behöver något av det: Python 3.7 eller senare för <code>tools\deploy.py</code>, <code>tools\screenshot.py</code> och testerna, GitHub CLI för <code>tools\Release.ps1</code> och MkDocs för dokumentationen. Det den hittade sparas i <code>config.json</code> (git ignorerar den), så att de andra verktygen inte behöver <code>-Sdk</code>; <code>.\tools\Configure.ps1 -Show</code> skriver ut det. Kör den igen efter att du har installerat något den rapporterar saknas, eller för att uppdatera XboxNGen.</p>
-<p>Sedan:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>Sedan, från samma mapp:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>Varje bygge är ett av två:</p>
+<p>Paketet finns i <code>src\Silverdash360\bin\Release\xbox\</code>: allt som Silverdash360 körs på finns i det, så kopiera mappen till konsolen och starta dess <code>default.xex</code>.</p>
 <ul>
-<li><code>-Debug</code> startar med felsökningsservern på (se nedan) och hamnar i <code>src\Silverdash360\bin\Debug\xbox\</code>. <code>tools\deploy.py</code>, <code>tools\Run.ps1</code> och testerna använder det.</li>
-<li><code>-Release</code> startar med felsökningsservern av, tills Inställningar &gt; <strong>Felsökningsserver</strong> slår på den, och hamnar i <code>src\Silverdash360\bin\Release\xbox\</code>. Byggen för andra är sådana. <code>tools\Run.ps1 -Release</code> kör det.</li>
+<li><code>-Aot</code> kompilerar koden i förväg till native images, <code>.ni.dll</code>-filerna. Kompilatorn är konsolens egen, så den körs i xenia, eller på en utvecklingskonsol med <code>-CompileOn Devkit</code>. <code>aot-assemblies.txt</code> listar de assemblyer som kompileras och <code>app.aotprofile</code> metoderna. Se ADK:ns sida <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a>.</li>
+<li>Utan den går bygget snabbare och behöver ingen xenia, men konsolen kompilerar koden medan den körs: Silverdash360 tog 18 sekunder att starta på det sättet, mot ungefär 5.</li>
+<li>Felsökningsservern är av tills Inställningar &gt; <strong>Felsökningsserver</strong> slår på den. En fil med namnet <code>debug-server</code> bredvid <code>default.xex</code> slår på den vid varje körning så länge filen finns där, för testning. Servern har inget lösenord, så ta inte med filen i byggen för andra.</li>
 </ul>
-<p>Båda kompilerar <code>Silverdash360.dll</code> till en native image, <code>Silverdash360.ni.dll</code>, med <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> (som SDK:ns <code>Build-XboxApp.ps1</code> gör som standard; se dess sida om <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">native images</a>), så att dashboardens kod körs kompilerad i stället för genom runtimens IL-tolk: på en konsol körs dess prestandatester tiotals till hundratals gånger snabbare. Det kör <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (commit 1198c6b eller senare), den som <code>tools\Configure.ps1</code> konfigurerade, i ungefär en minut, och kan inte göras medan en annan xenia-edge körs. <code>-NoNGen</code> bygger utan avbildningen, snabbare; det paketet körs tolkat. Avbildningen är osignerad, vilket konsolerna som Silverdash360 körs på tillåter.</p>
-<p>En avbildning är bunden till exakt den <code>Silverdash360.dll</code> den gjordes från: en som ligger kvar bredvid en nyare <code>Silverdash360.dll</code> stoppar runtimen när den startar. Ett bygge har alltid en som passar eller ingen, och <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code> och uppdateringen i appen byter namn på eller tar bort en installerad avbildning när det de lägger in inte har någon. Inställningarna listar <strong>XboxNGen</strong> medan avbildningen är inläst, som XboxNGens licens begär.</p>
-<p><code>-AppOnly</code> skriver bara Silverdash360:s egna filer, utan runtimen men med native image, till <code>bin\&lt;Debug|Release&gt;\app\</code>. Avbildningen görs först i hela paketet, som stannar i <code>bin\&lt;Debug|Release&gt;\xbox\</code>, och passar bara en runtime som gjorts från samma donatorapp som SDK:ns profil (Plex, som baspaketets); <code>-NoNGen</code> utelämnar den. <code>-Sdk</code> väljer en annan SDK än den som <code>Configure.ps1</code> hittade, som miljövariabeln <code>SILVERLIGHT360</code> gör.</p>
-<p>Paketet körs som titeln som SDK:ns runtimeprofil kom från (Plex som standard), så det startas som den appen. Felsökningsservern lyssnar på port 4601 utan lösenord, vilket är anledningen till att Release-byggen har den av: om den slås på kan vem som helst i nätverket styra dashboarden.</p>
-<h2 id="the-runtime">Runtime<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Silverdash360 körs på Silverlight-plattformen som konsolens egna appar levererades med: runtimen (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> och resten) och dess ramverksassemblyer. De är Microsofts och donatorappens, så versionerna på GitHub har bara Silverdash360:s egna filer, och användare får runtimen med baspaketet från <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex-tråden</a> (se <a href="../install/">Installation</a>). För att bygga Silverdash360, eller för att göra baspaketet, gör du runtimen själv från Plex-appen för Xbox 360, version 0.0.0.7, uppackad; <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360:s kom igång-guide</a> säger var du får tag i den och hur du packar upp den. I PowerShell i mappen Silverlight360:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>Runtimen är mappen <code>runtime\plex-2015\package</code> som den gör, en gång för alla versioner av Silverdash360. Ett bygge lägger ihop den och Silverdash360:s filer; det gör också att kopiera en versions zip-filer över en kopia av den mappen. Paketets <code>default.xex</code> är plattformens, ändrad så att donatorappens titel tas bort, så den startar bara på en konsol som kör homebrew.</p>
-<h2 id="releases">Versioner<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p><code>Release.ps1</code> gör ett Release-bygge av Silverdash360:s egna filer (<code>Build.ps1 -Release -AppOnly</code>, de som SDK:ns <code>XboxAppOnly</code> listar), zippar dem med en <code>INSTALL.txt</code> och publicerar zip-filen på GitHub Releases med commitarna sedan förra versionen som versionsinformation. Zip-filen har ingen <code>default.xex</code>, runtime eller ramverksassemblyer, och inga avbildningar av dem: de är Microsofts och donatorappens, och skriptet stoppar om en finns där, så den som installerar den lägger den över baspaketet eller en egen runtimeprofil.</p>
-<p>Zip-filen har alltid också native image för sin <code>Silverdash360.dll</code>, som bygget gör i hela Release-paketet, och <code>NativeImage.txt</code>, runtimen som avbildningen gjordes mot: var och en av runtimens native images och <code>xcoreclr.dll</code>, med sin storlek. Baspaketets runtime är den (Plex). Uppdateringen i appen installerar avbildningen bara när filerna i dashboardens mapp stämmer med uppgifterna; annars utelämnar den avbildningen och dashboarden körs tolkat. <code>INSTALL.txt</code> säger att den ska utelämnas för hand över en annan runtime.</p>
-<p>Varje version har ett högre versionsnummer än den förra, taggad <code>v&lt;version&gt;</code>. Det är <code>Silverdash360Version</code> i <code>Silverdash360.csproj</code> när det är högre än förra versionens, så att en minor- eller major-version kan sättas för hand; annars höjer skriptet förra versionens patchnummer (eller den del som <code>-Bump Minor</code> eller <code>-Bump Major</code> anger). Ett nytt versionsnummer committas till projektfilen och den commiten pushas, så att versionen byggs och taggas från den; allt före den måste redan vara committat och pushat. Versionens titel har byggnumret som inställningarna visar. Skriptet behöver GitHub CLI (<code>gh</code>) inloggad. <code>-DryRun</code> visar versionsnumret, bygger zip-filen och visar versionsinformationen, utan att committa, pusha eller publicera. <code>-Highlight 'Huge performance improvements'</code> lägger rader överst i versionsinformationen, ovanför commitarna; uppdateringsskärmen visar informationens första rader. <code>-NotesFile &lt;file&gt;</code> använder en Markdown-fil med versionsinformation skriven för dashboardens användare i stället för commitarna; uppdateringsskärmen visar dess första 12 rader som vanlig text, så lägg det viktigaste först, en rad var.</p>
-<p><code>.\tools\Release.ps1 -Console</code> gör baspaketet som <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex-tråden</a> erbjuder, och släpper ingenting: hela Release-paketet, runtimen inräknad, i en mapp <code>Silverdash360</code> (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>) att kopiera till konsolen. Det har donatorappens och Microsofts filer, så det läggs upp på Digiex i stället för på GitHub. Bredvid mappen har det <code>install_updates.cmd</code> och <code>install_updates.command</code> (<code>tools\package</code>), som laddar ned den senaste versionen från GitHub och lägger dess filer i mappen som dashboardens egen uppdatering gör: kontrollerade mot GitHubs SHA-256, utan <code>INSTALL.txt</code>, och utan native images över en annan runtime än den som <code>NativeImage.txt</code> listar.</p>
+<p>Versionen för dator är ett eget projekt: se <a href="../pc/#building-it">På en dator</a>. <a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> har anteckningar om hur konsolens version kom till och vad som mättes, och <a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> handlar om att göra insticksprogram och dashboardstilar.</p>
+<h2 id="releasing">Släppa en version<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>Testerna går igenom på en konsol, även på vanliga retail-konsoler (<code>tests/run_tests.py</code>), med det bygge som ska släppas.</li>
+<li><code>docs</code> och dess bilder säger vad den nya versionen gör, och <code>Silverdash360Version</code> i projektfilen är den nya versionen. Gör en commit.</li>
+<li><code>AutoUpdate.zip</code> kommer från grenen <code>silverlight-autoupdate</code> (dess <code>AUTOUPDATE.md</code>), den sista versionen för Silverlight, som flyttar konsoler med 0.5.0 eller äldre till den här; den är densamma varje gång.</li>
+<li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> bygger zip-filerna i <code>dist</code> och kontrollerar dem: att allt är committat, att versionsnumret är högre än den förra versionens, att paketet är från denna commit, att dess native images och licenser finns där och att inget från ett test är kvar i det. <code>-Trial</code> gör om det den hittar till varningar, för zip-filer som stannar på din dator. <code>.\tools\Release-Windows.ps1</code> bygger datorns, <code>Silverdash360-Windows-&lt;version&gt;.zip</code> (64-bitars Windows med sin egen .NET, och <code>files.txt</code> som namnger varje fil), med samma kontroller; datorversionens uppdatering tar bara den.</li>
+<li>Fyll i <code>dist\release-notes.md</code>. Uppdateringsskärmen i 0.5.0 visar de första 12 raderna som oformaterad text, så hur uppdateringen går till kommer först.</li>
+<li>Tagga committen <code>v&lt;version&gt;</code>, pusha taggen och gör versionen till ett utkast med de fyra zip-filerna och deras <code>.sha256</code>-filer. Kontrollera att <code>AutoUpdate.zip</code> är den första i namnordning: 0.5.0 tar den första zip-fil som finns.</li>
+<li>Prova den innan den är offentlig: en server på datorn som svarar som GitHub gör, och <code>update.check</code> med dess adress på en konsol (<code>update.url</code> i 0.5.1, se <code>AUTOUPDATE.md</code>).</li>
+<li>Publicera utkastet. Behåll <code>Silverdash360-&lt;version&gt;-build.txt</code>: den har commitarna och den runtime som versionen byggdes från.</li>
+</ol>
 <h2 id="the-documentation">Dokumentationen<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>Den här webbplatsen är mappen <code>docs</code>, byggd med <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>). En push till <code>master</code> som ändrar den publicerar den på GitHub Pages (<code>.github/workflows/docs.yml</code>). För att förhandsgranska den:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">Felsökningsserver och tester<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>Medan felsökningsservern är på (från starten i ett Debug-bygge; i ett Release-bygge när Inställningar &gt; <strong>Felsökningsserver</strong> slår på den) tar den emot kommandon på TCP-port 4601, ett per rad, och svarar med en rad JSON: vad biblioteket innehåller, konsolens funktioner anropade direkt, minne, loggen, vad som finns på skärmen, knapptryckningar, bildfrekvenser och prestandatester av dashboardens eget arbete. Inställningarna visar dess adress. Inställningen sparas, så ett bygge som läggs över ett där den är på startar med den på; den har inget lösenord, så vem som helst i nätverket kan styra dashboarden medan den är på.</p>
+<p>Medan felsökningsservern är på (när Inställningar &gt; <strong>Felsökningsserver</strong> har slagit på den, eller från starten med en fil <code>debug-server</code> bredvid <code>default.xex</code>) tar den emot kommandon på TCP-port 4601, ett per rad, och svarar med en rad JSON: vad biblioteket innehåller, konsolens funktioner anropade direkt, minne, loggen, vad som finns på skärmen, knapptryckningar, bildfrekvenser och prestandatester av dashboardens eget arbete. Inställningarna visar dess adress. Inställningen sparas, så ett bygge som läggs över ett där den är på startar med den på; den har inget lösenord, så vem som helst i nätverket kan styra dashboarden medan den är på.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>Den tar reda på var dashboarden körs från (annars <code>/Hdd1/Apps/Silverdash360</code>), laddar bara upp filerna som har ändrats, startar det nya bygget genom en mellanlagringsmapp så att ingen fil som körs skrivs över, kontrollerar att det kom igång och kör testerna som anges efter <code>--</code>. Se <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>.</p>
 <h2 id="running-in-xenia-edge">Köra i xenia-edge<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>När ett bygge är gjort, från ADK:ns mapp:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p><code>-ContentRoot</code> ger xenia en egen innehållsmapp, så att dashboarden kan provas på en känd uppsättning paket utan att röra xenias (se <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>). Dashboarden behöver XAM-funktionerna nedan, som xenia-edge inte har än; de finns på grenen <code>pr-dashboard-content</code>, för att föreslås för xenia-edge.</p>
-<table>
-<thead>
-<tr>
-<th>Funktion</th>
-<th>Vad dashboarden använder den till</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Alla paket för alla titlar, som konsolens dashboard listar dem</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>Ett pakethuvuds namn, beskrivning och bilder</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Starta ett paket</td>
-</tr>
-</tbody>
-</table>
-<p>xenias hårddisk har bara sin mapp <code>Content</code>, så ett bygge som körs från <code>bin\Debug\xbox</code> kan inte spara sitt bibliotek, sina bilder eller loggar. För att det ska spara dem installerar du det under innehållsmappen: <code>-Install</code> kopierar bygget till <code>&lt;ContentRoot&gt;\Silverdash360</code> och kör det därifrån, där dashboarden hittar sig själv som <code>/Hdd1/Content/Silverdash360</code> och sparar sina data i <code>Data</code> bredvid. <code>-Fresh</code> tar bort den <code>Data</code> först, som vid en ny installation.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>Den skriver ut dashboardens logg allteftersom den skrivs och stoppar xenia efter det angivna antalet sekunder. Dashboarden läser sina paket med funktioner i konsolen som äldre versioner av xenia-edge inte har, så använd en aktuell. Systeminställningar kan inte läsa konsolens inställningar där.</p>
+<p>xenia ger en titel som den startar en egen enhet, så dashboarden kan inte avgöra var den körs från, och xenias hårddisk har bara sin mapp <code>Content</code>. För att den ska spara sina inställningar, sitt bibliotek och sina bilder kopierar du paketet till <code>Content\Silverdash360</code> i xenias innehållsmapp och kör det därifrån: dashboarden hittar sig själv som <code>/Hdd1/Content/Silverdash360</code> och sparar sina data i <code>Data</code> bredvid. Ta bort <code>Data</code> för att börja som vid en ny installation.</p>
 <h3 id="screenshots-for-the-docs">Skärmbilder till dokumentationen<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p><code>tools/docs_screenshots.py</code> tar dokumentationens skärmbilder från en dashboard som körs; <code>tools/Screenshots.ps1</code> gör det i xenia, ett språk i taget, som en konsol inställd på det språket och ett land som talar det, med testbibliotekets titlar:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p><code>tools/docs_screenshots.py</code> tar dokumentationens skärmbilder från en dashboard som körs med felsökningsservern på, på en konsol eller i xenia, ett språk i taget. <code>--test-library</code> fyller hyllorna med testbibliotekets titlar till dem:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>Engelska är <code>docs/images/&lt;name&gt;.webp</code>, andra <code>&lt;name&gt;.&lt;language&gt;.webp</code>, som dokumentationens sidor på det språket visar (<a href="../translating/#translating-the-docs">Översätta dokumentationen</a>).</p>
 <h3 id="the-test-library">Testbiblioteket<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>För att prova gränssnittet med ett bibliotek av valfri storlek där lite är installerat, som i xenia, har Debug-byggen ett testbibliotek: påhittade paket för riktiga titlar, listade med konsolens egna. Hyllorna, filtren, sökningen, lagringen och titelsidorna behandlar dem som riktiga paket, och deras omslagsbilder och information kommer från x360db och xdb efter titel-ID, som för alla titlar. Inget av dem finns på en enhet, så att starta ett säger bara att det finns i testbiblioteket, och de sparas inte i bibliotekscachen.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>För att prova gränssnittet med ett bibliotek av valfri storlek där lite är installerat, som i xenia, finns ett testbibliotek: påhittade paket för riktiga titlar, listade med konsolens egna. Hyllorna, filtren, sökningen, lagringen och titelsidorna behandlar dem som riktiga paket, och deras omslagsbilder och information kommer från x360db och xdb efter titel-ID, som för alla titlar. Inget av dem finns på en enhet, så att starta ett säger bara att det finns i testbiblioteket, och de sparas inte i bibliotekscachen.</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p><code>-TestLibrary</code> (eller felsökningsserverns <code>library.test</code>, även på en konsol) tar hur många titlar av varje sort: Xbox 360-spel, Arcade, Indie och XNA, spel till original-Xbox och appar, upp till 50 var här, eller <code>all</code> för alla, ungefär 7 000, eller <code>off</code>. <code>library.test</code> läser biblioteket igen direkt. I xenia, håll dig till ungefär 300 av varje sort: med fler stoppar xenia med "Overflowed stackpoints" medan biblioteket läses, vilket en konsol inte gör (den visar 1 000 av varje sort, ungefär 3 800 titlar, bredvid sina egna). De första 12 spelen har vart och ett ett speltillägg, en titeluppdatering och ett sparat spel, för titelsidans innehåll. De ligger på en egen lagringsenhet, <strong>Testbibliotek</strong> i hyllornas alternativ.</p>
+<p>Det behöver <code>tests/library/TestLibrary.tsv</code> kopierad bredvid <code>default.xex</code>, eftersom paketen inte har den. Felsökningsserverns <code>library.test</code> tar hur många titlar av varje sort: Xbox 360-spel, Arcade, Indie och XNA, spel till original-Xbox och appar, upp till 50 var här, eller <code>all</code> för alla, ungefär 7 000, eller <code>off</code>. <code>library.test</code> läser biblioteket igen direkt. I xenia, håll dig till ungefär 300 av varje sort: med fler stoppar xenia med "Overflowed stackpoints" medan biblioteket läses, vilket en konsol inte gör (den visar 1 000 av varje sort, ungefär 3 800 titlar, bredvid sina egna). De första 12 spelen har vart och ett ett speltillägg, en titeluppdatering och ett sparat spel, för titelsidans innehåll. De ligger på en egen lagringsenhet, <strong>Testbibliotek</strong> i hyllornas alternativ.</p>
 <p>Titlarna är <code>tests/library/TestLibrary.tsv</code>, som <code>tools/test_library.py</code> gör: Xbox 360-spelen från x360db:s <code>games.json</code>, spelen till original-Xbox från xdb, och apparna från en uppackad appdump (<code>--apps &lt;folder&gt;</code>, varje apps mapp med dess <code>default.xex</code>, läst med xextool). Kör den igen för att uppdatera titlarna.</p>
-<p>För att logga in en profil vid starten skickar du <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> i <code>-ExtraArgs</code>; xenia sparar flaggorna den får i sin konfiguration, så ta bort den raden där för att starta utan inloggad profil igen. Att logga in och ut medan dashboarden körs görs i xenias Profile-meny.</p>
-<p>Dashboarden skriver vad den gör till xenias logg som <code>(DbgPrint) [Silverdash] ...</code>. För FTP-servern, kör med <code>--systemlink_transport=off</code> (till exempel <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): annars bär xenias System Link-emulering dashboardens sockets och inget lyssnar på datorn. xenia flyttar port 21 till 10021, och hårddisken har bara sin mapp <code>Content</code> där.</p>
+<p>För att logga in en profil vid starten startar du xenia med <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code>; xenia sparar flaggorna den får i sin konfiguration, så ta bort den raden där för att starta utan inloggad profil igen. Att logga in och ut medan dashboarden körs görs i xenias Profile-meny.</p>
+<p>För felsökningsservern och FTP-servern startar du xenia med <code>--systemlink_transport=off</code>, om den har det alternativet: annars bär xenias System Link-emulering dashboardens sockets och inget lyssnar på datorn. xenia flyttar port 21 till 10021, och hårddisken har bara sin mapp <code>Content</code> där.</p>
 <h2 id="how-it-works">Så fungerar den<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Allt är C#. Konsolens egna funktioner anropas med <code>DllImport</code> efter ordningsnummer, med strukturer som skickas som fästa big-endian-buffertar: <code>NativeBuffer</code> och <code>BigEndian</code>, från Silverlight360:s gemensamma bibliotek, Silverlight360.Common (<a href="https://digiex.github.io/Silverlight360/common-library/">dess dokumentation</a>), som SDK:ns bygge refererar till och paketerar bredvid <code>Silverdash360.dll</code>, med sin egen native image.</p>
+<p>Allt är C#. Konsolens egna funktioner anropas med <code>DllImport</code> efter ordningsnummer, med strukturer som skickas som fästa big-endian-buffertar: <code>NativeBuffer</code> och <code>BigEndian</code>, i <code>Common/</code>. Det i konsolen som är gemensamt för alla appar, dess skärm, handkontroller, guide, rutnät, skärmtangentbord och mediespelare, är Xbox360ADK:s.</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>Biblioteket läses på samma sätt som konsolens dashboard läser det:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>Metadata</strong>: <code>XamContentGetMetaDataInternal</code> per paket, för namn, beskrivning, utgivare, version, storlek och miniatyrbilder.</li>
 <li><strong>Profil</strong>: <code>XamUserGetSigninInfo</code>, <code>XamUserReadProfileSettings</code> för gamerkortet, <code>XamUserCreateTitlesPlayedEnumerator</code> och <code>XamUserCreateAchievementEnumerator</code>, och <code>XamReadTile</code> för spelrutor och gamerbilder.</li>
 <li><strong>Start</strong>: <code>XamContentLaunchImageInternalEx</code> med paketets post, efter en kontroll av att det inte är delvis nedladdat eller skadat. En körbar fil från en mapp Apps eller Games startar med <code>XamLoaderLaunchTitleEx</code> och flaggorna 0, med sin mapp som enheten D:.</li>
-<li><strong>FTP</strong>: konsolens Winsock (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) i egna trådar, och kärnans filanrop på enheternas enhetssökvägar.</li>
+<li><strong>FTP</strong>: .NET:s blockerande <code>Socket</code>-objekt (<code>Services/NetSockets.cs</code>, över xsdk:s sockets på konsolens Winsock) i egna trådar, där varje väntan är en <code>Poll</code> på högst 250 ms så att den avbryts när en socket stängs, och kärnans filanrop på enheternas enhetssökvägar.</li>
 </ol>
 <p><code>LibraryCache</code> sparar posterna och huvudets metadata i mappen <code>Data</code> i mappen där dashboarden är installerad: konsolens paket och de körbara filerna i Apps och Games, desamma oavsett vem som är inloggad, i <code>library.bin</code>, och varje profils egna paket (dess sparade spel och teman) i <code>Profiles\&lt;offline XUID&gt;.bin</code>. Ett paket är profilens när profilens uppräkning hittade det, vad dess posts XUID än säger. Vid en start visas det sparade biblioteket först, konsolens paket med den inloggade profilens. Sedan listas bara de typer som startar spel och appar, med skivinstallationer och teman, igen: på en konsol kostar varje typ som listas över 2 s hur få paket den än har, plus ungefär 16 ms per paket, och de är några hundra av tusentals. De nio typerna listas samtidigt, en tråd var, eftersom konsolens listningar överlappar: 25 s en efter en, 13 s samtidigt (felsökningsserverns <code>library.types</code> tar tid på båda). Speltillägg, sparade spel, avatarföremål, videor och resten förblir som de sparades; en titels sida listar den titelns paket igen (ett speltillägg som innehåller en app, som Air Band gör, behåller det som hittades i det), och <strong>Uppdatera biblioteket</strong> i inställningarna listar allt. Bara paket som filerna inte känner till får sina huvuden lästa. När ingen är inloggad visas bara konsolens. När en profil loggar in eller ut från guiden ändras bara profilens del: den nya profilens fil och uppräkning läses, titlarna som den och den gamla profilen berör byggs igen (eller kopieras, när bara deras spelstatistik och sparade spel ändras), och konsolens paket förblir som de är. En inloggning under en uppdatering pausar uppdateringen tills profilen visas. Felsökningsserverns <code>library.profile</code> tar tid på det steg för steg och kontrollerar det mot en hel uppbyggnad. Läsningen av biblioteket, bilderna och Marketplace pausar medan användaren rör sig (<code>UiIdle</code>), och en sparning skrivs till en ny fil innan den gamla ersätts, så att den inte går förlorad om ett spel startas mitt i.</p>
 <p><strong>Teman</strong>: temat som används sparas per profil i <code>Data\CurrentTheme\&lt;offline XUID&gt;</code>: dess bakgrundsbilder och färgerna som räknats fram från den första, med <code>theme.txt</code> som namnger temat (<code>package:&lt;title&gt;/&lt;file&gt;</code> eller <code>builtin:&lt;n&gt;</code>). En start läser bara profilens temaval; när det namnger det sparade temat kommer bakgrundsbilderna och färgerna därifrån, utan att paketet monteras eller en bakgrundsbild provtas igen. Temafiler ändras inte, så namnet är allt som jämförs. Listan över de inbyggda temana läses från DashPack (<code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code> på en konsol) bara när temaväljaren vill ha den. Ett bildtema som gjorts i Xbox Dashboard sparar sin bakgrundsbild som råa pixlar i stället för en JPEG: <code>RGB</code>, bredden och höjden som big-endian-ord, sedan röda, gröna och blå byte en rad i taget; <code>WallpaperImage</code> gör om dem till pixlarna i en <code>WriteableBitmap</code> i bakgrunden. Temat som valts är också varje profils, och det för ingen inloggad, i <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code>; en utan val följer Xbox Dashboards tema, som för ingen inloggad är Silverdashs eget utseende. Teman från redigeraren sparas per profil i <code>Data\CustomTheme</code> och, när de sparas för alla, i <code>Data\SavedThemes</code>.</p>
-<p><strong>Media</strong>: plattformens spelare spelar bara upp från en URI, så dashboarden serverar en fil på en enhet till den över HTTP på själva konsolen (port 4602, med en nyckel som slumpas fram vid varje start i varje URL). En mediaservers filer går genom samma server, eftersom spelaren inte spelar upp från en annan maskin. Mediaservrar hittas med en SSDP-sökning och bläddras genom sin ContentDirectory; <code>tests/dlna_server.py</code> är en liten en att prova med.</p>
-<p><strong>Bilder</strong> (<code>Services/MarketplaceArt.cs</code>): omslagsbild, bakgrund, banner och ruta kommer i första hand från <a href="https://github.com/xenia-manager/x360db">x360db</a>, dess egna kopior på GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; ett spel till original-Xbox under sin Xbox Originals-utgåva, som Marketplace har den), sparade som <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, för det som inte redan är sparat från Marketplace (bilder som sparats därifrån blir kvar). Omslagsbilden för ett spel till original-Xbox som x360db inte har kommer från <a href="https://github.com/xemu-project/xdb">xdb</a>, omslagets miniatyr på 256 gånger 365 (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, så 4D530002 är <code>MS/002</code>), under spelets eget ID, sparad som <code>xdb-boxartlg.jpg</code>; utan dem, och för skärmbilder, från Xbox Marketplace (<code>download.xbox.com</code> och katalogen, över HTTP). En titels information (dess namn, beskrivning, genre, utvecklare, utgivare och utgivningsdatum) kommer också från x360db:s <code>info.json</code>, sparad som <code>x360db-info.json</code>, och från katalogen bara för en titel som x360db inte har. GitHub serverar bara HTTPS. Plattformens <code>HttpWebRequest</code> klarar HTTPS, men bara med konsolens gamla certifikatutfärdare (den når <code>api.github.com</code> och GitHub Pages i dag, inte <code>github.com</code> eller <code>example.com</code>) och på UI-tråden, så det går genom <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>: libcurl på Mbed TLS med TLS 1.2 och 1.3, som <code>https360.dll</code> bredvid <code>default.xex</code> med <code>cacert.pem</code>, Mozillas rotcertifikat, anropad genom <code>HttpsClient</code> i <code>Silverlight360.Https.dll</code>, som projektet refererar till. Appen startar den med en heap på 16 MB (<code>App.xaml.cs</code>), inte bibliotekets 96 MB. <code>tools\Configure.ps1</code> laddar ned dem från dess version på GitHub, kontrollerade mot dess SHA-256, till <code>lib/Silverlight360.Https</code> (git ignorerar den); en nyare version är en ändring av <code>$httpsVersion</code> och <code>$httpsSha256</code> där. Den läses in på 0x8D000000, en basadress som är ledig i en Silverlight-apps process på konsolen. En fil som en källa inte har lämnar en <code>.missing</code>-markering, som frågas efter igen efter 7 dagar, och en källa som inte kan nås lämnas i 2 minuter utan att hålla upp den andra. Felsökningsserverns <code>net.https &lt;url&gt;</code> gör en förfrågan genom Silverlight360.Https. <code>net.dropin</code> registrerar Silverlight360.Https drop-in (<code>HttpsRequestCreator</code>) för <code>https://</code> tills dashboarden startar om, så att <code>net.fetch</code> (en <code>HttpWebRequest</code>) och <code>net.webclient</code> (en <code>WebClient</code> GET, eller med en kropp en POST) går genom den; dashboarden själv registrerar den inte.</p>
-<p><strong>Systeminställningar</strong> (<code>Services/ConsoleSettings.cs</code>): Xbox Dashboards konsolinställningar (dash 2.0.17559) lästa och skrivna som den gör: XConfig-inställningar genom <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (användarkategori 3, Xbox-kategori 7), videodrivrutinens alternativ (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> och systemstyrenheten för fjärrkontrollen. Nätverksinställningar (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) går genom xams nätverkskonfiguration (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, sedan <code>XnpConfig</code>; xam sparar den krypterad i XConfig-kategori 5) och den trådlösa adapterns alternativ (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Nätverksstatistik mäter med konsolens sockets, ett UDP-eko till <code>x1ds.xboxlive.com:3074</code>, en uppladdning till <code>networktest.xboxlive.com</code> och en HTTP-nedladdning från <code>speedtest.xboxlive.com</code>, som Xbox Dashboard gör. Systeminformation (<code>Services/SystemInfo.cs</code>) läser serienumret och konsol-ID:t med <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, kärnans versioner från dess exporter, och supportkoderna som Xbox Dashboard bygger dem, utom E och P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> får konsolen att krascha när en app anropar den, så de två utelämnas. För en HDMI- eller DVI-skärm lägger upplösningslistan till lägena som <code>VdEnumerateVideoModes</code> ger, men den anropar tillbaka till hanterad kod, vilket konsolens runtime vägrar (xenias skärm kommer aldrig så långt); HDTV-listan visas i stället. En upplösning registreras med <code>VdSetDisplayModeOverride</code> till skärmens nästa start. Dess listor, de 83 tidszonerna, 42 språkversionerna och språklistorna, finns i <code>ConsoleSettingsTables.cs</code>. Xbox Dashboard tar en videoinställning i bruk genom att återställa sin egen skärm; Silverdash360 startar om i stället, och för en upplösning sparar den den gamla i <code>Data\display-trial.txt</code> för att sätta tillbaka om inte starten i den nya bekräftas inom 10 sekunder. När den startas om från en inställningssida går den tillbaka till den sidan genom avsnittet Inställningar och Systeminställningar (<code>Data\settings-return.txt</code>), så att B går tillbaka samma väg. Systemstyrenhetens set-kommandon (Fjärrkontrolls 0x95) skickas utan svarsbuffert: <code>HalSendSMCMessage</code> väntar på ett svar medan kärnan hålls, och de skickar inget. Felsökningsserverns <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> och <code>xconfig.av</code> läser dem.</p>
-<p><strong>Uppdateringar</strong>: den senaste versionen kommer från GitHubs API över HTTPS genom Silverlight360.Https (se <strong>Bilder</strong>), i en bakgrundstråd, och zip-filen från versionens nedladdning, som följer dess omdirigering till GitHubs fillagring. 0.1.4 och tidigare hämtar genom plattformens <code>HttpWebRequest</code>, som når GitHubs API med konsolens egna certifikatutfärdare; Silverlight360.Https håller uppdateringarna igång om GitHubs certifikat flyttar till en utfärdare som konsolen inte känner till. Zip-filen kontrolleras mot versionens storlek och SHA-256, dess filer skrivs bredvid dashboardens som <code>.new</code>, varje fil som körs byter namn till <code>.old</code> (systemet tillåter det för en fil som används) och den nya läggs på dess plats; ett fel sätter tillbaka de gamla. En versions native image läggs bara in över den runtime som dess <code>NativeImage.txt</code> anger; utan den byter uppdateringen också namn på en installerad <code>Silverdash360.ni.dll</code> till <code>.old</code>, och dashboarden körs tolkat. Dashboarden startar om, och nästa start tar bort <code>.old</code>-filerna. Debug-byggen letar inte av sig själva; felsökningsserverns <code>update.check</code>, <code>update.verify</code> och <code>update.install</code> testar det.</p>
+<p><strong>Media</strong>: musik och videor spelas upp genom ADK:ns <code>MediaPlayer</code> (FFmpeg, i <code>adkmedia.dll</code>, som läses in när något spelas upp första gången), som öppnar en fil på en enhet med dess enhetssökväg och en mediaservers med dess URL. <code>LocalMediaServer</code>, en HTTP-server på själva konsolen (port 4602, med en nyckel som slumpas fram vid varje start i varje URL), serverar bilder och de strömmar som insticksprogram vidarebefordrar. Mediaservrar hittas med en SSDP-sökning och bläddras genom sin ContentDirectory; <code>tests/dlna_server.py</code> är en liten en att prova med.</p>
+<p><strong>Bilder</strong> (<code>Services/MarketplaceArt.cs</code>): omslagsbild, bakgrund, banner och ruta kommer i första hand från <a href="https://github.com/xenia-manager/x360db">x360db</a>, dess egna kopior på GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>; ett spel till original-Xbox under sin Xbox Originals-utgåva, som Marketplace har den), sparade som <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, för det som inte redan är sparat från Marketplace (bilder som sparats därifrån blir kvar). Omslagsbilden för ett spel till original-Xbox som x360db inte har kommer från <a href="https://github.com/xemu-project/xdb">xdb</a>, omslagets miniatyr på 256 gånger 365 (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, så 4D530002 är <code>MS/002</code>), under spelets eget ID, sparad som <code>xdb-boxartlg.jpg</code>; utan dem, och för skärmbilder, från Xbox Marketplace (<code>download.xbox.com</code> och katalogen, över HTTP). En titels information (dess namn, beskrivning, genre, utvecklare, utgivare och utgivningsdatum) kommer också från x360db:s <code>info.json</code>, sparad som <code>x360db-info.json</code>, och från katalogen bara för en titel som x360db inte har. HTTPS går genom .NET:s <code>HttpClient</code> (<code>Compat/Https.cs</code>), med TLS från OpenSSL i <code>default.xex</code> och Mozillas rotcertifikat i <code>ssl\cert.pem</code>. En fil som en källa inte har lämnar en <code>.missing</code>-markering, som frågas efter igen efter 7 dagar, och en källa som inte kan nås lämnas i 2 minuter utan att hålla upp den andra. Felsökningsserverns <code>net.https &lt;url&gt;</code> gör en förfrågan på samma sätt.</p>
+<p><strong>Systeminställningar</strong> (<code>Services/ConsoleSettings.cs</code>): Xbox Dashboards konsolinställningar (dash 2.0.17559) lästa och skrivna som den gör: XConfig-inställningar genom <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (användarkategori 3, Xbox-kategori 7), videodrivrutinens alternativ (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> och systemstyrenheten för fjärrkontrollen. Nätverksinställningar (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) går genom xams nätverkskonfiguration (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, sedan <code>XnpConfig</code>; xam sparar den krypterad i XConfig-kategori 5) och den trådlösa adapterns alternativ (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); Nätverksstatistik mäter med konsolens sockets, ett UDP-eko till <code>x1ds.xboxlive.com:3074</code>, en uppladdning till <code>networktest.xboxlive.com</code> och en HTTP-nedladdning från <code>speedtest.xboxlive.com</code>, som Xbox Dashboard gör. Systeminformation (<code>Services/SystemInfo.cs</code>) läser serienumret och konsol-ID:t med <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, kärnans versioner från dess exporter, och supportkoderna som Xbox Dashboard bygger dem, utom E och P: <code>XamPackageManagerGetAuthoritativeManifestVersion</code> får konsolen att krascha när en app anropar den, så de två utelämnas. För en HDMI- eller DVI-skärm lägger upplösningslistan till lägena som <code>VdEnumerateVideoModes</code> ger, och när de inte kan listas visas HDTV-listan i stället. En upplösning registreras med <code>VdSetDisplayModeOverride</code>, och <code>VdSetDisplayMode</code> ställer sedan utgången i det läge som inställningarna och åsidosättningen ger. Kärnan glömmer åsidosättningen när en titel avslutas och räknar ut läget enbart från inställningarna, och på HDMI ger de bara lägen på 60 Hz; därför sparas ett läge som de inte ger (576p, 720p eller 1080p i 50 Hz, eller en timing som provas) i <code>Data\display-mode.txt</code> och ställs in igen vid varje start innan skärmen öppnas (<code>Services/DisplayModes.cs</code>), och släpps när kabeln byts. Dess listor, de 83 tidszonerna, 42 språkversionerna och språklistorna, finns i <code>ConsoleSettingsTables.cs</code>. Silverdash360 startar sedan om, för att öppna sin skärm i den nya storleken, och för en upplösning sparar den den gamla i <code>Data\display-trial.txt</code> för att sätta tillbaka om inte starten i den nya bekräftas inom 10 sekunder. När den startas om från en inställningssida går den tillbaka till den sidan genom avsnittet Inställningar och Systeminställningar (<code>Data\settings-return.txt</code>), så att B går tillbaka samma väg. Systemstyrenhetens set-kommandon (Fjärrkontrolls 0x95) skickas utan svarsbuffert: <code>HalSendSMCMessage</code> väntar på ett svar medan kärnan hålls, och de skickar inget. Felsökningsserverns <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> och <code>xconfig.av</code> läser dem. <code>display.state</code> ger utgångens läge, kabeln, videoflaggorna och de lägen som skärmen tar emot; <code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> ställer in vilket läge som helst som kärnan har en timing för i den frekvensen, som inställningarna under Display gör (upplösningsinställningen och kabelns timing, 0x2B), säger om inställningarna ensamma ger det, tar det i bruk och startar om (med <code>test</code> frågar den bara); <code>display.state</code> visar åsidosättningen som gäller; <code>display.regs &lt;index&gt; [count]</code> läser skärmstyrenhetens register; <code>display.clear</code> rensar åsidosättningen och det sparade läget.</p>
+<p><strong>Uppdateringar</strong>: den senaste versionen kommer från GitHubs API över HTTPS, i en bakgrundstråd, och dess <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> laddas ned till <code>_release</code> i dashboardens mapp, kontrolleras mot versionens storlek och SHA-256 och packas upp där. Varje fil läggs sedan på plats genom ett namnbyte och den som den ersätter flyttas till <code>bak</code> (systemet tillåter det för en fil som används), tillsammans med de DLL-filer som den nya versionens <code>files.txt</code> inte namnger, eftersom konsolens runtime läser in varje DLL i mappen; ett fel sätter tillbaka de gamla. Därefter startar dashboarden om. Felsökningsserverns <code>update.check</code>, <code>update.verify</code> och <code>update.install</code> testar det.</p>
 <h2 id="extending-it">Bygga ut den<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>Ett annat utseende</strong>: implementera <code>IDashboardShell</code> och lägg till det med <code>ShellRegistry.Register</code> under ett id; inställningen <code>Shell</code> väljer det vid nästa start (är id:t okänt startar navet). Ett skal har sin startsida och eventuella egna sidor, och namnger sina avsnitt med id för felsökningsservern och <code>ShellFlows</code>; det ritar listorna i <code>Lists/</code> på sitt eget sätt och öppnar de gemensamma sidorna genom <code>DashboardContext</code>. Skapa en <code>ShellFlows</code> och säg till när startsidan visas och lämnas, så att välkomstskärmen, skärmtestet och uppdateringar erbjuds som i navet. Ett skal kan också byggas separat, som ett insticksprogram: en assembly i <code>Shells\</code> bredvid <code>default.xex</code> med <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code>, som refererar till Silverdashs bygge utan att kopiera det (kodförrådet Silverdash360-Blades är ett sådant). Inställningarna erbjuder då "Dashboardstil"; en fil med namnet <code>shell-hub</code> bredvid <code>default.xex</code> startar navet vad inställningen än säger.</li>
 <li><strong>Ett nytt avsnitt i navet</strong>: implementera <code>IDashboardModule</code> (eller ärv från <code>DashboardModule</code>) och lägg till det i <code>ModuleRegistry</code>, eller anropa <code>ModuleRegistry.Register</code> innan navet visas. Ett avsnitt ger en vy, en rubrik, en ordning och en knappförklaring, och lämnar styrknappens vänstra och högra kanter till navet med <code>ForwardEdges</code>.</li>
 <li><strong>En ny grundläggande inställning</strong>: lägg till en <code>BasicSetting</code> i <code>BasicSettings.All</code> med <code>Since</code> ett högre än den nyaste. Inställningarna listar den, och välkomstskärmen öppnas en gång efter uppdateringen som tar med den, med den märkt ny.</li>
 <li><strong>Skilja fler appar från spel</strong>: lägg till en <code>ITitleClassifier</code> i <code>Library.Classifiers</code>. Klassificerarna tillfrågas i ordning och det första svaret vinner.</li>
 <li><strong>En annan innehållskälla</strong>: implementera <code>IContentSource</code>, till exempel för att lista paket från en nätverksresurs, och skicka den till <code>Library</code>.</li>
-<li><strong>En ny vy av titlar</strong>: <code>TileGrid</code> tar vilken <code>ITileTemplate</code> som helst. <code>RowTemplate</code> gör rader från en <code>RowData</code>-beskrivning, och <code>CoverTileTemplate</code> gör omslag.</li>
+<li><strong>En ny vy av titlar</strong>: ADK:ns <code>TileGrid</code> tar vilken <code>ITileTemplate</code> som helst. Dess <code>RowTemplate</code> gör rader från en <code>RowData</code>-beskrivning, och <code>CoverTileTemplate</code> här gör omslag.</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Översätta"><span class="icon icon-circle-arrow-left"></span> Föregående</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Byggd med <a href="https://www.mkdocs.org/">MkDocs</a> med ett <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> från <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« Föregående</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="Föregående, Nästa"><a rel="prev" href="../translating/"><small>Föregående</small>Översätta</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.sv.md">Redigera på GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="På den här sidan">
+    <h2>På den här sidan</h2>
+    <a href="#building">Bygga</a>
+    <a href="#releasing">Släppa en version</a>
+    <a href="#the-documentation">Dokumentationen</a>
+    <a href="#debug-server-and-tests">Felsökningsserver och tester</a>
+    <a href="#running-in-xenia-edge">Köra i xenia-edge</a>
+    <a class="sub" href="#screenshots-for-the-docs">Skärmbilder till dokumentationen</a>
+    <a class="sub" href="#the-test-library">Testbiblioteket</a>
+    <a href="#how-it-works">Så fungerar den</a>
+    <a href="#extending-it">Bygga ut den</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>välj</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Sök</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Språk</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>avsnitt</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Appar", "games": "Spel", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "sv", "none": "Inga resultat hittades", "plugins": "Pluginer", "shells": "Stilar", "store": "https://digiex.github.io/Silverdash360-Store/?lang=sv"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

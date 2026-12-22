@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/fi/troubleshooting/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Vianmääritys - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Vianm\u00e4\u00e4ritys";
-        var mkdocs_page_input_path = "troubleshooting.fi.md";
-        var mkdocs_page_url = "/Silverdash360/fi/troubleshooting/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="fi"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vianmääritys - Silverdash360</title>
   <meta name="description" content="Xbox 360:n dashboard">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/fi/troubleshooting/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/troubleshooting/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/troubleshooting/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/troubleshooting/">
@@ -55,165 +39,113 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Vianmääritys</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">koti</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=fi">kauppa</a>
+    <a href="../install/" aria-current="true">ohjeet</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">tee sovellus</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Kieli</label>
+    <select id="language-select" data-language="">
+      <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
+      <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi" selected="">suomi</option>
+      <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Hae ohjeista" aria-label="Hae ohjeista" title="Kirjoita hakusana tähän">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../troubleshooting/" lang="en" data-locale="en">English</option>
-          <option value="../../es/troubleshooting/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/troubleshooting/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/troubleshooting/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/troubleshooting/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/troubleshooting/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/troubleshooting/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/troubleshooting/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/troubleshooting/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/troubleshooting/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/troubleshooting/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/troubleshooting/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/troubleshooting/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/troubleshooting/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/troubleshooting/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/troubleshooting/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/troubleshooting/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/troubleshooting/" lang="fi" data-locale="fi" selected="">suomi</option>
-          <option value="../../el/troubleshooting/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/troubleshooting/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/troubleshooting/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/troubleshooting/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/troubleshooting/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../troubleshooting/" hreflang="en">English</a>
-          <a href="../../es/troubleshooting/" hreflang="es">español</a>
-          <a href="../../pt/troubleshooting/" hreflang="pt">português</a>
-          <a href="../../de/troubleshooting/" hreflang="de">Deutsch</a>
-          <a href="../../nl/troubleshooting/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/troubleshooting/" hreflang="fr">français</a>
-          <a href="../../it/troubleshooting/" hreflang="it">italiano</a>
-          <a href="../../ja/troubleshooting/" hreflang="ja">日本語</a>
-          <a href="../../ko/troubleshooting/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/troubleshooting/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/troubleshooting/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/troubleshooting/" hreflang="pl">polski</a>
-          <a href="../../ru/troubleshooting/" hreflang="ru">русский</a>
-          <a href="../../sv/troubleshooting/" hreflang="sv">svenska</a>
-          <a href="../../nb/troubleshooting/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/troubleshooting/" hreflang="tr">Türkçe</a>
-          <a href="../../da/troubleshooting/" hreflang="da">dansk</a>
-          <a href="../../el/troubleshooting/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/troubleshooting/" hreflang="hu">magyar</a>
-          <a href="../../sk/troubleshooting/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/troubleshooting/" hreflang="cs">čeština</a>
-          <a href="../../uk/troubleshooting/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Hae ohjeista</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Hae ohjeista" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigointivalikko">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Etusivu</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Asentaminen</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Päivittäminen</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Käyttö</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Liikkuminen</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Pelit ja sovellukset</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Media</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Asetukset</a>
-                  </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Vianmääritys</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Se ei käynnisty tai palaa konsolin dashboardiin</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-game-or-app-is-missing">Peli tai sovellus puuttuu</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#an-add-on-save-or-downloaded-video-is-missing">Lisäosa, tallennus tai ladattu video puuttuu</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-box-art-or-the-theme-is-missing">Kansikuva tai teema puuttuu</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-video-doesnt-play">Video ei toistu</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-media-server-isnt-listed">Mediapalvelinta ei näy</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#starting-afresh">Aloittaminen alusta</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Ongelmat ja ideat</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Osallistuminen</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Kääntäminen</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">Kehitys</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobiilinavigointivalikko">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Ohjeet"></a></li>
-      <li class="breadcrumb-item active">Vianmääritys</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.fi.md">Muokkaa palvelussa Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="troubleshooting">Vianmääritys<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
+    <details open=""><summary>Vianmääritys</summary>
+    <nav aria-label="Ohjeet">
+    <a href="../install/">Asentaminen</a>
+    <a href="../updating/">Päivittäminen</a>
+    <a href="../pc/">PC:llä</a>
+    <h2>Käyttö</h2>
+    <a href="../getting-around/">Liikkuminen</a>
+    <a href="../games-and-apps/">Pelit ja sovellukset</a>
+    <a href="../store/">Kauppa</a>
+    <a href="../media/">Media</a>
+    <a href="../settings/">Asetukset</a>
+    <div class="gap"></div>
+    <a href="./" aria-current="page">Vianmääritys</a>
+    <a href="../issues/">Ongelmat ja ideat</a><div class="gap"></div>
+    <a href="../contributing/">Osallistuminen</a>
+    <a href="../translating/">Kääntäminen</a>
+    <a href="../development/">Kehitys</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="troubleshooting">Vianmääritys<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h1>
 <h2 id="it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Se ei käynnisty tai palaa konsolin dashboardiin<a class="headerlink" href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard" title="Permanent link">¶</a></h2>
 <ul>
-<li>Tarkista, että kansiossa on kaikki peruspaketin tiedostot (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> ja muut) ja päivityksen tiedostot niiden päällä (<code>Silverdash360.dll</code>, <code>AppManifest.xaml</code>, <code>XboxAppManifest.xml</code>). Katso <a href="../install/">Asentaminen</a>.</li>
-<li>Itse tekemäsi runtimen on oltava peräisin Plex v0.0.0.7:stä: katso <a href="../development/#the-runtime">Runtime</a>.</li>
+<li>Tarkista, että kansiossa on kaikki tiedoston <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> tiedostot, kuten <code>default.xex</code>, <code>Silverdash360.dll</code>, <code>.ni.dll</code>-päätteiset tiedostot sekä kansiot <code>Fonts</code> ja <code>ssl</code>. Puuttuva tiedosto korjaantuu, kun kopioit zipin koko sisällön uudelleen kansion päälle. Katso <a href="../install/">Asentaminen</a>.</li>
 <li>Konsolin on ajettava homebrew'ta.</li>
+<li>Jos se käynnistyi ennen kuin lisäsit liitännäisen tai vaihdoit dashboardin tyyliä, katso seuraava kohta. Jos kuvaa ei vain näy, katso <a href="#no-picture-after-changing-the-display-mode">Ei kuvaa</a>.</li>
+<li><code>default.log</code> <code>default.xex</code>:n vieressä kertoo, kuinka pitkälle se pääsi: katso <a href="#logs">Lokit</a>.</li>
 </ul>
+<h2 id="it-stopped-starting-after-a-plugin-or-a-dashboard-style">Se lakkasi käynnistymästä liitännäisen tai dashboardin tyylin jälkeen<a class="headerlink" href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style" title="Permanent link">¶</a></h2>
+<p>Laita <code>default.xex</code>:n viereen tyhjä tiedosto, jolla on jokin näistä nimistä, FTP:n kautta tai PC:llä, ja käynnistä se uudelleen:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tiedosto</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins-off</code></td>
+<td>Käynnistyy ilman liitännäisiä</td>
+</tr>
+<tr>
+<td><code>shell-hub</code></td>
+<td>Käynnistyy Silverdash360:n omaan hubiin riippumatta siitä, mitä <strong>Dashboardin tyyli</strong> sanoo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Poista sitten liitännäinen käytöstä tai valitse toinen tyyli asetuksissa, tai poista liitännäinen kaupassa, ja poista tiedosto. Jokainen käynnistys tapahtuu ilman niitä, kunnes tiedosto on poistettu.</p>
+<p>Nimissä ei ole päätettä: Windows saattaa lisätä uuteen tiedostoon päätteen <code>.txt</code>, joten ota Resurssienhallinnassa käyttöön <strong>Tiedostotunnisteet</strong>, jotta näet sen.</p>
+<h2 id="it-starts-twice-after-adding-a-plugin">Se käynnistyy kahdesti liitännäisen lisäämisen jälkeen<a class="headerlink" href="#it-starts-twice-after-adding-a-plugin" title="Permanent link">¶</a></h2>
+<p>Uudet ja päivitetyt liitännäiset ja dashboardin tyylit käännetään konsolille, kun niitä käytetään ensimmäisen kerran. Silverdash360 kertoo, mitä se kääntää, kääntää ne kaikki ja käynnistyy uudelleen itsestään. Pidä konsoli päällä siihen asti. Näin käy kerran liitännäisen jokaista versiota kohden ja kerran kaikille, kun itse Silverdash360 on päivitetty.</p>
+<p>Kutakin yritetään enintään kahdesti. Jos liitännäistä ei voi kääntää, se toimii silti, mutta hitaammin.</p>
+<h2 id="no-picture-after-changing-the-display-mode">Ei kuvaa näyttötilan vaihtamisen jälkeen<a class="headerlink" href="#no-picture-after-changing-the-display-mode" title="Permanent link">¶</a></h2>
+<p>Uusi tarkkuus palaa vanhaan 10 sekunnin kuluttua, ellet vahvista näkeväsi kuvan, joten odota ensin.</p>
+<p>Säilyttämääsi tilaa käytetään joka kerta, kun Silverdash360 käynnistyy, myös kun konsoli on siirretty toiseen televisioon. Jos televisio ei pysty näyttämään sitä, kuva katoaa Silverdash360:n käynnistyessä ja palaa muissa sovelluksissa. Poista <code>display-mode.txt</code> sen <code>Data</code>-kansiosta, niin konsolin oma asetus palaa käyttöön. Kun <a href="../settings/#debug-server">virheenkorjauspalvelin</a> on päällä, <code>display.clear</code> tekee saman PC:ltä.</p>
 <h2 id="a-game-or-app-is-missing">Peli tai sovellus puuttuu<a class="headerlink" href="#a-game-or-app-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>Hyllyt näyttävät vain asennetut nimikkeet. BACK hyllyllä, <strong>Näytä</strong>, <strong>Kaikki</strong> näyttää myös loput.</li>
@@ -222,6 +154,11 @@
 </ul>
 <h2 id="an-add-on-save-or-downloaded-video-is-missing">Lisäosa, tallennus tai ladattu video puuttuu<a class="headerlink" href="#an-add-on-save-or-downloaded-video-is-missing" title="Permanent link">¶</a></h2>
 <p>Käynnistyessään se etsii vain uusia pelejä, sovelluksia ja teemoja. Nimikkeen lisäosat, päivitykset ja tallennukset luetaan uudelleen, kun avaat sen sivun; <strong>Päivitä kirjasto</strong> asetuksissa lukee kaiken, myös ladatut videot.</p>
+<h2 id="art-the-store-or-updates-dont-load">Kuvat, kauppa tai päivitykset eivät lataudu<a class="headerlink" href="#art-the-store-or-updates-dont-load" title="Permanent link">¶</a></h2>
+<ul>
+<li>Tarkista konsolin päivämäärä ja kellonaika. Suojatut yhteydet torjutaan, kun kello on vuosia väärässä, mitä tapahtuu, kun konsoli on ollut ilman virtaa. <strong>Aseta kello internetistä</strong> asetuksissa, oletuksena päällä, asettaa sen, kun se on vanhempi kuin Silverdash360-versiosi; sitä myöhempää väärää aikaa ei huomata, joten aseta kello silloin konsolin asetuksissa.</li>
+<li>Konsolin on oltava yhteydessä internetiin. Xbox LIVEä se ei tarvitse, ja Xbox LIVE voi pysyä estettynä.</li>
+</ul>
 <h2 id="the-box-art-or-the-theme-is-missing">Kansikuva tai teema puuttuu<a class="headerlink" href="#the-box-art-or-the-theme-is-missing" title="Permanent link">¶</a></h2>
 <ul>
 <li>Kansikuva tulee x360db:stä tai muuten Xbox Marketplacesta, kun nimike näytetään ensimmäisen kerran, joten konsoli tarvitsee internetin kerran. Nimike, jota kummassakaan ei ole, saa lajinsa kannen.</li>
@@ -229,12 +166,16 @@
 <li>Jokaisella profiililla on oma teemansa, ja niin on myös silloin, kun kukaan ei ole kirjautunut: katso <a href="../settings/#themes">Teemat</a>.</li>
 </ul>
 <h2 id="a-video-doesnt-play">Video ei toistu<a class="headerlink" href="#a-video-doesnt-play" title="Permanent link">¶</a></h2>
-<p>Katso konsolin toistamat muodot sivulta <a href="../media/#formats">Media</a>. MKV- ja AVI-tiedostot näytetään, mutta niitä ei voi toistaa.</p>
+<ul>
+<li><strong>Video on kopiosuojattu</strong>: jotkin Xbox LIVEstä ostetut videot on salattu, ja vain konsolin oma dashboard voi toistaa ne.</li>
+<li>Katso muodot sivulta <a href="../media/#formats">Media</a>. Himmennettynä näkyvä tiedosto on muodossa, jota Silverdash360 ei voi toistaa, esimerkiksi RealMedia.</li>
+<li>Konsoli purkaa videon ilman grafiikkapiirinsä apua, joten suuren bittinopeuden 1080p-tiedostot voivat nykiä. Tiedoston 720p-versio toistuu sujuvammin.</li>
+</ul>
 <h2 id="a-media-server-isnt-listed">Mediapalvelinta ei näy<a class="headerlink" href="#a-media-server-isnt-listed" title="Permanent link">¶</a></h2>
 <p>Katso <a href="../media/#media-servers">Mediapalvelimet</a>.</p>
 <h2 id="starting-afresh">Aloittaminen alusta<a class="headerlink" href="#starting-afresh" title="Permanent link">¶</a></h2>
 <p>Silverdash360 säilyttää asetuksensa, lukemansa kirjaston, kansikuvat ja lokinsa <code>Data</code>-kansiossa <code>default.xex</code>:nsä vieressä. Poista kansio tai sen tiedosto, niin se käynnistyy ilman sitä:</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Kansiossa <code>Data</code></th>
@@ -253,6 +194,22 @@
 <tr>
 <td><code>Profiles</code></td>
 <td>Jokaisen profiilin omat paketit, kuten sen tallennukset ja teemat, tiedosto profiilia kohden</td>
+</tr>
+<tr>
+<td><code>recent.txt</code></td>
+<td>Mitä olet viime aikoina pelannut Silverdash360:sta</td>
+</tr>
+<tr>
+<td><code>Plugins</code></td>
+<td>Mitä kukin liitännäinen säilyttää, kansio liitännäistä kohden</td>
+</tr>
+<tr>
+<td><code>store-index.json</code></td>
+<td>Kaupan sovellusluettelo sellaisena kuin se viimeksi ladattiin</td>
+</tr>
+<tr>
+<td><code>display-mode.txt</code></td>
+<td>Säilyttämäsi näyttötila, jota konsolin omat asetukset eivät voi tallentaa</td>
 </tr>
 <tr>
 <td><code>ThemeChoice</code></td>
@@ -275,64 +232,126 @@
 <td>Sen lataamat kansikuvat ja kauppatiedot</td>
 </tr>
 <tr>
+<td><code>Screenshots</code></td>
+<td>Virheenkorjauspalvelimen kautta otetut kuvakaappaukset</td>
+</tr>
+<tr>
 <td><code>Logs</code></td>
-<td>Mitä se teki: <code>silverdash.log</code> tältä ajokerralta, <code>silverdash.log.last</code> edelliseltä</td>
+<td>Mitä se teki: katso <a href="#logs">Lokit</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<h2 id="logs">Lokit<a class="headerlink" href="#logs" title="Permanent link">¶</a></h2>
+<ul>
+<li><code>Data\Logs\silverdash.log</code> kertoo, mitä Silverdash360 teki tällä ajokerralla, ja <code>silverdash.log.last</code> edellisellä. Ne kirjoitetaan sitä mukaa, joten kaatumisen jälkeen ne ovat ehjiä siihen kohtaan asti.</li>
+<li><code>default.log</code> <code>default.xex</code>:n vieressä sisältää samat rivit ja runtimen omat rivit jo ajalta ennen kuin itse Silverdash360 on käynnissä. Katso sitä, kun se ei käynnisty. Edellisen ajokerran loki on <code>default.log.last</code>.</li>
+<li>Kun Silverdash360 sulkeutuu itsestään virheen vuoksi, konsoli näyttää viestin, jossa kerrotaan, mikä meni vikaan, poistumiskoodi ja mistä lokista katsoa: heti tai kun Silverdash360 seuraavan kerran käynnistetään. Valokuva siitä auttaa ongelmailmoituksessa. Jotkin kaatumiset eivät jätä viestiä, vain lokin.</li>
+</ul>
+<h2 id="whats-in-the-folder">Mitä kansiossa on<a class="headerlink" href="#whats-in-the-folder" title="Permanent link">¶</a></h2>
+<p>Kansiossa on Silverdash360 ja kaikki, minkä päällä se toimii. Zipin tiedostojen lisäksi siinä voi olla:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kansiossa</th>
+<th></th>
+<th>Voiko poistaa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data</code></td>
+<td>Asetuksesi, kirjastosi ja kuvat: katso <a href="#starting-afresh">Aloittaminen alusta</a></td>
+<td>Kyllä, mutta se aloittaa alusta</td>
+</tr>
+<tr>
+<td><code>bak</code></td>
+<td>Viimeisintä päivitystä edeltänyt versio: katso <a href="#going-back-to-the-version-before">Palaaminen</a></td>
+<td>Kyllä</td>
+</tr>
+<tr>
+<td><code>last-exit.txt</code></td>
+<td>Miksi edellinen ajokerta päättyi itsestään, seuraavan käynnistyksen viestiä varten; käynnistys poistaa sen</td>
+<td>Kyllä</td>
+</tr>
+<tr>
+<td><code>default.log.last</code></td>
+<td>Edellisen ajokerran <code>default.log</code></td>
+<td>Kyllä</td>
+</tr>
+<tr>
+<td><code>_release</code></td>
+<td>Purettavana oleva päivitys</td>
+<td>Kyllä, kun päivitys ei ole käynnissä. Jokainen käynnistys poistaa sen</td>
+</tr>
+<tr>
+<td><code>_update</code></td>
+<td>Kehittäjien työkalujen lähettämä koontiversio</td>
+<td>Kyllä</td>
+</tr>
+<tr>
+<td><code>aot</code></td>
+<td>Tälle konsolille käännetyt liitännäiset</td>
+<td>Kyllä. Ne käännetään uudelleen, kun niitä seuraavan kerran käytetään</td>
+</tr>
+<tr>
+<td><code>Plugins</code>, <code>Shells</code></td>
+<td>Liitännäiset ja dashboardin tyylit</td>
+<td>Vain, jos haluat poistaa ne. Kauppa poistaa itse asentamansa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Säilytä loput: <code>.dll</code>-tiedostot, myös <code>.ni.dll</code>-tiedostot, <code>Assets</code>, <code>Fonts</code>, <code>ssl</code> (varmenteet, joilla suojatut yhteydet tarkistetaan) sekä <code>files.txt</code> ja <code>ni.txt</code>, luettelot, joiden mukaan päivitys toimii.</p>
+<h2 id="going-back-to-the-version-before">Palaaminen edelliseen versioon<a class="headerlink" href="#going-back-to-the-version-before" title="Permanent link">¶</a></h2>
+<p>Päivitys siirtää korvaamansa version <code>bak</code>-kansioon <code>default.xex</code>:n viereen. Voit palata siihen FTP:n kautta PC:ltä tai konsolin tiedostonhallinnalla, kun Silverdash360 ei ole käynnissä:</p>
+<ol>
+<li>Poista <code>Silverdash360</code>-kansiosta <code>default.xex</code> ja jokainen sen vieressä oleva <code>.dll</code>-tiedosto.</li>
+<li>Kopioi kaikki <code>bak</code>-kansiosta <code>Silverdash360</code>-kansioon ja korvaa siellä olevat tiedostot.</li>
+<li>Käynnistä <code>default.xex</code>.</li>
+</ol>
+<p>Asetuksesi <code>Data</code>-kansiossa säilyvät. <code>bak</code> säilyttää vain edellisen version, seuraavaan päivitykseen asti. Kun päivität kopioimalla tiedostot PC:ltä, sinne siirtyvät vain tarpeettomiksi jääneet kirjastot, joten kopioi kansio ensin talteen konsolilta, jos saatat haluta palata.</p>
+<h3 id="going-back-to-050">Versioon 0.5.0, Silverlight-versioon<a class="headerlink" href="#going-back-to-050" title="Permanent link">¶</a></h3>
+<p>Kun olet siirtynyt versiosta 0.5.0 tai vanhemmasta, <code>bak</code> sisältää kokonaisena version 0.5.1, viimeisen Silverlight-version: yllä olevat vaiheet käynnistävät sen taas. Se tarjoaa uutta versiota päivitysnäytöllään, jossa <strong>Ohita tämä versio</strong> estää sitä kysymästä. Se katoaa <code>bak</code>-kansiosta uuden version oman ensimmäisen päivityksen myötä. Kopioi sen jälkeen vanha peruspaketti ja <code>Silverdash360-0.5.0.zip</code> <a href="https://github.com/Digiex/Silverdash360/releases">julkaisuista</a> omaan kansioonsa, ei uuden version päälle.</p>
+<h2 id="in-xenia">Xeniassa<a class="headerlink" href="#in-xenia" title="Permanent link">¶</a></h2>
+<p>Silverdash360:een voi tutustua xenia-emulaattorissa, mutta kaikki ei toimi siinä: kukaan ei ole kirjautunut, kaupalla ei ole asemaa, jolle asentaa, konsolin näppäimistö ei avaudu, ja Näyttö-sivu kohdassa <strong>Järjestelmäasetukset</strong> voi päättää ajokerran.</p>
+<h2 id="still-stuck">Eikö mikään auttanut?<a class="headerlink" href="#still-stuck" title="Permanent link">¶</a></h2>
 <p>Kun mikään tästä ei auta, <a href="../issues/#reporting-a-problem">ilmoita ongelmasta</a> GitHubissa; <code>Logs\silverdash.log.last</code> epäonnistuneelta ajokerralta auttaa.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../settings/" class="btn btn-neutral float-left" title="Asetukset"><span class="icon icon-circle-arrow-left"></span> Edellinen</a>
-        <a href="../issues/" class="btn btn-neutral float-right" title="Ongelmat ja ideat">Seuraava <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Rakennettu työkalulla <a href="https://www.mkdocs.org/">MkDocs</a> – käytetyn <a href="https://github.com/readthedocs/sphinx_rtd_theme">teeman</a> tarjoaa <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../settings/" style="color: #fcfcfc">« Edellinen</a></span>
-    
-    
-      <span><a href="../issues/" style="color: #fcfcfc">Seuraava »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="Edellinen, Seuraava"><a rel="prev" href="../settings/"><small>Edellinen</small>Asetukset</a><a rel="next" href="../issues/"><small>Seuraava</small>Ongelmat ja ideat</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/troubleshooting.fi.md">Muokkaa palvelussa GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Tällä sivulla">
+    <h2>Tällä sivulla</h2>
+    <a href="#it-doesnt-start-or-goes-back-to-the-consoles-dashboard">Se ei käynnisty tai palaa konsolin dashboardiin</a>
+    <a href="#it-stopped-starting-after-a-plugin-or-a-dashboard-style">Se lakkasi käynnistymästä liitännäisen tai dashboardin tyylin jälkeen</a>
+    <a href="#it-starts-twice-after-adding-a-plugin">Se käynnistyy kahdesti liitännäisen lisäämisen jälkeen</a>
+    <a href="#no-picture-after-changing-the-display-mode">Ei kuvaa näyttötilan vaihtamisen jälkeen</a>
+    <a href="#a-game-or-app-is-missing">Peli tai sovellus puuttuu</a>
+    <a href="#an-add-on-save-or-downloaded-video-is-missing">Lisäosa, tallennus tai ladattu video puuttuu</a>
+    <a href="#art-the-store-or-updates-dont-load">Kuvat, kauppa tai päivitykset eivät lataudu</a>
+    <a href="#the-box-art-or-the-theme-is-missing">Kansikuva tai teema puuttuu</a>
+    <a href="#a-video-doesnt-play">Video ei toistu</a>
+    <a href="#a-media-server-isnt-listed">Mediapalvelinta ei näy</a>
+    <a href="#starting-afresh">Aloittaminen alusta</a>
+    <a href="#logs">Lokit</a>
+    <a href="#whats-in-the-folder">Mitä kansiossa on</a>
+    <a href="#going-back-to-the-version-before">Palaaminen edelliseen versioon</a>
+    <a class="sub" href="#going-back-to-050">Versioon 0.5.0, Silverlight-versioon</a>
+    <a href="#in-xenia">Xeniassa</a>
+    <a href="#still-stuck">Eikö mikään auttanut?</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>valitse</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Haku</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Kieli</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>osiot</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Sovellukset", "games": "Pelit", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "fi", "none": "Tuloksia ei l\u00f6ytynyt", "plugins": "Liit\u00e4nn\u00e4iset", "shells": "Dashboard-tyylit", "store": "https://digiex.github.io/Silverdash360-Store/?lang=fi"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

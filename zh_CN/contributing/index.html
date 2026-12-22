@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="zh_CN"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/zh_CN/contributing/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>参与贡献 - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "\u53c2\u4e0e\u8d21\u732e";
-        var mkdocs_page_input_path = "contributing.zh_CN.md";
-        var mkdocs_page_url = "/Silverdash360/zh_CN/contributing/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="zh-Hans"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参与贡献 - Silverdash360</title>
   <meta name="description" content="Xbox 360 的操作面板">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/zh_CN/contributing/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/contributing/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/contributing/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/contributing/">
@@ -55,159 +39,78 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">参与贡献</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">主页</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=zh_CN">商店</a>
+    <a href="../install/" aria-current="true">文档</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">制作应用</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">语言</label>
+    <select id="language-select" data-language="">
+      <option value="../../contributing/" lang="en" data-locale="en">English</option>
+      <option value="../../es/contributing/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/contributing/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/contributing/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/contributing/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/contributing/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/contributing/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/contributing/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/contributing/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/contributing/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/contributing/" lang="zh-Hans" data-locale="zh_CN" selected="">中文 (简体)</option>
+      <option value="../../pl/contributing/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/contributing/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/contributing/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/contributing/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/contributing/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/contributing/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/contributing/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/contributing/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/contributing/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/contributing/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/contributing/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/contributing/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" title="在此输入搜索词">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../contributing/" lang="en" data-locale="en">English</option>
-          <option value="../../es/contributing/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/contributing/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/contributing/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/contributing/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/contributing/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/contributing/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/contributing/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/contributing/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/contributing/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/contributing/" lang="zh-Hans" data-locale="zh_CN" selected="">中文 (简体)</option>
-          <option value="../../pl/contributing/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/contributing/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/contributing/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/contributing/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/contributing/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/contributing/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/contributing/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/contributing/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/contributing/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/contributing/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/contributing/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/contributing/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../contributing/" hreflang="en">English</a>
-          <a href="../../es/contributing/" hreflang="es">español</a>
-          <a href="../../pt/contributing/" hreflang="pt">português</a>
-          <a href="../../de/contributing/" hreflang="de">Deutsch</a>
-          <a href="../../nl/contributing/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/contributing/" hreflang="fr">français</a>
-          <a href="../../it/contributing/" hreflang="it">italiano</a>
-          <a href="../../ja/contributing/" hreflang="ja">日本語</a>
-          <a href="../../ko/contributing/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/contributing/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../pl/contributing/" hreflang="pl">polski</a>
-          <a href="../../ru/contributing/" hreflang="ru">русский</a>
-          <a href="../../sv/contributing/" hreflang="sv">svenska</a>
-          <a href="../../nb/contributing/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/contributing/" hreflang="tr">Türkçe</a>
-          <a href="../../da/contributing/" hreflang="da">dansk</a>
-          <a href="../../fi/contributing/" hreflang="fi">suomi</a>
-          <a href="../../el/contributing/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/contributing/" hreflang="hu">magyar</a>
-          <a href="../../sk/contributing/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/contributing/" hreflang="cs">čeština</a>
-          <a href="../../uk/contributing/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">搜索文档</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="搜索文档" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">主页</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">安装</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">更新</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">使用</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">基本操作</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">游戏和应用程序</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">媒体</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">设置</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">故障排除</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">问题和建议</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">参与贡献</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#ways-to-help">帮助的方式</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#before-you-start">开始之前</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#making-a-change">进行更改</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#pull-requests">Pull Request</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#what-cant-go-in">不能放入的内容</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#license">许可证</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#questions">问题</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">翻译</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="移动版导航菜单">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="文档"></a></li>
-      <li class="breadcrumb-item active">参与贡献</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/contributing.zh_CN.md">编辑于 Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="contributing">参与贡献<a class="headerlink" href="#contributing" title="Permanent link">¶</a></h1>
+    <details open=""><summary>参与贡献</summary>
+    <nav aria-label="文档">
+    <a href="../install/">安装</a>
+    <a href="../updating/">更新</a>
+    <a href="../pc/">在 PC 上使用</a>
+    <h2>使用</h2>
+    <a href="../getting-around/">基本操作</a>
+    <a href="../games-and-apps/">游戏和应用程序</a>
+    <a href="../store/">商店</a>
+    <a href="../media/">媒体</a>
+    <a href="../settings/">设置</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">故障排除</a>
+    <a href="../issues/">问题和建议</a><div class="gap"></div>
+    <a href="./" aria-current="page">参与贡献</a>
+    <a href="../translating/">翻译</a>
+    <a href="../development/">开发</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="contributing">参与贡献<a class="headerlink" href="#contributing" title="Permanent link">¶</a></h1>
 <p>欢迎各种贡献：修复、功能、文档、在你的主机上测试，以及详尽的错误报告。Pull Request 请提交到 <a href="https://github.com/Digiex/Silverdash360/pulls">GitHub</a>。</p>
 <h2 id="ways-to-help">帮助的方式<a class="headerlink" href="#ways-to-help" title="Permanent link">¶</a></h2>
 <ul>
@@ -222,9 +125,9 @@
 <h2 id="making-a-change">进行更改<a class="headerlink" href="#making-a-change" title="Permanent link">¶</a></h2>
 <ol>
 <li>Fork 仓库，并从 <code>master</code> 创建分支。</li>
-<li>设置构建环境：运行 <code>.\tools\Configure.ps1</code>，它会找到或克隆 <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK 并进行设置，然后自行制作运行时（请参阅 <a href="../development/#building">开发</a> 和 <a href="../development/#the-runtime">运行时</a>）。</li>
+<li>设置构建环境：.NET 10 SDK，以及放在仓库旁边的 <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a>（请参阅 <a href="../development/#building">开发</a>）。</li>
 <li>进行更改，并遵循周围代码的风格。</li>
-<li>在能运行自制程序的主机上或在 <a href="../development/#running-in-xenia-edge">xenia-edge</a> 中试用：创建 Debug 构建，用 <code>tools\deploy.py</code> 把它放到主机上，并运行 <code>tests</code> 中的测试（请参阅 <a href="../development/#debug-server-and-tests">调试服务器和测试</a>）。</li>
+<li>在能运行自制程序的主机上或在 <a href="../development/#running-in-xenia-edge">xenia-edge</a> 中试用：创建构建并开启调试服务器，用 <code>tools\deploy.py</code> 把它放到主机上，并运行 <code>tests</code> 中的测试（请参阅 <a href="../development/#debug-server-and-tests">调试服务器和测试</a>）。</li>
 <li>更改用户看到或执行的内容时，请更新 <code>docs</code> 中的文档。</li>
 <li>针对 <code>master</code> 创建 Pull Request。</li>
 </ol>
@@ -232,13 +135,13 @@
 <ul>
 <li>每个 Pull Request 只包含一项更改，方便审查；一个修复和一个无关的功能就是两个 Pull Request。</li>
 <li>说明它更改了什么以及原因、修复了哪个问题（<code>Fixes #12</code>），以及你如何测试：在哪台主机上或在 xenia 中，以及通过了哪些测试套件。</li>
-<li>任何屏幕上的内容附上屏幕截图会有帮助：<code>tools\screenshot.py</code> 可从运行中的 Debug 构建截取（请参阅 <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md">tests README</a>）。</li>
+<li>任何屏幕上的内容附上屏幕截图会有帮助：<code>tools\screenshot.py</code> 可从运行中的仪表板截取（请参阅 <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md">tests README</a>）。</li>
 <li>提交信息应说明更改的作用，第一行要简短，例如 "Keep a theme pick for each profile"。</li>
-<li>必须能用 <code>tools\Build.ps1 -Release</code> 构建，且没有新的警告。</li>
+<li>必须能用套件的 <code>tools\Build-XboxApp.ps1</code> 构建，且没有新的警告，<a href="../pc/#building-it">PC 版本</a> 也是如此。</li>
 </ul>
 <h2 id="what-cant-go-in">不能放入的内容<a class="headerlink" href="#what-cant-go-in" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>运行时和捐赠应用程序的文件</strong>：<code>default.xex</code>、<code>xcoreclr.dll</code>、框架程序集，以及其他任何来自 Plex 应用程序或 Microsoft 的内容。Digiex 无权分发它们，因此它们绝不会放入仓库或 GitHub 上的版本中。</li>
+<li><strong>主机自身应用程序的文件</strong>，或其他任何属于 Microsoft 的内容。Digiex 无权分发它们，因此它们绝不会放入仓库或 GitHub 上的版本中。</li>
 <li><strong>来自 Xbox 360 SDK 的代码或文件</strong>，或来自许可证不允许的其他人项目的代码或文件。</li>
 <li><strong>任何取自主机固件的内容</strong>，例如其操作面板的文件：Silverdash360 改为在主机上读取它们。</li>
 </ul>
@@ -246,58 +149,33 @@
 <p>Silverdash360 依据 <a href="https://github.com/Digiex/Silverdash360/blob/master/LICENSE.md">PolyForm Noncommercial License 1.0.0</a> 授权，并附加一项条件。创建 Pull Request 即表示你同意你的贡献按相同条款授权。</p>
 <h2 id="questions">问题<a class="headerlink" href="#questions" title="Permanent link">¶</a></h2>
 <p>请到 <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex 上的 Silverdash360 帖子</a> 或你正在处理的问题中提问。</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../issues/" class="btn btn-neutral float-left" title="问题和建议"><span class="icon icon-circle-arrow-left"></span> 上一页</a>
-        <a href="../translating/" class="btn btn-neutral float-right" title="翻译">下一页 <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  使用 <a href="https://www.mkdocs.org/">MkDocs</a> 构建， <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a> 来自 <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../issues/" style="color: #fcfcfc">« 上一页</a></span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">下一页 »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="上一页, 下一页"><a rel="prev" href="../issues/"><small>上一页</small>问题和建议</a><a rel="next" href="../translating/"><small>下一页</small>翻译</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/contributing.zh_CN.md">编辑于 GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="本页内容">
+    <h2>本页内容</h2>
+    <a href="#ways-to-help">帮助的方式</a>
+    <a href="#before-you-start">开始之前</a>
+    <a href="#making-a-change">进行更改</a>
+    <a href="#pull-requests">Pull Request</a>
+    <a href="#what-cant-go-in">不能放入的内容</a>
+    <a href="#license">许可证</a>
+    <a href="#questions">问题</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>选择</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>搜索</button>
+  <button type="button" data-do="language"><i class="y">Y</i>语言</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>版块</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "\u5e94\u7528\u7a0b\u5e8f", "games": "\u6e38\u620f", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "zh_CN", "none": "\u672a\u627e\u5230\u7ed3\u679c", "plugins": "\u63d2\u4ef6", "shells": "\u5916\u58f3", "store": "https://digiex.github.io/Silverdash360-Store/?lang=zh_CN"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

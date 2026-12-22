@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/el/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Ανάπτυξη - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "\u0391\u03bd\u03ac\u03c0\u03c4\u03c5\u03be\u03b7";
-        var mkdocs_page_input_path = "development.el.md";
-        var mkdocs_page_url = "/Silverdash360/el/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="el"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ανάπτυξη - Silverdash360</title>
   <meta name="description" content="Ένα dashboard για το Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/el/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Ανάπτυξη</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">αρχική</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=el">κατάστημα</a>
+    <a href="../install/" aria-current="true">τεκμηρίωση</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">φτιάξε εφαρμογή</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Γλώσσα</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el" selected="">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Αναζήτηση στην τεκμηρίωση" aria-label="Αναζήτηση στην τεκμηρίωση" title="Πληκτρολογήστε όρο αναζήτησης">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el" selected="">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../hu/development/" hreflang="hu">magyar</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Αναζήτηση στην τεκμηρίωση</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Αναζήτηση στην τεκμηρίωση" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Μενού πλοήγησης">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Αρχική</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Εγκατάσταση</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Ενημέρωση</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Χρήση</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Πλοήγηση</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Παιχνίδια και εφαρμογές</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Πολυμέσα</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Ρυθμίσεις</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Αντιμετώπιση προβλημάτων</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Προβλήματα και ιδέες</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Συνεισφορά</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Μετάφραση</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Ανάπτυξη</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Build</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">Το runtime</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Εκδόσεις</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">Η τεκμηρίωση</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Διακομιστής εντοπισμού σφαλμάτων και δοκιμές</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">Εκτέλεση στο xenia-edge</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Στιγμιότυπα οθόνης για την τεκμηρίωση</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">Η δοκιμαστική βιβλιοθήκη</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">Πώς λειτουργεί</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Επέκταση</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Μενού πλοήγησης για κινητά">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Τεκμηρίωση"></a></li>
-      <li class="breadcrumb-item active">Ανάπτυξη</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.el.md">Επεξεργασία στο Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">Ανάπτυξη<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>Το Silverdash360 είναι C# και XAML για την πλατφόρμα Silverlight του Xbox 360, και γίνεται build με το SDK <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a>.</p>
+    <details open=""><summary>Ανάπτυξη</summary>
+    <nav aria-label="Τεκμηρίωση">
+    <a href="../install/">Εγκατάσταση</a>
+    <a href="../updating/">Ενημέρωση</a>
+    <a href="../pc/">Σε PC</a>
+    <h2>Χρήση</h2>
+    <a href="../getting-around/">Πλοήγηση</a>
+    <a href="../games-and-apps/">Παιχνίδια και εφαρμογές</a>
+    <a href="../store/">Το κατάστημα</a>
+    <a href="../media/">Πολυμέσα</a>
+    <a href="../settings/">Ρυθμίσεις</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Αντιμετώπιση προβλημάτων</a>
+    <a href="../issues/">Προβλήματα και ιδέες</a><div class="gap"></div>
+    <a href="../contributing/">Συνεισφορά</a>
+    <a href="../translating/">Μετάφραση</a>
+    <a href="./" aria-current="page">Ανάπτυξη</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">Ανάπτυξη<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>Το Silverdash360 είναι C# και XAML πάνω σε .NET 10 και Avalonia, και γίνεται build για το Xbox 360 με το <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a>.</p>
 <h2 id="building">Build<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Χρειάζεστε ό,τι χρειάζεται το Silverlight360 (δείτε τον <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">οδηγό πρώτων βημάτων</a> του), μαζί με ένα προφίλ runtime (δείτε <a href="#the-runtime">Το runtime</a>). Πρώτα, μία φορά μετά το clone, στο PowerShell:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>Χρειάζεστε Windows, το <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> και το Xbox360ADK σε έναν φάκελο με όνομα <code>Xbox360ADK</code> δίπλα σε αυτό το αποθετήριο, ή οπουδήποτε αλλού, με τη μεταβλητή περιβάλλοντος <code>ADK360</code> να δείχνει τον φάκελό του. Το zip του kit από τις <a href="https://github.com/Digiex/Xbox360ADK/releases">εκδόσεις</a> του έχει ήδη έτοιμο το runtime της κονσόλας· ένα clone του αποθετηρίου του χρειάζεται ένα runtime <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">φτιαγμένο από τον πηγαίο κώδικα</a>. Η μεταγλώττιση εκ των προτέρων (ahead of time) χρειάζεται επίσης το <a href="https://github.com/has207/xenia-edge">xenia-edge</a>, που το δηλώνετε στο kit μία φορά, από τον φάκελό του στο PowerShell:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Βρίσκει το Silverlight360: <code>-Sdk &lt;folder&gt;</code>, τη μεταβλητή περιβάλλοντος <code>SILVERLIGHT360</code>, την τελευταία διαμόρφωση, ή ένα clone <code>Silverlight360</code> δίπλα σε αυτό το αποθετήριο· αν δεν υπάρχει κανένα, προσφέρεται να το κλωνοποιήσει εκεί (<code>-CloneSdk</code> χωρίς ερώτηση). Μετά εκτελεί το <code>tools\Configure.ps1</code> του ίδιου του Silverlight360, που ελέγχει το MSBuild, το Silverlight 3 SDK και το προφίλ runtime, παίρνει το XboxNGen και βρίσκει το xenia-edge (ή προσφέρεται να το κατεβάσει)· τα <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> και <code>-NonInteractive</code> περνούν σε αυτό. Έπειτα κατεβάζει την έκδοση του <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>, που χρειάζεται το πακέτο για το HTTPS, την ελέγχει με το SHA-256 της και την αποσυμπιέζει στο <code>lib\Silverlight360.Https</code> (το git το αγνοεί). Τέλος ελέγχει τι χρειάζονται τα άλλα εργαλεία αυτού του αποθετηρίου, όλα προαιρετικά, αφού το build δεν χρειάζεται κανένα από αυτά: Python 3.7 ή νεότερη για τα <code>tools\deploy.py</code>, <code>tools\screenshot.py</code> και τις δοκιμές, το GitHub CLI για το <code>tools\Release.ps1</code> και το MkDocs για την τεκμηρίωση. Ό,τι βρήκε πηγαίνει στο <code>config.json</code> (το git το αγνοεί), οπότε τα άλλα εργαλεία δεν χρειάζονται <code>-Sdk</code>· το <code>.\tools\Configure.ps1 -Show</code> το εμφανίζει. Εκτελέστε το ξανά αφού εγκαταστήσετε κάτι που αναφέρει ότι λείπει, ή για να ενημερώσετε το XboxNGen.</p>
-<p>Έπειτα:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>Έπειτα, από τον ίδιο φάκελο:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>Κάθε build είναι ένα από τα δύο:</p>
+<p>Το πακέτο βρίσκεται στο <code>src\Silverdash360\bin\Release\xbox\</code>: περιέχει όλα όσα χρειάζεται το Silverdash360 για να τρέξει, οπότε αντιγράψτε τον φάκελο στην κονσόλα και ξεκινήστε το <code>default.xex</code> του.</p>
 <ul>
-<li>Το <code>-Debug</code> ξεκινά με τον διακομιστή εντοπισμού σφαλμάτων ενεργό (δείτε παρακάτω) και καταλήγει στο <code>src\Silverdash360\bin\Debug\xbox\</code>. Το χρησιμοποιούν τα <code>tools\deploy.py</code>, <code>tools\Run.ps1</code> και οι δοκιμές.</li>
-<li>Το <code>-Release</code> ξεκινά με τον διακομιστή εντοπισμού σφαλμάτων ανενεργό, μέχρι να τον ενεργοποιήσει το Ρυθμίσεις &gt; <strong>Διακομιστής εντοπισμού σφαλμάτων</strong>, και καταλήγει στο <code>src\Silverdash360\bin\Release\xbox\</code>. Τα builds για άλλους είναι αυτά. Το <code>tools\Run.ps1 -Release</code> το εκτελεί.</li>
+<li>Το <code>-Aot</code> μεταγλωττίζει τον κώδικα εκ των προτέρων σε εγγενείς εικόνες (native images), τα αρχεία <code>.ni.dll</code>. Ο μεταγλωττιστής είναι της ίδιας της κονσόλας, οπότε τρέχει στο xenia, ή σε ένα development kit με το <code>-CompileOn Devkit</code>. Το <code>aot-assemblies.txt</code> αναφέρει τα assemblies που μεταγλωττίζει και το <code>app.aotprofile</code> τις μεθόδους. Δείτε τη σελίδα <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a> του kit.</li>
+<li>Χωρίς αυτό, το build είναι πιο γρήγορο και δεν χρειάζεται το xenia, αλλά η κονσόλα μεταγλωττίζει τον κώδικα καθώς τρέχει: έτσι το Silverdash360 έκανε 18 δευτερόλεπτα να ξεκινήσει, έναντι περίπου 5.</li>
+<li>Ο διακομιστής εντοπισμού σφαλμάτων είναι ανενεργός μέχρι να τον ενεργοποιήσει το Ρυθμίσεις &gt; <strong>Διακομιστής εντοπισμού σφαλμάτων</strong>. Ένα αρχείο με όνομα <code>debug-server</code> δίπλα στο <code>default.xex</code> τον ενεργοποιεί σε κάθε εκτέλεση όσο βρίσκεται εκεί, για δοκιμές. Ο διακομιστής δεν έχει κωδικό, οπότε μην αφήνετε το αρχείο στα builds για άλλους.</li>
 </ul>
-<p>Και τα δύο μεταγλωττίζουν το <code>Silverdash360.dll</code> σε εγγενή εικόνα (native image), το <code>Silverdash360.ni.dll</code>, με το <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> (όπως κάνει από προεπιλογή το <code>Build-XboxApp.ps1</code> του SDK· δείτε τη σελίδα του για τις <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">εγγενείς εικόνες</a>), ώστε ο κώδικας του dashboard να τρέχει μεταγλωττισμένος αντί μέσω του διερμηνέα IL του runtime: σε κονσόλα τα benchmarks του τρέχουν δεκάδες έως εκατοντάδες φορές πιο γρήγορα. Αυτό εκτελεί το <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (commit 1198c6b ή νεότερο), αυτό που ρύθμισε το <code>tools\Configure.ps1</code>, για ένα λεπτό περίπου, και δεν μπορεί να γίνει όσο τρέχει άλλο xenia-edge. Το <code>-NoNGen</code> κάνει build χωρίς την εικόνα, πιο γρήγορα· αυτό το πακέτο τρέχει μέσω διερμηνέα. Η εικόνα δεν είναι υπογεγραμμένη, κάτι που επιτρέπουν οι κονσόλες στις οποίες τρέχει το Silverdash360.</p>
-<p>Μια εικόνα είναι δεμένη με το ακριβές <code>Silverdash360.dll</code> από το οποίο φτιάχτηκε: μία που έμεινε δίπλα σε ένα νεότερο <code>Silverdash360.dll</code> σταματά το runtime καθώς ξεκινά. Ένα build έχει πάντα μία που ταιριάζει ή καμία, και τα <code>tools\deploy.py</code>, <code>tools\Run.ps1 -Install</code> και η ενημέρωση μέσα από την εφαρμογή μετονομάζουν ή διαγράφουν μια εγκατεστημένη εικόνα όταν αυτό που βάζουν δεν έχει. Οι ρυθμίσεις δείχνουν το <strong>XboxNGen</strong> όσο η εικόνα είναι φορτωμένη, όπως ζητά η άδεια του XboxNGen.</p>
-<p>Το <code>-AppOnly</code> γράφει μόνο τα αρχεία του ίδιου του Silverdash360, χωρίς το runtime αλλά με την εγγενή εικόνα, στο <code>bin\&lt;Debug|Release&gt;\app\</code>. Η εικόνα φτιάχνεται πρώτα σε ολόκληρο το πακέτο, που μένει στο <code>bin\&lt;Debug|Release&gt;\xbox\</code>, και ταιριάζει μόνο σε runtime φτιαγμένο από την ίδια εφαρμογή-δότη (donor app) με το προφίλ του SDK (του Plex, όπως αυτό του βασικού πακέτου)· το <code>-NoNGen</code> την αφήνει έξω. Το <code>-Sdk</code> επιλέγει άλλο SDK από αυτό που βρήκε το <code>Configure.ps1</code>, όπως η μεταβλητή περιβάλλοντος <code>SILVERLIGHT360</code>.</p>
-<p>Το πακέτο τρέχει ως ο τίτλος από τον οποίο προήλθε το προφίλ runtime του SDK (το Plex από προεπιλογή), οπότε ξεκινά όπως εκείνη η εφαρμογή. Ο διακομιστής εντοπισμού σφαλμάτων ακούει στη θύρα 4601 χωρίς κωδικό, γι' αυτό τα builds Release τον αφήνουν ανενεργό: αν τον ενεργοποιήσετε, οποιοσδήποτε στο δίκτυο μπορεί να ελέγξει το dashboard.</p>
-<h2 id="the-runtime">Το runtime<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>Το Silverdash360 τρέχει στην πλατφόρμα Silverlight με την οποία κυκλοφόρησαν οι εφαρμογές της ίδιας της κονσόλας: το runtime (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> και τα υπόλοιπα) και τα assemblies του framework του. Ανήκουν στη Microsoft και στην εφαρμογή-δότη, οπότε οι εκδόσεις στο GitHub έχουν μόνο τα αρχεία του ίδιου του Silverdash360, και οι χρήστες παίρνουν το runtime με το βασικό πακέτο από το <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">νήμα στο Digiex</a> (δείτε <a href="../install/">Εγκατάσταση</a>). Για να κάνετε build το Silverdash360, ή για να φτιάξετε το βασικό πακέτο, φτιάξτε μόνοι σας το runtime από την εφαρμογή Plex για Xbox 360, έκδοση 0.0.0.7, αποσυμπιεσμένη· ο <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">οδηγός πρώτων βημάτων του Silverlight360</a> λέει πού θα τη βρείτε και πώς θα την αποσυμπιέσετε. Στο PowerShell, στον φάκελο του Silverlight360:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>Το runtime είναι ο φάκελος <code>runtime\plex-2015\package</code> που φτιάχνει, μία φορά για κάθε έκδοση του Silverdash360. Ένα build βάζει μαζί αυτόν και τα αρχεία του Silverdash360· το ίδιο κάνει και η αντιγραφή των αρχείων ενός zip έκδοσης πάνω σε ένα αντίγραφο αυτού του φακέλου. Το <code>default.xex</code> του πακέτου είναι της πλατφόρμας, αλλαγμένο ώστε να μην έχει τον τίτλο της εφαρμογής-δότη, οπότε ξεκινά μόνο σε κονσόλα που τρέχει homebrew.</p>
-<h2 id="releases">Εκδόσεις<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p>Το <code>Release.ps1</code> κάνει ένα build Release των αρχείων του ίδιου του Silverdash360 (<code>Build.ps1 -Release -AppOnly</code>, αυτά που αναφέρει το <code>XboxAppOnly</code> του SDK), τα συμπιέζει σε zip μαζί με ένα <code>INSTALL.txt</code>, και δημοσιεύει το zip στα GitHub Releases με τα commits από την τελευταία έκδοση ως σημειώσεις. Το zip δεν έχει <code>default.xex</code>, runtime ή assemblies του framework, ούτε εικόνες τους: αυτά ανήκουν στη Microsoft και στην εφαρμογή-δότη, και το σενάριο σταματά αν υπάρχει κάποιο, οπότε όποιος το εγκαθιστά το βάζει πάνω στο βασικό πακέτο ή σε δικό του προφίλ runtime.</p>
-<p>Το zip έχει πάντα και την εγγενή εικόνα του <code>Silverdash360.dll</code> του, που το build φτιάχνει σε ολόκληρο το πακέτο Release, και το <code>NativeImage.txt</code>, το runtime με βάση το οποίο φτιάχτηκε η εικόνα: κάθε μία από τις εγγενείς εικόνες του runtime και το <code>xcoreclr.dll</code>, με το μέγεθός τους. Το runtime του βασικού πακέτου είναι αυτό (του Plex). Η ενημέρωση μέσα από την εφαρμογή εγκαθιστά την εικόνα μόνο όταν τα αρχεία στον φάκελο του dashboard ταιριάζουν με την καταγραφή· αλλιώς αφήνει έξω την εικόνα και το dashboard τρέχει μέσω διερμηνέα. Το <code>INSTALL.txt</code> λέει να την αφήσετε έξω με το χέρι πάνω σε άλλο runtime.</p>
-<p>Κάθε έκδοση έχει μεγαλύτερο αριθμό από την προηγούμενη, με ετικέτα <code>v&lt;version&gt;</code>. Αυτός είναι το <code>Silverdash360Version</code> στο <code>Silverdash360.csproj</code> όταν είναι μεγαλύτερο από αυτό της τελευταίας έκδοσης, ώστε μια minor ή major έκδοση να ορίζεται με το χέρι· αλλιώς το σενάριο αυξάνει τον αριθμό patch της τελευταίας έκδοσης (ή το μέρος που ορίζει το <code>-Bump Minor</code> ή το <code>-Bump Major</code>). Μια νέα έκδοση γίνεται commit στο αρχείο του έργου και αυτό το commit γίνεται push, ώστε η έκδοση να γίνει build και να πάρει ετικέτα από αυτό· ό,τι υπάρχει πριν από αυτό πρέπει να έχει ήδη γίνει commit και push. Ο τίτλος της έκδοσης έχει τον αριθμό build που δείχνουν οι ρυθμίσεις. Το σενάριο χρειάζεται το GitHub CLI (<code>gh</code>) συνδεδεμένο. Το <code>-DryRun</code> δείχνει την έκδοση, φτιάχνει το zip και δείχνει τις σημειώσεις, χωρίς commit, push ή δημοσίευση. Το <code>-Highlight 'Huge performance improvements'</code> βάζει γραμμές στην κορυφή των σημειώσεων, πάνω από τα commits· η οθόνη ενημέρωσης δείχνει τις πρώτες γραμμές των σημειώσεων. Το <code>-NotesFile &lt;file&gt;</code> χρησιμοποιεί ένα αρχείο Markdown με σημειώσεις γραμμένες για τους χρήστες του dashboard αντί για τα commits· η οθόνη ενημέρωσης δείχνει τις πρώτες 12 γραμμές του ως απλό κείμενο, οπότε βάλτε πρώτα ό,τι μετράει περισσότερο, μία γραμμή το καθένα.</p>
-<p>Το <code>.\tools\Release.ps1 -Console</code> φτιάχνει το βασικό πακέτο που προσφέρει το <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">νήμα στο Digiex</a>, και δεν δημοσιεύει τίποτα: ολόκληρο το πακέτο Release, μαζί με το runtime, σε έναν φάκελο <code>Silverdash360</code> (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>) για αντιγραφή στην κονσόλα. Έχει τα αρχεία της εφαρμογής-δότη και της Microsoft, οπότε αναρτάται στο Digiex και όχι στο GitHub. Δίπλα στον φάκελο έχει τα <code>install_updates.cmd</code> και <code>install_updates.command</code> (<code>tools\package</code>), που κατεβάζουν την τελευταία έκδοση από το GitHub και βάζουν τα αρχεία της στον φάκελο όπως η ενημέρωση του ίδιου του dashboard: ελεγμένα με το SHA-256 του GitHub, χωρίς το <code>INSTALL.txt</code>, και χωρίς τις εγγενείς εικόνες πάνω σε άλλο runtime από αυτό που αναφέρει το <code>NativeImage.txt</code>.</p>
+<p>Η έκδοση για PC είναι ξεχωριστό έργο: δείτε <a href="../pc/#building-it">Σε PC</a>. Το <a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> έχει σημειώσεις για το πώς προέκυψε η έκδοση της κονσόλας και τι μετρήθηκε, και το <a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> αφορά τη δημιουργία plugins και στυλ του dashboard.</p>
+<h2 id="releasing">Δημοσίευση έκδοσης<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>Οι δοκιμές περνούν σε κονσόλα, και σε κονσόλες του εμπορίου (<code>tests/run_tests.py</code>), με το build που θα κυκλοφορήσει.</li>
+<li>Το <code>docs</code> και οι εικόνες του λένε τι κάνει η νέα έκδοση, και το <code>Silverdash360Version</code> στο αρχείο του έργου είναι η νέα έκδοση. Κάντε commit.</li>
+<li>Το <code>AutoUpdate.zip</code> είναι αυτό του branch <code>silverlight-autoupdate</code> (δείτε το <code>AUTOUPDATE.md</code> του), η τελευταία έκδοση για το Silverlight, που μεταφέρει σε αυτήν εδώ τις κονσόλες με την 0.5.0 ή παλαιότερη· είναι το ίδιο σε κάθε έκδοση.</li>
+<li>Το <code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> φτιάχνει τα zip στο <code>dist</code> και τα ελέγχει: ότι όλα έχουν γίνει commit, ότι ο αριθμός έκδοσης είναι μεγαλύτερος από της τελευταίας, ότι το πακέτο είναι αυτού του commit, ότι οι εγγενείς εικόνες και οι άδειές του είναι εκεί, και ότι δεν έχει μείνει μέσα τίποτα από δοκιμή. Το <code>-Trial</code> μετατρέπει ό,τι βρει σε προειδοποιήσεις, για zip που μένουν στο PC σας. Το <code>.\tools\Release-Windows.ps1</code> φτιάχνει αυτό του PC, το <code>Silverdash360-Windows-&lt;version&gt;.zip</code> (Windows 64 bit με το δικό του .NET, και το <code>files.txt</code> που ονομάζει κάθε αρχείο), με τους ίδιους ελέγχους· η ενημέρωση μέσα από την εφαρμογή στο build για PC παίρνει μόνο εκείνο.</li>
+<li>Συμπληρώστε το <code>dist\release-notes.md</code>. Η οθόνη ενημέρωσης της 0.5.0 δείχνει τις πρώτες 12 γραμμές ως απλό κείμενο, οπότε πρώτα μπαίνει το πώς γίνεται η ενημέρωση.</li>
+<li>Βάλτε στο commit την ετικέτα <code>v&lt;version&gt;</code>, κάντε push την ετικέτα, και φτιάξτε την έκδοση ως πρόχειρο με τα τέσσερα zip και τα αρχεία <code>.sha256</code> τους. Ελέγξτε ότι το <code>AutoUpdate.zip</code> είναι πρώτο κατά όνομα: η 0.5.0 παίρνει το πρώτο zip που υπάρχει.</li>
+<li>Δοκιμάστε την πριν γίνει δημόσια: ένας διακομιστής στο PC που απαντά όπως το GitHub, και το <code>update.check</code> με τη διεύθυνσή του σε μια κονσόλα (<code>update.url</code> στην 0.5.1, δείτε το <code>AUTOUPDATE.md</code>).</li>
+<li>Δημοσιεύστε το πρόχειρο. Κρατήστε το <code>Silverdash360-&lt;version&gt;-build.txt</code>: έχει τα commits και το runtime από τα οποία έγινε build η έκδοση.</li>
+</ol>
 <h2 id="the-documentation">Η τεκμηρίωση<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>Αυτός ο ιστότοπος είναι ο φάκελος <code>docs</code>, που γίνεται build με το <a href="https://www.mkdocs.org/">MkDocs</a> (<code>mkdocs.yml</code>). Ένα push στο <code>master</code> που τον αλλάζει τον δημοσιεύει στο GitHub Pages (<code>.github/workflows/docs.yml</code>). Για προεπισκόπηση:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">Διακομιστής εντοπισμού σφαλμάτων και δοκιμές<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>Όσο ο διακομιστής εντοπισμού σφαλμάτων είναι ενεργός (από την εκκίνηση σε ένα build Debug· σε ένα build Release μόλις τον ενεργοποιήσει το Ρυθμίσεις &gt; <strong>Διακομιστής εντοπισμού σφαλμάτων</strong>), δέχεται εντολές στη θύρα TCP 4601, μία γραμμή η καθεμία, και απαντά με μια γραμμή JSON: τι έχει η βιβλιοθήκη, συναρτήσεις της κονσόλας που καλούνται απευθείας, μνήμη, το αρχείο καταγραφής, τι υπάρχει στην οθόνη, πατήματα κουμπιών, ρυθμοί καρέ και benchmarks της δουλειάς του ίδιου του dashboard. Οι ρυθμίσεις δείχνουν τη διεύθυνσή του. Η ρύθμιση φυλάσσεται, οπότε ένα build που μπαίνει πάνω σε ένα με αυτήν ενεργή ξεκινά με αυτήν ενεργή· δεν έχει κωδικό, οπότε οποιοσδήποτε στο δίκτυο μπορεί να ελέγξει το dashboard όσο είναι ενεργός.</p>
+<p>Όσο ο διακομιστής εντοπισμού σφαλμάτων είναι ενεργός (μόλις τον ενεργοποιήσει το Ρυθμίσεις &gt; <strong>Διακομιστής εντοπισμού σφαλμάτων</strong>, ή από την εκκίνηση με ένα αρχείο <code>debug-server</code> δίπλα στο <code>default.xex</code>), δέχεται εντολές στη θύρα TCP 4601, μία γραμμή η καθεμία, και απαντά με μια γραμμή JSON: τι έχει η βιβλιοθήκη, συναρτήσεις της κονσόλας που καλούνται απευθείας, μνήμη, το αρχείο καταγραφής, τι υπάρχει στην οθόνη, πατήματα κουμπιών, ρυθμοί καρέ και benchmarks της δουλειάς του ίδιου του dashboard. Οι ρυθμίσεις δείχνουν τη διεύθυνσή του. Η ρύθμιση φυλάσσεται, οπότε ένα build που μπαίνει πάνω σε ένα με αυτήν ενεργή ξεκινά με αυτήν ενεργή· δεν έχει κωδικό, οπότε οποιοσδήποτε στο δίκτυο μπορεί να ελέγξει το dashboard όσο είναι ενεργός.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>Βρίσκει από πού τρέχει το dashboard (αλλιώς <code>/Hdd1/Apps/Silverdash360</code>), ανεβάζει μόνο τα αρχεία που άλλαξαν, ξεκινά το νέο build μέσω ενός ενδιάμεσου φακέλου ώστε να μην αντικατασταθεί κανένα αρχείο που τρέχει, ελέγχει ότι ξεκίνησε, και εκτελεί τις δοκιμές που δίνονται μετά το <code>--</code>. Δείτε <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>.</p>
 <h2 id="running-in-xenia-edge">Εκτέλεση στο xenia-edge<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>Αφού κάνετε ένα build, από τον φάκελο του kit:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p>Το <code>-ContentRoot</code> δίνει στο xenia δικό του φάκελο περιεχομένου, ώστε το dashboard να δοκιμάζεται σε ένα γνωστό σύνολο πακέτων χωρίς να αγγίζει αυτό του xenia (δείτε <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>). Το dashboard χρειάζεται τις παρακάτω συναρτήσεις XAM, που το xenia-edge δεν έχει ακόμα· βρίσκονται στο branch <code>pr-dashboard-content</code>, για να προταθούν στο xenia-edge.</p>
-<table>
-<thead>
-<tr>
-<th>Συνάρτηση</th>
-<th>Για τι τη χρησιμοποιεί το dashboard</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Κάθε πακέτο κάθε τίτλου, όπως τα δείχνει το dashboard της κονσόλας</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>Τα ονόματα, η περιγραφή και οι εικόνες της κεφαλίδας ενός πακέτου</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Εκκίνηση ενός πακέτου</td>
-</tr>
-</tbody>
-</table>
-<p>Ο σκληρός δίσκος του xenia έχει μόνο τον φάκελο <code>Content</code> του, οπότε ένα build που τρέχει από το <code>bin\Debug\xbox</code> δεν μπορεί να αποθηκεύσει τη βιβλιοθήκη, τις εικόνες ή τα αρχεία καταγραφής του. Για να τα αποθηκεύει, εγκαταστήστε το κάτω από τον φάκελο περιεχομένου: το <code>-Install</code> αντιγράφει το build στο <code>&lt;ContentRoot&gt;\Silverdash360</code> και το εκτελεί από εκεί, όπου το dashboard βρίσκει τον εαυτό του ως <code>/Hdd1/Content/Silverdash360</code> και κρατά τα δεδομένα του στο <code>Data</code> δίπλα του. Το <code>-Fresh</code> διαγράφει πρώτα αυτό το <code>Data</code>, σαν νέα εγκατάσταση.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>Εμφανίζει το αρχείο καταγραφής του dashboard καθώς γράφεται και σταματά το xenia μετά τα δευτερόλεπτα που δίνονται. Το dashboard διαβάζει τα πακέτα του με συναρτήσεις της κονσόλας που οι παλαιότερες εκδόσεις του xenia-edge δεν έχουν, οπότε χρησιμοποιήστε μια τρέχουσα. Εκεί οι Ρυθμίσεις συστήματος δεν μπορούν να διαβάσουν τις ρυθμίσεις της κονσόλας.</p>
+<p>Το xenia δίνει στον τίτλο που ξεκινά μια δική του μονάδα, οπότε το dashboard δεν μπορεί να καταλάβει από πού τρέχει, και ο σκληρός δίσκος του xenia έχει μόνο τον φάκελο <code>Content</code> του. Για να κρατά τις ρυθμίσεις, τη βιβλιοθήκη και τις εικόνες του, αντιγράψτε το πακέτο στο <code>Content\Silverdash360</code> στον φάκελο περιεχομένου του xenia και εκτελέστε το από εκεί: το dashboard βρίσκει τον εαυτό του ως <code>/Hdd1/Content/Silverdash360</code> και κρατά τα δεδομένα του στο <code>Data</code> δίπλα του. Διαγράψτε το <code>Data</code> για να ξεκινήσει σαν νέα εγκατάσταση.</p>
 <h3 id="screenshots-for-the-docs">Στιγμιότυπα οθόνης για την τεκμηρίωση<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p>Το <code>tools/docs_screenshots.py</code> τραβά τα στιγμιότυπα της τεκμηρίωσης από ένα dashboard που τρέχει· το <code>tools/Screenshots.ps1</code> το κάνει στο xenia, μία γλώσσα τη φορά, σαν κονσόλα ρυθμισμένη σε αυτήν τη γλώσσα και σε μια χώρα που τη μιλά, με τους τίτλους της δοκιμαστικής βιβλιοθήκης:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p>Το <code>tools/docs_screenshots.py</code> τραβά τα στιγμιότυπα της τεκμηρίωσης από ένα dashboard που τρέχει με τον διακομιστή εντοπισμού σφαλμάτων ενεργό, σε κονσόλα ή στο xenia, μία γλώσσα τη φορά. Το <code>--test-library</code> γεμίζει γι' αυτά τα ράφια με τους τίτλους της δοκιμαστικής βιβλιοθήκης:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>Τα αγγλικά είναι <code>docs/images/&lt;name&gt;.webp</code>, τα άλλα <code>&lt;name&gt;.&lt;language&gt;.webp</code>, που τα δείχνουν οι σελίδες της τεκμηρίωσης σε αυτήν τη γλώσσα (<a href="../translating/#translating-the-docs">Μετάφραση της τεκμηρίωσης</a>).</p>
 <h3 id="the-test-library">Η δοκιμαστική βιβλιοθήκη<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>Για να δοκιμάζετε το UI με βιβλιοθήκη οποιουδήποτε μεγέθους εκεί όπου είναι εγκατεστημένα λίγα, όπως στο xenia, τα builds Debug έχουν μια δοκιμαστική βιβλιοθήκη: επινοημένα πακέτα για πραγματικούς τίτλους, που εμφανίζονται μαζί με αυτά της κονσόλας. Τα ράφια, τα φίλτρα, η αναζήτηση, η αποθήκευση και οι σελίδες τίτλων τα χειρίζονται ως πραγματικά πακέτα, και τα εξώφυλλα και οι λεπτομέρειές τους έρχονται από το x360db και το xdb με βάση το αναγνωριστικό τίτλου, όπως για κάθε τίτλο. Τίποτα από αυτά δεν βρίσκεται σε μονάδα, οπότε η εκκίνηση ενός λέει μόνο ότι είναι στη δοκιμαστική βιβλιοθήκη, και δεν φυλάσσονται στην προσωρινή μνήμη της βιβλιοθήκης.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>Για να δοκιμάζετε το UI με βιβλιοθήκη οποιουδήποτε μεγέθους εκεί όπου είναι εγκατεστημένα λίγα, όπως στο xenia, υπάρχει μια δοκιμαστική βιβλιοθήκη: επινοημένα πακέτα για πραγματικούς τίτλους, που εμφανίζονται μαζί με αυτά της κονσόλας. Τα ράφια, τα φίλτρα, η αναζήτηση, η αποθήκευση και οι σελίδες τίτλων τα χειρίζονται ως πραγματικά πακέτα, και τα εξώφυλλα και οι λεπτομέρειές τους έρχονται από το x360db και το xdb με βάση το αναγνωριστικό τίτλου, όπως για κάθε τίτλο. Τίποτα από αυτά δεν βρίσκεται σε μονάδα, οπότε η εκκίνηση ενός λέει μόνο ότι είναι στη δοκιμαστική βιβλιοθήκη, και δεν φυλάσσονται στην προσωρινή μνήμη της βιβλιοθήκης.</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p>Το <code>-TestLibrary</code> (ή το <code>library.test</code> του διακομιστή εντοπισμού σφαλμάτων, και σε κονσόλα) παίρνει πόσους τίτλους από κάθε είδος: παιχνίδια Xbox 360, Arcade, Indie και XNA, παιχνίδια του αρχικού Xbox και εφαρμογές, έως 50 το καθένα εδώ, ή <code>all</code> για όλους, περίπου 7.000, ή <code>off</code>. Το <code>library.test</code> ξαναδιαβάζει αμέσως τη βιβλιοθήκη. Στο xenia, μείνετε στους 300 περίπου από κάθε είδος: με περισσότερους, το xenia σταματά με "Overflowed stackpoints" ενώ διαβάζεται η βιβλιοθήκη, κάτι που δεν κάνει μια κονσόλα (δείχνει 1.000 από κάθε είδος, περίπου 3.800 τίτλους, δίπλα στους δικούς της). Τα πρώτα 12 παιχνίδια έχουν το καθένα ένα πρόσθετο, μια ενημέρωση τίτλου και ένα αποθηκευμένο παιχνίδι, για το περιεχόμενο της σελίδας τίτλου. Βρίσκονται σε δική τους συσκευή αποθήκευσης, τη <strong>Δοκιμαστική βιβλιοθήκη</strong> στις επιλογές των ραφιών.</p>
+<p>Χρειάζεται το <code>tests/library/TestLibrary.tsv</code> αντιγραμμένο δίπλα στο <code>default.xex</code>, καθώς τα πακέτα δεν το έχουν. Το <code>library.test</code> του διακομιστή εντοπισμού σφαλμάτων παίρνει πόσους τίτλους από κάθε είδος: παιχνίδια Xbox 360, Arcade, Indie και XNA, παιχνίδια του αρχικού Xbox και εφαρμογές, έως 50 το καθένα εδώ, ή <code>all</code> για όλους, περίπου 7.000, ή <code>off</code>. Το <code>library.test</code> ξαναδιαβάζει αμέσως τη βιβλιοθήκη. Στο xenia, μείνετε στους 300 περίπου από κάθε είδος: με περισσότερους, το xenia σταματά με "Overflowed stackpoints" ενώ διαβάζεται η βιβλιοθήκη, κάτι που δεν κάνει μια κονσόλα (δείχνει 1.000 από κάθε είδος, περίπου 3.800 τίτλους, δίπλα στους δικούς της). Τα πρώτα 12 παιχνίδια έχουν το καθένα ένα πρόσθετο, μια ενημέρωση τίτλου και ένα αποθηκευμένο παιχνίδι, για το περιεχόμενο της σελίδας τίτλου. Βρίσκονται σε δική τους συσκευή αποθήκευσης, τη <strong>Δοκιμαστική βιβλιοθήκη</strong> στις επιλογές των ραφιών.</p>
 <p>Οι τίτλοι είναι το <code>tests/library/TestLibrary.tsv</code>, που φτιάχνει το <code>tools/test_library.py</code>: τα παιχνίδια Xbox 360 από το <code>games.json</code> του x360db, τα παιχνίδια του αρχικού Xbox από το xdb, και οι εφαρμογές από ένα αποσυμπιεσμένο dump εφαρμογών (<code>--apps &lt;folder&gt;</code>, ο φάκελος κάθε εφαρμογής με το <code>default.xex</code> του, που διαβάζεται με το xextool). Εκτελέστε το ξανά για να ενημερώσετε τους τίτλους.</p>
-<p>Για να συνδέσετε ένα προφίλ στην εκκίνηση, περάστε το <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> στο <code>-ExtraArgs</code>· το xenia κρατά τις σημαίες που του δίνονται στη διαμόρφωσή του, οπότε σβήστε εκεί αυτήν τη γραμμή για να ξεκινήσει ξανά χωρίς κανέναν συνδεδεμένο. Η σύνδεση και η αποσύνδεση όσο τρέχει το dashboard γίνονται από το μενού Profile του xenia.</p>
-<p>Το dashboard γράφει τι κάνει στο αρχείο καταγραφής του xenia ως <code>(DbgPrint) [Silverdash] ...</code>. Για τον διακομιστή FTP, εκτελέστε με <code>--systemlink_transport=off</code> (για παράδειγμα <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): αλλιώς η εξομοίωση System Link του xenia μεταφέρει τα sockets του dashboard και τίποτα δεν ακούει στο PC. Το xenia μεταφέρει τη θύρα 21 στη 10021, και ο σκληρός δίσκος έχει εκεί μόνο τον φάκελο <code>Content</code> του.</p>
+<p>Για να συνδέσετε ένα προφίλ στην εκκίνηση, ξεκινήστε το xenia με <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code>· το xenia κρατά τις σημαίες που του δίνονται στη διαμόρφωσή του, οπότε σβήστε εκεί αυτήν τη γραμμή για να ξεκινήσει ξανά χωρίς κανέναν συνδεδεμένο. Η σύνδεση και η αποσύνδεση όσο τρέχει το dashboard γίνονται από το μενού Profile του xenia.</p>
+<p>Για τον διακομιστή εντοπισμού σφαλμάτων και τον διακομιστή FTP, ξεκινήστε το xenia με <code>--systemlink_transport=off</code>, αν έχει αυτήν την επιλογή: αλλιώς η εξομοίωση System Link του xenia μεταφέρει τα sockets του dashboard και τίποτα δεν ακούει στο PC. Το xenia μεταφέρει τη θύρα 21 στη 10021, και ο σκληρός δίσκος έχει εκεί μόνο τον φάκελο <code>Content</code> του.</p>
 <h2 id="how-it-works">Πώς λειτουργεί<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Όλα είναι C#. Οι συναρτήσεις της ίδιας της κονσόλας καλούνται με <code>DllImport</code> κατά ordinal, με τις δομές να περνούν ως καρφιτσωμένοι (pinned) big-endian buffers: <code>NativeBuffer</code> και <code>BigEndian</code>, από την κοινή βιβλιοθήκη του Silverlight360, το Silverlight360.Common (<a href="https://digiex.github.io/Silverlight360/common-library/">η τεκμηρίωσή του</a>), στην οποία αναφέρεται το build του SDK και την πακετάρει δίπλα στο <code>Silverdash360.dll</code>, με τη δική της εγγενή εικόνα.</p>
+<p>Όλα είναι C#. Οι συναρτήσεις της ίδιας της κονσόλας καλούνται με <code>DllImport</code> κατά ordinal, με τις δομές να περνούν ως καρφιτσωμένοι (pinned) big-endian buffers: <code>NativeBuffer</code> και <code>BigEndian</code>, στο <code>Common/</code>. Ό,τι έχει η κονσόλα κοινό για κάθε εφαρμογή, η οθόνη, τα χειριστήρια, ο Οδηγός (Guide), τα πλέγματα πλακιδίων, το πληκτρολόγιο οθόνης και το πρόγραμμα αναπαραγωγής πολυμέσων, ανήκει στο Xbox360ADK.</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>Η βιβλιοθήκη διαβάζεται όπως τη διαβάζει το dashboard της κονσόλας:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>Μεταδεδομένα</strong>: <code>XamContentGetMetaDataInternal</code> ανά πακέτο, για ονόματα, περιγραφή, εκδότη, έκδοση, μέγεθος και μικρογραφίες.</li>
 <li><strong>Προφίλ</strong>: <code>XamUserGetSigninInfo</code>, <code>XamUserReadProfileSettings</code> για την κάρτα παίκτη, <code>XamUserCreateTitlesPlayedEnumerator</code> και <code>XamUserCreateAchievementEnumerator</code>, και <code>XamReadTile</code> για τα πλακίδια παιχνιδιών και τις εικόνες παικτών.</li>
 <li><strong>Εκκίνηση</strong>: <code>XamContentLaunchImageInternalEx</code> με την εγγραφή του πακέτου, αφού ελεγχθεί ότι δεν είναι μισοκατεβασμένο ή κατεστραμμένο. Ένα εκτελέσιμο από φάκελο Apps ή Games ξεκινά με <code>XamLoaderLaunchTitleEx</code> και σημαίες 0, με τον φάκελό του ως τη μονάδα D:.</li>
-<li><strong>FTP</strong>: το Winsock της κονσόλας (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) σε δικά του threads, και οι κλήσεις αρχείων του kernel στις διαδρομές συσκευών των μονάδων.</li>
+<li><strong>FTP</strong>: τα blocking <code>Socket</code> του .NET (<code>Services/NetSockets.cs</code>, πάνω από τα sockets του xsdk στο Winsock της κονσόλας) σε δικά του threads, με κάθε αναμονή να είναι ένα <code>Poll</code> των 250 ms το πολύ, ώστε το κλείσιμο ενός socket να τη σταματά, και οι κλήσεις αρχείων του kernel στις διαδρομές συσκευών των μονάδων.</li>
 </ol>
 <p>Το <code>LibraryCache</code> κρατά τις εγγραφές και τα μεταδεδομένα των κεφαλίδων στον φάκελο <code>Data</code> του φακέλου όπου είναι εγκατεστημένο το dashboard: τα πακέτα της κονσόλας και τα εκτελέσιμα των Apps και Games, ίδια όποιος κι αν είναι συνδεδεμένος, στο <code>library.bin</code>, και τα δικά πακέτα κάθε προφίλ (τα αποθηκευμένα παιχνίδια και τα θέματά του) στο <code>Profiles\&lt;offline XUID&gt;.bin</code>. Ένα πακέτο ανήκει στο προφίλ όταν το βρήκε η απαρίθμηση του προφίλ, ό,τι κι αν λέει το XUID της εγγραφής του. Σε μια εκκίνηση εμφανίζεται πρώτα η αποθηκευμένη βιβλιοθήκη, τα πακέτα της κονσόλας με αυτά του συνδεδεμένου προφίλ. Μετά απαριθμούνται ξανά μόνο οι τύποι που ξεκινούν παιχνίδια και εφαρμογές, μαζί με τις εγκαταστάσεις δίσκων και τα θέματα: σε κονσόλα κάθε τύπος που απαριθμείται κοστίζει πάνω από 2 s όσο λίγα πακέτα κι αν έχει, συν περίπου 16 ms ανά πακέτο, και αυτοί είναι λίγες εκατοντάδες από τις χιλιάδες. Οι εννέα τύποι απαριθμούνται ταυτόχρονα, ένα thread ο καθένας, καθώς οι απαριθμήσεις της κονσόλας επικαλύπτονται: 25 s ο ένας μετά τον άλλο, 13 s ταυτόχρονα (το <code>library.types</code> του διακομιστή εντοπισμού σφαλμάτων χρονομετρά και τα δύο). Τα πρόσθετα, τα αποθηκευμένα παιχνίδια, τα αντικείμενα avatar, τα βίντεο και τα υπόλοιπα μένουν όπως αποθηκεύτηκαν· η σελίδα ενός τίτλου απαριθμεί ξανά τα πακέτα αυτού του τίτλου (ένα πρόσθετο που περιέχει εφαρμογή, όπως το Air Band, κρατά ό,τι βρέθηκε μέσα του), και η <strong>Ανανέωση βιβλιοθήκης</strong> στις ρυθμίσεις τα απαριθμεί όλα. Μόνο τα πακέτα που δεν ξέρουν τα αρχεία διαβάζουν τις κεφαλίδες τους. Χωρίς κανέναν συνδεδεμένο, εμφανίζονται μόνο αυτά της κονσόλας. Ένα προφίλ που συνδέεται ή αποσυνδέεται από τον Οδηγό (Guide) αλλάζει μόνο το κομμάτι του προφίλ: διαβάζονται το αρχείο και η απαρίθμηση του νέου προφίλ, οι τίτλοι που αγγίζουν αυτό και το παλιό προφίλ φτιάχνονται ξανά (ή αντιγράφονται, όταν αλλάζουν μόνο τα στατιστικά παιχνιδιού και τα αποθηκευμένα παιχνίδια τους), και τα πακέτα της κονσόλας μένουν όπως είναι. Μια σύνδεση κατά τη διάρκεια μιας ανανέωσης παγώνει την ανανέωση μέχρι να εμφανιστεί το προφίλ. Το <code>library.profile</code> του διακομιστή εντοπισμού σφαλμάτων χρονομετρά αυτό το βήμα βήμα προς βήμα και το ελέγχει με ένα πλήρες χτίσιμο. Η ανάγνωση της βιβλιοθήκης, οι εικόνες και το Marketplace παγώνουν όσο κινείται ο χρήστης (<code>UiIdle</code>), και μια αποθήκευση γράφεται σε νέο αρχείο πριν αντικατασταθεί το παλιό, ώστε η εκκίνηση ενός παιχνιδιού στη μέση να μην τη χάνει.</p>
 <p><strong>Θέματα</strong>: το θέμα σε χρήση φυλάσσεται ανά προφίλ στο <code>Data\CurrentTheme\&lt;offline XUID&gt;</code>: οι ταπετσαρίες του και τα χρώματα που υπολογίζονται από την πρώτη, με το <code>theme.txt</code> να ονομάζει το θέμα (<code>package:&lt;title&gt;/&lt;file&gt;</code> ή <code>builtin:&lt;n&gt;</code>). Μια εκκίνηση διαβάζει μόνο την επιλογή θέματος του προφίλ· όταν ονομάζει το θέμα που φυλάσσεται, οι ταπετσαρίες και τα χρώματα έρχονται από εκεί, χωρίς να γίνει mount το πακέτο ή να ξαναδειγματιστεί μια ταπετσαρία. Τα αρχεία θεμάτων δεν αλλάζουν, οπότε συγκρίνεται μόνο το όνομα. Η λίστα των ενσωματωμένων θεμάτων διαβάζεται από το DashPack (<code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code> σε κονσόλα) μόνο όταν τη θέλει η επιλογή θέματος. Ένα θέμα εικόνων που φτιάχτηκε στον Πίνακα ελέγχου Xbox κρατά την ταπετσαρία του ως ακατέργαστα pixels αντί για JPEG: <code>RGB</code>, το πλάτος και το ύψος ως big-endian words, και μετά bytes κόκκινου, πράσινου και μπλε μία γραμμή τη φορά· το <code>WallpaperImage</code> τα μετατρέπει σε pixels ενός <code>WriteableBitmap</code> στο παρασκήνιο. Το θέμα που επιλέχθηκε είναι επίσης ανά προφίλ, και για την κατάσταση χωρίς συνδεδεμένο προφίλ, στο <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code>· ένα χωρίς επιλογή ακολουθεί το θέμα του Πίνακα ελέγχου Xbox, που χωρίς κανέναν συνδεδεμένο είναι η εμφάνιση του ίδιου του Silverdash. Τα θέματα από την επεξεργασία φυλάσσονται ανά προφίλ στο <code>Data\CustomTheme</code> και, όσα αποθηκεύονται για όλους, στο <code>Data\SavedThemes</code>.</p>
-<p><strong>Πολυμέσα</strong>: το πρόγραμμα αναπαραγωγής της πλατφόρμας παίζει μόνο από URI, οπότε το dashboard σερβίρει σε αυτό ένα αρχείο μιας μονάδας μέσω HTTP στην ίδια την κονσόλα (θύρα 4602, με ένα κλειδί που δημιουργείται σε κάθε εκκίνηση σε κάθε URL). Τα αρχεία ενός διακομιστή πολυμέσων περνούν από τον ίδιο διακομιστή, καθώς το πρόγραμμα αναπαραγωγής δεν παίζει από άλλο μηχάνημα. Οι διακομιστές πολυμέσων βρίσκονται με αναζήτηση SSDP και η περιήγησή τους γίνεται μέσω του ContentDirectory τους· το <code>tests/dlna_server.py</code> είναι ένας μικρός για δοκιμές.</p>
-<p><strong>Εικόνες</strong> (<code>Services/MarketplaceArt.cs</code>): το εξώφυλλο, το φόντο, το banner και το πλακίδιο έρχονται πρώτα από το <a href="https://github.com/xenia-manager/x360db">x360db</a>, τα δικά του αντίγραφα στο GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>· ενός παιχνιδιού του αρχικού Xbox κάτω από την έκδοσή του Xbox Originals, όπως το έχει το Marketplace), και φυλάσσονται ως <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, για ό,τι δεν φυλάσσεται ήδη από το Marketplace (οι εικόνες που φυλάσσονται από εκεί μένουν). Το εξώφυλλο ενός παιχνιδιού του αρχικού Xbox που δεν έχει το x360db έρχεται από το <a href="https://github.com/xemu-project/xdb">xdb</a>, η μικρογραφία 256 επί 365 του εξωφύλλου του (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, οπότε το 4D530002 είναι <code>MS/002</code>), κάτω από το δικό του ID του παιχνιδιού, και φυλάσσεται ως <code>xdb-boxartlg.jpg</code>· χωρίς αυτά, και για τα στιγμιότυπα οθόνης, από το Xbox Marketplace (<code>download.xbox.com</code> και ο κατάλογος, μέσω HTTP). Οι λεπτομέρειες ενός τίτλου (το όνομα, η περιγραφή, το είδος, ο προγραμματιστής, ο εκδότης και η ημερομηνία κυκλοφορίας του) έρχονται κι αυτές από το <code>info.json</code> του x360db, και φυλάσσονται ως <code>x360db-info.json</code>, και από τον κατάλογο μόνο για τίτλο που δεν έχει το x360db. Το GitHub σερβίρει μόνο HTTPS. Το <code>HttpWebRequest</code> της πλατφόρμας κάνει HTTPS, αλλά μόνο με τις παλιές αρχές πιστοποίησης της κονσόλας (φτάνει σήμερα στο <code>api.github.com</code> και στο GitHub Pages, όχι στο <code>github.com</code> ή στο <code>example.com</code>) και στο thread του UI, οπότε περνά μέσα από το <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a>: libcurl πάνω σε Mbed TLS με TLS 1.2 και 1.3, ως <code>https360.dll</code> δίπλα στο <code>default.xex</code> με το <code>cacert.pem</code>, τα πιστοποιητικά ρίζας της Mozilla, που καλείται μέσω του <code>HttpsClient</code> στο <code>Silverlight360.Https.dll</code>, στο οποίο αναφέρεται το έργο. Η εφαρμογή το ξεκινά με heap 16 MB (<code>App.xaml.cs</code>), όχι με τα 96 MB της βιβλιοθήκης. Το <code>tools\Configure.ps1</code> τα κατεβάζει από την έκδοσή του στο GitHub, ελεγμένα με το SHA-256 της, στο <code>lib/Silverlight360.Https</code> (το git το αγνοεί)· μια νεότερη έκδοση είναι μια αλλαγή των <code>$httpsVersion</code> και <code>$httpsSha256</code> εκεί. Φορτώνεται στο 0x8D000000, μια διεύθυνση βάσης ελεύθερη στη διεργασία μιας εφαρμογής Silverlight στην κονσόλα. Ένα αρχείο που δεν έχει μια πηγή αφήνει έναν δείκτη <code>.missing</code>, που ζητείται ξανά μετά από 7 ημέρες, και μια πηγή που δεν είναι προσβάσιμη αφήνεται για 2 λεπτά χωρίς να καθυστερεί την άλλη. Το <code>net.https &lt;url&gt;</code> του διακομιστή εντοπισμού σφαλμάτων κάνει ένα αίτημα μέσω του Silverlight360.Https. Το <code>net.dropin</code> καταχωρίζει το drop-in του Silverlight360.Https (<code>HttpsRequestCreator</code>) για το <code>https://</code> μέχρι να ξεκινήσει ξανά το dashboard, ώστε τα <code>net.fetch</code> (ένα <code>HttpWebRequest</code>) και <code>net.webclient</code> (ένα <code>WebClient</code> GET, ή με σώμα ένα POST) να περνούν μέσα από αυτό· το ίδιο το dashboard δεν το καταχωρίζει.</p>
-<p><strong>Ρυθμίσεις συστήματος</strong> (<code>Services/ConsoleSettings.cs</code>): οι Ρυθμίσεις κονσόλας του Πίνακα ελέγχου Xbox (dash 2.0.17559) διαβάζονται και γράφονται όπως εκείνος τις χειρίζεται: ρυθμίσεις XConfig μέσω <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (κατηγορία χρήστη 3, κατηγορία Xbox 7), οι επιλογές του οδηγού βίντεο (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> και ο ελεγκτής συστήματος για το τηλεχειριστήριο. Οι Ρυθμίσεις δικτύου (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) περνούν από τη διαμόρφωση δικτύου του xam (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, μετά <code>XnpConfig</code>· το xam την κρατά κρυπτογραφημένη στην κατηγορία 5 του XConfig) και από τις επιλογές του ασύρματου προσαρμογέα (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>)· τα Στατιστικά δικτύου μετρούν με τα sockets της κονσόλας, ένα UDP echo προς το <code>x1ds.xboxlive.com:3074</code>, μια αποστολή στο <code>networktest.xboxlive.com</code> και μια λήψη HTTP από το <code>speedtest.xboxlive.com</code>, όπως κάνει ο Πίνακας ελέγχου Xbox. Οι Πληροφορίες συστήματος (<code>Services/SystemInfo.cs</code>) διαβάζουν τον σειριακό αριθμό και το ID της κονσόλας με <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, τις εκδόσεις του kernel από τα exports του, και τους κωδικούς υποστήριξης όπως τους φτιάχνει ο Πίνακας ελέγχου Xbox, εκτός από τους E και P: το <code>XamPackageManagerGetAuthoritativeManifestVersion</code> ρίχνει την κονσόλα όταν το καλεί μια εφαρμογή, οπότε αυτοί οι δύο μένουν έξω. Για οθόνη HDMI ή DVI η λίστα αναλύσεων προσθέτει τις λειτουργίες που δίνει το <code>VdEnumerateVideoModes</code>, αλλά αυτό καλεί πίσω σε managed κώδικα, κάτι που το runtime της κονσόλας αρνείται (η οθόνη του xenia δεν φτάνει ποτέ ως εκεί)· εμφανίζεται στη θέση της η λίστα HDTV. Μια ανάλυση καταγράφεται με <code>VdSetDisplayModeOverride</code> για την επόμενη εκκίνηση της οθόνης. Οι λίστες του, οι 83 ζώνες ώρας, οι 42 τοποθεσίες και οι λίστες γλωσσών, βρίσκονται στο <code>ConsoleSettingsTables.cs</code>. Ο Πίνακας ελέγχου Xbox εφαρμόζει μια ρύθμιση βίντεο επαναφέροντας τη δική του οθόνη· το Silverdash360 ξεκινά ξανά αντί γι' αυτό, και για μια ανάλυση κρατά την παλιά στο <code>Data\display-trial.txt</code> για να την επαναφέρει, εκτός αν η εκκίνηση στη νέα επιβεβαιωθεί μέσα σε 10 δευτερόλεπτα. Όταν ξεκινά ξανά από μια σελίδα ρυθμίσεων, επιστρέφει σε αυτήν τη σελίδα μέσω της ενότητας Ρυθμίσεις και των Ρυθμίσεων συστήματος (<code>Data\settings-return.txt</code>), ώστε το B να γυρίζει πίσω από τον ίδιο δρόμο. Οι εντολές ρύθμισης του ελεγκτή συστήματος (το 0x95 του Τηλεχειριστηρίου) στέλνονται χωρίς buffer απάντησης: το <code>HalSendSMCMessage</code> περιμένει απάντηση κρατώντας τον kernel, κι εκείνες δεν στέλνουν καμία. Τα <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> και <code>xconfig.av</code> του διακομιστή εντοπισμού σφαλμάτων τις διαβάζουν.</p>
-<p><strong>Ενημερώσεις</strong>: η τελευταία έκδοση έρχεται από το API του GitHub μέσω HTTPS με το Silverlight360.Https (δείτε <strong>Εικόνες</strong>), σε ένα thread παρασκηνίου, και το zip από τη λήψη της έκδοσης, ακολουθώντας την ανακατεύθυνσή της στον χώρο αρχείων του GitHub. Οι εκδόσεις 0.1.4 και παλαιότερες φέρνουν τα αρχεία μέσω του <code>HttpWebRequest</code> της πλατφόρμας, που φτάνει στο API του GitHub με τις αρχές πιστοποίησης της ίδιας της κονσόλας· το Silverlight360.Https κρατά τις ενημερώσεις σε λειτουργία αν τα πιστοποιητικά του GitHub μετακινηθούν σε αρχή που η κονσόλα δεν ξέρει. Το zip ελέγχεται με το μέγεθος και το SHA-256 της έκδοσης, τα αρχεία του γράφονται δίπλα σε αυτά του dashboard ως <code>.new</code>, κάθε αρχείο που τρέχει μετονομάζεται σε <code>.old</code> (το σύστημα το επιτρέπει για αρχείο σε χρήση) και το νέο μπαίνει στη θέση του· μια αποτυχία επαναφέρει τα παλιά. Η εγγενής εικόνα μιας έκδοσης μπαίνει μόνο πάνω στο runtime που καταγράφει το <code>NativeImage.txt</code> της· χωρίς αυτό, η ενημέρωση μετονομάζει κι ένα εγκατεστημένο <code>Silverdash360.ni.dll</code> σε <code>.old</code>, και το dashboard τρέχει μέσω διερμηνέα. Το dashboard ξεκινά ξανά, και η επόμενη εκκίνηση διαγράφει τα αρχεία <code>.old</code>. Τα builds Debug δεν ψάχνουν μόνα τους· τα <code>update.check</code>, <code>update.verify</code> και <code>update.install</code> του διακομιστή εντοπισμού σφαλμάτων το δοκιμάζουν.</p>
+<p><strong>Πολυμέσα</strong>: η μουσική και τα βίντεο παίζουν μέσω του <code>MediaPlayer</code> του kit (FFmpeg, στο <code>adkmedia.dll</code>, που φορτώνεται όταν παίξει κάτι για πρώτη φορά), που ανοίγει ένα αρχείο μιας μονάδας από τη διαδρομή συσκευής του και ένα αρχείο διακομιστή πολυμέσων από το URL του. Το <code>LocalMediaServer</code>, ένας διακομιστής HTTP στην ίδια την κονσόλα (θύρα 4602, με ένα κλειδί που δημιουργείται σε κάθε εκκίνηση σε κάθε URL), σερβίρει τις εικόνες, και τις ροές που αναμεταδίδουν τα plugins. Οι διακομιστές πολυμέσων βρίσκονται με αναζήτηση SSDP και η περιήγησή τους γίνεται μέσω του ContentDirectory τους· το <code>tests/dlna_server.py</code> είναι ένας μικρός για δοκιμές.</p>
+<p><strong>Εικόνες</strong> (<code>Services/MarketplaceArt.cs</code>): το εξώφυλλο, το φόντο, το banner και το πλακίδιο έρχονται πρώτα από το <a href="https://github.com/xenia-manager/x360db">x360db</a>, τα δικά του αντίγραφα στο GitHub Pages (<code>titles/&lt;title ID&gt;/artwork/</code>· ενός παιχνιδιού του αρχικού Xbox κάτω από την έκδοσή του Xbox Originals, όπως το έχει το Marketplace), και φυλάσσονται ως <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code>, για ό,τι δεν φυλάσσεται ήδη από το Marketplace (οι εικόνες που φυλάσσονται από εκεί μένουν). Το εξώφυλλο ενός παιχνιδιού του αρχικού Xbox που δεν έχει το x360db έρχεται από το <a href="https://github.com/xemu-project/xdb">xdb</a>, η μικρογραφία 256 επί 365 του εξωφύλλου του (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, οπότε το 4D530002 είναι <code>MS/002</code>), κάτω από το δικό του ID του παιχνιδιού, και φυλάσσεται ως <code>xdb-boxartlg.jpg</code>· χωρίς αυτά, και για τα στιγμιότυπα οθόνης, από το Xbox Marketplace (<code>download.xbox.com</code> και ο κατάλογος, μέσω HTTP). Οι λεπτομέρειες ενός τίτλου (το όνομα, η περιγραφή, το είδος, ο προγραμματιστής, ο εκδότης και η ημερομηνία κυκλοφορίας του) έρχονται κι αυτές από το <code>info.json</code> του x360db, και φυλάσσονται ως <code>x360db-info.json</code>, και από τον κατάλογο μόνο για τίτλο που δεν έχει το x360db. Το HTTPS περνά από το <code>HttpClient</code> του .NET (<code>Compat/Https.cs</code>), με το TLS από το OpenSSL που βρίσκεται μέσα στο <code>default.xex</code> και τα πιστοποιητικά ρίζας της Mozilla στο <code>ssl\cert.pem</code>. Ένα αρχείο που δεν έχει μια πηγή αφήνει έναν δείκτη <code>.missing</code>, που ζητείται ξανά μετά από 7 ημέρες, και μια πηγή που δεν είναι προσβάσιμη αφήνεται για 2 λεπτά χωρίς να καθυστερεί την άλλη. Το <code>net.https &lt;url&gt;</code> του διακομιστή εντοπισμού σφαλμάτων κάνει ένα αίτημα με τον ίδιο τρόπο.</p>
+<p><strong>Ρυθμίσεις συστήματος</strong> (<code>Services/ConsoleSettings.cs</code>): οι Ρυθμίσεις κονσόλας του Πίνακα ελέγχου Xbox (dash 2.0.17559) διαβάζονται και γράφονται όπως εκείνος τις χειρίζεται: ρυθμίσεις XConfig μέσω <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> (κατηγορία χρήστη 3, κατηγορία Xbox 7), οι επιλογές του οδηγού βίντεο (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code> και ο ελεγκτής συστήματος για το τηλεχειριστήριο. Οι Ρυθμίσεις δικτύου (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) περνούν από τη διαμόρφωση δικτύου του xam (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, μετά <code>XnpConfig</code>· το xam την κρατά κρυπτογραφημένη στην κατηγορία 5 του XConfig) και από τις επιλογές του ασύρματου προσαρμογέα (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>)· τα Στατιστικά δικτύου μετρούν με τα sockets της κονσόλας, ένα UDP echo προς το <code>x1ds.xboxlive.com:3074</code>, μια αποστολή στο <code>networktest.xboxlive.com</code> και μια λήψη HTTP από το <code>speedtest.xboxlive.com</code>, όπως κάνει ο Πίνακας ελέγχου Xbox. Οι Πληροφορίες συστήματος (<code>Services/SystemInfo.cs</code>) διαβάζουν τον σειριακό αριθμό και το ID της κονσόλας με <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code>, τις εκδόσεις του kernel από τα exports του, και τους κωδικούς υποστήριξης όπως τους φτιάχνει ο Πίνακας ελέγχου Xbox, εκτός από τους E και P: το <code>XamPackageManagerGetAuthoritativeManifestVersion</code> ρίχνει την κονσόλα όταν το καλεί μια εφαρμογή, οπότε αυτοί οι δύο μένουν έξω. Για οθόνη HDMI ή DVI η λίστα αναλύσεων προσθέτει τις λειτουργίες που δίνει το <code>VdEnumerateVideoModes</code>, και όταν δεν μπορούν να απαριθμηθούν, εμφανίζεται στη θέση τους η λίστα HDTV. Μια ανάλυση καταγράφεται με <code>VdSetDisplayModeOverride</code>, και το <code>VdSetDisplayMode</code> βάζει έπειτα την έξοδο στη λειτουργία που δίνουν οι ρυθμίσεις και η παράκαμψη (override). Ο kernel ξεχνά την παράκαμψη όταν τερματίζεται ένας τίτλος και υπολογίζει τη λειτουργία μόνο από τις ρυθμίσεις, και σε HDMI αυτές δίνουν μόνο λειτουργίες 60 Hz· έτσι μια λειτουργία που δεν δίνουν (576p, 720p ή 1080p στα 50 Hz, ή ένας χρονισμός υπό δοκιμή) φυλάσσεται στο <code>Data\display-mode.txt</code> και ορίζεται ξανά σε κάθε εκκίνηση πριν ανοίξει η οθόνη (<code>Services/DisplayModes.cs</code>), και εγκαταλείπεται όταν αλλάξει το καλώδιο. Οι λίστες του, οι 83 ζώνες ώρας, οι 42 τοποθεσίες και οι λίστες γλωσσών, βρίσκονται στο <code>ConsoleSettingsTables.cs</code>. Έπειτα το Silverdash360 ξεκινά ξανά, για να ανοίξει την οθόνη του στο νέο μέγεθος, και για μια ανάλυση κρατά την παλιά στο <code>Data\display-trial.txt</code> για να την επαναφέρει, εκτός αν η εκκίνηση στη νέα επιβεβαιωθεί μέσα σε 10 δευτερόλεπτα. Όταν ξεκινά ξανά από μια σελίδα ρυθμίσεων, επιστρέφει σε αυτήν τη σελίδα μέσω της ενότητας Ρυθμίσεις και των Ρυθμίσεων συστήματος (<code>Data\settings-return.txt</code>), ώστε το B να γυρίζει πίσω από τον ίδιο δρόμο. Οι εντολές ρύθμισης του ελεγκτή συστήματος (το 0x95 του Τηλεχειριστηρίου) στέλνονται χωρίς buffer απάντησης: το <code>HalSendSMCMessage</code> περιμένει απάντηση κρατώντας τον kernel, κι εκείνες δεν στέλνουν καμία. Τα <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> και <code>xconfig.av</code> του διακομιστή εντοπισμού σφαλμάτων τις διαβάζουν. Το <code>display.state</code> δίνει τη λειτουργία της εξόδου, το καλώδιο, τις σημαίες βίντεο και τις λειτουργίες που δέχεται η οθόνη· το <code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> ορίζει οποιαδήποτε λειτουργία για την οποία ο kernel έχει χρονισμό σε αυτήν τη συχνότητα, όπως οι ρυθμίσεις οθόνης (τη ρύθμιση ανάλυσης και τον χρονισμό του καλωδίου, 0x2B), λέει αν τη δίνουν οι ρυθμίσεις από μόνες τους, τη θέτει σε χρήση και ξεκινά ξανά (με το <code>test</code>, μόνο ρωτά)· το <code>display.state</code> δείχνει την παράκαμψη που ισχύει· το <code>display.regs &lt;index&gt; [count]</code> διαβάζει τους καταχωρητές του ελεγκτή οθόνης· το <code>display.clear</code> καθαρίζει την παράκαμψη και την αποθηκευμένη λειτουργία.</p>
+<p><strong>Ενημερώσεις</strong>: η τελευταία έκδοση έρχεται από το API του GitHub μέσω HTTPS, σε ένα thread παρασκηνίου, και το <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> της κατεβαίνει στο <code>_release</code> στον φάκελο του dashboard, ελέγχεται με το μέγεθος και το SHA-256 της έκδοσης, και αποσυμπιέζεται εκεί. Έπειτα κάθε αρχείο μπαίνει στη θέση του με μετονομασία και αυτό που αντικαθιστά μετακινείται στο <code>bak</code> (το σύστημα το επιτρέπει για αρχείο σε χρήση), μαζί με τα DLL που δεν ονομάζει το <code>files.txt</code> της νέας έκδοσης, καθώς το runtime της κονσόλας φορτώνει κάθε DLL του φακέλου· μια αποτυχία επαναφέρει τα παλιά. Μετά το dashboard ξεκινά ξανά. Τα <code>update.check</code>, <code>update.verify</code> και <code>update.install</code> του διακομιστή εντοπισμού σφαλμάτων το δοκιμάζουν.</p>
 <h2 id="extending-it">Επέκταση<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>Μια άλλη εμφάνιση</strong>: υλοποιήστε το <code>IDashboardShell</code> και προσθέστε το με το <code>ShellRegistry.Register</code> με ένα id· η ρύθμιση <code>Shell</code> το επιλέγει στην επόμενη εκκίνηση (αν δεν γνωρίζει το id, ξεκινά το hub). Ένα κέλυφος έχει την αρχική του σελίδα και όσες δικές του σελίδες θέλει, και ονομάζει τις ενότητές του με id για τον διακομιστή εντοπισμού σφαλμάτων και το <code>ShellFlows</code>· σχεδιάζει με τον δικό του τρόπο τις λίστες του <code>Lists/</code> και ανοίγει τις κοινές σελίδες μέσω του <code>DashboardContext</code>. Φτιάξτε ένα <code>ShellFlows</code> και δηλώστε του πότε εμφανίζεται και πότε κλείνει η αρχική σελίδα, ώστε η οθόνη καλωσορίσματος, η δοκιμή οθόνης και οι ενημερώσεις να προσφέρονται όπως στο hub. Ένα κέλυφος μπορεί επίσης να γίνει build ξεχωριστά, ως plugin: ένα assembly στο <code>Shells\</code> δίπλα στο <code>default.xex</code> με <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code>, που αναφέρεται στο build του Silverdash χωρίς να το αντιγράφει (το αποθετήριο Silverdash360-Blades είναι ένα τέτοιο). Τότε οι ρυθμίσεις προσφέρουν το "Στυλ πίνακα ελέγχου"· ένα αρχείο με όνομα <code>shell-hub</code> δίπλα στο <code>default.xex</code> ξεκινά το hub ό,τι κι αν λέει η ρύθμιση.</li>
 <li><strong>Μια νέα ενότητα του hub</strong>: υλοποιήστε το <code>IDashboardModule</code> (ή κληρονομήστε από το <code>DashboardModule</code>) και προσθέστε το στο <code>ModuleRegistry</code>, ή καλέστε το <code>ModuleRegistry.Register</code> πριν εμφανιστεί το hub. Μια ενότητα δίνει μια προβολή, μια κεφαλίδα, μια σειρά και μια λεζάντα, και παραδίδει την αριστερή και τη δεξιά άκρη του D-pad στο hub με το <code>ForwardEdges</code>.</li>
 <li><strong>Μια νέα βασική ρύθμιση</strong>: προσθέστε ένα <code>BasicSetting</code> στο <code>BasicSettings.All</code> με <code>Since</code> κατά ένα μεγαλύτερο από το νεότερο. Οι ρυθμίσεις τη δείχνουν, και η οθόνη καλωσορίσματος ανοίγει μία φορά μετά την ενημέρωση που τη φέρνει, με αυτήν σημειωμένη ως νέα.</li>
 <li><strong>Διάκριση περισσότερων εφαρμογών από παιχνίδια</strong>: προσθέστε ένα <code>ITitleClassifier</code> στο <code>Library.Classifiers</code>. Οι ταξινομητές ρωτούνται με τη σειρά και κερδίζει η πρώτη απάντηση.</li>
 <li><strong>Μια άλλη πηγή περιεχομένου</strong>: υλοποιήστε το <code>IContentSource</code>, για παράδειγμα για να απαριθμεί πακέτα από έναν κοινόχρηστο φάκελο δικτύου, και περάστε το στο <code>Library</code>.</li>
-<li><strong>Μια νέα προβολή τίτλων</strong>: το <code>TileGrid</code> δέχεται οποιοδήποτε <code>ITileTemplate</code>. Το <code>RowTemplate</code> φτιάχνει γραμμές από μια περιγραφή <code>RowData</code>, και το <code>CoverTileTemplate</code> φτιάχνει εξώφυλλα.</li>
+<li><strong>Μια νέα προβολή τίτλων</strong>: το <code>TileGrid</code> του kit δέχεται οποιοδήποτε <code>ITileTemplate</code>. Το <code>RowTemplate</code> του φτιάχνει γραμμές από μια περιγραφή <code>RowData</code>, και το <code>CoverTileTemplate</code> εδώ φτιάχνει εξώφυλλα.</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Μετάφραση"><span class="icon icon-circle-arrow-left"></span> Προηγούμενο</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Δημιουργήθηκε με το <a href="https://www.mkdocs.org/">MkDocs</a> με ένα <a href="https://github.com/readthedocs/sphinx_rtd_theme">θέμα</a> από το <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« Προηγούμενο</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="Προηγούμενο, Επόμενο"><a rel="prev" href="../translating/"><small>Προηγούμενο</small>Μετάφραση</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.el.md">Επεξεργασία στο GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Σε αυτή τη σελίδα">
+    <h2>Σε αυτή τη σελίδα</h2>
+    <a href="#building">Build</a>
+    <a href="#releasing">Δημοσίευση έκδοσης</a>
+    <a href="#the-documentation">Η τεκμηρίωση</a>
+    <a href="#debug-server-and-tests">Διακομιστής εντοπισμού σφαλμάτων και δοκιμές</a>
+    <a href="#running-in-xenia-edge">Εκτέλεση στο xenia-edge</a>
+    <a class="sub" href="#screenshots-for-the-docs">Στιγμιότυπα οθόνης για την τεκμηρίωση</a>
+    <a class="sub" href="#the-test-library">Η δοκιμαστική βιβλιοθήκη</a>
+    <a href="#how-it-works">Πώς λειτουργεί</a>
+    <a href="#extending-it">Επέκταση</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>επιλογή</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Αναζήτηση</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Γλώσσα</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>ενότητες</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "\u0395\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ad\u03c2", "games": "\u03a0\u03b1\u03b9\u03c7\u03bd\u03af\u03b4\u03b9\u03b1", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "el", "none": "\u0394\u03b5\u03bd \u03b2\u03c1\u03ad\u03b8\u03b7\u03ba\u03b1\u03bd \u03b1\u03c0\u03bf\u03c4\u03b5\u03bb\u03ad\u03c3\u03bc\u03b1\u03c4\u03b1", "plugins": "\u03a0\u03c1\u03cc\u03c3\u03b8\u03b5\u03c4\u03b1", "shells": "\u039a\u03b5\u03bb\u03cd\u03c6\u03b7", "store": "https://digiex.github.io/Silverdash360-Store/?lang=el"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

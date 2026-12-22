@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/hu/development/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Fejlesztés - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Fejleszt\u00e9s";
-        var mkdocs_page_input_path = "development.hu.md";
-        var mkdocs_page_url = "/Silverdash360/hu/development/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="hu"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fejlesztés - Silverdash360</title>
   <meta name="description" content="Irányítópult az Xbox 360-hoz">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/hu/development/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/development/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/development/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/development/">
@@ -55,205 +39,111 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Fejlesztés</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">kezdőlap</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=hu">áruház</a>
+    <a href="../install/" aria-current="true">dokumentáció</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">készíts appot</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Nyelv</label>
+    <select id="language-select" data-language="">
+      <option value="../../development/" lang="en" data-locale="en">English</option>
+      <option value="../../es/development/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/development/" lang="hu" data-locale="hu" selected="">magyar</option>
+      <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
+      <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Keresés a dokumentációban" aria-label="Keresés a dokumentációban" title="Írd ide a keresett kifejezést">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../development/" lang="en" data-locale="en">English</option>
-          <option value="../../es/development/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/development/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/development/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/development/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/development/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/development/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/development/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/development/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/development/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/development/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/development/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/development/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/development/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/development/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/development/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/development/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/development/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/development/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/development/" lang="hu" data-locale="hu" selected="">magyar</option>
-          <option value="../../sk/development/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/development/" lang="cs" data-locale="cs">čeština</option>
-          <option value="../../uk/development/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../development/" hreflang="en">English</a>
-          <a href="../../es/development/" hreflang="es">español</a>
-          <a href="../../pt/development/" hreflang="pt">português</a>
-          <a href="../../de/development/" hreflang="de">Deutsch</a>
-          <a href="../../nl/development/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/development/" hreflang="fr">français</a>
-          <a href="../../it/development/" hreflang="it">italiano</a>
-          <a href="../../ja/development/" hreflang="ja">日本語</a>
-          <a href="../../ko/development/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/development/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/development/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/development/" hreflang="pl">polski</a>
-          <a href="../../ru/development/" hreflang="ru">русский</a>
-          <a href="../../sv/development/" hreflang="sv">svenska</a>
-          <a href="../../nb/development/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/development/" hreflang="tr">Türkçe</a>
-          <a href="../../da/development/" hreflang="da">dansk</a>
-          <a href="../../fi/development/" hreflang="fi">suomi</a>
-          <a href="../../el/development/" hreflang="el">Ελληνικά</a>
-          <a href="../../sk/development/" hreflang="sk">slovenčina</a>
-          <a href="../../cs/development/" hreflang="cs">čeština</a>
-          <a href="../../uk/development/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Keresés a dokumentációban</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Keresés a dokumentációban" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigációs menü">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Kezdőlap</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Telepítés</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Frissítés</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Használat</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Eligazodás</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../games-and-apps/">Játékok és alkalmazások</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Média</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Beállítások</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Hibaelhárítás</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Hibák és ötletek</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Közreműködés</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Fordítás</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Fejlesztés</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#building">Fordítás</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-runtime">A runtime</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#releases">Kiadások</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-documentation">A dokumentáció</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#debug-server-and-tests">Hibakereső kiszolgáló és tesztek</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#running-in-xenia-edge">Futtatás a xenia-edge-ben</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#screenshots-for-the-docs">Képernyőképek a dokumentációhoz</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#the-test-library">A tesztkönyvtár</a>
-    </li>
-        </ul>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#how-it-works">Hogyan működik</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#extending-it">Bővítés</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobil navigációs menü">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentáció"></a></li>
-      <li class="breadcrumb-item active">Fejlesztés</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.hu.md">Szerkesztés itt: Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="development">Fejlesztés<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
-<p>A Silverdash360 C# és XAML az Xbox 360 Silverlight platformjára, a <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> SDK-val fordítva.</p>
+    <details open=""><summary>Fejlesztés</summary>
+    <nav aria-label="Dokumentáció">
+    <a href="../install/">Telepítés</a>
+    <a href="../updating/">Frissítés</a>
+    <a href="../pc/">PC-n</a>
+    <h2>Használat</h2>
+    <a href="../getting-around/">Eligazodás</a>
+    <a href="../games-and-apps/">Játékok és alkalmazások</a>
+    <a href="../store/">Az áruház</a>
+    <a href="../media/">Média</a>
+    <a href="../settings/">Beállítások</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Hibaelhárítás</a>
+    <a href="../issues/">Hibák és ötletek</a><div class="gap"></div>
+    <a href="../contributing/">Közreműködés</a>
+    <a href="../translating/">Fordítás</a>
+    <a href="./" aria-current="page">Fejlesztés</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="development">Fejlesztés<a class="headerlink" href="#development" title="Permanent link">¶</a></h1>
+<p>A Silverdash360 C# és XAML, .NET 10-en és Avalonián, az Xbox 360-ra az <a href="https://github.com/Digiex/Xbox360ADK">Xbox360ADK</a> segítségével fordítva.</p>
 <h2 id="building">Fordítás<a class="headerlink" href="#building" title="Permanent link">¶</a></h2>
-<p>Ugyanaz kell hozzá, mint a Silverlight360-hoz (lásd az <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">első lépések útmutatóját</a>), egy runtime-profillal együtt (lásd: <a href="#the-runtime">A runtime</a>). Először, a klónozás után egyszer, PowerShellben:</p>
-<pre><code class="language-powershell">.\tools\Configure.ps1
+<p>Windows, a <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> és az Xbox360ADK kell hozzá, ez utóbbi egy <code>Xbox360ADK</code> nevű mappában a tárház mellett, vagy bárhol máshol, ha a mappáját az <code>ADK360</code> környezeti változó megadja. Az ADK <a href="https://github.com/Digiex/Xbox360ADK/releases">kiadásaiban</a> lévő zipben a konzol runtime-ja már lefordítva benne van; a tárháza klónjához <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md">forrásból kell lefordítani</a> egyet. Az előre fordításhoz (ahead of time) a <a href="https://github.com/has207/xenia-edge">xenia-edge</a> is kell, amelynek a helyét egyszer kell megadni az ADK-nak, a mappájából, PowerShellben:</p>
+<pre><code class="language-powershell">.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 </code></pre>
-<p>Megkeresi a Silverlight360-at: <code>-Sdk &lt;folder&gt;</code>, a <code>SILVERLIGHT360</code> környezeti változó, a legutóbbi konfiguráció vagy egy <code>Silverlight360</code> klón a tárház mellett; ha egyik sincs, felajánlja, hogy oda klónozza (<code>-CloneSdk</code> kérdés nélkül). Ezután lefuttatja a Silverlight360 saját <code>tools\Configure.ps1</code> szkriptjét, amely ellenőrzi az MSBuildet, a Silverlight 3 SDK-t és a runtime-profilt, beszerzi az XboxNGent, és megkeresi a xenia-edge-et (vagy felajánlja a letöltését); a <code>-MsBuild</code>, <code>-Xenia</code>, <code>-DonorApp</code>, <code>-Tag</code>, <code>-DownloadXenia</code>, <code>-SkipXboxNGen</code> és <code>-NonInteractive</code> kapcsolókat neki adja tovább. Aztán letölti a <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> kiadását, amely a csomagnak a HTTPS-hez kell, ellenőrzi az SHA-256 értékét, és kicsomagolja a <code>lib\Silverlight360.Https</code> mappába (a git figyelmen kívül hagyja). Végül ellenőrzi, mire van szükségük a tárház többi eszközének, ami mind elhagyható, mivel a fordításhoz egyik sem kell: Python 3.7 vagy újabb a <code>tools\deploy.py</code>, a <code>tools\screenshot.py</code> és a tesztek számára, a GitHub CLI a <code>tools\Release.ps1</code> számára, és MkDocs a dokumentációhoz. Amit talált, a <code>config.json</code> fájlba kerül (a git figyelmen kívül hagyja), így a többi eszköznek nem kell <code>-Sdk</code>; a <code>.\tools\Configure.ps1 -Show</code> kiírja. Futtasd újra, miután telepítettél valamit, amit hiányzónak jelzett, vagy az XboxNGen frissítéséhez.</p>
-<p>Ezután:</p>
-<pre><code class="language-powershell">.\tools\Build.ps1 -Debug
+<p>Ezután ugyanabból a mappából:</p>
+<pre><code class="language-powershell">.\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 </code></pre>
-<p>Minden build a kettő egyike:</p>
+<p>A csomag a <code>src\Silverdash360\bin\Release\xbox\</code> mappában van: minden benne van, amin a Silverdash360 fut, ezért másold a mappát a konzolra, és indítsd el a benne lévő <code>default.xex</code> fájlt.</p>
 <ul>
-<li>A <code>-Debug</code> bekapcsolt hibakereső kiszolgálóval indul (lásd lent), és a <code>src\Silverdash360\bin\Debug\xbox\</code> mappába kerül. Ezt használja a <code>tools\deploy.py</code>, a <code>tools\Run.ps1</code> és a tesztek.</li>
-<li>A <code>-Release</code> kikapcsolt hibakereső kiszolgálóval indul, amíg a Beállítások &gt; <strong>Hibakereső kiszolgáló</strong> be nem kapcsolja, és a <code>src\Silverdash360\bin\Release\xbox\</code> mappába kerül. A másoknak szánt buildek ilyenek. A <code>tools\Run.ps1 -Release</code> ezt futtatja.</li>
+<li>Az <code>-Aot</code> előre lefordítja a kódot natív képekké (native image), ezek a <code>.ni.dll</code> fájlok. A fordító a konzol sajátja, ezért a xeniában fut, vagy a <code>-CompileOn Devkit</code> kapcsolóval egy fejlesztői készleten. Az <code>aot-assemblies.txt</code> a lefordítandó szerelvényeket sorolja fel, az <code>app.aotprofile</code> pedig a metódusokat. Lásd az ADK <a href="https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md">Ahead of time</a> oldalát.</li>
+<li>Nélküle a build gyorsabb, és nem kell hozzá xenia, de a konzol futás közben fordítja a kódot: a Silverdash360 így 18 másodperc alatt indult el, a körülbelül 5 helyett.</li>
+<li>A hibakereső kiszolgáló ki van kapcsolva, amíg a Beállítások &gt; <strong>Hibakereső kiszolgáló</strong> be nem kapcsolja. Egy <code>debug-server</code> nevű fájl a <code>default.xex</code> mellett minden indításkor bekapcsolja, amíg ott van; ez teszteléshez való. Nincs jelszava, ezért a másoknak szánt buildekből hagyd ki a fájlt.</li>
 </ul>
-<p>Mindkettő natív képpé (native image), <code>Silverdash360.ni.dll</code> fájllá fordítja a <code>Silverdash360.dll</code> fájlt az <a href="https://github.com/Digiex/Silverlight360-XboxNGen">XboxNGen</a> segítségével (ahogy az SDK <code>Build-XboxApp.ps1</code> szkriptje alapértelmezés szerint; lásd a <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md">natív képekről</a> szóló oldalát), így az irányítópult kódja lefordítva fut a runtime IL-értelmezője helyett: konzolon a teljesítménytesztjei tízszer-százszor gyorsabban futnak. Ehhez nagyjából egy percig fut a <a href="https://github.com/has207/xenia-edge">xenia-edge</a> (1198c6b commit vagy újabb), az, amelyet a <code>tools\Configure.ps1</code> beállított, és nem megy, amíg egy másik xenia-edge fut. A <code>-NoNGen</code> kép nélkül fordít, gyorsabban; az a csomag értelmezve fut. A kép nincs aláírva, amit azok a konzolok, amelyeken a Silverdash360 fut, megengednek.</p>
-<p>Egy kép pontosan ahhoz a <code>Silverdash360.dll</code> fájlhoz kötődik, amelyből készült: ha egy újabb <code>Silverdash360.dll</code> mellett marad, a runtime indításkor leáll. Egy buildben mindig van egy hozzá illő kép, vagy egy sincs, és a <code>tools\deploy.py</code>, a <code>tools\Run.ps1 -Install</code> és az alkalmazáson belüli frissítés átnevezi vagy törli a telepített képet, ha abban, amit feltelepítenek, nincs kép. A beállítások az <strong>XboxNGen</strong> sort mutatják, amíg a kép be van töltve, ahogy az XboxNGen licence kéri.</p>
-<p>Az <code>-AppOnly</code> csak a Silverdash360 saját fájljait írja ki, runtime nélkül, de a natív képpel, a <code>bin\&lt;Debug|Release&gt;\app\</code> mappába. A kép előbb a teljes csomagban készül el, amely a <code>bin\&lt;Debug|Release&gt;\xbox\</code> mappában marad, és csak egy olyan runtime-hoz illik, amely ugyanabból a donoralkalmazásból készült, mint az SDK profilja (a Plexé, ahogy az alapcsomagé is); a <code>-NoNGen</code> kihagyja. A <code>-Sdk</code> egy másik SDK-t választ, mint amelyet a <code>Configure.ps1</code> talált, ahogy a <code>SILVERLIGHT360</code> környezeti változó is.</p>
-<p>A csomag annak a címnek a nevében fut, amelyből az SDK runtime-profilja származik (alapértelmezés szerint a Plex), így úgy indul, mint az az alkalmazás. A hibakereső kiszolgáló jelszó nélkül figyel a 4601-es porton, ezért hagyják ki a Release buildek: bekapcsolva a hálózaton bárki irányíthatja az irányítópultot.</p>
-<h2 id="the-runtime">A runtime<a class="headerlink" href="#the-runtime" title="Permanent link">¶</a></h2>
-<p>A Silverdash360 azon a Silverlight platformon fut, amellyel a konzol saját alkalmazásai megjelentek: a runtime-on (<code>default.xex</code>, <code>xcoreclr.dll</code>, <code>agcore.dll</code> és a többi) és a keretrendszer-szerelvényein. Ezek a Microsofté és a donoralkalmazásé, ezért a GitHub-kiadásokban csak a Silverdash360 saját fájljai vannak, a felhasználók pedig a runtime-ot a <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex témájából</a> letölthető alapcsomaggal kapják meg (lásd: <a href="../install/">Telepítés</a>). A Silverdash360 fordításához vagy az alapcsomag elkészítéséhez magadnak kell elkészítened a runtime-ot az Xbox 360-as Plex alkalmazás kicsomagolt 0.0.0.7-es verziójából; a <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md">Silverlight360 első lépések útmutatója</a> leírja, honnan szerezd be és hogyan csomagold ki. PowerShellben, a Silverlight360 mappájában:</p>
-<pre><code class="language-powershell">.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-</code></pre>
-<p>A runtime az általa létrehozott <code>runtime\plex-2015\package</code> mappa, egyszer a Silverdash360 összes verziójához. Egy build ezt és a Silverdash360 fájljait teszi össze; ugyanezt teszi, ha egy kiadás zip fájljának tartalmát ennek a mappának egy másolatára másolod. A csomag <code>default.xex</code> fájlja a platformé, úgy módosítva, hogy ne a donoralkalmazás címeként fusson, ezért csak homebrew futtatására képes konzolon indul el.</p>
-<h2 id="releases">Kiadások<a class="headerlink" href="#releases" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-</code></pre>
-<p>A <code>Release.ps1</code> Release buildet készít a Silverdash360 saját fájljaiból (<code>Build.ps1 -Release -AppOnly</code>, azokból, amelyeket az SDK <code>XboxAppOnly</code> listája felsorol), egy <code>INSTALL.txt</code> fájllal együtt zipbe csomagolja őket, és a zipet közzéteszi a GitHub Releases oldalon, az előző kiadás óta készült commitokkal mint kiadási megjegyzésekkel. A zipben nincs <code>default.xex</code>, runtime vagy keretrendszer-szerelvény, sem ezek képei: ezek a Microsofté és a donoralkalmazásé, és a szkript leáll, ha valamelyik benne van, így aki telepíti, az alapcsomagra vagy egy saját runtime-profilra teszi rá.</p>
-<p>A zipben mindig ott van a <code>Silverdash360.dll</code> natív képe is, amelyet a build a teljes Release csomagban készít el, és a <code>NativeImage.txt</code>, az a runtime, amelyhez a kép készült: a runtime összes natív képe és az <code>xcoreclr.dll</code>, a méretükkel. Az alapcsomag runtime-ja ez (a Plexé). Az alkalmazáson belüli frissítés csak akkor telepíti a képet, ha az irányítópult mappájában lévő fájlok egyeznek a feljegyzéssel; különben kihagyja a képet, és az irányítópult értelmezve fut. Az <code>INSTALL.txt</code> leírja, hogy egy másik runtime-ra telepítve kézzel kell kihagyni.</p>
-<p>Minden kiadásnak magasabb a verziója, mint az előzőé, <code>v&lt;version&gt;</code> címkével. Ez a <code>Silverdash360.csproj</code> <code>Silverdash360Version</code> értéke, ha magasabb az előző kiadásénál, így egy minor vagy major verzió kézzel is beállítható; különben a szkript megnöveli az előző kiadás patch számát (vagy azt a részt, amelyet a <code>-Bump Minor</code> vagy a <code>-Bump Major</code> megnevez). Az új verziót commitolja a projektfájlba, és ezt a commitot pusholja, így a kiadás abból készül és azt címkézi; minden előtte lévőnek már commitolva és pusholva kell lennie. A kiadás címében az a buildszám áll, amelyet a beállítások mutatnak. A szkripthez bejelentkezett GitHub CLI (<code>gh</code>) kell. A <code>-DryRun</code> megmutatja a verziót, elkészíti a zipet és megmutatja a megjegyzéseket, commit, push és közzététel nélkül. A <code>-Highlight 'Huge performance improvements'</code> sorokat tesz a megjegyzések elejére, a commitok fölé; a frissítési képernyő a megjegyzések első sorait mutatja. A <code>-NotesFile &lt;file&gt;</code> a commitok helyett egy, az irányítópult felhasználóinak írt Markdown-megjegyzésfájlt használ; a frissítési képernyő ennek első 12 sorát mutatja egyszerű szövegként, ezért a legfontosabbat írd előre, soronként egyet.</p>
-<p>A <code>.\tools\Release.ps1 -Console</code> elkészíti azt az alapcsomagot, amelyet a <a href="https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/">Digiex témája</a> kínál, és semmit nem ad ki: a teljes Release csomagot, a runtime-mal együtt, egy <code>Silverdash360</code> mappában (<code>src\Silverdash360\bin\Release\console\Silverdash360-&lt;version&gt;-console.zip</code>), a konzolra másoláshoz. Benne vannak a donoralkalmazás és a Microsoft fájljai, ezért a Digiexen teszik közzé, nem a GitHubon. A mappa mellett ott van az <code>install_updates.cmd</code> és az <code>install_updates.command</code> (<code>tools\package</code>), amelyek letöltik a legújabb GitHub-kiadást, és a fájljait úgy teszik a mappába, ahogy az irányítópult saját frissítése: a GitHub SHA-256 értékével ellenőrizve, <code>INSTALL.txt</code> nélkül, és a natív képek nélkül, ha a runtime nem az, amelyet a <code>NativeImage.txt</code> felsorol.</p>
+<p>A PC-s verzió külön projekt (lásd: <a href="../pc/#building-it">PC-n</a>). Az <a href="https://github.com/Digiex/Silverdash360/blob/master/AVALONIA.md">AVALONIA.md</a> jegyzeteket tartalmaz arról, hogyan született a konzolos verzió, és milyen mérések készültek, a <a href="https://github.com/Digiex/Silverdash360/blob/master/PLUGINS.md">PLUGINS.md</a> pedig a bővítmények és az irányítópult-stílusok készítéséről szól.</p>
+<h2 id="releasing">Kiadás készítése<a class="headerlink" href="#releasing" title="Permanent link">¶</a></h2>
+<ol>
+<li>A tesztek sikeresen lefutnak egy konzolon, bolti konzolokon is (<code>tests/run_tests.py</code>), azzal a builddel, amely kiadásra kerül.</li>
+<li>A <code>docs</code> és a képei azt írják le, amit az új verzió csinál, és a projektfájlban a <code>Silverdash360Version</code> az új verzió. Commitold.</li>
+<li>Az <code>AutoUpdate.zip</code> a <code>silverlight-autoupdate</code> ágból való (lásd ott: <code>AUTOUPDATE.md</code>): ez az utolsó, Silverlightra készült verzió, amely a 0.5.0-s vagy régebbi verziójú konzolokat erre állítja át; minden kiadásban ugyanaz.</li>
+<li>A <code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> a <code>dist</code> mappába készíti el a zipeket, és ellenőrzi őket: minden commitolva van, a verzió magasabb az előző kiadásénál, a csomag ebből a commitból való, a natív képei és a licencei megvannak, és nem maradt benne semmi egy tesztből. A <code>-Trial</code> figyelmeztetéssé alakítja, amit talál, olyan zipekhez, amelyek a PC-den maradnak. A <code>.\tools\Release-Windows.ps1</code> a PC-s zipet készíti el, a <code>Silverdash360-Windows-&lt;version&gt;.zip</code> fájlt (64 bites Windowsra, saját .NET-tel és az összes fájlt megnevező <code>files.txt</code> fájllal), ugyanezekkel az ellenőrzésekkel; a PC-s build frissítője csak ezt fogadja el.</li>
+<li>Töltsd ki a <code>dist\release-notes.md</code> fájlt. A 0.5.0 frissítési képernyője az első 12 sort mutatja egyszerű szövegként, ezért az jöjjön először, hogyan zajlik a frissítés.</li>
+<li>Lásd el a commitot a <code>v&lt;version&gt;</code> címkével, pushold a címkét, és készíts a kiadásból piszkozatot a négy zippel és a hozzájuk tartozó <code>.sha256</code> fájlokkal. Ellenőrizd, hogy név szerint az <code>AutoUpdate.zip</code> az első: a 0.5.0 az első zipet veszi, amelyet talál.</li>
+<li>Próbáld ki, mielőtt nyilvános lenne: egy kiszolgáló a PC-n, amely úgy válaszol, mint a GitHub, és az <code>update.check</code> ennek a címével egy konzolon (a 0.5.1-en <code>update.url</code>, lásd: <code>AUTOUPDATE.md</code>).</li>
+<li>Tedd közzé a piszkozatot. Őrizd meg a <code>Silverdash360-&lt;version&gt;-build.txt</code> fájlt: benne vannak a commitok és az a runtime, amelyekből a kiadás készült.</li>
+</ol>
 <h2 id="the-documentation">A dokumentáció<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
 <p>Ez a webhely a <code>docs</code> mappa, az <a href="https://www.mkdocs.org/">MkDocs</a> segítségével készítve (<code>mkdocs.yml</code>). Egy <code>master</code> ágra történő push, amely megváltoztatja, közzéteszi a GitHub Pages oldalon (<code>.github/workflows/docs.yml</code>). Az előnézethez:</p>
-<pre><code class="language-powershell">pip install mkdocs==1.6.1
+<pre><code class="language-powershell">pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 </code></pre>
 <h2 id="debug-server-and-tests">Hibakereső kiszolgáló és tesztek<a class="headerlink" href="#debug-server-and-tests" title="Permanent link">¶</a></h2>
-<p>Amíg a hibakereső kiszolgáló be van kapcsolva (egy Debug buildben az indítástól; egy Release buildben attól kezdve, hogy a Beállítások &gt; <strong>Hibakereső kiszolgáló</strong> bekapcsolja), parancsokat fogad a 4601-es TCP-porton, soronként egyet, és egy JSON-sorral válaszol: mi van a könyvtárban, a konzol közvetlenül hívott függvényei, a memória, a napló, mi van a képernyőn, gombnyomások, képkockasebesség és az irányítópult saját munkájának teljesítménytesztjei. A beállítások mutatják a címét. A beállítás megmarad, így egy bekapcsolt példány fölé telepített build bekapcsolva indul; nincs jelszava, ezért amíg be van kapcsolva, a hálózaton bárki irányíthatja az irányítópultot.</p>
+<p>Amíg a hibakereső kiszolgáló be van kapcsolva (attól kezdve, hogy a Beállítások &gt; <strong>Hibakereső kiszolgáló</strong> bekapcsolja, vagy már az indítástól, ha a <code>default.xex</code> mellett van egy <code>debug-server</code> fájl), parancsokat fogad a 4601-es TCP-porton, soronként egyet, és egy JSON-sorral válaszol: mi van a könyvtárban, a konzol közvetlenül hívott függvényei, a memória, a napló, mi van a képernyőn, gombnyomások, képkockasebesség és az irányítópult saját munkájának teljesítménytesztjei. A beállítások mutatják a címét. A beállítás megmarad, így egy bekapcsolt példány fölé telepített build bekapcsolva indul; nincs jelszava, ezért amíg be van kapcsolva, a hálózaton bárki irányíthatja az irányítópultot.</p>
 <pre><code class="language-bash">python tests/run_tests.py 192.168.1.20
 python tests/debugclient.py 192.168.1.20
 </code></pre>
@@ -263,62 +153,46 @@ python tests/debugclient.py 192.168.1.20
 </code></pre>
 <p>Megkeresi, honnan fut az irányítópult (különben <code>/Hdd1/Apps/Silverdash360</code>), csak a megváltozott fájlokat tölti fel, egy átmeneti mappán keresztül indítja el az új buildet, hogy egyetlen futó fájlt se írjon felül, ellenőrzi, hogy elindult-e, és lefuttatja a <code>--</code> után megadott teszteket. Lásd: <a href="https://github.com/Digiex/Silverdash360/blob/master/tests/README.md#deploying-a-build">Deploying a build</a>.</p>
 <h2 id="running-in-xenia-edge">Futtatás a xenia-edge-ben<a class="headerlink" href="#running-in-xenia-edge" title="Permanent link">¶</a></h2>
-<pre><code class="language-powershell">.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
+<p>Ha elkészült egy build, az ADK mappájából:</p>
+<pre><code class="language-powershell">.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 </code></pre>
-<p>A <code>-ContentRoot</code> saját tartalommappát ad a xeniának, így az irányítópult egy ismert csomagkészleten próbálható ki anélkül, hogy a xenia saját mappájához nyúlna (lásd: <a href="https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md">Testing in xenia</a>). Az irányítópultnak szüksége van az alábbi XAM-függvényekre, amelyek a xenia-edge-ben még nincsenek meg; a <code>pr-dashboard-content</code> ágon vannak, a xenia-edge-nek való felajánlásra várva.</p>
-<table>
-<thead>
-<tr>
-<th>Függvény</th>
-<th>Mire használja az irányítópult</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>XamContentAggregateCreateEnumerator</code></td>
-<td>Minden cím minden csomagja, ahogy a konzol irányítópultja listázza őket</td>
-</tr>
-<tr>
-<td><code>XamContentGetMetaDataInternal</code></td>
-<td>Egy csomagfejléc nevei, leírása és képei</td>
-</tr>
-<tr>
-<td><code>XamContentLaunchImageInternalEx</code></td>
-<td>Egy csomag indítása</td>
-</tr>
-</tbody>
-</table>
-<p>A xenia merevlemezén csak a <code>Content</code> mappája van, ezért egy <code>bin\Debug\xbox</code> mappából futtatott build nem tudja menteni a könyvtárát, a képeit és a naplóit. Ha azt szeretnéd, hogy mentse őket, telepítsd a tartalommappába: a <code>-Install</code> a buildet a <code>&lt;ContentRoot&gt;\Silverdash360</code> mappába másolja, és onnan futtatja, ahol az irányítópult <code>/Hdd1/Content/Silverdash360</code> helyként találja meg magát, és a mellette lévő <code>Data</code> mappában tárolja az adatait. A <code>-Fresh</code> előbb törli ezt a <code>Data</code> mappát, mint egy új telepítésnél.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
-</code></pre>
+<p>Íródás közben kiírja az irányítópult naplóját, és a megadott számú másodperc után leállítja a xeniát. Az irányítópult a konzol olyan függvényeivel olvassa be a csomagjait, amelyek a xenia-edge régebbi verzióiban nincsenek meg, ezért egy friss verziót használj. A Rendszerbeállítások ott nem tudják beolvasni a konzol beállításait.</p>
+<p>A xenia saját meghajtót ad az elindított címnek, ezért az irányítópult nem tudja megállapítani, honnan fut, a xenia merevlemezén pedig csak a <code>Content</code> mappa van. Ha azt szeretnéd, hogy megőrizze a beállításait, a könyvtárát és a képeit, másold a csomagot a xenia tartalommappájában a <code>Content\Silverdash360</code> mappába, és onnan futtasd: az irányítópult <code>/Hdd1/Content/Silverdash360</code> helyként találja meg magát, és a mellette lévő <code>Data</code> mappában tárolja az adatait. Töröld a <code>Data</code> mappát, ha új telepítésként szeretnéd indítani.</p>
 <h3 id="screenshots-for-the-docs">Képernyőképek a dokumentációhoz<a class="headerlink" href="#screenshots-for-the-docs" title="Permanent link">¶</a></h3>
-<p>A <code>tools/docs_screenshots.py</code> egy futó irányítópultról készíti el a dokumentáció képernyőképeit; a <code>tools/Screenshots.ps1</code> ugyanezt a xeniában teszi, egyszerre egy nyelven, egy erre a nyelvre és egy ezt a nyelvet beszélő országra állított konzolként, a tesztkönyvtár címeivel:</p>
-<pre><code class="language-powershell">.\tools\Screenshots.ps1 -Languages en,es,pt
+<p>A <code>tools/docs_screenshots.py</code> egy futó, bekapcsolt hibakereső kiszolgálójú irányítópultról készíti el a dokumentáció képernyőképeit, konzolon vagy a xeniában, egyszerre egy nyelven. A <code>--test-library</code> a tesztkönyvtár címeivel tölti meg hozzájuk a polcokat:</p>
+<pre><code class="language-powershell">python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 </code></pre>
 <p>Az angolok a <code>docs/images/&lt;name&gt;.webp</code>, a többiek a <code>&lt;name&gt;.&lt;language&gt;.webp</code> fájlok, amelyeket a dokumentáció adott nyelvű oldalai mutatnak (<a href="../translating/#translating-the-docs">A dokumentáció fordítása</a>).</p>
 <h3 id="the-test-library">A tesztkönyvtár<a class="headerlink" href="#the-test-library" title="Permanent link">¶</a></h3>
-<p>Hogy a felhasználói felület bármekkora könyvtárral kipróbálható legyen ott is, ahol kevés minden van telepítve, például a xeniában, a Debug buildekben van egy tesztkönyvtár: kitalált csomagok valódi címekhez, a konzol sajátjaival együtt listázva. A polcok, a szűrők, a keresés, a tárhely és a címek oldalai valódi csomagként kezelik őket, a borítóik és adataik pedig címazonosító alapján az x360db-ből és az xdb-ből jönnek, mint bármelyik címé. Egyikük sincs egy meghajtón sem, ezért egy elindítása csak annyit mond, hogy a tesztkönyvtárban van, és nem kerülnek a könyvtár gyorsítótárába.</p>
-<pre><code class="language-powershell">.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
-python tests/debugclient.py 192.168.1.20 library.test 50
+<p>Hogy a felhasználói felület bármekkora könyvtárral kipróbálható legyen ott is, ahol kevés minden van telepítve, például a xeniában, van egy tesztkönyvtár: kitalált csomagok valódi címekhez, a konzol sajátjaival együtt listázva. A polcok, a szűrők, a keresés, a tárhely és a címek oldalai valódi csomagként kezelik őket, a borítóik és adataik pedig címazonosító alapján az x360db-ből és az xdb-ből jönnek, mint bármelyik címé. Egyikük sincs egy meghajtón sem, ezért egy elindítása csak annyit mond, hogy a tesztkönyvtárban van, és nem kerülnek a könyvtár gyorsítótárába.</p>
+<pre><code class="language-powershell">python tests/debugclient.py 192.168.1.20 library.test 50
 </code></pre>
-<p>A <code>-TestLibrary</code> (vagy a hibakereső kiszolgáló <code>library.test</code> parancsa, konzolon is) azt adja meg, hány cím legyen az egyes fajtákból: Xbox 360-játékok, Arcade, Indie és XNA, eredeti Xbox-játékok és alkalmazások, itt fajtánként legfeljebb 50, vagy <code>all</code> mindegyikből, körülbelül 7000, vagy <code>off</code>. A <code>library.test</code> azonnal újra beolvassa a könyvtárat. A xeniában maradj fajtánként 300 körül: többel a xenia az „Overflowed stackpoints” üzenettel leáll a könyvtár beolvasása közben, egy konzol viszont nem (fajtánként 1000-et, körülbelül 3800 címet mutat a sajátjai mellett). Az első 12 játéknak van egy-egy kiegészítője, címfrissítése és mentése a cím oldalának tartalmához. Saját tárolóeszközön vannak, ez a <strong>Tesztkönyvtár</strong> a polcok beállításaiban.</p>
+<p>Ehhez a <code>tests/library/TestLibrary.tsv</code> fájlt a <code>default.xex</code> mellé kell másolni, mivel a csomagokban nincs benne. A hibakereső kiszolgáló <code>library.test</code> parancsának azt kell megadni, hány cím legyen az egyes fajtákból: Xbox 360-játékok, Arcade, Indie és XNA, eredeti Xbox-játékok és alkalmazások, itt fajtánként legfeljebb 50, vagy <code>all</code> mindegyikből, körülbelül 7000, vagy <code>off</code>. A <code>library.test</code> azonnal újra beolvassa a könyvtárat. A xeniában maradj fajtánként 300 körül: többel a xenia az „Overflowed stackpoints” üzenettel leáll a könyvtár beolvasása közben, egy konzol viszont nem (fajtánként 1000-et, körülbelül 3800 címet mutat a sajátjai mellett). Az első 12 játéknak van egy-egy kiegészítője, címfrissítése és mentése a cím oldalának tartalmához. Saját tárolóeszközön vannak, ez a <strong>Tesztkönyvtár</strong> a polcok beállításaiban.</p>
 <p>A címek a <code>tests/library/TestLibrary.tsv</code> fájlban vannak, amelyet a <code>tools/test_library.py</code> készít: az Xbox 360-játékok az x360db <code>games.json</code> fájljából, az eredeti Xbox-játékok az xdb-ből, az alkalmazások pedig egy kicsomagolt alkalmazásgyűjteményből (<code>--apps &lt;folder&gt;</code>, minden alkalmazás mappája a <code>default.xex</code> fájljával, xextoollal beolvasva). Futtasd újra a címek frissítéséhez.</p>
-<p>Ha induláskor be szeretnél jelentkeztetni egy profilt, add meg a <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> kapcsolót az <code>-ExtraArgs</code> paraméterben; a xenia a kapott kapcsolókat megtartja a konfigurációjában, ezért töröld ott ezt a sort, ha újra bejelentkezés nélkül szeretnél indulni. Az irányítópult futása közbeni be- és kijelentkezés a xenia Profile menüjében történik.</p>
-<p>Az irányítópult a xenia naplójába írja, mit csinál, <code>(DbgPrint) [Silverdash] ...</code> formában. Az FTP-kiszolgálóhoz a <code>--systemlink_transport=off</code> kapcsolóval futtasd (például <code>.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'</code>): különben a xenia System Link-emulációja viszi az irányítópult socketjeit, és a PC-n semmi sem figyel. A xenia a 21-es portot a 10021-esre helyezi át, és a merevlemezen ott is csak a <code>Content</code> mappa van.</p>
+<p>Ha induláskor be szeretnél jelentkeztetni egy profilt, indítsd a xeniát a <code>--logged_profile_slot_0_xuid=&lt;offline XUID&gt;</code> kapcsolóval; a xenia a kapott kapcsolókat megtartja a konfigurációjában, ezért töröld ott ezt a sort, ha újra bejelentkezés nélkül szeretnél indulni. Az irányítópult futása közbeni be- és kijelentkezés a xenia Profile menüjében történik.</p>
+<p>A hibakereső kiszolgálóhoz és az FTP-kiszolgálóhoz a <code>--systemlink_transport=off</code> kapcsolóval indítsd a xeniát, ha van ilyen kapcsolója: különben a xenia System Link-emulációja viszi az irányítópult socketjeit, és a PC-n semmi sem figyel. A xenia a 21-es portot a 10021-esre helyezi át, és a merevlemezen ott is csak a <code>Content</code> mappa van.</p>
 <h2 id="how-it-works">Hogyan működik<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>Minden C#. A konzol saját függvényeit <code>DllImport</code> hívja sorszám (ordinal) alapján, a struktúrákat rögzített big-endian pufferekként adja át: ezt a <code>NativeBuffer</code> és a <code>BigEndian</code> végzi a Silverlight360 közös könyvtárából, a Silverlight360.Commonból (<a href="https://digiex.github.io/Silverlight360/common-library/">dokumentációja</a>), amelyre az SDK buildje hivatkozik, és amelyet a <code>Silverdash360.dll</code> mellé csomagol, saját natív képpel.</p>
+<p>Minden C#. A konzol saját függvényeit <code>DllImport</code> hívja sorszám (ordinal) alapján, a struktúrákat rögzített big-endian pufferekként adja át: ezt a <code>NativeBuffer</code> és a <code>BigEndian</code> végzi a <code>Common/</code> mappában. Ami a konzolon minden alkalmazásban közös, vagyis a képernyő, a kontrollerek, az Útmutató, a csemperácsok, a képernyő-billentyűzet és a médialejátszó, az az Xbox360ADK-ból jön.</p>
 <pre><code>src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
   Services/   Library, LibraryCache, ProfileService, ImageService, ThemeService, UpdateService, ...
     Files/    XboxFileSystem: the drives as one tree of paths
-    Ftp/      FtpServer, FtpSession and NativeSocket
+    Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
+  Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
+  Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 </code></pre>
 <p>A könyvtárat úgy olvassa be, ahogy a konzol irányítópultja:</p>
@@ -327,71 +201,52 @@ tests/        The tests that run over the debug server, and a client for it
 <li><strong>Metaadatok</strong>: <code>XamContentGetMetaDataInternal</code> csomagonként, a nevekhez, a leíráshoz, a kiadóhoz, a verzióhoz, a mérethez és a bélyegképekhez.</li>
 <li><strong>Profil</strong>: <code>XamUserGetSigninInfo</code>, <code>XamUserReadProfileSettings</code> a játékoskártyához, <code>XamUserCreateTitlesPlayedEnumerator</code> és <code>XamUserCreateAchievementEnumerator</code>, valamint <code>XamReadTile</code> a játékcsempékhez és a játékosképekhez.</li>
 <li><strong>Indítás</strong>: <code>XamContentLaunchImageInternalEx</code> a csomag rekordjával, miután ellenőrizte, hogy nem részlegesen letöltött vagy sérült. Egy Apps vagy Games mappabeli futtatható fájl <code>XamLoaderLaunchTitleEx</code> hívással, 0 jelzőkkel indul, a mappájával mint D: meghajtóval.</li>
-<li><strong>FTP</strong>: a konzol Winsockja (<code>NetDll_socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, ...) saját szálakon, és a kernel fájlhívásai a meghajtók eszközútvonalain.</li>
+<li><strong>FTP</strong>: a .NET blokkoló <code>Socket</code> objektumai (<code>Services/NetSockets.cs</code>, az xsdk socketjein keresztül a konzol Winsockján) saját szálakon, ahol minden várakozás egy legfeljebb 250 ms-os <code>Poll</code>, hogy egy socket lezárása leállítsa, valamint a kernel fájlhívásai a meghajtók eszközútvonalain.</li>
 </ol>
 <p>A <code>LibraryCache</code> a rekordokat és a fejlécek metaadatait annak a mappának a <code>Data</code> mappájában tárolja, amelybe az irányítópult telepítve van: a konzol csomagjait és az Apps és Games mappák futtatható fájljait, amelyek ugyanazok, bárki is van bejelentkezve, a <code>library.bin</code> fájlban, az egyes profilok saját csomagjait (a mentéseiket és témáikat) pedig a <code>Profiles\&lt;offline XUID&gt;.bin</code> fájlban. Egy csomag akkor a profilé, ha a profil enumerációja találta meg, bármit mond is a rekordjában lévő XUID. Induláskor előbb a mentett könyvtár jelenik meg, a konzol csomagjai a bejelentkezett profiléval együtt. Utána csak a játékokat és alkalmazásokat indító típusokat listázza újra, a lemeztelepítésekkel és a témákkal együtt: konzolon minden listázott típus 2 másodpercnél többe kerül, akármilyen kevés csomag is van benne, plusz csomagonként körülbelül 16 ms-ba, és a több ezer csomagból csak néhány száz ilyen típusú. A kilenc típust egyszerre listázza, mindegyiket külön szálon, mivel a konzol listázásai átfedik egymást: egymás után 25 s, egyszerre 13 s (a hibakereső kiszolgáló <code>library.types</code> parancsa mindkettőt méri). A kiegészítők, a mentések, az avatártárgyak, a videók és a többi úgy marad, ahogy mentve volt; egy cím oldala újra listázza a cím csomagjait (egy alkalmazást tartalmazó kiegészítő, mint az Air Band, megtartja, amit benne találtak), a beállításokban a <strong>Könyvtár frissítése</strong> pedig mindent listáz. Csak azoknak a csomagoknak a fejlécét olvassa be, amelyeket a fájlok nem ismernek. Ha senki sincs bejelentkezve, csak a konzol csomagjai látszanak. Ha egy profil az Útmutatóból be- vagy kijelentkezik, csak a profil része változik: beolvassa az új profil fájlját és enumerációját, újraépíti azokat a címeket, amelyeket az új és a régi profil érint (vagy átmásolja őket, ha csak a játékstatisztikájuk és a mentéseik változnak), a konzol csomagjai pedig maradnak, ahogy vannak. Egy frissítés közbeni bejelentkezés szünetelteti a frissítést, amíg a profil meg nem jelenik. A hibakereső kiszolgáló <code>library.profile</code> parancsa lépésenként méri ezt, és összeveti egy teljes újraépítéssel. A könyvtár, a képek és a Marketplace beolvasása szünetel, amíg a felhasználó mozog (<code>UiIdle</code>), és egy mentés előbb egy új fájlba íródik, mielőtt a régit lecserélné, így ha közben elindítanak egy játékot, a mentés nem vész el.</p>
 <p><strong>Témák</strong>: a használatban lévő témát profilonként a <code>Data\CurrentTheme\&lt;offline XUID&gt;</code> mappában tárolja: a háttérképeit és az elsőből kiszámított színeket, a témát megnevező <code>theme.txt</code> fájllal (<code>package:&lt;title&gt;/&lt;file&gt;</code> vagy <code>builtin:&lt;n&gt;</code>). Induláskor csak a profil témaválasztását olvassa be; ha az a tárolt témát nevezi meg, a háttérképek és a színek onnan jönnek, a csomag csatolása és egy háttérkép újbóli mintavételezése nélkül. A témafájlok nem változnak, ezért csak a nevet hasonlítja össze. A beépített témák listáját csak akkor olvassa be a DashPackből (konzolon <code>\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006</code>), amikor a témaválasztónak szüksége van rá. Egy Xbox irányítópultban készített képtéma a háttérképét nyers képpontokként tárolja, nem JPEG-ként: <code>RGB</code>, a szélesség és a magasság big-endian szavakként, majd a vörös, zöld és kék bájtok soronként; a <code>WallpaperImage</code> ezeket a háttérben egy <code>WriteableBitmap</code> képpontjaivá alakítja. A választott téma is profilonként van tárolva, és a bejelentkezés nélküli állapoté is, a <code>Data\ThemeChoice\&lt;offline XUID or Nobody&gt;.txt</code> fájlban; ahol nincs választás, ott az Xbox irányítópult témáját követi, ami bejelentkezés nélkül a Silverdash saját megjelenése. A szerkesztőben készített témák profilonként a <code>Data\CustomTheme</code> mappában vannak, a mindenkinek mentettek pedig a <code>Data\SavedThemes</code> mappában.</p>
-<p><strong>Média</strong>: a platform lejátszója csak URI-ról játszik le, ezért az irányítópult egy meghajtón lévő fájlt HTTP-n keresztül szolgál ki neki magán a konzolon (4602-es port, minden URL-ben egy minden indításkor kitalált kulccsal). Egy médiakiszolgáló fájljai is ugyanezen a kiszolgálón mennek át, mivel a lejátszó nem játszik le egy másik gépről. A médiakiszolgálókat SSDP-kereséssel találja meg, és a ContentDirectory szolgáltatásukon keresztül böngészi; a <code>tests/dlna_server.py</code> egy kis kiszolgáló a kipróbálásához.</p>
-<p><strong>Képek</strong> (<code>Services/MarketplaceArt.cs</code>): a borító, a háttér, a szalagkép és a csempe elsősorban az <a href="https://github.com/xenia-manager/x360db">x360db</a>-ből jön, annak saját GitHub Pages-másolataiból (<code>titles/&lt;title ID&gt;/artwork/</code>; egy eredeti Xbox-játéké az Xbox Originals kiadása alatt, ahogy a Marketplace-en szerepel), <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code> néven tárolva, ahhoz, ami még nincs meg a Marketplace-ről (a Marketplace-ről tárolt képek maradnak). Egy eredeti Xbox-játék borítója, ha az x360db-ben nincs meg, az <a href="https://github.com/xemu-project/xdb">xdb</a>-ből jön, a borítója 256 × 365-ös bélyegképeként (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, így a 4D530002 az <code>MS/002</code>), a játék saját azonosítója alatt, <code>xdb-boxartlg.jpg</code> néven tárolva; ezek nélkül, és a képernyőképekhez, az Xbox Marketplace-ről (<code>download.xbox.com</code> és a katalógus, HTTP-n). Egy cím adatai (a neve, a leírása, a műfaja, a fejlesztője, a kiadója és a megjelenés dátuma) szintén az x360db <code>info.json</code> fájljából jönnek, <code>x360db-info.json</code> néven tárolva, a katalógusból pedig csak egy olyan címhez, amely nincs meg az x360db-ben. A GitHub csak HTTPS-t szolgál ki. A platform <code>HttpWebRequest</code> osztálya tud HTTPS-t, de csak a konzol régi hitelesítésszolgáltatóival (ma eléri az <code>api.github.com</code> címet és a GitHub Pages oldalakat, a <code>github.com</code> vagy az <code>example.com</code> címet nem), és csak a UI-szálon, ezért a <a href="https://github.com/Digiex/Silverlight360.Https">Silverlight360.Https</a> könyvtáron keresztül megy: libcurl Mbed TLS-en, TLS 1.2-vel és 1.3-mal, <code>https360.dll</code> néven a <code>default.xex</code> mellett a <code>cacert.pem</code> fájllal, a Mozilla főtanúsítványaival, a <code>Silverlight360.Https.dll</code> <code>HttpsClient</code> osztályán keresztül hívva, amelyre a projekt hivatkozik. Az alkalmazás 16 MB-os heappel indítja (<code>App.xaml.cs</code>), nem a könyvtár 96 MB-jával. A <code>tools\Configure.ps1</code> tölti le őket a GitHub-kiadásából, az SHA-256 értékkel ellenőrizve, a <code>lib/Silverlight360.Https</code> mappába (a git figyelmen kívül hagyja); egy újabb kiadáshoz ott a <code>$httpsVersion</code> és a <code>$httpsSha256</code> értékét kell módosítani. A 0x8D000000 címre töltődik be, amely egy Silverlight-alkalmazás folyamatában szabad a konzolon. Egy fájl, amely egy forrásban nincs meg, egy <code>.missing</code> jelölőt hagy, amelyet 7 nap után újra lekérdez, egy elérhetetlen forrást pedig 2 percre félretesz anélkül, hogy a másikat feltartaná. A hibakereső kiszolgáló <code>net.https &lt;url&gt;</code> parancsa a Silverlight360.Https könyvtáron keresztül küld egy kérést. A <code>net.dropin</code> regisztrálja a Silverlight360.Https helyettesítőjét (<code>HttpsRequestCreator</code>) a <code>https://</code> címekhez az irányítópult következő indításáig, így a <code>net.fetch</code> (egy <code>HttpWebRequest</code>) és a <code>net.webclient</code> (egy <code>WebClient</code> GET, vagy törzzsel POST) rajta keresztül megy; maga az irányítópult nem regisztrálja.</p>
-<p><strong>Rendszerbeállítások</strong> (<code>Services/ConsoleSettings.cs</code>): az Xbox irányítópult Konzolbeállításai (dash 2.0.17559), úgy olvasva és írva, ahogy ő teszi: XConfig-beállítások az <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> függvényekkel (3-as felhasználói kategória, 7-es Xbox kategória), a videóillesztő beállításai (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code>, valamint a rendszervezérlő a távirányítóhoz. A Hálózati beállítások (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) a xam hálózati konfigurációján keresztül mennek (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, majd <code>XnpConfig</code>; a xam titkosítva tárolja az 5-ös XConfig-kategóriában), valamint a vezeték nélküli adapter beállításain keresztül (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); a Hálózati statisztika a konzol socketjeivel mér, egy UDP-visszhanggal az <code>x1ds.xboxlive.com:3074</code> címre, egy feltöltéssel a <code>networktest.xboxlive.com</code> címre és egy HTTP-letöltéssel a <code>speedtest.xboxlive.com</code> címről, ahogy az Xbox irányítópult is. A Rendszerinformáció (<code>Services/SystemInfo.cs</code>) a sorozatszámot és a konzolazonosítót az <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> függvényekkel olvassa be, a kernel verzióit az exportjaiból, a támogatási kódokat pedig úgy, ahogy az Xbox irányítópult összeállítja őket, kivéve az E és a P kódot: az <code>XamPackageManagerGetAuthoritativeManifestVersion</code> lefagyasztja a konzolt, ha egy alkalmazás hívja, ezért ez a kettő kimarad. Egy HDMI- vagy DVI-kijelzőnél a felbontáslista hozzáadja a <code>VdEnumerateVideoModes</code> által adott módokat, de ez visszahív a felügyelt kódba, amit a konzol runtime-ja megtagad (a xenia kijelzője sosem jut el idáig); helyette a HDTV-lista jelenik meg. Egy felbontás a <code>VdSetDisplayModeOverride</code> függvénnyel kerül feljegyzésre a kijelző következő indításához. A listái, a 83 időzóna, a 42 területi beállítás és a nyelvlisták a <code>ConsoleSettingsTables.cs</code> fájlban vannak. Az Xbox irányítópult egy videóbeállítást a saját kijelzőjének alaphelyzetbe állításával vesz használatba; a Silverdash360 ehelyett újraindul, és egy felbontásnál a régit a <code>Data\display-trial.txt</code> fájlban tartja meg, hogy visszaállítsa, hacsak az új felbontásban történő indítást 10 másodpercen belül meg nem erősítik. Ha egy beállítási oldalról indul újra, a Beállítások részen és a Rendszerbeállításokon keresztül visszatér arra az oldalra (<code>Data\settings-return.txt</code>), így a B ugyanazon az úton visz vissza. A rendszervezérlő beállító parancsai (a Távirányító 0x95-ös parancsa) válaszpuffer nélkül mennek: a <code>HalSendSMCMessage</code> a kernelt lefoglalva vár egy válaszra, ezek pedig nem küldenek választ. A hibakereső kiszolgáló <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> és <code>xconfig.av</code> parancsai beolvassák őket.</p>
-<p><strong>Frissítések</strong>: a legújabb kiadás a GitHub API-jából jön HTTPS-en, a Silverlight360.Https könyvtáron keresztül (lásd: <strong>Képek</strong>), egy háttérszálon, a zip pedig a kiadás letöltéséből, követve annak átirányítását a GitHub fájltárolójára. A 0.1.4-es és a korábbi verziók a platform <code>HttpWebRequest</code> osztályán keresztül töltenek le, amely a konzol saját hitelesítésszolgáltatóival eléri a GitHub API-ját; a Silverlight360.Https akkor is működőképesen tartja a frissítéseket, ha a GitHub tanúsítványai egy olyan szolgáltatóhoz kerülnek, amelyet a konzol nem ismer. A zipet a kiadás méretével és SHA-256 értékével ellenőrzi, a fájljait <code>.new</code> néven az irányítópult fájljai mellé írja, minden futó fájlt <code>.old</code> névre nevez át (a rendszer ezt egy használatban lévő fájlnál is megengedi), és az újat a helyére teszi; hiba esetén visszateszi a régieket. Egy kiadás natív képe csak arra a runtime-ra kerül fel, amelyet a <code>NativeImage.txt</code> fájlja feljegyez; nélküle a frissítés egy telepített <code>Silverdash360.ni.dll</code> fájlt is <code>.old</code> névre nevez át, és az irányítópult értelmezve fut. Az irányítópult újraindul, a következő indítás pedig törli az <code>.old</code> fájlokat. A Debug buildek maguktól nem keresnek frissítést; a hibakereső kiszolgáló <code>update.check</code>, <code>update.verify</code> és <code>update.install</code> parancsai tesztelik.</p>
+<p><strong>Média</strong>: a zenét és a videókat az ADK <code>MediaPlayer</code> osztálya játssza le (FFmpeg, az <code>adkmedia.dll</code> fájlban, amely az első lejátszáskor töltődik be): egy meghajtón lévő fájlt az eszközútvonalával nyit meg, egy médiakiszolgálóét pedig az URL-jével. A <code>LocalMediaServer</code>, egy HTTP-kiszolgáló magán a konzolon (4602-es port, minden URL-ben egy minden indításkor kitalált kulccsal), a képeket szolgálja ki, valamint azokat az adatfolyamokat, amelyeket a bővítmények továbbítanak. A médiakiszolgálókat SSDP-kereséssel találja meg, és a ContentDirectory szolgáltatásukon keresztül böngészi; a <code>tests/dlna_server.py</code> egy kis kiszolgáló a kipróbálásához.</p>
+<p><strong>Képek</strong> (<code>Services/MarketplaceArt.cs</code>): a borító, a háttér, a szalagkép és a csempe elsősorban az <a href="https://github.com/xenia-manager/x360db">x360db</a>-ből jön, annak saját GitHub Pages-másolataiból (<code>titles/&lt;title ID&gt;/artwork/</code>; egy eredeti Xbox-játéké az Xbox Originals kiadása alatt, ahogy a Marketplace-en szerepel), <code>Data\Art\&lt;title ID&gt;\x360db-&lt;file&gt;</code> néven tárolva, ahhoz, ami még nincs meg a Marketplace-ről (a Marketplace-ről tárolt képek maradnak). Egy eredeti Xbox-játék borítója, ha az x360db-ben nincs meg, az <a href="https://github.com/xemu-project/xdb">xdb</a>-ből jön, a borítója 256 × 365-ös bélyegképeként (<code>titles/&lt;publisher letters&gt;/&lt;game number&gt;/cover_front_thumbnail.jpg</code>, így a 4D530002 az <code>MS/002</code>), a játék saját azonosítója alatt, <code>xdb-boxartlg.jpg</code> néven tárolva; ezek nélkül, és a képernyőképekhez, az Xbox Marketplace-ről (<code>download.xbox.com</code> és a katalógus, HTTP-n). Egy cím adatai (a neve, a leírása, a műfaja, a fejlesztője, a kiadója és a megjelenés dátuma) szintén az x360db <code>info.json</code> fájljából jönnek, <code>x360db-info.json</code> néven tárolva, a katalógusból pedig csak egy olyan címhez, amely nincs meg az x360db-ben. A HTTPS a .NET <code>HttpClient</code> osztályán keresztül megy (<code>Compat/Https.cs</code>), a TLS-t a <code>default.xex</code> fájlban lévő OpenSSL adja, a Mozilla főtanúsítványai pedig az <code>ssl\cert.pem</code> fájlban vannak. Egy fájl, amely egy forrásban nincs meg, egy <code>.missing</code> jelölőt hagy, amelyet 7 nap után újra lekérdez, egy elérhetetlen forrást pedig 2 percre félretesz anélkül, hogy a másikat feltartaná. A hibakereső kiszolgáló <code>net.https &lt;url&gt;</code> parancsa ugyanígy küld egy kérést.</p>
+<p><strong>Rendszerbeállítások</strong> (<code>Services/ConsoleSettings.cs</code>): az Xbox irányítópult Konzolbeállításai (dash 2.0.17559), úgy olvasva és írva, ahogy ő teszi: XConfig-beállítások az <code>ExGetXConfigSetting</code>/<code>ExSetXConfigSetting</code> függvényekkel (3-as felhasználói kategória, 7-es Xbox kategória), a videóillesztő beállításai (<code>VdSetOption</code>), <code>XAudioSetSpeakerConfig</code>, <code>XamSetCountry</code>, <code>NtSetSystemTime</code>, <code>XamSetConsoleFriendlyName</code>, valamint a rendszervezérlő a távirányítóhoz. A Hálózati beállítások (<code>Services/NetworkSettings.cs</code>, <code>Native/XNet.cs</code>) a xam hálózati konfigurációján keresztül mennek (<code>XnpLoadConfigParams</code>/<code>XnpSaveConfigParams</code>, majd <code>XnpConfig</code>; a xam titkosítva tárolja az 5-ös XConfig-kategóriában), valamint a vezeték nélküli adapter beállításain keresztül (<code>XNetGetOpt</code>/<code>XNetSetOpt</code>); a Hálózati statisztika a konzol socketjeivel mér, egy UDP-visszhanggal az <code>x1ds.xboxlive.com:3074</code> címre, egy feltöltéssel a <code>networktest.xboxlive.com</code> címre és egy HTTP-letöltéssel a <code>speedtest.xboxlive.com</code> címről, ahogy az Xbox irányítópult is. A Rendszerinformáció (<code>Services/SystemInfo.cs</code>) a sorozatszámot és a konzolazonosítót az <code>XeKeysGetKey</code>/<code>XeKeysGetConsoleID</code> függvényekkel olvassa be, a kernel verzióit az exportjaiból, a támogatási kódokat pedig úgy, ahogy az Xbox irányítópult összeállítja őket, kivéve az E és a P kódot: az <code>XamPackageManagerGetAuthoritativeManifestVersion</code> lefagyasztja a konzolt, ha egy alkalmazás hívja, ezért ez a kettő kimarad. Egy HDMI- vagy DVI-kijelzőnél a felbontáslista hozzáadja a <code>VdEnumerateVideoModes</code> által adott módokat, ha pedig ezek nem kérdezhetők le, helyettük a HDTV-lista jelenik meg. Egy felbontás a <code>VdSetDisplayModeOverride</code> függvénnyel kerül feljegyzésre, majd a <code>VdSetDisplayMode</code> abba a módba állítja a kimenetet, amelyet a beállítások és ez a felülbírálás adnak. A kernel elfelejti a felülbírálást, amikor egy cím futása véget ér, és csak a beállításokból határozza meg a módot, HDMI-n pedig ezek csak 60 Hz-es módokat adnak; ezért azt a módot, amelyet nem adnak meg (576p, 720p vagy 1080p 50 Hz-en, vagy egy próba alatt álló időzítés), a <code>Data\display-mode.txt</code> fájlban tárolja, minden indításkor újra beállítja, mielőtt a kijelző megnyílna (<code>Services/DisplayModes.cs</code>), és elveti, ha a kábel megváltozik. A listái, a 83 időzóna, a 42 területi beállítás és a nyelvlisták a <code>ConsoleSettingsTables.cs</code> fájlban vannak. A Silverdash360 ezután újraindul, hogy az új méretben nyissa meg a kijelzőjét, és egy felbontásnál a régit a <code>Data\display-trial.txt</code> fájlban tartja meg, hogy visszaállítsa, hacsak az új felbontásban történő indítást 10 másodpercen belül meg nem erősítik. Ha egy beállítási oldalról indul újra, a Beállítások részen és a Rendszerbeállításokon keresztül visszatér arra az oldalra (<code>Data\settings-return.txt</code>), így a B ugyanazon az úton visz vissza. A rendszervezérlő beállító parancsai (a Távirányító 0x95-ös parancsa) válaszpuffer nélkül mennek: a <code>HalSendSMCMessage</code> a kernelt lefoglalva vár egy válaszra, ezek pedig nem küldenek választ. A hibakereső kiszolgáló <code>xconfig.get &lt;category&gt; &lt;setting&gt; &lt;size&gt;</code> és <code>xconfig.av</code> parancsai beolvassák őket. A <code>display.state</code> megadja a kimenet módját, a kábelt, a videójelzőket és a kijelző által elfogadott módokat; a <code>display.set &lt;width&gt;x&lt;height&gt;[i] [wide|normal] [pal60|pal50] [test]</code> bármelyik olyan módot beállítja, amelyhez a kernelnek van időzítése az adott frekvencián, ugyanúgy, ahogy a kijelzőbeállítások (a felbontás beállítása és a kábel időzítése, 0x2B), megmondja, hogy a beállítások önmagukban megadják-e, használatba veszi, és újraindul (a <code>test</code> szóval csak lekérdez); a <code>display.state</code> mutatja az érvényben lévő felülbírálást; a <code>display.regs &lt;index&gt; [count]</code> a kijelzővezérlő regisztereit olvassa be; a <code>display.clear</code> törli a felülbírálást és a mentett módot.</p>
+<p><strong>Frissítések</strong>: a legújabb kiadás a GitHub API-jából jön HTTPS-en, egy háttérszálon, a <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> fájlját pedig az irányítópult mappájában lévő <code>_release</code> mappába tölti le, a kiadás méretével és SHA-256 értékével ellenőrzi, és ott csomagolja ki. Ezután minden fájlt átnevezéssel a helyére tesz, azt pedig, amelyet lecserél, a <code>bak</code> mappába helyezi át (a rendszer ezt egy használatban lévő fájlnál is megengedi), azokkal a DLL-ekkel együtt, amelyeket az új verzió <code>files.txt</code> fájlja nem nevez meg, mivel a konzol runtime-ja a mappában lévő összes DLL-t betölti; hiba esetén visszateszi a régieket. Az irányítópult ezután újraindul. A hibakereső kiszolgáló <code>update.check</code>, <code>update.verify</code> és <code>update.install</code> parancsai tesztelik.</p>
 <h2 id="extending-it">Bővítés<a class="headerlink" href="#extending-it" title="Permanent link">¶</a></h2>
 <ul>
+<li><strong>Másik megjelenés</strong>: implementáld az <code>IDashboardShell</code> interfészt, és add hozzá a <code>ShellRegistry.Register</code> metódussal egy azonosító alatt; a következő indításkor a <code>Shell</code> beállítás választja ki (ha az azonosítót nem ismeri, a hub indul el). Egy ilyen felületnek van kezdőoldala, és lehetnek saját oldalai, a részeit pedig azonosítóval nevezi meg a hibakereső kiszolgálónak és a <code>ShellFlows</code> osztálynak; a <code>Lists/</code> listáit a maga módján rajzolja ki, a közös oldalakat pedig a <code>DashboardContext</code> segítségével nyitja meg. Hozz létre egy <code>ShellFlows</code> példányt, és jelezd neki, amikor a kezdőoldal megjelenik, és amikor a felhasználó elhagyja, hogy az üdvözlőképernyőt, a kijelző próbáját és a frissítéseket ugyanúgy felkínálja, mint a hubban. Egy felület külön is lefordítható, bővítményként: egyetlen szerelvény a <code>default.xex</code> melletti <code>Shells\</code> mappában, <code>[assembly: DashboardShell(id, typeof(TheShell), ShellRegistry.ApiVersion)]</code> attribútummal, amely a Silverdash buildjére hivatkozik anélkül, hogy bemásolná (ilyen a Silverdash360-Blades tárház). A beállítások ekkor felkínálják az „Irányítópult stílusa” lehetőséget; egy <code>shell-hub</code> nevű fájl a <code>default.xex</code> mellett a hubot indítja el, bármit mond is a beállítás.</li>
 <li><strong>Új rész a hubon</strong>: implementáld az <code>IDashboardModule</code> interfészt (vagy származtass a <code>DashboardModule</code> osztályból), és add hozzá a <code>ModuleRegistry</code> regisztrációhoz, vagy hívd meg a <code>ModuleRegistry.Register</code> metódust, mielőtt a hub megjelenik. Egy rész egy nézetet, egy fejlécet, egy sorrendet és egy gombfeliratot ad, és a <code>ForwardEdges</code> segítségével átadja a hubnak a D-pad bal és jobb szélét.</li>
 <li><strong>Új alapbeállítás</strong>: adj hozzá egy <code>BasicSetting</code> elemet a <code>BasicSettings.All</code> listához, a <code>Since</code> értékét eggyel nagyobbra állítva a legújabbnál. A beállítások listázzák, az üdvözlőképernyő pedig az őt hozó frissítés után egyszer megnyílik, újként jelölve.</li>
 <li><strong>Több alkalmazás megkülönböztetése a játékoktól</strong>: adj hozzá egy <code>ITitleClassifier</code> elemet a <code>Library.Classifiers</code> listához. Az osztályozókat sorrendben kérdezi meg, és az első válasz nyer.</li>
 <li><strong>Másik tartalomforrás</strong>: implementáld az <code>IContentSource</code> interfészt, például egy hálózati megosztás csomagjainak listázásához, és add át a <code>Library</code> osztálynak.</li>
-<li><strong>A címek új nézete</strong>: a <code>TileGrid</code> bármilyen <code>ITileTemplate</code> sablont elfogad. A <code>RowTemplate</code> egy <code>RowData</code> leírásból készít sorokat, a <code>CoverTileTemplate</code> pedig borítókat.</li>
+<li><strong>A címek új nézete</strong>: az ADK <code>TileGrid</code> osztálya bármilyen <code>ITileTemplate</code> sablont elfogad. A <code>RowTemplate</code> sablonja egy <code>RowData</code> leírásból készít sorokat, az itteni <code>CoverTileTemplate</code> pedig borítókat.</li>
 </ul>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../translating/" class="btn btn-neutral float-left" title="Fordítás"><span class="icon icon-circle-arrow-left"></span> Előző</a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Készült ezzel: <a href="https://www.mkdocs.org/">MkDocs</a> – a felhasznált <a href="https://github.com/readthedocs/sphinx_rtd_theme">téma</a> forrása: <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../translating/" style="color: #fcfcfc">« Előző</a></span>
-    
-    
-  </span>
+    <nav class="turn" aria-label="Előző, Következő"><a rel="prev" href="../translating/"><small>Előző</small>Fordítás</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/development.hu.md">Szerkesztés itt: GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Ezen az oldalon">
+    <h2>Ezen az oldalon</h2>
+    <a href="#building">Fordítás</a>
+    <a href="#releasing">Kiadás készítése</a>
+    <a href="#the-documentation">A dokumentáció</a>
+    <a href="#debug-server-and-tests">Hibakereső kiszolgáló és tesztek</a>
+    <a href="#running-in-xenia-edge">Futtatás a xenia-edge-ben</a>
+    <a class="sub" href="#screenshots-for-the-docs">Képernyőképek a dokumentációhoz</a>
+    <a class="sub" href="#the-test-library">A tesztkönyvtár</a>
+    <a href="#how-it-works">Hogyan működik</a>
+    <a href="#extending-it">Bővítés</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>kiválasztás</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Keresés</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Nyelv</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>részek</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Alkalmaz\u00e1sok", "games": "J\u00e1t\u00e9kok", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "hu", "none": "Nincs tal\u00e1lat", "plugins": "Be\u00e9p\u00fcl\u0151 modulok", "shells": "Ir\u00e1ny\u00edt\u00f3pult-st\u00edlusok", "store": "https://digiex.github.io/Silverdash360-Store/?lang=hu"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

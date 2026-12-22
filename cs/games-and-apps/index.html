@@ -1,30 +1,14 @@
-<!DOCTYPE html><html class="writer-html5" lang="es"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="canonical" href="https://digiex.github.io/Silverdash360/cs/games-and-apps/">
-      <link rel="shortcut icon" href="../../img/favicon.ico">
-    <title>Hry a aplikace - Silverdash360</title>
-    <link rel="stylesheet" href="../../css/theme.css">
-    <link rel="stylesheet" href="../../css/theme_extra.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
-        <link href="../../extra.css" rel="stylesheet">
-    
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Hry a aplikace";
-        var mkdocs_page_input_path = "games-and-apps.cs.md";
-        var mkdocs_page_url = "/Silverdash360/cs/games-and-apps/";
-      </script>
-    
-    <!--[if lt IE 9]>
-      <script src="../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/powershell.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
-      <script>hljs.highlightAll();</script>
+<!DOCTYPE html><html lang="cs"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hry a aplikace - Silverdash360</title>
   <meta name="description" content="Dashboard pro Xbox 360">
+  <link rel="canonical" href="https://digiex.github.io/Silverdash360/cs/games-and-apps/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b242c">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
   <link rel="alternate" hreflang="en" href="https://digiex.github.io/Silverdash360/games-and-apps/">
   <link rel="alternate" hreflang="es" href="https://digiex.github.io/Silverdash360/es/games-and-apps/">
   <link rel="alternate" hreflang="pt" href="https://digiex.github.io/Silverdash360/pt/games-and-apps/">
@@ -55,161 +39,81 @@
             .gslide-desc { color: #666; user-select: text; }
             .gslide-image img { background: white; }
         </style></head>
+<body>
+<a class="skip" href="#content">Hry a aplikace</a>
+<div class="wall" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#5d7282"><circle cx="50" cy="50" r="48" stroke-width=".3"></circle><circle cx="50" cy="50" r="38" stroke-width="5" opacity=".28"></circle><circle cx="50" cy="50" r="24" stroke-width=".4"></circle><path d="M50 12 88 50 50 88 12 50Z" stroke-width="2.4" opacity=".35"></path><path d="M50 30 70 50 50 70 30 50Z" fill="#5d7282" opacity=".25" stroke="none"></path></svg></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../">silverdash<span>360</span></a>
+  <nav class="sections" aria-label="Silverdash360">
+    <a href="../">domů</a>
+    <a href="https://digiex.github.io/Silverdash360-Store/?lang=cs">obchod</a>
+    <a href="../install/" aria-current="true">dokumentace</a>
+    <a href="https://digiex.github.io/Xbox360ADK/">vytvořit aplikaci</a>
+  </nav>
+  <div class="aside">
+    <label class="vh" for="language-select">Jazyk</label>
+    <select id="language-select" data-language="">
+      <option value="../../games-and-apps/" lang="en" data-locale="en">English</option>
+      <option value="../../es/games-and-apps/" lang="es" data-locale="es">español</option>
+      <option value="../../pt/games-and-apps/" lang="pt" data-locale="pt">português</option>
+      <option value="../../de/games-and-apps/" lang="de" data-locale="de">Deutsch</option>
+      <option value="../../nl/games-and-apps/" lang="nl" data-locale="nl">Nederlands</option>
+      <option value="../../fr/games-and-apps/" lang="fr" data-locale="fr">français</option>
+      <option value="../../it/games-and-apps/" lang="it" data-locale="it">italiano</option>
+      <option value="../../ja/games-and-apps/" lang="ja" data-locale="ja">日本語</option>
+      <option value="../../ko/games-and-apps/" lang="ko" data-locale="ko">한국어</option>
+      <option value="../../zh_TW/games-and-apps/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
+      <option value="../../zh_CN/games-and-apps/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
+      <option value="../../pl/games-and-apps/" lang="pl" data-locale="pl">polski</option>
+      <option value="../../ru/games-and-apps/" lang="ru" data-locale="ru">русский</option>
+      <option value="../../sv/games-and-apps/" lang="sv" data-locale="sv">svenska</option>
+      <option value="../../nb/games-and-apps/" lang="nb" data-locale="nb">norsk (bokmål)</option>
+      <option value="../../tr/games-and-apps/" lang="tr" data-locale="tr">Türkçe</option>
+      <option value="../../da/games-and-apps/" lang="da" data-locale="da">dansk</option>
+      <option value="../../fi/games-and-apps/" lang="fi" data-locale="fi">suomi</option>
+      <option value="../../el/games-and-apps/" lang="el" data-locale="el">Ελληνικά</option>
+      <option value="../../hu/games-and-apps/" lang="hu" data-locale="hu">magyar</option>
+      <option value="../../sk/games-and-apps/" lang="sk" data-locale="sk">slovenčina</option>
+      <option value="../../cs/games-and-apps/" lang="cs" data-locale="cs" selected="">čeština</option>
+      <option value="../../uk/games-and-apps/" lang="uk" data-locale="uk">українська</option>
+    </select>
+    <a href="https://github.com/Digiex/Silverdash360">GitHub</a>
+    <a href="https://digiex.github.io/">Digiex</a>
+  </div>
+</div></header>
+<main class="wrap" id="content">
 
-<body class="wy-body-for-nav" role="document">
-
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href="../" class="icon icon-home"> Silverdash360
-        </a>
-  <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-      <input type="text" name="q" placeholder="Hledat v dokumentaci" aria-label="Hledat v dokumentaci" title="Sem zadejte hledaný výraz">
-  </form>
-</div>
-    <div class="language-switcher">
-      <label for="language-select" class="sr-only">Language</label>
-      <select id="language-select" aria-label="Language" onchange="if (this.value) { try { window.localStorage.setItem('silverdash360-language', this.options[this.selectedIndex].getAttribute('data-locale')); } catch (e) {} window.location.href = this.value; }">
-          <option value="../../games-and-apps/" lang="en" data-locale="en">English</option>
-          <option value="../../es/games-and-apps/" lang="es" data-locale="es">español</option>
-          <option value="../../pt/games-and-apps/" lang="pt" data-locale="pt">português</option>
-          <option value="../../de/games-and-apps/" lang="de" data-locale="de">Deutsch</option>
-          <option value="../../nl/games-and-apps/" lang="nl" data-locale="nl">Nederlands</option>
-          <option value="../../fr/games-and-apps/" lang="fr" data-locale="fr">français</option>
-          <option value="../../it/games-and-apps/" lang="it" data-locale="it">italiano</option>
-          <option value="../../ja/games-and-apps/" lang="ja" data-locale="ja">日本語</option>
-          <option value="../../ko/games-and-apps/" lang="ko" data-locale="ko">한국어</option>
-          <option value="../../zh_TW/games-and-apps/" lang="zh-Hant" data-locale="zh_TW">中文 (繁體)</option>
-          <option value="../../zh_CN/games-and-apps/" lang="zh-Hans" data-locale="zh_CN">中文 (简体)</option>
-          <option value="../../pl/games-and-apps/" lang="pl" data-locale="pl">polski</option>
-          <option value="../../ru/games-and-apps/" lang="ru" data-locale="ru">русский</option>
-          <option value="../../sv/games-and-apps/" lang="sv" data-locale="sv">svenska</option>
-          <option value="../../nb/games-and-apps/" lang="nb" data-locale="nb">norsk (bokmål)</option>
-          <option value="../../tr/games-and-apps/" lang="tr" data-locale="tr">Türkçe</option>
-          <option value="../../da/games-and-apps/" lang="da" data-locale="da">dansk</option>
-          <option value="../../fi/games-and-apps/" lang="fi" data-locale="fi">suomi</option>
-          <option value="../../el/games-and-apps/" lang="el" data-locale="el">Ελληνικά</option>
-          <option value="../../hu/games-and-apps/" lang="hu" data-locale="hu">magyar</option>
-          <option value="../../sk/games-and-apps/" lang="sk" data-locale="sk">slovenčina</option>
-          <option value="../../cs/games-and-apps/" lang="cs" data-locale="cs" selected="">čeština</option>
-          <option value="../../uk/games-and-apps/" lang="uk" data-locale="uk">українська</option>
-      </select>
-      <noscript>
-          <a href="../../games-and-apps/" hreflang="en">English</a>
-          <a href="../../es/games-and-apps/" hreflang="es">español</a>
-          <a href="../../pt/games-and-apps/" hreflang="pt">português</a>
-          <a href="../../de/games-and-apps/" hreflang="de">Deutsch</a>
-          <a href="../../nl/games-and-apps/" hreflang="nl">Nederlands</a>
-          <a href="../../fr/games-and-apps/" hreflang="fr">français</a>
-          <a href="../../it/games-and-apps/" hreflang="it">italiano</a>
-          <a href="../../ja/games-and-apps/" hreflang="ja">日本語</a>
-          <a href="../../ko/games-and-apps/" hreflang="ko">한국어</a>
-          <a href="../../zh_TW/games-and-apps/" hreflang="zh-Hant">中文 (繁體)</a>
-          <a href="../../zh_CN/games-and-apps/" hreflang="zh-Hans">中文 (简体)</a>
-          <a href="../../pl/games-and-apps/" hreflang="pl">polski</a>
-          <a href="../../ru/games-and-apps/" hreflang="ru">русский</a>
-          <a href="../../sv/games-and-apps/" hreflang="sv">svenska</a>
-          <a href="../../nb/games-and-apps/" hreflang="nb">norsk (bokmål)</a>
-          <a href="../../tr/games-and-apps/" hreflang="tr">Türkçe</a>
-          <a href="../../da/games-and-apps/" hreflang="da">dansk</a>
-          <a href="../../fi/games-and-apps/" hreflang="fi">suomi</a>
-          <a href="../../el/games-and-apps/" hreflang="el">Ελληνικά</a>
-          <a href="../../hu/games-and-apps/" hreflang="hu">magyar</a>
-          <a href="../../sk/games-and-apps/" hreflang="sk">slovenčina</a>
-          <a href="../../uk/games-and-apps/" hreflang="uk">українська</a>
-      </noscript>
+<div class="pages">
+  <div class="side">
+    <div class="find" role="search">
+      <label class="vh" for="mkdocs-search-query">Hledat v dokumentaci</label>
+      <input id="mkdocs-search-query" type="search" autocomplete="off" placeholder="Hledat v dokumentaci" data-search="">
+      <div class="found" id="mkdocs-search-results"></div>
     </div>
-      </div>
-
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigační nabídka">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../">Domů</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install/">Instalace</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../updating/">Aktualizace</a>
-                </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Používání</span></p>
-              <ul class="current">
-                  <li class="toctree-l1"><a class="reference internal" href="../getting-around/">Ovládání</a>
-                  </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Hry a aplikace</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#whats-listed">Co se zobrazuje</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#your-own-art-and-details">Vlastní grafika a údaje</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#covers-and-lists">Obaly a seznamy</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#the-shelfs-options">Volby police</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#a-titles-details">Podrobnosti titulu</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#discs">Disky</a>
-    </li>
-    </ul>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../media/">Média</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Nastavení</a>
-                  </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Řešení problémů</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../issues/">Problémy a nápady</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../contributing/">Přispívání</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../translating/">Překlady</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../development/">Vývoj</a>
-                </li>
-              </ul>
-      </div>
-    </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobilní navigační nabídka">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../">Silverdash360</a>
-        
-      </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href="../" class="icon icon-home" aria-label="Dokumentace"></a></li>
-          <li class="breadcrumb-item">Používání</li>
-      <li class="breadcrumb-item active">Hry a aplikace</li>
-    <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/Digiex/Silverdash360/edit/master/docs/games-and-apps.cs.md">Upravit na Digiex/Silverdash360</a>
-    </li>
-  </ul>
-  <hr>
-</div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
-              
-                <h1 id="games-and-apps">Hry a aplikace<a class="headerlink" href="#games-and-apps" title="Permanent link">¶</a></h1>
+    <details open=""><summary>Hry a aplikace</summary>
+    <nav aria-label="Dokumentace">
+    <a href="../install/">Instalace</a>
+    <a href="../updating/">Aktualizace</a>
+    <a href="../pc/">Na PC</a>
+    <h2>Používání</h2>
+    <a href="../getting-around/">Ovládání</a>
+    <a href="./" aria-current="page">Hry a aplikace</a>
+    <a href="../store/">Obchod</a>
+    <a href="../media/">Média</a>
+    <a href="../settings/">Nastavení</a>
+    <div class="gap"></div>
+    <a href="../troubleshooting/">Řešení problémů</a>
+    <a href="../issues/">Problémy a nápady</a><div class="gap"></div>
+    <a href="../contributing/">Přispívání</a>
+    <a href="../translating/">Překlady</a>
+    <a href="../development/">Vývoj</a>
+    </nav></details>
+  </div>
+  <article class="doc">
+    <h1 id="games-and-apps">Hry a aplikace<a class="headerlink" href="#games-and-apps" title="Permanent link">¶</a></h1>
 <p>Sekce <strong>hry</strong> a <strong>aplikace</strong> jsou police se vším, co je nainstalované na pevném disku konzole a na jednotkách USB. Každý titul má obal z <a href="https://github.com/xenia-manager/x360db">x360db</a>, archivu grafiky z Xbox Marketplace, jinak přímo z Xbox Marketplace, odkud ho bere i vlastní dashboard konzole, nebo vlastní obrázek balíčku.</p>
 <p><strong>Xbox Dashboard</strong> je vždy mezi aplikacemi: spustí vlastní dashboard konzole z její flash paměti. Spustí ho i tam, kde je Silverdash360 nastavený jako výchozí dashboard, například přes DashLaunch, což by odchod do výchozího dashboardu neudělal.</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -226,7 +130,7 @@
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/apps-list.webp" data-desc-position="bottom"><img alt="Aplikace jako seznam" src="../images/apps-list.webp"></a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="whats-listed">Co se zobrazuje<a class="headerlink" href="#whats-listed" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Hry pro Xbox 360</strong>: nainstalované disky, Games on Demand a Arcade, hry Indie a XNA a dema.</li>
@@ -251,7 +155,7 @@
             background.jpg
             icon.png
 </code></pre>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Soubor</th>
@@ -281,7 +185,7 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Každý soubor je nepovinný a obrázky mohou být místo v <code>artwork</code> přímo v <code>Silverdash360Art</code>. Obrázky jsou JPEG nebo PNG, každý nejvýše 8 MB. Složku titulu z x360db můžete zkopírovat tak, jak je: Silverdash360 čte její <code>info.json</code> a složku <code>artwork</code>.</p>
 <p><code>info.json</code> je ve formátu x360db: povinný je jen <code>title</code> a cokoli jiného můžete vynechat.</p>
 <pre><code class="language-json">{
@@ -299,7 +203,7 @@
 <p>Police seřazená podle názvu, která je dost dlouhá, má před tituly každého písmene dlaždici s písmenem. A na písmenu zobrazí jen písmena, abyste mohli policí přeskakovat; A na písmenu znovu zobrazí vše, s tímto písmenem tam, kde bylo.</p>
 <h2 id="the-shelfs-options">Volby police<a class="headerlink" href="#the-shelfs-options" title="Permanent link">¶</a></h2>
 <p>BACK na polici otevře její volby. A změní nastavení, X ho vrátí o krok zpět a B je hotovo; police se hned přizpůsobí a volby si zapamatuje:</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Volba</th>
@@ -328,11 +232,11 @@
 <td>Zda A titul hraje, nebo zobrazí jeho podrobnosti; START dělá to druhé</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="a-titles-details">Podrobnosti titulu<a class="headerlink" href="#a-titles-details" title="Permanent link">¶</a></h2>
 <p>Stránka titulu má jeho pozadí, popis z obchodu, vývojáře, žánr a datum vydání a dva seznamy, mezi kterými přepínají LB a RB: <strong>úspěchy</strong>, váš postup v titulu, když jste přihlášení a hráli jste ho, a <strong>obsah</strong>, co je pro něj uloženo (hra, aktualizace titulu, doplňky, uložené hry), s velikostmi. <strong>Hrát</strong> ho spustí, s <strong>Hrát z disku</strong>, když je jeho disk v mechanice, s <strong>Hrát disk</strong> pro každý disk hry s více disky a s <strong>Hrát verzi</strong> pro každou starší verzi hry uloženou vedle nejnovější, jak to mohou mít hry Arcade; <strong>Úspěchy</strong> a <strong>Uložený obsah</strong> přejdou na seznamy. Titul bez úspěchů, například hra pro původní Xbox nebo aplikace, seznam úspěchů nemá.</p>
 <p><strong>Přejmenovat</strong> dá titulu vlastní název pomocí klávesnice konzole, který pak police, hledání a jeho stránka zobrazují místo jakéhokoli jiného. <strong>Použít vlastní název</strong> vrátí název, který měl. Názvy se ukládají do <code>Data\names.txt</code>.</p>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -345,61 +249,35 @@
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/title-content.webp" data-desc-position="bottom"><img alt="Uložený obsah" src="../images/title-content.webp"></a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="discs">Disky<a class="headerlink" href="#discs" title="Permanent link">¶</a></h2>
 <p>Disk v mechanice je ve zpět do hry na prvním místě, s malým diskem na obalu. Herní disk se spustí; disk se soubory se otevře v médiích; film na DVD, zvukové CD nebo disk původního Xboxu se přehraje ve vlastním přehrávači konzole. U hry s více disky má její stránka <strong>Hrát disk</strong> pro každý z nich. Y na domovské stránce otevírá a zavírá zásuvku.</p>
-              
-            </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../getting-around/" class="btn btn-neutral float-left" title="Ovládání"><span class="icon icon-circle-arrow-left"></span> Předchozí</a>
-        <a href="../media/" class="btn btn-neutral float-right" title="Média">Další <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-      <p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p>
-  </div>
-
-  Vytvořeno pomocí <a href="https://www.mkdocs.org/">MkDocs</a> s <a href="https://github.com/readthedocs/sphinx_rtd_theme">motivem</a> od <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
-          
-        </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-        <span>
-          <a href="https://github.com/Digiex/Silverdash360" class="fa fa-code-fork" style="color: #fcfcfc"> Digiex/Silverdash360</a>
-        </span>
-    
-    
-      <span><a href="../getting-around/" style="color: #fcfcfc">« Předchozí</a></span>
-    
-    
-      <span><a href="../media/" style="color: #fcfcfc">Další »</a></span>
-    
-  </span>
+    <nav class="turn" aria-label="Předchozí, Další"><a rel="prev" href="../getting-around/"><small>Předchozí</small>Ovládání</a><a rel="next" href="../store/"><small>Další</small>Obchod</a>
+    </nav><p class="edit"><a href="https://github.com/Digiex/Silverdash360/edit/master/docs/games-and-apps.cs.md">Upravit na GitHub</a></p>
+  </article>
+  <aside class="toc" aria-label="Na této stránce">
+    <h2>Na této stránce</h2>
+    <a href="#whats-listed">Co se zobrazuje</a>
+    <a href="#your-own-art-and-details">Vlastní grafika a údaje</a>
+    <a href="#covers-and-lists">Obaly a seznamy</a>
+    <a href="#the-shelfs-options">Volby police</a>
+    <a href="#a-titles-details">Podrobnosti titulu</a>
+    <a href="#discs">Disky</a>
+  </aside>
 </div>
-    <script src="../../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "../..";</script>
-    <script src="../../js/theme_extra.js"></script>
-    <script src="../../js/theme.js"></script>
-      <script src="../../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
 
-
+</main>
+<footer><div class="wrap"><p>Silverdash360 is licensed under the PolyForm Noncommercial License 1.0.0 with an additional condition. Xbox, Xbox 360 and Silverlight are trademarks of Microsoft.</p><a href="https://digiex.net">digiex.net</a><a href="https://github.com/Digiex/Silverdash360">GitHub</a></div></footer>
+<div class="legend"><div class="wrap">
+  <span data-pad="" hidden=""><button type="button" tabindex="-1"><i class="a">A</i>vybrat</button></span>
+  <button type="button" data-do="search"><i class="x">X</i>Hledat</button>
+  <button type="button" data-do="language"><i class="y">Y</i>Jazyk</button>
+  <button type="button" data-do="sections"><i class="k">LB</i><i class="k">RB</i>sekce</button>
+</div></div>
+<script>var base_url = "../..", site_words = {"apps": "Aplikace", "games": "Hry", "index": "https://digiex.github.io/Silverdash360-Store/index.json", "locale": "cs", "none": "Nic nenalezeno", "plugins": "Pluginy", "shells": "Styly panelu", "store": "https://digiex.github.io/Silverdash360-Store/?lang=cs"};</script>
+<script src="../../assets/site.js"></script>
+<script src="../../search/main.js"></script>
+<script src="../../assets/docs.js"></script>
 
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>
