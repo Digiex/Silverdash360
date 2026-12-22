@@ -41,6 +41,8 @@
     <!-- HTTPS is Compat\Https.cs, over HttpClient and the host's OpenSSL. The certificate authorities servers are checked
          against (Mozilla's, from https://curl.se/docs/caextract.html) go where OpenSSL looks, game:\ssl\cert.pem. -->
     <None Include="ssl\cert.pem" CopyToOutputDirectory="PreserveNewest" />
+    <!-- For the old Silverlight base package's update scripts only, which leave the .ni.dll images out without it. -->
+    <None Include="NativeImage.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- The version, commit and build number Settings shows, as the Silverlight build writes them. -->
   <PropertyGroup>

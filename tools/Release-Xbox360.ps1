@@ -8,19 +8,20 @@ the package already in bin\Release\xbox), then writes to -Out (dist\ by default)
 
   Silverdash360-Xbox360-<Version>.zip  the package, rooted at the zip's root: what the dashboard's updater and the
                                        AutoUpdate build take (UpdateService.ZipPrefix).
-  Silverdash360-<Version>.zip          the same files and a NativeImage.txt of comments only, for the Silverlight
-                                       base package's install_updates.cmd and install_updates.command, which take
-                                       only a zip of this name and copy the .ni.dll images only when NativeImage.txt
-                                       is there and none of its lines names a runtime file that differs.
+  Silverdash360-<Version>.zip          the same zip, byte for byte, by the name the Silverlight base package's
+                                       install_updates.cmd and install_updates.command take. They copy the .ni.dll
+                                       images only when the zip has a NativeImage.txt and none of its lines names a
+                                       runtime file that differs: the package's has only a comment.
 
-  AutoUpdate.zip                       the silverlight-autoupdate branch's build (-AutoUpdate), the same in every release.
+  AutoUpdate.zip                       the last Silverlight build (-AutoUpdate), the same in every release: 0.5.1's zip,
+                                       checked against its SHA-256 here before anything is built.
   release-notes.md                     what to fill in for the release's notes, unless it's there already.
   Silverdash360-<Version>-build.txt    the commits and the runtime it was built from: for us, not for the release.
 
 Attach the three zips to the release, AutoUpdate.zip first. It publishes nothing. It stops when something isn't fit to
 hand out: uncommitted changes, a version that isn't above the last release's, a package built from another commit or
-version, missing native images, a file made for testing, or names the updaters can't take. -Trial says those as
-warnings instead, for zips that stay here. The names inside the zips use /, which every unzip reads (Windows
+version, missing native images, another AutoUpdate.zip than the pinned one, a file made for testing, or names
+the updaters can't take. -Trial says those as warnings instead, for zips that stay here. The names inside the zips use /, which every unzip reads (Windows
 PowerShell's Compress-Archive writes \, which the Silverlight builds' updater can't read).
 
 .EXAMPLE
@@ -35,7 +36,7 @@ param(
     [string]$Out,
     # Take the package already built in bin\Release\xbox.
     [switch]$SkipBuild,
-    # The silverlight-autoupdate branch's zip (AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
+    # The v0.5.1 release's zip (the silverlight-autoupdate branch, AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
     [string]$AutoUpdate,
     # Zips to try, not to hand out: what's wrong is a warning.
     [switch]$Trial
@@ -71,6 +72,22 @@ if ($last -and (ConvertTo-Version $Version) -le (ConvertTo-Version $last.Substri
     Stop-Release "version $Version isn't above the last release, $last"
 }
 
+# AutoUpdate.zip: the one that was released and tried, not a later build of its branch. Another one is a new version of
+# it, released and tried from 0.5.0 on a console first, and pinned here then. Checked first: the build takes a while.
+$autoUpdateVersion = '0.5.1'
+$autoUpdateHash = 'd3174cd96057edcdc22d04c46c362172d33390bee83e40a70f73808a8cec49c8'
+if (-not $AutoUpdate) {
+    Stop-Release 'no AutoUpdate.zip: consoles on 0.5.0 and older need it in every release (-AutoUpdate)'
+} elseif (-not (Test-Path -LiteralPath $AutoUpdate -PathType Leaf)) {
+    throw "there's no $AutoUpdate"
+} else {
+    $AutoUpdate = (Resolve-Path -LiteralPath $AutoUpdate).Path
+    $hash = (Get-FileHash -LiteralPath $AutoUpdate -Algorithm SHA256).Hash.ToLower()
+    if ($hash -ne $autoUpdateHash) {
+        Stop-Release "$AutoUpdate isn't $autoUpdateVersion's: its SHA-256 is $hash, not $autoUpdateHash"
+    }
+}
+
 # The ADK: the ADK360 environment variable, else a clone beside this repo (as the project finds it).
 $adk = if ($env:ADK360) { $env:ADK360 } else { Join-Path (Split-Path -Parent $root) 'Xbox360ADK' }
 if (-not $SkipBuild) {
@@ -80,7 +97,7 @@ if (-not $SkipBuild) {
     try { & (Join-Path $adk 'tools\Build-XboxApp.ps1') -Project $project -Aot }
     finally { $env:Silverdash360Version = $before }
 }
-foreach ($required in 'default.xex', 'Silverdash360.dll', 'files.txt') {
+foreach ($required in 'default.xex', 'Silverdash360.dll', 'files.txt', 'NativeImage.txt') {
     if (-not (Test-Path -LiteralPath (Join-Path $package $required))) { throw "the package in $package has no $required" }
 }
 
@@ -125,25 +142,17 @@ $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
 & $tar -a -c -f $zip -C $package @items
 if ($LASTEXITCODE) { throw 'zipping the package failed' }
 
-# The base package's scripts: with no NativeImage.txt they skip every .ni.dll and delete those beside the files they
-# copy, so the dashboard would start without its images. Comment lines name no runtime file, so the images are copied.
-$extra = Join-Path ([IO.Path]::GetTempPath()) ('sd360-release-' + [Guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory $extra | Out-Null
-try {
-    "# Silverdash360 $Version brings its own runtime: its images fit it, whatever runtime the folder had.`r`n" |
-        Set-Content -LiteralPath (Join-Path $extra 'NativeImage.txt') -Encoding ascii -NoNewline
-    & $tar -a -c -f $legacyZip -C $package @items -C $extra NativeImage.txt
-    if ($LASTEXITCODE) { throw 'zipping the base package update failed' }
+# The base package's scripts take the same zip by another name.
+if (Get-Content -LiteralPath (Join-Path $package 'NativeImage.txt') | Where-Object { $_.Trim() -and $_ -notlike '#*' }) {
+    Stop-Release "the package's NativeImage.txt names a file: the base package's scripts may leave the images out"
 }
-finally { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $extra }
+Copy-Item -LiteralPath $zip $legacyZip
 
 $assets = @($zip, $legacyZip)
 if ($AutoUpdate) {
     $bridge = Join-Path $Out 'AutoUpdate.zip'
-    if ((Resolve-Path -LiteralPath $AutoUpdate).Path -ne $bridge) { Copy-Item -LiteralPath $AutoUpdate $bridge -Force }
+    if ($AutoUpdate -ne $bridge) { Copy-Item -LiteralPath $AutoUpdate $bridge -Force }
     $assets += $bridge
-} else {
-    Stop-Release 'no AutoUpdate.zip: consoles on 0.5.0 and older need it in every release (-AutoUpdate)'
 }
 # What the updaters read: names with /, and the Silverlight one finds Silverdash360.dll at the zip's root.
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -189,6 +198,7 @@ New install, or updating by hand: `Silverdash360-Xbox360-{0}.zip`, the whole das
     Write-Host "$notes to fill in"
 }
 
+if ((Get-FileHash $zip).Hash -ne (Get-FileHash $legacyZip).Hash) { throw "$legacyZip isn't the same as $zip" }
 foreach ($file in $assets) {
     "$((Get-FileHash $file -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $file)" |
         Set-Content "$file.sha256" -Encoding ascii -NoNewline

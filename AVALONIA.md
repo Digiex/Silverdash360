@@ -512,14 +512,16 @@ A release carries three zips, which `tools\Release-Xbox360.ps1 -Version <version
 
 - `Silverdash360-Xbox360-<version>.zip`, the package (the ADK's `package` or `aot` output, rooted at the zip's root),
   which this build's updater takes (`UpdateService.ZipPrefix`). Other platforms' zips can sit beside it.
-- `AutoUpdate.zip`, the same file in every release: the last Silverlight build, 0.5.1, from the `silverlight-autoupdate` branch
+- `AutoUpdate.zip`, the same file in every release (the script has its SHA-256 and takes no other): the last Silverlight
+  build, 0.5.1, from the `silverlight-autoupdate` branch
   (its `AUTOUPDATE.md`). The Silverlight builds' updater (0.5.0 and older) takes a release's first zip by name, which
   this is (GitHub lists assets by name). It installs that like any update; the AutoUpdate build then takes the
   release's Xbox360 zip, downloads it to the drive, unpacks it a file at a time and starts the Avalonia build. On the
   devkit it did so from the hub with a 31 MB AOT package: 32 MB managed at most, 264 MB free at least, images kept.
-- `Silverdash360-<version>.zip`, the same files and a `NativeImage.txt` of comments only, for the Silverlight base
+- `Silverdash360-<version>.zip`, the same zip by another name (the same SHA-256, since 2026-12-22), for the Silverlight base
   package's `install_updates.cmd` and `install_updates.command` (already on people's PCs), which take only a zip of
-  that name (digits and dots, hence the version's). Without a `NativeImage.txt` they skip every `.ni.dll` and delete
+  that name (digits and dots, hence the version's). The package has a `NativeImage.txt` of comments only for them,
+  which nothing else reads: without one they skip every `.ni.dll` and delete
   those beside the files they copy, so the dashboard would start on the JIT; a comment names no runtime file, so the
   images are copied. Tried with the Windows script over the 0.5.0 package (Windows PowerShell 5, a fake GitHub on the
   PC, 2026-12-13): 160 files in, every package file the same as built, the 20 images kept; the Silverlight files left
