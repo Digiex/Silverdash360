@@ -134,7 +134,7 @@
 <li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> 會將各個 zip 建置到 <code>dist</code> 中並進行檢查：所有內容都已提交、版本高於上次發行的版本、套件來自這次提交、原生映像和授權都在其中，並且沒有留下任何測試內容。<code>-Trial</code> 會將發現的問題改為警告，用於只留在您自己 PC 上的 zip。<code>.\tools\Release-Windows.ps1</code> 會以相同的檢查建置 PC 版的 <code>Silverdash360-Windows-&lt;version&gt;.zip</code>（64 位元 Windows，自帶 .NET，並以 <code>files.txt</code> 列出每個檔案）；PC 版的更新程式只接受這一個。</li>
 <li>填寫 <code>dist\release-notes.md</code>。0.5.0 的更新畫面會以純文字顯示前 12 行，因此要先寫更新如何進行。</li>
 <li>為提交加上 <code>v&lt;version&gt;</code> 標籤，推送標籤，並將發行建立為草稿，附上四個 zip 及其 <code>.sha256</code> 檔案。檢查依名稱排序時 <code>AutoUpdate.zip</code> 是否排在第一個：0.5.0 會使用它遇到的第一個 zip。</li>
-<li>公開之前先試用：在 PC 上執行一個像 GitHub 那樣回應的伺服器，並在主機上以其位址執行 <code>update.check</code>（0.5.1 上為 <code>update.url</code>，請參閱 <code>AUTOUPDATE.md</code>）。</li>
+<li>公開之前先試用：在 PC 上執行一個像 GitHub 那樣回應的伺服器，並在主機上以其位址執行 <code>update.check</code>（0.5.2 上為 <code>update.url</code>，請參閱 <code>AUTOUPDATE.md</code>）。</li>
 <li>發布草稿。請保留 <code>Silverdash360-&lt;version&gt;-build.txt</code>：其中記錄了建置此版本所用的提交和執行階段。</li>
 </ol>
 <h2 id="the-documentation">文件<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>

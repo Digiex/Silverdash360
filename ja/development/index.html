@@ -134,7 +134,7 @@
 <li><code>.\tools\Release-Xbox360.ps1 -AutoUpdate &lt;AutoUpdate.zip&gt;</code> は、zip を <code>dist</code> にビルドして確認します: すべてコミット済みであること、バージョンが前回のリリースより高いこと、パッケージがこのコミットのものであること、ネイティブ イメージとライセンスがそろっていること、テストで使ったものが残っていないこと。<code>-Trial</code> は、見つかった問題を警告に変えます。自分の PC にとどめる zip 用です。<code>.\tools\Release-Windows.ps1</code> は、同じ確認をして PC 用の <code>Silverdash360-Windows-&lt;version&gt;.zip</code> (専用の .NET が付いた 64 ビット Windows 用で、<code>files.txt</code> にすべてのファイル名が書かれています) をビルドします。PC 用ビルドのアップデート機能は、この zip だけを受け付けます。</li>
 <li><code>dist\release-notes.md</code> を書きます。0.5.0 のアップデート画面は最初の 12 行をプレーン テキストで表示するので、アップデートがどう進むかを先頭に書きます。</li>
 <li>コミットに <code>v&lt;version&gt;</code> のタグを付けてプッシュし、4 つの zip とその <code>.sha256</code> ファイルを付けて、リリースを下書きとして作ります。名前順で <code>AutoUpdate.zip</code> が最初になることを確認してください: 0.5.0 は最初に見つけた zip を使います。</li>
-<li>公開前に試します: GitHub と同じように応答するサーバーを PC で動かし、本体でそのアドレスを付けて <code>update.check</code> を実行します (0.5.1 では <code>update.url</code>。<code>AUTOUPDATE.md</code> を参照)。</li>
+<li>公開前に試します: GitHub と同じように応答するサーバーを PC で動かし、本体でそのアドレスを付けて <code>update.check</code> を実行します (0.5.2 では <code>update.url</code>。<code>AUTOUPDATE.md</code> を参照)。</li>
 <li>下書きを公開します。<code>Silverdash360-&lt;version&gt;-build.txt</code> は保管しておいてください: リリースのビルドに使ったコミットとランタイムが書かれています。</li>
 </ol>
 <h2 id="the-documentation">ドキュメント<a class="headerlink" href="#the-documentation" title="Permanent link">¶</a></h2>
