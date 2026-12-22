@@ -119,7 +119,7 @@ A `Data` mappában lévő beállításaid megmaradnak. A `bak` csak a legutóbbi
 
 ### A 0.5.0-ra, a silverlightos verzióra { #going-back-to-050 }
 
-A 0.5.0-s vagy régebbi verzióról való átállás után a `bak` mappában teljes egészében ott van a 0.5.1, az utolsó silverlightos verzió: a fenti lépésekkel újra elindul. A frissítési képernyőjén felajánlja az új verziót, ahol a **Verzió kihagyása** eléri, hogy ne kérdezzen többet. Az új verzió saját első frissítése után már nincs a `bak` mappában. Azután a régi alapcsomagot másold fel a [kiadások](https://github.com/Digiex/Silverdash360/releases) között található `Silverdash360-0.5.0.zip` tartalmával együtt egy külön mappába, ne az új verzióra.
+A 0.5.0-s vagy régebbi verzióról való átállás után a `bak` mappában teljes egészében ott van a 0.5.2, az utolsó silverlightos verzió: a fenti lépésekkel újra elindul. A frissítési képernyőjén felajánlja az új verziót, ahol a **Verzió kihagyása** eléri, hogy ne kérdezzen többet. Az új verzió saját első frissítése után már nincs a `bak` mappában. Azután a régi alapcsomagot másold fel a [kiadások](https://github.com/Digiex/Silverdash360/releases) között található `Silverdash360-0.5.0.zip` tartalmával együtt egy külön mappába, ne az új verzióra.
 
 ## A xeniában { #in-xenia }
 

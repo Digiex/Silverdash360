@@ -22,12 +22,12 @@ Zastępowane pliki oraz biblioteki, których nowa wersja już nie używa, trafia
 
 Wersje do 0.5.0 działają na platformie Silverlight. Ich aktualizator nie może zainstalować nowej wersji bezpośrednio, więc odbywa się to w dwóch krokach, obu automatycznych:
 
-1. Stara wersja proponuje aktualizację jak zwykle. **Aktualizuj teraz** instaluje `AutoUpdate.zip` z wydania, czyli ostatnią wersję na Silverlight (0.5.1), której jedynym zadaniem jest przejście dalej, i uruchamia ją.
-2. Kilka sekund po pojawieniu się huba 0.5.1 pobiera `Silverdash360-Xbox360-<version>.zip`, instaluje go bez pytania i uruchamia nową wersję. Trwa to minutę lub dwie, dłużej z dysku USB.
+1. Stara wersja proponuje aktualizację jak zwykle. **Aktualizuj teraz** instaluje `AutoUpdate.zip` z wydania, czyli ostatnią wersję na Silverlight (0.5.2), której jedynym zadaniem jest przejście dalej, i uruchamia ją.
+2. Kilka sekund po pojawieniu się huba 0.5.2 pobiera `Silverdash360-Xbox360-<version>.zip`, instaluje go bez pytania i uruchamia nową wersję. Trwa to minutę lub dwie, dłużej z dysku USB.
 
-Jeśli przeszedłeś na 0.5.1, zanim ukazała się nowa wersja, proponuje ją jak każdą aktualizację, z wyborami opisanymi wyżej.
+Jeśli masz już 0.5.1, nie potrafi ona pobrać nowej wersji: [zaktualizuj ręcznie](#updating-by-hand). Twoje ustawienia pozostaną.
 
-Zostaw konsolę w spokoju, dopóki nowa wersja się nie uruchomi. Jeśli coś pójdzie nie tak, na przykład zerwie się połączenie z siecią, 0.5.1 informuje o tym i działa dalej. Przy następnym uruchomieniu pokazuje ekran aktualizacji, a **Aktualizuj teraz** na nim próbuje ponownie. Jeśli podczas przejścia Silverdash360 zamknie się, zamiast uruchomić się ponownie, uruchom go samodzielnie: kontynuuje od miejsca, w którym przerwał.
+Zostaw konsolę w spokoju, dopóki nowa wersja się nie uruchomi. Jeśli coś pójdzie nie tak, na przykład zerwie się połączenie z siecią, 0.5.2 informuje o tym i działa dalej. Przy następnym uruchomieniu pokazuje ekran aktualizacji, a **Aktualizuj teraz** na nim próbuje ponownie. Jeśli podczas przejścia Silverdash360 zamknie się, zamiast uruchomić się ponownie, uruchom go samodzielnie: kontynuuje od miejsca, w którym przerwał.
 
 Jeśli ekran pozostaje czarny lub zamrożony przez ponad dwie minuty, gdy jedna wersja uruchamia następną, wyłącz konsolę i włącz ją ponownie; przejście będzie kontynuowane samo. Zdarzało się to na konsolach, które uruchamiają Silverdash360 przez DashLaunch i ładują wtyczkę stealth (Proto).
 

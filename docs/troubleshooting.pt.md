@@ -119,7 +119,7 @@ Suas configurações em `Data` ficam. `bak` guarda só a última versão, até a
 
 ### Para a 0.5.0, a versão Silverlight { #going-back-to-050 }
 
-Depois da mudança da 0.5.0 ou anterior, `bak` tem a 0.5.1, a última versão Silverlight, inteira: os passos acima a iniciam de novo. Ela oferece a versão nova na tela de atualização, onde **Ignorar esta versão** faz ela parar de perguntar. Ela some de `bak` depois da primeira atualização da própria versão nova. Depois disso, copie o pacote base antigo com o `Silverdash360-0.5.0.zip` das [versões publicadas](https://github.com/Digiex/Silverdash360/releases) para uma pasta só dele, não por cima da versão nova.
+Depois da mudança da 0.5.0 ou anterior, `bak` tem a 0.5.2, a última versão Silverlight, inteira: os passos acima a iniciam de novo. Ela oferece a versão nova na tela de atualização, onde **Ignorar esta versão** faz ela parar de perguntar. Ela some de `bak` depois da primeira atualização da própria versão nova. Depois disso, copie o pacote base antigo com o `Silverdash360-0.5.0.zip` das [versões publicadas](https://github.com/Digiex/Silverdash360/releases) para uma pasta só dele, não por cima da versão nova.
 
 ## No xenia { #in-xenia }
 

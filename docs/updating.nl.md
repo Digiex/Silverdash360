@@ -22,12 +22,12 @@ De bestanden die het vervangt, en bibliotheken die de nieuwe versie niet meer ge
 
 Versies tot en met 0.5.0 draaien op Silverlight. Hun updatefunctie kan de nieuwe versie niet rechtstreeks installeren, dus het gaat in twee stappen, die allebei vanzelf gaan:
 
-1. De oude versie biedt de update aan zoals gewoonlijk. **Nu bijwerken** installeert `AutoUpdate.zip` van de release, een laatste Silverlight-versie (0.5.1) die alleen dient om over te stappen, en start die.
-2. Een paar seconden nadat de hub verschijnt, downloadt 0.5.1 `Silverdash360-Xbox360-<version>.zip`, installeert dat zonder iets te vragen en start de nieuwe versie. Dat duurt een minuut of twee, en langer vanaf een USB-station.
+1. De oude versie biedt de update aan zoals gewoonlijk. **Nu bijwerken** installeert `AutoUpdate.zip` van de release, een laatste Silverlight-versie (0.5.2) die alleen dient om over te stappen, en start die.
+2. Een paar seconden nadat de hub verschijnt, downloadt 0.5.2 `Silverdash360-Xbox360-<version>.zip`, installeert dat zonder iets te vragen en start de nieuwe versie. Dat duurt een minuut of twee, en langer vanaf een USB-station.
 
-Als je al op 0.5.1 zat voordat de nieuwe versie uit was, biedt het die aan zoals elke update, met de keuzes hierboven.
+Als je al 0.5.1 hebt, kan die de nieuwe versie niet downloaden: [werk in plaats daarvan met de hand bij](#updating-by-hand). Je instellingen blijven behouden.
 
-Laat de console met rust tot de nieuwe versie start. Als er iets misgaat, zoals een netwerkverbinding die wegvalt, meldt 0.5.1 dat en blijft het draaien. De volgende keer dat het start, toont het het updatescherm, en **Nu bijwerken** daar probeert het opnieuw. Als Silverdash360 tijdens de overstap sluit in plaats van opnieuw te starten, start het dan zelf: het gaat verder waar het was.
+Laat de console met rust tot de nieuwe versie start. Als er iets misgaat, zoals een netwerkverbinding die wegvalt, meldt 0.5.2 dat en blijft het draaien. De volgende keer dat het start, toont het het updatescherm, en **Nu bijwerken** daar probeert het opnieuw. Als Silverdash360 tijdens de overstap sluit in plaats van opnieuw te starten, start het dan zelf: het gaat verder waar het was.
 
 Als het scherm langer dan twee minuten zwart of bevroren blijft wanneer de ene versie de volgende start, zet de console dan uit en weer aan; de overstap gaat vanzelf verder. Dit is gezien op consoles die Silverdash360 met DashLaunch starten en een stealth-plug-in (Proto) laden.
 

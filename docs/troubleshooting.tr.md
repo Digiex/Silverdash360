@@ -119,7 +119,7 @@ Bir güncelleştirme, yerini aldığı sürümü `default.xex` dosyasının yan�
 
 ### Silverlight sürümü olan 0.5.0'a { #going-back-to-050 }
 
-0.5.0 veya daha eskisinden geçişten sonra `bak`, son Silverlight sürümü olan 0.5.1'i eksiksiz tutar: yukarıdaki adımlar onu yeniden başlatır. Yeni sürümü güncelleştirme ekranında sunar; oradaki **Bu sürümü atla** yeniden sormasını engeller. Yeni sürümün kendi ilk güncelleştirmesinden sonra `bak` içinde artık bulunmaz. Ondan sonra, eski temel paketi [sürümler](https://github.com/Digiex/Silverdash360/releases) sayfasındaki `Silverdash360-0.5.0.zip` ile birlikte yeni sürümün üzerine değil, kendine ait bir klasöre kopyalayın.
+0.5.0 veya daha eskisinden geçişten sonra `bak`, son Silverlight sürümü olan 0.5.2'yi eksiksiz tutar: yukarıdaki adımlar onu yeniden başlatır. Yeni sürümü güncelleştirme ekranında sunar; oradaki **Bu sürümü atla** yeniden sormasını engeller. Yeni sürümün kendi ilk güncelleştirmesinden sonra `bak` içinde artık bulunmaz. Ondan sonra, eski temel paketi [sürümler](https://github.com/Digiex/Silverdash360/releases) sayfasındaki `Silverdash360-0.5.0.zip` ile birlikte yeni sürümün üzerine değil, kendine ait bir klasöre kopyalayın.
 
 ## xenia'da { #in-xenia }
 

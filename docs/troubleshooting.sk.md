@@ -119,7 +119,7 @@ Vaše nastavenia v `Data` zostanú. `bak` uchováva len poslednú verziu, a to d
 
 ### Na 0.5.0, verziu pre Silverlight { #going-back-to-050 }
 
-Po prechode z verzie 0.5.0 alebo staršej obsahuje `bak` celú verziu 0.5.1, poslednú pre Silverlight: kroky vyššie ju znova spustia. Na svojej obrazovke aktualizácie ponúka novú verziu a **Preskočiť túto verziu** tam zabezpečí, že sa prestane pýtať. Z priečinka `bak` zmizne po prvej aktualizácii samotnej novej verzie. Potom skopírujte starý základný balík so `Silverdash360-0.5.0.zip` z [vydaní](https://github.com/Digiex/Silverdash360/releases) do vlastného priečinka, nie cez novú verziu.
+Po prechode z verzie 0.5.0 alebo staršej obsahuje `bak` celú verziu 0.5.2, poslednú pre Silverlight: kroky vyššie ju znova spustia. Na svojej obrazovke aktualizácie ponúka novú verziu a **Preskočiť túto verziu** tam zabezpečí, že sa prestane pýtať. Z priečinka `bak` zmizne po prvej aktualizácii samotnej novej verzie. Potom skopírujte starý základný balík so `Silverdash360-0.5.0.zip` z [vydaní](https://github.com/Digiex/Silverdash360/releases) do vlastného priečinka, nie cez novú verziu.
 
 ## V emulátore xenia { #in-xenia }
 

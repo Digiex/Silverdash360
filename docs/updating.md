@@ -22,12 +22,12 @@ The files it replaces, and libraries the new version no longer uses, go into a `
 
 Versions up to 0.5.0 run on Silverlight. Their updater can't install the new version directly, so it takes two steps, both by themselves:
 
-1. The old version offers the update as usual. **Update now** installs `AutoUpdate.zip` from the release, a last Silverlight version (0.5.1) whose only job is to move on, and starts it.
-2. A few seconds after the hub shows, 0.5.1 downloads `Silverdash360-Xbox360-<version>.zip`, installs it without asking and starts the new version. It takes a minute or two, longer from a USB drive.
+1. The old version offers the update as usual. **Update now** installs `AutoUpdate.zip` from the release, a last Silverlight version (0.5.2) whose only job is to move on, and starts it.
+2. A few seconds after the hub shows, 0.5.2 downloads `Silverdash360-Xbox360-<version>.zip`, installs it without asking and starts the new version. It takes a minute or two, longer from a USB drive.
 
-If you moved to 0.5.1 before the new version was out, it offers it as any update, with the choices above.
+If you already have 0.5.1, it can't download the new version: [update by hand](#updating-by-hand) instead. Your settings stay.
 
-Leave the console alone until the new version starts. If something goes wrong, such as the network dropping, 0.5.1 says so and keeps running. The next time it starts, it shows the update screen, and **Update now** there tries again. If Silverdash360 closes during the move instead of starting again, start it yourself: it goes on from where it was.
+Leave the console alone until the new version starts. If something goes wrong, such as the network dropping, 0.5.2 says so and keeps running. The next time it starts, it shows the update screen, and **Update now** there tries again. If Silverdash360 closes during the move instead of starting again, start it yourself: it goes on from where it was.
 
 If the screen stays black or frozen for more than two minutes when a version starts the next, turn the console off and on again; the move goes on by itself. This has been seen on consoles that start Silverdash360 with DashLaunch and load a stealth plugin (Proto).
 

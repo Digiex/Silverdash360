@@ -119,7 +119,7 @@ Innstillingene dine i `Data` blir værende. `bak` har bare den forrige versjonen
 
 ### Til 0.5.0, Silverlight-versjonen { #going-back-to-050 }
 
-Etter overgangen fra 0.5.0 eller eldre inneholder `bak` hele 0.5.1, den siste Silverlight-versjonen: stegene ovenfor starter den igjen. Den tilbyr den nye versjonen på oppdateringsskjermen sin, der **Hopp over denne versjonen** gjør at den slutter å spørre. Den er borte fra `bak` etter den nye versjonens egen første oppdatering. Etter det kopierer du den gamle grunnpakken med `Silverdash360-0.5.0.zip` fra [utgivelsene](https://github.com/Digiex/Silverdash360/releases) til en egen mappe, ikke over den nye versjonen.
+Etter overgangen fra 0.5.0 eller eldre inneholder `bak` hele 0.5.2, den siste Silverlight-versjonen: stegene ovenfor starter den igjen. Den tilbyr den nye versjonen på oppdateringsskjermen sin, der **Hopp over denne versjonen** gjør at den slutter å spørre. Den er borte fra `bak` etter den nye versjonens egen første oppdatering. Etter det kopierer du den gamle grunnpakken med `Silverdash360-0.5.0.zip` fra [utgivelsene](https://github.com/Digiex/Silverdash360/releases) til en egen mappe, ikke over den nye versjonen.
 
 ## I xenia { #in-xenia }
 

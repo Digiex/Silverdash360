@@ -22,12 +22,12 @@ Os arquivos que ele substitui, e as bibliotecas de código que a versão nova n�
 
 As versões até a 0.5.0 rodam no Silverlight. O atualizador delas não consegue instalar a versão nova diretamente, então isso leva duas etapas, ambas automáticas:
 
-1. A versão antiga oferece a atualização normalmente. **Atualizar agora** instala o `AutoUpdate.zip` da versão publicada, uma última versão Silverlight (0.5.1) cuja única função é passar para a nova, e a inicia.
-2. Alguns segundos depois de o hub aparecer, a 0.5.1 baixa o `Silverdash360-Xbox360-<version>.zip`, instala-o sem perguntar e inicia a versão nova. Isso leva um ou dois minutos, mais em uma unidade USB.
+1. A versão antiga oferece a atualização normalmente. **Atualizar agora** instala o `AutoUpdate.zip` da versão publicada, uma última versão Silverlight (0.5.2) cuja única função é passar para a nova, e a inicia.
+2. Alguns segundos depois de o hub aparecer, a 0.5.2 baixa o `Silverdash360-Xbox360-<version>.zip`, instala-o sem perguntar e inicia a versão nova. Isso leva um ou dois minutos, mais em uma unidade USB.
 
-Se você passou para a 0.5.1 antes de a versão nova sair, ela a oferece como qualquer atualização, com as opções acima.
+Se você já tem a 0.5.1, ela não consegue baixar a versão nova: [atualize manualmente](#updating-by-hand). Suas configurações são mantidas.
 
-Não mexa no console até a versão nova iniciar. Se algo der errado, como a rede cair, a 0.5.1 avisa e continua rodando. Na próxima vez que ela iniciar, ela mostra a tela de atualização, e **Atualizar agora** ali tenta de novo. Se o Silverdash360 fechar durante a mudança em vez de iniciar de novo, inicie-o você mesmo: ele continua de onde estava.
+Não mexa no console até a versão nova iniciar. Se algo der errado, como a rede cair, a 0.5.2 avisa e continua rodando. Na próxima vez que ela iniciar, ela mostra a tela de atualização, e **Atualizar agora** ali tenta de novo. Se o Silverdash360 fechar durante a mudança em vez de iniciar de novo, inicie-o você mesmo: ele continua de onde estava.
 
 Se a tela ficar preta ou congelada por mais de dois minutos quando uma versão inicia a próxima, desligue o console e ligue-o de novo; a mudança continua sozinha. Isso já foi visto em consoles que iniciam o Silverdash360 com o DashLaunch e carregam um plugin de stealth (Proto).
 

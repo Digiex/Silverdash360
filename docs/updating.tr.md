@@ -22,12 +22,12 @@ Değiştirdiği dosyalar ve yeni sürümün artık kullanmadığı kitaplıklar,
 
 0.5.0'a kadar olan sürümler Silverlight üzerinde çalışır. Güncelleştiricileri yeni sürümü doğrudan yükleyemez, bu yüzden geçiş, ikisi de kendiliğinden olan iki adımda yapılır:
 
-1. Eski sürüm güncelleştirmeyi her zamanki gibi sunar. **Şimdi güncelleştir**, sürümün `AutoUpdate.zip` dosyasını, yani tek işi geçişi yapmak olan son bir Silverlight sürümünü (0.5.1) yükler ve başlatır.
-2. Ana ekran göründükten birkaç saniye sonra 0.5.1, `Silverdash360-Xbox360-<version>.zip` dosyasını indirir, sormadan yükler ve yeni sürümü başlatır. Bu bir iki dakika, USB sürücüden daha uzun sürer.
+1. Eski sürüm güncelleştirmeyi her zamanki gibi sunar. **Şimdi güncelleştir**, sürümün `AutoUpdate.zip` dosyasını, yani tek işi geçişi yapmak olan son bir Silverlight sürümünü (0.5.2) yükler ve başlatır.
+2. Ana ekran göründükten birkaç saniye sonra 0.5.2, `Silverdash360-Xbox360-<version>.zip` dosyasını indirir, sormadan yükler ve yeni sürümü başlatır. Bu bir iki dakika, USB sürücüden daha uzun sürer.
 
-0.5.1'e yeni sürüm çıkmadan önce geçtiyseniz, yeni sürümü yukarıdaki seçeneklerle herhangi bir güncelleştirme gibi sunar.
+Zaten 0.5.1 kullanıyorsanız, bu sürüm yenisini indiremez: bunun yerine [elle güncelleştirin](#updating-by-hand). Ayarlarınız kalır.
 
-Yeni sürüm başlayana kadar konsola dokunmayın. Ağın kesilmesi gibi bir sorun çıkarsa 0.5.1 bunu bildirir ve çalışmaya devam eder. Bir sonraki başlatılışında güncelleştirme ekranını gösterir ve oradaki **Şimdi güncelleştir** yeniden dener. Silverdash360 geçiş sırasında yeniden başlamak yerine kapanırsa onu kendiniz başlatın: kaldığı yerden devam eder.
+Yeni sürüm başlayana kadar konsola dokunmayın. Ağın kesilmesi gibi bir sorun çıkarsa 0.5.2 bunu bildirir ve çalışmaya devam eder. Bir sonraki başlatılışında güncelleştirme ekranını gösterir ve oradaki **Şimdi güncelleştir** yeniden dener. Silverdash360 geçiş sırasında yeniden başlamak yerine kapanırsa onu kendiniz başlatın: kaldığı yerden devam eder.
 
 Bir sürüm sonrakini başlatırken ekran iki dakikadan uzun süre siyah veya donmuş kalırsa konsolu kapatıp yeniden açın; geçiş kendiliğinden devam eder. Bu, Silverdash360'ı DashLaunch ile başlatan ve bir stealth eklentisi (Proto) yükleyen konsollarda görülmüştür.
 

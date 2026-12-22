@@ -119,7 +119,7 @@ Asetuksesi `Data`-kansiossa säilyvät. `bak` säilyttää vain edellisen versio
 
 ### Versioon 0.5.0, Silverlight-versioon { #going-back-to-050 }
 
-Kun olet siirtynyt versiosta 0.5.0 tai vanhemmasta, `bak` sisältää kokonaisena version 0.5.1, viimeisen Silverlight-version: yllä olevat vaiheet käynnistävät sen taas. Se tarjoaa uutta versiota päivitysnäytöllään, jossa **Ohita tämä versio** estää sitä kysymästä. Se katoaa `bak`-kansiosta uuden version oman ensimmäisen päivityksen myötä. Kopioi sen jälkeen vanha peruspaketti ja `Silverdash360-0.5.0.zip` [julkaisuista](https://github.com/Digiex/Silverdash360/releases) omaan kansioonsa, ei uuden version päälle.
+Kun olet siirtynyt versiosta 0.5.0 tai vanhemmasta, `bak` sisältää kokonaisena version 0.5.2, viimeisen Silverlight-version: yllä olevat vaiheet käynnistävät sen taas. Se tarjoaa uutta versiota päivitysnäytöllään, jossa **Ohita tämä versio** estää sitä kysymästä. Se katoaa `bak`-kansiosta uuden version oman ensimmäisen päivityksen myötä. Kopioi sen jälkeen vanha peruspaketti ja `Silverdash360-0.5.0.zip` [julkaisuista](https://github.com/Digiex/Silverdash360/releases) omaan kansioonsa, ei uuden version päälle.
 
 ## Xeniassa { #in-xenia }
 
