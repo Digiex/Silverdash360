@@ -274,7 +274,7 @@ namespace Silverdash360.Services.Ftp
         private void EnterPassive(bool extended)
         {
             ClosePassive();
-            passive = NetSockets.Listen(0, 1);
+            passive = NetSockets.ListenAnywhere(1);
             int port = passive.LocalPort();
             // Clients connect back to the address they reached us on. The
             // console reports 0.0.0.0 for it, so take its own address then.

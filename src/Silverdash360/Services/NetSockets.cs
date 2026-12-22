@@ -16,7 +16,33 @@ namespace Silverdash360.Services
     {
         public const int Slice = 250;
 
-        /// <summary>A TCP socket listening on every address at port, 0 for any free one.</summary>
+        // The ports ListenAnywhere takes in turn, the first by the time, so a new start doesn't begin where the last did.
+        private const int FirstOwnPort = 50000, OwnPorts = 10000;
+        private static int nextOwnPort = (Environment.TickCount & int.MaxValue) % OwnPorts;
+
+        /// <summary>
+        /// A TCP socket listening on every address at a port of its own, for one connection a client is told of
+        /// (<see cref="LocalPort"/> says which). Port 0 isn't used for it: .NET binds with SO_REUSEADDR, and the
+        /// console then gives out ports that are in use too, whose connections go to whatever had them first. On a
+        /// retail console 1025 is one, and one FTP transfer in 230 got it and stalled.
+        /// </summary>
+        public static Socket ListenAnywhere(int backlog)
+        {
+            for (int tries = 1; ; tries++)
+            {
+                int port = FirstOwnPort + (int)((uint)System.Threading.Interlocked.Increment(ref nextOwnPort) % OwnPorts);
+                try
+                {
+                    return Listen(port, backlog);
+                }
+                catch (IOException) when (tries < 20)
+                {
+                    // Taken: the next one.
+                }
+            }
+        }
+
+        /// <summary>A TCP socket listening on every address at port.</summary>
         public static Socket Listen(int port, int backlog)
         {
             Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
