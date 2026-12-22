@@ -376,7 +376,7 @@ namespace Silverdash360.Services
         // with a redirect to its file storage, which Download (which sends no headers of its own) then fetches.
         private string Download(Release release, string stage, Action<double> done)
         {
-            string url = Http.Offline(new Uri(release.ZipUrl)).ToString();
+            string url = Http.Offline(new Uri(release.ZipUrl)).AbsoluteUri;
             using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 600, FollowRedirects = false })
             {
                 HttpsResponse asked = client.Send("GET", url,
@@ -386,7 +386,8 @@ namespace Silverdash360.Services
                 {
                     throw new IOException(Strings.Format("Update.GitHubStatus", asked.Status));
                 }
-                url = Http.Offline(new Uri(new Uri(url), location)).ToString();
+                // Not ToString, which writes GitHub's %20 as a space, and https360 turns the URL down.
+                url = Http.Offline(new Uri(new Uri(url), location)).AbsoluteUri;
             }
             string path = stage + "/" + ZipName;
             // https360 writes the file without telling how far it's got, so how much of it is on the drive is the
