@@ -32,7 +32,7 @@ A PC-s verzió külön projekt (lásd: [PC-n](pc.md#building-it)). Az [AVALONIA.
 4. A `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` a `dist` mappába készíti el a zipeket, és ellenőrzi őket: minden commitolva van, a verzió magasabb az előző kiadásénál, a csomag ebből a commitból való, a natív képei és a licencei megvannak, és nem maradt benne semmi egy tesztből. A `-Trial` figyelmeztetéssé alakítja, amit talál, olyan zipekhez, amelyek a PC-den maradnak. A `.\tools\Release-Windows.ps1` a PC-s zipet készíti el, a `Silverdash360-Windows-<version>.zip` fájlt (64 bites Windowsra, saját .NET-tel és az összes fájlt megnevező `files.txt` fájllal), ugyanezekkel az ellenőrzésekkel; a PC-s build frissítője csak ezt fogadja el.
 5. Töltsd ki a `dist\release-notes.md` fájlt. A 0.5.0 frissítési képernyője az első 12 sort mutatja egyszerű szövegként, ezért az jöjjön először, hogyan zajlik a frissítés.
 6. Lásd el a commitot a `v<version>` címkével, pushold a címkét, és készíts a kiadásból piszkozatot a négy zippel és a hozzájuk tartozó `.sha256` fájlokkal. Ellenőrizd, hogy név szerint az `AutoUpdate.zip` az első: a 0.5.0 az első zipet veszi, amelyet talál.
-7. Próbáld ki, mielőtt nyilvános lenne: egy kiszolgáló a PC-n, amely úgy válaszol, mint a GitHub, és az `update.check` ennek a címével egy konzolon (a 0.5.1-en `update.url`, lásd: `AUTOUPDATE.md`).
+7. Próbáld ki, mielőtt nyilvános lenne: egy kiszolgáló a PC-n, amely úgy válaszol, mint a GitHub, és az `update.check` ennek a címével egy konzolon (a 0.5.2-en `update.url`, lásd: `AUTOUPDATE.md`).
 8. Tedd közzé a piszkozatot. Őrizd meg a `Silverdash360-<version>-build.txt` fájlt: benne vannak a commitok és az a runtime, amelyekből a kiadás készült.
 
 ## A dokumentáció { #the-documentation }

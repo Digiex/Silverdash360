@@ -32,7 +32,7 @@ The version for a PC is a project of its own: see [On a PC](pc.md#building-it). 
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` builds the zips into `dist` and checks them: everything committed, the version above the last release's, the package of this commit, its native images and licenses there, nothing left from a test in it. `-Trial` turns what it finds into warnings, for zips that stay on your PC. `.\tools\Release-Windows.ps1` builds the PC's, `Silverdash360-Windows-<version>.zip` (64-bit Windows with its own .NET, and `files.txt` naming every file), with the same checks; the PC build's updater takes only that one.
 5. Fill in `dist\release-notes.md`. The update screen of 0.5.0 shows the first 12 lines as plain text, so how the update goes comes first.
 6. Tag the commit `v<version>`, push the tag, and make the release a draft with the four zips and their `.sha256` files. Check that `AutoUpdate.zip` is the first by name: 0.5.0 takes the first zip there is.
-7. Try it before it's public: a server on the PC that answers as GitHub does, and `update.check` with its address on a console (`update.url` on 0.5.1, see `AUTOUPDATE.md`).
+7. Try it before it's public: a server on the PC that answers as GitHub does, and `update.check` with its address on a console (`update.url` on 0.5.2, see `AUTOUPDATE.md`).
 8. Publish the draft. Keep `Silverdash360-<version>-build.txt`: it has the commits and the runtime the release was built from.
 
 ## The documentation

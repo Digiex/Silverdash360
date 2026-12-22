@@ -32,7 +32,7 @@ De versie voor een pc is een eigen project: zie [Op een pc](pc.md#building-it). 
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` bouwt de zips in `dist` en controleert ze: alles gecommit, de versie hoger dan die van de laatste release, het pakket van deze commit, de native images en licenties ervan aanwezig, niets van een test erin achtergebleven. `-Trial` maakt van wat het vindt waarschuwingen, voor zips die op je pc blijven. `.\tools\Release-Windows.ps1` bouwt die voor de pc, `Silverdash360-Windows-<version>.zip` (64-bits Windows met een eigen .NET, en `files.txt` dat elk bestand noemt), met dezelfde controles; de updater van de pc-build neemt alleen die.
 5. Vul `dist\release-notes.md` in. Het updatescherm van 0.5.0 toont de eerste 12 regels als platte tekst, dus hoe de update verloopt komt eerst.
 6. Tag de commit met `v<version>`, push de tag en maak van de release een concept met de vier zips en hun `.sha256`-bestanden. Controleer of `AutoUpdate.zip` op naam de eerste is: 0.5.0 neemt de eerste zip die er is.
-7. Probeer hem uit voordat hij openbaar is: een server op de pc die antwoordt zoals GitHub, en `update.check` met het adres ervan op een console (`update.url` op 0.5.1, zie `AUTOUPDATE.md`).
+7. Probeer hem uit voordat hij openbaar is: een server op de pc die antwoordt zoals GitHub, en `update.check` met het adres ervan op een console (`update.url` op 0.5.2, zie `AUTOUPDATE.md`).
 8. Publiceer het concept. Bewaar `Silverdash360-<version>-build.txt`: daarin staan de commits en de runtime waaruit de release is gebouwd.
 
 ## De documentatie { #the-documentation }

@@ -13,7 +13,7 @@ the package already in bin\Release\xbox), then writes to -Out (dist\ by default)
                                        images only when the zip has a NativeImage.txt and none of its lines names a
                                        runtime file that differs: the package's has only a comment.
 
-  AutoUpdate.zip                       the last Silverlight build (-AutoUpdate), the same in every release: 0.5.1's zip,
+  AutoUpdate.zip                       the last Silverlight build (-AutoUpdate), the same in every release: 0.5.2's zip,
                                        checked against its SHA-256 here before anything is built.
   release-notes.md                     what to fill in for the release's notes, unless it's there already.
   Silverdash360-<Version>-build.txt    the commits and the runtime it was built from: for us, not for the release.
@@ -36,7 +36,7 @@ param(
     [string]$Out,
     # Take the package already built in bin\Release\xbox.
     [switch]$SkipBuild,
-    # The v0.5.1 release's zip (the silverlight-autoupdate branch, AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
+    # 0.5.2's zip (the silverlight-autoupdate branch, AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
     [string]$AutoUpdate,
     # Zips to try, not to hand out: what's wrong is a warning.
     [switch]$Trial
@@ -74,8 +74,8 @@ if ($last -and (ConvertTo-Version $Version) -le (ConvertTo-Version $last.Substri
 
 # AutoUpdate.zip: the one that was released and tried, not a later build of its branch. Another one is a new version of
 # it, released and tried from 0.5.0 on a console first, and pinned here then. Checked first: the build takes a while.
-$autoUpdateVersion = '0.5.1'
-$autoUpdateHash = 'd3174cd96057edcdc22d04c46c362172d33390bee83e40a70f73808a8cec49c8'
+$autoUpdateVersion = '0.5.2'
+$autoUpdateHash = '5d3276a9a5981180f34eb142c776033daff838234719728ed3568c944729b62d'
 if (-not $AutoUpdate) {
     Stop-Release 'no AutoUpdate.zip: consoles on 0.5.0 and older need it in every release (-AutoUpdate)'
 } elseif (-not (Test-Path -LiteralPath $AutoUpdate -PathType Leaf)) {

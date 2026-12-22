@@ -32,7 +32,7 @@ Versionen för dator är ett eget projekt: se [På en dator](pc.md#building-it).
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` bygger zip-filerna i `dist` och kontrollerar dem: att allt är committat, att versionsnumret är högre än den förra versionens, att paketet är från denna commit, att dess native images och licenser finns där och att inget från ett test är kvar i det. `-Trial` gör om det den hittar till varningar, för zip-filer som stannar på din dator. `.\tools\Release-Windows.ps1` bygger datorns, `Silverdash360-Windows-<version>.zip` (64-bitars Windows med sin egen .NET, och `files.txt` som namnger varje fil), med samma kontroller; datorversionens uppdatering tar bara den.
 5. Fyll i `dist\release-notes.md`. Uppdateringsskärmen i 0.5.0 visar de första 12 raderna som oformaterad text, så hur uppdateringen går till kommer först.
 6. Tagga committen `v<version>`, pusha taggen och gör versionen till ett utkast med de fyra zip-filerna och deras `.sha256`-filer. Kontrollera att `AutoUpdate.zip` är den första i namnordning: 0.5.0 tar den första zip-fil som finns.
-7. Prova den innan den är offentlig: en server på datorn som svarar som GitHub gör, och `update.check` med dess adress på en konsol (`update.url` i 0.5.1, se `AUTOUPDATE.md`).
+7. Prova den innan den är offentlig: en server på datorn som svarar som GitHub gör, och `update.check` med dess adress på en konsol (`update.url` i 0.5.2, se `AUTOUPDATE.md`).
 8. Publicera utkastet. Behåll `Silverdash360-<version>-build.txt`: den har commitarna och den runtime som versionen byggdes från.
 
 ## Dokumentationen { #the-documentation }

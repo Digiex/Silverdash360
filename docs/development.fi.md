@@ -32,7 +32,7 @@ PC-versio on oma projektinsa: katso [PC:llä](pc.md#building-it). [AVALONIA.md](
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` kokoaa zipit kansioon `dist` ja tarkistaa ne: kaikki on commitoitu, versio on suurempi kuin edellisen julkaisun, paketti on tästä commitista, sen native imaget ja lisenssit ovat mukana eikä siinä ole mitään testistä jäänyttä. `-Trial` muuttaa löydökset varoituksiksi zipeille, jotka pysyvät omalla PC:lläsi. `.\tools\Release-Windows.ps1` kokoaa PC-version zipin, `Silverdash360-Windows-<version>.zip` (64-bittinen Windows omalla .NETillä, ja `files.txt`, joka nimeää jokaisen tiedoston), samoin tarkistuksin; PC-version päivitys ottaa vain sen.
 5. Täytä `dist\release-notes.md`. Version 0.5.0 päivitysnäyttö näyttää ensimmäiset 12 riviä pelkkänä tekstinä, joten päivityksen kulku kerrotaan ensin.
 6. Merkitse commit tagilla `v<version>`, pushaa tagi ja tee julkaisusta luonnos, jossa on neljä zipiä ja niiden `.sha256`-tiedostot. Tarkista, että `AutoUpdate.zip` on nimen mukaan ensimmäinen: 0.5.0 ottaa ensimmäisen zipin, jonka löytää.
-7. Kokeile sitä ennen kuin se on julkinen: PC:llä palvelin, joka vastaa kuten GitHub, ja konsolilla `update.check` sen osoitteella (0.5.1:ssä `update.url`, katso `AUTOUPDATE.md`).
+7. Kokeile sitä ennen kuin se on julkinen: PC:llä palvelin, joka vastaa kuten GitHub, ja konsolilla `update.check` sen osoitteella (0.5.2:ssä `update.url`, katso `AUTOUPDATE.md`).
 8. Julkaise luonnos. Säilytä `Silverdash360-<version>-build.txt`: siinä ovat commitit ja runtime, joista julkaisu koottiin.
 
 ## Dokumentaatio { #the-documentation }

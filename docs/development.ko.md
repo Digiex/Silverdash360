@@ -32,7 +32,7 @@ PC용 버전은 별도의 프로젝트입니다. [PC에서 사용](pc.md#buildin
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>`은 zip을 `dist`에 빌드하고 확인합니다. 모든 것이 커밋되었는지, 버전이 이전 릴리스보다 높은지, 패키지가 이 커밋의 것인지, 네이티브 이미지와 라이선스가 있는지, 테스트에서 남은 것이 없는지입니다. `-Trial`은 찾아낸 문제를 경고로 바꾸며, 자신의 PC에만 둘 zip에 씁니다. `.\tools\Release-Windows.ps1`은 같은 확인을 거쳐 PC용 `Silverdash360-Windows-<version>.zip`(자체 .NET이 포함된 64비트 Windows용이며, `files.txt`에 모든 파일의 이름이 있음)을 빌드합니다. PC 빌드의 업데이트 기능은 그 zip만 받습니다.
 5. `dist\release-notes.md`를 작성합니다. 0.5.0의 업데이트 화면은 처음 12줄을 일반 텍스트로 보여 주므로, 업데이트가 어떻게 진행되는지를 맨 앞에 씁니다.
 6. 커밋에 `v<version>` 태그를 붙여 푸시하고, zip 네 개와 그 `.sha256` 파일을 넣어 릴리스를 초안으로 만듭니다. 이름순으로 `AutoUpdate.zip`이 첫 번째인지 확인하세요. 0.5.0은 처음 나오는 zip을 받습니다.
-7. 공개하기 전에 시험합니다. PC에서 GitHub처럼 응답하는 서버를 실행하고, 본체에서 그 주소로 `update.check`를 실행합니다(0.5.1에서는 `update.url`, `AUTOUPDATE.md` 참조).
+7. 공개하기 전에 시험합니다. PC에서 GitHub처럼 응답하는 서버를 실행하고, 본체에서 그 주소로 `update.check`를 실행합니다(0.5.2에서는 `update.url`, `AUTOUPDATE.md` 참조).
 8. 초안을 게시합니다. `Silverdash360-<version>-build.txt`는 보관하세요. 릴리스를 빌드한 커밋과 런타임이 적혀 있습니다.
 
 ## 문서 { #the-documentation }

@@ -32,7 +32,7 @@ PC sürümü kendi başına bir projedir: [PC'de](pc.md#building-it) sayfasına 
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` zip dosyalarını `dist` içinde oluşturur ve denetler: her şey commit edilmiş, sürüm numarası son sürümünkinden yüksek, paket bu commit'in, yerel görüntüleri ve lisansları yerinde, içinde bir testten kalan hiçbir şey yok. `-Trial`, PC'nizde kalacak zip dosyaları için bulduklarını uyarıya dönüştürür. `.\tools\Release-Windows.ps1`, PC'ninkini, yani `Silverdash360-Windows-<version>.zip` dosyasını (kendi .NET'iyle 64 bit Windows ve her dosyayı adlandıran `files.txt`) aynı denetimlerle oluşturur; PC derlemesinin uygulama içi güncelleştirmesi yalnızca onu alır.
 5. `dist\release-notes.md` dosyasını doldurun. 0.5.0'ın güncelleştirme ekranı ilk 12 satırı düz metin olarak gösterir, bu yüzden güncelleştirmenin nasıl ilerlediği en başta yer alır.
 6. Commit'i `v<version>` olarak etiketleyin, etiketi push edin ve sürümü dört zip dosyası ve onların `.sha256` dosyalarıyla taslak olarak oluşturun. `AutoUpdate.zip` dosyasının ada göre ilk sırada olduğunu denetleyin: 0.5.0 bulduğu ilk zip dosyasını alır.
-7. Herkese açılmadan önce deneyin: PC'de GitHub gibi yanıt veren bir sunucu ve bir konsolda onun adresiyle `update.check` (0.5.1'de `update.url`, `AUTOUPDATE.md` dosyasına bakın).
+7. Herkese açılmadan önce deneyin: PC'de GitHub gibi yanıt veren bir sunucu ve bir konsolda onun adresiyle `update.check` (0.5.2'de `update.url`, `AUTOUPDATE.md` dosyasına bakın).
 8. Taslağı yayımlayın. `Silverdash360-<version>-build.txt` dosyasını saklayın: sürümün derlendiği commit'ler ve çalışma zamanı ondadır.
 
 ## Belgeler { #the-documentation }

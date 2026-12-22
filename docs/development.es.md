@@ -32,7 +32,7 @@ La versión para PC es un proyecto aparte: consulte [En una PC](pc.md#building-i
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` crea los zips en `dist` y los comprueba: que todo esté en commits, que la versión sea mayor que la última publicada, que el paquete sea de este commit, que estén sus imágenes nativas y sus licencias, y que no quede en él nada de una prueba. `-Trial` convierte lo que encuentra en advertencias, para zips que se quedan en su PC. `.\tools\Release-Windows.ps1` crea el de la PC, `Silverdash360-Windows-<version>.zip` (Windows de 64 bits con su propio .NET, y `files.txt` con el nombre de cada archivo), con las mismas comprobaciones; el actualizador de la versión para PC solo acepta ese.
 5. Complete `dist\release-notes.md`. La pantalla de actualización de la 0.5.0 muestra las primeras 12 líneas como texto simple, así que lo primero es explicar cómo se hace la actualización.
 6. Etiquete el commit con `v<version>`, envíe la etiqueta con push y cree la versión como borrador con los cuatro zips y sus archivos `.sha256`. Compruebe que `AutoUpdate.zip` sea el primero por nombre: la 0.5.0 toma el primer zip que haya.
-7. Pruébela antes de que sea pública: un servidor en la PC que responda como lo hace GitHub, y `update.check` con su dirección en una consola (`update.url` en la 0.5.1, consulte `AUTOUPDATE.md`).
+7. Pruébela antes de que sea pública: un servidor en la PC que responda como lo hace GitHub, y `update.check` con su dirección en una consola (`update.url` en la 0.5.2, consulte `AUTOUPDATE.md`).
 8. Publique el borrador. Conserve `Silverdash360-<version>-build.txt`: contiene los commits y el runtime con los que se compiló la versión.
 
 ## La documentación { #the-documentation }

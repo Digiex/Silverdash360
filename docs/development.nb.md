@@ -32,7 +32,7 @@ Versjonen for PC er et eget prosjekt: se [På en PC](pc.md#building-it). [AVALON
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` bygger zip-filene i `dist` og kontrollerer dem: at alt er committet, at versjonen er høyere enn forrige utgivelses, at pakken er fra denne committen, at native images og lisenser er med, og at ingenting fra en test ligger igjen i den. `-Trial` gjør det den finner, om til advarsler, for zip-filer som blir på PC-en din. `.\tools\Release-Windows.ps1` bygger PC-ens, `Silverdash360-Windows-<version>.zip` (64-biters Windows med sin egen .NET, og `files.txt` som oppgir hver fil), med de samme kontrollene; oppdateringen i PC-versjonen tar bare den.
 5. Fyll ut `dist\release-notes.md`. Oppdateringsskjermen i 0.5.0 viser de første 12 linjene som ren tekst, så hvordan oppdateringen foregår, kommer først.
 6. Merk committen med taggen `v<version>`, push taggen, og gjør utgivelsen til et utkast med de fire zip-filene og `.sha256`-filene deres. Kontroller at `AutoUpdate.zip` er den første etter navn: 0.5.0 tar den første zip-filen som finnes.
-7. Prøv den før den er offentlig: en server på PC-en som svarer slik GitHub gjør, og `update.check` med adressen til den på en konsoll (`update.url` på 0.5.1, se `AUTOUPDATE.md`).
+7. Prøv den før den er offentlig: en server på PC-en som svarer slik GitHub gjør, og `update.check` med adressen til den på en konsoll (`update.url` på 0.5.2, se `AUTOUPDATE.md`).
 8. Publiser utkastet. Ta vare på `Silverdash360-<version>-build.txt`: den har commitene og runtimen utgivelsen ble bygget fra.
 
 ## Dokumentasjonen { #the-documentation }

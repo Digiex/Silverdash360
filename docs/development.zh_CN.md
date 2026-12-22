@@ -32,7 +32,7 @@ PC 版本是一个单独的项目：请参阅 [在 PC 上使用](pc.md#building-
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` 会把各个 zip 构建到 `dist` 中并进行检查：所有内容都已提交、版本高于上次发布的版本、包来自这次提交、原生映像和许可证都在其中，并且没有留下任何测试内容。`-Trial` 会把发现的问题改为警告，用于只留在你自己 PC 上的 zip。`.\tools\Release-Windows.ps1` 会以相同的检查构建 PC 版的 `Silverdash360-Windows-<version>.zip`（64 位 Windows，自带 .NET，并用 `files.txt` 列出每个文件）；PC 版的更新程序只接受这一个。
 5. 填写 `dist\release-notes.md`。0.5.0 的更新界面会以纯文本显示前 12 行，因此要先写更新如何进行。
 6. 为提交添加 `v<version>` 标签，推送标签，并将发布创建为草稿，附上四个 zip 及其 `.sha256` 文件。检查按名称排序时 `AutoUpdate.zip` 是否排在第一个：0.5.0 会使用它遇到的第一个 zip。
-7. 公开之前先试用：在 PC 上运行一个像 GitHub 那样响应的服务器，并在主机上用其地址执行 `update.check`（0.5.1 上为 `update.url`，请参阅 `AUTOUPDATE.md`）。
+7. 公开之前先试用：在 PC 上运行一个像 GitHub 那样响应的服务器，并在主机上用其地址执行 `update.check`（0.5.2 上为 `update.url`，请参阅 `AUTOUPDATE.md`）。
 8. 发布草稿。请保留 `Silverdash360-<version>-build.txt`：其中记录了构建此版本所用的提交和运行时。
 
 ## 文档 { #the-documentation }

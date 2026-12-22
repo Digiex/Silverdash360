@@ -32,7 +32,7 @@ Verzia pre PC je samostatný projekt: pozrite si [Na PC](pc.md#building-it). [AV
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` zostaví zipy do `dist` a skontroluje ich: všetko je commitnuté, verzia je vyššia ako pri poslednom vydaní, balík je z tohto commitu, sú v ňom jeho natívne obrazy a licencie a nič v ňom nezostalo po testovaní. `-Trial` zmení nálezy na upozornenia, pre zipy, ktoré zostanú na vašom PC. `.\tools\Release-Windows.ps1` zostaví zip pre PC, `Silverdash360-Windows-<version>.zip` (64-bitový Windows, s vlastným .NET a s `files.txt`, ktorý uvádza každý súbor), s rovnakými kontrolami; aktualizácia verzie pre PC prijíma len tento.
 5. Vyplňte `dist\release-notes.md`. Obrazovka aktualizácie vo verzii 0.5.0 zobrazuje prvých 12 riadkov ako obyčajný text, takže na začiatok patrí, ako aktualizácia prebieha.
 6. Označte commit značkou `v<version>`, pushnite ju a vytvorte vydanie ako koncept so štyrmi zipmi a ich súbormi `.sha256`. Skontrolujte, či je `AutoUpdate.zip` podľa názvu prvý: 0.5.0 vezme prvý zip, ktorý tam je.
-7. Vyskúšajte ho, skôr než bude verejné: server na PC, ktorý odpovedá tak ako GitHub, a `update.check` s jeho adresou na konzole (`update.url` vo verzii 0.5.1, pozrite si `AUTOUPDATE.md`).
+7. Vyskúšajte ho, skôr než bude verejné: server na PC, ktorý odpovedá tak ako GitHub, a `update.check` s jeho adresou na konzole (`update.url` vo verzii 0.5.2, pozrite si `AUTOUPDATE.md`).
 8. Zverejnite koncept. Uschovajte `Silverdash360-<version>-build.txt`: obsahuje commity a runtime, z ktorých bolo vydanie zostavené.
 
 ## Dokumentácia { #the-documentation }

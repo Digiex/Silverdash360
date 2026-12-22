@@ -32,7 +32,7 @@ Verze pro PC je samostatný projekt: viz [Na PC](pc.md#building-it). [AVALONIA.m
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` sestaví zipy do `dist` a zkontroluje je: vše je commitnuté, verze je vyšší než u posledního vydání, balíček je z tohoto commitu, jsou v něm jeho nativní obrazy a licence a nic v něm nezůstalo po testování. `-Trial` změní nálezy ve varování, pro zipy, které zůstanou na vašem PC. `.\tools\Release-Windows.ps1` sestaví zip pro PC, `Silverdash360-Windows-<version>.zip` (64bitové Windows, s vlastním .NET a s `files.txt`, který uvádí každý soubor), se stejnými kontrolami; aktualizace verze pro PC přijímá jen tento.
 5. Vyplňte `dist\release-notes.md`. Obrazovka aktualizace ve verzi 0.5.0 ukazuje prvních 12 řádků jako prostý text, takže na začátek patří, jak aktualizace probíhá.
 6. Označte commit značkou `v<version>`, pushněte ji a vytvořte vydání jako koncept se čtyřmi zipy a jejich soubory `.sha256`. Zkontrolujte, že `AutoUpdate.zip` je podle názvu první: 0.5.0 vezme první zip, který tam je.
-7. Vyzkoušejte ho, než bude veřejné: server na PC, který odpovídá stejně jako GitHub, a `update.check` s jeho adresou na konzoli (`update.url` ve verzi 0.5.1, viz `AUTOUPDATE.md`).
+7. Vyzkoušejte ho, než bude veřejné: server na PC, který odpovídá stejně jako GitHub, a `update.check` s jeho adresou na konzoli (`update.url` ve verzi 0.5.2, viz `AUTOUPDATE.md`).
 8. Zveřejněte koncept. Uschovejte `Silverdash360-<version>-build.txt`: obsahuje commity a runtime, ze kterých bylo vydání sestaveno.
 
 ## Dokumentace { #the-documentation }

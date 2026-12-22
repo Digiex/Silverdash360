@@ -513,7 +513,7 @@ A release carries three zips, which `tools\Release-Xbox360.ps1 -Version <version
 - `Silverdash360-Xbox360-<version>.zip`, the package (the ADK's `package` or `aot` output, rooted at the zip's root),
   which this build's updater takes (`UpdateService.ZipPrefix`). Other platforms' zips can sit beside it.
 - `AutoUpdate.zip`, the same file in every release (the script has its SHA-256 and takes no other): the last Silverlight
-  build, 0.5.1, from the `silverlight-autoupdate` branch
+  build, 0.5.2, from the `silverlight-autoupdate` branch
   (its `AUTOUPDATE.md`). The Silverlight builds' updater (0.5.0 and older) takes a release's first zip by name, which
   this is (GitHub lists assets by name). It installs that like any update; the AutoUpdate build then takes the
   release's Xbox360 zip, downloads it to the drive, unpacks it a file at a time and starts the Avalonia build. On the
