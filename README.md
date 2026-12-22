@@ -1,6 +1,6 @@
 # Silverdash360
 
-A dashboard for the Xbox 360. It lists the games and apps on your console, with their box art, and starts them; plays your music, videos and pictures from the console's drives and from media servers on your network; and shares the console's drives over FTP. This branch, `avalonia-port`, runs it on .NET 10 and Avalonia, built with the [Xbox 360 Homebrew App Development Kit](https://github.com/Digiex/Xbox360ADK); the released version, on the console's own Silverlight platform, is on `master`. [AVALONIA.md](AVALONIA.md) tracks the port.
+A dashboard for the Xbox 360. It lists the games and apps on your console, with their box art, and starts them; plays your music, videos and pictures from the console's drives and from media servers on your network; and shares the console's drives over FTP. It runs on .NET 10 and Avalonia, built with the [Xbox 360 Homebrew App Development Kit](https://github.com/Digiex/Xbox360ADK).
 
 **[Documentation](https://digiex.github.io/Silverdash360/)** · **[Download](https://github.com/Digiex/Silverdash360/releases/latest)** · **[Digiex](https://digiex.net)**
 
@@ -71,7 +71,7 @@ repository or named by the `ADK360` environment variable, then, from the ADK's f
 
 The package is `src\Silverdash360\bin\Release\xbox`: copy the folder to the console and start its
 `default.xex`. [AVALONIA.md](AVALONIA.md) has how it's put together, and [tests/README.md](tests/README.md) the debug
-server and tests. The same code also makes a version for a Windows PC, with Steam's games: [On a PC](docs/pc.md). The Silverlight build's pages are on `master`, to port from.
+server and tests. The same code also makes a version for a Windows PC, with Steam's games: [On a PC](docs/pc.md). The versions up to 0.5.1 ran on Silverlight; the last of them is on the `silverlight-autoupdate` branch.
 
 ## License
 

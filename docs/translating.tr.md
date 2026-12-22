@@ -21,8 +21,6 @@ Ayarlardaki ve hoş geldiniz ekranındaki **Dil** dili seçer. Varsayılan olan 
 
 Başka bir dil seçmek Silverdash360'ı o dilde yeniden başlatır. Seçilen dil diğer ayarlarla birlikte saklanır; artık bulunmayan bir çeviri konsolunkine geri döner.
 
-Silverlight platformuyla gelen kontroller, örneğin video oynatıcının çubuğu, çalışma zamanının `Microsoft.Xbox.Strings.<culture>.resources` dosyalarından aynı dili izler. Çalışma zamanında bunlar 18 dilde vardır: Danca, Felemenkçe, İngilizce, Fince, Fransızca (Fransa ve Kanada), Almanca, İtalyanca, Japonca, Korece, Norveççe, Lehçe, Portekizce (Brezilya), Rusça, İspanyolca (İspanya ve Meksika), İsveççe ve Çince (Hong Kong). Diğerleri için [Platformun metinleri](#the-platforms-strings) bölümüne bakın.
-
 ## Çeviri yapma { #making-a-translation }
 
 Metinler [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings) içindedir. `Strings.resx` İngilizcedir. Bir çeviri, onun diline göre adlandırılmış bir kopyasıdır:
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 Yazdığı `Strings.fi.resources` dosyasını konsoldaki Silverdash360 klasörüne, `default.xex` dosyasının yanına kopyalayın (örneğin FTP üzerinden), Silverdash360'ı yeniden başlatın ve dili Ayarlar > **Dil** altından seçin.
 
-Bir derleme her çeviriyi pakete kendiliğinden koyar (`.\tools\Build.ps1`) ve sürümlerde de bulunurlar, böylece bir güncelleştirme onları da getirir.
+Bir derleme her çeviriyi pakete kendiliğinden koyar ve sürümlerde de bulunurlar, böylece bir güncelleştirme onları da getirir.
 
 Bir çeviriyi göndermeden önce denetleyin:
 
@@ -91,59 +89,40 @@ Bir çevirinin İngilizcede olmayan bir anahtarı ya da İngilizcedekinden farkl
 
 Bir çeviriyi pull request olarak gönderin ([Katkıda bulunma](contributing.md) sayfasına bakın) ya da bir konuya ekleyin.
 
-## Platformun metinleri { #the-platforms-strings }
-
-Platformun kontrollerinin kendi metinleri vardır: çalışma zamanının `Microsoft.Xbox.Strings.<culture>.resources` dosyaları. Bunlar Microsoft'a aittir ve kaynak (donor) uygulamadan gelir, bu yüzden depoda değildir, ama çevirileri depoda olabilir: bunları `src/Silverdash360/Strings/Microsoft.Xbox` içine `Microsoft.Xbox.Strings.<culture>.resx` olarak, bir dil ve ülkeyle koyun, örneğin `cs-cz` veya `pt-pt`. Derleme bunları pakete çalışma zamanınınkilerin yanına koyar; çalışma zamanının sahip olduğu bir kültür için olan, çalışma zamanınınkinden önce gelir.
-
-Çalışma zamanı profiliniz derlenmişken çalışma zamanının İngilizcesinden bir tane başlatmak için:
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-`Microsoft.Xbox.Strings.en-us.resx` dosyasını, git'in yok saydığı `src/Silverdash360/Strings/Microsoft.Xbox/base` içine yazar. Onu `base` dışına kopyalayın, kültüre göre yeniden adlandırın ve çevirin. `Runes` ile biten anahtarları, yani platformun kendi klavye kontrolünün sunduğu harfleri, harf olarak bırakın: dilinizin harflerini onlara ekleyin (`abcdefghijklmnopqrstuvwxyzåäö`).
-
-Kontroller, gösterilen dilin kültürünü önce konsolun ülkesiyle (Brezilya konsolunda `pt-br`), sonra dilin olağan kültürüyle (`fi-fi`), sonra `en-us` ile seçer.
-
-Platformun hata ayıklama metinleri, yani kontrollerinin fırlattığı istisnaların mesajları, İngilizce kalır. Çalışma zamanı bunları yalnızca `Microsoft.Xbox.DebugStrings.resources` dosyasından okur ve bir uygulamanın bunlar için başka bir dil seçmesine izin vermez. Yalnızca günlüklerde görünürler. `tools/strings.py sdk` bunları da okumak için `base` içine `Microsoft.Xbox.DebugStrings.resx` olarak yazar.
-
 ## Her şeyin çevrildiğini test etme { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` bir test dili, `qps`, yazar: her metin İngilizce, köşeli parantez içinde ve aksanlı. Bir sayfada bunlar olmadan görünen metin, metinlere taşınmamıştır. Bir Debug derlemesinden sonra:
+`tools/strings.py pseudo` bir test dili, `qps`, yazar: her metin İngilizce, köşeli parantez içinde ve aksanlı. Bir sayfada bunlar olmadan görünen metin, metinlere taşınmamıştır. Bir derlemeden sonra:
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-bunu platformun kontrolleri de içinde olacak şekilde pakete yazar, böylece `.\tools\Run.ps1 -Install` ve `tools\deploy.py` onu da götürür; Ayarlar > **Dil** altından **Pseudo [qps]** seçin. Hata ayıklama sunucusunun `lang.state` komutu hangi dilin gösterildiğini ve kaç metni olduğunu söyler, `lang.pick <code>` ise bir sonraki başlatma için birini seçer.
+bunu pakete yazar, böylece `tools\deploy.py` onu da götürür; Ayarlar > **Dil** altından **Pseudo [qps]** seçin. Hata ayıklama sunucusunun `lang.state` komutu hangi dilin gösterildiğini ve kaç metni olduğunu söyler, `lang.pick <code>` ise bir sonraki başlatma için birini seçer.
 
 ## Bir çeviriyi gözden geçirme { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review`, raflarda test kitaplığıyla bir çevirinin ekranlarını xenia'da alır ve her birini sığmayan metin için denetler: kendisine ayrılan yerden geniş olduğu için kenarda kesilen metin. Bir Debug derlemesinden sonra:
+Sayfaları o dilde, bir konsolda veya xenia'da gözden geçirerek sığmayan metin arayın: kendisine ayrılan yerden geniş olduğu için kenarda kesilen metin. En az yer ayarlarda, düğme açıklamalarında ve düğmelerdedir. Böyle bir metni kısaltın. `tools/screenshot.py`, hata ayıklama sunucusu açık bir panodan ekrandakini PNG olarak kaydeder:
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-Ekranları, önce İngilizce olmak üzere yan yana, kendi klasöründeki (`%TEMP%\silverdash-screenshots\review`) `index.html` içine koyar; sığmayan her metin, ekranının altında metninin anahtarıyla, örneğin `Settings.FileBrowser.Detail`, hepsi de en üstte listelenir. Böyle bir metni kısaltın. Hata ayıklama sunucusunun `ui.clipped` komutu aynı denetimi ekrandaki her şey üzerinde, konsolda da, xenia'nın gösteremediği ekranlar için, örneğin Sistem ayarları, yapar.
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## Çince, Japonca ve Korece { #chinese-japanese-and-korean }
 
-Konsolun Silverlight çalışma zamanında Japonca ve Korece (Xbox JK) ile Geleneksel Çince (Xbox TC) için yazı tipleri vardır, ama Basitleştirilmiş Çince için yoktur. Silverdash360, Basitleştirilmiş Çinceyi metinlerinin kullandığı karakterlere indirilmiş Noto Sans SC (SIL Open Font License) ile gösterir; bu, `src/Silverdash360/Assets/Fonts` içindedir. Basitleştirilmiş Çince metinler değiştikten sonra onu Noto Sans SC'den ([Google Fonts](https://github.com/google/fonts) içindeki `ofl/notosanssc`) yeniden oluşturun:
+Silverdash360, tümü SIL Open Font License altında olan kendi yazı tiplerini `src/Silverdash360/Assets/Fonts/Avalonia` içinde getirir: Latin, Yunan ve Kiril alfabeleri için Noto Sans; Basitleştirilmiş ve Geleneksel Çince, Japonca ve Korece için Noto Sans SC, TC, JP ve KR. Bunlar, metinlerinin kullandığı karakterlere ve oyun adları için her dilin en yaygın karakterlerine indirilmiştir. Metinlere yeni karakterler eklendikten sonra onları, `tools/avalonia_fonts.py` betiğinin listelediği [Google Fonts](https://github.com/google/fonts) yazı tiplerinden, kendilerine ait bir klasöre koyarak yeniden oluşturun:
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
-`tools/strings.py check`, bir metinde yazı tipinde olmayan bir karakter olduğunda bunu söyler.
+`tools/strings.py check`, bir metinde yazı tiplerinde olmayan bir karakter olduğunda bunu söyler.
 
 ## Belgeleri çevirme { #translating-the-docs }
 
-Bu sayfalar başka dillerde de olabilir: bir sayfanın çevirisi, diline göre adlandırılarak yanında durur; örneğin `docs/install.es.md`, `docs/install.md`'nin İspanyolcasıdır ve `/es/install/` adresinde yayımlanır. Ana sayfa, Kurulum ve Güncelleştirme, uygulamanın olduğu her dildedir; İspanyolca ve Portekizce birer tanedir (Çince burada `zh_TW` ve `zh_CN`'dir: sitenin teması bir dilin adında yalnızca harfleri ve `_` karakterini kabul eder). Çevrilmiş bir sayfanın bağlantılarını İngilizce sayfanınkiler gibi tutun (`install.md`, `images/home.webp`): varsa aynı dildeki sayfaya, yoksa İngilizce sayfaya giderler. Ekrandakileri uygulamanın çevirisinin adlandırdığı gibi adlandırın. Sitede henüz olmayan bir dil, `mkdocs.yml` içindeki `i18n` eklentisinin `languages` listesine gezinme adlarıyla eklenir; temanın sözcükleri (Search docs, Previous, Next...) de, temanın hepsini içermediği bir dil için `tools/docs_theme_words.json` dosyasına eklenir.
+Bu sayfalar başka dillerde de olabilir: bir sayfanın çevirisi, diline göre adlandırılarak yanında durur; örneğin `docs/install.es.md`, `docs/install.md`'nin İspanyolcasıdır ve `/es/install/` adresinde yayımlanır. "Mağaza" ve "PC'de" dışındaki her sayfa, uygulamanın olduğu her dildedir; İspanyolca ve Portekizce birer tanedir (Çince burada `zh_TW` ve `zh_CN`'dir: sitenin teması bir dilin adında yalnızca harfleri ve `_` karakterini kabul eder). Çevrilmiş bir sayfanın bağlantılarını İngilizce sayfanınkiler gibi tutun (`install.md`, `images/home.webp`): varsa aynı dildeki sayfaya, yoksa İngilizce sayfaya giderler. Ekrandakileri uygulamanın çevirisinin adlandırdığı gibi adlandırın. Sitede henüz olmayan bir dil, `mkdocs.yml` içindeki `i18n` eklentisinin `languages` listesine gezinme adlarıyla eklenir; temanın sözcükleri (Search docs, Previous, Next...) de, temanın hepsini içermediği bir dil için `tools/docs_theme_words.json` dosyasına eklenir.
 
-Çevrilmiş bir sayfadaki ekran görüntüleri kendi dilindedir: `images/home.webp` yerine `images/home.es.webp`. `tools/Screenshots.ps1` bunları bir Debug derlemesinden sonra, raflarda test kitaplığıyla xenia'da alır:
+Çevrilmiş bir sayfadaki ekran görüntüleri kendi dilindedir: `images/home.webp` yerine `images/home.es.webp`. `tools/docs_screenshots.py` bunları, raflarda [test kitaplığıyla](development.md#the-test-library), hata ayıklama sunucusu açıkken çalışan bir panodan alır:
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

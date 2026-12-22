@@ -17,9 +17,9 @@ For a small fix, a pull request on its own is fine. For a new feature or a bigge
 ## Making a change
 
 1. Fork the repository and make a branch from `master`.
-2. Set up the build: run `.\tools\Configure.ps1`, which finds or clones the [Silverlight360](https://github.com/Digiex/Silverlight360) SDK and sets it up, and make a runtime yourself (see [Development](development.md#building) and [The runtime](development.md#the-runtime)).
+2. Set up the build: the .NET 10 SDK, and the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) beside the repository (see [Development](development.md#building)).
 3. Make the change, in the style of the code around it.
-4. Try it on a console that runs homebrew, or in [xenia-edge](development.md#running-in-xenia-edge): a Debug build, `tools\deploy.py` to put it on the console, and the tests in `tests` (see [Debug server and tests](development.md#debug-server-and-tests)).
+4. Try it on a console that runs homebrew, or in [xenia-edge](development.md#running-in-xenia-edge): a build with the debug server on, `tools\deploy.py` to put it on the console, and the tests in `tests` (see [Debug server and tests](development.md#debug-server-and-tests)).
 5. Update the docs in `docs` when you change what users see or do.
 6. Open a pull request against `master`.
 
@@ -27,13 +27,13 @@ For a small fix, a pull request on its own is fine. For a new feature or a bigge
 
 - Keep each one to one change, so it's easy to review; a fix and an unrelated feature are two pull requests.
 - Say what it changes and why, which issue it fixes (`Fixes #12`), and how you tested it: on which console or in xenia, and which test suites passed.
-- Screenshots help for anything on screen: `tools\screenshot.py` takes them from a running Debug build (see the [tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Screenshots help for anything on screen: `tools\screenshot.py` takes them from a running dashboard (see the [tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - Commit messages say what the change does, in a short first line, such as "Keep a theme pick for each profile".
-- It needs to build with `tools\Build.ps1 -Release` without new warnings.
+- It needs to build with the kit's `tools\Build-XboxApp.ps1` without new warnings, and the [PC version](pc.md#building-it) too.
 
 ## What can't go in
 
-- **The runtime and the donor app's files**: `default.xex`, `xcoreclr.dll`, the framework assemblies and anything else from the Plex app or Microsoft. They aren't Digiex's to hand out, so they never go in the repository or a release on GitHub.
+- **Files from the console's own apps**, or anything else of Microsoft's. They aren't Digiex's to hand out, so they never go in the repository or a release on GitHub.
 - **Code or files from the Xbox 360 SDK** or from other people's projects whose licenses don't allow it.
 - **Anything taken from a console's firmware**, such as its dashboard's files: Silverdash360 reads them on the console instead.
 

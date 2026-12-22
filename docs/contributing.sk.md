@@ -17,9 +17,9 @@ Pri malej oprave stačí samotný pull request. Pri novej funkcii alebo väčše
 ## Ako urobiť zmenu { #making-a-change }
 
 1. Vytvorte fork repozitára a vetvu z `master`.
-2. Pripravte zostavovanie: spustite `.\tools\Configure.ps1`, ktorý nájde alebo naklonuje SDK [Silverlight360](https://github.com/Digiex/Silverlight360) a nastaví ho, a vytvorte si runtime sami (pozrite si [Vývoj](development.md#building) a [Runtime](development.md#the-runtime)).
+2. Pripravte zostavovanie: .NET 10 SDK a [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) vedľa repozitára (pozrite si [Vývoj](development.md#building)).
 3. Urobte zmenu v štýle okolitého kódu.
-4. Vyskúšajte ju na konzole, ktorá spúšťa homebrew, alebo v [xenia-edge](development.md#running-in-xenia-edge): zostava Debug, `tools\deploy.py` na jej nahratie do konzoly a testy v `tests` (pozrite si [Ladiaci server a testy](development.md#debug-server-and-tests)).
+4. Vyskúšajte ju na konzole, ktorá spúšťa homebrew, alebo v [xenia-edge](development.md#running-in-xenia-edge): zostava so zapnutým ladiacim serverom, `tools\deploy.py` na jej nahratie do konzoly a testy v `tests` (pozrite si [Ladiaci server a testy](development.md#debug-server-and-tests)).
 5. Aktualizujte dokumentáciu v `docs`, keď meníte, čo používatelia vidia alebo robia.
 6. Otvorte pull request do `master`.
 
@@ -27,13 +27,13 @@ Pri malej oprave stačí samotný pull request. Pri novej funkcii alebo väčše
 
 - Každý obmedzte na jednu zmenu, aby sa dal ľahko skontrolovať; oprava a nesúvisiaca funkcia sú dva pull requesty.
 - Napíšte, čo mení a prečo, ktoré issue opravuje (`Fixes #12`) a ako ste ho testovali: na ktorej konzole alebo v xenii a ktoré sady testov prešli.
-- Pri všetkom na obrazovke pomôžu snímky obrazovky: `tools\screenshot.py` ich zhotoví zo spustenej zostavy Debug (pozrite si [README testov](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Pri všetkom na obrazovke pomôžu snímky obrazovky: `tools\screenshot.py` ich zhotoví zo spusteného dashboardu (pozrite si [README testov](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - Správy commitov hovoria, čo zmena robí, v krátkom prvom riadku, napríklad „Keep a theme pick for each profile“.
-- Musí sa zostaviť pomocou `tools\Build.ps1 -Release` bez nových upozornení.
+- Musí sa zostaviť pomocou `tools\Build-XboxApp.ps1` z ADK bez nových upozornení, a [verzia pre PC](pc.md#building-it) tiež.
 
 ## Čo nemôže byť súčasťou { #what-cant-go-in }
 
-- **Runtime a súbory darcovskej aplikácie**: `default.xex`, `xcoreclr.dll`, zostavenia frameworku a čokoľvek iné z aplikácie Plex alebo od Microsoftu. Digiex ich nemôže rozdávať, takže nikdy nepatria do repozitára ani do vydania na GitHube.
+- **Súbory z vlastných aplikácií konzoly** alebo čokoľvek iné, čo patrí Microsoftu. Digiex ich nemôže rozdávať, takže nikdy nepatria do repozitára ani do vydania na GitHube.
 - **Kód alebo súbory zo SDK pre Xbox 360** alebo z projektov iných ľudí, ktorých licencie to nedovoľujú.
 - **Čokoľvek prevzaté z firmvéru konzoly**, napríklad súbory jej dashboardu: Silverdash360 ich namiesto toho číta v konzole.
 

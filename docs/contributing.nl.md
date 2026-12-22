@@ -17,9 +17,9 @@ Voor een kleine oplossing is alleen een pull request prima. Open voor een nieuwe
 ## Een wijziging maken { #making-a-change }
 
 1. Fork de repository en maak een branch vanaf `master`.
-2. Richt de build in: voer `.\tools\Configure.ps1` uit, dat de SDK van [Silverlight360](https://github.com/Digiex/Silverlight360) vindt of kloont en inricht, en maak zelf een runtime (zie [Ontwikkeling](development.md#building) en [De runtime](development.md#the-runtime)).
+2. Richt de build in: de .NET 10 SDK, en de [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) naast de repository (zie [Ontwikkeling](development.md#building)).
 3. Maak de wijziging, in de stijl van de code eromheen.
-4. Probeer het uit op een console die homebrew draait, of in [xenia-edge](development.md#running-in-xenia-edge): een Debug-build, `tools\deploy.py` om het op de console te zetten, en de tests in `tests` (zie [Debugserver en tests](development.md#debug-server-and-tests)).
+4. Probeer het uit op een console die homebrew draait, of in [xenia-edge](development.md#running-in-xenia-edge): een build met de debugserver aan, `tools\deploy.py` om het op de console te zetten, en de tests in `tests` (zie [Debugserver en tests](development.md#debug-server-and-tests)).
 5. Werk de documentatie in `docs` bij als je wijzigt wat gebruikers zien of doen.
 6. Open een pull request tegen `master`.
 
@@ -27,13 +27,13 @@ Voor een kleine oplossing is alleen een pull request prima. Open voor een nieuwe
 
 - Houd elk pull request bij één wijziging, zodat het makkelijk te beoordelen is; een oplossing en een functie die er niets mee te maken heeft, zijn twee pull requests.
 - Zeg wat het wijzigt en waarom, welk issue het oplost (`Fixes #12`), en hoe je het hebt getest: op welke console of in xenia, en welke testsuites slaagden.
-- Schermafbeeldingen helpen voor alles wat op het scherm staat: `tools\screenshot.py` maakt ze van een draaiende Debug-build (zie de [README van de tests](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Schermafbeeldingen helpen voor alles wat op het scherm staat: `tools\screenshot.py` maakt ze van een draaiend dashboard (zie de [README van de tests](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - Commitberichten zeggen wat de wijziging doet, in een korte eerste regel, zoals "Keep a theme pick for each profile".
-- Het moet bouwen met `tools\Build.ps1 -Release` zonder nieuwe waarschuwingen.
+- Het moet bouwen met `tools\Build-XboxApp.ps1` van de kit zonder nieuwe waarschuwingen, en de [pc-versie](pc.md#building-it) ook.
 
 ## Wat er niet in mag { #what-cant-go-in }
 
-- **De runtime en de bestanden van de donor-app**: `default.xex`, `xcoreclr.dll`, de framework-assembly's en alles wat verder van de Plex-app of van Microsoft komt. Digiex mag die niet verspreiden, dus ze gaan nooit in de repository of in een release op GitHub.
+- **Bestanden uit de eigen apps van de console**, of iets anders van Microsoft. Digiex mag die niet verspreiden, dus ze gaan nooit in de repository of in een release op GitHub.
 - **Code of bestanden uit de Xbox 360 SDK** of uit projecten van anderen waarvan de licentie dat niet toestaat.
 - **Alles wat uit de firmware van een console is gehaald**, zoals de bestanden van het dashboard: Silverdash360 leest die in plaats daarvan op de console.
 

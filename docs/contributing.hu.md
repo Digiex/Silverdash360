@@ -17,9 +17,9 @@ Egy kis javításhoz elég egy pull request. Egy új funkcióhoz vagy nagyobb v�
 ## Egy változtatás elkészítése { #making-a-change }
 
 1. Forkold a tárházat, és hozz létre egy ágat a `master` ágból.
-2. Állítsd be a buildet: futtasd a `.\tools\Configure.ps1` parancsot, amely megkeresi vagy klónozza és beállítja a [Silverlight360](https://github.com/Digiex/Silverlight360) SDK-t, és készíts magadnak egy runtime-ot (lásd: [Fejlesztés](development.md#building) és [A runtime](development.md#the-runtime)).
+2. Állítsd be a buildet: a .NET 10 SDK, és az [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) a tárház mellett (lásd: [Fejlesztés](development.md#building)).
 3. Végezd el a változtatást a környező kód stílusában.
-4. Próbáld ki egy homebrew futtatására képes konzolon vagy a [xenia-edge](development.md#running-in-xenia-edge)-ben: egy Debug build, a `tools\deploy.py` a konzolra telepítéshez, és a `tests` mappában lévő tesztek (lásd: [Hibakereső kiszolgáló és tesztek](development.md#debug-server-and-tests)).
+4. Próbáld ki egy homebrew futtatására képes konzolon vagy a [xenia-edge](development.md#running-in-xenia-edge)-ben: egy build bekapcsolt hibakereső kiszolgálóval, a `tools\deploy.py` a konzolra telepítéshez, és a `tests` mappában lévő tesztek (lásd: [Hibakereső kiszolgáló és tesztek](development.md#debug-server-and-tests)).
 5. Frissítsd a `docs` mappában a dokumentációt, ha megváltoztatod, amit a felhasználók látnak vagy csinálnak.
 6. Nyiss egy pull requestet a `master` ágra.
 
@@ -27,13 +27,13 @@ Egy kis javításhoz elég egy pull request. Egy új funkcióhoz vagy nagyobb v�
 
 - Mindegyikben csak egy változtatás legyen, hogy könnyű legyen átnézni; egy javítás és egy hozzá nem kapcsolódó funkció két pull request.
 - Írd le, mit változtat és miért, melyik issue-t javítja (`Fixes #12`), és hogyan tesztelted: melyik konzolon vagy a xeniában, és mely tesztcsomagok futottak le sikeresen.
-- Mindenhez, ami a képernyőn látszik, segítenek a képernyőképek: a `tools\screenshot.py` egy futó Debug buildből készíti őket (lásd a [tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md) fájlt).
+- Mindenhez, ami a képernyőn látszik, segítenek a képernyőképek: a `tools\screenshot.py` egy futó irányítópultról készíti őket (lásd a [tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md) fájlt).
 - A commitüzenetek egy rövid első sorban leírják, mit csinál a változtatás, például „Keep a theme pick for each profile”.
-- Új figyelmeztetések nélkül kell lefordulnia a `tools\Build.ps1 -Release` paranccsal.
+- Új figyelmeztetések nélkül kell lefordulnia az ADK `tools\Build-XboxApp.ps1` parancsával, és a [PC-s verziónak](pc.md#building-it) is.
 
 ## Ami nem kerülhet be { #what-cant-go-in }
 
-- **A runtime és a donoralkalmazás fájljai**: a `default.xex`, az `xcoreclr.dll`, a keretrendszer-szerelvények és minden más a Plex alkalmazásból vagy a Microsofttól. Ezeket nem a Digiex adhatja tovább, ezért sosem kerülnek a tárházba vagy egy GitHub-kiadásba.
+- **A konzol saját alkalmazásainak fájljai**, vagy bármi más, ami a Microsofté. Ezeket nem a Digiex adhatja tovább, ezért sosem kerülnek a tárházba vagy egy GitHub-kiadásba.
 - **Kód vagy fájlok az Xbox 360 SDK-ból**, vagy mások olyan projektjeiből, amelyek licence ezt nem engedi.
 - **Bármi, ami egy konzol firmware-éből származik**, például az irányítópultjának fájljai: a Silverdash360 ehelyett a konzolon olvassa be őket.
 

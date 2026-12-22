@@ -21,8 +21,6 @@ Ne on tehty konekäännöksellä, joten ne kaipaavat äidinkielisen puhujan silm
 
 Toisen kielen valitseminen käynnistää Silverdash360:n uudelleen sillä kielellä. Valittu kieli säilytetään muiden asetusten kanssa; käännös, jota ei enää ole, palaa konsolin kieleen.
 
-Silverlight-alustan mukana tulevat ohjausobjektit, kuten videosoittimen palkki, seuraavat samaa kieltä runtimen tiedostoista `Microsoft.Xbox.Strings.<culture>.resources`. Runtimessa ne ovat 18 kielellä: tanska, hollanti, englanti, suomi, ranska (Ranska ja Kanada), saksa, italia, japani, korea, norja, puola, portugali (Brasilia), venäjä, espanja (Espanja ja Meksiko), ruotsi ja kiina (Hongkong). Muista kielistä katso [Alustan merkkijonot](#the-platforms-strings).
-
 ## Käännöksen tekeminen { #making-a-translation }
 
 Merkkijonot ovat kansiossa [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings). `Strings.resx` on englanti. Käännös on sen kopio, joka on nimetty kielensä mukaan:
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 Kopioi sen kirjoittama `Strings.fi.resources` Silverdash360:n kansioon konsolilla `default.xex`:n viereen (esimerkiksi FTP:n kautta), käynnistä Silverdash360 uudelleen ja valitse kieli kohdasta Asetukset > **Kieli**.
 
-Koonti laittaa jokaisen käännöksen pakettiin itsestään (`.\tools\Build.ps1`), ja julkaisuissa ne ovat mukana, joten päivitys tuo nekin.
+Koonti laittaa jokaisen käännöksen pakettiin itsestään, ja julkaisuissa ne ovat mukana, joten päivitys tuo nekin.
 
 Tarkista käännös ennen kuin lähetät sen:
 
@@ -91,59 +89,40 @@ Se kertoo, kun käännöksessä on avain, jota englannissa ei ole, tai merkkijon
 
 Lähetä käännös pull requestina (katso [Osallistuminen](contributing.md)) tai liitä se issueen.
 
-## Alustan merkkijonot { #the-platforms-strings }
-
-Alustan ohjausobjekteilla on omat merkkijononsa, runtimen `Microsoft.Xbox.Strings.<culture>.resources`. Ne ovat Microsoftin, luovuttajasovelluksesta, joten ne eivät ole repositoriossa, mutta niiden käännökset voivat olla: laita ne kansioon `src/Silverdash360/Strings/Microsoft.Xbox` nimellä `Microsoft.Xbox.Strings.<culture>.resx`, kielen ja maan kanssa, kuten `cs-cz` tai `pt-pt`. Koonti laittaa ne pakettiin runtimen tiedostojen viereen, ja käännös kulttuurille, joka runtimessa on, menee runtimen oman edelle.
-
-Aloittaaksesi käännöksen runtimen englannista, kun runtime-profiilisi on koottu:
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-Se kirjoittaa tiedoston `Microsoft.Xbox.Strings.en-us.resx` kansioon `src/Silverdash360/Strings/Microsoft.Xbox/base`, jonka git ohittaa. Kopioi se pois kansiosta `base`, nimeä se kulttuurin mukaan ja käännä se. Jätä `Runes`-päätteiset avaimet, eli kirjaimet, joita alustan oma näppäimistö tarjoaa, kirjaimiksi: lisää niihin kielesi kirjaimet (`abcdefghijklmnopqrstuvwxyzåäö`).
-
-Ohjausobjektit valitsevat näytettävän kielen kulttuurin ensin konsolin maan kanssa (`pt-br` brasilialaisessa konsolissa), sitten kielen tavallisen kulttuurin (`fi-fi`) ja sitten `en-us`:n.
-
-Alustan virheenkorjausmerkkijonot, eli sen ohjausobjektien heittämien poikkeusten viestit, pysyvät englanniksi. Runtime lukee ne vain tiedostosta `Microsoft.Xbox.DebugStrings.resources` eikä anna sovelluksen valita niille toista kieltä. Ne näkyvät vain lokeissa. `tools/strings.py sdk` kirjoittaa nekin kansioon `base` nimellä `Microsoft.Xbox.DebugStrings.resx` luettavaksi.
-
 ## Testaus, että kaikki on käännetty { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` kirjoittaa testikielen `qps`: jokainen merkkijono englanniksi, hakasulkeissa, tarkkeineen. Teksti, joka näkyy sivulla ilman niitä, on jäänyt siirtämättä merkkijonoihin. Debug-koonnin jälkeen:
+`tools/strings.py pseudo` kirjoittaa testikielen `qps`: jokainen merkkijono englanniksi, hakasulkeissa, tarkkeineen. Teksti, joka näkyy sivulla ilman niitä, on jäänyt siirtämättä merkkijonoihin. Koonnin jälkeen:
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-kirjoittaa sen pakettiin, alustan ohjausobjektit mukaan lukien, joten `.\tools\Run.ps1 -Install` ja `tools\deploy.py` vievät sen mukanaan; valitse **Pseudo [qps]** kohdasta Asetukset > **Kieli**. Virheenkorjauspalvelimen `lang.state` kertoo, mikä kieli näytetään ja montako merkkijonoa siinä on, ja `lang.pick <code>` valitsee kielen seuraavaa käynnistystä varten.
+kirjoittaa sen pakettiin, joten `tools\deploy.py` vie sen mukanaan; valitse **Pseudo [qps]** kohdasta Asetukset > **Kieli**. Virheenkorjauspalvelimen `lang.state` kertoo, mikä kieli näytetään ja montako merkkijonoa siinä on, ja `lang.pick <code>` valitsee kielen seuraavaa käynnistystä varten.
 
 ## Käännöksen tarkistaminen { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` ottaa käännöksen näkymät xeniassa testikirjasto hyllyillä ja tarkistaa jokaisesta tekstin, joka ei mahdu: leveämmän kuin sille varattu tila, joten se katkeaa reunasta. Debug-koonnin jälkeen:
+Käy sivut läpi kyseisellä kielellä konsolilla tai xeniassa ja etsi tekstiä, joka ei mahdu: leveämpää kuin sille varattu tila, joten se katkeaa reunasta. Vähiten tilaa on asetuksissa, painikeselitteissä ja painikkeissa. Lyhennä sellainen merkkijono. `tools/screenshot.py` tallentaa näytön sisällön PNG-kuvana dashboardista, jonka virheenkorjauspalvelin on päällä:
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-Se asettaa näkymät rinnakkain, englanti ensin, tiedostoon `index.html` kansiossaan (`%TEMP%\silverdash-screenshots\review`), ja jokainen teksti, joka ei mahdu, on lueteltu näkymänsä alla merkkijonon avaimen kanssa, kuten `Settings.FileBrowser.Detail`, ja kaikki ne ylhäällä. Lyhennä sellainen merkkijono. Virheenkorjauspalvelimen `ui.clipped` tekee saman tarkistuksen mille tahansa näytöllä olevalle, myös konsolilla, niille näkymille, joita xenia ei voi näyttää, kuten Järjestelmäasetukset.
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## Kiina, japani ja korea { #chinese-japanese-and-korean }
 
-Konsolin Silverlight-runtimessa on fontit japanille ja korealle (Xbox JK) ja perinteiselle kiinalle (Xbox TC), mutta ei yksinkertaistetulle kiinalle. Silverdash360 näyttää yksinkertaistetun kiinan Noto Sans SC -fontilla (SIL Open Font License), joka on karsittu sen merkkijonojen käyttämiin merkkeihin, kansiossa `src/Silverdash360/Assets/Fonts`. Kun yksinkertaistetun kiinan merkkijonot muuttuvat, tee se uudelleen Noto Sans SC:stä (`ofl/notosanssc` [Google Fontsissa](https://github.com/google/fonts)):
+Silverdash360 tuo omat fonttinsa, kaikki SIL Open Font License -lisenssillä, kansiossa `src/Silverdash360/Assets/Fonts/Avalonia`: Noto Sans latinalaisille, kreikkalaisille ja kyrillisille kirjaimille ja Noto Sans SC, TC, JP ja KR yksinkertaistetulle ja perinteiselle kiinalle, japanille ja korealle. Ne on karsittu merkkijonojensa käyttämiin merkkeihin ja kunkin kielen yleisimpiin merkkeihin pelien nimiä varten. Kun merkkijonoihin tulee uusia merkkejä, tee fontit uudelleen [Google Fontsin](https://github.com/google/fonts) fonteista, jotka `tools/avalonia_fonts.py` luettelee, omassa kansiossaan:
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
-`tools/strings.py check` kertoo, kun merkkijonossa on merkki, jota fontissa ei ole.
+`tools/strings.py check` kertoo, kun merkkijonossa on merkki, jota fonteissa ei ole.
 
 ## Ohjeiden kääntäminen { #translating-the-docs }
 
-Nämä sivut voivat olla myös muilla kielillä: sivun käännös on sen vieressä, kielensä mukaan nimettynä, kuten `docs/install.es.md` on `docs/install.md` espanjaksi, julkaistuna osoitteessa `/es/install/`. Etusivu, Asentaminen ja Päivittäminen ovat jokaisella kielellä, jolla sovellus on, espanja ja portugali kumpikin yhtenä (kiina on täällä `zh_TW` ja `zh_CN`: sivuston teema hyväksyy kielen nimessä vain kirjaimia ja `_`-merkin). Pidä käännetyn sivun linkit samoina kuin englanninkielisen sivun (`install.md`, `images/home.webp`): ne vievät saman kielen sivulle, kun sellainen on, ja englanninkieliselle sivulle, kun ei ole. Nimeä näytöllä näkyvät asiat niin kuin sovelluksen käännös ne nimeää. Kieli, jota sivustolla ei vielä ole, lisätään `i18n`-lisäosan `languages`-kohtaan tiedostossa `mkdocs.yml` navigaation nimineen, ja teeman sanat (Search docs, Previous, Next...) tiedostoon `tools/docs_theme_words.json` kielelle, jolle teemalla ei ole niitä kaikkia.
+Nämä sivut voivat olla myös muilla kielillä: sivun käännös on sen vieressä, kielensä mukaan nimettynä, kuten `docs/install.es.md` on `docs/install.md` espanjaksi, julkaistuna osoitteessa `/es/install/`. Kaikki sivut paitsi Kauppa ja PC:llä ovat jokaisella kielellä, jolla sovellus on, espanja ja portugali kumpikin yhtenä (kiina on täällä `zh_TW` ja `zh_CN`: sivuston teema hyväksyy kielen nimessä vain kirjaimia ja `_`-merkin). Pidä käännetyn sivun linkit samoina kuin englanninkielisen sivun (`install.md`, `images/home.webp`): ne vievät saman kielen sivulle, kun sellainen on, ja englanninkieliselle sivulle, kun ei ole. Nimeä näytöllä näkyvät asiat niin kuin sovelluksen käännös ne nimeää. Kieli, jota sivustolla ei vielä ole, lisätään `i18n`-lisäosan `languages`-kohtaan tiedostossa `mkdocs.yml` navigaation nimineen, ja teeman sanat (Search docs, Previous, Next...) tiedostoon `tools/docs_theme_words.json` kielelle, jolle teemalla ei ole niitä kaikkia.
 
-Käännetyn sivun kuvakaappaukset ovat sen kielellä: `images/home.es.webp` kuvan `images/home.webp` sijaan. `tools/Screenshots.ps1` ottaa ne xeniassa testikirjasto hyllyillä Debug-koonnin jälkeen:
+Käännetyn sivun kuvakaappaukset ovat sen kielellä: `images/home.es.webp` kuvan `images/home.webp` sijaan. `tools/docs_screenshots.py` ottaa ne käynnissä olevasta dashboardista, jonka virheenkorjauspalvelin on päällä, [testikirjasto](development.md#the-test-library) hyllyillä:
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

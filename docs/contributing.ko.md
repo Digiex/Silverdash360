@@ -17,9 +17,9 @@
 ## 변경하기 { #making-a-change }
 
 1. 저장소를 포크하고 `master`에서 브랜치를 만듭니다.
-2. 빌드를 설정합니다. `.\tools\Configure.ps1`을 실행하면 [Silverlight360](https://github.com/Digiex/Silverlight360) SDK를 찾거나 복제해서 설정합니다. 그리고 런타임을 직접 만듭니다([개발](development.md#building)과 [런타임](development.md#the-runtime) 참조).
+2. 빌드를 설정합니다. .NET 10 SDK와 저장소 옆에 둔 [Xbox360ADK](https://github.com/Digiex/Xbox360ADK)가 필요합니다([개발](development.md#building) 참조).
 3. 주변 코드의 스타일에 맞춰 변경합니다.
-4. 홈브루를 실행하는 본체나 [xenia-edge](development.md#running-in-xenia-edge)에서 시험합니다. Debug 빌드, 본체에 올리는 `tools\deploy.py`, `tests`의 테스트를 씁니다([디버그 서버와 테스트](development.md#debug-server-and-tests) 참조).
+4. 홈브루를 실행하는 본체나 [xenia-edge](development.md#running-in-xenia-edge)에서 시험합니다. 디버그 서버를 켠 빌드, 본체에 올리는 `tools\deploy.py`, `tests`의 테스트를 씁니다([디버그 서버와 테스트](development.md#debug-server-and-tests) 참조).
 5. 사용자가 보거나 하는 것을 바꾸면 `docs`의 문서를 업데이트합니다.
 6. `master`를 대상으로 풀 리퀘스트를 엽니다.
 
@@ -27,13 +27,13 @@
 
 - 검토하기 쉽도록 하나에 변경 하나만 담으세요. 수정과 관계없는 기능은 풀 리퀘스트 두 개입니다.
 - 무엇을 왜 바꾸는지, 어떤 이슈를 고치는지(`Fixes #12`), 어떻게 테스트했는지 적어 주세요. 어떤 본체에서 또는 xenia에서, 어떤 테스트 모음이 통과했는지입니다.
-- 화면에 나오는 것은 스크린샷이 도움이 됩니다. `tools\screenshot.py`가 실행 중인 Debug 빌드에서 찍습니다([tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md) 참조).
+- 화면에 나오는 것은 스크린샷이 도움이 됩니다. `tools\screenshot.py`가 실행 중인 대시보드에서 찍습니다([tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md) 참조).
 - 커밋 메시지는 변경이 하는 일을 짧은 첫 줄로 말합니다. 예: "Keep a theme pick for each profile".
-- `tools\Build.ps1 -Release`로 새 경고 없이 빌드되어야 합니다.
+- 키트의 `tools\Build-XboxApp.ps1`로 새 경고 없이 빌드되어야 하며, [PC 버전](pc.md#building-it)도 마찬가지입니다.
 
 ## 넣을 수 없는 것 { #what-cant-go-in }
 
-- **런타임과 도너 앱의 파일**: `default.xex`, `xcoreclr.dll`, 프레임워크 어셈블리, 그 밖에 Plex 앱이나 Microsoft에서 나온 모든 것. Digiex가 배포할 수 있는 것이 아니므로, 저장소나 GitHub 릴리스에는 절대 들어가지 않습니다.
+- **본체 자체 앱의 파일**, 그 밖에 Microsoft의 모든 것. Digiex가 배포할 수 있는 것이 아니므로, 저장소나 GitHub 릴리스에는 절대 들어가지 않습니다.
 - **Xbox 360 SDK의 코드나 파일**, 또는 라이선스가 허락하지 않는 다른 사람의 프로젝트에서 나온 것.
 - **본체 펌웨어에서 가져온 것**, 예를 들어 대시보드의 파일. Silverdash360은 대신 본체에서 그것을 읽습니다.
 

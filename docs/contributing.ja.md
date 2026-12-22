@@ -17,9 +17,9 @@
 ## 変更する { #making-a-change }
 
 1. リポジトリをフォークし、`master` からブランチを作ります。
-2. ビルドの準備をします: `.\tools\Configure.ps1` を実行して [Silverlight360](https://github.com/Digiex/Silverlight360) SDK を見つけるかクローンして設定し、ランタイムを自分で作ります ([開発](development.md#building) と [ランタイム](development.md#the-runtime) を参照)。
+2. ビルドの準備をします: .NET 10 SDK と、リポジトリの隣に置いた [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) が必要です ([開発](development.md#building) を参照)。
 3. 周りのコードのスタイルに合わせて変更します。
-4. Homebrew を実行できる本体か [xenia-edge](development.md#running-in-xenia-edge) で試します: Debug ビルド、本体に入れるための `tools\deploy.py`、`tests` のテスト ([デバッグ サーバーとテスト](development.md#debug-server-and-tests) を参照)。
+4. Homebrew を実行できる本体か [xenia-edge](development.md#running-in-xenia-edge) で試します: デバッグ サーバーをオンにしたビルド、本体に入れるための `tools\deploy.py`、`tests` のテスト ([デバッグ サーバーとテスト](development.md#debug-server-and-tests) を参照)。
 5. ユーザーが見るものや行うことを変えたときは、`docs` のドキュメントを更新します。
 6. `master` に対してプル リクエストを作ります。
 
@@ -27,13 +27,13 @@
 
 - レビューしやすいように、1 つのプル リクエストには 1 つの変更だけにします。修正と無関係な機能は 2 つのプル リクエストです。
 - 何をなぜ変えるのか、どの Issue を直すのか (`Fixes #12`)、どうテストしたのか (どの本体か xenia か、どのテスト スイートが通ったか) を書いてください。
-- 画面に関わるものにはスクリーンショットがあると助かります: `tools\screenshot.py` で実行中の Debug ビルドから撮れます ([tests の README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md) を参照)。
+- 画面に関わるものにはスクリーンショットがあると助かります: `tools\screenshot.py` で実行中のダッシュボードから撮れます ([tests の README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md) を参照)。
 - コミット メッセージには、変更が何をするかを短い 1 行目で書きます。"Keep a theme pick for each profile" など。
-- `tools\Build.ps1 -Release` で、新しい警告なしにビルドできる必要があります。
+- キットの `tools\Build-XboxApp.ps1` で、新しい警告なしにビルドできる必要があります。[PC 用のバージョン](pc.md#building-it) も同じです。
 
 ## 入れられないもの { #what-cant-go-in }
 
-- **ランタイムとドナー アプリのファイル**: `default.xex`、`xcoreclr.dll`、フレームワークのアセンブリなど、Plex アプリや Microsoft のもの。Digiex が配布してよいものではないので、リポジトリにも GitHub のリリースにも決して入れません。
+- **本体のアプリのファイル**、そのほか Microsoft のもの。Digiex が配布してよいものではないので、リポジトリにも GitHub のリリースにも決して入れません。
 - **Xbox 360 SDK のコードやファイル**、またはライセンスが許していないほかの人のプロジェクトのもの。
 - **本体のファームウェアから取り出したもの** (ダッシュボードのファイルなど): Silverdash360 は代わりに本体上でそれを読みます。
 

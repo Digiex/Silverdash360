@@ -17,9 +17,9 @@ Para uma correção pequena, um pull request sozinho já basta. Para um recurso 
 ## Fazer uma mudança { #making-a-change }
 
 1. Faça um fork do repositório e crie um branch a partir do `master`.
-2. Prepare a compilação: execute `.\tools\Configure.ps1`, que encontra ou clona o SDK do [Silverlight360](https://github.com/Digiex/Silverlight360) e o configura, e crie um runtime você mesmo (veja [Desenvolvimento](development.md#building) e [O runtime](development.md#the-runtime)).
+2. Prepare a compilação: o SDK do .NET 10 e o [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) ao lado do repositório (veja [Desenvolvimento](development.md#building)).
 3. Faça a mudança, no estilo do código ao redor.
-4. Teste em um console que execute homebrew, ou no [xenia-edge](development.md#running-in-xenia-edge): uma compilação Debug, `tools\deploy.py` para colocá-la no console, e os testes em `tests` (veja [Servidor de depuração e testes](development.md#debug-server-and-tests)).
+4. Teste em um console que execute homebrew, ou no [xenia-edge](development.md#running-in-xenia-edge): uma compilação com o servidor de depuração ligado, `tools\deploy.py` para colocá-la no console, e os testes em `tests` (veja [Servidor de depuração e testes](development.md#debug-server-and-tests)).
 5. Atualize a documentação em `docs` quando você mudar o que os usuários veem ou fazem.
 6. Abra um pull request para o `master`.
 
@@ -27,13 +27,13 @@ Para uma correção pequena, um pull request sozinho já basta. Para um recurso 
 
 - Mantenha cada um com uma única mudança, para ser fácil de revisar; uma correção e um recurso sem relação são dois pull requests.
 - Diga o que ele muda e por quê, qual issue ele corrige (`Fixes #12`) e como você o testou: em qual console ou no xenia, e quais conjuntos de testes passaram.
-- Capturas de tela ajudam em qualquer coisa que aparece na tela: `tools\screenshot.py` as tira de uma compilação Debug em execução (veja o [README dos testes](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Capturas de tela ajudam em qualquer coisa que aparece na tela: `tools\screenshot.py` as tira de um painel em execução (veja o [README dos testes](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - As mensagens de commit dizem o que a mudança faz, em uma primeira linha curta, como "Keep a theme pick for each profile".
-- Ele precisa compilar com `tools\Build.ps1 -Release` sem avisos novos.
+- Ele precisa compilar com o `tools\Build-XboxApp.ps1` do kit sem avisos novos, e a [versão para PC](pc.md#building-it) também.
 
 ## O que não pode entrar { #what-cant-go-in }
 
-- **O runtime e os arquivos do aplicativo doador**: `default.xex`, `xcoreclr.dll`, os assemblies do framework e qualquer outra coisa do aplicativo do Plex ou da Microsoft. Eles não são da Digiex para distribuir, então nunca vão no repositório nem em uma versão no GitHub.
+- **Arquivos dos próprios aplicativos do console**, ou qualquer outra coisa da Microsoft. Eles não são da Digiex para distribuir, então nunca vão no repositório nem em uma versão no GitHub.
 - **Código ou arquivos do SDK do Xbox 360** ou de projetos de outras pessoas cujas licenças não permitam.
 - **Qualquer coisa tirada do firmware de um console**, como os arquivos do painel dele: o Silverdash360 os lê no console em vez disso.
 

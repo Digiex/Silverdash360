@@ -21,8 +21,6 @@ Elles ont été faites par traduction automatique, elles méritent donc le regar
 
 Choisir une autre langue redémarre Silverdash360 dans celle-ci. La langue choisie est gardée avec les autres paramètres ; une traduction qui n'est plus là revient à celle de la console.
 
-Les contrôles fournis avec la plateforme Silverlight, comme la barre du lecteur vidéo, suivent la même langue, à partir des fichiers `Microsoft.Xbox.Strings.<culture>.resources` du runtime. Le runtime les a en 18 langues : danois, néerlandais, anglais, finnois, français (France et Canada), allemand, italien, japonais, coréen, norvégien, polonais, portugais (Brésil), russe, espagnol (Espagne et Mexique), suédois et chinois (Hong Kong). Consultez [Les chaînes de la plateforme](#the-platforms-strings) pour les autres.
-
 ## Faire une traduction { #making-a-translation }
 
 Les chaînes sont dans [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings). `Strings.resx` est l'anglais. Une traduction en est une copie nommée d'après sa langue :
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 Copiez le `Strings.fi.resources` qu'il écrit dans le dossier de Silverdash360 sur la console, à côté de `default.xex` (par FTP, par exemple), redémarrez Silverdash360 et choisissez la langue sous Paramètres > **Langue**.
 
-Un build met de lui-même chaque traduction dans le paquet (`.\tools\Build.ps1`), et les versions publiées les contiennent, une mise à jour les apporte donc aussi.
+Un build met de lui-même chaque traduction dans le paquet, et les versions publiées les contiennent, une mise à jour les apporte donc aussi.
 
 Vérifiez une traduction avant de l'envoyer :
 
@@ -91,59 +89,40 @@ Il indique quand une traduction a une clé que l'anglais n'a pas, ou une chaîne
 
 Envoyez une traduction sous forme de pull request (consultez [Contribuer](contributing.md)), ou joignez-la à une issue.
 
-## Les chaînes de la plateforme { #the-platforms-strings }
-
-Les contrôles de la plateforme ont leurs propres chaînes, les fichiers `Microsoft.Xbox.Strings.<culture>.resources` du runtime. Elles appartiennent à Microsoft et viennent de l'application donneuse, elles ne sont donc pas dans le dépôt, mais leurs traductions peuvent y être : placez-les dans `src/Silverdash360/Strings/Microsoft.Xbox` sous le nom `Microsoft.Xbox.Strings.<culture>.resx`, avec une langue et un pays, comme `cs-cz` ou `pt-pt`. Le build les met dans le paquet à côté de celles du runtime, et une traduction pour une culture que le runtime a passe avant celle du runtime.
-
-Pour en commencer une à partir de l'anglais du runtime, avec votre profil de runtime créé :
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-Il écrit `Microsoft.Xbox.Strings.en-us.resx` dans `src/Silverdash360/Strings/Microsoft.Xbox/base`, que git ignore. Copiez-le hors de `base`, renommez-le pour la culture et traduisez-le. Laissez les clés qui se terminent par `Runes`, les lettres que propose le contrôle de clavier propre à la plateforme, sous forme de lettres : ajoutez-y celles de votre langue (`abcdefghijklmnopqrstuvwxyzåäö`).
-
-Les contrôles choisissent la culture de la langue affichée avec d'abord le pays de la console (`pt-br` sur une console brésilienne), puis la culture habituelle de la langue (`fi-fi`), puis `en-us`.
-
-Les chaînes de débogage de la plateforme, les messages des exceptions que lèvent ses contrôles, restent en anglais. Le runtime les lit dans `Microsoft.Xbox.DebugStrings.resources` seulement, et ne laisse pas une application choisir une autre langue pour elles. Elles n'apparaissent que dans les journaux. `tools/strings.py sdk` les écrit aussi dans `base`, sous le nom `Microsoft.Xbox.DebugStrings.resx`, pour les lire.
-
 ## Vérifier que tout est traduit { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` écrit une langue de test, `qps` : chaque chaîne en anglais, entre crochets, avec des accents. Un texte qui s'affiche sans eux sur une page n'a pas été déplacé dans les chaînes. Après un build Debug :
+`tools/strings.py pseudo` écrit une langue de test, `qps` : chaque chaîne en anglais, entre crochets, avec des accents. Un texte qui s'affiche sans eux sur une page n'a pas été déplacé dans les chaînes. Après un build :
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-l'écrit dans le paquet, avec les contrôles de la plateforme dedans aussi, donc `.\tools\Run.ps1 -Install` et `tools\deploy.py` l'emportent ; choisissez **Pseudo [qps]** sous Paramètres > **Langue**. La commande `lang.state` du serveur de débogage indique quelle langue est affichée et combien de chaînes elle a, et `lang.pick <code>` en choisit une pour le prochain démarrage.
+l'écrit dans le paquet, donc `tools\deploy.py` l'emporte ; choisissez **Pseudo [qps]** sous Paramètres > **Langue**. La commande `lang.state` du serveur de débogage indique quelle langue est affichée et combien de chaînes elle a, et `lang.pick <code>` en choisit une pour le prochain démarrage.
 
 ## Relire une traduction { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` prend les écrans d'une traduction dans xenia, avec la bibliothèque de test sur les étagères, et vérifie dans chacun le texte qui ne tient pas : plus large que la place qu'il a, donc coupé au bord. Après un build Debug :
+Parcourez les pages dans la langue, sur une console ou dans xenia, à la recherche de texte qui ne tient pas : plus large que la place qu'il a, donc coupé au bord. Les paramètres, les légendes des boutons et les boutons sont ce qui a le moins de place. Raccourcissez une telle chaîne. `tools/screenshot.py` enregistre ce qui est à l'écran en PNG, depuis un tableau de bord avec le serveur de débogage activé :
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-Il place les écrans côte à côte, l'anglais en premier, dans `index.html` dans son dossier (`%TEMP%\silverdash-screenshots\review`), avec chaque texte qui ne tient pas listé sous son écran avec la clé de sa chaîne, comme `Settings.FileBrowser.Detail`, et tous en haut. Raccourcissez une telle chaîne. La commande `ui.clipped` du serveur de débogage fait la même vérification sur ce qui est à l'écran, sur une console aussi, pour les écrans que xenia ne peut pas afficher, comme Paramètres système.
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## Chinois, japonais et coréen { #chinese-japanese-and-korean }
 
-Le runtime Silverlight de la console a des polices pour le japonais et le coréen (Xbox JK) et le chinois traditionnel (Xbox TC), mais pas pour le chinois simplifié. Silverdash360 affiche le chinois simplifié en Noto Sans SC (SIL Open Font License), réduite aux caractères qu'utilisent ses chaînes, dans `src/Silverdash360/Assets/Fonts`. Quand les chaînes en chinois simplifié changent, refaites-la à partir de Noto Sans SC (`ofl/notosanssc` dans [Google Fonts](https://github.com/google/fonts)) :
+Silverdash360 apporte ses propres polices, toutes sous la SIL Open Font License, dans `src/Silverdash360/Assets/Fonts/Avalonia` : Noto Sans pour le latin, le grec et le cyrillique, et Noto Sans SC, TC, JP et KR pour le chinois simplifié et traditionnel, le japonais et le coréen. Elles sont réduites aux caractères qu'utilisent leurs chaînes et aux plus courants de chaque langue, pour les noms des jeux. Quand les chaînes gagnent des caractères, refaites-les à partir des polices de [Google Fonts](https://github.com/google/fonts) que liste `tools/avalonia_fonts.py`, placées dans un dossier à elles :
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
-`tools/strings.py check` indique quand une chaîne a un caractère que la police n'a pas.
+`tools/strings.py check` indique quand une chaîne a un caractère que les polices n'ont pas.
 
 ## Traduire la documentation { #translating-the-docs }
 
-Ces pages peuvent aussi être dans d'autres langues : la traduction d'une page se trouve à côté d'elle, nommée d'après sa langue, comme `docs/install.es.md` est `docs/install.md` en espagnol, publié à `/es/install/`. Accueil, Installation et Mise à jour sont dans toutes les langues de l'application, avec l'espagnol et le portugais en une seule version chacun (le chinois est `zh_TW` et `zh_CN` ici : le thème du site n'accepte que des lettres et `_` dans le nom d'une langue). Gardez les liens d'une page traduite comme ceux de la page anglaise (`install.md`, `images/home.webp`) : ils mènent à la page dans la même langue là où il y en a une, et à la page anglaise là où il n'y en a pas. Nommez ce qui est à l'écran comme le fait la traduction de l'application. Une langue que le site n'a pas encore s'ajoute aux `languages` du plugin `i18n` dans `mkdocs.yml`, avec les noms de sa navigation, et les mots du thème (Search docs, Previous, Next...) à `tools/docs_theme_words.json` pour une langue dans laquelle le thème ne les a pas tous.
+Ces pages peuvent aussi être dans d'autres langues : la traduction d'une page se trouve à côté d'elle, nommée d'après sa langue, comme `docs/install.es.md` est `docs/install.md` en espagnol, publié à `/es/install/`. Toutes les pages sauf La boutique et Sur un PC sont dans toutes les langues de l'application, avec l'espagnol et le portugais en une seule version chacun (le chinois est `zh_TW` et `zh_CN` ici : le thème du site n'accepte que des lettres et `_` dans le nom d'une langue). Gardez les liens d'une page traduite comme ceux de la page anglaise (`install.md`, `images/home.webp`) : ils mènent à la page dans la même langue là où il y en a une, et à la page anglaise là où il n'y en a pas. Nommez ce qui est à l'écran comme le fait la traduction de l'application. Une langue que le site n'a pas encore s'ajoute aux `languages` du plugin `i18n` dans `mkdocs.yml`, avec les noms de sa navigation, et les mots du thème (Search docs, Previous, Next...) à `tools/docs_theme_words.json` pour une langue dans laquelle le thème ne les a pas tous.
 
-Les captures d'écran d'une page traduite sont dans sa langue : `images/home.es.webp` à la place de `images/home.webp`. `tools/Screenshots.ps1` les prend dans xenia, avec la bibliothèque de test sur les étagères, après un build Debug :
+Les captures d'écran d'une page traduite sont dans sa langue : `images/home.es.webp` à la place de `images/home.webp`. `tools/docs_screenshots.py` les prend depuis un tableau de bord en cours d'exécution avec le serveur de débogage activé, avec la [bibliothèque de test](development.md#the-test-library) sur les étagères :
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

@@ -4,7 +4,7 @@ Date: 2026-12-13
 
 ## Status of every item
 
-As of 2026-12-22: 46 fixed, 25 partly, 3 with the code done but not tested, 1 as intended, 21 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked.
+As of 2026-12-22: 48 fixed, 25 partly, 3 with the code done but not tested, 1 as intended, 19 not, of 96. "No" means that no fix has been recorded or found in the commits since the review. "Partial" includes fixes whose code is done but only partly checked.
 
 | Item | What | Severity | Fixed | Note |
 |---|---|---|---|---|
@@ -90,8 +90,8 @@ As of 2026-12-22: 46 fixed, 25 partly, 3 with the code done but not tested, 1 as
 | [5.4](#docs-media) | The media docs, in all languages, still describe the Silverlight player | Medium | Partial | Text done in every language; screenshots old |
 | [5.5](#docs-settings) | The settings and getting-around pages are out of date: XboxNGen is still listed, new entries are missing, there are now seven sections, and the keyboard is described wrongly | Medium | **Yes** | Settings screenshots not retaken |
 | [5.6](#docs-translations) | The store page has no translations and its menu label is untranslated, and the planned doc rewrites need a full translation pass | Medium | Partial | The menu labels are translated; the store and PC pages are English everywhere |
-| [5.7](#docs-translating) | The translating guide describes Silverlight fonts, platform strings and deleted tools, and the clipping check translators relied on is gone | Medium | No |  |
-| [5.8](#docs-dev) | The development and contributing docs give the Silverlight build steps and name tools that are gone | Medium | No |  |
+| [5.7](#docs-translating) | The translating guide describes Silverlight fonts, platform strings and deleted tools, and the clipping check translators relied on is gone | Medium | **Yes** | |
+| [5.8](#docs-dev) | The development and contributing docs give the Silverlight build steps and name tools that are gone | Medium | **Yes** | |
 | [5.9](#docs-release) | Release tooling lacks 0.5.0's guards: no notes, no asset upload or order check, no clean-tree or version check, no zip validation, and it builds against a local ADK clone | Medium | **Yes** |  |
 | [5.10](#docs-bugform) | The bug form and the Problems page don't ask about build, shell, plugins or console type, or for `default.log` | Low | **Yes** |  |
 | [5.11](#docs-license) | The release package has no LICENSE.md or third-party notices | Low | **Yes** |  |
@@ -1613,6 +1613,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-translating"></a>
 **5.7 The translating guide describes Silverlight fonts, platform strings and deleted tools, and the clipping check translators relied on is gone**
 
+- **Status:** Fixed (2026-12-22), in all 22 translations too: the page says how the Avalonia build is made.
 - **Severity:** Medium
 - **Who it affects:** Translators.
 - **What happens:**
@@ -1630,6 +1631,7 @@ One arcade game was started with the Proto plugin loaded, the rest of the packag
 <a id="docs-dev"></a>
 **5.8 The development and contributing docs give the Silverlight build steps and name tools that are gone**
 
+- **Status:** Fixed (2026-12-22), in all 22 translations too: the page says how the Avalonia build is made.
 - **Severity:** Medium
 - **Who it affects:** Contributors.
 - **What happens:**

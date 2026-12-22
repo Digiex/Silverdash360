@@ -21,8 +21,6 @@ Xbox 360 自身のダッシュボードにあるすべての言語と、さら�
 
 別の言語を選ぶと、その言語で Silverdash360 が再起動します。選んだ言語はほかの設定と一緒に保存されます。もうない翻訳を選んでいた場合は、本体の言語に戻ります。
 
-動画プレーヤーのバーなど、Silverlight プラットフォームに付属するコントロールも同じ言語になり、ランタイムの `Microsoft.Xbox.Strings.<culture>.resources` を使います。ランタイムには 18 の言語があります: デンマーク語、オランダ語、英語、フィンランド語、フランス語 (フランスとカナダ)、ドイツ語、イタリア語、日本語、韓国語、ノルウェー語、ポーランド語、ポルトガル語 (ブラジル)、ロシア語、スペイン語 (スペインとメキシコ)、スウェーデン語、中国語 (香港)。それ以外については [プラットフォームの文字列](#the-platforms-strings) を参照してください。
-
 ## 翻訳を作る { #making-a-translation }
 
 文字列は [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings) にあります。`Strings.resx` が英語です。翻訳は、それを言語の名前でコピーしたものです:
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 書き出された `Strings.fi.resources` を、本体の Silverdash360 のフォルダーの `default.xex` の隣に (たとえば FTP で) コピーし、Silverdash360 を再起動して、設定 > **言語** で言語を選びます。
 
-ビルド (`.\tools\Build.ps1`) はすべての翻訳を自動的にパッケージに入れ、リリースにも入っているので、アップデートでも翻訳が届きます。
+ビルドはすべての翻訳を自動的にパッケージに入れ、リリースにも入っているので、アップデートでも翻訳が届きます。
 
 送る前に翻訳を確認します:
 
@@ -91,59 +89,40 @@ python tools/strings.py check
 
 翻訳はプル リクエストとして送るか ([コントリビュート](contributing.md) を参照)、Issue に添付してください。
 
-## プラットフォームの文字列 { #the-platforms-strings }
-
-プラットフォームのコントロールには独自の文字列があり、ランタイムの `Microsoft.Xbox.Strings.<culture>.resources` です。これはドナー アプリから来た Microsoft のものなのでリポジトリには入っていませんが、その翻訳は入れられます: `src/Silverdash360/Strings/Microsoft.Xbox` に `Microsoft.Xbox.Strings.<culture>.resx` として、言語と国 (`cs-cz` や `pt-pt` など) を付けて置きます。ビルドはそれをランタイムのものの隣にパッケージし、ランタイムにあるカルチャのものは、ランタイムのものより優先されます。
-
-ランタイムの英語から始めるには、ランタイム プロファイルをビルドした状態で次を実行します:
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-git が無視する `src/Silverdash360/Strings/Microsoft.Xbox/base` に `Microsoft.Xbox.Strings.en-us.resx` を書き出します。それを `base` からコピーし、カルチャに合わせて名前を変えて翻訳します。`Runes` で終わるキー (プラットフォーム自身のキーボード コントロールが提供する文字) は文字のままにし、その言語の文字を追加します (`abcdefghijklmnopqrstuvwxyzåäö`)。
-
-コントロールは、表示中の言語と本体の国のカルチャ (ブラジルの本体なら `pt-br`) を先に、次にその言語の通常のカルチャ (`fi-fi`)、次に `en-us` を選びます。
-
-プラットフォームのデバッグ用文字列 (コントロールが投げる例外のメッセージ) は英語のままです。ランタイムはそれを `Microsoft.Xbox.DebugStrings.resources` だけから読み、アプリが別の言語を選ぶことを許しません。表示されるのはログの中だけです。`tools/strings.py sdk` は、読めるようにそれも `Microsoft.Xbox.DebugStrings.resx` として `base` に書き出します。
-
 ## すべてが翻訳されているかのテスト { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` はテスト用の言語 `qps` を書き出します: すべての文字列が英語で、かっこで囲まれ、アクセント記号が付いています。ページ上でかっこやアクセントなしに表示されるテキストは、文字列に移されていません。Debug ビルドの後に:
+`tools/strings.py pseudo` はテスト用の言語 `qps` を書き出します: すべての文字列が英語で、かっこで囲まれ、アクセント記号が付いています。ページ上でかっこやアクセントなしに表示されるテキストは、文字列に移されていません。ビルドの後に:
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-プラットフォームのコントロールの分も含めてパッケージに書き込むので、`.\tools\Run.ps1 -Install` と `tools\deploy.py` で一緒に運ばれます。設定 > **言語** で **Pseudo [qps]** を選びます。デバッグ サーバーの `lang.state` で表示中の言語とその文字列の数がわかり、`lang.pick <code>` で次の起動時の言語を選びます。
+パッケージに書き込むので、`tools\deploy.py` で一緒に運ばれます。設定 > **言語** で **Pseudo [qps]** を選びます。デバッグ サーバーの `lang.state` で表示中の言語とその文字列の数がわかり、`lang.pick <code>` で次の起動時の言語を選びます。
 
 ## 翻訳のレビュー { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` は、棚にテスト ライブラリを並べた状態で xenia で翻訳の画面を撮り、収まらないテキスト (使える幅より広く、端で切れてしまうもの) がないかそれぞれ確認します。Debug ビルドの後に:
+本体か xenia で、その言語のページを見て、収まらないテキスト (使える幅より広く、端で切れてしまうもの) がないか確認します。特に余裕がないのは、設定、ボタンの説明、ボタンです。そのような文字列は短くしてください。`tools/screenshot.py` は、デバッグ サーバーをオンにしたダッシュボードから、画面の内容を PNG で保存します:
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-そのフォルダー (`%TEMP%\silverdash-screenshots\review`) の `index.html` に、英語を先にして画面を並べ、収まらない各テキストを、その画面の下に文字列のキー (`Settings.FileBrowser.Detail` など) と一緒に、そしてすべてを上部に一覧表示します。そのような文字列は短くしてください。デバッグ サーバーの `ui.clipped` は、画面に表示中のものに同じ確認を行います。本体でも使えるので、システム設定など xenia で表示できない画面に使えます。
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## 中国語、日本語、韓国語 { #chinese-japanese-and-korean }
 
-本体の Silverlight ランタイムには、日本語と韓国語 (Xbox JK) と繁体字中国語 (Xbox TC) のフォントがありますが、簡体字中国語のものはありません。Silverdash360 は簡体字中国語を Noto Sans SC (SIL Open Font License) で表示します。文字列が使う文字だけに絞ったもので、`src/Silverdash360/Assets/Fonts` にあります。簡体字中国語の文字列を変更したら、Noto Sans SC ([Google Fonts](https://github.com/google/fonts) の `ofl/notosanssc`) から作り直します:
+Silverdash360 は独自のフォントを `src/Silverdash360/Assets/Fonts/Avalonia` に持っています。どれも SIL Open Font License のもので、ラテン文字、ギリシャ文字、キリル文字には Noto Sans、簡体字中国語、繁体字中国語、日本語、韓国語には Noto Sans SC、TC、JP、KR を使います。フォントは、文字列が使う文字と、ゲームの名前のために各言語で最もよく使われる文字だけに絞ってあります。文字列に新しい文字が増えたら、`tools/avalonia_fonts.py` に書かれている [Google Fonts](https://github.com/google/fonts) のフォントを専用のフォルダーに入れて、作り直します:
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
 `tools/strings.py check` は、フォントにない文字を含む文字列があると知らせます。
 
 ## ドキュメントの翻訳 { #translating-the-docs }
 
-これらのページもほかの言語にできます: ページの翻訳はその隣に言語の名前を付けて置きます。`docs/install.es.md` は `docs/install.md` のスペイン語版で、`/es/install/` に公開されます。ホーム、インストール、アップデートは、アプリと同じすべての言語にあり、スペイン語とポルトガル語はそれぞれ 1 つです (ここでは中国語は `zh_TW` と `zh_CN` です: サイトのテーマは言語の名前に文字と `_` しか使えません)。翻訳したページのリンクは英語のページと同じにしておきます (`install.md`、`images/home.webp`): 同じ言語のページがあればそこへ、なければ英語のページへつながります。画面にあるものは、アプリの翻訳と同じ名前で呼びます。サイトにまだない言語は、ナビゲーションの名前と一緒に `mkdocs.yml` の `i18n` プラグインの `languages` に追加し、テーマにすべての訳がない言語の場合はテーマの言葉 (Search docs、Previous、Next...) を `tools/docs_theme_words.json` に追加します。
+これらのページもほかの言語にできます: ページの翻訳はその隣に言語の名前を付けて置きます。`docs/install.es.md` は `docs/install.md` のスペイン語版で、`/es/install/` に公開されます。「ストア」と「PC で使う」以外のすべてのページは、アプリと同じすべての言語にあり、スペイン語とポルトガル語はそれぞれ 1 つです (ここでは中国語は `zh_TW` と `zh_CN` です: サイトのテーマは言語の名前に文字と `_` しか使えません)。翻訳したページのリンクは英語のページと同じにしておきます (`install.md`、`images/home.webp`): 同じ言語のページがあればそこへ、なければ英語のページへつながります。画面にあるものは、アプリの翻訳と同じ名前で呼びます。サイトにまだない言語は、ナビゲーションの名前と一緒に `mkdocs.yml` の `i18n` プラグインの `languages` に追加し、テーマにすべての訳がない言語の場合はテーマの言葉 (Search docs、Previous、Next...) を `tools/docs_theme_words.json` に追加します。
 
-翻訳したページのスクリーンショットはその言語のものです: `images/home.webp` の代わりに `images/home.es.webp`。`tools/Screenshots.ps1` は、Debug ビルドの後、棚にテスト ライブラリを並べた状態で、xenia でそれを撮ります:
+翻訳したページのスクリーンショットはその言語のものです: `images/home.webp` の代わりに `images/home.es.webp`。`tools/docs_screenshots.py` は、棚に [テスト ライブラリ](development.md#the-test-library) を並べ、デバッグ サーバーをオンにして実行中のダッシュボードから、それを撮ります:
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

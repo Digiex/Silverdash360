@@ -17,9 +17,9 @@
 ## 進行變更 { #making-a-change }
 
 1. Fork 存放庫，並從 `master` 建立分支。
-2. 設定組建環境：執行 `.\tools\Configure.ps1`，它會找到或複製 [Silverlight360](https://github.com/Digiex/Silverlight360) SDK 並進行設定，然後自行製作執行階段（請參閱 [開發](development.md#building) 和 [執行階段](development.md#the-runtime)）。
+2. 設定組建環境：.NET 10 SDK，以及放在存放庫旁邊的 [Xbox360ADK](https://github.com/Digiex/Xbox360ADK)（請參閱 [開發](development.md#building)）。
 3. 進行變更，並遵循周圍程式碼的風格。
-4. 在可執行自製程式的主機上或在 [xenia-edge](development.md#running-in-xenia-edge) 中試用：建立 Debug 組建，用 `tools\deploy.py` 將它放到主機上，並執行 `tests` 中的測試（請參閱 [偵錯伺服器和測試](development.md#debug-server-and-tests)）。
+4. 在可執行自製程式的主機上或在 [xenia-edge](development.md#running-in-xenia-edge) 中試用：建立組建並開啟偵錯伺服器，用 `tools\deploy.py` 將它放到主機上，並執行 `tests` 中的測試（請參閱 [偵錯伺服器和測試](development.md#debug-server-and-tests)）。
 5. 變更使用者看到或執行的內容時，請更新 `docs` 中的文件。
 6. 針對 `master` 開啟 Pull Request。
 
@@ -27,13 +27,13 @@
 
 - 每個 Pull Request 只包含一項變更，方便審查；一個修正和一個無關的功能就是兩個 Pull Request。
 - 說明它變更了什麼以及原因、修正了哪個問題（`Fixes #12`），以及您如何測試：在哪台主機上或在 xenia 中，以及通過了哪些測試套件。
-- 任何畫面上的內容附上螢幕擷取畫面會有幫助：`tools\screenshot.py` 可從執行中的 Debug 組建擷取（請參閱 [tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)）。
+- 任何畫面上的內容附上螢幕擷取畫面會有幫助：`tools\screenshot.py` 可從執行中的儀表板擷取（請參閱 [tests README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)）。
 - 提交訊息應說明變更的作用，第一行要簡短，例如 "Keep a theme pick for each profile"。
-- 必須能以 `tools\Build.ps1 -Release` 建置，且沒有新的警告。
+- 必須能以套件組的 `tools\Build-XboxApp.ps1` 建置，且沒有新的警告，[PC 版本](pc.md#building-it) 也是如此。
 
 ## 不能放入的內容 { #what-cant-go-in }
 
-- **執行階段和捐贈應用程式的檔案**：`default.xex`、`xcoreclr.dll`、框架組件，以及其他任何來自 Plex 應用程式或 Microsoft 的內容。Digiex 無權散布它們，因此它們絕不會放入存放庫或 GitHub 上的版本中。
+- **主機本身應用程式的檔案**，或其他任何屬於 Microsoft 的內容。Digiex 無權散布它們，因此它們絕不會放入存放庫或 GitHub 上的版本中。
 - **來自 Xbox 360 SDK 的程式碼或檔案**，或來自授權不允許的其他人專案的程式碼或檔案。
 - **任何取自主機韌體的內容**，例如其設定畫面的檔案：Silverdash360 改為在主機上讀取它們。
 

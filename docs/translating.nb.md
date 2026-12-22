@@ -21,8 +21,6 @@ De ble laget med maskinoversettelse, så de trenger et blikk fra noen som har sp
 
 Velger du et annet språk, starter Silverdash360 på nytt på det. Språket som er valgt, lagres sammen med de andre innstillingene; en oversettelse som ikke lenger finnes, faller tilbake til konsollens.
 
-Kontrollene som følger med Silverlight-plattformen, for eksempel linjen i videospilleren, følger det samme språket, fra runtimens `Microsoft.Xbox.Strings.<culture>.resources`. Runtimen har dem på 18 språk: dansk, nederlandsk, engelsk, finsk, fransk (Frankrike og Canada), tysk, italiensk, japansk, koreansk, norsk, polsk, portugisisk (Brasil), russisk, spansk (Spania og Mexico), svensk og kinesisk (Hongkong). Se [Plattformens strenger](#the-platforms-strings) for andre.
-
 ## Lage en oversettelse { #making-a-translation }
 
 Strengene ligger i [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings). `Strings.resx` er engelsk. En oversettelse er en kopi av den, med navn etter språket:
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 Kopier `Strings.fi.resources` som den skriver, til mappen til Silverdash360 på konsollen, ved siden av `default.xex` (over FTP, for eksempel), start Silverdash360 på nytt, og velg språket under Innstillinger > **Språk**.
 
-Et bygg legger alle oversettelsene i pakken av seg selv (`.\tools\Build.ps1`), og utgivelsene har dem, så en oppdatering tar dem med også.
+Et bygg legger alle oversettelsene i pakken av seg selv, og utgivelsene har dem, så en oppdatering tar dem med også.
 
 Kontroller en oversettelse før du sender den inn:
 
@@ -91,59 +89,40 @@ Den sier fra når en oversettelse har en nøkkel engelsk ikke har, eller en stre
 
 Send en oversettelse som en pull request (se [Bidra](contributing.md)), eller legg den ved en sak.
 
-## Plattformens strenger { #the-platforms-strings }
-
-Plattformens kontroller har sine egne strenger, runtimens `Microsoft.Xbox.Strings.<culture>.resources`. De er Microsofts, fra donorappen, så de er ikke i kodelageret, men oversettelser av dem kan være det: legg dem i `src/Silverdash360/Strings/Microsoft.Xbox` som `Microsoft.Xbox.Strings.<culture>.resx`, med et språk og et land, for eksempel `cs-cz` eller `pt-pt`. Bygget legger dem i pakken ved siden av runtimens, og en for en kultur runtimen har, går foran runtimens.
-
-For å begynne på en fra runtimens engelske, med runtimeprofilen din bygget:
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-Den skriver `Microsoft.Xbox.Strings.en-us.resx` til `src/Silverdash360/Strings/Microsoft.Xbox/base`, som git ignorerer. Kopier den ut av `base`, gi den nytt navn etter kulturen, og oversett den. La nøklene som slutter på `Runes`, bokstavene plattformens egen tastaturkontroll tilbyr, være bokstaver: legg til språkets bokstaver (`abcdefghijklmnopqrstuvwxyzåäö`).
-
-Kontrollene velger først kulturen for språket som vises med konsollens land (`pt-br` på en brasiliansk konsoll), deretter språkets vanlige (`fi-fi`), deretter `en-us`.
-
-Plattformens feilsøkingsstrenger, meldingene i unntakene kontrollene kaster, forblir på engelsk. Runtimen leser dem bare fra `Microsoft.Xbox.DebugStrings.resources`, og lar ikke en app velge et annet språk for dem. De vises bare i logger. `tools/strings.py sdk` skriver dem også til `base`, som `Microsoft.Xbox.DebugStrings.resx`, til å lese.
-
 ## Teste at alt er oversatt { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` skriver et testspråk, `qps`: hver streng på engelsk, i hakeparenteser, med aksenter. Tekst som vises uten dem på en side, er ikke flyttet inn i strengene. Etter et Debug-bygg:
+`tools/strings.py pseudo` skriver et testspråk, `qps`: hver streng på engelsk, i hakeparenteser, med aksenter. Tekst som vises uten dem på en side, er ikke flyttet inn i strengene. Etter et bygg:
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-skriver den det til pakken, med plattformens kontroller i det også, så `.\tools\Run.ps1 -Install` og `tools\deploy.py` tar det med; velg **Pseudo [qps]** under Innstillinger > **Språk**. Feilsøkingsserverens `lang.state` sier hvilket språk som vises og hvor mange strenger det har, og `lang.pick <code>` velger ett til neste oppstart.
+skriver den det til pakken, så `tools\deploy.py` tar det med; velg **Pseudo [qps]** under Innstillinger > **Språk**. Feilsøkingsserverens `lang.state` sier hvilket språk som vises og hvor mange strenger det har, og `lang.pick <code>` velger ett til neste oppstart.
 
 ## Gjennomgå en oversettelse { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` tar en oversettelses skjermer i xenia, med testbiblioteket på hyllene, og kontrollerer hver av dem for tekst som ikke får plass: bredere enn plassen den har, så den kuttes av ved kanten. Etter et Debug-bygg:
+Se gjennom sidene på språket, på en konsoll eller i xenia, etter tekst som ikke får plass: bredere enn plassen den har, så den kuttes av ved kanten. Innstillingene, knappeforklaringene og knappene har minst plass. Gjør en slik streng kortere. `tools/screenshot.py` lagrer det som er på skjermen, som en PNG, fra et dashbord med feilsøkingsserveren på:
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-Den legger skjermene side om side, engelsk først, i `index.html` i mappen sin (`%TEMP%\silverdash-screenshots\review`), med hver tekst som ikke får plass, oppført under skjermen sin og nøkkelen til strengen, for eksempel `Settings.FileBrowser.Detail`, og alle sammen øverst. Gjør en slik streng kortere. Feilsøkingsserverens `ui.clipped` gjør den samme kontrollen på det som er på skjermen, også på en konsoll, for skjermene xenia ikke kan vise, for eksempel Systeminnstillinger.
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## Kinesisk, japansk og koreansk { #chinese-japanese-and-korean }
 
-Konsollens Silverlight-runtime har skrifter for japansk og koreansk (Xbox JK) og tradisjonell kinesisk (Xbox TC), men ikke for forenklet kinesisk. Silverdash360 viser forenklet kinesisk i Noto Sans SC (SIL Open Font License), skåret ned til tegnene strengene bruker, i `src/Silverdash360/Assets/Fonts`. Når de forenklede kinesiske strengene endres, lager du den på nytt fra Noto Sans SC (`ofl/notosanssc` i [Google Fonts](https://github.com/google/fonts)):
+Silverdash360 har med sine egne skrifter, alle under SIL Open Font License, i `src/Silverdash360/Assets/Fonts/Avalonia`: Noto Sans for latinske, greske og kyrilliske bokstaver, og Noto Sans SC, TC, JP og KR for forenklet og tradisjonell kinesisk, japansk og koreansk. De er skåret ned til tegnene strengene deres bruker, og de vanligste i hvert språk, for navnene på spill. Når strengene har fått nye tegn, lager du skriftene på nytt fra dem i [Google Fonts](https://github.com/google/fonts), som `tools/avalonia_fonts.py` viser, i en egen mappe:
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
-`tools/strings.py check` sier fra når en streng har et tegn skriften ikke har.
+`tools/strings.py check` sier fra når en streng har et tegn skriftene ikke har.
 
 ## Oversette dokumentasjonen { #translating-the-docs }
 
-Disse sidene kan også være på andre språk: en oversettelse av en side ligger ved siden av den, med navn etter språket, slik `docs/install.es.md` er `docs/install.md` på spansk, publisert på `/es/install/`. Hjem, Installering og Oppdatering finnes på alle språkene appen har, med spansk og portugisisk som ett hver (kinesisk er `zh_TW` og `zh_CN` her: nettstedets tema tar bare bokstaver og `_` i navnet på et språk). Behold lenkene på en oversatt side som på den engelske siden (`install.md`, `images/home.webp`): de går til siden på samme språk der det finnes en, og til den engelske siden der det ikke gjør det. Gi det som vises på skjermen, navn slik appens oversettelse gjør. Et språk nettstedet ikke har ennå, legges til i `languages` for pluginen `i18n` i `mkdocs.yml`, med navnene i navigasjonen, og temaets ord (Search docs, Previous, Next...) i `tools/docs_theme_words.json` for et språk temaet ikke har alle på.
+Disse sidene kan også være på andre språk: en oversettelse av en side ligger ved siden av den, med navn etter språket, slik `docs/install.es.md` er `docs/install.md` på spansk, publisert på `/es/install/`. Alle sidene unntatt Butikken og På en PC finnes på alle språkene appen har, med spansk og portugisisk som ett hver (kinesisk er `zh_TW` og `zh_CN` her: nettstedets tema tar bare bokstaver og `_` i navnet på et språk). Behold lenkene på en oversatt side som på den engelske siden (`install.md`, `images/home.webp`): de går til siden på samme språk der det finnes en, og til den engelske siden der det ikke gjør det. Gi det som vises på skjermen, navn slik appens oversettelse gjør. Et språk nettstedet ikke har ennå, legges til i `languages` for pluginen `i18n` i `mkdocs.yml`, med navnene i navigasjonen, og temaets ord (Search docs, Previous, Next...) i `tools/docs_theme_words.json` for et språk temaet ikke har alle på.
 
-Skjermbildene på en oversatt side er på språket for siden: `images/home.es.webp` i stedet for `images/home.webp`. `tools/Screenshots.ps1` tar dem i xenia, med testbiblioteket på hyllene, etter et Debug-bygg:
+Skjermbildene på en oversatt side er på språket for siden: `images/home.es.webp` i stedet for `images/home.webp`. `tools/docs_screenshots.py` tar dem fra et dashbord som kjører med feilsøkingsserveren på, med [testbiblioteket](development.md#the-test-library) på hyllene:
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

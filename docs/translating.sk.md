@@ -21,8 +21,6 @@ Vyberá ho **Jazyk** v nastaveniach a na uvítacej obrazovke. **Rovnaký ako kon
 
 Výber iného jazyka znova spustí Silverdash360 v ňom. Vybraný jazyk sa ukladá s ostatnými nastaveniami; preklad, ktorý už neexistuje, sa vráti k jazyku konzoly.
 
-Ovládacie prvky, ktoré prichádzajú s platformou Silverlight, napríklad lišta prehrávača videa, sa riadia rovnakým jazykom, zo súborov `Microsoft.Xbox.Strings.<culture>.resources` runtimu. Runtime ich má v 18 jazykoch: dánčina, holandčina, angličtina, fínčina, francúzština (Francúzsko a Kanada), nemčina, taliančina, japončina, kórejčina, nórčina, poľština, portugalčina (Brazília), ruština, španielčina (Španielsko a Mexiko), švédčina a čínština (Hongkong). Ostatné nájdete v časti [Reťazce platformy](#the-platforms-strings).
-
 ## Vytvorenie prekladu { #making-a-translation }
 
 Reťazce sú v [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings). `Strings.resx` je angličtina. Preklad je jeho kópia pomenovaná podľa jazyka:
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 Skopírujte `Strings.fi.resources`, ktorý zapíše, do priečinka Silverdash360 v konzole, vedľa `default.xex` (napríklad cez FTP), znova spustite Silverdash360 a vyberte jazyk v časti Nastavenia > **Jazyk**.
 
-Zostava vloží každý preklad do balíka sama (`.\tools\Build.ps1`) a vydania ich obsahujú, takže ich prinesie aj aktualizácia.
+Zostava vloží každý preklad do balíka sama a vydania ich obsahujú, takže ich prinesie aj aktualizácia.
 
 Pred odoslaním preklad skontrolujte:
 
@@ -91,59 +89,40 @@ Povie, keď má preklad kľúč, ktorý angličtina nemá, alebo reťazec s iný
 
 Preklad pošlite ako pull request (pozrite si [Prispievanie](contributing.md)) alebo ho priložte k issue.
 
-## Reťazce platformy { #the-platforms-strings }
-
-Ovládacie prvky platformy majú vlastné reťazce, súbory `Microsoft.Xbox.Strings.<culture>.resources` runtimu. Patria Microsoftu, sú z darcovskej aplikácie, takže nie sú v repozitári, ale ich preklady tam byť môžu: dajte ich do `src/Silverdash360/Strings/Microsoft.Xbox` ako `Microsoft.Xbox.Strings.<culture>.resx`, s jazykom a krajinou, napríklad `cs-cz` alebo `pt-pt`. Zostava ich vloží do balíka vedľa reťazcov runtimu a súbor pre kultúru, ktorú runtime má, má prednosť pred súborom runtimu.
-
-Ak chcete začať z angličtiny runtimu, so zostaveným profilom runtimu:
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-Zapíše `Microsoft.Xbox.Strings.en-us.resx` do `src/Silverdash360/Strings/Microsoft.Xbox/base`, ktorý git ignoruje. Skopírujte ho z `base`, premenujte ho podľa kultúry a preložte. Kľúče končiace na `Runes`, písmená, ktoré ponúka vlastný ovládací prvok klávesnice platformy, nechajte ako písmená: pridajte k nim písmená svojho jazyka (`abcdefghijklmnopqrstuvwxyzåäö`).
-
-Ovládacie prvky vyberajú najprv kultúru zobrazeného jazyka s krajinou konzoly (`pt-br` na brazílskej konzole), potom obvyklú kultúru jazyka (`fi-fi`) a potom `en-us`.
-
-Ladiace reťazce platformy, správy výnimiek, ktoré vyvolávajú jej ovládacie prvky, zostávajú po anglicky. Runtime ich číta len z `Microsoft.Xbox.DebugStrings.resources` a nedovolí aplikácii vybrať pre ne iný jazyk. Zobrazujú sa len v záznamoch. `tools/strings.py sdk` ich tiež zapíše do `base`, ako `Microsoft.Xbox.DebugStrings.resx`, na čítanie.
-
 ## Kontrola, či je všetko preložené { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` zapíše testovací jazyk `qps`: každý reťazec po anglicky, v zátvorkách, s diakritikou. Text, ktorý sa na stránke zobrazí bez nich, nebol presunutý do reťazcov. Po zostave Debug:
+`tools/strings.py pseudo` zapíše testovací jazyk `qps`: každý reťazec po anglicky, v zátvorkách, s diakritikou. Text, ktorý sa na stránke zobrazí bez nich, nebol presunutý do reťazcov. Po zostavení:
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-ho zapíše do balíka, aj s ovládacími prvkami platformy, takže ho `.\tools\Run.ps1 -Install` a `tools\deploy.py` vezmú so sebou; vyberte **Pseudo [qps]** v časti Nastavenia > **Jazyk**. `lang.state` ladiaceho servera povie, ktorý jazyk sa zobrazuje a koľko má reťazcov, a `lang.pick <code>` vyberie jeden pre ďalšie spustenie.
+ho zapíše do balíka, takže ho `tools\deploy.py` vezme so sebou; vyberte **Pseudo [qps]** v časti Nastavenia > **Jazyk**. `lang.state` ladiaceho servera povie, ktorý jazyk sa zobrazuje a koľko má reťazcov, a `lang.pick <code>` vyberie jeden pre ďalšie spustenie.
 
 ## Kontrola prekladu { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` zhotoví obrazovky prekladu v xenii, s testovacou knižnicou na policiach, a na každej skontroluje text, ktorý sa nezmestí: je širší ako miesto, ktoré má, takže je na okraji orezaný. Po zostave Debug:
+Prejdite stránky v danom jazyku, na konzole alebo v xenii, a hľadajte text, ktorý sa nezmestí: je širší ako miesto, ktoré má, takže je na okraji orezaný. Najmenej miesta majú nastavenia, legendy tlačidiel a tlačidlá. Takýto reťazec skráťte. `tools/screenshot.py` uloží to, čo je na obrazovke, ako PNG, z dashboardu so zapnutým ladiacim serverom:
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-Obrazovky dá vedľa seba, angličtinu ako prvú, do `index.html` vo svojom priečinku (`%TEMP%\silverdash-screenshots\review`), s každým textom, ktorý sa nezmestí, uvedeným pod jeho obrazovkou s kľúčom jeho reťazca, napríklad `Settings.FileBrowser.Detail`, a so všetkými hore. Takýto reťazec skráťte. `ui.clipped` ladiaceho servera robí rovnakú kontrolu na tom, čo je práve na obrazovke, aj na konzole, pre obrazovky, ktoré xenia nedokáže zobraziť, napríklad Nastavenia systému.
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## Čínština, japončina a kórejčina { #chinese-japanese-and-korean }
 
-Runtime Silverlight konzoly má písma pre japončinu a kórejčinu (Xbox JK) a tradičnú čínštinu (Xbox TC), ale nie pre zjednodušenú čínštinu. Silverdash360 zobrazuje zjednodušenú čínštinu písmom Noto Sans SC (SIL Open Font License), zúženým na znaky, ktoré používajú jeho reťazce, v `src/Silverdash360/Assets/Fonts`. Keď sa reťazce zjednodušenej čínštiny zmenia, vytvorte ho znova z Noto Sans SC (`ofl/notosanssc` v [Google Fonts](https://github.com/google/fonts)):
+Silverdash360 má vlastné písma, všetky pod licenciou SIL Open Font License, v `src/Silverdash360/Assets/Fonts/Avalonia`: Noto Sans pre latinku, gréčtinu a cyriliku a Noto Sans SC, TC, JP a KR pre zjednodušenú a tradičnú čínštinu, japončinu a kórejčinu. Sú zúžené na znaky, ktoré používajú ich reťazce, a na najbežnejšie znaky každého jazyka, kvôli názvom hier. Keď v reťazcoch pribudnú znaky, vytvorte ich znova z písem v [Google Fonts](https://github.com/google/fonts), ktoré uvádza `tools/avalonia_fonts.py`, uložených vo vlastnom priečinku:
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
-`tools/strings.py check` povie, keď má reťazec znak, ktorý písmo nemá.
+`tools/strings.py check` povie, keď má reťazec znak, ktorý písma nemajú.
 
 ## Preklad dokumentácie { #translating-the-docs }
 
-Tieto stránky môžu byť aj v iných jazykoch: preklad stránky je vedľa nej, pomenovaný podľa jazyka, tak ako `docs/install.es.md` je `docs/install.md` po španielsky, zverejnený na `/es/install/`. Domov, Inštalácia a Aktualizácia sú v každom jazyku, v ktorom je aplikácia, so španielčinou a portugalčinou po jednej (čínština je tu `zh_TW` a `zh_CN`: motív webu prijíma v názve jazyka len písmená a `_`). Odkazy preloženej stránky nechajte rovnaké ako na anglickej stránke (`install.md`, `images/home.webp`): vedú na stránku v rovnakom jazyku, kde existuje, a na anglickú stránku, kde nie. To, čo je na obrazovke, pomenujte tak, ako to robí preklad aplikácie. Jazyk, ktorý web ešte nemá, sa pridá do `languages` pluginu `i18n` v `mkdocs.yml` s názvami jeho navigácie a slová motívu (Search docs, Previous, Next...) do `tools/docs_theme_words.json` pre jazyk, v ktorom ich motív nemá všetky.
+Tieto stránky môžu byť aj v iných jazykoch: preklad stránky je vedľa nej, pomenovaný podľa jazyka, tak ako `docs/install.es.md` je `docs/install.md` po španielsky, zverejnený na `/es/install/`. Všetky stránky okrem stránok Obchod a Na PC sú v každom jazyku, v ktorom je aplikácia, so španielčinou a portugalčinou po jednej (čínština je tu `zh_TW` a `zh_CN`: motív webu prijíma v názve jazyka len písmená a `_`). Odkazy preloženej stránky nechajte rovnaké ako na anglickej stránke (`install.md`, `images/home.webp`): vedú na stránku v rovnakom jazyku, kde existuje, a na anglickú stránku, kde nie. To, čo je na obrazovke, pomenujte tak, ako to robí preklad aplikácie. Jazyk, ktorý web ešte nemá, sa pridá do `languages` pluginu `i18n` v `mkdocs.yml` s názvami jeho navigácie a slová motívu (Search docs, Previous, Next...) do `tools/docs_theme_words.json` pre jazyk, v ktorom ich motív nemá všetky.
 
-Snímky obrazovky na preloženej stránke sú v jej jazyku: `images/home.es.webp` namiesto `images/home.webp`. `tools/Screenshots.ps1` ich zhotoví v xenii, s testovacou knižnicou na policiach, po zostave Debug:
+Snímky obrazovky na preloženej stránke sú v jej jazyku: `images/home.es.webp` namiesto `images/home.webp`. `tools/docs_screenshots.py` ich zhotoví zo spusteného dashboardu so zapnutým ladiacim serverom, s [testovacou knižnicou](development.md#the-test-library) na policiach:
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

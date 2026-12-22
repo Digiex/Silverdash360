@@ -1,95 +1,52 @@
 # Development
 
-Silverdash360 is C# and XAML for the Xbox 360's Silverlight platform, built with the [Silverlight360](https://github.com/Digiex/Silverlight360) SDK.
+Silverdash360 is C# and XAML on .NET 10 and Avalonia, built for the Xbox 360 with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK).
 
 ## Building
 
-You need what Silverlight360 needs (see its [getting started guide](https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md)), including a runtime profile (see [The runtime](#the-runtime)). First, once after cloning, in PowerShell:
+You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and the Xbox360ADK in a folder called `Xbox360ADK` beside this repository, or anywhere with the `ADK360` environment variable naming its folder. The kit's zip from its [releases](https://github.com/Digiex/Xbox360ADK/releases) has the console's runtime built already; a clone of its repository needs one [built from source](https://github.com/Digiex/Xbox360ADK/blob/main/docs/building-from-source.md). Compiling ahead of time also needs [xenia-edge](https://github.com/has207/xenia-edge), which the kit is told about once, from its folder in PowerShell:
 
 ```powershell
-.\tools\Configure.ps1
+.\tools\Configure.ps1 -Xenia C:\xenia\xenia_edge.exe
 ```
 
-It finds Silverlight360: `-Sdk <folder>`, the `SILVERLIGHT360` environment variable, the last configuration, or a `Silverlight360` clone next to this repository; with none, it offers to clone it there (`-CloneSdk` without asking). It then runs Silverlight360's own `tools\Configure.ps1`, which checks MSBuild, the Silverlight 3 SDK and the runtime profile, gets XboxNGen and finds xenia-edge (or offers to download it); `-MsBuild`, `-Xenia`, `-DonorApp`, `-Tag`, `-DownloadXenia`, `-SkipXboxNGen` and `-NonInteractive` go to it. Then it downloads [Silverlight360.Https](https://github.com/Digiex/Silverlight360.Https)'s release, which the package needs for HTTPS, checks it against its SHA-256 and unpacks it into `lib\Silverlight360.Https` (git ignores it). Last it checks what this repository's other tools need, all optional, as building needs none of it: Python 3.7 or later for `tools\deploy.py`, `tools\screenshot.py` and the tests, the GitHub CLI for `tools\Release.ps1` and MkDocs for the docs. What it found goes to `config.json` (git ignores it), so the other tools need no `-Sdk`; `.\tools\Configure.ps1 -Show` prints it. Run it again after installing something it reports missing, or to update XboxNGen.
-
-Then:
+Then, from the same folder:
 
 ```powershell
-.\tools\Build.ps1 -Debug
-```
-
-Every build is one of two:
-
-- `-Debug` starts with the debug server on (see below) and lands in `src\Silverdash360\bin\Debug\xbox\`. `tools\deploy.py`, `tools\Run.ps1` and the tests use it.
-- `-Release` starts with the debug server off, until Settings > **Debug server** turns it on, and lands in `src\Silverdash360\bin\Release\xbox\`. Builds for others are these. `tools\Run.ps1 -Release` runs it.
-
-Both compile `Silverdash360.dll` to a native image, `Silverdash360.ni.dll`, with [XboxNGen](https://github.com/Digiex/Silverlight360-XboxNGen) (as the SDK's `Build-XboxApp.ps1` does by default; see its [native images](https://github.com/Digiex/Silverlight360/blob/master/docs/native-images.md) page), so the dashboard's code runs compiled instead of through the runtime's IL interpreter: on a console its benchmarks run tens to hundreds of times faster. That runs [xenia-edge](https://github.com/has207/xenia-edge) (commit 1198c6b or later), the one `tools\Configure.ps1` set up, for a minute or so, and can't while another xenia-edge runs. `-NoNGen` builds without the image, quicker; that package runs interpreted. The image is unsigned, which the consoles Silverdash360 runs on allow.
-
-An image is bound to the exact `Silverdash360.dll` it was made from: one left beside a newer `Silverdash360.dll` stops the runtime as it starts. A build always has a matching one or none, and `tools\deploy.py`, `tools\Run.ps1 -Install` and the in-app update rename or delete an installed image when what they put in has none. Settings lists **XboxNGen** while the image is loaded, as XboxNGen's license asks.
-
-`-AppOnly` writes Silverdash360's own files alone, without the runtime but with the native image, into `bin\<Debug|Release>\app\`. The image is made in the whole package first, which stays in `bin\<Debug|Release>\xbox\`, and fits only a runtime made from the same donor app as the SDK's profile (Plex's, as the base package's is); `-NoNGen` leaves it out. `-Sdk` picks another SDK than the one `Configure.ps1` found, as the `SILVERLIGHT360` environment variable does.
-
-The package runs as the title the SDK's runtime profile came from (Plex by default), so it's started like that app. The debug server listens on port 4601 without a password, which is why Release builds leave it off: turning it on lets anyone on the network control the dashboard.
-
-## The runtime
-
-Silverdash360 runs on the Silverlight platform the console's own apps shipped with: the runtime (`default.xex`, `xcoreclr.dll`, `agcore.dll` and the rest) and its framework assemblies. They're Microsoft's and the donor app's, so GitHub releases have only Silverdash360's own files, and users get the runtime with the base package from the [Digiex thread](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) (see [Installing](install.md)). To build Silverdash360, or to make the base package, make the runtime yourself from the Plex app for Xbox 360, version 0.0.0.7, extracted; the [Silverlight360 getting started guide](https://github.com/Digiex/Silverlight360/blob/master/docs/getting-started.md) says where to get it and how to extract it. In PowerShell in the Silverlight360 folder:
-
-```powershell
-.\tools\New-RuntimeProfile.ps1 -DonorApp 'C:\path\to\Plex v0.0.0.7' -Output .\runtime\plex-2015
-```
-
-The runtime is the `runtime\plex-2015\package` folder it makes, once for every version of Silverdash360. A build puts it and Silverdash360's files together; so does copying a release zip's files over a copy of that folder. The package's `default.xex` is the platform's, changed to drop the donor app's title, so it starts only on a console that runs homebrew.
-
-## The Avalonia build
-
-The next version runs on .NET 10 and Avalonia, with the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) beside this repository in place of Silverlight360. It's on the `avalonia-port` branch, where the rest of this page (`Configure.ps1`, `Build.ps1`, `Release.ps1`, the Silverlight runtime) doesn't apply:
-
-```powershell
-cd ..\Xbox360ADK
 .\tools\Build-XboxApp.ps1 -Project ..\Silverdash360\src\Silverdash360\Silverdash360.csproj -Aot
 ```
 
-The package is in `src\Silverdash360\bin\Release\xbox\`. A file named `debug-server` beside its `default.xex` turns the debug server on for a test; `PLUGINS.md` has plugins and `AVALONIA.md` how it's made.
+The package is in `src\Silverdash360\bin\Release\xbox\`: everything Silverdash360 runs on is in it, so copy the folder to the console and start its `default.xex`.
 
-### Releasing it
+- `-Aot` compiles the code ahead of time into native images, the `.ni.dll` files. The compiler is the console's own, so it runs in xenia, or on a development kit with `-CompileOn Devkit`. `aot-assemblies.txt` lists the assemblies it compiles and `app.aotprofile` the methods. See the kit's [Ahead of time](https://github.com/Digiex/Xbox360ADK/blob/main/docs/aot.md) page.
+- Without it, the build is quicker and needs no xenia, but the console compiles the code as it runs: Silverdash360 took 18 seconds to start that way, against about 5.
+- The debug server is off until Settings > **Debug server** turns it on. A file named `debug-server` beside `default.xex` turns it on for each run while it's there, for testing. It has no password, so leave the file out of builds for others.
+
+The version for a PC is a project of its own: see [On a PC](pc.md#building-it). [AVALONIA.md](../AVALONIA.md) has notes on how the console's version came to be and what was measured, and [PLUGINS.md](../PLUGINS.md) is about making plugins and dashboard styles.
+
+## Releasing
 
 1. The tests pass on a console, retail ones too (`tests/run_tests.py`), with the build that's going out.
 2. `docs` and its pictures say what the new version does, and `Silverdash360Version` in the project file is the new version. Commit.
-3. `AutoUpdate.zip` is the `silverlight-autoupdate` branch's (its `AUTOUPDATE.md`); it's the same in every release.
+3. `AutoUpdate.zip` is the `silverlight-autoupdate` branch's (its `AUTOUPDATE.md`), the last version for Silverlight, which moves consoles on 0.5.0 or older to this one; it's the same in every release.
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` builds the zips into `dist` and checks them: everything committed, the version above the last release's, the package of this commit, its native images and licenses there, nothing left from a test in it. `-Trial` turns what it finds into warnings, for zips that stay on your PC. `.\tools\Release-Windows.ps1` builds the PC's, `Silverdash360-Windows-<version>.zip` (64-bit Windows with its own .NET, and `files.txt` naming every file), with the same checks; the PC build's updater takes only that one.
 5. Fill in `dist\release-notes.md`. The update screen of 0.5.0 shows the first 12 lines as plain text, so how the update goes comes first.
 6. Tag the commit `v<version>`, push the tag, and make the release a draft with the four zips and their `.sha256` files. Check that `AutoUpdate.zip` is the first by name: 0.5.0 takes the first zip there is.
-7. Try it before it's public: a server on the PC that answers as GitHub does, and `update.url` on a console with 0.5.0 (`AUTOUPDATE.md`).
+7. Try it before it's public: a server on the PC that answers as GitHub does, and `update.check` with its address on a console (`update.url` on 0.5.1, see `AUTOUPDATE.md`).
 8. Publish the draft. Keep `Silverdash360-<version>-build.txt`: it has the commits and the runtime the release was built from.
-
-## Releases
-
-```powershell
-.\tools\Release.ps1 -DryRun
-.\tools\Release.ps1
-```
-
-`Release.ps1` makes a Release build of Silverdash360's own files (`Build.ps1 -Release -AppOnly`, the ones the SDK's `XboxAppOnly` lists), zips them with an `INSTALL.txt`, and publishes the zip on GitHub Releases with the commits since the last release as its notes. The zip has no `default.xex`, runtime or framework assemblies, nor images of them: those are Microsoft's and the donor app's, and the script stops if one is there, so whoever installs it lays it over the base package or a runtime profile of their own.
-
-The zip always has the native image of its `Silverdash360.dll` too, which the build makes in the whole Release package, and `NativeImage.txt`, the runtime the image was made against: each of the runtime's native images and `xcoreclr.dll`, with its size. The base package's runtime is that one (Plex's). The in-app update installs the image only when the files in the dashboard's folder match the record; otherwise it leaves the image out and the dashboard runs interpreted. `INSTALL.txt` says to leave it out by hand over another runtime.
-
-Every release has a higher version than the last, tagged `v<version>`. That's `Silverdash360Version` in `Silverdash360.csproj` when it's higher than the last release's, so a minor or major version can be set by hand; otherwise the script raises the last release's patch number (or the part `-Bump Minor` or `-Bump Major` names). A new version is committed to the project file and that commit pushed, so the release is built and tagged from it; everything before it has to be committed and pushed already. The release's title has the build number settings shows. The script needs the GitHub CLI (`gh`) signed in. `-DryRun` shows the version, builds the zip and shows the notes, without committing, pushing or publishing. `-Highlight 'Huge performance improvements'` puts lines at the top of the notes, above the commits; the update screen shows the notes' first lines. `-NotesFile <file>` uses a Markdown file of notes written for the dashboard's users instead of the commits; the update screen shows its first 12 lines as plain text, so put what matters most first, a line each.
-
-`.\tools\Release.ps1 -Console` makes the base package that the [Digiex thread](https://digiex.net/threads/silverdash360-homebrew-xbox-360-dashboard.20103/) offers, and releases nothing: the whole Release package, runtime included, in a `Silverdash360` folder (`src\Silverdash360\bin\Release\console\Silverdash360-<version>-console.zip`) to copy to the console. It has the donor app's and Microsoft's files, so it's posted on Digiex rather than on GitHub. Beside the folder it has `install_updates.cmd` and `install_updates.command` (`tools\package`), which download the latest GitHub release and put its files into the folder as the dashboard's own update does: checked against GitHub's SHA-256, without `INSTALL.txt`, and without the native images over another runtime than `NativeImage.txt` lists.
 
 ## The documentation
 
 This site is the `docs` folder, built with [MkDocs](https://www.mkdocs.org/) (`mkdocs.yml`). A push to `master` that changes it publishes it to GitHub Pages (`.github/workflows/docs.yml`). To preview it:
 
 ```powershell
-pip install mkdocs==1.6.1
+pip install mkdocs==1.6.1 mkdocs-static-i18n==1.3.1 mkdocs-glightbox==0.5.3
 python -m mkdocs serve
 ```
 
 ## Debug server and tests
 
-While the debug server is on (from the start in a Debug build; in a Release build once Settings > **Debug server** turns it on), it takes commands on TCP port 4601, one line each, and answers with a line of JSON: what the library holds, the console's functions called directly, memory, the log, what's on screen, button presses, frame rates and benchmarks of the dashboard's own work. Settings shows its address. The setting is kept, so a build deployed over one with it on starts with it on; it has no password, so anyone on the network can control the dashboard while it's on.
+While the debug server is on (once Settings > **Debug server** turns it on, or from the start with a `debug-server` file beside `default.xex`), it takes commands on TCP port 4601, one line each, and answers with a line of JSON: what the library holds, the console's functions called directly, memory, the log, what's on screen, button presses, frame rates and benchmarks of the dashboard's own work. Settings shows its address. The setting is kept, so a build deployed over one with it on starts with it on; it has no password, so anyone on the network can control the dashboard while it's on.
 
 ```bash
 python tests/run_tests.py 192.168.1.20
@@ -108,57 +65,50 @@ It finds where the dashboard runs from (else `/Hdd1/Apps/Silverdash360`), upload
 
 ## Running in xenia-edge
 
-```powershell
-.\tools\Run.ps1 -Steps '16:shot' -Seconds 20
-```
-
-`-ContentRoot` gives xenia a content folder of its own, so the dashboard can be tried on a known set of packages without touching xenia's (see [Testing in xenia](https://github.com/Digiex/Silverlight360/blob/master/docs/testing.md)). The dashboard needs the XAM functions below, which xenia-edge doesn't have yet; they're on the `pr-dashboard-content` branch, to be proposed to xenia-edge.
-
-| Function | What the dashboard uses it for |
-|---|---|
-| `XamContentAggregateCreateEnumerator` | Every package of every title, as the console's dashboard lists them |
-| `XamContentGetMetaDataInternal` | A package header's names, description and art |
-| `XamContentLaunchImageInternalEx` | Starting a package |
-
-xenia's hard drive has only its `Content` folder, so a build run from `bin\Debug\xbox` can't save its library, art or logs. To have it save them, install it under the content folder: `-Install` copies the build to `<ContentRoot>\Silverdash360` and runs it from there, where the dashboard finds itself as `/Hdd1/Content/Silverdash360` and keeps its data in `Data` beside it. `-Fresh` deletes that `Data` first, as a new install.
+With a build made, from the kit's folder:
 
 ```powershell
-.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -Fresh
+.\tools\Test-XboxApp.ps1 -Package ..\Silverdash360\src\Silverdash360\bin\Release\xbox -Seconds 600
 ```
+
+It prints the dashboard's log as it's written and stops xenia after the seconds given. The dashboard reads its packages with functions of the console that older versions of xenia-edge don't have, so use a current one. System settings can't read the console's settings there.
+
+xenia gives a title it starts a drive of its own, so the dashboard can't tell where it runs from, and xenia's hard drive has only its `Content` folder. To have it keep its settings, library and art, copy the package to `Content\Silverdash360` in xenia's content folder and run it from there: the dashboard finds itself as `/Hdd1/Content/Silverdash360` and keeps its data in `Data` beside it. Delete `Data` to start as a new install.
 
 ### Screenshots for the docs
 
-`tools/docs_screenshots.py` takes the docs' screenshots from a running dashboard; `tools/Screenshots.ps1` does it in xenia, a language at a time, as a console set to that language and a country that speaks it, with the test library's titles:
+`tools/docs_screenshots.py` takes the docs' screenshots from a running dashboard with the debug server on, on a console or in xenia, a language at a time. `--test-library` fills the shelves with the test library's titles for them:
 
 ```powershell
-.\tools\Screenshots.ps1 -Languages en,es,pt
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```
 
 English ones are `docs/images/<name>.webp`, others `<name>.<language>.webp`, which the docs' pages in that language show ([Translating the docs](translating.md#translating-the-docs)).
 
 ### The test library
 
-To try the UI with a library of any size where there's little installed, as in xenia, Debug builds have a test library: made-up packages for real titles, listed with the console's own. The shelves, filters, search, storage and title pages treat them as real packages, and their box art and details come from x360db and xdb by title ID, as any title's do. Nothing of them is on a drive, so starting one only says it's in the test library, and they aren't kept in the library cache.
+To try the UI with a library of any size where there's little installed, as in xenia, there is a test library: made-up packages for real titles, listed with the console's own. The shelves, filters, search, storage and title pages treat them as real packages, and their box art and details come from x360db and xdb by title ID, as any title's do. Nothing of them is on a drive, so starting one only says it's in the test library, and they aren't kept in the library cache.
 
 ```powershell
-.\tools\Run.ps1 -ContentRoot $env:TEMP\testcontent -Install -TestLibrary 50
 python tests/debugclient.py 192.168.1.20 library.test 50
 ```
 
-`-TestLibrary` (or the debug server's `library.test`, on a console too) takes how many titles of each kind: Xbox 360 games, Arcade, Indie and XNA, original Xbox games and apps, up to 50 each here, or `all` for every one, about 7,000, or `off`. `library.test` reads the library again at once. In xenia, keep to 300 or so of each kind: with more, xenia stops with "Overflowed stackpoints" while the library is read, which a console doesn't (it shows 1,000 of each kind, about 3,800 titles, beside its own). The first 12 games each have an add-on, a title update and a save, for the title page's content. They're on a storage device of their own, **Test library** in the shelves' options.
+It needs `tests/library/TestLibrary.tsv` copied beside `default.xex`, as packages don't have it. The debug server's `library.test` takes how many titles of each kind: Xbox 360 games, Arcade, Indie and XNA, original Xbox games and apps, up to 50 each here, or `all` for every one, about 7,000, or `off`. `library.test` reads the library again at once. In xenia, keep to 300 or so of each kind: with more, xenia stops with "Overflowed stackpoints" while the library is read, which a console doesn't (it shows 1,000 of each kind, about 3,800 titles, beside its own). The first 12 games each have an add-on, a title update and a save, for the title page's content. They're on a storage device of their own, **Test library** in the shelves' options.
 
 The titles are `tests/library/TestLibrary.tsv`, which `tools/test_library.py` makes: the Xbox 360 games from x360db's `games.json`, the original Xbox games from xdb, and the apps from an extracted app dump (`--apps <folder>`, each app's folder with its `default.xex`, read with xextool). Run it again to bring the titles up to date.
 
-To sign a profile in at the start, pass `--logged_profile_slot_0_xuid=<offline XUID>` in `-ExtraArgs`; xenia keeps the flags it's given in its config, so clear that line there to start with nobody signed in again. Signing in and out while the dashboard runs is xenia's Profile menu.
+To sign a profile in at the start, start xenia with `--logged_profile_slot_0_xuid=<offline XUID>`; xenia keeps the flags it's given in its config, so clear that line there to start with nobody signed in again. Signing in and out while the dashboard runs is xenia's Profile menu.
 
-The dashboard writes what it does to xenia's log as `(DbgPrint) [Silverdash] ...`. For the FTP server, run with `--systemlink_transport=off` (for example `.\tools\Run.ps1 -ExtraArgs '--systemlink_transport=off'`): otherwise xenia's System Link emulation carries the dashboard's sockets and nothing listens on the PC. xenia moves port 21 to 10021, and the hard drive has only its `Content` folder there.
+For the debug server and the FTP server, start xenia with `--systemlink_transport=off`, if it has that option: otherwise xenia's System Link emulation carries the dashboard's sockets and nothing listens on the PC. xenia moves port 21 to 10021, and the hard drive has only its `Content` folder there.
 
 ## How it works
 
-Everything is C#. The console's own functions are called with `DllImport` by ordinal, with structures passed as pinned big-endian buffers: `NativeBuffer` and `BigEndian`, from Silverlight360's common library, Silverlight360.Common ([its docs](https://digiex.github.io/Silverlight360/common-library/)), which the SDK's build references and packages beside `Silverdash360.dll`, with its own native image.
+Everything is C#. The console's own functions are called with `DllImport` by ordinal, with structures passed as pinned big-endian buffers: `NativeBuffer` and `BigEndian`, in `Common/`. What the console has in common for any app, its screen, controllers, Guide, grids of tiles, on-screen keyboard and media player, is the Xbox360ADK's.
 
 ```
 src/Silverdash360/
+  Common/     Buffers for the console's functions, and its debug output
+  Compat/     HTTPS, images, timers and threads, as the services use them
   Native/     DllImports into xam.xex and xboxkrnl.exe
   Model/      ContentItem (one package), ContentMetadata (its header), TitleEntry, Gamer, ...
   Core/       Logging, background work, UiIdle (work that waits for the user), a JSON reader
@@ -166,12 +116,16 @@ src/Silverdash360/
     Files/    XboxFileSystem: the drives as one tree of paths
     Ftp/      FtpServer and FtpSession (the sockets: Services/NetSockets.cs)
     Media/    MediaService, the drive, DLNA and downloaded video sources, the local media server, an HTTP client
-  Controls/   TileGrid (the virtualized grid), tile templates, OnScreenKeyboard, Theme
+    Store/    The store's list, downloads and installs
+  Controls/   The cover tiles, Theme
   Shells/     The dashboard's look: IDashboardShell, the hub (HubShell), and ShellFlows (welcome, update, display trial)
   Lists/      What the sections list, with no UI: shelves of titles, home, the settings and media menus, the profile card
   Modules/    The hub's sections and the registry they're listed in
+  Plugins/    Loading plugins, and what they can use
+  Strings/    The texts, a file per language
   Pages/      Hub, title details, search, storage, media, the player, pictures, files, themes, updates
-  Debugging/  The debug server and its commands, on by default in Debug builds
+  Debugging/  The debug server and its commands
+src/Silverdash360.Pc/  The version for a PC, from the same sources
 tests/        The tests that run over the debug server, and a client for it
 ```
 
@@ -187,13 +141,13 @@ The library is read the way the console's dashboard reads it:
 
 **Themes**: the theme in use is kept per profile in `Data\CurrentTheme\<offline XUID>`: its wallpapers and the colours worked out from the first, with `theme.txt` naming the theme (`package:<title>/<file>` or `builtin:<n>`). A start reads only the profile's theme choice; when it names the kept theme, the wallpapers and colours come from there, without mounting the package or sampling a wallpaper again. Theme files don't change, so the name is all that's compared. The built-in themes' list is read from the DashPack (`\Device\Harddisk0\SystemExtPartition\Content\0000000000000000\FFFE07DF\00008000\FFFE07DF00000006` on a console) only when the theme picker wants it. A picture theme made in the Xbox Dashboard keeps its wallpaper as raw pixels rather than a JPEG: ` RGB`, the width and height as big-endian words, then red, green and blue bytes a row at a time; `WallpaperImage` turns those into a `WriteableBitmap`'s pixels in the background. The theme picked is each profile's too, and nobody signed in's, in `Data\ThemeChoice\<offline XUID or Nobody>.txt`; one with no pick follows the Xbox Dashboard's theme, which for nobody signed in is Silverdash's own look. Themes from the editor are kept per profile in `Data\CustomTheme` and, saved for everyone, in `Data\SavedThemes`.
 
-**Media**: the platform's player plays only from a URI, so the dashboard serves a file on a drive to it over HTTP on the console itself (port 4602, with a key made up at each start in every URL). A media server's files go through the same server, as the player won't play from another machine. Media servers are found with an SSDP search and browsed through their ContentDirectory; `tests/dlna_server.py` is a small one for trying it.
+**Media**: music and videos play through the kit's `MediaPlayer` (FFmpeg, in `adkmedia.dll`, loaded when something first plays), which opens a file on a drive by its device path and a media server's by its URL. `LocalMediaServer`, an HTTP server on the console itself (port 4602, with a key made up at each start in every URL), serves pictures, and the streams plugins relay. Media servers are found with an SSDP search and browsed through their ContentDirectory; `tests/dlna_server.py` is a small one for trying it.
 
-**Art** (`Services/MarketplaceArt.cs`): box art, the background, the banner and the tile come first from [x360db](https://github.com/xenia-manager/x360db), its own copies on GitHub Pages (`titles/<title ID>/artwork/`; an original Xbox game's under its Xbox Originals release, as the Marketplace has it), kept as `Data\Art\<title ID>\x360db-<file>`, for what isn't kept from the Marketplace already (art kept from it stays). An original Xbox game's box art that x360db doesn't have comes from [xdb](https://github.com/xemu-project/xdb), its cover's 256 by 365 thumbnail (`titles/<publisher letters>/<game number>/cover_front_thumbnail.jpg`, so 4D530002 is `MS/002`), under the game's own ID, kept as `xdb-boxartlg.jpg`; without them, and for screenshots, from the Xbox Marketplace (`download.xbox.com` and the catalog, over HTTP). A title's details (its name, description, genre, developer, publisher and release date) come from x360db's `info.json` too, kept as `x360db-info.json`, and from the catalog only for a title x360db hasn't got. GitHub serves only HTTPS. The platform's `HttpWebRequest` does HTTPS, but only with the console's old certificate authorities (it reaches `api.github.com` and GitHub Pages today, not `github.com` or `example.com`) and on the UI thread, so it goes through [Silverlight360.Https](https://github.com/Digiex/Silverlight360.Https): libcurl on Mbed TLS with TLS 1.2 and 1.3, as `https360.dll` beside `default.xex` with `cacert.pem`, Mozilla's root certificates, called through `HttpsClient` in `Silverlight360.Https.dll`, which the project references. The app starts it with a 16 MB heap (`App.xaml.cs`), not the library's 96 MB. `tools\Configure.ps1` downloads them from its GitHub release, checked against its SHA-256, into `lib/Silverlight360.Https` (git ignores it); a newer release is a change of `$httpsVersion` and `$httpsSha256` there. It loads at 0x8D000000, a base free in a Silverlight app's process on the console. A file a source doesn't have leaves a `.missing` marker, asked again after 7 days, and a source that can't be reached is left for 2 minutes without holding up the other. The debug server's `net.https <url>` makes a request through Silverlight360.Https. `net.dropin` registers Silverlight360.Https's drop-in (`HttpsRequestCreator`) for `https://` until the dashboard starts again, so `net.fetch` (an `HttpWebRequest`) and `net.webclient` (a `WebClient` GET, or with a body a POST) go through it; the dashboard itself doesn't register it.
+**Art** (`Services/MarketplaceArt.cs`): box art, the background, the banner and the tile come first from [x360db](https://github.com/xenia-manager/x360db), its own copies on GitHub Pages (`titles/<title ID>/artwork/`; an original Xbox game's under its Xbox Originals release, as the Marketplace has it), kept as `Data\Art\<title ID>\x360db-<file>`, for what isn't kept from the Marketplace already (art kept from it stays). An original Xbox game's box art that x360db doesn't have comes from [xdb](https://github.com/xemu-project/xdb), its cover's 256 by 365 thumbnail (`titles/<publisher letters>/<game number>/cover_front_thumbnail.jpg`, so 4D530002 is `MS/002`), under the game's own ID, kept as `xdb-boxartlg.jpg`; without them, and for screenshots, from the Xbox Marketplace (`download.xbox.com` and the catalog, over HTTP). A title's details (its name, description, genre, developer, publisher and release date) come from x360db's `info.json` too, kept as `x360db-info.json`, and from the catalog only for a title x360db hasn't got. HTTPS goes through .NET's `HttpClient` (`Compat/Https.cs`), with TLS from the OpenSSL in `default.xex` and Mozilla's root certificates in `ssl\cert.pem`. A file a source doesn't have leaves a `.missing` marker, asked again after 7 days, and a source that can't be reached is left for 2 minutes without holding up the other. The debug server's `net.https <url>` makes a request the same way.
 
-**System settings** (`Services/ConsoleSettings.cs`): the Xbox Dashboard's Console Settings (dash 2.0.17559) read and written as it does: XConfig settings through `ExGetXConfigSetting`/`ExSetXConfigSetting` (user category 3, Xbox category 7), the video driver's options (`VdSetOption`), `XAudioSetSpeakerConfig`, `XamSetCountry`, `NtSetSystemTime`, `XamSetConsoleFriendlyName` and the system controller for the remote. Network Settings (`Services/NetworkSettings.cs`, `Native/XNet.cs`) goes through xam's network configuration (`XnpLoadConfigParams`/`XnpSaveConfigParams`, then `XnpConfig`; xam keeps it encrypted in XConfig category 5) and the wireless adapter's options (`XNetGetOpt`/`XNetSetOpt`); Network Statistics measures with the console's sockets, a UDP echo to `x1ds.xboxlive.com:3074`, an upload to `networktest.xboxlive.com` and an HTTP download from `speedtest.xboxlive.com`, as the Xbox Dashboard does. System Info (`Services/SystemInfo.cs`) reads the serial number and console ID with `XeKeysGetKey`/`XeKeysGetConsoleID`, the kernel's versions from its exports, and the support codes as the Xbox Dashboard builds them, except E and P: `XamPackageManagerGetAuthoritativeManifestVersion` takes the console down when an app calls it, so those two are left out. For an HDMI or DVI display the resolution list adds the modes `VdEnumerateVideoModes` gives, but that calls back into managed code, which the console's runtime refuses (xenia's display never gets that far); the HDTV list is shown instead. A resolution is recorded with `VdSetDisplayModeOverride`, and `VdSetDisplayMode` then puts the output in the mode the settings and the override give. The kernel forgets the override when a title ends and works the mode out from the settings alone, and on HDMI those give only 60 Hz modes; so a mode they don't give (576p, 720p or 1080p at 50 Hz, or a timing on trial) is kept in `Data\display-mode.txt` and set again at each start before the display opens (`Services/DisplayModes.cs`), and dropped when the cable changes. Its lists, the 83 time zones, 42 locales and the language lists, are in `ConsoleSettingsTables.cs`. Silverdash360 then starts again, to open its display at the new size, and for a resolution keeps the old one in `Data\display-trial.txt` to put back unless the start in the new one is confirmed within 10 seconds. Started again from a page of settings, it goes back to that page through the Settings section and System settings (`Data\settings-return.txt`), so B comes back the same way. The system controller's set commands (Remote Control's 0x95) go with no reply buffer: `HalSendSMCMessage` waits for a reply with the kernel held, and they send none. The debug server's `xconfig.get <category> <setting> <size>` and `xconfig.av` read them. `display.state` gives the output's mode, the cable, the video flags and the modes the display takes; `display.set <width>x<height>[i] [wide|normal] [pal60|pal50] [test]` sets any mode the kernel has a timing for at that rate, as the Display settings do (the resolution setting and the cable's timing, 0x2B), says whether the settings alone give it, takes it into use and starts again (with `test`, only asks); `display.state` shows the override in force; `display.regs <index> [count]` reads the display controller's registers; `display.clear` clears the override and the saved mode.
+**System settings** (`Services/ConsoleSettings.cs`): the Xbox Dashboard's Console Settings (dash 2.0.17559) read and written as it does: XConfig settings through `ExGetXConfigSetting`/`ExSetXConfigSetting` (user category 3, Xbox category 7), the video driver's options (`VdSetOption`), `XAudioSetSpeakerConfig`, `XamSetCountry`, `NtSetSystemTime`, `XamSetConsoleFriendlyName` and the system controller for the remote. Network Settings (`Services/NetworkSettings.cs`, `Native/XNet.cs`) goes through xam's network configuration (`XnpLoadConfigParams`/`XnpSaveConfigParams`, then `XnpConfig`; xam keeps it encrypted in XConfig category 5) and the wireless adapter's options (`XNetGetOpt`/`XNetSetOpt`); Network Statistics measures with the console's sockets, a UDP echo to `x1ds.xboxlive.com:3074`, an upload to `networktest.xboxlive.com` and an HTTP download from `speedtest.xboxlive.com`, as the Xbox Dashboard does. System Info (`Services/SystemInfo.cs`) reads the serial number and console ID with `XeKeysGetKey`/`XeKeysGetConsoleID`, the kernel's versions from its exports, and the support codes as the Xbox Dashboard builds them, except E and P: `XamPackageManagerGetAuthoritativeManifestVersion` takes the console down when an app calls it, so those two are left out. For an HDMI or DVI display the resolution list adds the modes `VdEnumerateVideoModes` gives, and when they can't be listed, the HDTV list is shown instead. A resolution is recorded with `VdSetDisplayModeOverride`, and `VdSetDisplayMode` then puts the output in the mode the settings and the override give. The kernel forgets the override when a title ends and works the mode out from the settings alone, and on HDMI those give only 60 Hz modes; so a mode they don't give (576p, 720p or 1080p at 50 Hz, or a timing on trial) is kept in `Data\display-mode.txt` and set again at each start before the display opens (`Services/DisplayModes.cs`), and dropped when the cable changes. Its lists, the 83 time zones, 42 locales and the language lists, are in `ConsoleSettingsTables.cs`. Silverdash360 then starts again, to open its display at the new size, and for a resolution keeps the old one in `Data\display-trial.txt` to put back unless the start in the new one is confirmed within 10 seconds. Started again from a page of settings, it goes back to that page through the Settings section and System settings (`Data\settings-return.txt`), so B comes back the same way. The system controller's set commands (Remote Control's 0x95) go with no reply buffer: `HalSendSMCMessage` waits for a reply with the kernel held, and they send none. The debug server's `xconfig.get <category> <setting> <size>` and `xconfig.av` read them. `display.state` gives the output's mode, the cable, the video flags and the modes the display takes; `display.set <width>x<height>[i] [wide|normal] [pal60|pal50] [test]` sets any mode the kernel has a timing for at that rate, as the Display settings do (the resolution setting and the cable's timing, 0x2B), says whether the settings alone give it, takes it into use and starts again (with `test`, only asks); `display.state` shows the override in force; `display.regs <index> [count]` reads the display controller's registers; `display.clear` clears the override and the saved mode.
 
-**Updates**: the latest release comes from GitHub's API over HTTPS through Silverlight360.Https (see **Art**), on a background thread, and the zip from the release's download, following its redirect to GitHub's file storage. 0.1.4 and earlier fetch through the platform's `HttpWebRequest`, which reaches GitHub's API with the console's own certificate authorities; Silverlight360.Https keeps updates working if GitHub's certificates move to an authority the console doesn't know. The zip is checked against the release's size and SHA-256, its files written next to the dashboard's as `.new`, each running file renamed to `.old` (the system allows that for a file in use) and the new one put in its place; a failure puts the old ones back. A release's native image goes in only over the runtime its `NativeImage.txt` records; without it, the update renames an installed `Silverdash360.ni.dll` to `.old` as well, and the dashboard runs interpreted. The dashboard starts again, and the next start deletes the `.old` files. Debug builds don't look by themselves; the debug server's `update.check`, `update.verify` and `update.install` test it.
+**Updates**: the latest release comes from GitHub's API over HTTPS, on a background thread, and its `Silverdash360-Xbox360-<version>.zip` is downloaded to `_release` in the dashboard's folder, checked against the release's size and SHA-256, and unpacked there. Each file is then renamed into place and the one it replaces moved into `bak` (the system allows that for a file in use), with the DLLs the new version's `files.txt` doesn't name, as the console's runtime loads every DLL in the folder; a failure puts the old ones back. The dashboard then starts again. The debug server's `update.check`, `update.verify` and `update.install` test it.
 
 ## Extending it
 
@@ -202,4 +156,4 @@ The library is read the way the console's dashboard reads it:
 - **A new basic setting**: add a `BasicSetting` to `BasicSettings.All` with `Since` one higher than the newest. Settings lists it, and the welcome screen opens once after the update that brings it, with it marked new.
 - **Telling more apps from games**: add an `ITitleClassifier` to `Library.Classifiers`. Classifiers are asked in order and the first answer wins.
 - **Another content source**: implement `IContentSource`, for example to list packages from a network share, and pass it to `Library`.
-- **A new view of titles**: `TileGrid` takes any `ITileTemplate`. `RowTemplate` makes rows from a `RowData` description, and `CoverTileTemplate` makes covers.
+- **A new view of titles**: the kit's `TileGrid` takes any `ITileTemplate`. Its `RowTemplate` makes rows from a `RowData` description, and `CoverTileTemplate` here makes covers.

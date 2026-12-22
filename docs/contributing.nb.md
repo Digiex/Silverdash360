@@ -17,9 +17,9 @@ For en liten rettelse holder det med en pull request alene. For en ny funksjon e
 ## Gjøre en endring { #making-a-change }
 
 1. Fork kodelageret og lag en gren fra `master`.
-2. Sett opp byggingen: kjør `.\tools\Configure.ps1`, som finner eller kloner [Silverlight360](https://github.com/Digiex/Silverlight360)-SDK-en og setter den opp, og lag en runtime selv (se [Utvikling](development.md#building) og [Runtimen](development.md#the-runtime)).
+2. Sett opp byggingen: .NET 10 SDK, og [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) ved siden av kodelageret (se [Utvikling](development.md#building)).
 3. Gjør endringen, i samme stil som koden rundt.
-4. Prøv den på en konsoll som kjører homebrew, eller i [xenia-edge](development.md#running-in-xenia-edge): et Debug-bygg, `tools\deploy.py` for å legge det på konsollen, og testene i `tests` (se [Feilsøkingsserver og tester](development.md#debug-server-and-tests)).
+4. Prøv den på en konsoll som kjører homebrew, eller i [xenia-edge](development.md#running-in-xenia-edge): et bygg med feilsøkingsserveren på, `tools\deploy.py` for å legge det på konsollen, og testene i `tests` (se [Feilsøkingsserver og tester](development.md#debug-server-and-tests)).
 5. Oppdater dokumentasjonen i `docs` når du endrer det brukerne ser eller gjør.
 6. Åpne en pull request mot `master`.
 
@@ -27,13 +27,13 @@ For en liten rettelse holder det med en pull request alene. For en ny funksjon e
 
 - Hold hver av dem til én endring, så den er lett å gjennomgå; en rettelse og en funksjon uten sammenheng er to pull requests.
 - Si hva den endrer og hvorfor, hvilken sak den løser (`Fixes #12`), og hvordan du testet den: på hvilken konsoll eller i xenia, og hvilke testsuiter som gikk gjennom.
-- Skjermbilder hjelper for alt som vises på skjermen: `tools\screenshot.py` tar dem fra et Debug-bygg som kjører (se [README for testene](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Skjermbilder hjelper for alt som vises på skjermen: `tools\screenshot.py` tar dem fra et dashbord som kjører (se [README for testene](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - Commit-meldinger sier hva endringen gjør, på en kort første linje, for eksempel "Keep a theme pick for each profile".
-- Den må bygge med `tools\Build.ps1 -Release` uten nye advarsler.
+- Den må bygge med ADK-ens `tools\Build-XboxApp.ps1` uten nye advarsler, og [PC-versjonen](pc.md#building-it) også.
 
 ## Dette kan ikke være med { #what-cant-go-in }
 
-- **Runtimen og donorappens filer**: `default.xex`, `xcoreclr.dll`, rammeverkets assemblyer og alt annet fra Plex-appen eller Microsoft. De er ikke Digiex sine å dele ut, så de kommer aldri inn i kodelageret eller i en utgivelse på GitHub.
+- **Filer fra konsollens egne apper**, eller noe annet som er Microsofts. De er ikke Digiex sine å dele ut, så de kommer aldri inn i kodelageret eller i en utgivelse på GitHub.
 - **Kode eller filer fra Xbox 360 SDK** eller fra andres prosjekter med lisenser som ikke tillater det.
 - **Noe som er hentet fra en konsolls fastvare**, for eksempel filene til dashbordet: Silverdash360 leser dem på konsollen i stedet.
 

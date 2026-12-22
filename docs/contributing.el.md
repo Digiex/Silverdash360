@@ -17,9 +17,9 @@
 ## Πώς κάνετε μια αλλαγή { #making-a-change }
 
 1. Κάντε fork το αποθετήριο και φτιάξτε ένα branch από το `master`.
-2. Ετοιμάστε το build: εκτελέστε το `.\tools\Configure.ps1`, που βρίσκει ή κλωνοποιεί το SDK [Silverlight360](https://github.com/Digiex/Silverlight360) και το ρυθμίζει, και φτιάξτε μόνοι σας ένα runtime (δείτε [Ανάπτυξη](development.md#building) και [Το runtime](development.md#the-runtime)).
+2. Ετοιμάστε το build: το .NET 10 SDK, και το [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) δίπλα στο αποθετήριο (δείτε [Ανάπτυξη](development.md#building)).
 3. Κάντε την αλλαγή, στο ύφος του κώδικα γύρω της.
-4. Δοκιμάστε την σε μια κονσόλα που τρέχει homebrew, ή στο [xenia-edge](development.md#running-in-xenia-edge): ένα build Debug, το `tools\deploy.py` για να το βάλετε στην κονσόλα, και τις δοκιμές στο `tests` (δείτε [Διακομιστής εντοπισμού σφαλμάτων και δοκιμές](development.md#debug-server-and-tests)).
+4. Δοκιμάστε την σε μια κονσόλα που τρέχει homebrew, ή στο [xenia-edge](development.md#running-in-xenia-edge): ένα build με τον διακομιστή εντοπισμού σφαλμάτων ενεργό, το `tools\deploy.py` για να το βάλετε στην κονσόλα, και τις δοκιμές στο `tests` (δείτε [Διακομιστής εντοπισμού σφαλμάτων και δοκιμές](development.md#debug-server-and-tests)).
 5. Ενημερώστε την τεκμηρίωση στο `docs` όταν αλλάζετε ό,τι βλέπουν ή κάνουν οι χρήστες.
 6. Ανοίξτε ένα pull request προς το `master`.
 
@@ -27,13 +27,13 @@
 
 - Κρατήστε το καθένα σε μία αλλαγή, ώστε να ελέγχεται εύκολα· μια διόρθωση και μια άσχετη λειτουργία είναι δύο pull requests.
 - Πείτε τι αλλάζει και γιατί, ποιο issue διορθώνει (`Fixes #12`), και πώς το δοκιμάσατε: σε ποια κονσόλα ή στο xenia, και ποιες σουίτες δοκιμών πέρασαν.
-- Τα στιγμιότυπα οθόνης βοηθούν για ό,τι φαίνεται στην οθόνη: το `tools\screenshot.py` τα τραβά από ένα build Debug που τρέχει (δείτε το [README των δοκιμών](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Τα στιγμιότυπα οθόνης βοηθούν για ό,τι φαίνεται στην οθόνη: το `tools\screenshot.py` τα τραβά από ένα dashboard που τρέχει (δείτε το [README των δοκιμών](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - Τα μηνύματα commit λένε τι κάνει η αλλαγή, σε μια σύντομη πρώτη γραμμή, όπως "Keep a theme pick for each profile".
-- Πρέπει να γίνεται build με το `tools\Build.ps1 -Release` χωρίς νέες προειδοποιήσεις.
+- Πρέπει να γίνεται build με το `tools\Build-XboxApp.ps1` του kit χωρίς νέες προειδοποιήσεις, το ίδιο και η [έκδοση για PC](pc.md#building-it).
 
 ## Τι δεν μπορεί να μπει { #what-cant-go-in }
 
-- **Το runtime και τα αρχεία της εφαρμογής-δότη (donor app)**: το `default.xex`, το `xcoreclr.dll`, τα assemblies του framework και οτιδήποτε άλλο από την εφαρμογή Plex ή από τη Microsoft. Δεν ανήκουν στο Digiex για να τα διανέμει, οπότε δεν μπαίνουν ποτέ στο αποθετήριο ή σε έκδοση στο GitHub.
+- **Αρχεία από τις εφαρμογές της ίδιας της κονσόλας**, ή οτιδήποτε άλλο της Microsoft. Δεν ανήκουν στο Digiex για να τα διανέμει, οπότε δεν μπαίνουν ποτέ στο αποθετήριο ή σε έκδοση στο GitHub.
 - **Κώδικας ή αρχεία από το Xbox 360 SDK** ή από έργα άλλων των οποίων οι άδειες δεν το επιτρέπουν.
 - **Οτιδήποτε προέρχεται από το firmware μιας κονσόλας**, όπως τα αρχεία του dashboard της: το Silverdash360 τα διαβάζει αντί γι' αυτό πάνω στην κονσόλα.
 

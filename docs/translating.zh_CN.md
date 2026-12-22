@@ -21,8 +21,6 @@ Silverdash360 可以用任何有翻译的语言显示。它保存文字的方式
 
 选择其他语言会让 Silverdash360 以该语言重新启动。选择的语言会与其他设置一起保存；已不存在的翻译会改回使用主机的语言。
 
-Silverlight 平台附带的控件，例如视频播放器的控制栏，也会使用相同的语言，来自运行时的 `Microsoft.Xbox.Strings.<culture>.resources`。运行时提供 18 种语言：丹麦语、荷兰语、英语、芬兰语、法语（法国和加拿大）、德语、意大利语、日语、韩语、挪威语、波兰语、葡萄牙语（巴西）、俄语、西班牙语（西班牙和墨西哥）、瑞典语和中文（香港）。其他语言请参阅 [平台的字符串](#the-platforms-strings)。
-
 ## 制作翻译 { #making-a-translation }
 
 字符串位于 [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings)。`Strings.resx` 是英文。翻译是它的一份副本，以其语言命名：
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 将它写出的 `Strings.fi.resources` 复制到主机上 Silverdash360 的文件夹中，放在 `default.xex` 旁边（例如通过 FTP），重新启动 Silverdash360，然后在 设置 > **语言** 中选择该语言。
 
-构建 (`.\tools\Build.ps1`) 会自动把每个翻译放入包中，版本中也包含它们，因此更新也会带来翻译。
+构建会自动把每个翻译放入包中，版本中也包含它们，因此更新也会带来翻译。
 
 提交翻译前请先检查：
 
@@ -91,59 +89,40 @@ python tools/strings.py check
 
 以 Pull Request 提交翻译（请参阅 [参与贡献](contributing.md)），或将它附加到问题中。
 
-## 平台的字符串 { #the-platforms-strings }
-
-平台的控件有自己的字符串，即运行时的 `Microsoft.Xbox.Strings.<culture>.resources`。它们属于 Microsoft，来自捐赠应用程序，因此不在仓库中，但它们的翻译可以放入：将翻译以 `Microsoft.Xbox.Strings.<culture>.resx` 的名称放在 `src/Silverdash360/Strings/Microsoft.Xbox` 中，并包含语言和国家，例如 `cs-cz` 或 `pt-pt`。构建会把它们放在包中运行时的字符串旁边，而运行时已有的区域性，会以这里的翻译优先。
-
-如需从运行时的英文开始，请在构建好运行时配置文件后运行：
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-它会将 `Microsoft.Xbox.Strings.en-us.resx` 写入 `src/Silverdash360/Strings/Microsoft.Xbox/base`，git 会忽略这个文件夹。把它从 `base` 中复制出来，按区域性重命名，然后翻译。以 `Runes` 结尾的键，即平台自身的键盘控件提供的字母，请保留为字母：在其中加入你的语言的字母 (`abcdefghijklmnopqrstuvwxyzåäö`)。
-
-控件会先选择显示的语言加上主机国家的区域性（巴西主机上为 `pt-br`），然后是该语言常用的区域性 (`fi-fi`)，最后是 `en-us`。
-
-平台的调试字符串，即其控件抛出的异常消息，会保持英文。运行时只会从 `Microsoft.Xbox.DebugStrings.resources` 读取它们，且不允许应用程序为它们选择其他语言。它们只会出现在日志中。`tools/strings.py sdk` 也会将它们以 `Microsoft.Xbox.DebugStrings.resx` 的名称写入 `base`，供你阅读。
-
 ## 测试是否全部都已翻译 { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` 会写出一种测试语言 `qps`：每个字符串都是英文，加上括号和重音。页面上没有这些标记的文字，就是还没有移入字符串中的文字。在 Debug 构建之后：
+`tools/strings.py pseudo` 会写出一种测试语言 `qps`：每个字符串都是英文，加上括号和重音。页面上没有这些标记的文字，就是还没有移入字符串中的文字。在构建之后：
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-会将它写入包中，平台的控件也包含在内，因此 `.\tools\Run.ps1 -Install` 和 `tools\deploy.py` 会一并带上它；在 设置 > **语言** 中选择 **Pseudo [qps]**。调试服务器的 `lang.state` 会说明显示的是哪种语言以及它有多少字符串，而 `lang.pick <code>` 会为下次启动选择一种语言。
+会将它写入包中，因此 `tools\deploy.py` 会一并带上它；在 设置 > **语言** 中选择 **Pseudo [qps]**。调试服务器的 `lang.state` 会说明显示的是哪种语言以及它有多少字符串，而 `lang.pick <code>` 会为下次启动选择一种语言。
 
 ## 审阅翻译 { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` 会在 xenia 中截取翻译的屏幕，排列中放的是测试收藏库，并检查每个屏幕中是否有放不下的文字：比可用空间更宽，因此在边缘被截断。在 Debug 构建之后：
+在主机上或 xenia 中以该语言浏览各个页面，查找放不下的文字：比可用空间更宽，因此在边缘被截断。设置、按钮说明和按钮的空间最小。请将这类字符串缩短。`tools/screenshot.py` 会从已开启调试服务器的仪表板，将屏幕上的内容保存为 PNG：
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-它会把屏幕并排放在其文件夹 (`%TEMP%\silverdash-screenshots\review`) 中的 `index.html` 里，英文在前，每个放不下的文字都会列在其屏幕下方，附上其字符串的键，例如 `Settings.FileBrowser.Detail`，并在顶部列出全部。请将这类字符串缩短。调试服务器的 `ui.clipped` 会对屏幕上当前的内容进行相同的检查，也可以在主机上使用，适用于 xenia 无法显示的屏幕，例如系统设置。
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## 中文、日文和韩文 { #chinese-japanese-and-korean }
 
-主机的 Silverlight 运行时有日文和韩文 (Xbox JK) 以及繁体中文 (Xbox TC) 的字体，但没有简体中文的字体。Silverdash360 用 Noto Sans SC (SIL Open Font License) 显示简体中文，只保留其字符串使用的字符，位于 `src/Silverdash360/Assets/Fonts`。简体中文字符串更改后，请从 Noto Sans SC（[Google Fonts](https://github.com/google/fonts) 中的 `ofl/notosanssc`）重新制作：
+Silverdash360 自带字体，全部采用 SIL Open Font License，位于 `src/Silverdash360/Assets/Fonts/Avalonia`：拉丁文、希腊文和西里尔文使用 Noto Sans，简体中文、繁体中文、日文和韩文则使用 Noto Sans SC、TC、JP 和 KR。它们只保留其字符串使用的字符，以及每种语言最常用的字符，供游戏名称使用。字符串增加了新字符后，请用 [Google Fonts](https://github.com/google/fonts) 中由 `tools/avalonia_fonts.py` 列出的字体重新制作，并把这些字体放在单独的文件夹中：
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
 字符串中有字体没有的字符时，`tools/strings.py check` 会指出来。
 
 ## 翻译文档 { #translating-the-docs }
 
-这些页面也可以使用其他语言：页面的翻译放在它旁边，以其语言命名，例如 `docs/install.es.md` 是西班牙语的 `docs/install.md`，发布于 `/es/install/`。主页、安装和更新已翻译成应用程序支持的每种语言，西班牙语和葡萄牙语各只有一种（中文在这里是 `zh_TW` 和 `zh_CN`：网站的主题只接受字母和 `_` 作为语言名称）。翻译页面的链接请与英文页面保持一致（`install.md`、`images/home.webp`）：有相同语言的页面时会链接到该页面，没有时则链接到英文页面。屏幕上的名称请使用应用程序翻译中的名称。网站还没有的语言，要添加到 `mkdocs.yml` 中 `i18n` 插件的 `languages`，并附上其导航名称；如果主题没有该语言的全部用语 (Search docs、Previous、Next...)，则将主题的用语添加到 `tools/docs_theme_words.json`。
+这些页面也可以使用其他语言：页面的翻译放在它旁边，以其语言命名，例如 `docs/install.es.md` 是西班牙语的 `docs/install.md`，发布于 `/es/install/`。除“商店”和“在 PC 上使用”之外的每个页面都已翻译成应用程序支持的每种语言，西班牙语和葡萄牙语各只有一种（中文在这里是 `zh_TW` 和 `zh_CN`：网站的主题只接受字母和 `_` 作为语言名称）。翻译页面的链接请与英文页面保持一致（`install.md`、`images/home.webp`）：有相同语言的页面时会链接到该页面，没有时则链接到英文页面。屏幕上的名称请使用应用程序翻译中的名称。网站还没有的语言，要添加到 `mkdocs.yml` 中 `i18n` 插件的 `languages`，并附上其导航名称；如果主题没有该语言的全部用语 (Search docs、Previous、Next...)，则将主题的用语添加到 `tools/docs_theme_words.json`。
 
-翻译页面上的屏幕截图使用其语言：用 `images/home.es.webp` 代替 `images/home.webp`。`tools/Screenshots.ps1` 会在 Debug 构建之后，在 xenia 中截取它们，排列中放的是测试收藏库：
+翻译页面上的屏幕截图使用其语言：用 `images/home.es.webp` 代替 `images/home.webp`。`tools/docs_screenshots.py` 会从运行中且已开启调试服务器的仪表板截取它们，排列中放的是 [测试收藏库](development.md#the-test-library)：
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

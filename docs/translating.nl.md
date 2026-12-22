@@ -21,8 +21,6 @@ Ze zijn gemaakt met machinevertaling, dus ze hebben het oog van een moedertaalsp
 
 Een andere taal kiezen start Silverdash360 opnieuw in die taal. De gekozen taal wordt bewaard bij de andere instellingen; een vertaling die er niet meer is, valt terug op die van de console.
 
-De bedieningselementen die bij het Silverlight-platform horen, zoals de balk van de videospeler, volgen dezelfde taal, uit `Microsoft.Xbox.Strings.<culture>.resources` van de runtime. De runtime heeft ze in 18 talen: Deens, Nederlands, Engels, Fins, Frans (Frankrijk en Canada), Duits, Italiaans, Japans, Koreaans, Noors, Pools, Portugees (Brazilië), Russisch, Spaans (Spanje en Mexico), Zweeds en Chinees (Hongkong). Zie [De teksten van het platform](#the-platforms-strings) voor andere.
-
 ## Een vertaling maken { #making-a-translation }
 
 De teksten staan in [`src/Silverdash360/Strings`](https://github.com/Digiex/Silverdash360/tree/master/src/Silverdash360/Strings). `Strings.resx` is Engels. Een vertaling is een kopie daarvan met de naam van de taal:
@@ -79,7 +77,7 @@ python tools/strings.py compile src/Silverdash360/Strings/Strings.fi.resx
 
 Kopieer het `Strings.fi.resources` dat het schrijft naar de map van Silverdash360 op de console, naast `default.xex` (via FTP bijvoorbeeld), start Silverdash360 opnieuw en kies de taal onder Instellingen > **Taal**.
 
-Een build zet elke vertaling vanzelf in het pakket (`.\tools\Build.ps1`), en releases hebben ze, dus een update brengt ze ook mee.
+Een build zet elke vertaling vanzelf in het pakket, en releases hebben ze, dus een update brengt ze ook mee.
 
 Controleer een vertaling voordat je die instuurt:
 
@@ -91,59 +89,40 @@ Het zegt wanneer een vertaling een sleutel heeft die het Engels niet heeft, of e
 
 Stuur een vertaling in als pull request (zie [Bijdragen](contributing.md)), of voeg hem toe aan een issue.
 
-## De teksten van het platform { #the-platforms-strings }
-
-De bedieningselementen van het platform hebben hun eigen teksten, `Microsoft.Xbox.Strings.<culture>.resources` van de runtime. Ze zijn van Microsoft, uit de donor-app, dus ze staan niet in de repository, maar vertalingen ervan mogen er wel in: zet ze in `src/Silverdash360/Strings/Microsoft.Xbox` als `Microsoft.Xbox.Strings.<culture>.resx`, met een taal en een land, zoals `cs-cz` of `pt-pt`. De build zet ze in het pakket naast die van de runtime, en een vertaling voor een cultuur die de runtime heeft, gaat voor die van de runtime.
-
-Om er een te beginnen vanuit het Engels van de runtime, met je runtimeprofiel gebouwd:
-
-```
-python tools/strings.py sdk <Silverlight360>\runtime\plex-2015\package
-```
-
-Het schrijft `Microsoft.Xbox.Strings.en-us.resx` naar `src/Silverdash360/Strings/Microsoft.Xbox/base`, dat git negeert. Kopieer het uit `base`, geef het de naam van de cultuur en vertaal het. Laat de sleutels die eindigen op `Runes`, de letters die het eigen toetsenbord van het platform aanbiedt, als letters staan: voeg die van je taal eraan toe (`abcdefghijklmnopqrstuvwxyzåäö`).
-
-De bedieningselementen kiezen de cultuur van de weergegeven taal met eerst het land van de console (`pt-br` op een Braziliaanse console), daarna de gebruikelijke cultuur van de taal (`fi-fi`), en daarna `en-us`.
-
-De debugteksten van het platform, de meldingen van de uitzonderingen die de bedieningselementen opwerpen, blijven in het Engels. De runtime leest ze alleen uit `Microsoft.Xbox.DebugStrings.resources`, en laat een app er geen andere taal voor kiezen. Ze verschijnen alleen in logboeken. `tools/strings.py sdk` schrijft ze ook naar `base`, als `Microsoft.Xbox.DebugStrings.resx`, om te lezen.
-
 ## Testen of alles is vertaald { #testing-that-everything-is-translated }
 
-`tools/strings.py pseudo` schrijft een testtaal, `qps`: elke tekst in het Engels, tussen haken, met accenten. Tekst die zonder die tekens op een pagina verschijnt, is niet naar de teksten verplaatst. Na een Debug-build:
+`tools/strings.py pseudo` schrijft een testtaal, `qps`: elke tekst in het Engels, tussen haken, met accenten. Tekst die zonder die tekens op een pagina verschijnt, is niet naar de teksten verplaatst. Na een build:
 
 ```
-python tools/strings.py pseudo src/Silverdash360/bin/Debug/xbox
+python tools/strings.py pseudo src/Silverdash360/bin/Release/xbox
 ```
 
-schrijft het die naar het pakket, met de bedieningselementen van het platform erin, zodat `.\tools\Run.ps1 -Install` en `tools\deploy.py` hem meenemen; kies **Pseudo [qps]** onder Instellingen > **Taal**. `lang.state` van de debugserver zegt welke taal wordt weergegeven en hoeveel teksten die heeft, en `lang.pick <code>` kiest er een voor de volgende start.
+schrijft het die naar het pakket, zodat `tools\deploy.py` hem meeneemt; kies **Pseudo [qps]** onder Instellingen > **Taal**. `lang.state` van de debugserver zegt welke taal wordt weergegeven en hoeveel teksten die heeft, en `lang.pick <code>` kiest er een voor de volgende start.
 
 ## Een vertaling nakijken { #reviewing-a-translation }
 
-`tools/Screenshots.ps1 -Review` maakt de schermen van een vertaling in xenia, met de testbibliotheek op de planken, en controleert op elk scherm of er tekst is die niet past: breder dan de ruimte die hij heeft, zodat hij aan de rand wordt afgekapt. Na een Debug-build:
+Bekijk de pagina's in de taal, op een console of in xenia, en let op tekst die niet past: breder dan de ruimte die hij heeft, zodat hij aan de rand wordt afgekapt. De instellingen, de knoppenlegenda's en de knoppen hebben de minste ruimte. Maak zo'n tekst korter. `tools/screenshot.py` slaat wat er op het scherm staat op als PNG, van een dashboard met de debugserver aan:
 
-```powershell
-.\tools\Screenshots.ps1 -Languages en,fi -Review
 ```
-
-Het zet de schermen naast elkaar, Engels eerst, in `index.html` in zijn map (`%TEMP%\silverdash-screenshots\review`), met elke tekst die niet past onder zijn scherm en de sleutel van de tekst, zoals `Settings.FileBrowser.Detail`, en ze allemaal bovenaan. Maak zo'n tekst korter. `ui.clipped` van de debugserver doet dezelfde controle op wat er op het scherm staat, ook op een console, voor de schermen die xenia niet kan tonen, zoals Systeeminstellingen.
+python tools/screenshot.py 192.168.1.20 settings.png
+```
 
 ## Chinees, Japans en Koreaans { #chinese-japanese-and-korean }
 
-De Silverlight-runtime van de console heeft lettertypen voor Japans en Koreaans (Xbox JK) en traditioneel Chinees (Xbox TC), maar niet voor vereenvoudigd Chinees. Silverdash360 toont vereenvoudigd Chinees in Noto Sans SC (SIL Open Font License), ingekort tot de tekens die de teksten gebruiken, in `src/Silverdash360/Assets/Fonts`. Maak het opnieuw van Noto Sans SC (`ofl/notosanssc` in [Google Fonts](https://github.com/google/fonts)) nadat de teksten in vereenvoudigd Chinees zijn gewijzigd:
+Silverdash360 brengt zijn eigen lettertypen mee, allemaal onder de SIL Open Font License, in `src/Silverdash360/Assets/Fonts/Avalonia`: Noto Sans voor Latijn, Grieks en Cyrillisch, en Noto Sans SC, TC, JP en KR voor vereenvoudigd en traditioneel Chinees, Japans en Koreaans. Ze zijn ingekort tot de tekens die hun teksten gebruiken en de meest voorkomende van elke taal, voor de namen van games. Als er tekens bij de teksten zijn gekomen, maak ze dan opnieuw van de lettertypen in [Google Fonts](https://github.com/google/fonts) die `tools/avalonia_fonts.py` noemt, in een eigen map:
 
 ```
-python tools/cjk_font.py NotoSansSC[wght].ttf
+python tools/avalonia_fonts.py <folder>
 ```
 
-`tools/strings.py check` zegt wanneer een tekst een teken heeft dat het lettertype niet heeft.
+`tools/strings.py check` zegt wanneer een tekst een teken heeft dat de lettertypen niet hebben.
 
 ## De documentatie vertalen { #translating-the-docs }
 
-Deze pagina's kunnen ook in andere talen zijn: een vertaling van een pagina staat ernaast, met de naam van de taal, zoals `docs/install.es.md` `docs/install.md` in het Spaans is, gepubliceerd op `/es/install/`. Home, Installeren en Bijwerken zijn er in elke taal van de app, met Spaans en Portugees elk als één taal (Chinees is hier `zh_TW` en `zh_CN`: het thema van de site neemt alleen letters en `_` in de naam van een taal). Houd de links van een vertaalde pagina zoals die van de Engelse pagina (`install.md`, `images/home.webp`): ze gaan naar de pagina in dezelfde taal waar die er is, en naar de Engelse pagina waar die er niet is. Noem wat op het scherm staat zoals de vertaling van de app het noemt. Een taal die de site nog niet heeft, wordt toegevoegd aan de `languages` van de plugin `i18n` in `mkdocs.yml`, met de namen voor de navigatie, en de woorden van het thema (Search docs, Previous, Next...) aan `tools/docs_theme_words.json` voor een taal waarin het thema ze niet allemaal heeft.
+Deze pagina's kunnen ook in andere talen zijn: een vertaling van een pagina staat ernaast, met de naam van de taal, zoals `docs/install.es.md` `docs/install.md` in het Spaans is, gepubliceerd op `/es/install/`. Elke pagina behalve "De winkel" en "Op een pc" is er in elke taal van de app, met Spaans en Portugees elk als één taal (Chinees is hier `zh_TW` en `zh_CN`: het thema van de site neemt alleen letters en `_` in de naam van een taal). Houd de links van een vertaalde pagina zoals die van de Engelse pagina (`install.md`, `images/home.webp`): ze gaan naar de pagina in dezelfde taal waar die er is, en naar de Engelse pagina waar die er niet is. Noem wat op het scherm staat zoals de vertaling van de app het noemt. Een taal die de site nog niet heeft, wordt toegevoegd aan de `languages` van de plugin `i18n` in `mkdocs.yml`, met de namen voor de navigatie, en de woorden van het thema (Search docs, Previous, Next...) aan `tools/docs_theme_words.json` voor een taal waarin het thema ze niet allemaal heeft.
 
-De schermafbeeldingen op een vertaalde pagina zijn in de taal ervan: `images/home.es.webp` in plaats van `images/home.webp`. `tools/Screenshots.ps1` maakt ze in xenia, met de testbibliotheek op de planken, na een Debug-build:
+De schermafbeeldingen op een vertaalde pagina zijn in de taal ervan: `images/home.es.webp` in plaats van `images/home.webp`. `tools/docs_screenshots.py` maakt ze van een draaiend dashboard met de debugserver aan, met de [testbibliotheek](development.md#the-test-library) op de planken:
 
-```powershell
-.\tools\Build.ps1 -Debug
-.\tools\Screenshots.ps1 -Languages es,pt
+```
+python tools/docs_screenshots.py 192.168.1.20 --language es --test-library 30
 ```

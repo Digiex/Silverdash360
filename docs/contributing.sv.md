@@ -17,9 +17,9 @@ För en liten rättning räcker en pull request ensam. För en ny funktion eller
 ## Göra en ändring { #making-a-change }
 
 1. Forka kodförrådet och skapa en gren från `master`.
-2. Konfigurera bygget: kör `.\tools\Configure.ps1`, som hittar eller klonar [Silverlight360](https://github.com/Digiex/Silverlight360)-SDK:n och konfigurerar den, och gör en runtime själv (se [Utveckling](development.md#building) och [Runtime](development.md#the-runtime)).
+2. Konfigurera bygget: .NET 10 SDK, och [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) bredvid kodförrådet (se [Utveckling](development.md#building)).
 3. Gör ändringen, i samma stil som koden runt omkring.
-4. Prova den på en konsol som kör homebrew, eller i [xenia-edge](development.md#running-in-xenia-edge): ett Debug-bygge, `tools\deploy.py` för att lägga det på konsolen, och testerna i `tests` (se [Felsökningsserver och tester](development.md#debug-server-and-tests)).
+4. Prova den på en konsol som kör homebrew, eller i [xenia-edge](development.md#running-in-xenia-edge): ett bygge med felsökningsservern på, `tools\deploy.py` för att lägga det på konsolen, och testerna i `tests` (se [Felsökningsserver och tester](development.md#debug-server-and-tests)).
 5. Uppdatera dokumentationen i `docs` när du ändrar vad användarna ser eller gör.
 6. Öppna en pull request mot `master`.
 
@@ -27,13 +27,13 @@ För en liten rättning räcker en pull request ensam. För en ny funktion eller
 
 - Håll var och en till en ändring, så att den är lätt att granska; en rättning och en orelaterad funktion är två pull requests.
 - Beskriv vad den ändrar och varför, vilket ärende den åtgärdar (`Fixes #12`), och hur du testade den: på vilken konsol eller i xenia, och vilka testsviter som gick igenom.
-- Skärmbilder hjälper för allt som syns på skärmen: `tools\screenshot.py` tar dem från ett Debug-bygge som körs (se [testernas README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
+- Skärmbilder hjälper för allt som syns på skärmen: `tools\screenshot.py` tar dem från en dashboard som körs (se [testernas README](https://github.com/Digiex/Silverdash360/blob/master/tests/README.md)).
 - Commit-meddelanden säger vad ändringen gör, på en kort första rad, till exempel "Keep a theme pick for each profile".
-- Den måste byggas med `tools\Build.ps1 -Release` utan nya varningar.
+- Den måste gå att bygga med ADK:ns `tools\Build-XboxApp.ps1` utan nya varningar, och [datorversionen](pc.md#building-it) också.
 
 ## Det här får inte vara med { #what-cant-go-in }
 
-- **Runtime och donatorappens filer**: `default.xex`, `xcoreclr.dll`, ramverkets assemblyer och allt annat från Plex-appen eller Microsoft. De är inte Digiex att dela ut, så de hamnar aldrig i kodförrådet eller i en version på GitHub.
+- **Filer från konsolens egna appar**, eller något annat som är Microsofts. De är inte Digiex att dela ut, så de hamnar aldrig i kodförrådet eller i en version på GitHub.
 - **Kod eller filer från Xbox 360 SDK** eller från andras projekt vars licenser inte tillåter det.
 - **Något som tagits från en konsols firmware**, till exempel dess dashboards filer: Silverdash360 läser dem på konsolen i stället.
 
