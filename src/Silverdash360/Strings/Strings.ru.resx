@@ -2838,6 +2838,9 @@
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Оно ставится вне папок Apps и Games, а туда Silverdash пока не умеет устанавливать</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Сделано для {0}, здесь не работает</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Оболочки пока нельзя установить из магазина</value>
   </data>
@@ -3497,6 +3500,9 @@
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>У вас {0}.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>В нем нет {0}: он от другой сборки, не от этой.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>В нем нет Silverdash360.dll.</value>

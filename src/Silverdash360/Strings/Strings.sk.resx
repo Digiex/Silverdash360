@@ -2787,6 +2787,9 @@ Reštartovať teraz?</value>
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Inštaluje sa mimo priečinkov Apps a Games, čo Silverdash zatiaľ nevie</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Určené pre {0}, tu nefunguje</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Štýly panela sa zatiaľ nedajú inštalovať z obchodu</value>
   </data>
@@ -3437,6 +3440,9 @@ Reštartovať teraz?</value>
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Máte {0}.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>Neobsahuje {0}: patrí k inej zostave, nie k tejto.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Neobsahuje Silverdash360.dll.</value>

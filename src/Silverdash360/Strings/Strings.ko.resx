@@ -2736,6 +2736,9 @@
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Apps 및 Games 폴더 밖에 설치되므로 Silverdash에서 아직 설치할 수 없습니다</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>{0}용이라 여기서는 실행되지 않습니다</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>셸은 아직 스토어에서 설치할 수 없습니다</value>
   </data>
@@ -3377,6 +3380,9 @@
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>현재 버전은 {0}입니다.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>{0} 파일이 없습니다. 이 빌드가 아닌 다른 빌드용입니다.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Silverdash360.dll이 없습니다.</value>

@@ -2736,6 +2736,9 @@ Genstart nu?</value>
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Den skal ligge uden for mapperne Apps og Games, og det kan Silverdash endnu ikke installere</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Lavet til {0}, kører ikke her</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Dashboardstile kan endnu ikke installeres fra butikken</value>
   </data>
@@ -3377,6 +3380,9 @@ Genstart nu?</value>
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Du har {0}.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>Den har ingen {0}: den hører til et andet build, ikke dette.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Den har ingen Silverdash360.dll.</value>

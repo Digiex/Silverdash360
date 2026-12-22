@@ -2736,6 +2736,9 @@ Redémarrer maintenant ?</value>
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Il s'installe hors des dossiers Apps et Games, ce que Silverdash ne sait pas encore faire</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Conçu pour {0}, ne fonctionne pas ici</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Les styles de tableau de bord ne peuvent pas encore s'installer depuis la boutique</value>
   </data>
@@ -3377,6 +3380,9 @@ Redémarrer maintenant ?</value>
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Vous avez {0}.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>Il ne contient pas {0} : il est destiné à un autre build, pas à celui-ci.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Il ne contient pas Silverdash360.dll.</value>

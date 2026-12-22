@@ -2736,6 +2736,9 @@
   <data name="Store.NoPlace" xml:space="preserve">
     <value>它安裝在 Apps 和 Games 資料夾之外，Silverdash 暫時無法安裝</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>為 {0} 製作，無法在此執行</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>暫時無法從商店安裝外殼</value>
   </data>
@@ -3377,6 +3380,9 @@
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>您目前的版本是 {0}。</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>其中沒有 {0}：它屬於其他版本，不是目前這個版本。</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>其中沒有 Silverdash360.dll。</value>

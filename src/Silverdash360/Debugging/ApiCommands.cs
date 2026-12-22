@@ -48,8 +48,8 @@ namespace Silverdash360.Debugging
             commands.Add("xam.played", "", "The signed-in profile's played titles.", r => Played());
             commands.Add("xam.achievements", "<titleId>", "The signed-in profile's achievements for a title.", Achievements);
             commands.Add("net.address", "", "The console's address from XNetGetTitleXnAddr.", r => Address());
-            commands.Add("net.fetch", "<url> [timeoutMs] [accept]", "A GET through the platform's HttpWebRequest (HTTPS too): the status, or the error.", Fetch);
-            commands.Add("net.https", "<url> [timeoutSeconds]", "A GET through Silverlight360.Https (TLS 1.2 and 1.3): the status, TLS, size and time, or the error.", Https);
+            commands.Add("net.fetch", "<url> [timeoutMs] [accept]", "A GET through .NET's HttpWebRequest (HTTPS too): the status, or the error.", Fetch);
+            commands.Add("net.https", "<url> [timeoutSeconds]", "A GET as the art and the updates make it (HttpClient, TLS 1.2 and 1.3): the status, TLS, size and time, or the error.", Https);
             commands.Add("net.webclient", "<url> [timeoutMs] [body]", "A WebClient.DownloadStringAsync, or with a body UploadStringAsync (a POST): the length, the start, or the error.", WebClientGet);
             commands.Add("fs.drives", "", "The drives the dashboard knows and which are present.", r => Drives());
             commands.Add("fs.list", "<path>", "A folder's entries, such as /Hdd1/Content.", List);

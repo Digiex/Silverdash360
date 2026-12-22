@@ -2736,6 +2736,9 @@
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Va fuera de las carpetas Apps y Games, algo que Silverdash todavía no puede instalar</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Hecho para {0}, no funciona aquí</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Todavía no se pueden instalar estilos de panel desde la tienda</value>
   </data>
@@ -3377,6 +3380,9 @@
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Tiene {0}.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>No contiene {0}: es de otra compilación, no de esta.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>No contiene Silverdash360.dll.</value>

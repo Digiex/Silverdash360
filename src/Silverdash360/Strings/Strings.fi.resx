@@ -2736,6 +2736,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Store.NoPlace" xml:space="preserve">
     <value>Se asentuu Apps- ja Games-kansioiden ulkopuolelle, mitä Silverdash ei vielä osaa</value>
   </data>
+  <data name="Store.OtherPlatform" xml:space="preserve">
+    <value>Tehty alustalle {0}, ei toimi täällä</value>
+  </data>
   <data name="Store.NoShells" xml:space="preserve">
     <value>Dashboard-tyylejä ei voi vielä asentaa kaupasta</value>
   </data>
@@ -3377,6 +3380,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Update.YouHave" xml:space="preserve">
     <value>Sinulla on {0}.</value>
+  </data>
+  <data name="Update.Zip.OtherBuild" xml:space="preserve">
+    <value>Siinä ei ole tiedostoa {0}: se kuuluu toiselle koontiversiolle, ei tälle.</value>
   </data>
   <data name="Update.Zip.NoDll" xml:space="preserve">
     <value>Siinä ei ole tiedostoa Silverdash360.dll.</value>
