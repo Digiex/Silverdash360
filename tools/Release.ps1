@@ -228,9 +228,10 @@ if (-not $DryRun) {
     }
 }
 
-# The releases so far, by their v<version> tags.
+# The Silverlight releases so far, by their v0.* tags: from 1.0.0 on they're the
+# Avalonia build's, and a bridge numbered above one would never update to it.
 $released = @()
-foreach ($tagName in (Invoke-Git tag --list 'v*')) {
+foreach ($tagName in (Invoke-Git tag --list 'v0.*')) {
     $parsed = $null
     if ([version]::TryParse($tagName.Substring(1), [ref]$parsed)) {
         $released += [pscustomobject]@{ Tag = $tagName; Version = $parsed }

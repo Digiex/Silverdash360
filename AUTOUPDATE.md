@@ -68,9 +68,9 @@ Silverlight updater asks the resource reader for `licenses/NotoSansSC-OFL.txt`, 
 .\tools\Release.ps1 -DryRun
 ```
 
-The zip is `src\Silverdash360\bin\Release\release\Silverdash360-0.5.2.zip`. The 0.5.1 release has it under that
-name; attach the same file to every Avalonia release as `AutoUpdate.zip`. A `-DryRun` commits, pushes and publishes
-nothing.
+The zip is `src\Silverdash360\bin\Release\release\Silverdash360-0.5.2.zip`; attach it to every Avalonia release as
+`AutoUpdate.zip`. A `-DryRun` commits, pushes and publishes nothing. The script counts only the `v0.*` releases: a
+bridge numbered above an Avalonia release would never update to it.
 
 ## Trying it without GitHub
 
