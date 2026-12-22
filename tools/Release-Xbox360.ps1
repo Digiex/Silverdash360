@@ -178,8 +178,8 @@ $notes = Join-Path $Out 'release-notes.md'
 if (-not (Test-Path -LiteralPath $notes)) {
     @'
 Silverdash360 now runs on its own .NET 10 runtime instead of Silverlight.
-Updating from 0.5.0 or older takes two steps, both by itself: a small update first, then the new version.
-Leave the console on until the new version has started. It takes about two minutes.
+From 0.5.0 or older it takes two steps, both by itself: a small update first, then the new version.
+Leave the console on until the new version has started. It takes a minute or two, longer from a USB drive.
 If it closes on the way, start Silverdash360 again and it goes on.
 Your settings, library and themes stay. The old version is kept in the "bak" folder.
 
@@ -193,7 +193,10 @@ Your settings, library and themes stay. The old version is kept in the "bak" fol
 
 ## Installing
 
-New install, or updating by hand: `Silverdash360-Xbox360-{0}.zip`, the whole dashboard. Leave the other zips alone: `AutoUpdate.zip` is for the updater of 0.5.0 and older, and `Silverdash360-{0}.zip` for the old base package's update scripts.
+- **Xbox 360**, new or updating by hand: `Silverdash360-Xbox360-{0}.zip`, the whole dashboard. No base package is needed.
+- **Windows**: `Silverdash360-Windows-{0}.zip`.
+
+Leave the other two alone: `AutoUpdate.zip` is for the updater of 0.5.0 and older, and `Silverdash360-{0}.zip` is the Xbox 360 zip again, by the name the old base package's update scripts look for.
 '@.Replace('{0}', $Version) | Set-Content $notes -Encoding utf8
     Write-Host "$notes to fill in"
 }

@@ -46,7 +46,7 @@
   </ItemGroup>
   <!-- The version, commit and build number Settings shows, as the Silverlight build writes them. -->
   <PropertyGroup>
-    <Silverdash360Version Condition="'$(Silverdash360Version)' == ''">0.5.0</Silverdash360Version>
+    <Silverdash360Version Condition="'$(Silverdash360Version)' == ''">1.0.0</Silverdash360Version>
     <!-- On the DLL too, with the commit after it: tools\Release-Xbox360.ps1 checks them. The assembly version stays
          1.0.0.0, which plugins reference. -->
     <InformationalVersion>$(Silverdash360Version)</InformationalVersion>

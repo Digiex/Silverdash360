@@ -1,6 +1,6 @@
 # Silverdash360 on a PC
 
-The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit, with Steam's games as its library. It's built from the same code as the Xbox 360 version. A release carries it as `Silverdash360-Windows-<version>.zip`, with its own .NET: unzip it into a folder you can write to (not Program Files, so it can update itself) and start `Silverdash360.exe`. Until a release has one, build it yourself (below).
+The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit, with Steam's games as its library. It's built from the same code as the Xbox 360 version. A release carries it as `Silverdash360-Windows-<version>.zip`, with its own .NET: unzip it into a folder you can write to (not Program Files, so it can update itself) and start `Silverdash360.exe`.
 
 ## What it does
 
