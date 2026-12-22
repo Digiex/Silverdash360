@@ -79,6 +79,10 @@ namespace Silverdash360.Debugging
                          "Presses a key of a USB keyboard, or a button of the media remote, as XAM would give it; a code is a virtual key's, in hex. Says which device the legends are for.", PressKey);
             commands.Add("ui.stick", "<x> <y> [ms]",
                          "Holds the left stick at x, y (-1 to 1, up positive) for a time (300 ms by default), its event raised each frame on the focused control as the controller's is, then lets it go.", Stick);
+#if !SILVERDASH_PC
+            commands.Add("ui.mouse", "<x> <y> [left|right|middle|back|down|up] [wheel notches]",
+                         "Moves the USB mouse's cursor to a place on the 1280 by 720 screen, then clicks a button there (down and up: the left one held and let go) or turns the wheel, as a mouse's own reports do.", MouseCommand);
+#endif
             commands.Add("ui.fps", "[ms]", "Frames drawn over a time (2000 ms by default).", Fps);
             commands.Add("ui.scroll", "<steps> [up|down|left|right] [interval ms]",
                          "Moves the focused grid's selection a step a frame, or one each interval (a held D-pad repeats each 180 ms), and times the frames.", Scroll);
@@ -588,6 +592,51 @@ namespace Silverdash360.Debugging
             result.Add("handled", handled);
             return result;
         }
+
+#if !SILVERDASH_PC
+        // Whether ui.mouse holds the left button, for dragging.
+        private bool mouseHeld;
+
+        private object MouseCommand(DebugRequest request)
+        {
+            double x = double.Parse(request.Arg(0, "x", true), System.Globalization.CultureInfo.InvariantCulture);
+            double y = double.Parse(request.Arg(1, "y", true), System.Globalization.CultureInfo.InvariantCulture);
+            string what = request.Arg(2, "");
+            int button = what == "left" || what == "down" ? 1 : what == "right" ? 2 : what == "middle" ? 4 : what == "back" ? 8 : 0;
+            int wheel = 0;
+            if (button == 0 && what.Length > 0 && what != "up" && !int.TryParse(what, out wheel))
+            {
+                throw new DebugException("ui.mouse takes left, right, middle, back, down, up or the wheel's notches.");
+            }
+            UiThread.Invoke(() =>
+            {
+                Avalonia.Point at = MouseInput.Position;
+                if (double.IsNaN(at.X))
+                {
+                    // Where the cursor starts.
+                    at = new Avalonia.Point(XboxApp.Width / 2, XboxApp.Height / 2);
+                }
+                MouseInput.Send(mouseHeld && what != "up" ? 1 : 0, x - at.X, y - at.Y);
+                return 0;
+            });
+            if (button != 0 || wheel != 0)
+            {
+                MouseInput.Send(button, 0, 0, wheel);
+                if (what != "down")
+                {
+                    MouseInput.Send(0, 0, 0);
+                }
+            }
+            mouseHeld = what == "down" || (mouseHeld && what.Length == 0);
+            Thread.Sleep(50);
+            JsonObject result = Settled();
+            result.Add("cursor", UiThread.Invoke(() => MouseInput.IsCursorVisible));
+            result.Add("position", UiThread.Invoke(() => MouseInput.Position.X.ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "," +
+                                                         MouseInput.Position.Y.ToString("0", System.Globalization.CultureInfo.InvariantCulture)));
+            result.Add("mouse", MouseInput.IsConnected);
+            return result;
+        }
+#endif
 
         private bool StickOnce(double x, double y)
         {
