@@ -22,12 +22,12 @@ Die ersetzten Dateien und Bibliotheken, die die neue Version nicht mehr verwende
 
 Versionen bis 0.5.0 laufen auf Silverlight. Ihre Update-Funktion kann die neue Version nicht direkt installieren, deshalb sind es zwei Schritte, die beide von selbst ablaufen:
 
-1. Die alte Version bietet das Update wie gewohnt an. **Jetzt aktualisieren** installiert `AutoUpdate.zip` aus der neuen Version, eine letzte Silverlight-Version (0.5.1), deren einzige Aufgabe der Umstieg ist, und startet sie.
-2. Einige Sekunden nachdem der Hub erscheint, lädt 0.5.1 `Silverdash360-Xbox360-<version>.zip` herunter, installiert die Datei ohne Nachfrage und startet die neue Version. Das dauert ein oder zwei Minuten, von einem USB-Laufwerk länger.
+1. Die alte Version bietet das Update wie gewohnt an. **Jetzt aktualisieren** installiert `AutoUpdate.zip` aus der neuen Version, eine letzte Silverlight-Version (0.5.2), deren einzige Aufgabe der Umstieg ist, und startet sie.
+2. Einige Sekunden nachdem der Hub erscheint, lädt 0.5.2 `Silverdash360-Xbox360-<version>.zip` herunter, installiert die Datei ohne Nachfrage und startet die neue Version. Das dauert ein oder zwei Minuten, von einem USB-Laufwerk länger.
 
-Wenn Sie schon auf 0.5.1 umgestiegen sind, bevor die neue Version erschienen ist, bietet es sie wie jedes Update an, mit der Auswahl oben.
+Wenn Sie schon 0.5.1 haben, kann es die neue Version nicht herunterladen: [Aktualisieren Sie stattdessen von Hand](#updating-by-hand). Ihre Einstellungen bleiben erhalten.
 
-Lassen Sie die Konsole in Ruhe, bis die neue Version startet. Wenn etwas schiefgeht, etwa weil die Netzwerkverbindung abbricht, meldet 0.5.1 es und läuft weiter. Beim nächsten Start zeigt es den Update-Bildschirm, und **Jetzt aktualisieren** versucht es dort noch einmal. Wenn sich Silverdash360 während des Umstiegs schließt, statt neu zu starten, starten Sie es selbst: Es macht dort weiter, wo es war.
+Lassen Sie die Konsole in Ruhe, bis die neue Version startet. Wenn etwas schiefgeht, etwa weil die Netzwerkverbindung abbricht, meldet 0.5.2 es und läuft weiter. Beim nächsten Start zeigt es den Update-Bildschirm, und **Jetzt aktualisieren** versucht es dort noch einmal. Wenn sich Silverdash360 während des Umstiegs schließt, statt neu zu starten, starten Sie es selbst: Es macht dort weiter, wo es war.
 
 Wenn der Bildschirm länger als zwei Minuten schwarz oder eingefroren bleibt, während eine Version die nächste startet, schalten Sie die Konsole aus und wieder ein; der Umstieg geht von selbst weiter. Das ist auf Konsolen vorgekommen, die Silverdash360 mit DashLaunch starten und ein Stealth-Plug-in (Proto) laden.
 

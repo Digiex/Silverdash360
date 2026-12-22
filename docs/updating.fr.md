@@ -22,12 +22,12 @@ Les fichiers qu'il remplace, et les bibliothèques que la nouvelle version n'uti
 
 Les versions jusqu'à la 0.5.0 s'exécutent sur Silverlight. Leur programme de mise à jour ne peut pas installer directement la nouvelle version ; cela se fait donc en deux étapes, automatiques l'une et l'autre :
 
-1. L'ancienne version propose la mise à jour comme d'habitude. **Mettre à jour** installe le fichier `AutoUpdate.zip` de la version, une dernière version Silverlight (0.5.1) dont le seul rôle est de faire la transition, et la lance.
-2. Quelques secondes après l'affichage de l'écran principal, la 0.5.1 télécharge `Silverdash360-Xbox360-<version>.zip`, l'installe sans rien demander et lance la nouvelle version. Cela prend une minute ou deux, davantage depuis un lecteur USB.
+1. L'ancienne version propose la mise à jour comme d'habitude. **Mettre à jour** installe le fichier `AutoUpdate.zip` de la version, une dernière version Silverlight (0.5.2) dont le seul rôle est de faire la transition, et la lance.
+2. Quelques secondes après l'affichage de l'écran principal, la 0.5.2 télécharge `Silverdash360-Xbox360-<version>.zip`, l'installe sans rien demander et lance la nouvelle version. Cela prend une minute ou deux, davantage depuis un lecteur USB.
 
-Si vous êtes passé à la 0.5.1 avant la sortie de la nouvelle version, elle la propose comme n'importe quelle mise à jour, avec les choix ci-dessus.
+Si vous avez déjà la 0.5.1, elle ne peut pas télécharger la nouvelle version : [mettez à jour à la main](#updating-by-hand). Vos paramètres sont conservés.
 
-Ne touchez pas à la console tant que la nouvelle version n'a pas démarré. En cas de problème, comme une coupure du réseau, la 0.5.1 le signale et continue de fonctionner. À son démarrage suivant, elle affiche l'écran de mise à jour, où **Mettre à jour** essaie de nouveau. Si Silverdash360 se ferme pendant la transition au lieu de redémarrer, lancez-le vous-même : il reprend là où il en était.
+Ne touchez pas à la console tant que la nouvelle version n'a pas démarré. En cas de problème, comme une coupure du réseau, la 0.5.2 le signale et continue de fonctionner. À son démarrage suivant, elle affiche l'écran de mise à jour, où **Mettre à jour** essaie de nouveau. Si Silverdash360 se ferme pendant la transition au lieu de redémarrer, lancez-le vous-même : il reprend là où il en était.
 
 Si l'écran reste noir ou figé plus de deux minutes au moment où une version lance la suivante, éteignez la console et rallumez-la ; la transition reprend d'elle-même. Cela a été constaté sur des consoles qui lancent Silverdash360 avec DashLaunch et chargent un plugin stealth (Proto).
 

@@ -22,12 +22,12 @@ De filer, det erstatter, og biblioteksfiler, som den nye version ikke længere b
 
 Versioner til og med 0.5.0 kører på Silverlight. Deres opdateringsfunktion kan ikke installere den nye version direkte, så det sker i to trin, som begge klarer sig selv:
 
-1. Den gamle version tilbyder opdateringen som sædvanlig. **Opdater nu** installerer `AutoUpdate.zip` fra udgivelsen, en sidste Silverlight-version (0.5.1), hvis eneste opgave er at gå videre, og starter den.
-2. Nogle sekunder efter at hubben vises, downloader 0.5.1 `Silverdash360-Xbox360-<version>.zip`, installerer den uden at spørge og starter den nye version. Det tager et minut eller to, længere fra et USB-drev.
+1. Den gamle version tilbyder opdateringen som sædvanlig. **Opdater nu** installerer `AutoUpdate.zip` fra udgivelsen, en sidste Silverlight-version (0.5.2), hvis eneste opgave er at gå videre, og starter den.
+2. Nogle sekunder efter at hubben vises, downloader 0.5.2 `Silverdash360-Xbox360-<version>.zip`, installerer den uden at spørge og starter den nye version. Det tager et minut eller to, længere fra et USB-drev.
 
-Hvis du gik over til 0.5.1, før den nye version var ude, tilbyder den den som enhver anden opdatering, med valgene ovenfor.
+Hvis du allerede har 0.5.1, kan den ikke downloade den nye version: [opdater i hånden](#updating-by-hand) i stedet. Dine indstillinger bliver.
 
-Lad konsollen være, indtil den nye version starter. Hvis noget går galt, for eksempel at netværket falder ud, siger 0.5.1 det og kører videre. Næste gang den starter, viser den opdateringsskærmen, og **Opdater nu** dér prøver igen. Hvis Silverdash360 lukker under skiftet i stedet for at starte igen, så start det selv: det fortsætter, hvor det var.
+Lad konsollen være, indtil den nye version starter. Hvis noget går galt, for eksempel at netværket falder ud, siger 0.5.2 det og kører videre. Næste gang den starter, viser den opdateringsskærmen, og **Opdater nu** dér prøver igen. Hvis Silverdash360 lukker under skiftet i stedet for at starte igen, så start det selv: det fortsætter, hvor det var.
 
 Hvis skærmen forbliver sort eller frosset i mere end to minutter, når en version starter den næste, så sluk konsollen og tænd den igen; skiftet fortsætter af sig selv. Det er set på konsoller, der starter Silverdash360 med DashLaunch og indlæser et stealth-plugin (Proto).
 

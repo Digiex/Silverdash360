@@ -22,12 +22,12 @@ Soubory, které nahradí, a knihovny, které nová verze už nepoužívá, se p�
 
 Verze do 0.5.0 běží na platformě Silverlight. Jejich aktualizátor neumí novou verzi nainstalovat přímo, takže to probíhá ve dvou krocích, oba proběhnou samy:
 
-1. Stará verze nabídne aktualizaci jako obvykle. **Aktualizovat nyní** nainstaluje z vydání `AutoUpdate.zip`, poslední verzi pro Silverlight (0.5.1), jejímž jediným úkolem je přejít dál, a spustí ji.
-2. Několik sekund po zobrazení hubu stáhne verze 0.5.1 `Silverdash360-Xbox360-<version>.zip`, bez ptaní ho nainstaluje a spustí novou verzi. Trvá to minutu nebo dvě, z jednotky USB déle.
+1. Stará verze nabídne aktualizaci jako obvykle. **Aktualizovat nyní** nainstaluje z vydání `AutoUpdate.zip`, poslední verzi pro Silverlight (0.5.2), jejímž jediným úkolem je přejít dál, a spustí ji.
+2. Několik sekund po zobrazení hubu stáhne verze 0.5.2 `Silverdash360-Xbox360-<version>.zip`, bez ptaní ho nainstaluje a spustí novou verzi. Trvá to minutu nebo dvě, z jednotky USB déle.
 
-Pokud jste na 0.5.1 přešli dřív, než nová verze vyšla, nabídne ji jako každou jinou aktualizaci, s volbami uvedenými výše.
+Pokud už máte verzi 0.5.1, novou verzi stáhnout neumí: [aktualizujte místo toho ručně](#updating-by-hand). Nastavení zůstanou.
 
-Dokud se nová verze nespustí, nechte konzoli být. Pokud se něco pokazí, například vypadne síť, verze 0.5.1 to oznámí a běží dál. Při příštím spuštění ukáže obrazovku aktualizace a **Aktualizovat nyní** na ní to zkusí znovu. Pokud se Silverdash360 během přechodu zavře, místo aby se znovu spustil, spusťte ho sami: pokračuje tam, kde skončil.
+Dokud se nová verze nespustí, nechte konzoli být. Pokud se něco pokazí, například vypadne síť, verze 0.5.2 to oznámí a běží dál. Při příštím spuštění ukáže obrazovku aktualizace a **Aktualizovat nyní** na ní to zkusí znovu. Pokud se Silverdash360 během přechodu zavře, místo aby se znovu spustil, spusťte ho sami: pokračuje tam, kde skončil.
 
 Pokud obrazovka zůstane déle než dvě minuty černá nebo zamrzlá, když jedna verze spouští další, konzoli vypněte a znovu zapněte; přechod bude pokračovat sám. Stávalo se to na konzolích, které spouštějí Silverdash360 přes DashLaunch a načítají stealth plugin (Proto).
 

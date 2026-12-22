@@ -22,12 +22,12 @@ Korvatut tiedostot ja kirjastot, joita uusi versio ei enää käytä, siirtyvät
 
 Versiot 0.5.0:aan asti toimivat Silverlightilla. Niiden päivitystoiminto ei osaa asentaa uutta versiota suoraan, joten päivitys tehdään kahdessa vaiheessa, jotka molemmat sujuvat itsestään:
 
-1. Vanha versio tarjoaa päivitystä tavalliseen tapaan. **Päivitä nyt** asentaa julkaisusta tiedoston `AutoUpdate.zip`, viimeisen Silverlight-version (0.5.1), jonka ainoa tehtävä on siirtyä eteenpäin, ja käynnistää sen.
-2. Muutama sekunti hubin ilmestymisen jälkeen 0.5.1 lataa tiedoston `Silverdash360-Xbox360-<version>.zip`, asentaa sen kysymättä ja käynnistää uuden version. Se vie minuutin tai kaksi, USB-asemalta kauemmin.
+1. Vanha versio tarjoaa päivitystä tavalliseen tapaan. **Päivitä nyt** asentaa julkaisusta tiedoston `AutoUpdate.zip`, viimeisen Silverlight-version (0.5.2), jonka ainoa tehtävä on siirtyä eteenpäin, ja käynnistää sen.
+2. Muutama sekunti hubin ilmestymisen jälkeen 0.5.2 lataa tiedoston `Silverdash360-Xbox360-<version>.zip`, asentaa sen kysymättä ja käynnistää uuden version. Se vie minuutin tai kaksi, USB-asemalta kauemmin.
 
-Jos siirryit versioon 0.5.1 ennen uuden version ilmestymistä, se tarjoaa sitä kuten mitä tahansa päivitystä, yllä olevin valinnoin.
+Jos sinulla on jo 0.5.1, se ei pysty lataamaan uutta versiota: [päivitä sen sijaan käsin](#updating-by-hand). Asetuksesi säilyvät.
 
-Jätä konsoli rauhaan, kunnes uusi versio käynnistyy. Jos jokin menee vikaan, esimerkiksi verkkoyhteys katkeaa, 0.5.1 kertoo siitä ja jatkaa toimintaansa. Seuraavalla käynnistyskerralla se näyttää päivitysnäytön, ja siellä **Päivitä nyt** yrittää uudelleen. Jos Silverdash360 sulkeutuu siirtymisen aikana eikä käynnisty uudelleen, käynnistä se itse: se jatkaa siitä, mihin jäi.
+Jätä konsoli rauhaan, kunnes uusi versio käynnistyy. Jos jokin menee vikaan, esimerkiksi verkkoyhteys katkeaa, 0.5.2 kertoo siitä ja jatkaa toimintaansa. Seuraavalla käynnistyskerralla se näyttää päivitysnäytön, ja siellä **Päivitä nyt** yrittää uudelleen. Jos Silverdash360 sulkeutuu siirtymisen aikana eikä käynnisty uudelleen, käynnistä se itse: se jatkaa siitä, mihin jäi.
 
 Jos näyttö pysyy mustana tai jumissa yli kaksi minuuttia, kun versio käynnistää seuraavan, sammuta konsoli ja käynnistä se uudelleen; siirtyminen jatkuu itsestään. Näin on käynyt konsoleissa, jotka käynnistävät Silverdash360:n DashLaunchilla ja lataavat stealth-liitännäisen (Proto).
 

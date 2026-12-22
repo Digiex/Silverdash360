@@ -22,12 +22,12 @@ A lecserélt fájlok, és azok a függvénytárak, amelyeket az új verzió már
 
 A 0.5.0-s és az annál régebbi verziók Silverlighton futnak. A frissítőjük nem tudja közvetlenül telepíteni az új verziót, ezért a frissítés két lépésből áll, és mindkettő magától megy végbe:
 
-1. A régi verzió a szokásos módon felajánlja a frissítést. A **Frissítés most** a kiadás `AutoUpdate.zip` fájlját telepíti, egy utolsó silverlightos verziót (0.5.1), amelynek egyetlen dolga az átállás, és elindítja.
-2. Néhány másodperccel a hub megjelenése után a 0.5.1 letölti a `Silverdash360-Xbox360-<version>.zip` fájlt, kérdés nélkül telepíti, és elindítja az új verziót. Ez egy-két percig tart, USB-meghajtóról tovább.
+1. A régi verzió a szokásos módon felajánlja a frissítést. A **Frissítés most** a kiadás `AutoUpdate.zip` fájlját telepíti, egy utolsó silverlightos verziót (0.5.2), amelynek egyetlen dolga az átállás, és elindítja.
+2. Néhány másodperccel a hub megjelenése után a 0.5.2 letölti a `Silverdash360-Xbox360-<version>.zip` fájlt, kérdés nélkül telepíti, és elindítja az új verziót. Ez egy-két percig tart, USB-meghajtóról tovább.
 
-Ha még az új verzió megjelenése előtt tértél át a 0.5.1-re, az a többi frissítéshez hasonlóan ajánlja fel, a fenti választási lehetőségekkel.
+Ha már a 0.5.1 van meg, az nem tudja letölteni az új verziót: [frissíts inkább kézzel](#updating-by-hand). A beállításaid megmaradnak.
 
-Ne nyúlj a konzolhoz, amíg az új verzió el nem indul. Ha valami félresikerül, például megszakad a hálózat, a 0.5.1 szól róla, és tovább fut. A következő indításakor megjeleníti a frissítési képernyőt, és ott a **Frissítés most** újra megpróbálja. Ha a Silverdash360 az átállás közben újraindulás helyett bezárul, indítsd el te: onnan folytatja, ahol abbahagyta.
+Ne nyúlj a konzolhoz, amíg az új verzió el nem indul. Ha valami félresikerül, például megszakad a hálózat, a 0.5.2 szól róla, és tovább fut. A következő indításakor megjeleníti a frissítési képernyőt, és ott a **Frissítés most** újra megpróbálja. Ha a Silverdash360 az átállás közben újraindulás helyett bezárul, indítsd el te: onnan folytatja, ahol abbahagyta.
 
 Ha a képernyő több mint két percig fekete marad vagy lefagy, amikor az egyik verzió a következőt indítja, kapcsold ki, majd be a konzolt; az átállás magától folytatódik. Ez olyan konzolokon fordult elő, amelyek DashLaunch-csal indítják a Silverdash360-at, és stealth plugint (Proto) töltenek be.
 
