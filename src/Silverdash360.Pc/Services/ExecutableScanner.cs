@@ -30,6 +30,12 @@ namespace Silverdash360.Services
         /// <summary>How many games and apps each source gave the last scan, by its id; null before the first.</summary>
         public static GameSources.Found LastFound { get; private set; }
 
+        /// <summary>
+        /// The ids of the sources this PC had at the last scan; null before the first. Settings shows them from here:
+        /// asking each source again reads the registry and the packages, which is no work for the UI thread.
+        /// </summary>
+        public static HashSet<string> LastInstalled { get; private set; }
+
         private readonly XboxFileSystem files;
         private readonly CustomArt custom;
 
@@ -65,6 +71,7 @@ namespace Silverdash360.Services
             }
             games = byPath;
             LastFound = sources;
+            LastInstalled = new HashSet<string>(GameSources.All.Where(s => s.IsInstalled(PcEnvironment.Current)).Select(s => s.Id));
             Log.Write("Library: {0}; {1} left out as another source's",
                       string.Join(", ", sources.Counts.Where(c => c.Value > 0).Select(c => c.Value + " from " + c.Key).ToArray()), sources.Duplicates);
             HashSet<string> listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -97,7 +104,8 @@ namespace Silverdash360.Services
             {
                 Path = "/" + drive + "/" + id + "/" + id,
                 DevicePath = game.Target,
-                DeviceFolder = game.Folder,
+                // The saved library writes it: never null, as a packaged app's or a launcher's would be.
+                DeviceFolder = game.Folder ?? "",
                 Name = game.Name,
                 // Its pictures come from the launcher's own (PcArt).
                 InFolder = true,

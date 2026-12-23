@@ -17,9 +17,9 @@ namespace Silverdash360.Services.Sources
         /// <summary>The settings entry's detail: how many sources are on, of those this PC has.</summary>
         public static string Describe()
         {
-            PcEnvironment pc = PcEnvironment.Current;
-            List<IGameSource> installed = GameSources.All.Where(s => s.IsInstalled(pc)).ToList();
-            return Strings.Format("Settings.Sources.Detail", installed.Count(s => GameSources.IsOn(s.Id)), installed.Count);
+            // As the last scan found them: nothing is read here, on the UI thread.
+            HashSet<string> installed = ExecutableScanner.LastInstalled;
+            return installed == null ? "" : Strings.Format("Settings.Sources.Detail", installed.Count(GameSources.IsOn), installed.Count);
         }
 
         /// <summary>The ids of what the menu lists, in its order: the sources, then the launchers.</summary>
@@ -55,7 +55,8 @@ namespace Silverdash360.Services.Sources
             int count;
             bool counted = found != null && found.Counts.TryGetValue(id, out count);
             count = counted ? found.Counts[id] : 0;
-            string subtitle = source != null && !source.IsInstalled(PcEnvironment.Current) ? Strings.Get("Settings.Sources.NotInstalled")
+            HashSet<string> installed = ExecutableScanner.LastInstalled;
+            string subtitle = source != null && installed != null && !installed.Contains(id) ? Strings.Get("Settings.Sources.NotInstalled")
                 : !on ? null
                 : counted ? Strings.Count("Settings.Sources.Found", count)
                 : null;

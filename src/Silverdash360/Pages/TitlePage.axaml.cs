@@ -698,7 +698,7 @@ namespace Silverdash360.Pages
             {
                 Title = item.Name,
 #if SILVERDASH_PC
-                Subtitle = ExecutableScanner.GameOf(item) != null ? item.DeviceFolder ?? item.Location : item.DevicePath,
+                Subtitle = ExecutableScanner.GameOf(item) != null ? (string.IsNullOrEmpty(item.DeviceFolder) ? item.Location : item.DeviceFolder) : item.DevicePath,
 #else
                 Subtitle = Strings.Format("Title.Row.Executable", item.Path.TrimStart('/').Replace('/', '\\')),
 #endif

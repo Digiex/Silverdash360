@@ -385,6 +385,8 @@ def test_app(t, app, pc):
             # Where there's no item with a menu the right button is still Back.
             back = app.call('ui.mouse', 1240, 40, 'right')
             t.check('right click elsewhere goes back', back['page'] != 'TitlePage', str(back))
+        time.sleep(1)
+        t.check('the right button starts nothing', app.call('pc.started')['last'] is None, str(app.call('pc.started')['last']).replace(pc, '<pc>'))
 
     # A title's actions.
     garden, pier = games.get('Star Garden'), games.get('Puzzle Pier')
@@ -460,6 +462,16 @@ def test_app(t, app, pc):
     app.call('ui.back')
 
 
+def test_log(t, path):
+    """What the run logged: one game started (the dry run's), and nothing that failed."""
+    with open(path, encoding='utf-8', errors='replace') as log:
+        lines = log.read().splitlines()
+    started = [line for line in lines if ' Launching ' in line]
+    t.check('one game was started in all, the one the test started', len(started) == 1 and 'garden.exe -windowed' in started[0], '%d started' % len(started))
+    bad = [line for line in lines if 'not saved' in line or 'Background work failed' in line or 'Exception' in line]
+    t.check('nothing failed in the log', not bad, '; '.join(bad[:3])[:400])
+
+
 def main(argv):
     exe = os.path.abspath(argv[1] if len(argv) > 1 else DEFAULT_PROGRAM)
     if not os.path.isfile(exe):
@@ -478,6 +490,7 @@ def main(argv):
     finally:
         if app is not None:
             app.close()
+            test_log(t, app.log_path)
         if t.failed == 0:
             shutil.rmtree(root, ignore_errors=True)
         else:
