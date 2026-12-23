@@ -471,6 +471,7 @@ namespace Silverdash360.Services.Store
                     }
                     else
                     {
+                        RemoveOldExecutable(app, target);
                         MoveOver(root, target);
                     }
                     result.Executables = Executables(target);
@@ -497,6 +498,21 @@ namespace Silverdash360.Services.Store
                     DeleteEmptyStages("/" + drive + "/Apps/" + StageFolder);
                 }
             }
+        }
+
+        // A package that is the executable itself replaces the one before it: when a release names its file anew
+        // (tube-0.4.6.xex, then tube-0.4.7.xex), the old file would stay beside the new and stay listed.
+        private void RemoveOldExecutable(StoreApp app, string target)
+        {
+            InstalledApp before = app.Package.File != null ? ReadManifest(target) : null;
+            string old = before != null ? JsonReader.String(StoreApp.Member(before.Manifest, "package") ?? new Dictionary<string, object>(), "file") : null;
+            if (old == null || !ValidName(old) || string.Equals(old, app.Package.File, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+            DeleteIfThere(target + "/" + old);
+            ExecutableScanner.SetAdded(target + "/" + old, null);
+            Log.Write("Store: {0}'s earlier executable {1} removed", app.Id, old);
         }
 
         /// <summary>The files in a folder and its subfolders, but for the store's details and art; paths gets each
