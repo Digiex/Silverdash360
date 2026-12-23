@@ -1,0 +1,8 @@
+{
+  "id": "testhotshell",
+  "name": "Test: a shell that works",
+  "version": "1.0.0",
+  "api": 1,
+  "assembly": "testhotshell",
+  "description": "For Silverdash360's tests."
+}

@@ -63,6 +63,10 @@ The bottom of the screen names the keys or buttons of what you used last. Any co
 
 As on the console: at the start it asks GitHub for the latest release, and offers it when it's newer and has a `Silverdash360-Windows-` zip (**settings > Check for updates** asks at once). The update downloads the zip, checks its size and SHA-256, moves the program's files into `bak` and puts the new ones in their place, then starts the new version with the same options. The console's zips are never taken, nor is the PC's by the console. A run with `--debug-server` doesn't look by itself; the debug server's `update.check <version> <url>` looks at another answer of GitHub's, such as one a server on this PC gives, to try an update.
 
+## Plugins and dashboard styles
+
+Plugins are in `Plugins` beside the program and dashboard styles in `Shells`, as on the console, and the [store](store.md) installs plugins there. On a PC none of it needs a restart: a plugin installed, updated, removed or turned off, by the store, in settings or by copying files, is in use or gone a moment later, and a dashboard style is shown as soon as it's picked. How that works, and what a plugin's author should know about it, is in [PLUGINS.md](../PLUGINS.md), "On a PC: no restart".
+
 ## Its files
 
 Settings, the log and what you added are in `%LOCALAPPDATA%\Silverdash360`. Deleting that folder starts afresh.

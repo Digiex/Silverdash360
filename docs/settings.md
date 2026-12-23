@@ -69,7 +69,7 @@ Times and dates are written the way your language and country do, and the hub's 
 
 ## Dashboard style
 
-A dashboard style replaces the whole look, with the same games, apps, media and settings in it. **Dashboard style** lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated.
+A dashboard style replaces the whole look, with the same games, apps, media and settings in it. **Dashboard style** lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated. On a PC a style is shown as soon as it's picked, without starting again.
 
 ## Welcome screen
 

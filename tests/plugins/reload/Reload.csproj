@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A plugin in two versions, for tests/pc_plugin_tests.py: -p:ReloadVersion=2 builds the second. -->
+  <PropertyGroup>
+    <PluginId>testreload</PluginId>
+    <AssemblyName>Silverdash360.Tests.Reload</AssemblyName>
+    <DefineConstants Condition="'$(ReloadVersion)' == '2'">$(DefineConstants);RELOAD_V2</DefineConstants>
+  </PropertyGroup>
+  <Import Project="..\..\..\plugins\Plugin.targets" />
+</Project>
