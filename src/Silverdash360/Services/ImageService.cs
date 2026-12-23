@@ -178,6 +178,10 @@ namespace Silverdash360.Services
                 PluginArt("boxart:", title, CustomArt.BoxArt, title.Plugin.Title.BoxArt, done);
                 return;
             }
+            if (UserArt("boxart:", title, CustomArt.BoxArt, done))
+            {
+                return;
+            }
             TitleImage("boxart:", title, delegate
             {
                 // Taking a cover's pixels out is work a scrolling shelf would feel, and it isn't shown before it stops.
@@ -193,7 +197,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void LargeBoxArt(TitleEntry title, Action<ImageSource> done)
         {
-            if (Aurora != null && Aurora.MayHave(title))
+            if (TitleOptions.ArtVersion(title.Key, CustomArt.BoxArt) == null && Aurora != null && Aurora.MayHave(title))
             {
                 Get("front:" + title.ArtTitleId.ToString("X8"), () => Aurora.Cover(title, false), done, fronts);
             }
@@ -210,8 +214,26 @@ namespace Silverdash360.Services
                 PluginArt("backdrop:", title, CustomArt.Background, title.Plugin.Title.Backdrop, done);
                 return;
             }
+            if (UserArt("backdrop:", title, CustomArt.Background, done))
+            {
+                return;
+            }
             TitleImage("backdrop:", title, () => Aurora.Background(title), CustomArt.Background, MarketplaceArt.Background,
                        () => NxeArt.Background(Files, title), done);
+        }
+
+        // The picture the user picked for the title on its page (TitleOptions) comes before any other. It's kept under
+        // a key of its own that changes with the picture, so that another picked is shown at once.
+        private bool UserArt(string kind, TitleEntry title, string file, Action<ImageSource> done)
+        {
+            string version = TitleOptions.ArtVersion(title.Key, file);
+            if (version == null)
+            {
+                return false;
+            }
+            string key = title.Key;
+            Get("user:" + kind + key + ":" + version, () => TitleOptions.Art(key, file), done);
+            return true;
         }
 
         // A title with an art folder of its own is kept by its key, as

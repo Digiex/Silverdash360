@@ -1139,6 +1139,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0} on sisältöä ({1}) eikä käynnistä nimikettä.</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>Valitse JPEG- tai PNG-kuva taustakuvaksi.</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>Valitse JPEG- tai PNG-kuva kansikuvaksi.</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>Valitse taustakuvaksi JPEG- tai PNG-kuva.</value>
   </data>
@@ -1480,6 +1486,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} nimikettä</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>Sivua ei voitu avata</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>Avattu selaimessa</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} saavutus</value>
@@ -2046,9 +2058,6 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A kirjoita   X poista   START valmis   B peruuta</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam ei ole asennettuna</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Tätä kuvaa ei voi näyttää.   {0}</value>
   </data>
@@ -2334,6 +2343,24 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Luetaan...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>Kirjastosta poistetut</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} on taas kirjastossa</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} peli tai sovellus</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>{0} peliä tai sovellusta</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>Mitään ei ole poistettu</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>Palauta</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Palaa Xbox Dashboardiin</value>
   </data>
@@ -2393,6 +2420,33 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>Kirjautunut: {0}</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>Pelien ja sovellusten lähteet</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>{0}/{1} käytössä</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>{0} löytyi</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>{0} löytyi</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>Käynnistimet ja kaupat</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>Steam, Xbox-sovellus ja muut sovellusten joukossa</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>Ei asennettu</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>Pois</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>Päällä</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Tallennustila</value>
@@ -3216,6 +3270,24 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>Saavutukset</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>Vaihda taustakuva</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>Vaihda kansikuva</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>Tyhjennä käynnistysparametrit</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>Käytä alkuperäistä taustakuvaa</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>Käytä alkuperäistä kansikuvaa</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>Käynnistysparametrit</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>Pelaa</value>
   </data>
@@ -3228,6 +3300,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>Pelaa versiota {0}</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>Poista kirjastosta</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>Nimeä uudelleen</value>
   </data>
@@ -3236,6 +3311,18 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>Käytä sen omaa nimeä</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>Kuvaa ei voitu tallentaa: {0}</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>Alkuperäinen kuva on taas käytössä</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>Kuva vaihdettu</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>se on liian suuri</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3257,6 +3344,21 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>Nimikettä ei löytynyt</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>Mitä komentoriville lisätään käynnistettäessä, esimerkiksi -windowed.</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>Käynnistysparametrit tyhjennetty</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>Käynnistetään parametrein: {0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>Käynnistysparametrit</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0} poistettu kirjastosta. Sen voi palauttaa asetuksista.</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>Nimi, jonka kirjasto näyttää tälle nimikkeelle.</value>
@@ -3368,6 +3470,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>Lataa, asenna ja käynnistä se</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>Lue lisää selaimessa</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>Avaa julkaisun sivun</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>Ohita tämä versio</value>

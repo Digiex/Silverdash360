@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A 輸入   X 刪除   START 完成   B 取消</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>未安裝 Steam</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>無法顯示此圖片。   {0}</value>
   </data>

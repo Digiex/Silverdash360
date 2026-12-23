@@ -103,6 +103,8 @@ namespace Silverdash360.Services
             public string Name;
             /// <summary>Its notes, as the release has them (Markdown).</summary>
             public string Notes;
+            /// <summary>The release's page on the web, for reading the notes in a browser.</summary>
+            public string Page;
             /// <summary>The API's URL for the zip, which answers with the file.</summary>
             public string ZipUrl;
             public long ZipSize;
@@ -180,6 +182,17 @@ namespace Silverdash360.Services
             Settings.Set(SkipSetting, release.Tag);
         }
 
+        /// <summary>The releases' pages on the web, before a release's tag.</summary>
+        public const string ReleasePages = "https://github.com/Digiex/Silverdash360/releases/tag/";
+
+        // The page the release names for itself when it's one of the project's own, else the tag's: what the answer
+        // says isn't opened in a browser unchecked.
+        internal static string PageOf(string named, string tag)
+        {
+            return named != null && named.StartsWith(ReleasePages, StringComparison.OrdinalIgnoreCase) && Browser.IsWebAddress(named)
+                ? named : ReleasePages + Uri.EscapeDataString(tag);
+        }
+
         private static Release Parse(string json)
         {
             IDictionary<string, object> latest = (IDictionary<string, object>)JsonReader.Parse(json);
@@ -200,6 +213,7 @@ namespace Silverdash360.Services
                 Tag = tag,
                 Name = JsonReader.String(latest, "name") ?? "Silverdash360 " + version,
                 Notes = JsonReader.String(latest, "body") ?? "",
+                Page = PageOf(JsonReader.String(latest, "html_url"), tag),
             };
             object assets;
             if (latest.TryGetValue("assets", out assets) && assets is List<object>)

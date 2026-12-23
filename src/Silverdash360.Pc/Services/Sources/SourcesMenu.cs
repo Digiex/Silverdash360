@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Silverdash360.Core;
+using Silverdash360.Lists;
+using Silverdash360.Modules;
+
+namespace Silverdash360.Services.Sources
+{
+    /// <summary>
+    /// Settings > Game and app sources: each launcher and store the library reads (GameSources), and the list of the
+    /// launchers themselves, switched on and off. A picks one and the list stays open; the library is read again with
+    /// what's on.
+    /// </summary>
+    public static class SourcesMenu
+    {
+        /// <summary>The settings entry's detail: how many sources are on, of those this PC has.</summary>
+        public static string Describe()
+        {
+            PcEnvironment pc = PcEnvironment.Current;
+            List<IGameSource> installed = GameSources.All.Where(s => s.IsInstalled(pc)).ToList();
+            return Strings.Format("Settings.Sources.Detail", installed.Count(s => GameSources.IsOn(s.Id)), installed.Count);
+        }
+
+        /// <summary>The ids of what the menu lists, in its order: the sources, then the launchers.</summary>
+        public static IList<string> Ids
+        {
+            get { return GameSources.All.Select(s => s.Id).Concat(new[] { GameSources.LaunchersId }).ToList(); }
+        }
+
+        public static ChoiceMenu Create(DashboardContext context)
+        {
+            ChoiceMenu menu = new ChoiceMenu { Title = Strings.Get("Settings.Sources") };
+            foreach (string id in Ids)
+            {
+                menu.Items.Add(Item(id));
+            }
+            menu.Pick = id =>
+            {
+                GameSources.SetOn(id, !GameSources.IsOn(id));
+                int at = menu.Items.IndexOf(menu.Items.First(i => i.Key == id));
+                menu.Items[at] = Item(id);
+                // Read again with what's on now.
+                context.Library.Refresh();
+                return "";
+            };
+            return menu;
+        }
+
+        private static ChoiceMenu.Item Item(string id)
+        {
+            IGameSource source = GameSources.Find(id);
+            bool on = GameSources.IsOn(id);
+            GameSources.Found found = ExecutableScanner.LastFound;
+            int count;
+            bool counted = found != null && found.Counts.TryGetValue(id, out count);
+            count = counted ? found.Counts[id] : 0;
+            string subtitle = source != null && !source.IsInstalled(PcEnvironment.Current) ? Strings.Get("Settings.Sources.NotInstalled")
+                : !on ? null
+                : counted ? Strings.Count("Settings.Sources.Found", count)
+                : null;
+            return new ChoiceMenu.Item
+            {
+                Key = id,
+                Name = source != null ? source.Name : Strings.Get("Settings.Sources.Launchers"),
+                Subtitle = subtitle ?? (source == null ? Strings.Get("Settings.Sources.Launchers.Detail") : null),
+                Detail = Strings.Get(on ? "Settings.Sources.On" : "Settings.Sources.Off"),
+            };
+        }
+    }
+}

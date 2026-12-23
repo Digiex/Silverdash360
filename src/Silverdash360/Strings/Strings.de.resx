@@ -2046,9 +2046,6 @@ Jetzt neu starten?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A eingeben   X löschen   START fertig   B abbrechen</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam ist nicht installiert</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Dieses Bild kann nicht angezeigt werden.   {0}</value>
   </data>

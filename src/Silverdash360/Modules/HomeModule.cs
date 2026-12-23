@@ -67,6 +67,16 @@ namespace Silverdash360.Modules
                 ForwardEdges(grid, Edge.Left, Edge.Right);
                 // One selection on the page: the row in use's.
                 grid.ShowsSelectionUnfocused = false;
+                // The right mouse button on a title: its page, with what can be done with it, as Start shows.
+                grid.ItemMenu += delegate(object sender, ItemEventArgs e)
+                {
+                    TitleEntry title = e.Item as TitleEntry;
+                    if (title != null)
+                    {
+                        Context.ShowDetails(title);
+                        e.Handled = true;
+                    }
+                };
                 // A plays, Start shows the details.
                 grid.ItemInvoked += delegate(object sender, ItemEventArgs e) { Context.Play((TitleEntry)e.Item); };
                 // The footer names what's selected in the row in use; the

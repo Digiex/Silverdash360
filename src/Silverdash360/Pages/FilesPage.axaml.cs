@@ -91,6 +91,8 @@ namespace Silverdash360.Pages
         private string path;
         // Picking a wallpaper for the theme editor: A on a picture takes it.
         private bool picking;
+        // Picking a picture for something else, such as a title's box front (PicturePick).
+        private bool pickingPicture;
         // Listing the folders the library scans rather than a folder.
         private bool scanList;
         // The executable or folder being added to the library, while the
@@ -124,6 +126,16 @@ namespace Silverdash360.Pages
                     e.Handled = true;
                 }
             };
+            // The right mouse button on a row: what Y shows for it.
+            Items.ItemMenu += delegate(object sender, ItemEventArgs e)
+            {
+                Item item = e.Item as Item;
+                if (item != null && !picking && adding == null && (item.Kind == Kind.Executable || CanScan(item)))
+                {
+                    ShowChoices(item);
+                    e.Handled = true;
+                }
+            };
             Items.SelectionChanged += delegate { ShowLegend(); };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) =>
             {
@@ -148,17 +160,18 @@ namespace Silverdash360.Pages
             pageKey = e.Address;
             backRow = BackSelection.Arrived(pageKey);
             string query;
-            picking = e.Query.TryGetValue("pick", out query) && query == "wallpaper";
+            pickingPicture = e.Query.TryGetValue("pick", out query) && query == "picture";
+            picking = pickingPicture || (e.Query.TryGetValue("pick", out query) && query == "wallpaper");
             // Picked on a folder further in: back to the editor, once this
             // navigation is over.
-            if (picking && ThemeDraft.Picked)
+            if (picking && (pickingPicture ? PicturePick.Picked : ThemeDraft.Picked))
             {
                 Silverdash360.Core.Background.OnUi(GoBack);
                 return;
             }
             if (picking)
             {
-                StatusText.Text = Strings.Get("Files.PickWallpaper");
+                StatusText.Text = pickingPicture ? PicturePick.Prompt : Strings.Get("Files.PickWallpaper");
             }
             scanList = e.Query.TryGetValue("scan", out query) && query == "1";
             path = e.Query.TryGetValue("path", out query) ? query : "/";
@@ -388,7 +401,14 @@ namespace Silverdash360.Pages
         {
             if (item.Kind == Kind.Folder)
             {
-                Context.OpenFiles(item.Path, true);
+                if (pickingPicture)
+                {
+                    Context.OpenPicturePicker(item.Path);
+                }
+                else
+                {
+                    Context.OpenFiles(item.Path, true);
+                }
                 return;
             }
             if (!ThemeDraft.IsPicture(item.Name))
@@ -406,7 +426,14 @@ namespace Silverdash360.Pages
                     StatusText.Text = Strings.Format("Files.PictureFailed", item.Name, error != null ? error.Message : Strings.Get("Files.PictureEmpty"));
                     return;
                 }
-                ThemeDraft.Pick(bytes);
+                if (pickingPicture)
+                {
+                    PicturePick.Take(bytes);
+                }
+                else
+                {
+                    ThemeDraft.Pick(bytes);
+                }
                 GoBack();
             });
         }

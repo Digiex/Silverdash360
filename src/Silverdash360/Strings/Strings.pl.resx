@@ -2106,9 +2106,6 @@ Uruchomić ponownie teraz?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A wpisz   X usuń   START gotowe   B anuluj</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam nie jest zainstalowany</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Nie można wyświetlić tego obrazu.   {0}</value>
   </data>

@@ -26,6 +26,9 @@ namespace Silverdash360.Services
         private static Dictionary<string, Dictionary<string, string>> options;
         private static bool changed;
 
+        /// <summary>Something was set for the title with this key; on the thread that set it.</summary>
+        public static event Action<string> Changed;
+
         /// <summary>The largest picture kept: a backdrop is 1280 by 720.</summary>
         public const int MaxPictureSize = 8 * 1024 * 1024;
 
@@ -33,6 +36,19 @@ namespace Silverdash360.Services
         public static bool IsHidden(string key)
         {
             return Get(key, HiddenField) != null;
+        }
+
+        /// <summary>Whether any title was taken out of the library.</summary>
+        public static bool AnyHidden
+        {
+            get
+            {
+                lock (Lock)
+                {
+                    Load();
+                    return options.Any(o => o.Value.ContainsKey(HiddenField));
+                }
+            }
         }
 
         /// <summary>Takes a title out of the library, or with false puts it back. Its name is kept for the list of those taken out.</summary>
@@ -184,6 +200,11 @@ namespace Silverdash360.Services
                     }
                 }
                 AppStorage.WriteText(FileName, text.ToString());
+            }
+            Action<string> listeners = Changed;
+            if (listeners != null)
+            {
+                listeners(key);
             }
         }
 

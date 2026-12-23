@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A 入力   X 削除   START 完了   B やめる</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam はインストールされていません</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>この画像は表示できません。   {0}</value>
   </data>

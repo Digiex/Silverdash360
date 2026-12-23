@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A escribir   X borrar   START listo   B cancelar</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam no está instalado</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>No se puede mostrar esta imagen.   {0}</value>
   </data>

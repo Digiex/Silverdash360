@@ -2046,9 +2046,6 @@ Redémarrer maintenant ?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A saisir   X effacer   START terminer   B annuler</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam n'est pas installé</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Impossible d'afficher cette image.   {0}</value>
   </data>

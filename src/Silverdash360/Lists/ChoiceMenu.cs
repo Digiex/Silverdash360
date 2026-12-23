@@ -14,6 +14,8 @@ namespace Silverdash360.Lists
             public string Name;
             /// <summary>A line under the name; null for none.</summary>
             public string Subtitle;
+            /// <summary>What the row says at its end, such as On or Off; null for the mark of the choice in use.</summary>
+            public string Detail;
         }
 
         /// <summary>The setting's name, heading the page.</summary>
@@ -24,7 +26,8 @@ namespace Silverdash360.Lists
 
         /// <summary>
         /// What picking a key does, on the UI thread. It returns null for the page to go back, or what to say while the
-        /// page stays (such as the dashboard starting again).
+        /// page stays (such as the dashboard starting again). An empty text keeps the page open for another pick, its
+        /// rows shown again as Items now has them: a list of things to switch on and off.
         /// </summary>
         public Func<string, string> Pick;
 

@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A yaz   X sil   START bitti   B iptal</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam yüklü değil</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Bu resim gösterilemiyor.   {0}</value>
   </data>

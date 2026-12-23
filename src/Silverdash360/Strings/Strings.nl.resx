@@ -2046,9 +2046,6 @@ Nu opnieuw opstarten?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A typen   X wissen   START klaar   B annuleren</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam is niet geïnstalleerd</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Deze afbeelding kan niet worden weergegeven.   {0}</value>
   </data>

@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A 입력   X 삭제   START 완료   B 취소</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam이 설치되어 있지 않습니다</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>이 사진은 표시할 수 없습니다.   {0}</value>
   </data>

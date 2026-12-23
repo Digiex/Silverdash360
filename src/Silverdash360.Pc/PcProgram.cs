@@ -45,6 +45,7 @@ public static partial class Program
         XboxApp.ExitOnBackAndStart = false;
         Crashes.Watch();
         Languages.Start();
+        Services.PcBrowser.Use();
         Guide.DesktopKeyboard = OverlayKeyboard.ShowAsync;
         OverlayKeyboard.LegendText = Strings.Get("Pc.Keyboard.Legend");
         OverlayKeyboard.Letters = Strings.Get("Controls.Keyboard.Letters");
@@ -55,7 +56,16 @@ public static partial class Program
         SplashScreen.Hold(Dashboard.SplashSeconds);
         int code = XboxApp.RunDesktop<App>(Dashboard.Start, builder =>
         {
-            builder.UsePlatformDetect();
+            if (PcOptions.Headless)
+            {
+                // No window on the screen: Skia draws in memory, and the debug server is the input (tests).
+                Avalonia.Headless.AvaloniaHeadlessPlatformExtensions.UseHeadless(
+                    builder.UseSkia(), new Avalonia.Headless.AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+            }
+            else
+            {
+                builder.UsePlatformDetect();
+            }
             UseFonts(builder);
         }, new DesktopOptions
         {
@@ -64,6 +74,8 @@ public static partial class Program
             FullScreen = !PcOptions.Windowed && Settings.ReadNow(FullScreenSetting) == "1",
             FullScreenChanged = full => Settings.SetBool(FullScreenSetting, full),
             SplashImage = Path.Combine(AppContext.BaseDirectory, "Assets", "SplashScreenImage.png"),
+            // A run with no window is driven by the debug server alone, not by a controller in use for something else.
+            Controllers = !PcOptions.Headless,
         });
         if (Settings.IsLoaded)
         {
