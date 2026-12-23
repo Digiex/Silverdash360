@@ -402,6 +402,12 @@ namespace Silverdash360.Services.Store
                         throw new IOException(Strings.Format("Store.NotInPackage", app.Folder));
                     }
                 }
+                else if (app.Package.File != null && !app.IsPlugin)
+                {
+                    // Not an archive: the app's one file, its executable, alone in its folder (FORMAT.md, "The
+                    // executable itself").
+                    files.Rename(package, root + "/" + app.Package.File);
+                }
                 else
                 {
                     Extract(package, root, progress, app.Name);
@@ -1043,6 +1049,13 @@ namespace Silverdash360.Services.Store
             WriteAll(root + "/" + ManifestName, Encoding.UTF8.GetBytes(Json.Write(saved)));
         }
 
+        /// <summary>What an executable's name ends with where this Silverdash360 runs.</summary>
+#if SILVERDASH_PC
+        public const string ExecutableEnding = ".exe";
+#else
+        public const string ExecutableEnding = ".xex";
+#endif
+
         /// <summary>The executables in an app's folder and the folders in it, default.xex first.</summary>
         public List<string> Executables(string folder)
         {
@@ -1064,7 +1077,7 @@ namespace Silverdash360.Services.Store
                         Collect(folder + "/" + entry.Name, depth + 1, found);
                     }
                 }
-                else if (entry.Name.EndsWith(".xex", StringComparison.OrdinalIgnoreCase))
+                else if (entry.Name.EndsWith(ExecutableEnding, StringComparison.OrdinalIgnoreCase))
                 {
                     found.Add(folder + "/" + entry.Name);
                 }

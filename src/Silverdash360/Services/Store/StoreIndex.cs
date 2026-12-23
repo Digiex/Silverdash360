@@ -16,6 +16,9 @@ namespace Silverdash360.Services.Store
         public string Path;
         /// <summary>"7z" for a feed item's archive to extract; null for a zip (a release's) or a file copied as it is.</summary>
         public string Archive;
+        /// <summary>For a package that isn't an archive but an app's one file, its executable: the name it's kept under
+        /// in the app's folder; null for an archive.</summary>
+        public string File;
         public string UserAgent;
         /// <summary>The request's Accept header; */* when null. Not in a catalogue: the updater's.</summary>
         public string Accept;
@@ -34,6 +37,7 @@ namespace Silverdash360.Services.Store
                 Url = JsonReader.String(json, "url"),
                 Path = JsonReader.String(json, "path"),
                 Archive = JsonReader.String(json, "archive"),
+                File = JsonReader.String(json, "file"),
                 UserAgent = JsonReader.String(json, "userAgent"),
                 Sha256 = JsonReader.String(json, "sha256"),
                 Size = (long)JsonReader.Number(json, "size", -1),
@@ -63,7 +67,7 @@ namespace Silverdash360.Services.Store
         /// <summary>The platform an entry of a format is when it doesn't say.</summary>
         internal static string DefaultPlatform(string format)
         {
-            return format == "plugin" || format == "shell" ? Managed : Xbox360;
+            return format == "plugin" || format == "shell" ? Managed : format == "exe" ? Windows : Xbox360;
         }
 
         /// <summary>Whether it runs where this Silverdash360 does: managed, or made for this platform.</summary>
@@ -79,10 +83,11 @@ namespace Silverdash360.Services.Store
         /// <summary>"-" for a feed item that names none.</summary>
         public string Version;
         public string Category;
-        /// <summary>xex, plugin, shell or files.</summary>
+        /// <summary>xex, exe (a Windows program), plugin, shell or files.</summary>
         public string Format;
         /// <summary>What it runs on: <see cref="Xbox360"/>, <see cref="Windows"/> or <see cref="Managed"/> (both). An
-        /// entry without one is its format's: xex and files are the console's, plugins and shells managed.</summary>
+        /// entry without one is its format's: xex and files are the console's, exe is Windows', plugins and shells
+        /// managed.</summary>
         public string Platform;
         public string Summary;
         public string Description;
@@ -245,6 +250,11 @@ namespace Silverdash360.Services.Store
             if (app.Id == null || app.Name == null)
             {
                 return null;
+            }
+            // A file is kept under the name the store gives only when it's one the drives take: else there's no package.
+            if (app.Package != null && app.Package.File != null && !StoreInstaller.ValidName(app.Package.File))
+            {
+                app.Package = null;
             }
             // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep.
             if (app.Install != null && !ValidInstall(app.Install))
