@@ -76,6 +76,9 @@ def package(root, registry, name, publisher_id, app_id, display, capabilities=''
     full = '%s_1.0.0.0_x64__%s' % (name, publisher_id)
     folder = os.path.join(root, 'WindowsApps', full)
     write(os.path.join(folder, 'Assets', 'Logo.png'), png())
+    # The app list's logo, which has the largest picture of the app.
+    write(os.path.join(folder, 'Assets', 'List.targetsize-16.png'), png(4, 4))
+    write(os.path.join(folder, 'Assets', 'List.targetsize-256.png'), png(64, 64, (1, 2, 3)) + b'\x00' * 64)
     write(os.path.join(folder, 'AppxManifest.xml'), '''<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10">
   <Identity Name="%s" Publisher="CN=Made Up" Version="1.0.0.0" />
@@ -83,7 +86,7 @@ def package(root, registry, name, publisher_id, app_id, display, capabilities=''
   <Dependencies>%s</Dependencies>
   <Applications>
     <Application Id="%s" Executable="App.exe" EntryPoint="App">
-      <uap:VisualElements DisplayName="%s" Square150x150Logo="Assets\\Logo.png" Square44x44Logo="Assets\\Logo.png" Description="Made up" BackgroundColor="transparent" />
+      <uap:VisualElements DisplayName="%s" Square150x150Logo="Assets\\Logo.png" Square44x44Logo="Assets\\List.png" Description="Made up" BackgroundColor="transparent" />
     </Application>
   </Applications>
   <Capabilities>%s</Capabilities>
@@ -255,7 +258,7 @@ class Stores:
                         {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
                         {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/poster.png')},
                         {'ImagePurpose': 'SuperHeroArt', 'Uri': stores.url('/ms/hero.png')}]}]}]}).encode(), 'application/json'
-                elif path == '/ms/lookup' and 'value=MadeUp.FilmNight_aaaabbbbcccc3' in self.path:
+                elif path == '/ms/lookup' and ('value=MadeUp.FilmNight_aaaabbbbcccc3' in self.path or 'value=Microsoft.GamingApp_8wekyb3d8bbwe' in self.path):
                     body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
                         {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
                         {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/film.png')}]}]}]}).encode(), 'application/json'
@@ -322,6 +325,8 @@ def test_covers(t, app, stores, data):
     t.check('the catalogue was asked once for both', len([p for p in stores.asked if p.startswith('/ms/lookup') and 'SkyIslands' in p]) == 1, str(stores.asked))
     film = art('store', 'MadeUp.FilmNight_aaaabbbbcccc3')
     t.check('a Microsoft Store app with a poster there gets it', film['bytes'] == len(stores.pictures['/ms/film.png']), str(film))
+    launcher = art('xbox', 'launcher')
+    t.check('the Xbox app among the launchers gets its poster too', launcher['found'] and launcher['bytes'] == len(stores.pictures['/ms/film.png']), str(launcher))
     t.check('one with only a logo there keeps its own', art('store', 'MadeUp.Kodi_aaaabbbbcccc2')['found'] and
             art('store', 'MadeUp.Kodi_aaaabbbbcccc2')['bytes'] == 0)
     t.check('a GOG game\'s cover is the box art GOG\'s catalogue names', art('gog', '1900000001')['bytes'] == len(stores.pictures['/gog/box.png']))
@@ -371,7 +376,7 @@ def list_sources(exe, pc, data):
         parts = line.split('\t')
         if len(parts) >= 5:
             found[(parts[0], parts[1], parts[2])] = {'start': parts[4].strip(), 'parameters': parts[-1].endswith('True'),
-                                                     'art': parts[5] if len(parts) > 5 else ''}
+                                                     'art': parts[5] if len(parts) > 5 else '', 'line': line}
             continue
         match = re.match(r'(\d+) left out', line)
         if match:
@@ -399,6 +404,8 @@ def test_sources(t, exe, pc, data, expected):
     launchers = sorted(k[2] for k in found if k[1] == 'app' and k[0] != 'store')
     t.check('the launchers themselves are listed as apps',
             all(name in launchers for name in ('Steam', 'Steam Big Picture', 'Epic Games Launcher', 'Xbox')), str(launchers))
+    t.check('a packaged app\'s icon is the largest of its logos', 'List.targetsize-256.png' in found.get(('xbox', 'app', 'Xbox'), {}).get('line', ''),
+            str(found.get(('xbox', 'app', 'Xbox'))))
     t.check('a Steam game has the cover Steam keeps', 'library_600x900.jpg' in found.get(('steam', 'game', 'Moon Base'), {}).get('art', ''),
             str(found.get(('steam', 'game', 'Moon Base'))))
 

@@ -27,6 +27,7 @@ namespace Silverdash360.Services.Sources
         public string AppId;
         public string AppDisplayName;
         public string AppLogo;
+        public string[] OtherLogos;
         public HashSet<string> Capabilities = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> DeviceFamilies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>MicrosoftGame.config is in its folder: built with Microsoft's game kit, as the Xbox app's games are.</summary>
@@ -140,6 +141,10 @@ namespace Silverdash360.Services.Sources
                 read.AppId = id;
                 read.AppDisplayName = (string)visual.Attribute("DisplayName");
                 read.AppLogo = (string)visual.Attribute("Square150x150Logo") ?? (string)visual.Attribute("Square44x44Logo");
+                // The same logo for other places, one of which is often far larger: the large tile's, and the app
+                // list's, which has a 256 pixel one for the taskbar.
+                XElement tile = visual.Elements().FirstOrDefault(e => e.Name.LocalName == "DefaultTile");
+                read.OtherLogos = new[] { tile != null ? (string)tile.Attribute("Square310x310Logo") : null, (string)visual.Attribute("Square44x44Logo") };
                 break;
             }
             if (read.AppId == null)
@@ -253,6 +258,29 @@ namespace Silverdash360.Services.Sources
             {
                 return null;
             }
+        }
+
+        /// <summary>The largest file of the pictures the manifest names for an app's logo; null when there's none.</summary>
+        public static string Largest(string root, string logo, string[] others)
+        {
+            string best = null;
+            long size = -1;
+            foreach (string relative in new[] { logo }.Concat(others ?? new string[0]))
+            {
+                string file = Picture(root, relative);
+                try
+                {
+                    if (file != null && new FileInfo(file).Length > size)
+                    {
+                        best = file;
+                        size = new FileInfo(file).Length;
+                    }
+                }
+                catch (Exception)
+                {
+                }
+            }
+            return best;
         }
 
         /// <summary>Changes when a package is installed, removed or updated.</summary>
@@ -407,8 +435,9 @@ namespace Silverdash360.Services.Sources
                 Folder = package.Root,
                 Target = package.Target,
                 IsApp = app,
-                Icon = StorePackages.Picture(package.Root, package.GameLogo) ?? StorePackages.Picture(package.Root, package.AppLogo) ??
+                Icon = StorePackages.Picture(package.Root, package.GameLogo) ?? StorePackages.Largest(package.Root, package.AppLogo, package.OtherLogos) ??
                        StorePackages.Picture(package.Root, package.Logo),
+                CatalogId = package.FamilyName,
                 Updated = updated,
             };
         }

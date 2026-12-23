@@ -95,7 +95,8 @@ namespace Silverdash360.Services
         /// <summary>A game's cover or backdrop, kept or fetched now; null for none. Blocks.</summary>
         public static byte[] Image(PcGame game, bool cover)
         {
-            if ((game.IsApp && game.Source != "store") || string.IsNullOrEmpty(game.Id) || !Known(game))
+            // Of the apps, the packaged ones: the Microsoft Store's, and the Xbox app among the launchers.
+            if ((game.IsApp && game.CatalogId == null) || string.IsNullOrEmpty(game.Id) || !Known(game))
             {
                 return null;
             }
@@ -186,7 +187,7 @@ namespace Silverdash360.Services
                 try
                 {
                     found = game.Source == "xbox" || game.Source == "store"
-                    ? Microsoft(pc.Endpoint("microsoft", MicrosoftLookup) + Uri.EscapeDataString(game.Id), out status)
+                    ? Microsoft(pc.Endpoint("microsoft", MicrosoftLookup) + Uri.EscapeDataString(game.CatalogId ?? game.Id), out status)
                     : game.Source == "gog" ? Gog(pc.Endpoint("gog", GogProduct) + Uri.EscapeDataString(game.Id), out status)
                     : game.Source == "steam" ? Steam(pc, game.Id, out status)
                     : ByName.Contains(game.Source) ? SteamByName(pc, game.Name, out status)

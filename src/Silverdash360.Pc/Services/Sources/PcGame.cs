@@ -56,6 +56,9 @@ namespace Silverdash360.Services.Sources
         /// the stores that are asked by the game's id); null for none.
         /// </summary>
         public string CoverUrl;
+
+        /// <summary>A packaged app's family name, which Microsoft's catalogue knows it by; the Xbox app's too, whose <see cref="Id"/> is a launcher's.</summary>
+        public string CatalogId;
         public string BackgroundUrl;
 
         /// <summary>A program whose icon Windows shows, when there's no <see cref="Icon"/>.</summary>
