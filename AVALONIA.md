@@ -454,8 +454,9 @@ objects allocated, 280 of them `byte[65536]`. A count of the stacks that allocat
 is a large object, freed only by a collection of everything, and each of those stopped the app twice for 15-40 ms.
 
 `OpenStream` now reads through a buffer borrowed from `ArrayPool<byte>.Shared` and given back when the stream is
-closed (`PooledReadStream`). The same host with and without it, the first scroll of apps right after its section is
-switched to, runs in turn:
+closed (`PooledReadStream`). The first scroll of apps right after its section is switched to, with and without it,
+runs in turn. The 640x480 pair differ in nothing else; the 1080p pair are the second round's build with the
+collection log against this round's, whose host and debug commands are newer too:
 
 | | before | after |
 |---|---|---|
@@ -464,6 +465,10 @@ switched to, runs in turn:
 | collections of the whole heap during it | 4, 4, 4, 3 | 0, 0, 0, 0 |
 | ms a frame, 640x480 (3 runs each) | 19.1, 28.5, 28.5 | 19.2, 19.2, 19.4 |
 | collections of the whole heap before the hub | 3-4 | 2 |
+
+Three more runs of this build at 1080p, taken in turn with the build from before the first round, were 22.9, 24.3
+and 20.4 ms a frame, and the first of them had one collection of the whole heap, a frame of 111 ms and two over
+50 ms: rarer, not gone. The old build's three were 20.4, 31.3 and 22.0 (four such collections in the slow one).
 
 What's left of a first scroll over a warm one (16.7-16.9 ms) is the tiles being made and drawn for the first time,
 and one collection of the nursery, 20-35 ms.
@@ -484,17 +489,23 @@ collections weren't its).
 | `main` to the first frame, no debug server (3 launches) | 4.04-4.06 s | 3.02-3.12 s |
 | launch to the hub drawn, with the debug server (3 launches) | 5.38-5.51 s | 4.69-4.73 s |
 | memory free at the hub | 297.9 MB | 303.7 MB |
-| memory free after a tour of the pages and shelves | 195.1 MB | 240.1 MB |
-| the suite's apps shelf, scrolled right after its section is switched to: ms a frame / 95th / frames over 50 ms | 24.3 / 77 / 8 | 20.7 / 41 / 2 |
-| the suite's games shelf: ms a frame / 95th | 18.6 / 28 | 18.4 / 30 |
-| a title's page opened | 493 ms | 478 ms |
+| memory free after a tour of the pages and shelves (one run each) | 195.1 MB | 240.1 MB |
+| the suite's apps shelf, scrolled right after its section is switched to: ms a frame / 95th / frames over 50 ms (one run each) | 24.3 / 77 / 8 | 20.7 / 41 / 2 |
+| the suite's games shelf: ms a frame / 95th (one run each) | 18.6 / 28 | 18.4 / 30 |
+| a title's page opened (one run each) | 493 ms | 478 ms |
 | all six suites | | 78 passed, 0 failed, 8 skipped |
+
+The tour's 45 MB is one run of each and isn't explained: the old build held 104.5 MB of physical memory after it
+against 57.9 MB, and the same old build had 217 MB free after a tour at 640x480 that afternoon. The start is
+0.03-0.1 s slower than the second round's 2.98 s; `PooledReadStream` isn't in the profile the images were compiled
+from, which may be it, and wasn't checked.
 
 **Memory at the hub, in full** (the kernel counts 88 MB of virtual pages, 47 MB of images, 60 MB physical, 11 MB of
 stacks; 296 MB free):
 
-- The C heap is 25 MB with nothing free in it, and 20 MB more in blocks of 256 KB and up, which xsdk maps apart:
-  Skia, the fonts, HarfBuzz, the runtime's own structures. Not broken down further.
+- The C heap is 25 MB with nothing free in it, and 20 MB more in blocks of 256 KB and up, which xsdk maps apart
+  (mostly 0.5 and 1 MB ones, the largest 8.4, 4.9 and 4.2 MB). Whose they are wasn't measured: xsdk keeps no record
+  of who asked for a block, and recording that is the way in.
 - The collector has 31 MB for 15 MB of live objects (a 4 MB nursery, and room the last collection freed), and a card
   table of 8 MB: a fixed cost of the runtime on this console (CONSOLE.md says why it wasn't cut).
 - The images are `default.xex`, 30.2 MB in memory against 20.7 MB as a file, and the .ni.dll files, 16.8 MB. The
