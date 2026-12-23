@@ -132,6 +132,12 @@ namespace Silverdash360.Services.Sources
         private static extern int SHLoadIndirectString(string source, StringBuilder text, int size, IntPtr reserved);
 
         /// <summary>The keys Windows lists installed programs under, for all users and for this one.</summary>
+        /// <summary>Where a store's catalogue or pictures are asked for (PcOnlineArt), by a name: the usual address on a PC.</summary>
+        public virtual string Endpoint(string name, string usual)
+        {
+            return usual;
+        }
+
         public static readonly string[] UninstallKeys =
         {
             @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
@@ -234,6 +240,21 @@ namespace Silverdash360.Services.Sources
         public override string Folder(string name)
         {
             return Path.Combine(root, name);
+        }
+
+        // endpoints.txt: a name, a tab and the address a test's own server answers at; a name not there has no answer.
+        public override string Endpoint(string name, string usual)
+        {
+            string file = Path.Combine(root, "endpoints.txt");
+            foreach (string line in File.Exists(file) ? File.ReadAllLines(file) : new string[0])
+            {
+                string[] parts = line.Split('\t');
+                if (parts.Length == 2 && Same(parts[0], name))
+                {
+                    return parts[1];
+                }
+            }
+            return "http://127.0.0.1:9/none/";
         }
 
         public override string Resource(string indirect)

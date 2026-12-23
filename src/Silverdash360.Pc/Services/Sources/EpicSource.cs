@@ -43,6 +43,7 @@ namespace Silverdash360.Services.Sources
             {
                 return games;
             }
+            Dictionary<string, string[]> pictures = Pictures(pc);
             foreach (string file in Directory.EnumerateFiles(folder, "*.item"))
             {
                 try
@@ -52,6 +53,12 @@ namespace Silverdash360.Services.Sources
                         PcGame game = Read(document.RootElement, File.GetLastWriteTimeUtc(file));
                         if (game != null && !games.Any(g => g.Id == game.Id))
                         {
+                            string[] found;
+                            if (pictures.TryGetValue(Text(document.RootElement, "CatalogItemId"), out found))
+                            {
+                                game.CoverUrl = found[0];
+                                game.BackgroundUrl = found[1];
+                            }
                             games.Add(game);
                         }
                     }
@@ -63,6 +70,63 @@ namespace Silverdash360.Services.Sources
                 }
             }
             return games;
+        }
+
+        // The launcher's catalogue of what the account has (Data\Catalog\catcache.bin, JSON in base64): for each item,
+        // where Epic's servers have its tall box front and its wide picture. The pictures themselves aren't on the PC.
+        private static Dictionary<string, string[]> Pictures(PcEnvironment pc)
+        {
+            Dictionary<string, string[]> pictures = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+            string file = Path.Combine(pc.Folder(PcEnvironment.ProgramData), "Epic", "EpicGamesLauncher", "Data", "Catalog", "catcache.bin");
+            try
+            {
+                if (!File.Exists(file))
+                {
+                    return pictures;
+                }
+                using (JsonDocument document = JsonDocument.Parse(Convert.FromBase64String(File.ReadAllText(file).Trim())))
+                {
+                    if (document.RootElement.ValueKind != JsonValueKind.Array)
+                    {
+                        return pictures;
+                    }
+                    foreach (JsonElement item in document.RootElement.EnumerateArray())
+                    {
+                        JsonElement images;
+                        string id = item.ValueKind == JsonValueKind.Object ? Text(item, "id") : "";
+                        if (id.Length == 0 || !item.TryGetProperty("keyImages", out images) || images.ValueKind != JsonValueKind.Array)
+                        {
+                            continue;
+                        }
+                        string[] found = new string[2];
+                        foreach (JsonElement image in images.EnumerateArray())
+                        {
+                            string type = Text(image, "type"), url = Text(image, "url");
+                            if (url.Length == 0)
+                            {
+                                continue;
+                            }
+                            if (type == "DieselGameBoxTall")
+                            {
+                                found[0] = url;
+                            }
+                            else if (type == "DieselGameBox" || (type == "DieselGameBoxWide" && found[1] == null))
+                            {
+                                found[1] = url;
+                            }
+                        }
+                        if (found[0] != null || found[1] != null)
+                        {
+                            pictures[id] = found;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Epic: its catalogue's pictures unreadable: {0}", e.Message);
+            }
+            return pictures;
         }
 
         private PcGame Read(JsonElement item, DateTime written)

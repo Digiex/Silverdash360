@@ -21,7 +21,9 @@ Nothing of the real PC's launchers is read, and no browser, launcher or game is
 started. The program is the Release build by default (docs/pc.md).
 """
 
+import base64
 import gzip
+import http.server
 import json
 import os
 import re
@@ -30,6 +32,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import zlib
 
@@ -228,6 +231,84 @@ class Checks:
         return bool(ok)
 
 
+class Stores:
+    """The launchers' servers, made up and on this PC: the pictures they have, and what was asked of them."""
+
+    def __init__(self):
+        stores = self
+        self.asked = []
+        self.pictures = {'/epic/pier-tall.png': png(12, 18, (10, 120, 60)), '/epic/pier-wide.png': png(32, 18, (10, 60, 120)),
+                         '/ms/poster.png': png(12, 18, (120, 10, 60)), '/ms/hero.png': png(32, 18, (60, 10, 120)),
+                         '/gog/box.png': png(12, 18, (90, 90, 10)), '/steam/910002/library_600x900.jpg': png(12, 18, (10, 90, 90))}
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                stores.asked.append(self.path)
+                path = self.path.split('?')[0]
+                body, kind = stores.pictures.get(path), 'image/png'
+                if path == '/ms/lookup' and 'value=MadeUp.SkyIslands_aaaabbbbcccc1' in self.path:
+                    body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
+                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
+                        {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/poster.png')},
+                        {'ImagePurpose': 'SuperHeroArt', 'Uri': stores.url('/ms/hero.png')}]}]}]}).encode(), 'application/json'
+                elif path == '/gog/1900000001':
+                    # A box front, and no background.
+                    body, kind = json.dumps({'_links': {'boxArtImage': {'href': stores.url('/gog/box.png')}}}).encode(), 'application/json'
+                self.send_response(200 if body else 404)
+                self.send_header('Content-Type', kind)
+                self.send_header('Content-Length', str(len(body or b'')))
+                self.end_headers()
+                self.wfile.write(body or b'')
+
+            def log_message(self, *args):
+                pass
+
+        self.server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def url(self, path):
+        return 'http://127.0.0.1:%d%s' % (self.server.server_address[1], path)
+
+    def close(self):
+        self.server.shutdown()
+
+    def fixture(self, pc):
+        """What the made-up PC has of them: Epic's catalogue with its pictures' addresses, and where the others are asked."""
+        catalogue = [{'id': 'itempier', 'title': 'Puzzle Pier', 'keyImages': [
+            {'type': 'DieselGameBoxTall', 'url': self.url('/epic/pier-tall.png')}, {'type': 'DieselGameBox', 'url': self.url('/epic/pier-wide.png')}]},
+            {'id': 'itemelse', 'title': 'Not installed', 'keyImages': [{'type': 'DieselGameBoxTall', 'url': self.url('/epic/else.png')}]}]
+        write(os.path.join(pc, 'ProgramData', 'Epic', 'EpicGamesLauncher', 'Data', 'Catalog', 'catcache.bin'),
+              base64.b64encode(json.dumps(catalogue).encode()))
+        write(os.path.join(pc, 'endpoints.txt'), 'microsoft\t%s\ngog\t%s\nsteam\t%s\n' % (
+            self.url('/ms/lookup?value='), self.url('/gog/'), self.url('/steam/')))
+
+
+def test_covers(t, app, stores):
+    """Covers the launchers don't keep on the PC, from their servers: here the made-up ones."""
+    def art(source, id, *more):
+        return app.call('pc.art', source, id, *more)
+    epic = art('epic', 'pier')
+    t.check('an Epic game\'s cover comes from the address in Epic\'s catalogue', epic['bytes'] == len(stores.pictures['/epic/pier-tall.png']), str(epic))
+    t.check('and its backdrop', art('epic', 'pier', 'background')['bytes'] == len(stores.pictures['/epic/pier-wide.png']))
+    xbox = art('xbox', 'MadeUp.SkyIslands_aaaabbbbcccc1')
+    t.check('an Xbox app game\'s cover is the poster Microsoft\'s catalogue names', xbox['bytes'] == len(stores.pictures['/ms/poster.png']), str(xbox))
+    t.check('and its backdrop the wide art', art('xbox', 'MadeUp.SkyIslands_aaaabbbbcccc1', 'background')['bytes'] == len(stores.pictures['/ms/hero.png']))
+    t.check('the catalogue was asked once for both', len([p for p in stores.asked if p.startswith('/ms/lookup')]) == 1, str(stores.asked))
+    t.check('a GOG game\'s cover is the box art GOG\'s catalogue names', art('gog', '1900000001')['bytes'] == len(stores.pictures['/gog/box.png']))
+    t.check('and it has no backdrop there', art('gog', '1900000001', 'background')['bytes'] == 0)
+    steam = art('steam', '910002')
+    t.check('a Steam game with no cover in Steam\'s folder gets Steam\'s', steam['bytes'] == len(stores.pictures['/steam/910002/library_600x900.jpg']), str(steam))
+    t.check('a launcher with nowhere to ask is asked nothing', art('rockstar', 'Desert Run')['bytes'] == 0 and not [p for p in stores.asked if 'Desert' in p])
+    asked = len(stores.asked)
+    again = art('epic', 'pier')
+    t.check('a cover fetched is kept, not fetched again', again['bytes'] == epic['bytes'] and len(stores.asked) == asked, str(stores.asked[asked:]))
+    art('gog', '1900000001', 'background')
+    t.check('and one a store hasn\'t got isn\'t asked for again', len(stores.asked) == asked, str(stores.asked[asked:]))
+    t.check('nothing failed', again['failed'] == 0 and again['fetched'] >= 6, str(again))
+    # The tiles asked for theirs themselves: the cover is drawn on the game's own page.
+    app.call('ui.navigate', 'hub')
+
+
 def list_sources(exe, pc, data):
     out = subprocess.run([exe, '--data', data, '--sources', pc, '--list-sources', 'names'],
                          capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120).stdout
@@ -352,7 +433,7 @@ def test_app(t, app, pc):
     choices = app.wait(lambda: app.call('ui.choices') if app.call('ui.choices')['open'] else None) or {'items': []}
     keys = [i['key'] for i in choices['items']]
     t.check('the sources page lists every source and the launchers',
-            keys[:3] == ['steam', 'epic', 'gog'] and keys[-1:] == ['launchers'] and len(keys) == 12, str(keys))
+            keys[:3] == ['steam', 'epic', 'gog'] and keys[-2:] == ['launchers', 'covers'] and len(keys) == 13, str(keys))
     # In whatever language the PC is: every row says the same, on.
     on = choices['items'][0]['detail'] if keys else None
     t.check('each source is on at first', bool(on) and all(i['detail'] == on for i in choices['items']), str(choices['items']))
@@ -484,9 +565,13 @@ def main(argv):
     app = None
     try:
         expected = make_pc(pc)
+        stores = Stores()
+        stores.fixture(pc)
         test_sources(t, exe, pc, data, expected)
         app = App(exe, pc, data)
         test_app(t, app, pc)
+        test_covers(t, app, stores)
+        stores.close()
         app.close()
         test_log(t, app.log_path)
         # Again with what that run saved: its library is shown before this run's scan, and the covers are asked for

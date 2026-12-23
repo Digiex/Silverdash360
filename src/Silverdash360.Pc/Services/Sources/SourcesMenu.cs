@@ -35,8 +35,18 @@ namespace Silverdash360.Services.Sources
             {
                 menu.Items.Add(Item(id));
             }
+            menu.Items.Add(CoversItem());
             menu.Pick = id =>
             {
+                if (id == CoversId)
+                {
+                    Settings.Set(PcOnlineArt.SettingKey, PcOnlineArt.IsOn ? "0" : "1");
+                    menu.Items[menu.Items.Count - 1] = CoversItem();
+                    // The games without a cover are asked about again, or no more.
+                    context.Images.Clear();
+                    context.Library.Refresh();
+                    return "";
+                }
                 GameSources.SetOn(id, !GameSources.IsOn(id));
                 int at = menu.Items.IndexOf(menu.Items.First(i => i.Key == id));
                 menu.Items[at] = Item(id);
@@ -45,6 +55,20 @@ namespace Silverdash360.Services.Sources
                 return "";
             };
             return menu;
+        }
+
+        /// <summary>The last row: whether covers the launchers don't keep on this PC are fetched from their servers.</summary>
+        public const string CoversId = "covers";
+
+        private static ChoiceMenu.Item CoversItem()
+        {
+            return new ChoiceMenu.Item
+            {
+                Key = CoversId,
+                Name = Strings.Get("Settings.Sources.Covers"),
+                Subtitle = Strings.Get("Settings.Sources.Covers.Detail"),
+                Detail = Strings.Get(PcOnlineArt.IsOn ? "Settings.Sources.On" : "Settings.Sources.Off"),
+            };
         }
 
         private static ChoiceMenu.Item Item(string id)

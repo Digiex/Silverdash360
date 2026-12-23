@@ -247,7 +247,16 @@ namespace Silverdash360.Services
             bool own = Custom != null && CustomArt.FolderOf(title) != null;
             string key = kind + (own ? title.Key : artId.ToString("X8"));
             bool inAurora = Aurora != null && Aurora.MayHave(title);
+#if SILVERDASH_PC
+            // A launcher's game with no picture on this PC: its store's own (PcOnlineArt).
+            Func<ArtImage> downloaded = delegate
+            {
+                byte[] fetched = PcOnlineArt.Image(title, customFile);
+                return fetched != null ? (ArtImage)fetched : null;
+            };
+#else
             Func<ArtImage> downloaded = () => MarketplaceArt.Image(artId, marketplaceFile);
+#endif
             if (inAurora || own)
             {
                 Get(key, () => (inAurora ? aurora() : null) ?? (own ? Custom.Image(title, customFile) ?? game() : null),

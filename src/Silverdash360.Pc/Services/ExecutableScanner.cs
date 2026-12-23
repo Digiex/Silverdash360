@@ -74,6 +74,29 @@ namespace Silverdash360.Services
             return now.TryGetValue(item.Path, out game) ? game : null;
         }
 
+        /// <summary>A source's game by the source's id and the game's there, as the last scan found it; null for none.</summary>
+        public static PcGame Find(string source, string id)
+        {
+            GameOf(new ExecutableItem { Path = "/" });
+            lock (gamesLock)
+            {
+                return games.Values.FirstOrDefault(g => g.Source == source && string.Equals(g.Id, id, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+
+        /// <summary>The sources' games as the last scan found them.</summary>
+        public static List<PcGame> Games
+        {
+            get
+            {
+                GameOf(new ExecutableItem { Path = "/" });
+                lock (gamesLock)
+                {
+                    return games.Values.ToList();
+                }
+            }
+        }
+
         // Asks the sources for their games, which GameOf then knows; the items the library lists them as.
         private static List<ExecutableItem> Collect()
         {

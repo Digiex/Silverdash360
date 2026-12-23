@@ -1,0 +1,310 @@
+// A PC game's box front and backdrop from its launcher's own servers, for the games whose launcher keeps no such
+// pictures on this PC: as the console's art comes from the Marketplace when a game brings none (MarketplaceArt).
+//
+//   Epic            the addresses in the launcher's own catalogue on this PC (EpicSource), on Epic's servers
+//   Xbox app        Microsoft's catalogue, asked about the package's family name: its poster and its wide art
+//   GOG             GOG's catalogue, asked about the game's number: its box art and background
+//   Steam           Steam's servers, by the game's number, when Steam's own folder has no cover of it
+//
+// What's asked is the game's id at its own store, of that store, and nothing else. A picture is kept in Data
+// (PcArt\<source>\<id>\), so it's fetched once; a game with none isn't asked about again for a week, and after a
+// request that failed nothing is asked for a minute. Nothing is asked while the debug server's net.offline is on.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
+using Silverdash360.Core;
+using Silverdash360.Model;
+using Silverdash360.Services.Files;
+using Silverdash360.Services.Media;
+using Silverdash360.Services.Sources;
+
+namespace Silverdash360.Services
+{
+    public static class PcOnlineArt
+    {
+        private const string Folder = "PcArt";
+        private const string MissingSuffix = ".missing";
+        private const string LinksFile = "links.txt";
+        private const int RecheckDays = 7;
+        private const int OfflinePauseMs = 60000;
+        private const int MaxBytes = 8 * 1024 * 1024;
+
+        /// <summary>The setting that turns the downloads off ("0"); on when it's not set.</summary>
+        public const string SettingKey = "pc.art.online";
+
+        // The addresses, each with what the tests put in their place (PcEnvironment.Endpoint).
+        private const string MicrosoftLookup = "https://displaycatalog.mp.microsoft.com/v7.0/products/lookup?alternateId=PackageFamilyName&market=US&languages=en-US&fieldsTemplate=Details&value=";
+        private const string GogProduct = "https://api.gog.com/v2/games/";
+        private const string SteamImages = "https://shared.steamstatic.com/store_item_assets/steam/apps/";
+
+        private static readonly object sync = new object();
+        private static HttpClient client;
+        private static long offlineSince = -OfflinePauseMs;
+
+        /// <summary>How many pictures were fetched this run, and how many requests found none or failed.</summary>
+        public static int Fetched, Missing, Failed;
+
+        public static bool IsOn
+        {
+            get { return Settings.ReadNow(SettingKey) != "0"; }
+        }
+
+        /// <summary>One of a title's pictures (CustomArt.BoxArt or Background), kept or fetched now; null for none. Blocks.</summary>
+        public static byte[] Image(TitleEntry title, string file)
+        {
+            if (file != CustomArt.BoxArt && file != CustomArt.Background)
+            {
+                return null;
+            }
+            foreach (ExecutableItem executable in title.Executables)
+            {
+                PcGame game = ExecutableScanner.GameOf(executable);
+                byte[] picture = game != null ? Image(game, file == CustomArt.BoxArt) : null;
+                if (picture != null)
+                {
+                    return picture;
+                }
+            }
+            return null;
+        }
+
+        private static string Safe(string id)
+        {
+            return new string(id.Select(c => char.IsLetterOrDigit(c) || c == '.' || c == '-' || c == '_' ? c : '_').ToArray());
+        }
+
+        /// <summary>A game's cover or backdrop, kept or fetched now; null for none. Blocks.</summary>
+        public static byte[] Image(PcGame game, bool cover)
+        {
+            if (game.IsApp || string.IsNullOrEmpty(game.Id) || !Known(game))
+            {
+                return null;
+            }
+            string folder = Folder + "/" + game.Source + "/" + Safe(game.Id);
+            string path = folder + "/" + (cover ? "cover" : "background");
+            lock (sync)
+            {
+                byte[] kept;
+                FileEntry missing;
+                lock (AppStorage.Lock)
+                {
+                    kept = AppStorage.ReadBytes(path);
+                    missing = kept == null ? AppStorage.Stat(path + MissingSuffix) : null;
+                }
+                if (kept != null && kept.Length > 0)
+                {
+                    return kept;
+                }
+                if (!IsOn || Http.OfflineMode != null || (missing != null && (DateTime.Now - missing.Modified).TotalDays < RecheckDays) ||
+                    Environment.TickCount64 - offlineSince < OfflinePauseMs)
+                {
+                    return null;
+                }
+                int status;
+                string url = Address(game, cover, folder, out status);
+                byte[] body = url != null ? Get(url, out status) : null;
+                if (body != null && body.Length > 8)
+                {
+                    Fetched++;
+                    lock (AppStorage.Lock)
+                    {
+                        AppStorage.WriteBytes(path, body, null);
+                    }
+                    return body;
+                }
+                if (status == 200 || status == 404)
+                {
+                    // The store has no such picture of it.
+                    Missing++;
+                    lock (AppStorage.Lock)
+                    {
+                        AppStorage.WriteBytes(path + MissingSuffix, new byte[0], null);
+                    }
+                }
+                else
+                {
+                    Failed++;
+                    offlineSince = Environment.TickCount64;
+                    Log.Write("PC art: {0} for a {1} game's picture; trying again in {2} s", status, game.Source, OfflinePauseMs / 1000);
+                }
+                return null;
+            }
+        }
+
+        // Whether there's somewhere to ask about a source's game.
+        private static bool Known(PcGame game)
+        {
+            return game.CoverUrl != null || game.BackgroundUrl != null || game.Source == "xbox" || game.Source == "gog" || game.Source == "steam";
+        }
+
+        // Where a picture is: what the source said, or what the store's catalogue says (asked once for both pictures and
+        // kept). Null with status 200 when the store has none; another status when it couldn't be asked.
+        private static string Address(PcGame game, bool cover, string folder, out int status)
+        {
+            status = 200;
+            string given = cover ? game.CoverUrl : game.BackgroundUrl;
+            if (given != null)
+            {
+                return given;
+            }
+            PcEnvironment pc = PcEnvironment.Current;
+            if (game.Source == "steam")
+            {
+                return pc.Endpoint("steam", SteamImages) + game.Id + (cover ? "/library_600x900.jpg" : "/library_hero.jpg");
+            }
+            if (game.Source != "xbox" && game.Source != "gog")
+            {
+                return null;
+            }
+            string links;
+            lock (AppStorage.Lock)
+            {
+                links = AppStorage.ReadText(folder + "/" + LinksFile);
+            }
+            if (links == null)
+            {
+                string[] found = game.Source == "xbox"
+                    ? Microsoft(pc.Endpoint("microsoft", MicrosoftLookup) + Uri.EscapeDataString(game.Id), out status)
+                    : Gog(pc.Endpoint("gog", GogProduct) + Uri.EscapeDataString(game.Id), out status);
+                if (found == null)
+                {
+                    return null;
+                }
+                links = (found[0] ?? "") + "\n" + (found[1] ?? "");
+                lock (AppStorage.Lock)
+                {
+                    AppStorage.WriteText(folder + "/" + LinksFile, links);
+                }
+            }
+            string[] lines = links.Split('\n');
+            string link = lines.Length > (cover ? 0 : 1) ? lines[cover ? 0 : 1].Trim() : "";
+            return link.Length > 0 ? link : null;
+        }
+
+        // Microsoft's catalogue: the product's pictures, each with what it's for. The poster is a box front; the cover
+        // of a product with none is its square box art.
+        private static string[] Microsoft(string url, out int status)
+        {
+            byte[] body = Get(url, out status);
+            if (body == null)
+            {
+                return status == 404 ? new string[2] : null;
+            }
+            Dictionary<string, string> pictures = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            using (JsonDocument document = JsonDocument.Parse(body))
+            {
+                JsonElement products, localized, images;
+                if (document.RootElement.TryGetProperty("Products", out products) && products.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement product in products.EnumerateArray())
+                    {
+                        if (!product.TryGetProperty("LocalizedProperties", out localized) || localized.ValueKind != JsonValueKind.Array)
+                        {
+                            continue;
+                        }
+                        foreach (JsonElement language in localized.EnumerateArray())
+                        {
+                            if (!language.TryGetProperty("Images", out images) || images.ValueKind != JsonValueKind.Array)
+                            {
+                                continue;
+                            }
+                            foreach (JsonElement image in images.EnumerateArray())
+                            {
+                                string purpose = Text(image, "ImagePurpose"), address = Text(image, "Uri");
+                                if (purpose != null && address != null && !pictures.ContainsKey(purpose))
+                                {
+                                    pictures[purpose] = address.StartsWith("//") ? "https:" + address : address;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            string cover, background;
+            if (!pictures.TryGetValue("Poster", out cover) && !pictures.TryGetValue("BoxArt", out cover))
+            {
+                cover = null;
+            }
+            if (!pictures.TryGetValue("SuperHeroArt", out background) && !pictures.TryGetValue("TitledHeroArt", out background))
+            {
+                background = null;
+            }
+            // The size the dashboard draws them at most, not the store's largest.
+            return new[] { Sized(cover, 600), Sized(background, 1280) };
+        }
+
+        private static string Sized(string address, int width)
+        {
+            return address == null || address.Contains("?") || !address.Contains("store-images") ? address : address + "?w=" + width + "&q=85";
+        }
+
+        private static string[] Gog(string url, out int status)
+        {
+            byte[] body = Get(url, out status);
+            if (body == null)
+            {
+                return status == 404 ? new string[2] : null;
+            }
+            using (JsonDocument document = JsonDocument.Parse(body))
+            {
+                JsonElement links;
+                if (!document.RootElement.TryGetProperty("_links", out links) || links.ValueKind != JsonValueKind.Object)
+                {
+                    return new string[2];
+                }
+                return new[] { Link(links, "boxArtImage"), Link(links, "galaxyBackgroundImage") ?? Link(links, "backgroundImage") };
+            }
+        }
+
+        private static string Link(JsonElement links, string name)
+        {
+            JsonElement link;
+            return links.TryGetProperty(name, out link) && link.ValueKind == JsonValueKind.Object ? Text(link, "href") : null;
+        }
+
+        private static string Text(JsonElement item, string name)
+        {
+            JsonElement value;
+            return item.TryGetProperty(name, out value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+        }
+
+        // A GET's body, redirects followed; null with the status when it isn't 200, 0 when there was no answer.
+        private static byte[] Get(string url, out int status)
+        {
+            status = 0;
+            try
+            {
+                if (client == null)
+                {
+                    client = new HttpClient { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = MaxBytes };
+                    client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "Silverdash360/" + BuildInfo.Version);
+                }
+                Uri address;
+                if (!Uri.TryCreate(url, UriKind.Absolute, out address) || (address.Scheme != "https" && address.Scheme != "http"))
+                {
+                    status = 404;
+                    return null;
+                }
+                using (HttpResponseMessage response = client.GetAsync(address).GetAwaiter().GetResult())
+                {
+                    status = (int)response.StatusCode;
+                    return status == 200 ? response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult() : null;
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("PC art: no answer from {0}: {1}", HostOf(url), e.GetBaseException().Message);
+                return null;
+            }
+        }
+
+        private static string HostOf(string url)
+        {
+            Uri address;
+            return Uri.TryCreate(url, UriKind.Absolute, out address) ? address.Host : "an address that isn't one";
+        }
+    }
+}

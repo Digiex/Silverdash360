@@ -2430,6 +2430,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Settings.Sources" xml:space="preserve">
     <value>Pelien ja sovellusten lähteet</value>
   </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Kansikuvat internetistä</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>Peleille, joiden käynnistin ei säilytä kansikuvaa tällä PC:llä, käynnistimen omilta palvelimilta.</value>
+  </data>
   <data name="Settings.Sources.Detail" xml:space="preserve">
     <value>{0}/{1} käytössä</value>
   </data>

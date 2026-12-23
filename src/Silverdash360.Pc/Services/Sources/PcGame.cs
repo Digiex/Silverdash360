@@ -51,6 +51,13 @@ namespace Silverdash360.Services.Sources
         public string Background;
         public string Icon;
 
+        /// <summary>
+        /// Where the launcher's servers have its box front and backdrop, when the source knows (PcOnlineArt asks
+        /// the stores that are asked by the game's id); null for none.
+        /// </summary>
+        public string CoverUrl;
+        public string BackgroundUrl;
+
         /// <summary>A program whose icon Windows shows, when there's no <see cref="Icon"/>.</summary>
         public string IconProgram;
 

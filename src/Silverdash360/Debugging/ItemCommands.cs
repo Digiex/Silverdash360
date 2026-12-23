@@ -163,6 +163,27 @@ namespace Silverdash360.Debugging
                     { "cover", game != null ? game.Cover : null },
                 };
             });
+            commands.Add("pc.art", "<source> <id> [background]", "A source's game's cover (or backdrop) from its launcher's servers, kept or fetched now (PcOnlineArt): its size, and this run's counts.", r =>
+            {
+                Services.Sources.PcGame game = ExecutableScanner.Find(r.Arg(0, "source", true), r.Arg(1, "id", true));
+                byte[] picture = game != null ? PcOnlineArt.Image(game, r.Arg(2, "") != "background") : null;
+                return new JsonObject
+                {
+                    { "found", game != null }, { "bytes", picture != null ? picture.Length : 0 }, { "on", PcOnlineArt.IsOn },
+                    { "fetched", PcOnlineArt.Fetched }, { "missing", PcOnlineArt.Missing }, { "failed", PcOnlineArt.Failed },
+                };
+            });
+            commands.Add("pc.covers", "", "Each source's games: how many there are, how many have a cover the launcher keeps on this PC, and how many a cover from its servers, fetched now where it isn't kept (which takes a while).", r =>
+            {
+                JsonObject sources = new JsonObject();
+                foreach (IGrouping<string, Services.Sources.PcGame> source in ExecutableScanner.Games.Where(g => !g.IsApp).GroupBy(g => g.Source))
+                {
+                    int local = source.Count(g => g.Cover != null && System.IO.File.Exists(g.Cover));
+                    int online = source.Count(g => !(g.Cover != null && System.IO.File.Exists(g.Cover)) && PcOnlineArt.Image(g, true) != null);
+                    sources.Add(source.Key, new JsonObject { { "games", source.Count() }, { "local", local }, { "online", online } });
+                }
+                return sources;
+            });
             commands.Add("ui.type", "<text>", "In a run without a window (--headless): text typed on the PC's keyboard, as into the on-screen keyboard that's open.", r =>
             {
                 if (!PcOptions.Headless)

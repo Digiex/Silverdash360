@@ -3219,6 +3219,14 @@ Restart now?</value>
     <value>Game and app sources</value>
     <comment>Row in settings on a PC: the launchers and stores the library lists games and apps from</comment>
   </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Covers from the internet</value>
+    <comment>A switch on a PC, in the list of game launchers: whether box covers are downloaded.</comment>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>For games whose launcher keeps no cover on this PC, from that launcher's own servers.</value>
+    <comment>Under the switch above.</comment>
+  </data>
   <data name="Settings.Sources.Detail" xml:space="preserve">
     <value>{0} of {1} on</value>
     <comment>Under Settings.Sources; {0} is how many sources are switched on, {1} how many this PC has</comment>
