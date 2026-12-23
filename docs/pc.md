@@ -1,20 +1,46 @@
 # Silverdash360 on a PC
 
-The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit, with Steam's games as its library. It's built from the same code as the Xbox 360 version. A release carries it as `Silverdash360-Windows-<version>.zip`, with its own .NET: unzip it into a folder you can write to (not Program Files, so it can update itself) and start `Silverdash360.exe`.
+The same dashboard runs in a window or full screen on Windows 10 and 11, 64-bit, with the games of the launchers and stores on the PC as its library. It's built from the same code as the Xbox 360 version. A release carries it as `Silverdash360-Windows-<version>.zip`, with its own .NET: unzip it into a folder you can write to (not Program Files, so it can update itself) and start `Silverdash360.exe`.
 
 ## What it does
 
-- **Games** are the ones Steam has installed, with Steam's covers and pictures. Starting one asks Steam to start it, as from Steam's own library. Silverdash360 reads Steam's files and changes nothing in them, and asks nothing of Steam's servers. A game installed or removed while it's open shows once its window is active again.
-- **Apps** is empty until you add some.
+- **Games** are the ones installed through Steam, Epic Games, GOG, the EA app, Ubisoft Connect, Battle.net, Rockstar Games, Amazon Games, itch and the Xbox app (Game Pass and the Microsoft Store's games): see [Where games and apps come from](#where-games-and-apps-come-from). Starting one asks its launcher to start it, as from the launcher's own library. A game installed or removed while Silverdash360 is open shows once its window is active again.
+- **Apps** has the Microsoft Store apps that suit a TV (video and music apps), and the launchers and stores themselves, Steam's Big Picture among them, besides what you add.
 - **Your own programs and shortcuts** (`.exe` and `.lnk`) are added from **settings > File browser**: pick one and press Y (F2) to add it to Games or Apps, or to take it out again. The first places in the browser are the desktop and the Start menu, where most programs have a shortcut. Pressed on a folder, Y scans it from then on: the programs in it, and in each folder in it the program named after the folder, or its only one.
 - **Jump back in** goes by Steam's times and by what you started here.
 - Other files open in the program Windows has for them.
 
-Covers and names of your own work as on the console: a `Silverdash360Art` folder beside the program (see [Games and apps](games-and-apps.md)), or **Rename** on its page.
+Covers and names of your own work as on the console: a `Silverdash360Art` folder beside the program (see [Games and apps](games-and-apps.md)), or **Rename**, **Change box art** and **Change background** on its page. The page also has **Remove from library**, and for what's started as a program **Launch parameters**: what's added to its command line, such as `-windowed`. They're kept by title in `title-options.txt` (the pictures in `TitleArt`) with the other [files](#its-files), so reading the library again doesn't lose them.
+
+Links open in your browser: **About**, **Digiex** and **Built with** in settings, and **Read more in the browser** on the update page, which opens the release's page.
 
 What needs the console isn't there: content packages, achievements, media, system settings and the FTP server. Nor are plugins that call the console.
 
 **The store** lists what runs on a PC: the items whose `platform` is `windows` or `managed` (plugins and shells that run on both). The console's apps and games, and ConsoleMods.org's section, aren't shown. A plugin goes in the `Plugins` folder beside the program, as on the console.
+
+## Where games and apps come from
+
+Each launcher and store is read from what it keeps on the PC about its installs. Nothing is asked of their servers, nobody is signed in, and nothing of theirs is changed.
+
+| Source | Read from | A game starts by |
+|---|---|---|
+| Steam | `steamapps\libraryfolders.vdf` and each `appmanifest_*.acf`; covers from `appcache\librarycache` | `steam://rungameid/<id>`; with launch parameters, `steam.exe -applaunch <id>` and the parameters |
+| Epic Games | The `.item` files in `ProgramData\Epic\EpicGamesLauncher\Data\Manifests`, without add-ons and what's half installed | `com.epicgames.launcher://apps/...?action=launch&silent=true` |
+| GOG | The registry's `GOG.com\Games`, without add-ons | The game's own program, so it needs no GOG Galaxy |
+| EA app | Windows' installed programs whose uninstaller is EA's, and each game's `__Installer\installerdata.xml` | `origin2://game/launch?offerIds=<id>`, else the game's program |
+| Ubisoft Connect | The registry's `Ubisoft\Launcher\Installs` | `uplay://launch/<id>/0` |
+| Battle.net | Windows' installed programs whose uninstaller is Blizzard's | `Battle.net.exe --exec="launch <code>"` for the games it knows a code of, else `battlenet://<game>`, which opens the game's page in Battle.net |
+| Rockstar Games | The registry's `Rockstar Games` | The launcher with `-launchTitleInFolder`, and your launch parameters after it |
+| Amazon Games | This user's installed programs whose uninstaller is Amazon's | `amazon-games://play/<id>` |
+| itch | The folders in `%APPDATA%\itch\apps`, named by their receipts | The game's own program |
+| Xbox / Microsoft Store (games) | Windows' list of this user's packages: those the Xbox app installed, or with a `MicrosoftGame.config` | The package's app (`shell:AppsFolder\<family>!<app>`) |
+| Microsoft Store (apps) | The same list: the apps that suit a TV | The package's app |
+
+A launcher's own cover is used where it keeps one on the PC (Steam's, and a package's logo); other games show their program's icon until you give them a picture. A game two launchers have is listed once, by the first of them in the table: the same install folder, or the same name. The EA app, Ubisoft Connect, Battle.net, Amazon Games and itch were made from their formats and tried on made-up install records only; tell us when one of them misses a game.
+
+**Which Store apps are for a TV.** An app is listed when its package is one of the media apps known by name (`KnownMediaApps` in `StoreSources.cs`: Netflix, Disney+, Prime Video, Spotify, Plex, Kodi and the like), or when its manifest says it's made for one: it targets the Xbox (`Windows.Xbox`), or it plays in the background (`backgroundMediaPlayback`) and uses the music or video library. Windows' own apps and tools aren't listed, nor are games, which the Xbox source has. Another app is added by its shortcut, as any program is.
+
+**Settings > Game and app sources** switches each source on or off, and **Launchers and stores** the list of the launchers themselves. The library is read again at once.
 
 ## Controls
 
@@ -23,6 +49,7 @@ What needs the console isn't there: content packages, achievements, media, syste
 | D-pad, left stick | Arrow keys | Point at it; the wheel | Move |
 | A | Enter | Click | Select |
 | B | Esc | Right click, or the mouse's Back button | Back |
+| Start on a game or app | F5 | Right click on it | Its page: play, rename, pictures, parameters, remove |
 | X | F1 | | Search |
 | Y | F2 | | The page's other action |
 | LB, RB | F3, F4 | Click a section's name | Sections |
@@ -47,7 +74,10 @@ Settings, the log and what you added are in `%LOCALAPPDATA%\Silverdash360`. Dele
 | `--windowed` | A window for this run, whatever the setting is. |
 | `--data <folder>` | Another folder for its files. Each folder has a Silverdash360 of its own; starting a second for the same one shows the first. |
 | `--steam <folder>` | Steam's folder, when it isn't the one Windows' registry names. |
-| `--dry-run` | Starts nothing: the log says what would have been. |
+| `--dry-run` | Starts nothing and opens no page in the browser: the log says what would have been. |
+| `--list-sources [names]` | Prints how many games and apps each source finds on this PC, and ends; with `names`, each one's name and how it starts. Nothing is written or started. |
+| `--sources <folder>` | A made-up PC in place of this one's launchers, for tests: `registry.txt` has a registry value a line (key, tab, name, tab, value), and the folders `ProgramData`, `LocalAppData` and `AppData` stand for Windows'. |
+| `--headless` | No window: drawn in memory and driven through the debug server, for tests. Controllers aren't read. |
 | `--debug-server` | The [debug server](development.md#debug-server-and-tests), reachable from this PC only. |
 
 ## Building it
@@ -63,7 +93,9 @@ src\Silverdash360.Pc\bin\Release\net10.0-windows\Silverdash360.exe
 
 `src\Silverdash360.Pc` compiles the console version's sources, which `src\Silverdash360\Silverdash360.Shared.targets` lists for both, on Avalonia's desktop platform. The kit's `XboxApp.RunDesktop` gives it the console's screen, controller events and controls in a window (the kit's docs, "Running on a PC").
 
-- Files that call the console are replaced by the project's own, with the same classes: `XboxFileSystem` (the PC's drives), `ExecutableScanner` (Steam's games, from `SteamLibrary`, and what was added), `ProfileService`, `SystemService` (starting things) and `PcArt` (Steam's pictures and Windows' icons).
+- Files that call the console are replaced by the project's own, with the same classes: `XboxFileSystem` (the PC's drives), `ExecutableScanner` (the sources' games and apps, and what was added), `ProfileService`, `SystemService` (starting things) and `PcArt` (Steam's pictures and Windows' icons).
 - Smaller differences are under `#if SILVERDASH_PC` in the shared files. The console build doesn't define it.
 - A string whose key ends in `.Pc` is shown on a PC in place of the one without it (`Strings.Get`).
-- Titles have IDs of their own (`PcTitles`): `53` and Steam's app ID for its games, `57` and a hash of the path for what was added.
+- Each launcher or store is an `IGameSource` in `Services\Sources`, listed in `GameSources.All`: it says whether it's installed, its games (`PcGame`: a name, a folder, what starts it and whether that takes parameters, pictures) and its own launcher. They read the PC through `PcEnvironment` (the registry, Windows' folders), which `FixtureEnvironment` replaces with a folder for the tests. A new source is a class there and a line in `GameSources.All`.
+- Titles have IDs of their own (`PcTitles`): `53` and Steam's app ID for its games, a letter for each other source with a hash of the game's ID there, and `57` and a hash of the path for what was added.
+- `python tests\pc_tests.py` tests it with no window and nothing started: the sources on a made-up PC, then the program run with `--headless --dry-run` through the debug server (the sources' switches, right click, a title's actions, the links).
