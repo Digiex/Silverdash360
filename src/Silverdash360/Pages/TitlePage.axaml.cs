@@ -235,8 +235,23 @@ namespace Silverdash360.Pages
                     backdrop.Source = source;
                 }
             });
+            bool hasLargeArt = false;
             context.Images.BoxArt(title, source =>
             {
+                if (hasLargeArt)
+                {
+                    return;
+                }
+                art.Source = source;
+                cover.Root.IsVisible = false;
+                if (!hasBackdrop)
+                {
+                    backdrop.Source = source;
+                }
+            });
+            context.Images.LargeBoxArt(title, source =>
+            {
+                hasLargeArt = true;
                 art.Source = source;
                 cover.Root.IsVisible = false;
                 if (!hasBackdrop)

@@ -105,12 +105,37 @@ namespace System.Windows.Media.Imaging
         /// <summary>Copies Pixels into the image shown.</summary>
         public void Invalidate()
         {
-            bitmap ??= new AvaloniaWriteableBitmap(new PixelSize(width, height), new Vector(96, 96), PixelFormat.Bgra8888,
-                                                   AlphaFormat.Premul);
+            bitmap ??= PixelImage.Create(width, height);
+            PixelImage.Copy(bitmap, width, height, Pixels);
+        }
+    }
+
+    /// <summary>An image made once from pixels, premultiplied ARGB ints, which it doesn't keep.</summary>
+    public sealed class PixelImage : BitmapSource
+    {
+        private readonly AvaloniaWriteableBitmap bitmap;
+
+        public PixelImage(int width, int height, int[] pixels)
+        {
+            bitmap = Create(width, height);
+            Copy(bitmap, width, height, pixels);
+        }
+
+        public override int PixelWidth => bitmap.PixelSize.Width;
+        public override int PixelHeight => bitmap.PixelSize.Height;
+        public override AvaloniaBitmap Bitmap => bitmap;
+
+        internal static AvaloniaWriteableBitmap Create(int width, int height)
+        {
+            return new AvaloniaWriteableBitmap(new PixelSize(width, height), new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
+        }
+
+        internal static void Copy(AvaloniaWriteableBitmap bitmap, int width, int height, int[] pixels)
+        {
             using ILockedFramebuffer frame = bitmap.Lock();
             if (BitConverter.IsLittleEndian && frame.RowBytes == width * 4)
             {
-                Marshal.Copy(Pixels, 0, frame.Address, Pixels.Length);
+                Marshal.Copy(pixels, 0, frame.Address, pixels.Length);
                 return;
             }
             // Big-endian (the console): 0xAARRGGBB is A, R, G, B in memory, so each is turned to B, G, R, A.
@@ -119,7 +144,7 @@ namespace System.Windows.Media.Imaging
             {
                 for (int x = 0; x < width; x++)
                 {
-                    int argb = Pixels[y * width + x];
+                    int argb = pixels[y * width + x];
                     row[x] = BitConverter.IsLittleEndian ? argb : BinaryPrimitives.ReverseEndianness(argb);
                 }
                 Marshal.Copy(row, 0, frame.Address + y * frame.RowBytes, width);

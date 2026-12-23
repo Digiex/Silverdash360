@@ -24,6 +24,12 @@ Silverdash360 keeps what it read, so it starts quickly. At a start it shows the 
 
 Box art and store details are downloaded in the background and kept in the `Data\Art` folder, so they're there without the internet afterwards. The box art, background, banner and tile come from x360db first, unless they're kept from the Marketplace already, and an original Xbox game's box art that x360db doesn't have from [xdb](https://github.com/xemu-project/xdb). The store details, the description, genre, developer, publisher and release date, come from x360db too, or from the Marketplace for a title x360db hasn't got; screenshots come from the Marketplace. A title neither knows gets a cover of its kind with its icon or its initials.
 
+## Aurora's art
+
+If you have the Aurora dashboard, Silverdash360 shows the covers, backgrounds and icons Aurora has for your games before any others, including ones you made with the [Aurora Asset Editor](https://github.com/XboxUnity/AuroraAssetEditor). Of a cover it shows the front. There's nothing to set up: Aurora is found in a folder of the hard drive or a USB drive, in `Apps`, or in a [scan folder](settings.md#scan-folders), and art you change shows after Silverdash360 is started again. A game Aurora has no art for gets it as below. Homebrew isn't looked up in Aurora, as different homebrew often has the same title ID.
+
+A game kept as a folder can bring its own art too, in a file named `nxeart` beside its `default.xex`, as discs have it and as Aurora uses it. It comes after Aurora's art and [your own](#your-own-art-and-details), and before anything downloaded.
+
 ## Your own art and details
 
 A game or app kept as a folder, a `default.xex` (or an app's own `.xex`, such as `Aurora.xex`) in a folder of `Apps` or `Games`, can have art, a name and a description of your own. Make a folder named `Silverdash360Art` beside its `.xex`, laid out as a title's folder in [x360db](https://github.com/xenia-manager/x360db/tree/main/titles) is:
@@ -61,7 +67,7 @@ Every file is optional, and the images can be right in `Silverdash360Art` instea
 }
 ```
 
-What's in `Silverdash360Art` comes before anything downloaded and before the name and description the game's files give. Silverdash360 only reads the folder, and the game never looks in it, so it doesn't get in the way of the game's own files. A new name shows once the library is read again, at the next start or with **Refresh library**; art shows the next time the title is shown.
+What's in `Silverdash360Art` comes after [Aurora's art](#auroras-art), before anything downloaded and before the name and description the game's files give. Silverdash360 only reads the folder, and the game never looks in it, so it doesn't get in the way of the game's own files. A new name shows once the library is read again, at the next start or with **Refresh library**; art shows the next time the title is shown.
 
 ## Covers and lists
 

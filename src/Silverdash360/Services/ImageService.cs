@@ -55,18 +55,24 @@ namespace Silverdash360.Services
         // of titles asks for far more art than can be read; the newest
         // requests (the tiles on screen now) go first and the oldest are
         // dropped.
-        private const int MaxQueued = 40;
+        private const int MaxQueued = 96;
+
+        // Images read and waiting to be decoded, which hold their pixels.
+        private const int MaxDecodes = 40;
 
         private sealed class Request
         {
             public string Key;
-            public Func<byte[]> Read;
+            public Func<ArtImage> Read;
+            // Read online when that has nothing.
+            public Func<ArtImage> Next;
         }
 
-        // A worker reading requests, newest first. The art on the console's
-        // drives and the Marketplace's have one each, so a download waiting
-        // for an answer, as one does with no internet until it times out,
-        // doesn't hold up the pictures that are there already.
+        // A worker reading requests, newest first. The icons, the box fronts
+        // and backdrops on the console's drives, which are far larger files,
+        // and the Marketplace's have one each, so a download waiting for an
+        // answer, as one does with no internet until it times out, doesn't
+        // hold up the pictures that are there already.
         private sealed class Reader
         {
             public readonly object QueueLock = new object();
@@ -89,6 +95,7 @@ namespace Silverdash360.Services
         }
 
         private readonly Reader local = new Reader { Name = "Images" };
+        private readonly Reader fronts = new Reader { Name = "Box fronts" };
         private readonly Reader online = new Reader { Name = "Marketplace images" };
 
         private readonly IContentSource source;
@@ -99,7 +106,7 @@ namespace Silverdash360.Services
         private readonly Dictionary<string, List<Action<ImageSource>>> pending = new Dictionary<string, List<Action<ImageSource>>>();
 
         // Images read and waiting to be decoded, on the UI thread.
-        private readonly LinkedList<KeyValuePair<string, byte[]>> decodes = new LinkedList<KeyValuePair<string, byte[]>>();
+        private readonly LinkedList<KeyValuePair<string, ArtImage>> decodes = new LinkedList<KeyValuePair<string, ArtImage>>();
         private bool decoding;
         private int firstWaiting;
 
@@ -114,7 +121,10 @@ namespace Silverdash360.Services
             this.source = source;
         }
 
-        /// <summary>Art the user gave titles kept as folders, which comes first; set by the app.</summary>
+        /// <summary>Aurora's art, which comes before any other; set by the app, null where there's none to look for.</summary>
+        public AuroraArt Aurora { get; set; }
+
+        /// <summary>Art the user gave titles kept as folders, which comes before what's downloaded; set by the app.</summary>
         public CustomArt Custom { get; set; }
 
         /// <summary>The drives, for the icons in executables; set by the app.</summary>
@@ -140,13 +150,13 @@ namespace Silverdash360.Services
                 PluginArt("title:", title, CustomArt.Icon, title.Plugin.Title.Icon, done);
                 return;
             }
-            Get("title:" + title.Key, () => TitlePng(title, userIndex), done);
+            Get("title:" + title.Key, () => TitleIcon(title, userIndex), done);
         }
 
         /// <summary>A picture someone else reads, such as a plugin's, kept decoded by its key; the callback isn't called for none.</summary>
         public void Picture(string key, Func<byte[]> read, Action<ImageSource> done)
         {
-            Get(key, read, done);
+            Get(key, () => read(), done);
         }
 
         // A plugin's title: the art the user gave it, else the plugin's (PLUGINS.md, "Games and apps").
@@ -158,8 +168,8 @@ namespace Silverdash360.Services
         }
 
         /// <summary>
-        /// The title's box front, the user's or the Marketplace's; the
-        /// callback isn't called when there's none.
+        /// The title's box front, Aurora's, the user's, the game's own or the
+        /// Marketplace's; the callback isn't called when there's none.
         /// </summary>
         public void BoxArt(TitleEntry title, Action<ImageSource> done)
         {
@@ -168,12 +178,30 @@ namespace Silverdash360.Services
                 PluginArt("boxart:", title, CustomArt.BoxArt, title.Plugin.Title.BoxArt, done);
                 return;
             }
-            ArtImage("boxart:", title, CustomArt.BoxArt, MarketplaceArt.BoxArt, done);
+            TitleImage("boxart:", title, delegate
+            {
+                // Taking a cover's pixels out is work a scrolling shelf would feel, and it isn't shown before it stops.
+                UiIdle.WaitWhileMoving(UiIdle.QuietMs);
+                return Aurora.Cover(title, true);
+            }, CustomArt.BoxArt, MarketplaceArt.BoxArt,
+                       () => NxeArt.BoxArt(Files, title), done);
         }
 
         /// <summary>
-        /// The title's backdrop, the user's or the Marketplace's; the
-        /// callback isn't called when there's none.
+        /// Aurora's box front at its own size, twice a tile's, for the title's
+        /// page; the callback isn't called when Aurora has none.
+        /// </summary>
+        public void LargeBoxArt(TitleEntry title, Action<ImageSource> done)
+        {
+            if (Aurora != null && Aurora.MayHave(title))
+            {
+                Get("front:" + title.ArtTitleId.ToString("X8"), () => Aurora.Cover(title, false), done, fronts);
+            }
+        }
+
+        /// <summary>
+        /// The title's backdrop, Aurora's, the user's, the game's own or the
+        /// Marketplace's; the callback isn't called when there's none.
         /// </summary>
         public void Backdrop(TitleEntry title, Action<ImageSource> done)
         {
@@ -182,22 +210,29 @@ namespace Silverdash360.Services
                 PluginArt("backdrop:", title, CustomArt.Background, title.Plugin.Title.Backdrop, done);
                 return;
             }
-            ArtImage("backdrop:", title, CustomArt.Background, MarketplaceArt.Background, done);
+            TitleImage("backdrop:", title, () => Aurora.Background(title), CustomArt.Background, MarketplaceArt.Background,
+                       () => NxeArt.Background(Files, title), done);
         }
 
         // A title with an art folder of its own is kept by its key, as
         // homebrew often shares a title ID; others by the ID their art is under.
-        private void ArtImage(string kind, TitleEntry title, string customFile, string marketplaceFile,
-                              Action<ImageSource> done)
+        // What's on the drives comes first: Aurora's, the user's, then what the game brings beside its executable. It's
+        // read apart from the downloads, so one that waits doesn't hold it up.
+        private void TitleImage(string kind, TitleEntry title, Func<ArtImage> aurora, string customFile, string marketplaceFile,
+                                Func<ArtImage> game, Action<ImageSource> done)
         {
             uint artId = title.ArtTitleId;
-            if (Custom != null && CustomArt.FolderOf(title) != null)
+            bool own = Custom != null && CustomArt.FolderOf(title) != null;
+            string key = kind + (own ? title.Key : artId.ToString("X8"));
+            bool inAurora = Aurora != null && Aurora.MayHave(title);
+            Func<ArtImage> downloaded = () => MarketplaceArt.Image(artId, marketplaceFile);
+            if (inAurora || own)
             {
-                Get(kind + title.Key, () => Custom.Image(title, customFile) ?? MarketplaceArt.Image(artId, marketplaceFile),
-                    done, online);
+                Get(key, () => (inAurora ? aurora() : null) ?? (own ? Custom.Image(title, customFile) ?? game() : null),
+                    done, fronts, downloaded);
                 return;
             }
-            Get(kind + artId.ToString("X8"), () => MarketplaceArt.Image(artId, marketplaceFile), done, online);
+            Get(key, downloaded, done, online);
         }
 
         /// <summary>A package's own thumbnail, such as an add-on's.</summary>
@@ -243,8 +278,8 @@ namespace Silverdash360.Services
                 TitleEntry title = titles.FirstOrDefault(
                     t => t.Executables.Any(e => string.Equals(e.Path, path, StringComparison.OrdinalIgnoreCase))) ??
                     (own ? titles.FirstOrDefault(t => t.TitleId == titleId) : null);
-                png = title != null ? TitlePng(title, userIndex) : null;
-                if (png == null && own)
+                ArtImage icon = title != null ? TitleIcon(title, userIndex) : null;
+                if (icon == null && own)
                 {
                     Background.OnUi(delegate
                     {
@@ -252,7 +287,7 @@ namespace Silverdash360.Services
                         OnlineIcon(titleId, done);
                     });
                 }
-                return png;
+                return icon;
             }, done);
         }
 
@@ -284,6 +319,11 @@ namespace Silverdash360.Services
         {
             Get(string.Format("achievement:{0:X8}/{1}", titleId, achievement.ImageId),
                 () => ReadTile(TileAchievement, titleId, achievement.ImageId, userIndex), done);
+        }
+
+        private ArtImage TitleIcon(TitleEntry title, uint userIndex)
+        {
+            return (Aurora != null && Aurora.MayHave(title) ? Aurora.Icon(title) : null) ?? TitlePng(title, userIndex);
         }
 
         private byte[] TitlePng(TitleEntry title, uint userIndex)
@@ -359,12 +399,13 @@ namespace Silverdash360.Services
 #endif
         }
 
-        private void Get(string key, Func<byte[]> read, Action<ImageSource> done)
+        private void Get(string key, Func<ArtImage> read, Action<ImageSource> done)
         {
             Get(key, read, done, local);
         }
 
-        private void Get(string key, Func<byte[]> read, Action<ImageSource> done, Reader reader)
+        // next is asked online when read, which isn't, has nothing.
+        private void Get(string key, Func<ArtImage> read, Action<ImageSource> done, Reader reader, Func<ArtImage> next = null)
         {
             ImageSource image;
             if (cache.TryGetValue(key, out image))
@@ -384,13 +425,13 @@ namespace Silverdash360.Services
                 return;
             }
             pending.Add(key, new List<Action<ImageSource>> { done });
-            Enqueue(new Request { Key = key, Read = read }, reader);
+            Enqueue(new Request { Key = key, Read = read, Next = next }, reader);
         }
 
-        // On the UI thread, when the worker has read a PNG: it's decoded when
-        // the user is quiet. Past MaxQueued the oldest are dropped, as reads
+        // On the UI thread, when the worker has read one: it's decoded when
+        // the user is quiet. Past MaxDecodes the oldest are dropped, as reads
         // are, to be asked for again if their tiles come back.
-        private void Arrived(string key, byte[] png)
+        private void Arrived(string key, ArtImage read)
         {
             if (!pending.ContainsKey(key))
             {
@@ -400,8 +441,8 @@ namespace Silverdash360.Services
             {
                 firstWaiting = Environment.TickCount;
             }
-            decodes.AddLast(new KeyValuePair<string, byte[]>(key, png));
-            while (decodes.Count > MaxQueued)
+            decodes.AddLast(new KeyValuePair<string, ArtImage>(key, read));
+            while (decodes.Count > MaxDecodes)
             {
                 pending.Remove(decodes.First.Value.Key);
                 decodes.RemoveFirst();
@@ -428,7 +469,7 @@ namespace Silverdash360.Services
             }
             while (decodes.Count > 0 && UiIdle.HasTime)
             {
-                KeyValuePair<string, byte[]> next = decodes.Last.Value;
+                KeyValuePair<string, ArtImage> next = decodes.Last.Value;
                 decodes.RemoveLast();
                 Finish(next.Key, next.Value);
             }
@@ -439,10 +480,10 @@ namespace Silverdash360.Services
 
         private bool ReaderBusy
         {
-            get { return local.Busy || online.Busy; }
+            get { return local.Busy || fronts.Busy || online.Busy; }
         }
 
-        private void Finish(string key, byte[] png)
+        private void Finish(string key, ArtImage read)
         {
             List<Action<ImageSource>> callbacks;
             if (!pending.TryGetValue(key, out callbacks))
@@ -451,7 +492,7 @@ namespace Silverdash360.Services
             }
             pending.Remove(key);
             long start = System.Diagnostics.Stopwatch.GetTimestamp();
-            ImageSource image = Decode(key, png);
+            ImageSource image = Decode(key, read);
             DecodeTicks += System.Diagnostics.Stopwatch.GetTimestamp() - start;
             Decoded++;
             BitmapSource decoded = image as BitmapSource;
@@ -515,36 +556,51 @@ namespace Silverdash360.Services
                     reader.Queued.WaitOne();
                     continue;
                 }
-                byte[] png = null;
+                ArtImage read = null;
                 Activity.Images = request.Key;
                 try
                 {
-                    png = request.Read();
+                    read = request.Read();
                 }
                 catch (Exception e)
                 {
                     Log.Write("Couldn't read art for {0}: {1}", request.Key, e.Message);
                 }
                 Activity.Images = request.Key + " (done)";
-                Background.OnUi(() => Arrived(request.Key, png));
+                if (read == null && request.Next != null)
+                {
+                    Background.OnUi(delegate
+                    {
+                        if (pending.ContainsKey(request.Key))
+                        {
+                            Enqueue(new Request { Key = request.Key, Read = request.Next }, online);
+                        }
+                    });
+                    continue;
+                }
+                Background.OnUi(() => Arrived(request.Key, read));
             }
         }
 
         // Icons up to this size are checked for having anything to show.
         private const int CheckedPixels = 128 * 128;
 
-        // A PNG or a JPEG; null for an icon with nothing to show, such as
+        // A PNG, a JPEG or pixels; null for an icon with nothing to show, such as
         // the fully transparent thumbnail some packages carry.
-        private static ImageSource Decode(string key, byte[] png)
+        private static ImageSource Decode(string key, ArtImage read)
         {
-            if (png == null || png.Length < 8)
+            if (read == null || (read.File != null && read.File.Length < 8))
             {
                 return null;
             }
             try
             {
+                if (read.Pixels != null)
+                {
+                    return new PixelImage(read.Width, read.Height, read.Pixels);
+                }
                 BitmapImage bitmap = new BitmapImage();
-                bitmap.SetSource(new MemoryStream(png));
+                bitmap.SetSource(new MemoryStream(read.File));
                 if (bitmap.PixelWidth * bitmap.PixelHeight <= CheckedPixels && IsBlank(bitmap))
                 {
                     return null;

@@ -166,6 +166,25 @@ public static class Dashboard
         Context.CustomArt = new CustomArt(files);
         Context.Images.Custom = Context.CustomArt;
         Context.Images.Files = files;
+#if !SILVERDASH_PC
+        // Aurora's art, where it's on a drive: looked for as the first picture is asked for, and again after each
+        // refresh, as drives come and go.
+        AuroraArt aurora = new AuroraArt(files);
+        Context.Images.Aurora = aurora;
+        library.Progress += delegate
+        {
+            if (library.IsLoaded && !library.IsLoading && library.CurrentProgress == null)
+            {
+                Background.Run(aurora.Refresh, delegate(bool changed, Exception error)
+                {
+                    if (changed)
+                    {
+                        Context.Images.Clear();
+                    }
+                });
+            }
+        };
+#endif
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
         Context.Updates = new UpdateService(files);

@@ -40,6 +40,24 @@ namespace Silverdash360.Debugging
                     { "pending", images.Pending },
                 };
             }));
+            commands.Add("images.aurora", "[refresh]", "Aurora's folders found, the games in them, and the pictures read from them and their time; refresh looks for them again first.", r =>
+            {
+                AuroraArt aurora = server.Context.Images.Aurora;
+                if (aurora == null)
+                {
+                    throw new DebugException("Aurora's art is the console's only.");
+                }
+                bool changed = r.Arg(0, "") == "refresh" && aurora.Refresh();
+                return new JsonObject
+                {
+                    { "folders", string.Join(", ", aurora.Roots) },
+                    { "games", aurora.Games },
+                    { "scanMs", aurora.ScanMs },
+                    { "pictures", aurora.Pictures },
+                    { "picturesMs", aurora.PicturesMs },
+                    { "changed", changed },
+                };
+            });
             commands.Add("log", "[count] [text]", "The latest lines the dashboard logged (kept: " + Log.Kept + "), or the latest with text in them.",
                          r => Matching(Log.Recent(Log.Kept), r.Int(0, 50), r.Arg(1, null)));
             commands.Add("time", "", "The runtime's local time and zone (TimeZoneInfo.Local) beside the console's by its settings.", Time);
