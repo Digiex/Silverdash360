@@ -383,6 +383,56 @@ and shown 3370, the first frame begun 3890 and presented 4210. Before `main` the
 Most of each step is AOT code run for the first time (methods looked up, classes set up), not the drive: moving work
 between steps or threads doesn't shorten it.
 
+### A second round (2026-12-23)
+
+The same day the console's output went to 640x480 (the screen was turned off), so these are comparisons within the
+session, not against the table above; the frame rates want a look at 1080p again.
+
+| | before | after |
+|---|---|---|
+| `main` to the first frame, no debug server (3 launches each, in turn) | 3.49-3.66 s | 2.97-3.00 s |
+| launch to the hub drawn, with the debug server | 5.23-5.34 s | 4.66-4.76 s |
+| memory available at the hub / after a tour | 325.5 / 265.7 MB | 315.5 / 264.1 MB |
+| the first scroll of the apps shelf, right after its section is switched to (3 runs each) | 28.1, 29.2, 29.4 ms a frame | 28.9, 29.2, 19.0 |
+| all six suites | | 78 passed, 0 failed, 8 skipped |
+
+What changed, each measured on its own:
+
+- **System.Text.RegularExpressions and System.Collections.Concurrent are compiled ahead of time.** Avalonia's
+  `UnicodeRange` makes a compiled `Regex` in its static constructor, which the kit's font coverage reaches as the app
+  starts: 228 methods of the regex engine went through the JIT. The fonts' characters were read in 915-953 ms, now
+  114-133; the hub with the debug server 5.23-5.34 s to 4.95-5.05.
+- **The profile was recorded again** on a build with the Aurora art code in it, and merged: 23 methods of
+  `AuroraArt`, 21 of `ImageService` and others had run through the JIT. They run after the first frame, so the start
+  is the same.
+- **The images' methods are resolved ahead**, on a thread of the host's while the app starts (Xbox360ADK
+  docs\aot.md, "Resolved ahead"; dotnet-runtime-xenon's CONSOLE.md, "Resolved ahead"): 3.49-3.66 s to 3.12 s.
+- **xsdk's locks try before they wait**, which two threads that both work in the runtime needed: 3.12 s to 2.98 s,
+  and 0.1 s on its own.
+
+Tried and left out:
+
+- The sockets and security assemblies compiled ahead of time (System.Net.Sockets, Primitives, NameResolution,
+  Security, Cryptography, Formats.Asn1): 0.1 s sooner with the debug server, whose sockets they are, and 0.1 s later
+  without it (six more images to load, 594 to 673 ms).
+- Two or three loader threads for the images: 601-609 ms with one, 622-627 with two, 642-681 with three. The console
+  loads one image at a time, about 36 ms a megabyte of file, the rate at which it checks pages.
+- Two or three threads resolving ahead: slower than one.
+
+Where the time is now. `main` to .NET started is the images loading, 560 ms by themselves and 600 with the splash
+picture read beside them (3.7 MB as it is; packed it would be 0.1 MB, and worth 40 ms). After that the start is the
+runtime setting classes up and the app's own code. On the first scroll of a shelf the render thread takes 23 ms a
+tick against 12 warm: sampled over XBDM during first scrolls of both shelves, 45% of its samples were in Avalonia's
+compiled managed code (the compositor), about 3% in code from the JIT, and Skia's own spread thin below 2% a
+function; no copy or upload routine of xsdk or vulkan4xenon is among the first 45. A step makes 1.2 tiles, 3-4 ms
+each, most of it the two text layouts of a tile at about a millisecond each; by the count of layouts (170 for 49
+tiles made and 20 reused) the status line is laid out every step as well. What's left there is in managed code: naming the methods needs a symbol map of the images, which there
+isn't yet.
+
+Memory at the hub: 15 MB of managed heap, 35 MB physical, 45 MB of images (the XEX 20.7, the .ni.dll files 16.2 by
+address, adkmedia.dll, which the UI sounds load as the app starts). Trimming the framework's assemblies would break
+plugins, which are compiled against all of it.
+
 ## XAML layouts (2026-12-10)
 
 The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the
