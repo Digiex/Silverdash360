@@ -18,6 +18,15 @@ namespace Silverdash360
         /// <summary>--debug-server: the debug server, for tests, reachable from this PC only.</summary>
         public static bool DebugServer { get; private set; }
 
+        /// <summary>--sources: a made-up PC in a folder (FixtureEnvironment) in place of this one's launchers, for tests.</summary>
+        public static string SourcesFolder { get; private set; }
+
+        /// <summary>--list-sources: prints how many games and apps each source finds on this PC, and ends; with "names", their names too.</summary>
+        public static string ListSources { get; private set; }
+
+        /// <summary>--headless: no window on the screen, for tests: drawn in memory, and driven through the debug server.</summary>
+        public static bool Headless { get; private set; }
+
         /// <summary>--windowed: a window for this run, whatever the setting is.</summary>
         public static bool Windowed { get; private set; }
 
@@ -37,6 +46,9 @@ namespace Silverdash360
                 {
                     case "--data": DataFolder = next; i++; break;
                     case "--steam": SteamFolder = next; i++; break;
+                    case "--sources": SourcesFolder = next; i++; break;
+                    case "--list-sources": ListSources = next == "names" ? "names" : "counts"; break;
+                    case "--headless": Headless = true; break;
                     case "--dry-run": DryRun = true; break;
                     case "--debug-server": DebugServer = true; break;
                     case "--windowed": Windowed = true; break;

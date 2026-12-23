@@ -26,13 +26,27 @@ namespace Silverdash360.Services
         /// <summary>For an added .exe or .lnk, by its path; the same each time.</summary>
         public static uint OfFile(string path)
         {
-            // FNV-1a, folded to 24 bits.
+            return FilePrefix | Hash(path);
+        }
+
+        /// <summary>
+        /// For another source's game (Services\Sources): the source's letter over 24 bits of a hash of what the source
+        /// knows the game by; the same each time, so what was set for the game stays with it.
+        /// </summary>
+        public static uint Of(char prefix, string id)
+        {
+            return ((uint)prefix << 24) | Hash(id);
+        }
+
+        // FNV-1a, folded to 24 bits.
+        private static uint Hash(string text)
+        {
             uint hash = 2166136261;
-            foreach (char c in path.ToLowerInvariant())
+            foreach (char c in text.ToLowerInvariant())
             {
                 hash = unchecked((hash ^ c) * 16777619);
             }
-            return FilePrefix | ((hash >> 24) ^ (hash & IdBits));
+            return (hash >> 24) ^ (hash & IdBits);
         }
 
         /// <summary>Notes that a title was started now.</summary>

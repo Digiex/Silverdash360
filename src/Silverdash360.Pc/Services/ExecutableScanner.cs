@@ -5,14 +5,17 @@ using System.Linq;
 using Silverdash360.Core;
 using Silverdash360.Model;
 using Silverdash360.Services.Files;
+using Silverdash360.Services.Sources;
 
 namespace Silverdash360.Services
 {
     /// <summary>
-    /// A PC's games and apps: Steam's installed games (SteamLibrary), and the
-    /// programs and shortcuts (.exe and .lnk) added to Games or Apps from the
-    /// file browser, each on its own or as a folder to scan. The console's
-    /// class of this name looks for its executables instead.
+    /// A PC's games and apps: what the launchers and stores have installed
+    /// (Services\Sources: Steam, Epic, the Xbox app and the rest, and the
+    /// Microsoft Store's apps for a TV), and the programs and shortcuts (.exe
+    /// and .lnk) added to Games or Apps from the file browser, each on its
+    /// own or as a folder to scan. The console's class of this name looks for
+    /// its executables instead.
     /// </summary>
     public sealed class ExecutableScanner
     {
@@ -21,8 +24,11 @@ namespace Silverdash360.Services
         private const string AddedFile = "added-executables.txt";
         private const string ScanFoldersFile = "scan-folders.txt";
 
-        private const string SteamDrive = "Steam";
-        private const string SteamRun = "steam://rungameid/";
+        // The sources' games as the scan last found them, by the path each is listed under.
+        private static Dictionary<string, PcGame> games = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>How many games and apps each source gave the last scan, by its id; null before the first.</summary>
+        public static GameSources.Found LastFound { get; private set; }
 
         private readonly XboxFileSystem files;
         private readonly CustomArt custom;
@@ -39,26 +45,28 @@ namespace Silverdash360.Services
             return name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase);
         }
 
-        /// <summary>Steam's app ID of one of its games; 0 for anything else.</summary>
-        public static uint SteamIdOf(ExecutableItem item)
+        /// <summary>The source's game an item of the library is, with how it's started and its pictures; null for a program or shortcut the user added.</summary>
+        public static PcGame GameOf(ExecutableItem item)
         {
-            uint id;
-            return item.DevicePath != null && item.DevicePath.StartsWith(SteamRun, StringComparison.Ordinal) &&
-                   uint.TryParse(item.DevicePath.Substring(SteamRun.Length), out id) ? id : 0;
+            PcGame game;
+            return item != null && item.Path != null && games.TryGetValue(item.Path, out game) ? game : null;
         }
 
         public List<ExecutableItem> Scan(IDictionary<string, ExecutableItem> known, Action pace)
         {
             List<ExecutableItem> found = new List<ExecutableItem>();
-            try
+            GameSources.Found sources = GameSources.Collect(PcEnvironment.Current, GameSources.IsOn);
+            Dictionary<string, PcGame> byPath = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
+            foreach (PcGame game in sources.Games)
             {
-                found.AddRange(SteamLibrary.Games().Select(OfSteam));
+                ExecutableItem item = OfSource(game);
+                byPath[item.Path] = game;
+                found.Add(item);
             }
-            catch (Exception e)
-            {
-                Log.Write("Steam's games can't be read: {0}", e.Message);
-            }
-            Log.Write("Library: {0} Steam games", found.Count);
+            games = byPath;
+            LastFound = sources;
+            Log.Write("Library: {0}; {1} left out as another source's",
+                      string.Join(", ", sources.Counts.Where(c => c.Value > 0).Select(c => c.Value + " from " + c.Key).ToArray()), sources.Duplicates);
             HashSet<string> listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             // What was added itself before what a folder has, so that it's in the collection picked for it.
             foreach (KeyValuePair<string, string> added in Added())
@@ -75,21 +83,28 @@ namespace Silverdash360.Services
             return found;
         }
 
-        private static ExecutableItem OfSteam(SteamLibrary.Game game)
+        // A source's game as the library lists it: under the source's name, as a drive would be, and its ID there.
+        private static ExecutableItem OfSource(PcGame game)
         {
-            string id = game.AppId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            IGameSource source = GameSources.Find(game.Source);
+            string drive = source != null ? source.Name.Replace('/', '-') : game.Source;
+            System.Text.StringBuilder id = new System.Text.StringBuilder();
+            foreach (char c in game.Id)
+            {
+                id.Append(char.IsLetterOrDigit(c) || c == '.' || c == '-' || c == '_' ? c : '_');
+            }
             return new ExecutableItem
             {
-                Path = "/" + SteamDrive + "/" + id + "/" + id,
-                DevicePath = SteamRun + id,
+                Path = "/" + drive + "/" + id + "/" + id,
+                DevicePath = game.Target,
                 DeviceFolder = game.Folder,
                 Name = game.Name,
-                // Its pictures come from Steam's folder (PcArt).
+                // Its pictures come from the launcher's own (PcArt).
                 InFolder = true,
-                Collection = "Games",
-                Drive = SteamDrive,
-                Location = SteamDrive,
-                TitleId = PcTitles.OfSteam(game.AppId),
+                Collection = game.IsApp ? "Apps" : "Games",
+                Drive = drive,
+                Location = drive,
+                TitleId = game.TitleId,
                 Size = game.Size,
                 Modified = game.Updated,
             };

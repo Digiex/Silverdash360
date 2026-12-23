@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Microsoft.Win32;
 using Silverdash360.Core;
 
 namespace Silverdash360.Services
@@ -42,8 +41,9 @@ namespace Silverdash360.Services
             string folder = PcOptions.SteamFolder;
             if (string.IsNullOrEmpty(folder))
             {
-                folder = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null) as string ??
-                         Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null) as string;
+                Sources.PcEnvironment pc = Sources.PcEnvironment.Current;
+                folder = pc.RegistryValue(@"HKCU\Software\Valve\Steam", "SteamPath") ??
+                         pc.RegistryValue(@"HKLM\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath");
             }
             if (string.IsNullOrEmpty(folder))
             {
@@ -177,16 +177,16 @@ namespace Silverdash360.Services
         private static readonly string[] Covers = { "library_600x900.jpg", "library_capsule.jpg", "library_600x900_2x.jpg", "header.jpg", "library_header.jpg" };
         private static readonly string[] Heroes = { "library_hero.jpg", "library_hero_2x.jpg", "header.jpg", "library_header.jpg" };
 
-        public static byte[] Cover(uint appId) { return Picture(appId, Covers); }
-        public static byte[] Hero(uint appId) { return Picture(appId, Heroes); }
+        /// <summary>The files of a game's cover and backdrop, or null.</summary>
+        public static string CoverFile(uint appId) { return Picture(appId, Covers); }
+        public static string HeroFile(uint appId) { return Picture(appId, Heroes); }
 
-        /// <summary>The game's small icon: the picture named after its own hash.</summary>
-        public static byte[] Icon(uint appId)
+        /// <summary>The file of the game's small icon: the picture named after its own hash.</summary>
+        public static string IconFile(uint appId)
         {
             string folder = ArtFolder(appId);
-            string icon = folder == null ? null : Directory.EnumerateFiles(folder, "*.jpg")
+            return folder == null ? null : Directory.EnumerateFiles(folder, "*.jpg")
                 .FirstOrDefault(f => Path.GetFileNameWithoutExtension(f).Length == 40 && Path.GetFileNameWithoutExtension(f).All(Uri.IsHexDigit));
-            return icon != null ? File.ReadAllBytes(icon) : null;
         }
 
         private static string ArtFolder(uint appId)
@@ -196,7 +196,7 @@ namespace Silverdash360.Services
             return folder != null && Directory.Exists(folder) ? folder : null;
         }
 
-        private static byte[] Picture(uint appId, string[] names)
+        private static string Picture(uint appId, string[] names)
         {
             string folder = ArtFolder(appId);
             if (folder == null)
@@ -209,7 +209,7 @@ namespace Silverdash360.Services
                 string file = files.FirstOrDefault(f => string.Equals(Path.GetFileName(f), name, StringComparison.OrdinalIgnoreCase));
                 if (file != null)
                 {
-                    return File.ReadAllBytes(file);
+                    return file;
                 }
             }
             return null;

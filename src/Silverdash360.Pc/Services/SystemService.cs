@@ -6,6 +6,7 @@ using System.Threading;
 using Adk360.Platform;
 using Silverdash360.Core;
 using Silverdash360.Model;
+using Silverdash360.Services.Sources;
 
 namespace Silverdash360.Services
 {
@@ -44,23 +45,61 @@ namespace Silverdash360.Services
         /// <summary>Starts a game or app; null once it's starting, else what to show.</summary>
         public string Launch(ExecutableItem executable)
         {
+            return Launch(executable, null);
+        }
+
+        /// <summary>
+        /// How Windows' shell starts a game or app with the parameters the user gave it (null for none): a source's
+        /// game as its launcher wants it (PcGame), a program or shortcut as a double click does.
+        /// </summary>
+        public static ProcessStartInfo StartInfo(ExecutableItem executable, string parameters)
+        {
+            PcGame game = ExecutableScanner.GameOf(executable);
+            if (game != null)
+            {
+                return game.StartInfo(parameters);
+            }
             string path = executable.DevicePath;
+            ProcessStartInfo start = new ProcessStartInfo(path) { UseShellExecute = true };
+            if (!string.IsNullOrWhiteSpace(parameters))
+            {
+                start.Arguments = parameters.Trim();
+            }
+            // A shortcut has its own folder to start in.
+            if (path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
+                start.WorkingDirectory = executable.DeviceFolder;
+            }
+            return start;
+        }
+
+        /// <summary>Whether the user's parameters can be passed to a game or app: to a program, a shortcut, and the sources' games whose launcher takes them.</summary>
+        public static bool TakesParameters(ExecutableItem executable)
+        {
+            PcGame game = ExecutableScanner.GameOf(executable);
+            return game == null || game.TakesParameters;
+        }
+
+        /// <summary>What was last started, or with --dry-run would have been: the program or address, a tab and its arguments. For the tests.</summary>
+        public static string LastStarted { get; private set; }
+
+        /// <summary>Starts a game or app with the user's parameters; null once it's starting, else what to show.</summary>
+        public string Launch(ExecutableItem executable, string parameters)
+        {
+            // What it's listed as: several games can start through one launcher's program.
+            string path = executable.Path ?? executable.DevicePath;
             if (path == startedPath && Environment.TickCount64 - startedAt < AgainMs)
             {
                 return null;
             }
             startedPath = path;
             startedAt = Environment.TickCount64;
-            bool steam = ExecutableScanner.SteamIdOf(executable) != 0;
             uint titleId = executable.TitleId != 0 ? executable.TitleId : PcTitles.OfFile(executable.Path);
-            ProcessStartInfo start = new ProcessStartInfo(path) { UseShellExecute = true };
-            // A shortcut has its own folder to start in.
-            if (!steam && path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
-            {
-                start.WorkingDirectory = executable.DeviceFolder;
-            }
-            Log.Write("Launching {0}{1}", path, PcOptions.DryRun ? " (dry run: not started)" : "");
-            if (!steam && !File.Exists(path))
+            ProcessStartInfo start = StartInfo(executable, parameters);
+            LastStarted = start.FileName + "\t" + start.Arguments;
+            Log.Write("Launching {0} {1}{2}", start.FileName, start.Arguments, PcOptions.DryRun ? " (dry run: not started)" : "");
+            // An address is the launcher's to answer; a program has to be there.
+            if (PcGame.IsFile(start.FileName) && !File.Exists(start.FileName))
             {
                 startedPath = null;
                 return Strings.Format("System.Launch.Failed", executable.Name);

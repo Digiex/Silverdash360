@@ -8,8 +8,9 @@ namespace Silverdash360.Services
 {
     /// <summary>
     /// Pictures of a PC's games and apps, after the ones in a Silverdash360Art
-    /// folder (CustomArt): Steam's own for its games, and the icon Windows
-    /// shows for a program or shortcut.
+    /// folder (CustomArt): the launcher's own for a source's game (Steam's
+    /// cover and backdrop, a packaged app's logo), and the icon Windows shows
+    /// for a program or shortcut.
     /// </summary>
     public static class PcArt
     {
@@ -21,18 +22,31 @@ namespace Silverdash360.Services
         {
             foreach (ExecutableItem executable in title.Executables)
             {
-                uint steam = ExecutableScanner.SteamIdOf(executable);
-                byte[] picture = steam == 0
+                Sources.PcGame game = ExecutableScanner.GameOf(executable);
+                byte[] picture = game == null
                     ? (file == CustomArt.Icon ? Icon(executable.DevicePath) : null)
-                    : file == CustomArt.BoxArt ? SteamLibrary.Cover(steam)
-                    : file == CustomArt.Background ? SteamLibrary.Hero(steam)
-                    : SteamLibrary.Icon(steam);
+                    : file == CustomArt.BoxArt ? Read(game.Cover)
+                    : file == CustomArt.Background ? Read(game.Background)
+                    : Read(game.Icon) ?? (game.IconProgram != null ? Icon(game.IconProgram) : null);
                 if (picture != null)
                 {
                     return picture;
                 }
             }
             return null;
+        }
+
+        // A launcher's picture file; null when there's none, or it can't be read.
+        private static byte[] Read(string file)
+        {
+            try
+            {
+                return file != null && File.Exists(file) && new FileInfo(file).Length <= TitleOptions.MaxPictureSize ? File.ReadAllBytes(file) : null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
 
         /// <summary>What Explorer calls a drive or folder, such as "Local Disk (C:)"; null when it doesn't say.</summary>
