@@ -97,6 +97,72 @@ namespace Silverdash360.Services
             }
         }
 
+        /// <summary>
+        /// Where the file browser lists the PC's packaged apps (the Microsoft Store's and Windows' own), which are
+        /// in no folder a user can open: one is added to the library by its path here, which ends in its package's
+        /// family name.
+        /// </summary>
+        public const string StoreAppsPath = "/StoreApps";
+
+        /// <summary>A packaged app as the file browser lists it.</summary>
+        public sealed class StoreApp
+        {
+            public string Name;
+            public string Path;
+            public string Icon;
+        }
+
+        public static bool IsStoreApp(string path)
+        {
+            return path != null && path.StartsWith(StoreAppsPath + "/", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // The source's game a packaged app is, for one listed or added by its path in the file browser; null when
+        // it's installed no more.
+        private static PcGame StoreGame(string path, bool app)
+        {
+            string family = path.Substring(StoreAppsPath.Length + 1);
+            PcEnvironment pc = PcEnvironment.Current;
+            StorePackage package = StorePackages.All(pc).FirstOrDefault(p => string.Equals(p.FamilyName, family, StringComparison.OrdinalIgnoreCase));
+            return package != null ? StoreAppsSource.Game(pc, GameSources.Find("store"), package, app) : null;
+        }
+
+        /// <summary>Every packaged app with a place in the Start menu, by name. Reads the packages: not for the UI thread.</summary>
+        public static List<StoreApp> StoreApps()
+        {
+            PcEnvironment pc = PcEnvironment.Current;
+            List<StoreApp> apps = new List<StoreApp>();
+            foreach (StorePackage package in StorePackages.All(pc))
+            {
+                PcGame game = StoreAppsSource.Game(pc, GameSources.Find("store"), package, true);
+                if (!string.IsNullOrWhiteSpace(game.Name) && !game.Name.StartsWith("ms-resource:", StringComparison.OrdinalIgnoreCase))
+                {
+                    apps.Add(new StoreApp { Name = game.Name, Path = StoreAppsPath + "/" + package.FamilyName, Icon = game.Icon });
+                }
+            }
+            return apps.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+
+        /// <summary>A packaged app by its path in the file browser, as it's started from there; null for none.</summary>
+        public static ExecutableItem StoreItem(string path)
+        {
+            PcGame game = StoreGame(path, true);
+            if (game == null)
+            {
+                return null;
+            }
+            ExecutableItem item = OfSource(game);
+            lock (gamesLock)
+            {
+                if (games != null && !games.ContainsKey(item.Path))
+                {
+                    // Known from here on, so that it starts as its package wants.
+                    games = new Dictionary<string, PcGame>(games, StringComparer.OrdinalIgnoreCase) { { item.Path, game } };
+                }
+            }
+            return item;
+        }
+
         // Asks the sources for their games, which GameOf then knows; the items the library lists them as.
         private static List<ExecutableItem> Collect()
         {
@@ -110,6 +176,24 @@ namespace Silverdash360.Services
                     ExecutableItem item = OfSource(game);
                     byPath[item.Path] = game;
                     found.Add(item);
+                }
+                // The packaged apps the user added from the file browser, which no source took for a game or a TV app.
+                foreach (KeyValuePair<string, string> added in Added().Where(a => IsStoreApp(a.Key)))
+                {
+                    try
+                    {
+                        PcGame game = StoreGame(added.Key, string.Equals(added.Value, "Apps", StringComparison.OrdinalIgnoreCase));
+                        ExecutableItem item = game != null ? OfSource(game) : null;
+                        if (item != null && !byPath.ContainsKey(item.Path))
+                        {
+                            byPath[item.Path] = game;
+                            found.Add(item);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("Library: an added packaged app unreadable: {0}", e.Message);
+                    }
                 }
                 games = byPath;
                 LastFound = sources;

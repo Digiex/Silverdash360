@@ -55,6 +55,8 @@ namespace Silverdash360.Pages
 #if SILVERDASH_PC
             /// <summary>What a place at the root says in place of what kind of thing it is.</summary>
             public string Subtitle;
+            /// <summary>A packaged app's picture file (ExecutableScanner.StoreApps).</summary>
+            public string Icon;
 #endif
             public PackageHeader Package;
             // For a folder: Games or Apps when the library scans it.
@@ -183,6 +185,10 @@ namespace Silverdash360.Pages
         private string Heading()
         {
 #if SILVERDASH_PC
+            if (!scanList && string.Equals(path, ExecutableScanner.StoreAppsPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return Strings.Get("Pc.Files.StoreApps");
+            }
             if (!scanList && path != "/")
             {
                 return ExecutableScanner.LocationOf(path);
@@ -274,6 +280,14 @@ namespace Silverdash360.Pages
             {
                 return Places();
             }
+            if (string.Equals(folder, ExecutableScanner.StoreAppsPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return ExecutableScanner.StoreApps().Select(app => new Item
+                {
+                    Name = app.Name, Path = app.Path, Kind = Kind.Executable, Icon = app.Icon,
+                    ScannedFor = added.Where(a => string.Equals(a.Key, app.Path, StringComparison.OrdinalIgnoreCase)).Select(a => a.Value).FirstOrDefault(),
+                }).ToList();
+            }
 #endif
             foreach (FileEntry entry in Files.List(folder))
             {
@@ -342,10 +356,19 @@ namespace Silverdash360.Pages
                 string placePath = string.IsNullOrEmpty(folder) ? null : Files.PathOf(folder);
                 if (placePath != null && System.IO.Directory.Exists(folder))
                 {
-                    string shown = PcArt.DisplayName(folder) ?? System.IO.Path.GetFileName(folder);
+                    // Explorer calls both of the Start menu's folders "Programs", which says little here.
+                    string shown = place == Environment.SpecialFolder.Programs ? Strings.Get("Pc.Files.StartMenu")
+                        : place == Environment.SpecialFolder.CommonPrograms ? Strings.Get("Pc.Files.StartMenu.All")
+                        : PcArt.DisplayName(folder) ?? System.IO.Path.GetFileName(folder);
                     items.Add(new Item { Name = shown, Path = placePath, Kind = Kind.Folder, Subtitle = folder });
                 }
             }
+            // The packaged apps, which are in no folder: the Microsoft Store's and Windows' own.
+            items.Add(new Item
+            {
+                Name = Strings.Get("Pc.Files.StoreApps"), Path = ExecutableScanner.StoreAppsPath, Kind = Kind.Folder,
+                Subtitle = Strings.Get("Pc.Files.StoreApps.Detail"),
+            });
             foreach (Drive drive in Files.AvailableDrives)
             {
                 items.Add(new Item
@@ -478,6 +501,16 @@ namespace Silverdash360.Pages
 
         private void StartExecutable(Item item)
         {
+#if SILVERDASH_PC
+            if (ExecutableScanner.IsStoreApp(item.Path))
+            {
+                // A packaged app starts as its package says, not as a file.
+                ExecutableItem app = ExecutableScanner.StoreItem(item.Path);
+                StatusText.Text = app == null ? Strings.Format("System.Launch.Failed", item.Name)
+                    : Context.System.Launch(app) ?? Strings.Format("Context.Starting", item.Name);
+                return;
+            }
+#endif
             string folder = item.Path.Substring(0, item.Path.LastIndexOf('/'));
             ExecutableItem executable = new ExecutableItem
             {
@@ -667,10 +700,21 @@ namespace Silverdash360.Pages
                     break;
                 case Kind.Executable:
 #if SILVERDASH_PC
-                    row.Subtitle = Strings.Get(item.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? "Pc.Files.Shortcut" : "Pc.Files.Program");
+                    bool packaged = ExecutableScanner.IsStoreApp(item.Path);
+                    row.Subtitle = Strings.Get(packaged ? "Pc.Files.StoreApp"
+                        : item.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? "Pc.Files.Shortcut" : "Pc.Files.Program");
                     if (item.ScannedFor != null)
                     {
                         row.Subtitle = Strings.Format(IsApps(item.ScannedFor) ? "Pc.Files.InApps" : "Pc.Files.InGames", row.Subtitle);
+                    }
+                    if (packaged)
+                    {
+                        string picture = item.Icon;
+                        if (picture != null)
+                        {
+                            row.Art = done => Context.Images.Picture("icon:" + picture, () => System.IO.File.ReadAllBytes(picture), image => done(image));
+                        }
+                        break;
                     }
                     string program = Files.DevicePath(item.Path);
                     row.Art = done => Context.Images.Picture("icon:" + program, () => PcArt.Icon(program), image => done(image));

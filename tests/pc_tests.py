@@ -314,6 +314,33 @@ class Stores:
             self.url('/ms/lookup?value='), self.url('/gog/'), self.url('/steam/'), self.url('/steamitems?input_json='), self.url('/steamsearch?term=')))
 
 
+def test_store_apps(t, app):
+    """The file browser's list of packaged apps, from which one no source took is added to the library."""
+    def home():
+        while app.call('ui.state')['canGoBack']:
+            app.call('ui.back')
+    app.call('ui.navigate', 'files', '/StoreApps')
+    state = app.wait(lambda: app.call('ui.state') if (app.call('ui.state').get('grid') or {}).get('items', 0) >= 5 else None) or {}
+    t.check('the file browser lists the packaged apps', (state.get('grid') or {}).get('items') == 5, str(state.get('grid')))
+    t.check('an app no source lists isn\'t in the library', 'Sheet Editor' not in app.titles())
+    # By name: Film Night, Made-up Media Centre, Sheet Editor, Sky Islands, Xbox.
+    app.call('ui.press', 'down')
+    app.call('ui.press', 'down')
+    app.call('ui.press', 'y')
+    time.sleep(0.5)
+    app.call('ui.press', 'down')   # Games, then Apps
+    app.call('ui.press', 'a')
+    added = app.wait(lambda: app.titles('apps').get('Sheet Editor'), 30)
+    t.check('one added from there is in the apps', bool(added), str(sorted(app.titles('apps'))))
+    game = app.call('pc.game', (added or {}).get('path') or '/Microsoft Store/MadeUp.SheetEditor_aaaabbbbcccc4/MadeUp.SheetEditor_aaaabbbbcccc4')
+    t.check('and starts as its package says', game['found'] and (game['target'] or '').startswith('shell:AppsFolder\\MadeUp.SheetEditor_aaaabbbbcccc4!'), str(game))
+    # A on its row starts it from the browser.
+    app.call('ui.press', 'a')
+    started = app.wait(lambda: 'MadeUp.SheetEditor' in (app.call('pc.started')['last'] or '') or None, 10)
+    t.check('A on its row starts it', bool(started), str(app.call('pc.started')))
+    home()
+
+
 def test_covers(t, app, stores, data):
     """Covers the launchers don't keep on the PC, from their servers: here the made-up ones."""
     def art(source, id, *more):
@@ -611,11 +638,12 @@ def test_app(t, app, pc):
 
 
 def test_log(t, path):
-    """What the run logged: one game started (the dry run's), and nothing that failed."""
+    """What the run logged: what the test started (the dry run's), and nothing that failed."""
     with open(path, encoding='utf-8', errors='replace') as log:
         lines = log.read().splitlines()
     started = [line for line in lines if ' Launching ' in line]
-    t.check('one game was started in all, the one the test started', len(started) == 1 and 'garden.exe -windowed' in started[0], '%d started' % len(started))
+    t.check('only what the test started was started: a game, and an app from the file browser',
+            len(started) == 2 and 'garden.exe -windowed' in started[0] and 'MadeUp.SheetEditor' in started[1], '%d started' % len(started))
     bad = [line for line in lines if 'not saved' in line or 'Background work failed' in line or 'Exception' in line]
     t.check('nothing failed in the log', not bad, '; '.join(bad[:3])[:400])
 
@@ -637,6 +665,7 @@ def main(argv):
         test_sources(t, exe, pc, data, expected)
         app = App(exe, pc, data)
         test_app(t, app, pc)
+        test_store_apps(t, app)
         test_covers(t, app, stores, data)
         stores.close()
         app.close()

@@ -2046,6 +2046,21 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Pc.Files.Program" xml:space="preserve">
     <value>Ohjelma</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Käynnistä-valikko</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Käynnistä-valikko (kaikki käyttäjät)</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store -sovellukset</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Asennetut sovellukset, joilla ei ole pikakuvaketiedostoa</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store -sovellus</value>
+  </data>
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>Pikakuvake</value>
   </data>

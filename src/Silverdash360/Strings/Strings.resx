@@ -2715,6 +2715,26 @@ Restart now?</value>
     <value>Shortcut</value>
     <comment>Under a .lnk file in the file browser on a PC</comment>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Start menu</value>
+    <comment>In the file browser on a PC: the folder of the user's Start menu shortcuts.</comment>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Start menu (all users)</value>
+    <comment>In the file browser on a PC: the folder of the Start menu shortcuts every user of the PC has.</comment>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store app</value>
+    <comment>What a row is, in the list of Pc.Files.StoreApps.</comment>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store apps</value>
+    <comment>In the file browser on a PC: a list of the installed Microsoft Store apps, to add to the library.</comment>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Installed apps that have no shortcut file</value>
+    <comment>Under Pc.Files.StoreApps.</comment>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>Full screen</value>
     <comment>Setting on a PC</comment>
