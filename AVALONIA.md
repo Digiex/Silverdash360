@@ -390,8 +390,8 @@ session, not against the table above; the frame rates want a look at 1080p again
 
 | | before | after |
 |---|---|---|
-| `main` to the first frame, no debug server (3 launches each, in turn) | 3.49-3.66 s | 2.97-3.00 s |
-| launch to the hub drawn, with the debug server | 5.23-5.34 s | 4.66-4.76 s |
+| `main` to the first frame, no debug server (3 launches each, in turn); "before" already has the regex change | 3.49-3.66 s | 2.97-3.00 s |
+| launch to the hub drawn, with the debug server; "before" is the round's start | 5.23-5.34 s | 4.66-4.76 s |
 | memory available at the hub / after a tour | 325.5 / 265.7 MB | 315.5 / 264.1 MB |
 | the first scroll of the apps shelf, right after its section is switched to (3 runs each) | 28.1, 29.2, 29.4 ms a frame | 28.9, 29.2, 19.0 |
 | all six suites | | 78 passed, 0 failed, 8 skipped |
