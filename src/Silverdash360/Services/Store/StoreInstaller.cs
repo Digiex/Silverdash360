@@ -872,8 +872,14 @@ namespace Silverdash360.Services.Store
 
         // SharpCompress with the runtime's Deflate (System.IO.Compression, native zlib-ng) in place of its own managed
         // one, which unpacks zips several times slower; 7z's LZMA stays SharpCompress's.
-        private static readonly CompressionProviderRegistry SystemDeflate =
-            CompressionProviderRegistry.Default.With(new SystemDeflateCompressionProvider());
+        // Made when an archive is first opened, not with the class: the class is used at every start (ApplyPending),
+        // and making this there loaded SharpCompress (2.5 MB) and compiled its start-up and a regular expression's.
+        private static CompressionProviderRegistry systemDeflate;
+
+        private static CompressionProviderRegistry SystemDeflate
+        {
+            get { return systemDeflate ??= CompressionProviderRegistry.Default.With(new SystemDeflateCompressionProvider()); }
+        }
 
         // Each entry in the archive's order, after total gets the size of everything in it; returns what kind of
         // archive it was. managedDeflate uses SharpCompress's own Deflate, for store.bench to compare.
