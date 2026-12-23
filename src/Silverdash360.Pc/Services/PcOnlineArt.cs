@@ -172,15 +172,33 @@ namespace Silverdash360.Services
             lock (AppStorage.Lock)
             {
                 links = AppStorage.ReadText(folder + "/" + LinksFile);
+                // What a store didn't have is asked about again when the picture is (RecheckDays): it may have it by
+                // then, or the game may be found under its name.
+                FileEntry kept = links != null ? AppStorage.Stat(folder + "/" + LinksFile) : null;
+                if (kept != null && (DateTime.Now - kept.Modified).TotalDays >= RecheckDays && links.Split('\n').Count(l => l.Trim().Length > 0) < 2)
+                {
+                    links = null;
+                }
             }
             if (links == null)
             {
-                string[] found = game.Source == "xbox" || game.Source == "store"
+                string[] found;
+                try
+                {
+                    found = game.Source == "xbox" || game.Source == "store"
                     ? Microsoft(pc.Endpoint("microsoft", MicrosoftLookup) + Uri.EscapeDataString(game.Id), out status)
                     : game.Source == "gog" ? Gog(pc.Endpoint("gog", GogProduct) + Uri.EscapeDataString(game.Id), out status)
                     : game.Source == "steam" ? Steam(pc, game.Id, out status)
                     : ByName.Contains(game.Source) ? SteamByName(pc, game.Name, out status)
                     : new string[2];
+                }
+                catch (JsonException e)
+                {
+                    // Not the catalogue's answer: a page of a network that wants a sign-in, say. Asked again later.
+                    Log.Write("PC art: an answer about a {0} game that isn't the catalogue's: {1}", game.Source, e.Message);
+                    status = 0;
+                    return null;
+                }
                 if (found == null)
                 {
                     return null;
@@ -311,7 +329,10 @@ namespace Silverdash360.Services
                 status = 404;
                 return new string[2];
             }
-            byte[] body = Get(pc.Endpoint("steamsearch", SteamSearch) + Uri.EscapeDataString(name), out status);
+            // Searched without the marks of a trade mark, which the search doesn't look past.
+            string term = string.Join(" ", new string(name.Select(c => c == '\u2122' || c == '\u00AE' || c == '\u00A9' ? ' ' : c).ToArray())
+                .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
+            byte[] body = Get(pc.Endpoint("steamsearch", SteamSearch) + Uri.EscapeDataString(term), out status);
             if (body == null)
             {
                 return status == 404 ? new string[2] : null;

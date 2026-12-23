@@ -3224,7 +3224,7 @@ Restart now?</value>
     <comment>A switch on a PC, in the list of game launchers: whether box covers are downloaded.</comment>
   </data>
   <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
-    <value>For games whose launcher keeps no cover on this PC, from that launcher's own servers.</value>
+    <value>For games whose launcher keeps no cover on this PC: from its own servers, or by the game's name from Steam's.</value>
     <comment>Under the switch above.</comment>
   </data>
   <data name="Settings.Sources.Detail" xml:space="preserve">

@@ -238,6 +238,8 @@ class Stores:
     def __init__(self):
         stores = self
         self.asked = []
+        self.later = False     # as a week later: the store has a poster it hadn't
+        self.broken = False    # answers that aren't the catalogues': a sign-in page, say
         self.pictures = {'/epic/pier-tall.png': png(12, 18, (10, 120, 60)), '/epic/pier-wide.png': png(32, 18, (10, 60, 120)),
                          '/ms/poster.png': png(12, 18, (120, 10, 60)), '/ms/hero.png': png(32, 18, (60, 10, 120)),
                          '/gog/box.png': png(12, 18, (90, 90, 10)), '/steam/steam/apps/910002/abc/library_600x900.jpg': png(12, 18, (10, 90, 90)),
@@ -260,7 +262,8 @@ class Stores:
                 elif path == '/ms/lookup':
                     # An app the store shows with a logo only.
                     body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
-                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')}]}]}]}).encode(), 'application/json'
+                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')}] + (
+                        [{'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/film.png')}] if stores.later else [])}]}]}).encode(), 'application/json'
                 elif path == '/steamitems':
                     asked = json.loads(urllib.parse.unquote(self.path.split('input_json=')[1]))['ids'][0]['appid']
                     assets = {910002: {'asset_url_format': 'steam/apps/910002/${FILENAME}?t=1', 'library_capsule': 'abc/library_600x900.jpg'},
@@ -275,6 +278,8 @@ class Stores:
                 elif path == '/gog/1900000001':
                     # A box front, and no background.
                     body, kind = json.dumps({'_links': {'boxArtImage': {'href': stores.url('/gog/box.png')}}}).encode(), 'application/json'
+                if stores.broken and kind == 'application/json':
+                    body, kind = b'<html><body>Sign in to this network</body></html>', 'text/html'
                 self.send_response(200 if body else 404)
                 self.send_header('Content-Type', kind)
                 self.send_header('Content-Length', str(len(body or b'')))
@@ -304,7 +309,7 @@ class Stores:
             self.url('/ms/lookup?value='), self.url('/gog/'), self.url('/steam/'), self.url('/steamitems?input_json='), self.url('/steamsearch?term=')))
 
 
-def test_covers(t, app, stores):
+def test_covers(t, app, stores, data):
     """Covers the launchers don't keep on the PC, from their servers: here the made-up ones."""
     def art(source, id, *more):
         return app.call('pc.art', source, id, *more)
@@ -333,8 +338,29 @@ def test_covers(t, app, stores):
     art('gog', '1900000001', 'background')
     t.check('and one a store hasn\'t got isn\'t asked for again', len(stores.asked) == asked, str(stores.asked[asked:]))
     t.check('nothing failed', again['failed'] == 0 and again['fetched'] >= 8, str(again))
-    # The tiles asked for theirs themselves: the cover is drawn on the game's own page.
-    app.call('ui.navigate', 'hub')
+
+    def age(source, id):
+        """A week passes for what's kept of a game with no cover."""
+        folder = os.path.join(data, 'PcArt', source, id)
+        old = time.time() - 8 * 86400
+        for name in ('links.txt', 'cover.missing'):
+            os.utime(os.path.join(folder, name), (old, old))
+
+    # A week later the store has a poster of the app that had none.
+    stores.later = True
+    t.check('what a store hasn\'t got isn\'t asked about within the week', art('store', 'MadeUp.Kodi_aaaabbbbcccc2')['bytes'] == 0)
+    age('store', 'MadeUp.Kodi_aaaabbbbcccc2')
+    later = art('store', 'MadeUp.Kodi_aaaabbbbcccc2')
+    t.check('and is asked about again after it', later['bytes'] == len(stores.pictures['/ms/film.png']), str(later))
+    # An answer that isn't a catalogue's is a request that failed, not a game without a cover.
+    stores.broken = True
+    art('ubisoft', '4242')
+    age('ubisoft', '4242')
+    broken = art('ubisoft', '4242')
+    t.check('an answer that isn\'t the catalogue\'s counts as one that failed', broken['bytes'] == 0 and broken['failed'] == later['failed'] + 1, str(broken))
+    t.check('and leaves the game to be asked about again', not os.path.exists(os.path.join(data, 'PcArt', 'ubisoft', '4242', 'links.txt')) or
+            os.path.getmtime(os.path.join(data, 'PcArt', 'ubisoft', '4242', 'links.txt')) < time.time() - 86400)
+    stores.broken = False
 
 
 def list_sources(exe, pc, data):
@@ -598,7 +624,7 @@ def main(argv):
         test_sources(t, exe, pc, data, expected)
         app = App(exe, pc, data)
         test_app(t, app, pc)
-        test_covers(t, app, stores)
+        test_covers(t, app, stores, data)
         stores.close()
         app.close()
         test_log(t, app.log_path)
