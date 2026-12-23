@@ -503,8 +503,8 @@ from, which may be it, and wasn't checked.
 **Memory at the hub, in full** (the kernel counts 88 MB of virtual pages, 47 MB of images, 60 MB physical, 11 MB of
 stacks; 296 MB free):
 
-- The C heap is 25 MB with nothing free in it, and 20 MB more in blocks of 256 KB and up, which xsdk maps apart
-  (mostly 0.5 and 1 MB ones, the largest 8.4, 4.9 and 4.2 MB). Whose they are wasn't measured: xsdk keeps no record
+- The C heap is 25 MB with nothing free in it, and 20 MB more in blocks of 256 KB and up, which xsdk maps apart.
+  Whose they are wasn't measured: xsdk keeps no record
   of who asked for a block, and recording that is the way in.
 - The collector has 31 MB for 15 MB of live objects (a 4 MB nursery, and room the last collection freed), and a card
   table of 8 MB: a fixed cost of the runtime on this console (CONSOLE.md says why it wasn't cut).
