@@ -20,3 +20,5 @@ System.Net.Http
 System.Private.Xml
 System.Private.Xml.Linq
 System.Console
+System.Text.RegularExpressions
+System.Collections.Concurrent
