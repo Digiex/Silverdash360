@@ -487,6 +487,15 @@ def main(argv):
         test_sources(t, exe, pc, data, expected)
         app = App(exe, pc, data)
         test_app(t, app, pc)
+        app.close()
+        test_log(t, app.log_path)
+        # Again with what that run saved: its library is shown before this run's scan, and the covers are asked for
+        # at once.
+        app = App(exe, pc, data)
+        game = app.call('pc.game', '/Steam/910001/910001')
+        t.check('a game of the saved library has its cover before the scan', game['found'] and 'library_600x900.jpg' in (game['cover'] or ''), str(game).replace(pc, '<pc>'))
+        app.close()
+        app = None
     finally:
         if app is not None:
             app.close()

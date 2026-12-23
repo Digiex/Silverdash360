@@ -25,7 +25,10 @@ namespace Silverdash360.Services
         private const string ScanFoldersFile = "scan-folders.txt";
 
         // The sources' games as the scan last found them, by the path each is listed under.
-        private static Dictionary<string, PcGame> games = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
+        // Null before the sources have been asked: the library saved by the last run is shown before this run's scan,
+        // and its covers and what starts its games are the sources' to tell, so the first to ask reads them.
+        private static Dictionary<string, PcGame> games;
+        private static readonly object gamesLock = new object();
 
         /// <summary>How many games and apps each source gave the last scan, by its id; null before the first.</summary>
         public static GameSources.Found LastFound { get; private set; }
@@ -54,26 +57,49 @@ namespace Silverdash360.Services
         /// <summary>The source's game an item of the library is, with how it's started and its pictures; null for a program or shortcut the user added.</summary>
         public static PcGame GameOf(ExecutableItem item)
         {
+            if (item == null || item.Path == null)
+            {
+                return null;
+            }
+            Dictionary<string, PcGame> now;
+            lock (gamesLock)
+            {
+                if (games == null)
+                {
+                    Collect();
+                }
+                now = games;
+            }
             PcGame game;
-            return item != null && item.Path != null && games.TryGetValue(item.Path, out game) ? game : null;
+            return now.TryGetValue(item.Path, out game) ? game : null;
+        }
+
+        // Asks the sources for their games, which GameOf then knows; the items the library lists them as.
+        private static List<ExecutableItem> Collect()
+        {
+            lock (gamesLock)
+            {
+                List<ExecutableItem> found = new List<ExecutableItem>();
+                GameSources.Found sources = GameSources.Collect(PcEnvironment.Current, GameSources.IsOn);
+                Dictionary<string, PcGame> byPath = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
+                foreach (PcGame game in sources.Games)
+                {
+                    ExecutableItem item = OfSource(game);
+                    byPath[item.Path] = game;
+                    found.Add(item);
+                }
+                games = byPath;
+                LastFound = sources;
+                LastInstalled = new HashSet<string>(GameSources.All.Where(s => s.IsInstalled(PcEnvironment.Current)).Select(s => s.Id));
+                Log.Write("Library: {0}; {1} left out as another source's",
+                          string.Join(", ", sources.Counts.Where(c => c.Value > 0).Select(c => c.Value + " from " + c.Key).ToArray()), sources.Duplicates);
+                return found;
+            }
         }
 
         public List<ExecutableItem> Scan(IDictionary<string, ExecutableItem> known, Action pace)
         {
-            List<ExecutableItem> found = new List<ExecutableItem>();
-            GameSources.Found sources = GameSources.Collect(PcEnvironment.Current, GameSources.IsOn);
-            Dictionary<string, PcGame> byPath = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
-            foreach (PcGame game in sources.Games)
-            {
-                ExecutableItem item = OfSource(game);
-                byPath[item.Path] = game;
-                found.Add(item);
-            }
-            games = byPath;
-            LastFound = sources;
-            LastInstalled = new HashSet<string>(GameSources.All.Where(s => s.IsInstalled(PcEnvironment.Current)).Select(s => s.Id));
-            Log.Write("Library: {0}; {1} left out as another source's",
-                      string.Join(", ", sources.Counts.Where(c => c.Value > 0).Select(c => c.Value + " from " + c.Key).ToArray()), sources.Duplicates);
+            List<ExecutableItem> found = Collect();
             HashSet<string> listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             // What was added itself before what a folder has, so that it's in the collection picked for it.
             foreach (KeyValuePair<string, string> added in Added())

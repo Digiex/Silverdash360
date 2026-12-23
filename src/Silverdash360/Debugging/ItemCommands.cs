@@ -153,6 +153,16 @@ namespace Silverdash360.Debugging
             {
                 { "last", SystemService.LastStarted },
             });
+            commands.Add("pc.game", "<path>", "The source's game the library lists under a path, such as /Steam/440/440: what starts it and its cover's file.", r =>
+            {
+                Services.Sources.PcGame game = ExecutableScanner.GameOf(new Model.ExecutableItem { Path = r.Args.Count > 0 ? r.Args[0] : null });
+                return new JsonObject
+                {
+                    { "found", game != null },
+                    { "target", game != null ? game.Target : null },
+                    { "cover", game != null ? game.Cover : null },
+                };
+            });
             commands.Add("ui.type", "<text>", "In a run without a window (--headless): text typed on the PC's keyboard, as into the on-screen keyboard that's open.", r =>
             {
                 if (!PcOptions.Headless)
