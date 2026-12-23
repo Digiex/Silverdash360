@@ -8,6 +8,11 @@
 // the library. A plugin is off when the settings say so, when a file named plugins-off is beside default.xex, when it
 // was built for another PluginHost.ApiVersion, when its assembly's name is taken, and for the rest of the run when
 // its Start throws. Every call into a plugin is in a try/catch.
+//
+// On a PC (PluginImages.HotReload) the plugins follow the Plugins folder while Silverdash runs: Rescan, which the
+// store calls after it put a plugin in place or took one off, and PcProgram when a file there changes, takes off each
+// plugin whose plugin.json or plugin.dll changed or went, or that was turned on or off, and reads, loads and starts
+// each one that's new, without a restart.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -65,6 +70,8 @@ namespace Silverdash360.Plugins
         public List<TitleEntry> Titles = new List<TitleEntry>();
         public int ListedMs;
         public string ListError;
+        /// <summary>Its files and whether it's on, as when it was read: Rescan reads it again when they differ.</summary>
+        public string Stamp;
 
         /// <summary>Whether settings has it on (the default).</summary>
         public bool Enabled
@@ -160,7 +167,7 @@ namespace Silverdash360.Plugins
         private static PluginInfo ReadManifest(string folder)
         {
             string name = Path.GetFileName(folder);
-            PluginInfo info = new PluginInfo { Id = name, Name = name, Folder = folder, State = PluginState.Found };
+            PluginInfo info = new PluginInfo { Id = name, Name = name, Folder = folder, State = PluginState.Found, Stamp = StampOf(folder) };
             try
             {
                 IDictionary<string, object> json = JsonReader.Parse(File.ReadAllText(Path.Combine(folder, ManifestName))) as IDictionary<string, object>;
@@ -225,7 +232,8 @@ namespace Silverdash360.Plugins
         {
             get
             {
-                return All.Where(p => p.State == PluginState.Found)
+                // Found at the start; loaded or running when the shelves are made again (Rescan).
+                return All.Where(p => p.State != PluginState.Off && p.State != PluginState.Failed)
                           .SelectMany(p => p.Shelves.Select(s => new KeyValuePair<PluginInfo, PluginShelf>(p, s)));
             }
         }
@@ -268,7 +276,7 @@ namespace Silverdash360.Plugins
         {
             string name = info.AssemblyName;
             return PluginImages.IsPackages(name) ||
-                   AppDomain.CurrentDomain.GetAssemblies().Any(a => string.Equals(a.GetName().Name, name, StringComparison.OrdinalIgnoreCase)) ||
+                   AppDomain.CurrentDomain.GetAssemblies().Any(a => PluginImages.IsApps(a) && string.Equals(a.GetName().Name, name, StringComparison.OrdinalIgnoreCase)) ||
                    All.Any(p => p != info && p.AssemblyName != null && string.Equals(p.AssemblyName, name, StringComparison.OrdinalIgnoreCase)) ||
                    ShellRegistry.Ids.Contains(name, StringComparer.OrdinalIgnoreCase);
         }
@@ -276,49 +284,60 @@ namespace Silverdash360.Plugins
         /// <summary>Loads the assemblies of the plugins that are on, before the shell is made and after PluginImages.Prepare.</summary>
         public static void LoadAssemblies()
         {
-            AppDomain.CurrentDomain.AssemblyResolve += ResolveFromPlugins;
+            if (!PluginImages.HotReload)
+            {
+                // Where plugins are loaded again, each one's context finds its own libraries (PluginContext).
+                AppDomain.CurrentDomain.AssemblyResolve += ResolveFromPlugins;
+            }
             foreach (PluginInfo info in All.Where(p => p.State == PluginState.Found))
             {
-                long at = Environment.TickCount64;
-                try
+                LoadOne(info);
+            }
+        }
+
+        private static void LoadOne(PluginInfo info)
+        {
+            long at = Environment.TickCount64;
+            Assembly assembly = null;
+            try
+            {
+                string path = Path.GetFullPath(Path.Combine(info.Folder, AssemblyFile));
+                if (!File.Exists(path))
                 {
-                    string path = Path.GetFullPath(Path.Combine(info.Folder, AssemblyFile));
-                    if (!File.Exists(path))
-                    {
-                        throw new FileNotFoundException("no " + AssemblyFile);
-                    }
-                    if (NameAssembly(info) && IsTaken(info))
-                    {
-                        throw new InvalidOperationException(Strings.Format("Plugins.State.NameTaken", info.AssemblyName));
-                    }
-                    // From its native image when it has one, else through the JIT.
-                    Assembly assembly = PluginImages.Load(info.AssemblyName, path);
-                    SilverdashPluginAttribute mark = assembly.GetCustomAttribute<SilverdashPluginAttribute>();
-                    if (mark == null)
-                    {
-                        throw new InvalidOperationException("its assembly has no SilverdashPlugin attribute");
-                    }
-                    if (mark.Id != info.Id)
-                    {
-                        throw new InvalidOperationException("its assembly's id, " + mark.Id + ", isn't " + info.Id);
-                    }
-                    if (!PluginHost.Takes(mark.ApiVersion))
-                    {
-                        throw new InvalidOperationException(Strings.Format("Plugins.State.Api", mark.ApiVersion, PluginHost.ApiVersion));
-                    }
-                    if (!typeof(IPlugin).IsAssignableFrom(mark.Plugin))
-                    {
-                        // Two copies of the app's assembly (the plugin brought its own) make two IPlugins.
-                        throw new InvalidOperationException(mark.Plugin.FullName + " isn't an IPlugin of " + typeof(IPlugin).Assembly.FullName);
-                    }
-                    info.Assembly = assembly;
-                    info.State = PluginState.Loaded;
-                    Log.Write("Plugins: {0} loaded from {1} in {2} ms", info.Id, assembly.FullName, Environment.TickCount64 - at);
+                    throw new FileNotFoundException("no " + AssemblyFile);
                 }
-                catch (Exception e)
+                if (NameAssembly(info) && IsTaken(info))
                 {
-                    Fail(info, e.Message);
+                    throw new InvalidOperationException(Strings.Format("Plugins.State.NameTaken", info.AssemblyName));
                 }
+                // From its native image when it has one, else through the JIT.
+                assembly = PluginImages.Load(info.AssemblyName, path);
+                SilverdashPluginAttribute mark = assembly.GetCustomAttribute<SilverdashPluginAttribute>();
+                if (mark == null)
+                {
+                    throw new InvalidOperationException("its assembly has no SilverdashPlugin attribute");
+                }
+                if (mark.Id != info.Id)
+                {
+                    throw new InvalidOperationException("its assembly's id, " + mark.Id + ", isn't " + info.Id);
+                }
+                if (!PluginHost.Takes(mark.ApiVersion))
+                {
+                    throw new InvalidOperationException(Strings.Format("Plugins.State.Api", mark.ApiVersion, PluginHost.ApiVersion));
+                }
+                if (!typeof(IPlugin).IsAssignableFrom(mark.Plugin))
+                {
+                    // Two copies of the app's assembly (the plugin brought its own) make two IPlugins.
+                    throw new InvalidOperationException(mark.Plugin.FullName + " isn't an IPlugin of " + typeof(IPlugin).Assembly.FullName);
+                }
+                info.Assembly = assembly;
+                info.State = PluginState.Loaded;
+                Log.Write("Plugins: {0} loaded from {1} in {2} ms", info.Id, assembly.FullName, Environment.TickCount64 - at);
+            }
+            catch (Exception e)
+            {
+                Fail(info, e.Message);
+                PluginImages.Unload(assembly);
             }
         }
 
@@ -380,31 +399,238 @@ namespace Silverdash360.Plugins
             }
             new Thread(delegate()
             {
-                foreach (PluginInfo info in loaded)
+                lock (reloadLock)
                 {
-                    long at = Environment.TickCount64;
+                    // One taken off meanwhile (Rescan) isn't started.
+                    loaded = loaded.Where(p => p.State == PluginState.Loaded).ToList();
+                    foreach (PluginInfo info in loaded)
+                    {
+                        StartOne(info);
+                    }
+                    Background.OnUi(OnStatesChanged);
+                    OnMediaChanged();
+                    foreach (PluginInfo info in loaded.Where(p => p.State == PluginState.Running))
+                    {
+                        ListTitlesNow(info);
+                    }
+                    Background.OnUi(PublishTitles);
+                }
+            }) { IsBackground = true, Name = "Plugins" }.Start();
+        }
+
+        private static void StartOne(PluginInfo info)
+        {
+            long at = Environment.TickCount64;
+            try
+            {
+                info.Host = new PluginHost(info, context);
+                info.Plugin = (IPlugin)Activator.CreateInstance(info.Assembly.GetCustomAttribute<SilverdashPluginAttribute>().Plugin);
+                info.Plugin.Start(info.Host);
+                info.State = PluginState.Running;
+                Log.Write("Plugins: {0} started in {1} ms", info.Id, Environment.TickCount64 - at);
+            }
+            catch (Exception e)
+            {
+                Fail(info, e.GetType().Name + ": " + e.Message);
+                Log.Write("Plugins: {0}'s Start: {1}", info.Id, e);
+            }
+        }
+
+        // Following the folder while Silverdash runs (a PC).
+
+        /// <summary>Whether plugins are taken off and loaded again while Silverdash runs (a PC), not at its next start.</summary>
+        public static bool HotReload { get { return PluginImages.HotReload; } }
+
+        /// <summary>The shelves the plugins declare changed: the shelves and the shell are to be made again (on the UI thread).</summary>
+        public static event EventHandler ShelvesChanged;
+
+        /// <summary>A plugin, by its id, is being taken off: a page of its that's shown is to be left (on the UI thread).</summary>
+        public static Action<string> Leaving;
+
+        // One at a time: starting the plugins, reading the folder again, taking one off for the store.
+        private static readonly object reloadLock = new object();
+
+        private static string FileStamp(string path)
+        {
+            try
+            {
+                FileInfo file = new FileInfo(path);
+                return file.Exists ? file.Length + " " + file.LastWriteTimeUtc.Ticks : "none";
+            }
+            catch (Exception)
+            {
+                return "unreadable";
+            }
+        }
+
+        // What a plugin was read from: its two files, and whether it's on.
+        private static string StampOf(string folder)
+        {
+            return FileStamp(Path.Combine(folder, ManifestName)) + "|" + FileStamp(Path.Combine(folder, AssemblyFile)) + "|" +
+                   (AllOff ? "all off" : Settings.ReadNow(EnabledKey(Path.GetFileName(folder))));
+        }
+
+        private static string ShelvesKey()
+        {
+            return string.Join("|", DeclaredShelves.Select(s => s.Key.Id + ":" + s.Value.Id + ":" + s.Value.Name + ":" + s.Value.Order));
+        }
+
+        /// <summary>
+        /// Reads the Plugins folder again, in the background, where plugins can be loaded while Silverdash runs: takes
+        /// off the plugins that went, changed or were turned off, and loads and starts the ones that are new. Nothing
+        /// before the plugins were first started.
+        /// </summary>
+        public static void Rescan()
+        {
+            if (!HotReload || !started)
+            {
+                return;
+            }
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                try
+                {
+                    lock (reloadLock)
+                    {
+                        RescanNow();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Plugins: not read again: {0}", e);
+                }
+            });
+        }
+
+        private static void RescanNow()
+        {
+            string shelves = ShelvesKey();
+            AllOff = File.Exists(OffFile);
+            List<string> folders = Directory.Exists(FolderName) ? Directory.GetDirectories(FolderName).ToList() : new List<string>();
+            List<string> changes = new List<string>();
+            foreach (PluginInfo info in All)
+            {
+                if (!folders.Contains(info.Folder, StringComparer.OrdinalIgnoreCase) || StampOf(info.Folder) != info.Stamp)
+                {
+                    TakeOff(info);
+                    changes.Add(info.Id + " taken off");
+                }
+            }
+            List<PluginInfo> added = folders.Where(f => Find(Path.GetFileName(f)) == null).Select(ReadManifest).ToList();
+            if (added.Count > 0)
+            {
+                lock (plugins)
+                {
+                    plugins.AddRange(added);
+                    plugins.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+                }
+                foreach (PluginInfo info in added)
+                {
+                    if (info.State == PluginState.Found)
+                    {
+                        LoadOne(info);
+                    }
+                    if (info.State == PluginState.Loaded)
+                    {
+                        StartOne(info);
+                    }
+                    if (info.State == PluginState.Running)
+                    {
+                        ListTitlesNow(info);
+                    }
+                    changes.Add(info.Id + " " + info.Version + " (" + info.State + ")");
+                }
+            }
+            if (changes.Count > 0)
+            {
+                Log.Write("Plugins: read again: {0}", string.Join(", ", changes));
+                Changed(shelves);
+            }
+        }
+
+        /// <summary>
+        /// Stops a plugin and lets go of it, before its folder is replaced or deleted (the store): it's back, if it's
+        /// still there, at the next Rescan. Blocks, for as long as its Stop takes at most; nothing where plugins
+        /// aren't loaded again while Silverdash runs.
+        /// </summary>
+        public static void Release(string id)
+        {
+            if (!HotReload)
+            {
+                return;
+            }
+            lock (reloadLock)
+            {
+                PluginInfo info = Find(id);
+                if (info != null)
+                {
+                    string shelves = ShelvesKey();
+                    TakeOff(info);
+                    Log.Write("Plugins: {0} let go of", id);
+                    Changed(shelves);
+                }
+            }
+        }
+
+        // Tells the rest what a rescan changed; shelves is ShelvesKey before it.
+        private static void Changed(string shelves)
+        {
+            bool remake = ShelvesKey() != shelves;
+            Background.OnUi(delegate
+            {
+                if (remake && ShelvesChanged != null)
+                {
+                    ShelvesChanged(null, EventArgs.Empty);
+                }
+                PublishTitles();
+                OnStatesChanged();
+            });
+            OnMediaChanged();
+        }
+
+        // Stops a plugin and forgets it: its titles, recent items, media sources, settings and pages go with its host.
+        private static void TakeOff(PluginInfo info)
+        {
+            string id = info.Id;
+            Background.OnUi(delegate
+            {
+                if (Leaving != null)
+                {
+                    Leaving(id);
+                }
+            });
+            if (info.State == PluginState.Running)
+            {
+                Thread stopping = new Thread(delegate()
+                {
                     try
                     {
-                        info.Host = new PluginHost(info, context);
-                        info.Plugin = (IPlugin)Activator.CreateInstance(info.Assembly.GetCustomAttribute<SilverdashPluginAttribute>().Plugin);
-                        info.Plugin.Start(info.Host);
-                        info.State = PluginState.Running;
-                        Log.Write("Plugins: {0} started in {1} ms", info.Id, Environment.TickCount64 - at);
+                        info.Plugin.Stop();
                     }
                     catch (Exception e)
                     {
-                        Fail(info, e.GetType().Name + ": " + e.Message);
-                        Log.Write("Plugins: {0}'s Start: {1}", info.Id, e);
+                        Log.Write("Plugins: {0}'s Stop: {1}", id, e.Message);
                     }
-                }
-                Background.OnUi(OnStatesChanged);
-                OnMediaChanged();
-                foreach (PluginInfo info in loaded.Where(p => p.State == PluginState.Running))
+                }) { IsBackground = true, Name = "Plugin stopping" };
+                stopping.Start();
+                if (!stopping.Join(StopMs))
                 {
-                    ListTitlesNow(info);
+                    Log.Write("Plugins: {0} didn't stop in {1} ms", id, StopMs);
                 }
-                Background.OnUi(PublishTitles);
-            }) { IsBackground = true, Name = "Plugins" }.Start();
+            }
+            lock (plugins)
+            {
+                plugins.Remove(info);
+            }
+            lock (recentItems)
+            {
+                recentItems.RemoveAll(t => t.Plugin != null && t.Plugin.Host == info.Host);
+            }
+            info.State = PluginState.Off;
+            info.Titles = new List<TitleEntry>();
+            Background.OnUi(() => context.Images.ForgetPlugin(id));
+            PluginImages.Unload(info.Assembly);
+            info.Assembly = null;
         }
 
         // How long the plugins have to stop, all together: one that hangs doesn't keep a game from starting.
@@ -460,11 +686,12 @@ namespace Silverdash360.Plugins
             return info != null && info.State != PluginState.Off && info.State != PluginState.Failed;
         }
 
-        /// <summary>Turns a plugin on or off from the next start.</summary>
+        /// <summary>Turns a plugin on or off: from the next start, or at once where plugins are loaded while Silverdash runs.</summary>
         public static void SetEnabled(PluginInfo info, bool on)
         {
             Settings.Set(EnabledKey(info.Id), on ? "on" : "off");
             OnStatesChanged();
+            Rescan();
         }
 
         private static void OnStatesChanged()

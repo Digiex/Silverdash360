@@ -227,7 +227,7 @@ namespace Silverdash360.Lists
             {
                 Title = Strings.Get("Settings.Shell"),
                 Detail = ShellRegistry.Problem != null ? ShellRegistry.ProblemText
-                    : ButtonNames.Format("Settings.Shell.Detail", GamePadButton.A, ShellRegistry.NameOf(current)),
+                    : ButtonNames.Format(PluginImages.HotReload ? "Settings.Shell.DetailNow" : "Settings.Shell.Detail", GamePadButton.A, ShellRegistry.NameOf(current)),
                 Run = () => context.OpenChoice(new ChoiceMenu
                 {
                     Title = Strings.Get("Settings.Shell"),
@@ -243,6 +243,12 @@ namespace Silverdash360.Lists
                             return null;
                         }
                         ShellRegistry.Pick(picked);
+                        if (PluginImages.HotReload)
+                        {
+                            // Made while Silverdash runs: its home is shown, with nothing to go back to.
+                            Dashboard.RemakeShell();
+                            return null;
+                        }
                         string restarting = Strings.Get("Settings.Shell.Restarting");
                         context.ShowStatus(restarting);
                         // After the page has said so, as the language page starts again.

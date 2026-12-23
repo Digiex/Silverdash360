@@ -152,7 +152,40 @@ namespace Silverdash360.Shells
         /// </summary>
         public static Assembly Load(string name, string path)
         {
+#if SILVERDASH_PC
+            return Services.PluginContext.Load(path);
+#else
             return name != null && loaded.Contains(name) ? Assembly.Load(new AssemblyName(name)) : Assembly.LoadFrom(path);
+#endif
+        }
+
+        /// <summary>
+        /// Whether a plugin or a shell can be taken off and loaded again while Silverdash runs: on a PC, where each is
+        /// loaded from its file's bytes into a context of its own (PluginContext). A console's is in use until
+        /// Silverdash ends, and its native image is compiled at a start.
+        /// </summary>
+#if SILVERDASH_PC
+        public static readonly bool HotReload = true;
+#else
+        public static readonly bool HotReload = false;
+#endif
+
+        /// <summary>Lets go of an assembly Load gave, where it can be (HotReload).</summary>
+        public static void Unload(Assembly assembly)
+        {
+#if SILVERDASH_PC
+            Services.PluginContext.Unload(assembly);
+#endif
+        }
+
+        /// <summary>Whether a loaded assembly is the app's own, not a plugin's or a shell's loaded to be taken off again.</summary>
+        public static bool IsApps(Assembly assembly)
+        {
+#if SILVERDASH_PC
+            return Services.PluginContext.IsApps(assembly);
+#else
+            return true;
+#endif
         }
 
         /// <summary>Takes off the images and copies of assemblies that are no plugin's or shell's any more.</summary>

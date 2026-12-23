@@ -92,7 +92,7 @@ namespace Silverdash360.Plugins
                     {
                         Title = Strings.Get("Plugins.On"),
                         Detail = Strings.Get(info.Enabled ? "Settings.On" : "Settings.Off"),
-                        Subtitle = Strings.Get("Plugins.On.Detail"),
+                        Subtitle = Strings.Get(PluginRegistry.HotReload ? "Plugins.On.DetailNow" : "Plugins.On.Detail"),
                         Run = () =>
                         {
                             PluginRegistry.SetEnabled(info, !info.Enabled);

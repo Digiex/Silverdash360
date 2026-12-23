@@ -679,6 +679,20 @@ namespace Silverdash360.Services
             recent.Remove(key);
         }
 
+        /// <summary>Forgets a plugin's pictures (its titles' and those it asked for itself), as when it's loaded again.</summary>
+        public void ForgetPlugin(string id)
+        {
+            // "boxart:<id>:<key>", "plugin:<id>:<key>": after the kind, the plugin's id.
+            foreach (string key in cache.Keys.ToList())
+            {
+                int kind = key.IndexOf(':');
+                if (kind >= 0 && string.Compare(key, kind + 1, id + ":", 0, id.Length + 1, StringComparison.OrdinalIgnoreCase) == 0)
+                {
+                    Forget(key);
+                }
+            }
+        }
+
         /// <summary>Forgets everything, for when the library is read again.</summary>
         public void Clear()
         {

@@ -2139,6 +2139,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>Tulee voimaan, kun Silverdash käynnistyy seuraavan kerran.</value>
   </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Tulee voimaan heti.</value>
+  </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B takaisin</value>
   </data>
@@ -2399,6 +2402,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Valitse toinen painamalla A: dashboard käynnistyy uudelleen sillä.</value>
+  </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Valitse toinen painamalla A.</value>
   </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} ei käynnistynyt, joten näytetään hub: {1}</value>

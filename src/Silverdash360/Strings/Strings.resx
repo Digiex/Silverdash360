@@ -2833,6 +2833,10 @@ Restart now?</value>
     <value>Takes effect the next time Silverdash starts.</value>
     <comment>Under a plugin's on/off setting</comment>
   </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Takes effect at once.</value>
+    <comment>Under the switch that turns a plugin on or off, on a PC, where no restart is needed.</comment>
+  </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B back</value>
     <comment>Legend of a page that only says something</comment>
@@ -3179,6 +3183,10 @@ Restart now?</value>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Press A to pick another: the dashboard starts again with it.</value>
     <comment>{0} the style in use</comment>
+  </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Press A to pick another.</value>
+    <comment>{0} is the dashboard style in use, such as Hub. On a PC, where the style changes at once.</comment>
   </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} didn't start, so the hub is shown: {1}</value>
