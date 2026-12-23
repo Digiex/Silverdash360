@@ -34,6 +34,7 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.parse
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -239,7 +240,8 @@ class Stores:
         self.asked = []
         self.pictures = {'/epic/pier-tall.png': png(12, 18, (10, 120, 60)), '/epic/pier-wide.png': png(32, 18, (10, 60, 120)),
                          '/ms/poster.png': png(12, 18, (120, 10, 60)), '/ms/hero.png': png(32, 18, (60, 10, 120)),
-                         '/gog/box.png': png(12, 18, (90, 90, 10)), '/steam/910002/library_600x900.jpg': png(12, 18, (10, 90, 90))}
+                         '/gog/box.png': png(12, 18, (90, 90, 10)), '/steam/steam/apps/910002/abc/library_600x900.jpg': png(12, 18, (10, 90, 90)),
+                         '/steam/steam/apps/920001/library_600x900.jpg': png(12, 18, (90, 10, 90)), '/ms/film.png': png(12, 18, (33, 66, 99))}
 
         class Handler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
@@ -251,6 +253,25 @@ class Stores:
                         {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
                         {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/poster.png')},
                         {'ImagePurpose': 'SuperHeroArt', 'Uri': stores.url('/ms/hero.png')}]}]}]}).encode(), 'application/json'
+                elif path == '/ms/lookup' and 'value=MadeUp.FilmNight_aaaabbbbcccc3' in self.path:
+                    body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
+                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
+                        {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/film.png')}]}]}]}).encode(), 'application/json'
+                elif path == '/ms/lookup':
+                    # An app the store shows with a logo only.
+                    body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
+                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')}]}]}]}).encode(), 'application/json'
+                elif path == '/steamitems':
+                    asked = json.loads(urllib.parse.unquote(self.path.split('input_json=')[1]))['ids'][0]['appid']
+                    assets = {910002: {'asset_url_format': 'steam/apps/910002/${FILENAME}?t=1', 'library_capsule': 'abc/library_600x900.jpg'},
+                              920001: {'asset_url_format': 'steam/apps/920001/${FILENAME}?t=1', 'library_capsule': 'library_600x900.jpg'}}.get(asked)
+                    body, kind = json.dumps({'response': {'store_items': [{'appid': asked, 'assets': assets}] if assets else []}}).encode(), 'application/json'
+                elif path == '/steamsearch':
+                    # As Steam's search answers: an add-on and another release first, then the game.
+                    body, kind = json.dumps({'total': 3, 'items': [
+                        {'type': 'app', 'id': 920003, 'name': 'Desert Run - Night Pack'},
+                        {'type': 'app', 'id': 920002, 'name': 'Desert Run 2'},
+                        {'type': 'app', 'id': 920001, 'name': 'Desert Run\u2122 Enhanced Edition'}]}).encode(), 'application/json'
                 elif path == '/gog/1900000001':
                     # A box front, and no background.
                     body, kind = json.dumps({'_links': {'boxArtImage': {'href': stores.url('/gog/box.png')}}}).encode(), 'application/json'
@@ -279,8 +300,8 @@ class Stores:
             {'id': 'itemelse', 'title': 'Not installed', 'keyImages': [{'type': 'DieselGameBoxTall', 'url': self.url('/epic/else.png')}]}]
         write(os.path.join(pc, 'ProgramData', 'Epic', 'EpicGamesLauncher', 'Data', 'Catalog', 'catcache.bin'),
               base64.b64encode(json.dumps(catalogue).encode()))
-        write(os.path.join(pc, 'endpoints.txt'), 'microsoft\t%s\ngog\t%s\nsteam\t%s\n' % (
-            self.url('/ms/lookup?value='), self.url('/gog/'), self.url('/steam/')))
+        write(os.path.join(pc, 'endpoints.txt'), 'microsoft\t%s\ngog\t%s\nsteam\t%s\nsteamitems\t%s\nsteamsearch\t%s\n' % (
+            self.url('/ms/lookup?value='), self.url('/gog/'), self.url('/steam/'), self.url('/steamitems?input_json='), self.url('/steamsearch?term=')))
 
 
 def test_covers(t, app, stores):
@@ -293,18 +314,25 @@ def test_covers(t, app, stores):
     xbox = art('xbox', 'MadeUp.SkyIslands_aaaabbbbcccc1')
     t.check('an Xbox app game\'s cover is the poster Microsoft\'s catalogue names', xbox['bytes'] == len(stores.pictures['/ms/poster.png']), str(xbox))
     t.check('and its backdrop the wide art', art('xbox', 'MadeUp.SkyIslands_aaaabbbbcccc1', 'background')['bytes'] == len(stores.pictures['/ms/hero.png']))
-    t.check('the catalogue was asked once for both', len([p for p in stores.asked if p.startswith('/ms/lookup')]) == 1, str(stores.asked))
+    t.check('the catalogue was asked once for both', len([p for p in stores.asked if p.startswith('/ms/lookup') and 'SkyIslands' in p]) == 1, str(stores.asked))
+    film = art('store', 'MadeUp.FilmNight_aaaabbbbcccc3')
+    t.check('a Microsoft Store app with a poster there gets it', film['bytes'] == len(stores.pictures['/ms/film.png']), str(film))
+    t.check('one with only a logo there keeps its own', art('store', 'MadeUp.Kodi_aaaabbbbcccc2')['found'] and
+            art('store', 'MadeUp.Kodi_aaaabbbbcccc2')['bytes'] == 0)
     t.check('a GOG game\'s cover is the box art GOG\'s catalogue names', art('gog', '1900000001')['bytes'] == len(stores.pictures['/gog/box.png']))
     t.check('and it has no backdrop there', art('gog', '1900000001', 'background')['bytes'] == 0)
     steam = art('steam', '910002')
-    t.check('a Steam game with no cover in Steam\'s folder gets Steam\'s', steam['bytes'] == len(stores.pictures['/steam/910002/library_600x900.jpg']), str(steam))
-    t.check('a launcher with nowhere to ask is asked nothing', art('rockstar', 'Desert Run')['bytes'] == 0 and not [p for p in stores.asked if 'Desert' in p])
+    t.check('a Steam game with no cover in Steam\'s folder gets the one Steam\'s catalogue names', steam['bytes'] == len(stores.pictures['/steam/steam/apps/910002/abc/library_600x900.jpg']), str(steam))
+    rockstar = art('rockstar', 'Desert Run')
+    t.check('a Rockstar game gets the cover of the game Steam has under its name, not an add-on\'s or a sequel\'s',
+            rockstar['found'] and rockstar['bytes'] == len(stores.pictures['/steam/steam/apps/920001/library_600x900.jpg']), str(rockstar))
+    t.check('Steam was asked for it by its name', any(p.startswith('/steamsearch?term=Desert%20Run') for p in stores.asked), str(stores.asked))
     asked = len(stores.asked)
     again = art('epic', 'pier')
     t.check('a cover fetched is kept, not fetched again', again['bytes'] == epic['bytes'] and len(stores.asked) == asked, str(stores.asked[asked:]))
     art('gog', '1900000001', 'background')
     t.check('and one a store hasn\'t got isn\'t asked for again', len(stores.asked) == asked, str(stores.asked[asked:]))
-    t.check('nothing failed', again['failed'] == 0 and again['fetched'] >= 6, str(again))
+    t.check('nothing failed', again['failed'] == 0 and again['fetched'] >= 8, str(again))
     # The tiles asked for theirs themselves: the cover is drawn on the game's own page.
     app.call('ui.navigate', 'hub')
 

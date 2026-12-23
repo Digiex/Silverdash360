@@ -176,7 +176,7 @@ namespace Silverdash360.Debugging
             commands.Add("pc.covers", "", "Each source's games: how many there are, how many have a cover the launcher keeps on this PC, and how many a cover from its servers, fetched now where it isn't kept (which takes a while).", r =>
             {
                 JsonObject sources = new JsonObject();
-                foreach (IGrouping<string, Services.Sources.PcGame> source in ExecutableScanner.Games.Where(g => !g.IsApp).GroupBy(g => g.Source))
+                foreach (IGrouping<string, Services.Sources.PcGame> source in ExecutableScanner.Games.Where(g => !g.IsApp || g.Source == "store").GroupBy(g => g.Source))
                 {
                     int local = source.Count(g => g.Cover != null && System.IO.File.Exists(g.Cover));
                     int online = source.Count(g => !(g.Cover != null && System.IO.File.Exists(g.Cover)) && PcOnlineArt.Image(g, true) != null);

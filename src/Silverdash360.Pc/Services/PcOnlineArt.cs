@@ -3,10 +3,14 @@
 //
 //   Epic            the addresses in the launcher's own catalogue on this PC (EpicSource), on Epic's servers
 //   Xbox app        Microsoft's catalogue, asked about the package's family name: its poster and its wide art
+//   Microsoft Store the same, for an app that has a poster or box art there
 //   GOG             GOG's catalogue, asked about the game's number: its box art and background
-//   Steam           Steam's servers, by the game's number, when Steam's own folder has no cover of it
+//   Steam           Steam's catalogue, by the game's number, when Steam's own folder has no cover of it
+//   Rockstar, EA,   their launchers have no catalogue that answers without an account, so Steam's is searched for
+//   Ubisoft         the game's name, and the cover is the one of the game there with the same name
 //
-// What's asked is the game's id at its own store, of that store, and nothing else. A picture is kept in Data
+// What's asked is the game's id at its own store, of that store, and nothing else; of the last three, the game's
+// name, of Steam. A picture is kept in Data
 // (PcArt\<source>\<id>\), so it's fetched once; a game with none isn't asked about again for a week, and after a
 // request that failed nothing is asked for a minute. Nothing is asked while the debug server's net.offline is on.
 using System;
@@ -38,7 +42,19 @@ namespace Silverdash360.Services
         // The addresses, each with what the tests put in their place (PcEnvironment.Endpoint).
         private const string MicrosoftLookup = "https://displaycatalog.mp.microsoft.com/v7.0/products/lookup?alternateId=PackageFamilyName&market=US&languages=en-US&fieldsTemplate=Details&value=";
         private const string GogProduct = "https://api.gog.com/v2/games/";
-        private const string SteamImages = "https://shared.steamstatic.com/store_item_assets/steam/apps/";
+        private const string SteamImages = "https://shared.steamstatic.com/store_item_assets/";
+        private const string SteamItems = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=";
+        private const string SteamSearch = "https://store.steampowered.com/api/storesearch/?cc=us&l=en&term=";
+
+        // The sources whose games are looked for at Steam by their names.
+        private static readonly string[] ByName = { "rockstar", "ea", "ubisoft" };
+
+        // Words that tell one release of a game from another, which the launchers and Steam don't agree on.
+        private static readonly HashSet<string> EditionWords = new HashSet<string>
+        {
+            "edition", "enhanced", "legacy", "definitive", "remastered", "complete", "standard", "deluxe", "ultimate", "gold", "premium",
+            "goty", "game", "of", "the", "year", "hd", "anniversary", "digital", "pc",
+        };
 
         private static readonly object sync = new object();
         private static HttpClient client;
@@ -79,7 +95,7 @@ namespace Silverdash360.Services
         /// <summary>A game's cover or backdrop, kept or fetched now; null for none. Blocks.</summary>
         public static byte[] Image(PcGame game, bool cover)
         {
-            if (game.IsApp || string.IsNullOrEmpty(game.Id) || !Known(game))
+            if ((game.IsApp && game.Source != "store") || string.IsNullOrEmpty(game.Id) || !Known(game))
             {
                 return null;
             }
@@ -137,7 +153,8 @@ namespace Silverdash360.Services
         // Whether there's somewhere to ask about a source's game.
         private static bool Known(PcGame game)
         {
-            return game.CoverUrl != null || game.BackgroundUrl != null || game.Source == "xbox" || game.Source == "gog" || game.Source == "steam";
+            return game.CoverUrl != null || game.BackgroundUrl != null || game.Source == "xbox" || game.Source == "store" || game.Source == "gog" ||
+                   game.Source == "steam" || ByName.Contains(game.Source);
         }
 
         // Where a picture is: what the source said, or what the store's catalogue says (asked once for both pictures and
@@ -151,14 +168,6 @@ namespace Silverdash360.Services
                 return given;
             }
             PcEnvironment pc = PcEnvironment.Current;
-            if (game.Source == "steam")
-            {
-                return pc.Endpoint("steam", SteamImages) + game.Id + (cover ? "/library_600x900.jpg" : "/library_hero.jpg");
-            }
-            if (game.Source != "xbox" && game.Source != "gog")
-            {
-                return null;
-            }
             string links;
             lock (AppStorage.Lock)
             {
@@ -166,9 +175,12 @@ namespace Silverdash360.Services
             }
             if (links == null)
             {
-                string[] found = game.Source == "xbox"
+                string[] found = game.Source == "xbox" || game.Source == "store"
                     ? Microsoft(pc.Endpoint("microsoft", MicrosoftLookup) + Uri.EscapeDataString(game.Id), out status)
-                    : Gog(pc.Endpoint("gog", GogProduct) + Uri.EscapeDataString(game.Id), out status);
+                    : game.Source == "gog" ? Gog(pc.Endpoint("gog", GogProduct) + Uri.EscapeDataString(game.Id), out status)
+                    : game.Source == "steam" ? Steam(pc, game.Id, out status)
+                    : ByName.Contains(game.Source) ? SteamByName(pc, game.Name, out status)
+                    : new string[2];
                 if (found == null)
                 {
                     return null;
@@ -239,6 +251,111 @@ namespace Silverdash360.Services
         private static string Sized(string address, int width)
         {
             return address == null || address.Contains("?") || !address.Contains("store-images") ? address : address + "?w=" + width + "&q=85";
+        }
+
+        // Steam's catalogue: where its servers have a game's tall cover and its wide picture, which newer games have
+        // under names of their own.
+        private static string[] Steam(PcEnvironment pc, string id, out int status)
+        {
+            uint app;
+            if (!uint.TryParse(id, out app))
+            {
+                status = 404;
+                return new string[2];
+            }
+            string ask = "{\"ids\":[{\"appid\":" + app + "}],\"context\":{\"country_code\":\"US\",\"language\":\"english\"},\"data_request\":{\"include_assets\":true}}";
+            byte[] body = Get(pc.Endpoint("steamitems", SteamItems) + Uri.EscapeDataString(ask), out status);
+            if (body == null)
+            {
+                return status == 404 ? new string[2] : null;
+            }
+            using (JsonDocument document = JsonDocument.Parse(body))
+            {
+                JsonElement response, items, assets;
+                if (!document.RootElement.TryGetProperty("response", out response) || response.ValueKind != JsonValueKind.Object ||
+                    !response.TryGetProperty("store_items", out items) || items.ValueKind != JsonValueKind.Array)
+                {
+                    return new string[2];
+                }
+                foreach (JsonElement item in items.EnumerateArray())
+                {
+                    if (item.ValueKind != JsonValueKind.Object || !item.TryGetProperty("assets", out assets) || assets.ValueKind != JsonValueKind.Object)
+                    {
+                        continue;
+                    }
+                    string format = Text(assets, "asset_url_format");
+                    if (format == null || !format.Contains("${FILENAME}"))
+                    {
+                        continue;
+                    }
+                    string images = pc.Endpoint("steam", SteamImages);
+                    string cover = Text(assets, "library_capsule"), background = Text(assets, "library_hero");
+                    return new[]
+                    {
+                        cover != null ? images + format.Replace("${FILENAME}", cover) : null,
+                        background != null ? images + format.Replace("${FILENAME}", background) : null,
+                    };
+                }
+            }
+            return new string[2];
+        }
+
+        // A game of a launcher with no catalogue to ask: the game Steam's search finds under the same name, when
+        // there is one. Add-ons and other games that only begin alike aren't taken.
+        private static string[] SteamByName(PcEnvironment pc, string name, out int status)
+        {
+            name = Spelled(name);
+            string wanted = Plain(name);
+            if (wanted.Length == 0)
+            {
+                status = 404;
+                return new string[2];
+            }
+            byte[] body = Get(pc.Endpoint("steamsearch", SteamSearch) + Uri.EscapeDataString(name), out status);
+            if (body == null)
+            {
+                return status == 404 ? new string[2] : null;
+            }
+            string id = null;
+            using (JsonDocument document = JsonDocument.Parse(body))
+            {
+                JsonElement items, number;
+                if (document.RootElement.ValueKind == JsonValueKind.Object && document.RootElement.TryGetProperty("items", out items) &&
+                    items.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement item in items.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Object && Text(item, "type") == "app" && Plain(Text(item, "name") ?? "") == wanted &&
+                            item.TryGetProperty("id", out number) && number.ValueKind == JsonValueKind.Number)
+                        {
+                            id = number.GetRawText();
+                            break;
+                        }
+                    }
+                }
+            }
+            return id != null ? Steam(pc, id, out status) : new string[2];
+        }
+
+        // A launcher's short name for a series spelled out, as Steam has it.
+        private static string Spelled(string name)
+        {
+            foreach (string[] series in new[] { new[] { "GTA", "Grand Theft Auto" }, new[] { "RDR", "Red Dead Redemption" } })
+            {
+                if (name.StartsWith(series[0], StringComparison.OrdinalIgnoreCase) && (name.Length == series[0].Length || !char.IsLetterOrDigit(name[series[0].Length])))
+                {
+                    return series[1] + name.Substring(series[0].Length);
+                }
+            }
+            return name;
+        }
+
+        /// <summary>A game's name as it's compared: its letters and digits in lower case, without the marks and the words that name an edition.</summary>
+        public static string Plain(string name)
+        {
+            string[] words = new string(name.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : c == '\'' || c == '\u2019' ? '\0' : ' ').ToArray())
+                .Replace("\0", "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            return string.Join(" ", words.Where(w => !EditionWords.Contains(w)).ToArray());
         }
 
         private static string[] Gog(string url, out int status)
