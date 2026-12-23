@@ -442,6 +442,66 @@ adkmedia.dll but nothing was found that loads it by then), physical allocations 
 After a tour the virtual pages are 141 MB and 264 MB is free. Trimming the framework's assemblies would break
 plugins, which are compiled against all of it.
 
+### A third round: the first scroll (2026-12-23)
+
+The first scroll of a shelf was slow in most runs and fine in some, which the second round couldn't explain. The
+runs differed in one count: three or four collections of the whole heap during a slow scroll, none during a fast
+one. The host can now list a run's collections with what asked for each (`env:XSDK_GC_LOG=1` in app.txt;
+dotnet-runtime-xenon's CONSOLE.md, "Collections listed"), and it said "LOS overflow" every 0.4 s: 18 MB of large
+objects allocated, 280 of them `byte[65536]`. A count of the stacks that allocate arrays of that size
+(`env:XSDK_ALLOC_TRACE=65552`) named `FileStream`'s buffer: `XboxFileSystem.OpenStream` opened every file with a
+64 KB buffer, and the readers of Aurora's and NXE's art open a file for each picture. An array of 8 000 bytes or more
+is a large object, freed only by a collection of everything, and each of those stopped the app twice for 15-40 ms.
+
+`OpenStream` now reads through a buffer borrowed from `ArrayPool<byte>.Shared` and given back when the stream is
+closed (`PooledReadStream`). The same host with and without it, the first scroll of apps right after its section is
+switched to, runs in turn:
+
+| | before | after |
+|---|---|---|
+| ms a frame, 1080p (4 runs each) | 28.4, 32.1, 31.2, 29.7 | 23.4, 24.1, 20.5, 20.4 |
+| frames over 50 ms | 7, 7, 10, 6 | 2, 1, 0, 1 |
+| collections of the whole heap during it | 4, 4, 4, 3 | 0, 0, 0, 0 |
+| ms a frame, 640x480 (3 runs each) | 19.1, 28.5, 28.5 | 19.2, 19.2, 19.4 |
+| collections of the whole heap before the hub | 3-4 | 2 |
+
+What's left of a first scroll over a warm one (16.7-16.9 ms) is the tiles being made and drawn for the first time,
+and one collection of the nursery, 20-35 ms.
+
+The other lead, code from the JIT on the render thread, came to nothing: a launch that scrolls both shelves and
+switches sections compiles 8 methods that an idle one doesn't, 0.7 KB, seven of them the test's own. The profile
+already has what a scroll runs; the 3% was code compiled at the start (433 methods, 230 KB, 143 of them System.Net's
+for the debug server) being run.
+
+Tried and left out: a nursery of 1 or 2 MB instead of 4 (its collections stop the app for 7-10 or 12-20 ms, but
+there are more of them and more gets promoted: 24 ms a frame); `GC.AddMemoryPressure`'s budget raised (the
+collections weren't its).
+
+**Against the build from before the first round**, both on the devkit in one session at 1080p, the same Data folder:
+
+| | before the three rounds | now |
+|---|---|---|
+| `main` to the first frame, no debug server (3 launches) | 4.04-4.06 s | 3.02-3.12 s |
+| launch to the hub drawn, with the debug server (3 launches) | 5.38-5.51 s | 4.69-4.73 s |
+| memory free at the hub | 297.9 MB | 303.7 MB |
+| memory free after a tour of the pages and shelves | 195.1 MB | 240.1 MB |
+| the suite's apps shelf, scrolled right after its section is switched to: ms a frame / 95th / frames over 50 ms | 24.3 / 77 / 8 | 20.7 / 41 / 2 |
+| the suite's games shelf: ms a frame / 95th | 18.6 / 28 | 18.4 / 30 |
+| a title's page opened | 493 ms | 478 ms |
+| all six suites | | 78 passed, 0 failed, 8 skipped |
+
+**Memory at the hub, in full** (the kernel counts 88 MB of virtual pages, 47 MB of images, 60 MB physical, 11 MB of
+stacks; 296 MB free):
+
+- The C heap is 25 MB with nothing free in it, and 20 MB more in blocks of 256 KB and up, which xsdk maps apart:
+  Skia, the fonts, HarfBuzz, the runtime's own structures. Not broken down further.
+- The collector has 31 MB for 15 MB of live objects (a 4 MB nursery, and room the last collection freed), and a card
+  table of 8 MB: a fixed cost of the runtime on this console (CONSOLE.md says why it wasn't cut).
+- The images are `default.xex`, 30.2 MB in memory against 20.7 MB as a file, and the .ni.dll files, 16.8 MB. The
+  10 MB the second round couldn't place is the XEX's own: 8 MB of it the JIT's pool, of which a launch uses 0.6 MB
+  and a tour with the suites 1.5-1.9 MB. `Adk360AotJitPool` could make it 4 MB; it stays 8, since a full pool ends
+  the app and plugins' code goes there too. adkmedia.dll isn't loaded until something plays.
+
 ## XAML layouts (2026-12-10)
 
 The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the

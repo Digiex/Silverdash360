@@ -186,6 +186,26 @@ namespace Silverdash360.Debugging
                 });
             }
 #endif
+#if !SILVERDASH_PC
+            // The host's own count: the C heap (Skia, fonts, the runtime's own structures), its large blocks, which
+            // are mapped apart from it, and the collector's heap.
+            try
+            {
+                long[] host = new long[6];
+                if (xsdk_host_memory(host, host.Length) >= 6)
+                {
+                    result.Add("host", new JsonObject
+                    {
+                        { "cHeapBytes", host[0] }, { "cHeapUsedBytes", host[1] }, { "cHeapFreeBytes", host[2] },
+                        { "gcHeapBytes", host[3] }, { "gcUsedBytes", host[4] }, { "cHeapMappedBytes", host[5] },
+                    });
+                }
+            }
+            catch (EntryPointNotFoundException)
+            {
+                // A host older than the function.
+            }
+#endif
             using (NativeBuffer stats = new NativeBuffer(104))
             {
                 stats.SetU32(0, 104);
@@ -201,6 +221,11 @@ namespace Silverdash360.Debugging
             }
             return result;
         }
+
+#if !SILVERDASH_PC
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int xsdk_host_memory(long[] values, int count);
+#endif
 
         private static JsonObject Section(NativeBuffer stats, int o)
         {

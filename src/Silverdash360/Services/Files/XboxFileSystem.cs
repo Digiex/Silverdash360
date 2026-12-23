@@ -262,7 +262,7 @@ namespace Silverdash360.Services.Files
         {
             try
             {
-                return new TranslatedStream(new FileStream(NetPath(path), FileMode.Open, FileAccess.Read, FileShare.Read, StreamBuffer), path);
+                return new PooledReadStream(new FileStream(NetPath(path), FileMode.Open, FileAccess.Read, FileShare.Read, 1), path);
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
@@ -297,6 +297,119 @@ namespace Silverdash360.Services.Files
                 : e.HResult == NoSpace ? Core.Strings.Get("FileSystem.DriveFull")
                 : Core.Strings.Format("FileSystem.Error", path, e.HResult);
             return new IOException(message, e);
+        }
+
+        // A file read through a buffer of StreamBuffer bytes that is borrowed and given back, with its errors Translated.
+        // A FileStream makes its own buffer anew for every file: 64 KB is a large object to the collector, and the art
+        // of a shelf's tiles, a file opened for each picture, made 18 MB of them every 0.4 s of a first scroll, each
+        // time a collection of the whole heap that stopped the app twice for 15-40 ms.
+        private sealed class PooledReadStream : Stream
+        {
+            private readonly FileStream file;
+            private readonly string path;
+            private readonly long length;
+            private byte[] buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(StreamBuffer);
+            // The buffer holds the file's bytes from bufferStart, buffered of them.
+            private long bufferStart;
+            private int buffered;
+            private long position;
+
+            public PooledReadStream(FileStream file, string path)
+            {
+                this.file = file;
+                this.path = path;
+                length = file.Length;
+            }
+
+            public override bool CanRead { get { return true; } }
+            public override bool CanSeek { get { return true; } }
+            public override bool CanWrite { get { return false; } }
+            public override long Length { get { return length; } }
+
+            public override long Position
+            {
+                get { return position; }
+                set
+                {
+                    ArgumentOutOfRangeException.ThrowIfNegative(value);
+                    position = value;
+                }
+            }
+
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                return Read(buffer.AsSpan(offset, count));
+            }
+
+            public override int Read(Span<byte> target)
+            {
+                ObjectDisposedException.ThrowIf(buffer == null, this);
+                if (target.Length == 0 || position >= length)
+                {
+                    return 0;
+                }
+                try
+                {
+                    if (position < bufferStart || position >= bufferStart + buffered)
+                    {
+                        file.Position = position;
+                        // As much as the buffer holds or more goes straight to the caller.
+                        if (target.Length >= buffer.Length)
+                        {
+                            int direct = file.Read(target);
+                            position += direct;
+                            return direct;
+                        }
+                        bufferStart = position;
+                        buffered = 0;
+                        buffered = file.Read(buffer, 0, buffer.Length);
+                        if (buffered == 0)
+                        {
+                            return 0;
+                        }
+                    }
+                }
+                catch (IOException e)
+                {
+                    throw Translated(e, path);
+                }
+                int at = (int)(position - bufferStart);
+                int count = Math.Min(target.Length, buffered - at);
+                buffer.AsSpan(at, count).CopyTo(target);
+                position += count;
+                return count;
+            }
+
+            public override long Seek(long offset, SeekOrigin origin)
+            {
+                Position = origin == SeekOrigin.Begin ? offset : origin == SeekOrigin.Current ? position + offset : length + offset;
+                return position;
+            }
+
+            public override void Flush()
+            {
+            }
+
+            public override void SetLength(long value)
+            {
+                throw new NotSupportedException();
+            }
+
+            public override void Write(byte[] buffer, int offset, int count)
+            {
+                throw new NotSupportedException();
+            }
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing && buffer != null)
+                {
+                    System.Buffers.ArrayPool<byte>.Shared.Return(buffer);
+                    buffer = null;
+                    file.Dispose();
+                }
+                base.Dispose(disposing);
+            }
         }
 
         // A FileStream whose errors are Translated, for those of a read or write that reach the screen (a store install's).
