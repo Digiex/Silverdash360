@@ -320,6 +320,59 @@ The layouts are XAML since 2026-12-10 ("XAML layouts", below), and the profile w
 again after larger changes, as the ADK's docs say. A build without `-Aot` still runs; it just
 starts in 18 s.
 
+## Speed and memory (2026-12-23)
+
+A round of measuring on the devkit at 1080p, each change kept only if the console showed it. The launch is XBDM's
+start of `default.xex` to the hub drawn, asked over the debug server, which the tests turn on with a `debug-server`
+file and which itself takes 0.26 s of the start (`DebugServer.Apply`, its sockets through the JIT) that a start
+without it doesn't have.
+
+| | before | after |
+|---|---|---|
+| launch to the hub drawn (5 interleaved launches each) | 5.42 s (5.42-5.45) | 5.30 s (5.25-5.40) |
+| `main` to the first frame presented | 4.33 s | 4.21 s |
+| memory available at the hub | 283 MB | 285 MB |
+| memory available after a tour of the pages | 188 MB | 232 MB |
+| physical memory in use at the hub / after the tour | 59 / 101 MB | 51 / 55 MB |
+| games shelf, 40 steps and back, first pass / warm | 19.5 / 17.0 ms a frame | 19.5 / 17.0 |
+| the performance suite | 8 passed | 8 passed |
+| the api, functional, plugins, media and formats suites | not run | 70 passed, 8 skipped |
+| package | 80.5 MB, 188 files | the same |
+
+What changed:
+
+- **Skia's unused textures are given back** (the kit's `XsdkGpu.PurgeUnusedAfterMs`, ten seconds; Xbox360ADK
+  docs\console-runs.md, "Skia's unused textures given back"). Every cover of every page visited used to stay on the GPU
+  until 64 MB of them were held: 47 MB after a tour, 11 MB now. Scrolling and opening a title's page measured the
+  same with it off, at 10 s and at 60 s (games 18.5-18.8 ms a frame, the page 470-575 ms either way).
+- **The images load on a thread** while the host puts the splash up (dotnet-runtime-xenon's CONSOLE.md, "Loaded on a
+  thread"): 0.1 s.
+- **SharpCompress isn't touched at the start.** `StoreInstaller`'s static registry read SharpCompress.dll (2.5 MB) and
+  ran its set-up through the JIT at every start, 183 methods and 222 KB of the JIT's pool; it's made when an archive
+  is first read. The step it was in went from 161 to 124 ms.
+- **A stale image no longer goes unnoticed.** The kit cached an image by its own assembly only, so a change to
+  Adk360.Platform that left Adk360.Controls.dll the same kept that one's old image, which Mono then doesn't use: the
+  hub came 0.6 s later (5.93 s) with nothing in the log but 128 KB more in the JIT's pool. The first frame's log line
+  now counts the collections so far (3, 1 of the whole heap; 4 and 2 in such a build), and the debug server's
+  `memory` gives them and Skia's cache.
+
+Tried and left out, with what the console showed:
+
+- Opening the log file on a thread of its own: the 140 ms `LogFile.Start` takes is the first use of the file code,
+  not the drive, and the next step paid it instead (5.40 s against 5.34).
+- A nursery of 8 or 16 MB and stacks of 256 KB (Xbox360ADK docs\console-runs.md, "The nursery and the stacks, left as
+  they are").
+- Starting .NET before the images are all loaded (CONSOLE.md, as above): 24 ms.
+- Compressed XEX files: a second faster from a slow USB stick, 0.76 s slower from the hard drive (Xbox360ADK
+  docs\console-runs.md, "From a slow drive").
+
+Where a start's time is now, from `main` (ms): .NET started 600, `Silverdash360.dll` opened 840, `XboxApp.Run` 1120
+(of the 280 between, the log file 140 and the language 100), Avalonia set up 1560, `Dashboard.Start` 1700, the
+services 1830, the hub made 2340, `Dashboard.Start` done 2600 (the debug server 260 of that), the window made 2910
+and shown 3370, the first frame begun 3890 and presented 4210. Before `main` the console loads the XEX for 1.1 s.
+Most of each step is AOT code run for the first time (methods looked up, classes set up), not the drive: moving work
+between steps or threads doesn't shorten it.
+
 ## XAML layouts (2026-12-10)
 
 The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the
