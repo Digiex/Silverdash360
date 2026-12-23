@@ -92,7 +92,7 @@ namespace Silverdash360.Debugging
             commands.Add("ui.screenshot", "[name]",
                          "Reads the next frame back into " + ScreenshotFolder + "/<name>.argb in the data folder (" + ScreenshotName +
                          " by default), for FTP: its pixels a row at a time at the size drawn, four bytes each, alpha, red, green " +
-                         "and blue (tools/screenshot.py makes a PNG of it).", Screenshot);
+                         "and blue (tools/screenshot.py makes a PNG of it). On a PC, also without a window, <name>.png: the window's contents drawn again.", Screenshot);
             commands.Add("ui.exit", "[code]", "Ends the run, as Back and Start held do: the log is written out and a devkit run's fetched.",
                          r => { int code = r.Int(0, 0); UiThread.Invoke(() => XboxApp.Exit(code)); return new JsonObject { { "exiting", code } }; });
             commands.Add("ui.textbench", "[text] [count] [width]",
@@ -140,6 +140,47 @@ namespace Silverdash360.Debugging
             {
                 throw new DebugException("A name is a file name, without a folder or an extension.");
             }
+#if SILVERDASH_PC
+            // A PC has no frame of the console's GPU to read back: the window's contents are drawn again into a
+            // picture, also in a run without a window (--headless), and kept as a PNG.
+            {
+                int began = Environment.TickCount;
+                byte[] png = null;
+                int width = 0, height = 0;
+                UiThread.Invoke(() =>
+                {
+                    TopLevel top = TopLevel.GetTopLevel(XboxApp.Overlay);
+                    if (top == null || top.ClientSize.Width < 1 || top.ClientSize.Height < 1)
+                    {
+                        return;
+                    }
+                    width = (int)top.ClientSize.Width;
+                    height = (int)top.ClientSize.Height;
+                    using (Avalonia.Media.Imaging.RenderTargetBitmap picture =
+                           new Avalonia.Media.Imaging.RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96)))
+                    using (System.IO.MemoryStream stream = new System.IO.MemoryStream())
+                    {
+                        picture.Render(top);
+                        picture.Save(stream);
+                        png = stream.ToArray();
+                    }
+                });
+                if (png == null)
+                {
+                    throw new DebugException("Nothing is drawn to read back.");
+                }
+                string kept = ScreenshotFolder + "/" + name + ".png";
+                if (!AppStorage.WriteBytes(kept, png, null))
+                {
+                    throw new DebugException("Couldn't write " + kept + ".");
+                }
+                return new JsonObject
+                {
+                    { "path", AppStorage.Folder + "/" + kept }, { "width", width }, { "height", height }, { "png", true },
+                    { "ms", Environment.TickCount - began },
+                };
+            }
+#else
             XsdkGpu gpu = XboxApp.Gpu;
             if (gpu == null || !gpu.HasDisplay)
             {
@@ -193,6 +234,7 @@ namespace Silverdash360.Debugging
                 { "drawMs", drawn },
                 { "ms", Environment.TickCount - start },
             };
+#endif
         }
 
         private object MotionSettings(DebugRequest request)

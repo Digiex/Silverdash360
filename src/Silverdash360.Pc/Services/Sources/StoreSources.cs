@@ -260,9 +260,21 @@ namespace Silverdash360.Services.Sources
             }
         }
 
-        /// <summary>The largest file of the pictures the manifest names for an app's logo; null when there's none.</summary>
+        /// <summary>
+        /// The picture of an app's logo to show large, of the ones its manifest names. The app list's 256 pixel one
+        /// when there is one: the icon alone, edge to edge, where a tile's logo is a small mark in the middle of an
+        /// empty square. Else the largest file. Null when there's none.
+        /// </summary>
         public static string Largest(string root, string logo, string[] others)
         {
+            foreach (string relative in others ?? new string[0])
+            {
+                string icon = Picture(root, relative);
+                if (icon != null && System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(icon), @"\.targetsize-(256|[3-9]\d\d)[._]", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                {
+                    return icon;
+                }
+            }
             string best = null;
             long size = -1;
             foreach (string relative in new[] { logo }.Concat(others ?? new string[0]))

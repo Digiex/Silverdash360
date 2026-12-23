@@ -76,7 +76,9 @@ def package(root, registry, name, publisher_id, app_id, display, capabilities=''
     full = '%s_1.0.0.0_x64__%s' % (name, publisher_id)
     folder = os.path.join(root, 'WindowsApps', full)
     write(os.path.join(folder, 'Assets', 'Logo.png'), png())
-    # The app list's logo, which has the largest picture of the app.
+    # A tile's logo at twice the size, a larger file than any other: a small mark in an empty square.
+    write(os.path.join(folder, 'Assets', 'Logo.scale-200.png'), png(80, 80, (9, 9, 9)) + b'\x00' * 4096)
+    # The app list's logo, which has the icon alone at 256 pixels.
     write(os.path.join(folder, 'Assets', 'List.targetsize-16.png'), png(4, 4))
     write(os.path.join(folder, 'Assets', 'List.targetsize-256.png'), png(64, 64, (1, 2, 3)) + b'\x00' * 64)
     write(os.path.join(folder, 'AppxManifest.xml'), '''<?xml version="1.0" encoding="utf-8"?>
@@ -342,6 +344,10 @@ def test_covers(t, app, stores, data):
     t.check('a cover fetched is kept, not fetched again', again['bytes'] == epic['bytes'] and len(stores.asked) == asked, str(stores.asked[asked:]))
     art('gog', '1900000001', 'background')
     t.check('and one a store hasn\'t got isn\'t asked for again', len(stores.asked) == asked, str(stores.asked[asked:]))
+    shot = app.call('ui.screenshot', 'test')
+    file = os.path.join(data, 'Screenshots', 'test.png')
+    t.check('ui.screenshot keeps a PNG of what\'s shown, without a window too',
+            shot.get('png') and os.path.exists(file) and open(file, 'rb').read(8) == b'\x89PNG\r\n\x1a\n' and shot['width'] >= 640, str(shot))
     t.check('nothing failed', again['failed'] == 0 and again['fetched'] >= 8, str(again))
 
     def age(source, id):
@@ -404,7 +410,7 @@ def test_sources(t, exe, pc, data, expected):
     launchers = sorted(k[2] for k in found if k[1] == 'app' and k[0] != 'store')
     t.check('the launchers themselves are listed as apps',
             all(name in launchers for name in ('Steam', 'Steam Big Picture', 'Epic Games Launcher', 'Xbox')), str(launchers))
-    t.check('a packaged app\'s icon is the largest of its logos', 'List.targetsize-256.png' in found.get(('xbox', 'app', 'Xbox'), {}).get('line', ''),
+    t.check('a packaged app\'s icon is its app list logo at 256 pixels, not a larger tile', 'List.targetsize-256.png' in found.get(('xbox', 'app', 'Xbox'), {}).get('line', ''),
             str(found.get(('xbox', 'app', 'Xbox'))))
     t.check('a Steam game has the cover Steam keeps', 'library_600x900.jpg' in found.get(('steam', 'game', 'Moon Base'), {}).get('art', ''),
             str(found.get(('steam', 'game', 'Moon Base'))))
