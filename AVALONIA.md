@@ -366,6 +366,16 @@ Tried and left out, with what the console showed:
 - Compressed XEX files: a second faster from a slow USB stick, 0.76 s slower from the hard drive (Xbox360ADK
   docs\console-runs.md, "From a slow drive").
 
+**Scrolling wasn't made faster, and a trace says where its time is.** A shelf already scrolled runs at the display's
+60 frames a second: 16.7-17.4 ms a frame on both shelves, the UI thread 5 ms of a tick and the render 12. The first
+pass through a shelf is 45-55 frames a second (apps 21.1-22.2 ms a frame, games 18.6), with nothing over 50 ms when
+the shelf has been on screen a second or two, and one frame of 65 ms when it's scrolled the moment its section is
+switched to. Each tick of that pass makes tiles: 6 ms in the step, 5-9 in the layout it asks for, 17-23 ms of UI in
+all, and 19-31 ms of render for the covers drawn for the first time. Forty steps made 49 tiles in 162 ms and 181 text
+layouts in 152 ms, with one young collection and no full one. The performance suite scrolls apps right after games
+and right after the switch, which is where its 7-10 frames over 50 ms come from; they vary from run to run (1 to 10).
+What would shorten the first pass is tiles and their text made further ahead while nothing moves, which wasn't tried.
+
 Where a start's time is now, from `main` (ms): .NET started 600, `Silverdash360.dll` opened 840, `XboxApp.Run` 1120
 (of the 280 between, the log file 140 and the language 100), Avalonia set up 1560, `Dashboard.Start` 1700, the
 services 1830, the hub made 2340, `Dashboard.Start` done 2600 (the debug server 260 of that), the window made 2910
