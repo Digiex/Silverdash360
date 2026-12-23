@@ -378,10 +378,10 @@ native image is compiled at a start.
   saying why. A shell that's made again isn't told that the one before is gone: what that one subscribed to stays
   subscribed, so a shell shouldn't do lasting work from events alone.
 - **What isn't replaced.** A plugin's or shell's old code stays in memory until nothing uses it, which may be never:
-  a thread it left running goes on running, so `Stop` has to end what `Start` began. Avalonia looks up `avares://`
-  resources by assembly name and remembers the first assembly of a name, so a plugin updated while Silverdash runs
-  would get its earlier version's `avares://` files; compiled XAML and files read from the plugin's folder are the
-  new version's.
+  a thread it left running goes on running, so `Stop` has to end what `Start` began. Compiled XAML and files read
+  from the plugin's folder are the new version's. `avares://` addresses into a plugin's own assembly are untried
+  with plugins loaded this way, and Avalonia finds such an assembly by its name, so an updated plugin may get its
+  earlier version's: read a plugin's files from its folder (`host.Folder`) instead.
 - **Debug server:** `plugin.rescan` reads the folder now, `plugin.enable <id> on|off` is the switch, `shell.pick <id>`
   picks a style and `shell.info` says which is in use. `tests/pc_plugin_tests.py` drives all of this with no window.
 - **Debug server** (`Debugging/PluginCommands.cs`):

@@ -75,6 +75,15 @@ def running(app, id, version):
     return found if found and found['state'] == 'Running' and found['version'] == version and found['titles'] > 0 else None
 
 
+def home(app):
+    """Back to the first page."""
+    for _ in range(10):
+        if not app.call('ui.state')['canGoBack']:
+            return
+        app.call('ui.back')
+        time.sleep(0.3)
+
+
 def log_of(app):
     with open(app.log_path, encoding='utf-8', errors='replace') as log:
         return log.read()
@@ -101,7 +110,8 @@ def test_by_hand(t, app, stage, plugins):
     t.check('the second is what started', 'Plugin testreload: started version 2' in log_of(app))
     now = app.wait(lambda: app.call('shell.info')['sections'] if 'reloadshelf' in app.call('shell.info')['sections'] else None, 10) or []
     t.check('the shelf the second declares is a section', 'reloadshelf' in now and 'reloadshelf' not in sections, str(now))
-    t.check('with its title on it', second and second['shelves'] != '', str(second))
+    t.check('which the plugin is listed with', second and 'reloadshelf' in second['shelves'], str(second))
+    t.check('and the title on it is in the library', 'Zz Reload Three' in app.titles(), str(sorted(app.titles())))
 
     app.call('plugin.page', 'testreload', 'page')
     t.check('its page opens', app.wait(lambda: app.page() == 'PluginPage', 5), app.page())
@@ -125,6 +135,19 @@ def test_switch(t, app, stage, plugins):
     t.check('and its title goes', app.wait(lambda: 'Zz Reload One' not in app.titles('games'), 10))
     app.call('plugin.enable', 'testreload', 'on')
     t.check('turned on, it runs again', bool(app.wait(lambda: running(app, 'testreload', '1.0.0'), 15)), str(plugin(app, 'testreload')))
+
+    # The same on its page in settings, whose first row is the switch.
+    app.call('plugin.page', '""', 'settings', 'id=testreload')
+    t.check('its page in settings opens', app.wait(lambda: app.page() == 'PluginPage', 5), app.page())
+    time.sleep(0.5)
+    app.call('ui.press', 'a')
+    off = app.wait(lambda: (plugin(app, 'testreload') or {}).get('state') == 'Off', 15)
+    t.check('A on its switch turns it off at once', off, str(plugin(app, 'testreload')))
+    time.sleep(0.5)
+    app.call('ui.press', 'a')
+    t.check('and A again turns it on', bool(app.wait(lambda: running(app, 'testreload', '1.0.0'), 15)), str(plugin(app, 'testreload')))
+    t.check('with its page still shown', app.page() == 'PluginPage', app.page())
+    app.call('ui.back')
     shutil.rmtree(target)
     t.check('gone again', app.wait(lambda: plugin(app, 'testreload') is None, 20))
 
@@ -188,11 +211,22 @@ def test_store(t, app, stage, data, plugins, served):
         app.call('store.saved')
         state = next((a for a in app.call('store.list', STORE_APP) if a['id'] == STORE_APP), {})
         t.check('the store offers the update', state.get('state') == 'Update', str(state))
+        # From a page that isn't the home, as the store's own pages are: the update brings a shelf, so the shell is
+        # made again under the page shown.
+        home(app)
+        app.call('ui.navigate', 'search')
+        t.check('a page over the home is shown', app.wait(lambda: app.page() == 'SearchPage', 5), app.page())
         app.call('store.install', STORE_APP)
         result = store_done(app)
         t.check('the store updates it', result.startswith('installed in'), result)
         t.check('and the new version runs at once', bool(app.wait(lambda: running(app, 'testreload', '2.0.0'), 20)), str(plugin(app, 'testreload')))
         t.check('with its titles', app.wait(lambda: 'Zz Reload Two' in app.titles('games') and 'Zz Reload One' not in app.titles('games'), 10))
+        t.check('its shelf is a section', app.wait(lambda: 'reloadshelf' in app.call('shell.info')['sections'], 10), str(app.call('shell.info')))
+        t.check('the page shown stays', app.page() == 'SearchPage', app.page())
+        app.call('ui.back')
+        state = app.wait(lambda: app.call('ui.state') if app.call('ui.state')['page'] == 'HubPage' else None, 5) or app.call('ui.state')
+        t.check('and back is the new home, the first page', state['page'] == 'HubPage' and not state['canGoBack'], str(state))
+        t.check('which has the shelf', 'reloadshelf' in app.call('ui.state').get('sections', app.call('shell.info')['sections']))
 
         app.call('store.uninstall', STORE_APP)
         t.check('the store removes it at once', app.wait(lambda: plugin(app, 'testreload') is None, 20), str(plugin(app, 'testreload')))
@@ -209,8 +243,18 @@ def test_shell(t, app, stage, shells):
     shutil.copy2(os.path.join(stage, 'shell1', 'plugin.dll'), file)
     info = app.wait(lambda: app.call('shell.info') if 'testhotshell' in app.call('shell.info')['ids'] else None, 10) or {}
     t.check('a shell copied into Shells can be picked', 'testhotshell' in info.get('ids', []) and info.get('current') == 'hub', str(info))
-    app.call('ui.navigate', 'search')
-    app.call('shell.pick', 'testhotshell')
+    # Picked as in settings: Dashboard style, then A on it in the list of choices.
+    home(app)
+    app.call('settings.run', 'shell')
+    choices = app.wait(lambda: app.call('ui.choices') if app.call('ui.choices')['open'] else None, 5) or {'items': []}
+    keys = [item['key'] for item in choices['items']]
+    t.check('settings lists it', 'testhotshell' in keys and 'hub' in keys, str(keys))
+    if 'testhotshell' in keys and 'hub' in keys:
+        time.sleep(0.5)
+        app.call('ui.press', 'down', keys.index('testhotshell') - keys.index('hub'))
+        time.sleep(0.3)
+        app.call('ui.press', 'a')
+    app.wait(lambda: app.call('shell.info')['current'] == 'testhotshell', 10)
     info = app.call('shell.info')
     t.check('picked, it is the shell at once', info['current'] == 'testhotshell' and info['sections'] == ['one'] and info['problem'] is None, str(info))
     state = app.call('ui.state')

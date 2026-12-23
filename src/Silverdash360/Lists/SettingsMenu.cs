@@ -225,6 +225,7 @@ namespace Silverdash360.Lists
             string current = shells.FirstOrDefault(s => string.Equals(s, ShellRegistry.CurrentId, StringComparison.OrdinalIgnoreCase)) ?? shells[0];
             return new MenuEntry
             {
+                Id = "shell",
                 Title = Strings.Get("Settings.Shell"),
                 Detail = ShellRegistry.Problem != null ? ShellRegistry.ProblemText
                     : ButtonNames.Format(PluginImages.HotReload ? "Settings.Shell.DetailNow" : "Settings.Shell.Detail", GamePadButton.A, ShellRegistry.NameOf(current)),
