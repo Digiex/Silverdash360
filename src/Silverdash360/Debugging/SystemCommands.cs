@@ -171,6 +171,21 @@ namespace Silverdash360.Debugging
             {
                 result.Add("managedBytesAfterCollect", GC.GetTotalMemory(true));
             }
+            // The collections so far, young and whole-heap: a start's or a scroll's show how much the GC had to do.
+            result.Add("collections", new JsonObject { { "minor", GC.CollectionCount(0) }, { "major", GC.CollectionCount(GC.MaxGeneration) } });
+#if !SILVERDASH_PC
+            // What Skia keeps on the GPU (textures of the images and layers drawn), which the kernel counts as physical.
+            if (Adk360.Platform.XboxApp.Gpu != null)
+            {
+                var cache = Adk360.Platform.XboxApp.Gpu.ResourceCacheUsage();
+                result.Add("gpuCache", new JsonObject
+                {
+                    { "resources", cache.Count },
+                    { "bytes", cache.Bytes },
+                    { "limitBytes", Adk360.Platform.XsdkGpu.ResourceCacheBytes },
+                });
+            }
+#endif
             using (NativeBuffer stats = new NativeBuffer(104))
             {
                 stats.SetU32(0, 104);

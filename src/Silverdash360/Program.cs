@@ -147,7 +147,7 @@ public static class Dashboard
             LastExit = Strings.Get("Crash.LastTime") + "\n{1}\n" + exit,
         };
         // On the debug channel too, whose timestamps time a launch (Xbox360ADK docs/console-runs.md, "Startup").
-        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented");
+        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented ({0} collections, {1} of the whole heap)", GC.CollectionCount(0), GC.CollectionCount(GC.MaxGeneration));
         Languages.Start();
         ProfileService profiles = new ProfileService();
         // The console's packages, and with the test library setting made-up ones too (Services/TestLibrary.cs).
