@@ -33,7 +33,7 @@ namespace Silverdash360.Lists
         {
             try
             {
-                string path = Config(context).ActivePath();
+                string path = Config(context).ReadPath();
                 if (path == null && !DashLaunchConfig.Running)
                 {
                     return null;
@@ -102,24 +102,44 @@ namespace Silverdash360.Lists
                 });
                 if (found.Count == 0)
                 {
-                    string where = config.NewPath();
-                    rows.Add(new ListRow
+                    // No drive has one: the built-in file is shown as it is, and is what a drive's new file starts as.
+                    string builtIn = config.BuiltIn();
+                    LaunchIni template = null;
+                    if (builtIn != null)
                     {
-                        Title = Strings.Get("DashLaunch.NoFile"),
-                        Subtitle = Strings.Get(running != null && running.IniOutOfReach ? "DashLaunch.NoFile.Flash" : "DashLaunch.NoFile.Detail"),
-                    });
-                    if (where != null)
+                        try
+                        {
+                            template = config.Load(builtIn);
+                        }
+                        catch (Exception e)
+                        {
+                            Log.Write("DashLaunch: {0} wasn't read: {1}", builtIn, e.Message);
+                        }
+                    }
+                    if (template != null)
+                    {
+                        rows.Add(new ListRow { Title = Strings.Get("DashLaunch.File"), Detail = Shown(builtIn), Subtitle = Strings.Get("DashLaunch.BuiltIn.Detail") });
+                    }
+                    else
                     {
                         rows.Add(new ListRow
                         {
-                            Title = Strings.Format("DashLaunch.Create", Shown(where)),
-                            Subtitle = Strings.Get("DashLaunch.Create.Detail"),
-                            Run = () => Confirm(context, Strings.Format("DashLaunch.Create", Shown(where)), Strings.Get("DashLaunch.Create.Detail"), () =>
-                            {
-                                Try(context, () => config.Save(where, new LaunchIni()));
-                                page.OnChanged();
-                            }),
+                            Title = Strings.Get("DashLaunch.NoFile"),
+                            Subtitle = Strings.Get(builtIn != null || (running != null && running.IniOutOfReach) ? "DashLaunch.NoFile.Flash" : "DashLaunch.NoFile.Detail"),
                         });
+                    }
+                    if (config.NewDrives(template).Count > 0)
+                    {
+                        rows.Add(new ListRow
+                        {
+                            Title = Strings.Get(template != null ? "DashLaunch.MakeCopy" : "DashLaunch.MakeNew"),
+                            Subtitle = Strings.Get(template != null ? "DashLaunch.MakeCopy.Detail" : "DashLaunch.Create.Detail"),
+                            Run = () => PickNewDrive(context, page, template),
+                        });
+                    }
+                    if (template != null)
+                    {
+                        AddGroups(context, rows);
                     }
                     return rows;
                 }
@@ -131,19 +151,59 @@ namespace Silverdash360.Lists
                     note = Strings.Get("DashLaunch.File.Other") + (note != null ? "  " + note : "");
                 }
                 rows.Add(new ListRow { Title = Strings.Get("DashLaunch.File"), Detail = Shown(active), Subtitle = note });
-                foreach (string group in DashLaunchConfig.Groups)
-                {
-                    string opened = group;
-                    rows.Add(new ListRow
-                    {
-                        Title = Strings.Get("DashLaunch.Group." + group),
-                        Subtitle = Strings.Get("DashLaunch.Group." + group + ".Detail"),
-                        Run = () => Open(context, opened),
-                    });
-                }
+                AddGroups(context, rows);
                 return rows;
             };
             return page;
+        }
+
+        private static void AddGroups(DashboardContext context, List<ListRow> rows)
+        {
+            foreach (string group in DashLaunchConfig.Groups)
+            {
+                string opened = group;
+                rows.Add(new ListRow
+                {
+                    Title = Strings.Get("DashLaunch.Group." + group),
+                    Subtitle = Strings.Get("DashLaunch.Group." + group + ".Detail"),
+                    Run = () => Open(context, opened),
+                });
+            }
+        }
+
+        // Which drive the new launch.ini goes on, the suggested one first and picked: where the plugins it names
+        // are, else the hard drive, where the store puts plugins.
+        private static void PickNewDrive(DashboardContext context, ListPage page, LaunchIni template)
+        {
+            DashLaunchConfig config = Config(context);
+            List<string> drives = config.NewDrives(template);
+            if (drives.Count == 0)
+            {
+                return;
+            }
+            string pluginDrive = DashLaunchConfig.PluginDrive(template);
+            ChoiceMenu menu = new ChoiceMenu { Title = Strings.Get(template != null ? "DashLaunch.MakeCopy" : "DashLaunch.MakeNew"), Current = drives[0] };
+            foreach (string drive in drives)
+            {
+                menu.Items.Add(new ChoiceMenu.Item
+                {
+                    Key = drive,
+                    Name = Strings.Format("DashLaunch.Create", Shown("/" + drive + "/" + DashLaunchConfig.FileName)),
+                    Subtitle = drive == pluginDrive ? Strings.Get("DashLaunch.Target.Plugins")
+                        : drive == "Hdd1" ? Strings.Get("DashLaunch.Target.Hdd") : Strings.Get("DashLaunch.Target.Usb"),
+                });
+            }
+            menu.Pick = drive =>
+            {
+                string made = null;
+                if (Try(context, () => made = config.Create(drive, template)))
+                {
+                    context.ShowStatus(Strings.Format("DashLaunch.Made", Shown(made)));
+                }
+                page.OnChanged();
+                return null;
+            };
+            context.OpenChoice(menu);
         }
 
         private static ListPage GroupPage(DashboardContext context, string group)
@@ -162,7 +222,7 @@ namespace Silverdash360.Lists
                 LaunchIni ini;
                 try
                 {
-                    path = config.ActivePath();
+                    path = config.ReadPath();
                     if (path == null)
                     {
                         return rows;
@@ -183,7 +243,9 @@ namespace Silverdash360.Lists
                         Title = option.Key,
                         Subtitle = Strings.Get("DashLaunch.Opt." + option.Key.ToLowerInvariant()),
                         Detail = ValueShown(option, value),
-                        Run = () => Change(context, page, path, changing, value),
+                        // The built-in file is only shown: a drive's copy of it is what's changed.
+                        Run = DashLaunchConfig.IsBuiltIn(path) ? (Action)(() => context.ShowStatus(Strings.Get("DashLaunch.ReadOnly")))
+                            : () => Change(context, page, path, changing, value),
                     });
                 }
                 return rows;

@@ -25,7 +25,7 @@ Items that come in several downloads, or that go somewhere other than a folder o
 
 ### DashLaunch plugins
 
-A DashLaunch plugin isn't an app: it loads each time the console starts and stays loaded under every game and dashboard. The store asks before installing one. It goes in `Hdd1:\DashLaunch\<name>`, and its file is written into a free plugin slot of DashLaunch's `launch.ini`, so it loads from the console's next start. DashLaunch has five slots: when all are taken, nothing is installed, and [Settings > DashLaunch](settings.md#dashlaunch) > Plugins is where to free one. Uninstalling a plugin empties its slot.
+A DashLaunch plugin isn't an app: it loads each time the console starts and stays loaded under every game and dashboard. The store asks before installing one. It goes in `Hdd1:\DashLaunch\<name>`, and its file is written into a free plugin slot of DashLaunch's `launch.ini`, so it loads from the console's next start. That needs a `launch.ini` on a drive: when DashLaunch's is in the console's built-in memory, copy it to a drive in [Settings > DashLaunch](settings.md#dashlaunch) first. DashLaunch has five slots: when all are taken, nothing is installed, and [Settings > DashLaunch](settings.md#dashlaunch) > Plugins is where to free one. Uninstalling a plugin empties its slot.
 
 ## Updates
 

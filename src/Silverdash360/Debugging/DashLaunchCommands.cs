@@ -27,6 +27,7 @@ namespace Silverdash360.Debugging
             commands.Add("dashlaunch.status", "", "Whether DashLaunch runs, its version, the device it read launch.ini from, and the files on the drives in the order it looks.", r => Status());
             commands.Add("dashlaunch.get", "[option]", "An option's value in the launch.ini DashLaunch reads next, or every option's.", Get);
             commands.Add("dashlaunch.set", "<option> [value]", "Sets an option in that launch.ini (no value empties it); the file before is kept as launch.ini.bak.", Set);
+            commands.Add("dashlaunch.create", "<drive>", "Makes a drive's launch.ini (Hdd1, Usb0..2) as a copy of the built-in one, or empty when there is none. Never over a file that's there.", Create);
             commands.Add("dashlaunch.roundtrip", "[path]", "Reads a launch.ini and says whether writing it would give the same bytes; writes nothing.", RoundTrip);
         }
 
@@ -39,12 +40,13 @@ namespace Silverdash360.Debugging
                 { "version", running != null ? running.Version : null },
                 { "iniDevice", running != null ? running.IniDevice : -1 },
                 { "files", Config.Found() },
+                { "builtIn", Config.BuiltIn() },
             };
         }
 
         private object Get(DebugRequest request)
         {
-            string path = Config.ActivePath();
+            string path = Config.ReadPath();
             if (path == null)
             {
                 return "no launch.ini";
@@ -84,9 +86,16 @@ namespace Silverdash360.Debugging
             return new Dictionary<string, object> { { "path", path }, { "value", DashLaunchConfig.ValueOf(Config.Load(path), option) } };
         }
 
+        private object Create(DebugRequest request)
+        {
+            string builtIn = Config.BuiltIn();
+            string made = Config.Create(request.Arg(0, "drive", true), builtIn != null ? Config.Load(builtIn) : null);
+            return new Dictionary<string, object> { { "path", made }, { "copyOf", builtIn } };
+        }
+
         private object RoundTrip(DebugRequest request)
         {
-            string path = request.Arg(0, null) ?? Config.ActivePath();
+            string path = request.Arg(0, null) ?? Config.ReadPath();
             if (path == null)
             {
                 return "no launch.ini";

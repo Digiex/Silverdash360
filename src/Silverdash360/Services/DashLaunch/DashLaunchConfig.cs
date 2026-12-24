@@ -79,9 +79,107 @@ namespace Silverdash360.Services.DashLaunch
 
         private readonly XboxFileSystem files;
 
+        // The console's built-in storage, where DashLaunch looks after the drives, in its order (its drive list:
+        // FlashMu, IntMu, MmcMu, Sfc): the memory units inside some consoles, and the flash itself, which the kernel
+        // has as \SystemRoot. Read only, and in no list of drives: Silverdash changes nothing there.
+        private static readonly KeyValuePair<string, string>[] BuiltInDrives =
+        {
+            new KeyValuePair<string, string>("FlashMu", @"\Device\BuiltInMuSfc"),
+            new KeyValuePair<string, string>("IntMu", @"\Device\BuiltInMuUsb\Storage"),
+            new KeyValuePair<string, string>("MmcMu", @"\Device\BuiltInMuMmc\Storage"),
+            new KeyValuePair<string, string>("Flash", @"\SystemRoot"),
+        };
+
         public DashLaunchConfig(XboxFileSystem files)
         {
             this.files = files;
+#if !SILVERDASH_PC
+            lock (files.Drives)
+            {
+                foreach (KeyValuePair<string, string> drive in BuiltInDrives)
+                {
+                    if (!files.Drives.Any(d => d.Name == drive.Key))
+                    {
+                        files.Drives.Add(new Drive(drive.Key, drive.Value, true) { Listed = false, System = true });
+                    }
+                }
+            }
+#endif
+        }
+
+        /// <summary>Whether a launch.ini is one in the console's built-in storage, which is read and never written.</summary>
+        public static bool IsBuiltIn(string path)
+        {
+            string drive = (path ?? "").TrimStart('/').Split('/')[0];
+            return BuiltInDrives.Any(d => string.Equals(d.Key, drive, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>The launch.ini in the console's built-in storage that DashLaunch reads when no drive has one: the
+        /// first in its order. Null when there is none, or it can't be reached.</summary>
+        public string BuiltIn()
+        {
+#if !SILVERDASH_PC
+            foreach (KeyValuePair<string, string> drive in BuiltInDrives)
+            {
+                string path = "/" + drive.Key + "/" + FileName;
+                FileEntry entry = Stat(path);
+                if (entry != null && !entry.IsDirectory)
+                {
+                    return path;
+                }
+            }
+#endif
+            return null;
+        }
+
+        /// <summary>The file DashLaunch reads at the next start: a drive's, else the built-in one. Null with neither.</summary>
+        public string ReadPath()
+        {
+            return ActivePath() ?? BuiltIn();
+        }
+
+        /// <summary>The drives a new launch.ini can be made on, the suggested one first: the drive the template's plugins
+        /// are on, else the hard drive, where the store puts plugins.</summary>
+        public List<string> NewDrives(LaunchIni template)
+        {
+            List<string> drives = files.AvailableDrives.Where(d => !d.ReadOnly && IniDrives.Contains(d.Name)).Select(d => d.Name).ToList();
+            string suggested = PluginDrive(template);
+            if (suggested == null || !drives.Contains(suggested))
+            {
+                suggested = "Hdd1";
+            }
+            if (drives.Remove(suggested))
+            {
+                drives.Insert(0, suggested);
+            }
+            return drives;
+        }
+
+        /// <summary>The drive of the first plugin a file names, as the file tree has it; null when it names none there.</summary>
+        public static string PluginDrive(LaunchIni ini)
+        {
+            for (int i = 1; ini != null && i <= PluginSlots; i++)
+            {
+                string tree = ToTree(ini.Get("plugin" + i));
+                if (tree != null)
+                {
+                    return tree.TrimStart('/').Split('/')[0];
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Makes a drive's launch.ini, as a copy of a template's lines (the built-in file's) or empty. Returns its
+        /// path. A file that's there is never written over.</summary>
+        public string Create(string drive, LaunchIni template)
+        {
+            string path = "/" + drive + "/" + FileName;
+            if (!IniDrives.Contains(drive) || Stat(path) != null)
+            {
+                throw new IOException(path + " can't be made: it's there already, or not where DashLaunch looks");
+            }
+            Save(path, template ?? new LaunchIni());
+            return path;
         }
 
         private static List<DashLaunchOption> BuildOptions()
@@ -300,11 +398,6 @@ namespace Silverdash360.Services.DashLaunch
             return Found().FirstOrDefault();
         }
 
-        /// <summary>Where a new launch.ini goes: the hard drive, where every path Silverdash writes stays right.</summary>
-        public string NewPath()
-        {
-            return files.AvailableDrives.Any(d => d.Name == "Hdd1" && !d.ReadOnly) ? "/Hdd1/" + FileName : null;
-        }
 
         public LaunchIni Load(string path)
         {
@@ -320,6 +413,10 @@ namespace Silverdash360.Services.DashLaunch
         /// kept as launch.ini.bak.</summary>
         public void Save(string path, LaunchIni ini)
         {
+            if (IsBuiltIn(path))
+            {
+                throw new IOException(path + " is in the console's built-in memory, which Silverdash360 doesn't write");
+            }
             byte[] bytes = ini.ToBytes();
             string fresh = path + NewSuffix, backup = path + BackupSuffix;
             DeleteIfThere(fresh);

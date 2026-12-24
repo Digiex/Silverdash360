@@ -1370,6 +1370,10 @@ Restart now?</value>
     <value>DashLaunch only reads letters, digits, spaces and . _ - ( ) $ in a path</value>
     <comment>DashLaunch settings</comment>
   </data>
+  <data name="DashLaunch.BuiltIn.Detail" xml:space="preserve">
+    <value>DashLaunch reads this file from the console's built-in memory. Silverdash360 shows it and doesn't change it: make a copy on a drive to change the settings.</value>
+    <comment>Under the file's name, when it's in the console's flash or built-in memory unit</comment>
+  </data>
   <data name="DashLaunch.CantRead" xml:space="preserve">
     <value>launch.ini couldn't be read</value>
     <comment>DashLaunch settings</comment>
@@ -1379,7 +1383,7 @@ Restart now?</value>
     <comment>{0} the file, such as Hdd1:\launch.ini</comment>
   </data>
   <data name="DashLaunch.Create.Detail" xml:space="preserve">
-    <value>DashLaunch will read this file in place of the settings it uses now. What the file doesn't say goes back to DashLaunch's own setting, so check what starts with the console before turning it off.</value>
+    <value>It starts empty, so every setting is DashLaunch's own until it's changed here. DashLaunch reads a drive's file in place of the settings it uses now, so set what starts with the console before turning it off.</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.Entry.Detail" xml:space="preserve">
@@ -1387,7 +1391,7 @@ Restart now?</value>
     <comment>{0} the file, such as Hdd1:\launch.ini</comment>
   </data>
   <data name="DashLaunch.Entry.NoFile" xml:space="preserve">
-    <value>It's running, with no launch.ini on a drive</value>
+    <value>It's running, with no launch.ini found</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.File" xml:space="preserve">
@@ -1458,6 +1462,22 @@ Restart now?</value>
     <value>Keeping USB drives awake, and sending temperatures over the network</value>
     <comment>DashLaunch settings</comment>
   </data>
+  <data name="DashLaunch.Made" xml:space="preserve">
+    <value>{0} made; DashLaunch reads it the next time the console starts</value>
+    <comment>{0} the file, such as Hdd1:\launch.ini</comment>
+  </data>
+  <data name="DashLaunch.MakeCopy" xml:space="preserve">
+    <value>Copy it to a drive to change it</value>
+    <comment>Makes a launch.ini on a drive from the built-in one</comment>
+  </data>
+  <data name="DashLaunch.MakeCopy.Detail" xml:space="preserve">
+    <value>The copy starts with the same settings. DashLaunch reads a drive's file in place of the built-in one whenever that drive is connected as the console starts, and the built-in one again when it isn't.</value>
+    <comment>Under Copy it to a drive</comment>
+  </data>
+  <data name="DashLaunch.MakeNew" xml:space="preserve">
+    <value>Make a launch.ini on a drive</value>
+    <comment>Makes an empty launch.ini</comment>
+  </data>
   <data name="DashLaunch.NextStart" xml:space="preserve">
     <value>Changes are saved at once, and DashLaunch uses them the next time the console starts</value>
     <comment>DashLaunch settings</comment>
@@ -1471,7 +1491,7 @@ Restart now?</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.NoFile.Flash" xml:space="preserve">
-    <value>DashLaunch read its settings from the console's built-in memory, which Silverdash360 can't change</value>
+    <value>DashLaunch read its settings from the console's built-in memory, which Silverdash360 couldn't read</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.Nothing" xml:space="preserve">
@@ -1806,6 +1826,10 @@ Restart now?</value>
     <value>Lets programs use the console's web functions without signing in to Xbox Live</value>
     <comment>What the DashLaunch option xhttp does</comment>
   </data>
+  <data name="DashLaunch.ReadOnly" xml:space="preserve">
+    <value>This file is in the console's built-in memory. Copy it to a drive from the DashLaunch page to change it.</value>
+    <comment>When an option of the built-in file is picked</comment>
+  </data>
   <data name="DashLaunch.Saved" xml:space="preserve">
     <value>{0} saved; in force the next time the console starts</value>
     <comment>{0} option name</comment>
@@ -1825,6 +1849,18 @@ Restart now?</value>
   <data name="DashLaunch.Status.RunningUnknown" xml:space="preserve">
     <value>It's running</value>
     <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Target.Hdd" xml:space="preserve">
+    <value>The hard drive, where the store puts DashLaunch plugins</value>
+    <comment>About a drive for the new launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Target.Plugins" xml:space="preserve">
+    <value>Suggested: the drive the plugins it loads are on</value>
+    <comment>Why a drive is suggested for the new launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Target.Usb" xml:space="preserve">
+    <value>Only read while this USB drive is plugged in; it's read before the hard drive's</value>
+    <comment>About a drive for the new launch.ini</comment>
   </data>
   <data name="DashLaunch.Title" xml:space="preserve">
     <value>DashLaunch</value>
