@@ -76,6 +76,11 @@ namespace Silverdash360.Services.Files
                 new Drive("Usb2", @"\Device\Mass2", false),
                 new Drive("Mu0", @"\Device\Mu0", false),
                 new Drive("Mu1", @"\Device\Mu1", false),
+                // The memory units inside the console: on the flash of a 256 or 512 MB console, the 4 GB
+                // one on USB inside a slim, and the 4 GB one on the board of a Corona.
+                new Drive("FlashMu", @"\Device\BuiltInMuSfc", false),
+                new Drive("IntMu", @"\Device\BuiltInMuUsb\Storage", false),
+                new Drive("MmcMu", @"\Device\BuiltInMuMmc\Storage", false),
                 new Drive("Dvd", @"\Device\Cdrom0", true),
                 // The system's own storage, read-only: xam's mounts of the
                 // hard drive's system cache, and the partition that keeps the
@@ -83,6 +88,8 @@ namespace Silverdash360.Services.Files
                 new Drive("SysCache0", @"\System??\SysCache0:", true) { System = true },
                 new Drive("SysCache1", @"\System??\SysCache1:", true) { System = true },
                 new Drive("SysAux", @"\Device\Harddisk0\SystemAuxPartition", true) { System = true },
+                // The console's flash: the kernel's own files, to look at and copy from, never to change.
+                new Drive("Flash", @"\SystemRoot", true) { System = true },
             };
         }
 
@@ -139,7 +146,8 @@ namespace Silverdash360.Services.Files
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                if (IsDriveRoot(path))
+                // (The flash has no folders to fall back on: there, what went wrong is said, not shown as an empty drive.)
+                if (IsDriveRoot(path) && drive.Name != "Flash")
                 {
                     // Only some folders of the drive can be reached.
                     return drive.StandardFolders.Where(f => Directory.Exists(folder.TrimEnd('/') + "/" + f))
@@ -609,6 +617,13 @@ namespace Silverdash360.Services.Files
 
         public void Rename(string from, string to)
         {
+            Rename(from, to, false);
+        }
+
+        /// <summary>As Rename; with replace, a file that's at the new name is replaced in the one step, where the
+        /// drive's file system takes that (asked of the kernel, which may refuse).</summary>
+        public void Rename(string from, string to, bool replace)
+        {
             Drive fromDrive, toDrive;
             string source = Resolve(from, out fromDrive);
             string target = Resolve(to, out toDrive);
@@ -627,6 +642,7 @@ namespace Silverdash360.Services.Files
                 using (NativeBuffer info = new NativeBuffer(16 + name.Length + 1))
                 {
                     Buffer.BlockCopy(name, 0, info.Bytes, 16, name.Length);
+                    info.Bytes[0] = (byte)(replace ? 1 : 0);
                     info.SetU16(8, (ushort)name.Length);
                     info.SetU16(10, (ushort)(name.Length + 1));
                     info.SetU32(12, info[16]);

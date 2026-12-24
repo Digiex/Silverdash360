@@ -1362,6 +1362,566 @@ Restart now?</value>
     <value>{0} has stopped</value>
     <comment>{0} Silverdash360; title of the console's message box, at most 42 characters</comment>
   </data>
+  <data name="DashLaunch.BadNumber" xml:space="preserve">
+    <value>{0} isn't a number this setting takes</value>
+    <comment>{0} what was typed</comment>
+  </data>
+  <data name="DashLaunch.BadPath" xml:space="preserve">
+    <value>DashLaunch only reads letters, digits, spaces and . _ - ( ) $ in a path</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.BuiltIn.Detail" xml:space="preserve">
+    <value>In the console's built-in memory: shown here, never changed. Copy it to a drive to change the settings.</value>
+    <comment>Under the file's name, when it's in the console's flash or built-in memory unit</comment>
+  </data>
+  <data name="DashLaunch.CantRead" xml:space="preserve">
+    <value>launch.ini couldn't be read</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Create" xml:space="preserve">
+    <value>Make {0}</value>
+    <comment>{0} the file, such as Hdd1:\launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Create.Detail" xml:space="preserve">
+    <value>It starts empty: every setting is DashLaunch's own until changed here, so set what starts with the console first.</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Entry.Detail" xml:space="preserve">
+    <value>What starts with the console, quick launch buttons, plugins and patches ({0})</value>
+    <comment>{0} the file, such as Hdd1:\launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Entry.NoFile" xml:space="preserve">
+    <value>It's running, with no launch.ini found</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Error.BadCharacters" xml:space="preserve">
+    <value>DashLaunch doesn't take every character of {0}</value>
+    <comment>{0} = the value typed</comment>
+  </data>
+  <data name="DashLaunch.Error.BuiltIn" xml:space="preserve">
+    <value>{0} is in the console's built-in memory, which Silverdash360 doesn't write</value>
+    <comment>{0} = a file's path</comment>
+  </data>
+  <data name="DashLaunch.Error.CantMake" xml:space="preserve">
+    <value>{0} can't be made: it's there already, or not where DashLaunch looks</value>
+    <comment>{0} = a file's path</comment>
+  </data>
+  <data name="DashLaunch.Error.NotText" xml:space="preserve">
+    <value>DashLaunch doesn't read {0}: it isn't plain text</value>
+    <comment>{0} = a file's path</comment>
+  </data>
+  <data name="DashLaunch.Error.NotWhole" xml:space="preserve">
+    <value>{0} wasn't written whole</value>
+    <comment>{0} = a file's path</comment>
+  </data>
+  <data name="DashLaunch.File" xml:space="preserve">
+    <value>File</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.File.Other" xml:space="preserve">
+    <value>DashLaunch read another file when the console started; it reads this one next time.</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.File.Several" xml:space="preserve">
+    <value>DashLaunch reads this one, the first it finds, and leaves these: {0}</value>
+    <comment>{0} other files</comment>
+  </data>
+  <data name="DashLaunch.Group.behaviour" xml:space="preserve">
+    <value>Console</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.behaviour.Detail" xml:space="preserve">
+    <value>Exits, the Guide, patches, updates and errors</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.buttons" xml:space="preserve">
+    <value>Quick launch buttons</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.buttons.Detail" xml:space="preserve">
+    <value>What starts when a button is held as the console starts or the Guide closes</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.configurator" xml:space="preserve">
+    <value>DashLaunch's own app</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.configurator.Detail" xml:space="preserve">
+    <value>Settings its configuration app keeps here</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.network" xml:space="preserve">
+    <value>Network</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.network.Detail" xml:space="preserve">
+    <value>Xbox Live blocking, system link and other network patches</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.plugins" xml:space="preserve">
+    <value>Plugins</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.plugins.Detail" xml:space="preserve">
+    <value>Up to five plugins, loaded as the console starts</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.startup" xml:space="preserve">
+    <value>When the console starts</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.startup.Detail" xml:space="preserve">
+    <value>What starts in place of the Xbox Dashboard</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.timers" xml:space="preserve">
+    <value>Timers</value>
+    <comment>A group of DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Group.timers.Detail" xml:space="preserve">
+    <value>Keeping USB drives awake, and sending temperatures over the network</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Made" xml:space="preserve">
+    <value>{0} made; DashLaunch reads it the next time the console starts</value>
+    <comment>{0} the file, such as Hdd1:\launch.ini</comment>
+  </data>
+  <data name="DashLaunch.MakeCopy" xml:space="preserve">
+    <value>Copy it to a drive to change it</value>
+    <comment>Makes a launch.ini on a drive from the built-in one</comment>
+  </data>
+  <data name="DashLaunch.MakeCopy.Detail" xml:space="preserve">
+    <value>It starts with the same settings. DashLaunch reads a drive's file in place of the built-in one while that drive is connected.</value>
+    <comment>Under Copy it to a drive</comment>
+  </data>
+  <data name="DashLaunch.MakeNew" xml:space="preserve">
+    <value>Make a launch.ini on a drive</value>
+    <comment>Makes an empty launch.ini</comment>
+  </data>
+  <data name="DashLaunch.NextStart" xml:space="preserve">
+    <value>Saved at once, used from the next start</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.NoFile" xml:space="preserve">
+    <value>No launch.ini on a drive</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.NoFile.Detail" xml:space="preserve">
+    <value>DashLaunch is using its own settings, or a file in a place Silverdash360 can't reach</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.NoFile.Flash" xml:space="preserve">
+    <value>DashLaunch read its settings from the console's built-in memory, which Silverdash360 couldn't read</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Nothing" xml:space="preserve">
+    <value>Nothing</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Nothing.File" xml:space="preserve">
+    <value>No file is written</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Nothing.Plugin" xml:space="preserve">
+    <value>The slot is free</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Nothing.Program" xml:space="preserve">
+    <value>Nothing starts here</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.NotSaved" xml:space="preserve">
+    <value>launch.ini wasn't saved: {0}</value>
+    <comment>{0} error</comment>
+  </data>
+  <data name="DashLaunch.Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.On" xml:space="preserve">
+    <value>On</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Opt.autocont" xml:space="preserve">
+    <value>With autofake, unlocks add-on content for indie games only</value>
+    <comment>What the DashLaunch option autocont does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake" xml:space="preserve">
+    <value>As fakelive, only in the Xbox Dashboard, indie games and the titles below</value>
+    <comment>What the DashLaunch option autofake does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake0" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake0 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake1" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake1 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake2" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake2 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake3" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake3 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake4" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake4 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake5" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake5 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake6" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake6 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake7" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake7 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake8" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake8 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autofake9" xml:space="preserve">
+    <value>A title ID that autofake also applies to, as hexadecimal</value>
+    <comment>What the DashLaunch option autofake9 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autooff" xml:space="preserve">
+    <value>Holding the Guide button turns the console off without asking</value>
+    <comment>What the DashLaunch option autooff does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autoshut" xml:space="preserve">
+    <value>Holding the Guide button has turning the console off picked, not Cancel</value>
+    <comment>What the DashLaunch option autoshut does</comment>
+  </data>
+  <data name="DashLaunch.Opt.autoswap" xml:space="preserve">
+    <value>Changes discs by itself in games of several discs</value>
+    <comment>What the DashLaunch option autoswap does</comment>
+  </data>
+  <data name="DashLaunch.Opt.back" xml:space="preserve">
+    <value>What starts when Back is held</value>
+    <comment>What the DashLaunch option back does</comment>
+  </data>
+  <data name="DashLaunch.Opt.but_a" xml:space="preserve">
+    <value>What starts when A is held</value>
+    <comment>What the DashLaunch option but_a does</comment>
+  </data>
+  <data name="DashLaunch.Opt.but_b" xml:space="preserve">
+    <value>What starts when B is held</value>
+    <comment>What the DashLaunch option but_b does</comment>
+  </data>
+  <data name="DashLaunch.Opt.but_x" xml:space="preserve">
+    <value>What starts when X is held</value>
+    <comment>What the DashLaunch option but_x does</comment>
+  </data>
+  <data name="DashLaunch.Opt.but_y" xml:space="preserve">
+    <value>What starts when Y is held</value>
+    <comment>What the DashLaunch option but_y does</comment>
+  </data>
+  <data name="DashLaunch.Opt.calaunch" xml:space="preserve">
+    <value>DashLaunch's app opens its launch page, not its options</value>
+    <comment>What the DashLaunch option calaunch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.configapp" xml:space="preserve">
+    <value>What System Settings in the Guide starts; hold RB for the Xbox Dashboard's</value>
+    <comment>What the DashLaunch option configapp does</comment>
+  </data>
+  <data name="DashLaunch.Opt.contpatch" xml:space="preserve">
+    <value>Unlocks add-on content without its licence</value>
+    <comment>What the DashLaunch option contpatch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.debugout" xml:space="preserve">
+    <value>Sends debug text to the console's serial port</value>
+    <comment>What the DashLaunch option debugout does</comment>
+  </data>
+  <data name="DashLaunch.Opt.default" xml:space="preserve">
+    <value>What starts when the console does, in place of the Xbox Dashboard</value>
+    <comment>What the DashLaunch option default does</comment>
+  </data>
+  <data name="DashLaunch.Opt.devlink" xml:space="preserve">
+    <value>Makes system link work with development kits</value>
+    <comment>What the DashLaunch option devlink does</comment>
+  </data>
+  <data name="DashLaunch.Opt.devprof" xml:space="preserve">
+    <value>Lets profiles from a development kit be used</value>
+    <comment>What the DashLaunch option devprof does</comment>
+  </data>
+  <data name="DashLaunch.Opt.dumpfile" xml:space="preserve">
+    <value>A text file that details of a crash are written to</value>
+    <comment>What the DashLaunch option dumpfile does</comment>
+  </data>
+  <data name="DashLaunch.Opt.dvdexitdash" xml:space="preserve">
+    <value>Ejecting a disc goes to the Xbox Dashboard, not the default program</value>
+    <comment>What the DashLaunch option dvdexitdash does</comment>
+  </data>
+  <data name="DashLaunch.Opt.exchandler" xml:space="preserve">
+    <value>Catches a crashing program and goes back to the dashboard</value>
+    <comment>What the DashLaunch option exchandler does</comment>
+  </data>
+  <data name="DashLaunch.Opt.fahrenheit" xml:space="preserve">
+    <value>Temperatures are shown in Fahrenheit</value>
+    <comment>What the DashLaunch option fahrenheit does</comment>
+  </data>
+  <data name="DashLaunch.Opt.fakeanim" xml:space="preserve">
+    <value>Started before anything else, such as a video player to stand in for the start-up animation</value>
+    <comment>What the DashLaunch option fakeanim does</comment>
+  </data>
+  <data name="DashLaunch.Opt.fakelive" xml:space="preserve">
+    <value>Makes the console think it's connected to Xbox Live; turns liveblock on</value>
+    <comment>What the DashLaunch option fakelive does</comment>
+  </data>
+  <data name="DashLaunch.Opt.fatalfreeze" xml:space="preserve">
+    <value>A fatal error freezes the console, and errors that could be recovered from aren't caught</value>
+    <comment>What the DashLaunch option fatalfreeze does</comment>
+  </data>
+  <data name="DashLaunch.Opt.fatalreboot" xml:space="preserve">
+    <value>A fatal error restarts the console; off, it turns the console off. Only with fatalfreeze off</value>
+    <comment>What the DashLaunch option fatalreboot does</comment>
+  </data>
+  <data name="DashLaunch.Opt.ftpport" xml:space="preserve">
+    <value>The port of that FTP server</value>
+    <comment>What the DashLaunch option ftpport does</comment>
+  </data>
+  <data name="DashLaunch.Opt.ftpserv" xml:space="preserve">
+    <value>DashLaunch's app starts its FTP server</value>
+    <comment>What the DashLaunch option ftpserv does</comment>
+  </data>
+  <data name="DashLaunch.Opt.guide" xml:space="preserve">
+    <value>What starts in place of that when the console is turned on with a controller's Guide button</value>
+    <comment>What the DashLaunch option guide does</comment>
+  </data>
+  <data name="DashLaunch.Opt.hddalive" xml:space="preserve">
+    <value>Writes to alive.txt on each USB drive that has one, to keep it from sleeping</value>
+    <comment>What the DashLaunch option hddalive does</comment>
+  </data>
+  <data name="DashLaunch.Opt.hddtimer" xml:space="preserve">
+    <value>Seconds between those writes</value>
+    <comment>What the DashLaunch option hddtimer does</comment>
+  </data>
+  <data name="DashLaunch.Opt.lbump" xml:space="preserve">
+    <value>What starts when the left bumper is held</value>
+    <comment>What the DashLaunch option lbump does</comment>
+  </data>
+  <data name="DashLaunch.Opt.licpatch" xml:space="preserve">
+    <value>Answers games that ask what content is licensed, for arcade games run from a folder</value>
+    <comment>What the DashLaunch option licpatch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.liveblock" xml:space="preserve">
+    <value>Stops the console from finding Xbox Live's servers</value>
+    <comment>What the DashLaunch option liveblock does</comment>
+  </data>
+  <data name="DashLaunch.Opt.livestrong" xml:space="preserve">
+    <value>Stops it from finding any of Microsoft's servers; cover art downloads stop too</value>
+    <comment>What the DashLaunch option livestrong does</comment>
+  </data>
+  <data name="DashLaunch.Opt.lthumb" xml:space="preserve">
+    <value>What starts when the left stick is held</value>
+    <comment>What the DashLaunch option lthumb does</comment>
+  </data>
+  <data name="DashLaunch.Opt.nohealth" xml:space="preserve">
+    <value>Skips the Kinect health notice when a game starts</value>
+    <comment>What the DashLaunch option nohealth does</comment>
+  </data>
+  <data name="DashLaunch.Opt.nohud" xml:space="preserve">
+    <value>The Guide never opens</value>
+    <comment>What the DashLaunch option nohud does</comment>
+  </data>
+  <data name="DashLaunch.Opt.nonetstore" xml:space="preserve">
+    <value>Leaves network and cloud storage out of the lists of storage devices</value>
+    <comment>What the DashLaunch option nonetstore does</comment>
+  </data>
+  <data name="DashLaunch.Opt.nooobe" xml:space="preserve">
+    <value>Skips the first-time set-up screens when the console's settings are there</value>
+    <comment>What the DashLaunch option nooobe does</comment>
+  </data>
+  <data name="DashLaunch.Opt.nosysexit" xml:space="preserve">
+    <value>The Guide's system settings don't leave for the Xbox Dashboard</value>
+    <comment>What the DashLaunch option nosysexit does</comment>
+  </data>
+  <data name="DashLaunch.Opt.noupdater" xml:space="preserve">
+    <value>The console doesn't find system updates</value>
+    <comment>What the DashLaunch option noupdater does</comment>
+  </data>
+  <data name="DashLaunch.Opt.nxemini" xml:space="preserve">
+    <value>In the Xbox Dashboard, closing the Guide with Y starts the default program or a held button's</value>
+    <comment>What the DashLaunch option nxemini does</comment>
+  </data>
+  <data name="DashLaunch.Opt.passlaunch" xml:space="preserve">
+    <value>Keeps a program's launch data when a quick launch button starts another</value>
+    <comment>What the DashLaunch option passlaunch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.pingpatch" xml:space="preserve">
+    <value>Removes the ping limit in system link games</value>
+    <comment>What the DashLaunch option pingpatch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.plugin1" xml:space="preserve">
+    <value>Plugin slot 1</value>
+    <comment>What the DashLaunch option plugin1 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.plugin2" xml:space="preserve">
+    <value>Plugin slot 2</value>
+    <comment>What the DashLaunch option plugin2 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.plugin3" xml:space="preserve">
+    <value>Plugin slot 3</value>
+    <comment>What the DashLaunch option plugin3 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.plugin4" xml:space="preserve">
+    <value>Plugin slot 4</value>
+    <comment>What the DashLaunch option plugin4 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.plugin5" xml:space="preserve">
+    <value>Plugin slot 5</value>
+    <comment>What the DashLaunch option plugin5 does</comment>
+  </data>
+  <data name="DashLaunch.Opt.power" xml:space="preserve">
+    <value>What starts in place of that when the console is turned on with its power button</value>
+    <comment>What the DashLaunch option power does</comment>
+  </data>
+  <data name="DashLaunch.Opt.region" xml:space="preserve">
+    <value>The region given to games, as hexadecimal; 0x7fff is every region</value>
+    <comment>What the DashLaunch option region does</comment>
+  </data>
+  <data name="DashLaunch.Opt.regionspoof" xml:space="preserve">
+    <value>Hold RB as a game starts to give it the region below</value>
+    <comment>What the DashLaunch option regionspoof does</comment>
+  </data>
+  <data name="DashLaunch.Opt.remotenxe" xml:space="preserve">
+    <value>A remote's Guide and power buttons start the Xbox Dashboard</value>
+    <comment>What the DashLaunch option remotenxe does</comment>
+  </data>
+  <data name="DashLaunch.Opt.rthumb" xml:space="preserve">
+    <value>What starts when the right stick is held</value>
+    <comment>What the DashLaunch option rthumb does</comment>
+  </data>
+  <data name="DashLaunch.Opt.safereboot" xml:space="preserve">
+    <value>Restarts the console the ordinary way. On a JTAG console, only with a fixed SMC</value>
+    <comment>What the DashLaunch option safereboot does</comment>
+  </data>
+  <data name="DashLaunch.Opt.shuttemps" xml:space="preserve">
+    <value>Shows the console's temperatures when the Guide button is held</value>
+    <comment>What the DashLaunch option shuttemps does</comment>
+  </data>
+  <data name="DashLaunch.Opt.signnotice" xml:space="preserve">
+    <value>Hides the messages shown when signing in, such as Xbox Live being blocked</value>
+    <comment>What the DashLaunch option signnotice does</comment>
+  </data>
+  <data name="DashLaunch.Opt.sockpatch" xml:space="preserve">
+    <value>Lets every program open unprotected network connections</value>
+    <comment>What the DashLaunch option sockpatch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.start" xml:space="preserve">
+    <value>What starts when Start is held</value>
+    <comment>What the DashLaunch option start does</comment>
+  </data>
+  <data name="DashLaunch.Opt.tempbcast" xml:space="preserve">
+    <value>Sends the console's temperatures over the network</value>
+    <comment>What the DashLaunch option tempbcast does</comment>
+  </data>
+  <data name="DashLaunch.Opt.tempport" xml:space="preserve">
+    <value>The UDP port they're sent on</value>
+    <comment>What the DashLaunch option tempport does</comment>
+  </data>
+  <data name="DashLaunch.Opt.temptime" xml:space="preserve">
+    <value>Seconds between sending them</value>
+    <comment>What the DashLaunch option temptime does</comment>
+  </data>
+  <data name="DashLaunch.Opt.updserv" xml:space="preserve">
+    <value>DashLaunch's app starts its update server</value>
+    <comment>What the DashLaunch option updserv does</comment>
+  </data>
+  <data name="DashLaunch.Opt.xblaexitdash" xml:space="preserve">
+    <value>Leaving an arcade game goes to the Xbox Dashboard's arcade menu, not the default program</value>
+    <comment>What the DashLaunch option xblaexitdash does</comment>
+  </data>
+  <data name="DashLaunch.Opt.xblapatch" xml:space="preserve">
+    <value>Unlocks arcade games without their licence</value>
+    <comment>What the DashLaunch option xblapatch does</comment>
+  </data>
+  <data name="DashLaunch.Opt.xhttp" xml:space="preserve">
+    <value>Lets programs use the console's web functions without signing in to Xbox Live</value>
+    <comment>What the DashLaunch option xhttp does</comment>
+  </data>
+  <data name="DashLaunch.ReadOnly" xml:space="preserve">
+    <value>This file is in the console's built-in memory. Copy it to a drive from the DashLaunch page to change it.</value>
+    <comment>When an option of the built-in file is picked</comment>
+  </data>
+  <data name="DashLaunch.Saved" xml:space="preserve">
+    <value>{0} saved; in force the next time the console starts</value>
+    <comment>{0} option name</comment>
+  </data>
+  <data name="DashLaunch.Status" xml:space="preserve">
+    <value>DashLaunch</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Status.NotRunning" xml:space="preserve">
+    <value>It isn't running now, so these settings do nothing until it's installed</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Status.Running" xml:space="preserve">
+    <value>Version {0} is running</value>
+    <comment>{0} version number</comment>
+  </data>
+  <data name="DashLaunch.Status.RunningUnknown" xml:space="preserve">
+    <value>It's running</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Target.Hdd" xml:space="preserve">
+    <value>The hard drive, where the store puts DashLaunch plugins</value>
+    <comment>About a drive for the new launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Target.Plugins" xml:space="preserve">
+    <value>Suggested: the drive the plugins it loads are on</value>
+    <comment>Why a drive is suggested for the new launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Target.Usb" xml:space="preserve">
+    <value>Only read while this USB drive is plugged in; it's read before the hard drive's</value>
+    <comment>About a drive for the new launch.ini</comment>
+  </data>
+  <data name="DashLaunch.Title" xml:space="preserve">
+    <value>DashLaunch</value>
+    <comment>Settings entry and page title; DashLaunch is a name</comment>
+  </data>
+  <data name="DashLaunch.TurnOff" xml:space="preserve">
+    <value>Turn {0} off?</value>
+    <comment>{0} option name</comment>
+  </data>
+  <data name="DashLaunch.TurnOn" xml:space="preserve">
+    <value>Turn {0} on?</value>
+    <comment>{0} option name</comment>
+  </data>
+  <data name="DashLaunch.TypePath" xml:space="preserve">
+    <value>Type a path</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.TypePath.Detail" xml:space="preserve">
+    <value>Such as Hdd:\Apps\Name\default.xex. Drives are Hdd:, Usb:, Mu:, UsbMu:, FlashMu:, IntMu:, MmcMu: and Dvd:</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Warn.liveblock" xml:space="preserve">
+    <value>The console will be able to reach Xbox Live. A modified console that connects can be banned.</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Warn.nohud" xml:space="preserve">
+    <value>The Guide won't open at all, in any game or dashboard, until this is turned off again from here.</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Warn.noupdater" xml:space="preserve">
+    <value>The console will offer system updates again. Installing one can remove what lets the console run homebrew.</value>
+    <comment>DashLaunch settings</comment>
+  </data>
+  <data name="DashLaunch.Warn.Shadow" xml:space="preserve">
+    <value>DashLaunch has settings now that can't be shown here. It would read this empty file in their place: no plugins, the Xbox Dashboard at start.</value>
+    <comment>Warning before making an empty launch.ini</comment>
+  </data>
+  <data name="DashLaunch.XboxDashboard" xml:space="preserve">
+    <value>Xbox Dashboard</value>
+    <comment>DashLaunch settings</comment>
+  </data>
   <data name="Disc.Disc" xml:space="preserve">
     <value>Disc</value>
     <comment>Name of another disc in the tray</comment>
@@ -2191,9 +2751,17 @@ Restart now?</value>
     <value>No video the console plays in {0}.</value>
     <comment>Error when playing; {0} is the video's name</comment>
   </data>
+  <data name="MediaSource.Drive.BuiltInMemoryUnit" xml:space="preserve">
+    <value>Built-in memory unit</value>
+    <comment>A drive: the memory unit inside the console</comment>
+  </data>
   <data name="MediaSource.Drive.Disc" xml:space="preserve">
     <value>Disc</value>
     <comment>Media source and drive name for the disc drive</comment>
+  </data>
+  <data name="MediaSource.Drive.Flash" xml:space="preserve">
+    <value>Console flash</value>
+    <comment>A drive: the flash memory that holds the system software, read-only</comment>
   </data>
   <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
     <value>Hard drive</value>
@@ -3523,6 +4091,62 @@ Restart now?</value>
     <value>Everything is up to date</value>
     <comment>Shown after updating all</comment>
   </data>
+  <data name="Store.AppPlugin.Already" xml:space="preserve">
+    <value>DashLaunch already loads {0} as plugin {1}. Take that one out in Settings &gt; DashLaunch &gt; Plugins to load this one.</value>
+    <comment>{0} a path such as Hdd:\Plugins\Name.xex, {1} slot number</comment>
+  </data>
+  <data name="Store.AppPlugin.Ask" xml:space="preserve">
+    <value>Have DashLaunch load {0}'s plugin?</value>
+    <comment>{0} app name; asked after an app that comes with a DashLaunch plugin is installed</comment>
+  </data>
+  <data name="Store.AppPlugin.Load" xml:space="preserve">
+    <value>Have DashLaunch load its plugin</value>
+    <comment>Row and choice: write the app's plugin into DashLaunch's launch.ini</comment>
+  </data>
+  <data name="Store.AppPlugin.Loaded" xml:space="preserve">
+    <value>DashLaunch loads its plugin</value>
+    <comment>Row on an installed app's page</comment>
+  </data>
+  <data name="Store.AppPlugin.LoadedWhy" xml:space="preserve">
+    <value>Plugin {0} in launch.ini, loaded each time the console starts. Press A to stop that.</value>
+    <comment>{0} slot number 1 to 5</comment>
+  </data>
+  <data name="Store.AppPlugin.LoadWhy" xml:space="preserve">
+    <value>The app comes with a DashLaunch plugin, which isn't loaded yet</value>
+    <comment>Under Have DashLaunch load its plugin</comment>
+  </data>
+  <data name="Store.AppPlugin.NoFile" xml:space="preserve">
+    <value>{0} is installed. Its plugin needs a launch.ini on a drive: see Settings &gt; DashLaunch, then this app's page in the store.</value>
+    <comment>{0} app name</comment>
+  </data>
+  <data name="Store.AppPlugin.NotNow" xml:space="preserve">
+    <value>Not now</value>
+    <comment>Choice: don't register the plugin</comment>
+  </data>
+  <data name="Store.AppPlugin.NotNowWhy" xml:space="preserve">
+    <value>The app is installed either way. Its page in the store has this choice again.</value>
+    <comment>Under Not now</comment>
+  </data>
+  <data name="Store.AppPlugin.Stop" xml:space="preserve">
+    <value>Stop loading it</value>
+    <comment>Choice: take the plugin out of launch.ini</comment>
+  </data>
+  <data name="Store.AppPlugin.StopAsk" xml:space="preserve">
+    <value>Stop DashLaunch loading {0}'s plugin?</value>
+    <comment>{0} app name</comment>
+  </data>
+  <data name="Store.AppPlugin.StopWhy" xml:space="preserve">
+    <value>Its line is taken out of launch.ini; the app stays installed. In force the next time the console starts.</value>
+    <comment>Under Stop loading it</comment>
+  </data>
+  <data name="Store.AppPlugin.WrongDrive" xml:space="preserve">
+    <value>{0} is installed. DashLaunch can only be told to load its plugin from the hard drive, the first USB drive or a memory unit.</value>
+    <comment>{0} app name</comment>
+  </data>
+  <data name="Store.AppPlugin.WrongDriveRow" xml:space="preserve">
+    <value>DashLaunch can only be told to load it from the hard drive, the first USB drive or a memory unit</value>
+    <comment>Why the row is dimmed</comment>
+  </data>
   <data name="Store.Apps" xml:space="preserve">
     <value>Apps</value>
     <comment>Store category</comment>
@@ -3560,6 +4184,58 @@ Restart now?</value>
   <data name="Store.Damaged" xml:space="preserve">
     <value>the package is damaged ({0} doesn't match its checksum)</value>
     <comment>Install error; {0} is a file in the package</comment>
+  </data>
+  <data name="Store.DashLaunch" xml:space="preserve">
+    <value>DashLaunch plugins</value>
+    <comment>Store category: plugins for DashLaunch, a name</comment>
+  </data>
+  <data name="Store.DashLaunch.Ask" xml:space="preserve">
+    <value>Install {0} as a DashLaunch plugin?</value>
+    <comment>{0} plugin name</comment>
+  </data>
+  <data name="Store.DashLaunch.AskWhy" xml:space="preserve">
+    <value>It loads at every start, under every game and dashboard. One that goes wrong can stop the console from starting properly.</value>
+    <comment>Warning before installing a DashLaunch plugin</comment>
+  </data>
+  <data name="Store.DashLaunch.Goes" xml:space="preserve">
+    <value>Goes on the hard drive, and loads each time the console starts</value>
+    <comment>Under Install, for a DashLaunch plugin</comment>
+  </data>
+  <data name="Store.DashLaunch.Installed" xml:space="preserve">
+    <value>{0} is installed as plugin {1}, and loads the next time the console starts</value>
+    <comment>{0} plugin name, {1} slot number 1 to 5</comment>
+  </data>
+  <data name="Store.DashLaunch.InstalledOn" xml:space="preserve">
+    <value>{0} is plugin {1} in {2}, which DashLaunch reads only while that drive is connected</value>
+    <comment>{0} = name, {1} = slot number, {2} = a launch.ini's path</comment>
+  </data>
+  <data name="Store.DashLaunch.InUse" xml:space="preserve">
+    <value>{0} is loaded and its file couldn't be replaced. Stop DashLaunch loading it, restart the console, then update.</value>
+    <comment>{0} = the plugin's name</comment>
+  </data>
+  <data name="Store.DashLaunch.KindChanged" xml:space="preserve">
+    <value>{0} has changed between an app and a DashLaunch plugin. Uninstall it first, then install it again.</value>
+    <comment>{0} = the item's name</comment>
+  </data>
+  <data name="Store.DashLaunch.NeedsYes" xml:space="preserve">
+    <value>It's a DashLaunch plugin now, which loads as the console starts. Install it from its own page.</value>
+    <comment>Why an update wasn't installed</comment>
+  </data>
+  <data name="Store.DashLaunch.NoDrive" xml:space="preserve">
+    <value>A DashLaunch plugin goes on the console's hard drive, and there isn't one</value>
+    <comment>Why an install failed</comment>
+  </data>
+  <data name="Store.DashLaunch.NoFile" xml:space="preserve">
+    <value>No launch.ini was found on a drive for the plugin to be named in. Open Settings &gt; DashLaunch first.</value>
+    <comment>Why an install failed</comment>
+  </data>
+  <data name="Store.DashLaunch.NoSlot" xml:space="preserve">
+    <value>DashLaunch loads five plugins and all five slots are taken. Free one in Settings &gt; DashLaunch &gt; Plugins.</value>
+    <comment>Why an install failed</comment>
+  </data>
+  <data name="Store.DashLaunch.NotNamed" xml:space="preserve">
+    <value>{0} is on the hard drive but isn't named in launch.ini. Pick it in Settings &gt; DashLaunch &gt; Plugins.</value>
+    <comment>{0} plugin name</comment>
   </data>
   <data name="Store.DownloadFailed" xml:space="preserve">
     <value>the download failed ({0})</value>
@@ -3680,6 +4356,10 @@ Restart now?</value>
   <data name="Store.InstallOverWhy" xml:space="preserve">
     <value>It's on the console, but its version isn't known. The store's release replaces its files.</value>
     <comment>Explains installing over an app that's already there</comment>
+  </data>
+  <data name="Store.InUse" xml:space="preserve">
+    <value>{0} is updated, except {1}: the console is using it. Restart the console and update again.</value>
+    <comment>{0} app name, {1} file names</comment>
   </data>
   <data name="Store.Keep" xml:space="preserve">
     <value>Keep it</value>

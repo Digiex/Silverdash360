@@ -108,6 +108,14 @@ namespace Silverdash360.Lists
                 new MenuEntry { Title = Strings.Get("Settings.DebugServer"), Detail = DebugDetail(context), Run = () => ToggleDebugServer(context, changed) },
             };
 #endif
+#if !SILVERDASH_PC
+            // DashLaunch's settings, after the console's own, on a console that has it.
+            MenuEntry dashLaunch = DashLaunchPages.Entry(context);
+            if (dashLaunch != null)
+            {
+                entries.Insert(2, dashLaunch);
+            }
+#endif
             // The dashboard's style, after the theme, when there's more than the hub.
             IList<string> shells = ShellRegistry.Ids;
             int afterStyle = 1;

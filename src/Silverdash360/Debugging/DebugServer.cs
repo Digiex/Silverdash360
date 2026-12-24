@@ -112,6 +112,7 @@ namespace Silverdash360.Debugging
 #endif
                 new ThemeCommands(context), new ItemCommands(context), new LanguageCommands(), new DisplayCommands(),
                 new PluginCommands(context), new StoreCommands(context), new UpdateCommands(context),
+                new DashLaunchCommands(context),
             })
             {
                 group.Register(server.Commands);

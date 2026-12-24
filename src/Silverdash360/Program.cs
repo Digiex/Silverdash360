@@ -223,6 +223,12 @@ public static class Dashboard
         // The store (Services/Store): plugins it installed or removed last time are put in place before they're read.
         Context.Store = new Silverdash360.Services.Store.StoreService(files);
         Context.Store.Installer.ApplyPending();
+#if !SILVERDASH_PC
+        // A launch.ini whose writing was cut short (the console turned off between its two renames) is put right
+        // now, not when the settings page is next opened: DashLaunch reads it at the next start.
+        Background.Run(() => { new Silverdash360.Services.DashLaunch.DashLaunchConfig(files).RecoverAll(); return true; },
+                       delegate(bool done, Exception e) { if (e != null) { Log.Write("DashLaunch: files not checked: {0}", e.Message); } });
+#endif
         // The plugins (PLUGINS.md): their plugin.json read before the shelves (a plugin may declare one), their
         // assemblies loaded before the shell, and started once the first frame is up.
         Silverdash360.Plugins.PluginRegistry.Discover(Context);

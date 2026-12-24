@@ -16,6 +16,9 @@ namespace Silverdash360.Services.Store
         public string Path;
         /// <summary>"7z" for a feed item's archive to extract; null for a zip (a release's) or a file copied as it is.</summary>
         public string Archive;
+        /// <summary>For a package that isn't an archive but an app's one file, its executable: the name it's kept under
+        /// in the app's folder; null for an archive.</summary>
+        public string File;
         public string UserAgent;
         /// <summary>The request's Accept header; */* when null. Not in a catalogue: the updater's.</summary>
         public string Accept;
@@ -34,6 +37,7 @@ namespace Silverdash360.Services.Store
                 Url = JsonReader.String(json, "url"),
                 Path = JsonReader.String(json, "path"),
                 Archive = JsonReader.String(json, "archive"),
+                File = JsonReader.String(json, "file"),
                 UserAgent = JsonReader.String(json, "userAgent"),
                 Sha256 = JsonReader.String(json, "sha256"),
                 Size = (long)JsonReader.Number(json, "size", -1),
@@ -48,6 +52,10 @@ namespace Silverdash360.Services.Store
         public const string Games = "games";
         public const string Plugins = "plugins";
         public const string Shells = "shells";
+        /// <summary>DashLaunch plugins: a category of their own.</summary>
+        public const string DashLaunch = "dashlaunch";
+        /// <summary>The store's categories, in the order they're listed.</summary>
+        public static readonly string[] Categories = { Apps, Games, Plugins, Shells, DashLaunch };
 
         public const string Xbox360 = "xbox360";
         public const string Windows = "windows";
@@ -63,7 +71,7 @@ namespace Silverdash360.Services.Store
         /// <summary>The platform an entry of a format is when it doesn't say.</summary>
         internal static string DefaultPlatform(string format)
         {
-            return format == "plugin" || format == "shell" ? Managed : Xbox360;
+            return format == "plugin" || format == "shell" ? Managed : format == "exe" ? Windows : Xbox360;
         }
 
         /// <summary>Whether it runs where this Silverdash360 does: managed, or made for this platform.</summary>
@@ -79,10 +87,11 @@ namespace Silverdash360.Services.Store
         /// <summary>"-" for a feed item that names none.</summary>
         public string Version;
         public string Category;
-        /// <summary>xex, plugin, shell or files.</summary>
+        /// <summary>xex, exe (a Windows program), plugin, shell or files.</summary>
         public string Format;
         /// <summary>What it runs on: <see cref="Xbox360"/>, <see cref="Windows"/> or <see cref="Managed"/> (both). An
-        /// entry without one is its format's: xex and files are the console's, plugins and shells managed.</summary>
+        /// entry without one is its format's: xex and files are the console's, exe is Windows', plugins and shells
+        /// managed.</summary>
         public string Platform;
         public string Summary;
         public string Description;
@@ -94,6 +103,9 @@ namespace Silverdash360.Services.Store
         /// <summary>Where it goes, "Apps/<folder>" or "Plugins/<id>"; null when Silverdash can't place it.</summary>
         public string Install;
         public string Launch;
+        /// <summary>For an app that comes with a DashLaunch plugin: the plugin's .xex in the app's folder, which
+        /// DashLaunch loads as the console starts once it's named in launch.ini. Null for an app without one.</summary>
+        public string DashLaunchPlugin;
         public string PluginId;
         public string Assembly;
         public string Icon;
@@ -119,6 +131,12 @@ namespace Silverdash360.Services.Store
         public bool IsPlugin
         {
             get { return Format == "plugin"; }
+        }
+
+        /// <summary>A plugin of DashLaunch's: a .xex it loads as the console starts, named in its launch.ini.</summary>
+        public bool IsDashLaunch
+        {
+            get { return Format == "dashlaunch"; }
         }
 
         /// <summary>Whether it states a version an update can be told by.</summary>
@@ -180,6 +198,15 @@ namespace Silverdash360.Services.Store
                 {
                     return Strings.Get("Store.NoPlace");
                 }
+                // DashLaunch is told the plugin's file by a path, which has to be one it reads whole.
+                // And code that loads as the console starts is only taken as a .xex whose bytes the store vouches for.
+                if (IsDashLaunch && (Launch == null || !StoreInstaller.ValidName(Launch) ||
+                                     !Launch.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
+                                     string.IsNullOrEmpty(Package.Sha256) ||
+                                     !Silverdash360.Services.DashLaunch.LaunchIni.ValidValue(Folder + "\\" + Launch)))
+                {
+                    return Strings.Get("Store.NoPackage");
+                }
                 return null;
             }
         }
@@ -216,6 +243,7 @@ namespace Silverdash360.Services.Store
                 Section = JsonReader.String(json, "section"),
                 Install = JsonReader.String(json, "install"),
                 Launch = JsonReader.String(json, "launch"),
+                DashLaunchPlugin = JsonReader.String(json, "dashlaunchPlugin"),
                 PluginId = JsonReader.String(json, "pluginId"),
                 Assembly = JsonReader.String(json, "assembly"),
                 Icon = JsonReader.String(json, "icon"),
@@ -246,8 +274,23 @@ namespace Silverdash360.Services.Store
             {
                 return null;
             }
-            // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep.
-            if (app.Install != null && !ValidInstall(app.Install))
+            // A file is kept under the name the store gives only when it's one the drives take: else there's no package.
+            if (app.Package != null && app.Package.File != null && !StoreInstaller.ValidName(app.Package.File))
+            {
+                app.Package = null;
+            }
+            // A plugin of DashLaunch's beside an app is taken only as a .xex by a name DashLaunch reads whole.
+            if (app.DashLaunchPlugin != null && (app.Format != "xex" || !StoreInstaller.ValidName(app.DashLaunchPlugin) ||
+                                                 !app.DashLaunchPlugin.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
+                                                 !Silverdash360.Services.DashLaunch.LaunchIni.ValidValue(app.DashLaunchPlugin)))
+            {
+                app.DashLaunchPlugin = null;
+            }
+            // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep,
+            // and the one its format goes in.
+            if (app.Install != null && (!ValidInstall(app.Install) ||
+                                        app.Install.StartsWith("DashLaunch/") != app.IsDashLaunch ||
+                                        app.Install.StartsWith("Plugins/") != app.IsPlugin))
             {
                 app.Install = null;
             }
@@ -257,7 +300,7 @@ namespace Silverdash360.Services.Store
         private static bool ValidInstall(string install)
         {
             string[] parts = install.Split('/');
-            return parts.Length == 2 && (parts[0] == "Apps" || parts[0] == "Plugins") &&
+            return parts.Length == 2 && (parts[0] == "Apps" || parts[0] == "Plugins" || parts[0] == "DashLaunch") &&
                    StoreInstaller.ValidName(parts[1]);
         }
 

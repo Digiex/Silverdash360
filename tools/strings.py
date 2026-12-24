@@ -209,6 +209,9 @@ def used_keys():
             with open(path, encoding='utf-8-sig') as f:
                 text = f.read()
             for kind, key in USE.findall(text):
+                # The start of a key that's finished in code ("DashLaunch.Opt." + name): PREFIX_USE's.
+                if key.endswith('.'):
+                    continue
                 if kind == 'Count':
                     for form in ('One', 'Other'):
                         keys.add(key + '.' + form)

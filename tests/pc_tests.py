@@ -409,6 +409,61 @@ class Stores:
             self.url('/ms/lookup?value='), self.url('/gog/'), self.url('/steam/'), self.url('/steamitems?input_json='), self.url('/steamsearch?term=')))
 
 
+def test_dashlaunch(t, app):
+    """DashLaunch's launch.ini as Silverdash edits it: made-up files, as text; no file is touched."""
+    import base64
+    b64 = lambda data: base64.b64encode(data).decode()
+
+    def edit(text, name, section, value=''):
+        r = app.call('dashlaunch.edit', b64(text), name, section, b64(value.encode('latin-1')))
+        return base64.b64decode(r['file']) if r.get('file') else None, r
+
+    ini = (b'; a comment, kept\r\n[Paths]\r\nDefault = Hdd:\\Apps\\Old\\default.xex ; why\r\nGuide =\r\n\r\n'
+           b'[Plugins]\r\nplugin1 = Hdd:\\Proto\\Proto.xex\r\nplugin2 = \r\n; plugin3 = Hdd:\\off.xex\r\n\r\n'
+           b'[Settings]\r\nNoHud = false\r\n\xe4 odd byte\r\n')
+    after, r = edit(ini, 'default', 'Paths', 'Usb:\\New\\default.xex')
+    lines, changed = ini.split(b'\r\n'), (after or b'').split(b'\r\n')
+    different = [i for i in range(min(len(lines), len(changed))) if lines[i] != changed[i]]
+    t.check('a value is changed on its own line, whatever the case of its name', different == [2] and len(lines) == len(changed), str(changed))
+    t.check('and reads back', r.get('after') == 'Usb:\\New\\default.xex' and r.get('before', '').startswith('Hdd:\\Apps\\Old'), str(r))
+    after, r = edit(ini, 'plugin2', 'Plugins', 'Hdd:\\DashLaunch\\Hud\\Hud.xex')
+    t.check('an empty slot is filled where it stands', b'plugin2 = Hdd:\\DashLaunch\\Hud\\Hud.xex\r\n; plugin3' in (after or b''), str(after))
+    after, r = edit(ini, 'plugin3', 'Plugins', 'Hdd:\\x.xex')
+    t.check('a name only in a comment is added to its section, the comment kept',
+            after is not None and b'; plugin3 = Hdd:\\off.xex' in after and after.index(b'plugin3 = Hdd:\\x.xex') < after.index(b'[Settings]')
+            and after.index(b'plugin3 = Hdd:\\x.xex') > after.index(b'[Plugins]'), str(after))
+    after, r = edit(ini, 'fahrenheit', 'Settings', 'true')
+    t.check('a name the file hasn\'t got goes in its section', after is not None and after.index(b'fahrenheit = true') > after.index(b'[Settings]'), str(after))
+    after, r = edit(ini, 'configapp', 'Externals', 'Hdd:\\a.xex')
+    t.check('a section the file hasn\'t got is added with it', after is not None and after.index(b'[Externals]') < after.index(b'configapp = Hdd:\\a.xex')
+            and after.startswith(ini.rstrip(b'\r\n')), str(after))
+    t.check('bytes that aren\'t ASCII are written back as they were', after is not None and b'\xe4 odd byte' in after)
+    after, r = edit(ini, 'plugin1', 'Plugins', '')
+    t.check('a slot is emptied, its line kept', b'plugin1 = \r\n' in (after or b'') or b'plugin1 =\r\n' in (after or b''), str(after))
+    after, r = edit(ini, 'default', 'Paths', 'Hdd:\\a+b.xex')
+    t.check('a value DashLaunch wouldn\'t read whole is refused, the text unchanged', bool(r.get('problem')) and after == ini, str(r))
+    after, r = edit(b'', 'plugin1', 'Plugins', 'Hdd:\\p.xex')
+    t.check('an empty file gets the section and the line', after is not None and b'[Plugins]' in after and b'plugin1 = Hdd:\\p.xex' in after, str(after))
+    # As DashLaunch: it refuses a file that starts as UTF-16.
+    t.check('a file saved as UTF-16 isn\'t edited', edit(b'\xff\xfe[\x00P\x00', 'default', 'Paths', 'x')[1].get('readable') is False)
+    unix = b'[Plugins]\nplugin1 = a.xex\nplugin2 = \n'
+    after, r = edit(unix, 'plugin2', 'Plugins', 'Hdd:\\b.xex')
+    t.check('a file with bare line feeds keeps them', after == b'[Plugins]\nplugin1 = a.xex\nplugin2 = Hdd:\\b.xex\n', str(after))
+
+    def slots(text, path):
+        return app.call('dashlaunch.slots', b64(text), b64(path.encode()))
+    full = b''.join(b'plugin%d = Hdd:\\P%d\\p.xex\r\n' % (i, i) for i in range(1, 6))
+    r = slots(ini, 'hdd:\\proto\\PROTO.xex')
+    t.check('a plugin\'s slot is found whatever the case, and the first free one', (r['slot'], r['folderSlot'], r['free']) == (1, 1, 2), str(r))
+    r = slots(ini, 'Hdd:\\Proto\\Proto2.xex')
+    t.check('a plugin renamed in its folder has its folder\'s slot', (r['slot'], r['folderSlot']) == (0, 1), str(r))
+    r = slots(ini, 'Hdd:\\Proto2\\Proto.xex')
+    t.check('a folder whose name only starts the same has none', (r['slot'], r['folderSlot']) == (0, 0), str(r))
+    r = slots(full, 'Hdd:\\New\\n.xex')
+    t.check('five plugins leave no slot free', (r['slot'], r['folderSlot'], r['free']) == (0, 0, 0), str(r))
+    t.check('an option the file doesn\'t state is DashLaunch\'s own', slots(b'', 'x')['livestrong'] == 'true' and slots(b'livestrong = false\r\n', 'x')['livestrong'] == 'false')
+
+
 def test_store_apps(t, app):
     """The file browser's list of packaged apps, from which one no source took is added to the library."""
     def home():
@@ -880,6 +935,7 @@ def main(argv):
         app = App(exe, pc, data)
         test_app(t, app, pc)
         test_store_apps(t, app)
+        test_dashlaunch(t, app)
         test_covers(t, app, stores, data)
         test_scan(t, app, pc)
         # Set for the next run to find: a game's parameters, and a game taken out of the library.

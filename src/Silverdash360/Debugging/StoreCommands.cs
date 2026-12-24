@@ -79,6 +79,16 @@ namespace Silverdash360.Debugging
             {
                 throw new ArgumentException("no app " + id);
             }
+            // Code that loads as the console starts isn't installed by a bare command either: "dashlaunch" says yes.
+            if (app.IsDashLaunch && !StoreInstaller.IsPluginInstall(Store.InstalledOf(app)))
+            {
+                if (request.Arg(1, "") != "dashlaunch" && request.Arg(2, "") != "dashlaunch")
+                {
+                    throw new ArgumentException(id + " is a DashLaunch plugin: store.install " + id + " dashlaunch");
+                }
+                Store.Installer.AllowDashLaunch(app.Id);
+                drive = "Hdd1";
+            }
             lastResult = null;
             UiThread.Invoke(() => Store.Install(app, drive, ask ? StorePages.AskReplace(context, app) : null,
                                                  delegate(StoreInstaller.Result result, string problem)
