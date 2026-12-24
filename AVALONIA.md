@@ -513,6 +513,85 @@ stacks; 296 MB free):
   and a tour with the suites 1.5-1.9 MB. `Adk360AotJitPool` could make it 4 MB; it stays 8, since a full pool ends
   the app and plugins' code goes there too. adkmedia.dll isn't loaded until something plays.
 
+### A fourth round: whose memory it is (2026-12-24)
+
+**The C heap has owners now.** A host linked to count them (dotnet-runtime-xenon's CONSOLE.md, "Who holds the C
+heap"; the debug server's `memory.owners` writes the list) says of the 44 MB live at the hub: 21.9 MB is the
+assemblies themselves, 53 of the package's 94, each read whole into memory because the console maps no files
+(CoreLib 4.9 MB, System.Private.Xml 3.1, Avalonia.Base 2.6, SharpCompress 2.5, Avalonia.Controls 1.4, this app 1.1,
+System.Security.Cryptography 1.0); 18.8 MB is the runtime's data about classes and methods; Skia 2.6 MB;
+vulkan4xenon 0.6 MB. After a tour of the pages Skia has 14.6 MB and the runtime 43.3 MB. `assemblies` lists what is
+loaded, and `env:XSDK_LOAD_TRACE=1` in app.txt says what loaded each.
+
+Nothing was won from it. SharpCompress, System.Private.Xml and the cryptography library aren't used by the hub, but
+they are loaded by it: loading an image's assemblies at their first use instead (a runtime option, with the checks
+it skips made another way) left 50-51 loaded instead of 53, freed nothing that could be measured and cost 0.1 s,
+because classes name their fields' types and those names load the assemblies anyway. It was taken out. What would
+free the memory is less to load: the updater's zip reader and the XML reader behind interfaces in assemblies of
+their own that nothing at the hub names, or IL trimmed to what plug-ins may call. Neither was tried.
+
+**The tiles' pixels come from a pool.** With the file buffers gone, the large objects of a first scroll were the
+decoded pictures: `memory.large` (new; large objects allocated since its last reset, by class) counted 63 `int[]`,
+8.2 MB, by the hub and 29 more in two shelves' first scrolls, up to 262 KB each (a 256 by 256 picture from Aurora's
+or NXE's art), held until its bitmap is made. `ArtImage.Rent` borrows them from a pool of the app's own that keeps four
+a size (the shared pool keeps 32 a size for each core, which for arrays this size is no bound), `ImageService` gives
+them back when the bitmap exists or the picture is dropped, and the copies `ReadPixels` and the blank check made go
+through a pool as well. The apps shelf's first scroll, the build without against the build with (the shared pool, as
+first written), four runs each in turn at 1080p:
+
+| | without | with |
+|---|---|---|
+| ms a frame | 23.8, 24.7, 24.8, 25.5 | 22.0, 23.2, 23.5, 24.1 |
+| frames over 50 ms | 1, 2, 3, 3 | 1, 1, 2, 2 |
+| collections of the whole heap finished during the run | 1, 1, 1, 1 | 1, 0, 0, 0 |
+
+The collection that still came in one run of the eleven made of the pooled builds brought a frame of 124 ms with it:
+rarer again, not gone, and what asked for it wasn't found. The large objects a scroll still allocates are the
+picture files' bytes (`byte[]` of 12 to 131 KB, read whole before they are decoded), which were left.
+
+**The profile was recorded again** on this build (15 974 methods; `PooledReadStream` and the pools are in it). It
+changed nothing that can be measured: `main` to the first frame was 3.01-3.03 s with the old profile and 3.00-3.06 s
+with the new one (six launches each, in turn), and the second round's build, measured in the same session, starts in
+2.99-3.03 s, not the 2.98 s it had the day before. The 0.03-0.1 s the third round seemed to lose was one session
+against another.
+
+**A crash of the debug server's `memory` command**, in since the third round: its call for the collector's sizes
+waited for the collector's lock inside a P/Invoke, which the runtime answers by ending the app (status 134) when the
+lock is held just then. Two of three long sessions ended that way before it was understood; with the command in a
+loop from two connections while a third scrolls it happened at once, and after the host's fix 800 calls passed.
+Only a build with the debug server could reach it.
+
+**Against the build from before the first round**, both on the devkit in one session at 1080p, the same Data folder:
+
+| | before the four rounds | now |
+|---|---|---|
+| `main` to the first frame, no debug server (3 launches) | 3.97-4.02 s | 3.02 s |
+| launch to the hub drawn, with the debug server (3 launches) | 5.38-5.40 s | 4.65-4.70 s |
+| memory free at the hub | 298.1 MB | 306.0 MB |
+| memory free after a tour of the pages and shelves | 197.8 MB | 234.3 MB |
+| the suite's apps shelf, scrolled right after its section is switched to: ms a frame / 95th / frames over 50 ms | 25.6 / 67 / 9, 22.5 / 63 / 8, 25.8 / 78 / 9 | 20.9 / 46 / 2 |
+| the suite's games shelf: ms a frame / 95th | 18.6 / 28, 19.0 / 30, 19.1 / 29 | 18.6 / 31 |
+| a title's page opened | 454, 543, 472 ms | 442 ms |
+| the apps shelf's first scroll with the collections logged: ms a frame | 22.0, 29.8, 22.1 | 23.5, 24.1 |
+| its longest frame | 67, 154, 62 ms | 60, 56 ms |
+| collections of the whole heap during it | 0, 4, 0 | 0, 0 |
+| all six suites | | 78 passed, 0 failed, 8 skipped |
+
+The right-hand column is the last build, one session of it. The three builds of this round before it (the shared
+pool; the bounded one; both before the host's fix) gave, where they were measured: 3.01-3.09 s to the first frame,
+4.66-4.69 s to the hub, 308.4 and 309.9 MB free at the hub, 229.7 and 239.8 MB after the tour, the suite's apps shelf
+at 20.7 / 37 / 2, 20.0 / 36 / 2 and 20.5 / 33 / 2, a title's page in 543, 567 and 505 ms, and the logged first scroll
+at 20.2, 23.5, 24.0, 23.9 and 23.8 ms with no collection of the whole heap. So the tour's figure moves by 10 MB from
+run to run and a title's page by 100 ms, in either build; and a first scroll that meets no collection of the whole
+heap is no faster than it was before the first round (22 ms then, 20-24 now, with two or three collections of the
+nursery where the old build had one): what the rounds took out of it is the slow case.
+
+**The JIT's pool** is 8 MB of the image and Silverdash has used 0.6-0.7 MB of it by the hub, 1.0-1.3 MB after a tour
+and 1.5-1.9 MB after the tour and the six suites, plug-ins without images among them (over 60 runs). `Adk360AotJitPool`
+at 4 MB would give 4 MB back and still hold twice the most seen. It stays 8: a full pool ends the app, a plug-in
+without images is compiled into it whole, and nobody has measured a large one. With images required of plug-ins,
+4 MB is the size to build with.
+
 ## XAML layouts (2026-12-10)
 
 The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the

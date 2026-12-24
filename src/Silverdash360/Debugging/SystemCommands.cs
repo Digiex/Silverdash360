@@ -27,6 +27,49 @@ namespace Silverdash360.Debugging
             commands.Add("echo", "<text>", "Sends the text back.", r => r.Text);
             commands.Add("info", "", "The dashboard, the console and the server.", Info);
             commands.Add("memory", "[collect]", "Managed heap and the kernel's memory counts; collect runs the GC first.", Memory);
+            commands.Add("assemblies", "", "The assemblies loaded so far, in the order they were.", r =>
+            {
+                System.Collections.Generic.List<object> names = new System.Collections.Generic.List<object>();
+                foreach (System.Reflection.Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    names.Add(assembly.GetName().Name);
+                }
+                return new JsonObject { { "count", names.Count }, { "names", names } };
+            });
+#if !SILVERDASH_PC
+            commands.Add("memory.owners", "", "Writes who holds the C heap to game:\\alloc-owners.txt; owners is -1 unless the host was linked to count them.", r =>
+            {
+                try
+                {
+                    return new JsonObject { { "owners", xsdk_host_alloc_owners() }, { "file", "game:\\alloc-owners.txt" } };
+                }
+                catch (EntryPointNotFoundException)
+                {
+                    return new JsonObject { { "owners", -1 } };
+                }
+            });
+            commands.Add("memory.large", "[reset]", "Large objects (8000 bytes and up) allocated since the last reset, by class; reset starts the count again.", r =>
+            {
+                try
+                {
+                    byte[] text = new byte[6000];
+                    int length = xsdk_host_large_objects(text, text.Length, r.Text.Trim() == "reset" ? 1 : 0);
+                    System.Collections.Generic.List<object> classes = new System.Collections.Generic.List<object>();
+                    if (length > 0)
+                    {
+                        foreach (string line in System.Text.Encoding.UTF8.GetString(text, 0, length).Split('\n'))
+                        {
+                            classes.Add(line);
+                        }
+                    }
+                    return new JsonObject { { "status", length }, { "classes", classes } };
+                }
+                catch (EntryPointNotFoundException)
+                {
+                    return new JsonObject { { "status", -1 } };
+                }
+            });
+#endif
             commands.Add("images", "", "Images decoded so far, their pixels and time, and those kept.", r => UiThread.Invoke(() =>
             {
                 ImageService images = server.Context.Images;
@@ -225,6 +268,12 @@ namespace Silverdash360.Debugging
 #if !SILVERDASH_PC
         [System.Runtime.InteropServices.DllImport("__Internal")]
         private static extern int xsdk_host_memory(long[] values, int count);
+
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int xsdk_host_alloc_owners();
+
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int xsdk_host_large_objects(byte[] text, int size, int reset);
 #endif
 
         private static JsonObject Section(NativeBuffer stats, int o)

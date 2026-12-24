@@ -435,6 +435,7 @@ namespace Silverdash360.Services
         {
             if (!pending.ContainsKey(key))
             {
+                read?.Release();
                 return;
             }
             if (decodes.Count == 0)
@@ -445,6 +446,7 @@ namespace Silverdash360.Services
             while (decodes.Count > MaxDecodes)
             {
                 pending.Remove(decodes.First.Value.Key);
+                decodes.First.Value.Value?.Release();
                 decodes.RemoveFirst();
             }
             if (!decoding)
@@ -488,6 +490,7 @@ namespace Silverdash360.Services
             List<Action<ImageSource>> callbacks;
             if (!pending.TryGetValue(key, out callbacks))
             {
+                read?.Release();
                 return;
             }
             pending.Remove(key);
@@ -597,7 +600,9 @@ namespace Silverdash360.Services
             {
                 if (read.Pixels != null)
                 {
-                    return new PixelImage(read.Width, read.Height, read.Pixels);
+                    PixelImage image = new PixelImage(read.Width, read.Height, read.Pixels);
+                    read.Release();
+                    return image;
                 }
                 BitmapImage bitmap = new BitmapImage();
                 bitmap.SetSource(new MemoryStream(read.File));
@@ -618,15 +623,7 @@ namespace Silverdash360.Services
         // an icon with only a little drawn on it isn't taken for blank.
         private static bool IsBlank(BitmapSource bitmap)
         {
-            int[] pixels = new WriteableBitmap(bitmap).Pixels;
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                if ((pixels[i] & unchecked((int)0xFF000000)) != 0)
-                {
-                    return false;
-                }
-            }
-            return true;
+            return !BitmapSource.AnyAlpha(bitmap.Bitmap);
         }
 
         // Keeps an image, dropping the least recently used past the limits.

@@ -68,7 +68,20 @@ namespace Silverdash360.Services
         public ArtImage Icon(TitleEntry title)
         {
             ArtImage icon = Image(title, "GL", AuroraAsset.Icon, false);
-            return icon != null && icon.Pixels.Any(p => (p >> 24) != 0) ? icon : null;
+            if (icon == null)
+            {
+                return null;
+            }
+            // Width times Height of them: a rented array is longer.
+            for (int i = 0, count = icon.Width * icon.Height; i < count; i++)
+            {
+                if ((icon.Pixels[i] >> 24) != 0)
+                {
+                    return icon;
+                }
+            }
+            icon.Release();
+            return null;
         }
 
         /// <summary>Looks for Aurora again; whether what's there has changed.</summary>
