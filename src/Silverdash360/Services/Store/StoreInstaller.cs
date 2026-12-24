@@ -874,11 +874,17 @@ namespace Silverdash360.Services.Store
         // one, which unpacks zips several times slower; 7z's LZMA stays SharpCompress's.
         // Made when an archive is first opened, not with the class: the class is used at every start (ApplyPending),
         // and making this there loaded SharpCompress (2.5 MB) and compiled its start-up and a regular expression's.
-        private static CompressionProviderRegistry systemDeflate;
+        // And in a class of its own: a static field of SharpCompress's type in this one had the runtime load
+        // SharpCompress.dll to lay the class out, at every start all the same (2026-12-24: 21 ms of reading).
+        private static class Providers
+        {
+            public static readonly CompressionProviderRegistry SystemDeflate =
+                CompressionProviderRegistry.Default.With(new SystemDeflateCompressionProvider());
+        }
 
         private static CompressionProviderRegistry SystemDeflate
         {
-            get { return systemDeflate ??= CompressionProviderRegistry.Default.With(new SystemDeflateCompressionProvider()); }
+            get { return Providers.SystemDeflate; }
         }
 
         // Each entry in the archive's order, after total gets the size of everything in it; returns what kind of

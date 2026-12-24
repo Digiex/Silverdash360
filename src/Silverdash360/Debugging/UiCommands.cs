@@ -400,6 +400,9 @@ namespace Silverdash360.Debugging
             state.Add("focused", focused != null ? focused.GetType().Name : null);
             state.Add("frames", XboxApp.Frames);
             state.Add("presented", XboxApp.Presented);
+            // The first page is on screen: a frame presented, and not one of the held splash alone. "presented" by
+            // itself counts the splash's frames too (2026-12-24: tools timed the hub by it, half a second early).
+            state.Add("contentShown", Dashboard.ContentShown);
             TileGrid grid = FocusedGrid();
             if (grid != null)
             {

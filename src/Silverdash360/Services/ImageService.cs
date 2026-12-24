@@ -142,6 +142,23 @@ namespace Silverdash360.Services
         /// <summary>Images asked for and not shown yet; on the UI thread.</summary>
         public int Pending { get { return pending.Count; } }
 
+        /// <summary>
+        /// Pictures read and shown as soon as they can be, with none of the waits for the user to be still: set
+        /// while the start's splash is up, which hides the screen and stays until the first page's pictures are in
+        /// (2026-12-24: those waits were 0.2 s of every start, the covers' reads begun a quarter second late).
+        /// </summary>
+        public volatile bool Eager;
+
+        // A traced start (app.txt's env:XSDK_START_TRACE=1) marks each picture asked for and shown under the splash.
+        private static bool Tracing
+        {
+#if SILVERDASH_PC
+            get { return false; }
+#else
+            get { return Adk360.Platform.XboxApp.StartTrace; }
+#endif
+        }
+
         /// <summary>The title's art; the callback isn't called when there is none.</summary>
         public void TitleArt(TitleEntry title, uint userIndex, Action<ImageSource> done)
         {
@@ -181,7 +198,10 @@ namespace Silverdash360.Services
             TitleImage("boxart:", title, delegate
             {
                 // Taking a cover's pixels out is work a scrolling shelf would feel, and it isn't shown before it stops.
-                UiIdle.WaitWhileMoving(UiIdle.QuietMs);
+                if (!Eager)
+                {
+                    UiIdle.WaitWhileMoving(UiIdle.QuietMs);
+                }
                 return Aurora.Cover(title, true);
             }, CustomArt.BoxArt, MarketplaceArt.BoxArt,
                        () => NxeArt.BoxArt(Files, title), done);
@@ -425,6 +445,10 @@ namespace Silverdash360.Services
                 return;
             }
             pending.Add(key, new List<Action<ImageSource>> { done });
+            if (Eager && Tracing)
+            {
+                Dashboard.Trace("picture asked: " + key);
+            }
             Enqueue(new Request { Key = key, Read = read, Next = next }, reader);
         }
 
@@ -436,6 +460,15 @@ namespace Silverdash360.Services
             if (!pending.ContainsKey(key))
             {
                 read?.Release();
+                return;
+            }
+            if (Eager)
+            {
+                Finish(key, read);
+                if (Tracing)
+                {
+                    Dashboard.Trace("picture in: " + key + ", " + pending.Count + " pending");
+                }
                 return;
             }
             if (decodes.Count == 0)

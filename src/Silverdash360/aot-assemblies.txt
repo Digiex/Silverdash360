@@ -22,3 +22,4 @@ System.Private.Xml.Linq
 System.Console
 System.Text.RegularExpressions
 System.Collections.Concurrent
+Adk360.NativeImages

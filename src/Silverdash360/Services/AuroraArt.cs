@@ -27,6 +27,14 @@ namespace Silverdash360.Services
         private readonly object scanning = new object();
         // The games' folders by title ID; null until Aurora has been looked for.
         private volatile Dictionary<uint, List<string>> games;
+        // Where a title's picture of a kind was found ("GC4D5307E6"), or null for none in any of its folders, until
+        // Aurora is looked for again. A title ID can have dozens of folders (one for every copy Aurora lists), and
+        // every entry of the library with that ID asks: without this, each walked them all (2026-12-24: one ID's 47
+        // folders nine times over while the home page's first pictures were read, 0.4 s of the reader's time).
+        private Dictionary<string, string> places = new Dictionary<string, string>();
+        // When Aurora was last looked for (Environment.TickCount), and how long that answer stands for Refresh.
+        private int scannedAt;
+        private const int RecentMs = 5000;
 
         public AuroraArt(XboxFileSystem files)
         {
@@ -50,6 +58,24 @@ namespace Silverdash360.Services
             Dictionary<uint, List<string>> known = games;
             uint titleId = IdOf(title);
             return titleId != 0 && (known == null || known.ContainsKey(titleId));
+        }
+
+        /// <summary>
+        /// Looks for Aurora now, on a thread of its own, where the first picture asked for would: listing its folders
+        /// takes 0.15 s, which the start's first pictures waited for.
+        /// </summary>
+        public void LookAhead()
+        {
+            new System.Threading.Thread(() =>
+            {
+                lock (scanning)
+                {
+                    if (games == null)
+                    {
+                        Scan();
+                    }
+                }
+            }) { IsBackground = true, Name = "Aurora art" }.Start();
         }
 
         /// <summary>The front of the title's cover, or null; at half its size (212 by 300) for a tile.</summary>
@@ -90,6 +116,12 @@ namespace Silverdash360.Services
             lock (scanning)
             {
                 Dictionary<uint, List<string>> before = games;
+                // Just looked for (the start's library is read a second after LookAhead): the same answer, and the
+                // first pictures are being read from the drive right now.
+                if (before != null && unchecked((uint)(Environment.TickCount - scannedAt)) < RecentMs)
+                {
+                    return false;
+                }
                 Scan();
                 return before != null &&
                        (before.Count != games.Count ||
@@ -122,35 +154,89 @@ namespace Silverdash360.Services
             {
                 return null;
             }
+            string name = prefix + titleId.ToString("X8");
+            Dictionary<string, string> known = places;
+            string place;
+            bool remembered;
+            lock (known)
+            {
+                remembered = known.TryGetValue(name, out place);
+            }
+            if (remembered)
+            {
+                if (place == null)
+                {
+                    return null;
+                }
+                bool failed;
+                ArtImage image = Read(place + "/" + name + ".asset", entry, half, false, out failed);
+                if (image != null)
+                {
+                    return image;
+                }
+                // It was there: looked for again, in every folder.
+                lock (known)
+                {
+                    known.Remove(name);
+                }
+            }
+            bool unsure = false;
             // A game that's there twice, such as one of two discs, may have art only once.
             foreach (string folder in folders)
             {
-                string path = folder + "/" + prefix + titleId.ToString("X8") + ".asset";
-                try
+                bool failed;
+                ArtImage image = Read(folder + "/" + name + ".asset", entry, half, true, out failed);
+                unsure |= failed;
+                if (image != null)
                 {
-                    if (files.Stat(path) == null)
+                    lock (known)
                     {
-                        continue;
+                        known[name] = folder;
                     }
-                    int start = Environment.TickCount;
-                    ArtImage image;
-                    using (Stream file = files.OpenStream(path))
-                    {
-                        image = AuroraAsset.Read(file, entry, half);
-                    }
-                    if (image != null)
-                    {
-                        Pictures++;
-                        PicturesMs += Environment.TickCount - start;
-                        return image;
-                    }
+                    return image;
                 }
-                catch (Exception e)
+            }
+            // Not one that couldn't be read this time.
+            if (!unsure)
+            {
+                lock (known)
                 {
-                    Log.Write("{0} unreadable: {1}", path, e.Message);
+                    known[name] = null;
                 }
             }
             return null;
+        }
+
+        // The picture in an asset file, or null for a file that isn't there, has no such picture or can't be read
+        // (failed, and logged).
+        private ArtImage Read(string path, int entry, bool half, bool check, out bool failed)
+        {
+            failed = false;
+            try
+            {
+                if (check && files.Stat(path) == null)
+                {
+                    return null;
+                }
+                int start = Environment.TickCount;
+                ArtImage image;
+                using (Stream file = files.OpenStream(path))
+                {
+                    image = AuroraAsset.Read(file, entry, half);
+                }
+                if (image != null)
+                {
+                    Pictures++;
+                    PicturesMs += Environment.TickCount - start;
+                }
+                return image;
+            }
+            catch (Exception e)
+            {
+                failed = true;
+                Log.Write("{0} unreadable: {1}", path, e.Message);
+                return null;
+            }
         }
 
         private void Scan()
@@ -197,6 +283,8 @@ namespace Silverdash360.Services
             }
             Roots = roots;
             ScanMs = Environment.TickCount - start;
+            scannedAt = Environment.TickCount;
+            places = new Dictionary<string, string>();
             games = found;
             if (roots.Count > 0)
             {

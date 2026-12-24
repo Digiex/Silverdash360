@@ -191,6 +191,7 @@ public static class Dashboard
         // refresh, as drives come and go.
         AuroraArt aurora = new AuroraArt(files);
         Context.Images.Aurora = aurora;
+        aurora.LookAhead();
         library.Progress += delegate
         {
             if (library.IsLoaded && !library.IsLoading && library.CurrentProgress == null)
@@ -229,7 +230,16 @@ public static class Dashboard
         PluginImages.Prune(ShellRegistry.Ids.Concat(Silverdash360.Plugins.PluginRegistry.AssemblyNames()).ToList());
 #endif
         Silverdash360.Plugins.PluginRegistry.LoadAssemblies();
-        XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
+        // Once the first page is on screen: after the held splash, whose own first frame comes while the page is built.
+        Action startPlugins = () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
+        if (SplashScreen.IsHeld)
+        {
+            SplashScreen.Dismissed += startPlugins;
+        }
+        else
+        {
+            XboxApp.FirstPresented += startPlugins;
+        }
         Shell = ShellRegistry.Create(Context);
         XboxApp.Mark("services and modules made");
         library.Changed += delegate { Dispatcher.UIThread.Post(() => Shell.Refresh()); };
@@ -351,12 +361,28 @@ public static class Dashboard
     /// <summary>The longest the splash stays up, as in 0.5.0.</summary>
     public const double SplashSeconds = 10;
     // Frames in a row the first page has to be ready: a picture shown may ask for the next.
-    private const int SplashReadyFrames = 3;
+    private const int SplashReadyFrames = 2;
+
+    // Frames presented when the splash was dismissed; -1 while it is held.
+    private static int presentedAtDismiss = -1;
+
+    /// <summary>Whether a frame of the app's own content has been presented: one past the held splash's.</summary>
+    internal static bool ContentShown
+    {
+        get { return SplashScreen.IsHeld ? false : presentedAtDismiss < 0 ? XboxApp.Presented > 0 : XboxApp.Presented > presentedAtDismiss; }
+    }
 
     // The splash stays up until the home page shows its content and the pictures it asked for are in, so that it isn't
     // seen building up; another page over it, such as the welcome screen, shows at once.
     private static void DismissSplashWhenReady()
     {
+        // Raised as the frames are let through, before the first of them is rendered.
+        SplashScreen.Dismissed += () =>
+        {
+            presentedAtDismiss = XboxApp.Presented;
+            Context.Images.Eager = false;
+        };
+        Context.Images.Eager = SplashScreen.IsHeld;
         int ready = 0;
         bool sawLibrary = false, sawContent = false, sawPictures = false;
         Action check = null;
