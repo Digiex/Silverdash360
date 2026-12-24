@@ -206,6 +206,7 @@ namespace Silverdash360.Plugins
                     case "plugins": return PluginsPage.List(context);
                     case "settings": return PluginsPage.Settings(context, id);
                     case Lists.StorePages.Page: return Lists.StorePages.Resolve(context, query);
+                    case Lists.DashLaunchPages.Page: return Lists.DashLaunchPages.Resolve(context, query);
                 }
                 return Problem(Strings.Get("Plugins.Page.Missing"), page);
             }
