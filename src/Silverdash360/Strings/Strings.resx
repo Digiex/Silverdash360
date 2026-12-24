@@ -2711,9 +2711,17 @@ Restart now?</value>
     <value>No video the console plays in {0}.</value>
     <comment>Error when playing; {0} is the video's name</comment>
   </data>
+  <data name="MediaSource.Drive.BuiltInMemoryUnit" xml:space="preserve">
+    <value>Built-in memory unit</value>
+    <comment>A drive: the memory unit inside the console</comment>
+  </data>
   <data name="MediaSource.Drive.Disc" xml:space="preserve">
     <value>Disc</value>
     <comment>Media source and drive name for the disc drive</comment>
+  </data>
+  <data name="MediaSource.Drive.Flash" xml:space="preserve">
+    <value>Console flash</value>
+    <comment>A drive: the flash memory that holds the system software, read-only</comment>
   </data>
   <data name="MediaSource.Drive.HardDrive" xml:space="preserve">
     <value>Hard drive</value>

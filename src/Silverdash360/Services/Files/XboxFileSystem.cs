@@ -76,6 +76,11 @@ namespace Silverdash360.Services.Files
                 new Drive("Usb2", @"\Device\Mass2", false),
                 new Drive("Mu0", @"\Device\Mu0", false),
                 new Drive("Mu1", @"\Device\Mu1", false),
+                // The memory units inside the console: on the flash of a 256 or 512 MB console, the 4 GB
+                // one on USB inside a slim, and the 4 GB one on the board of a Corona.
+                new Drive("FlashMu", @"\Device\BuiltInMuSfc", false),
+                new Drive("IntMu", @"\Device\BuiltInMuUsb\Storage", false),
+                new Drive("MmcMu", @"\Device\BuiltInMuMmc\Storage", false),
                 new Drive("Dvd", @"\Device\Cdrom0", true),
                 // The system's own storage, read-only: xam's mounts of the
                 // hard drive's system cache, and the partition that keeps the
@@ -83,6 +88,8 @@ namespace Silverdash360.Services.Files
                 new Drive("SysCache0", @"\System??\SysCache0:", true) { System = true },
                 new Drive("SysCache1", @"\System??\SysCache1:", true) { System = true },
                 new Drive("SysAux", @"\Device\Harddisk0\SystemAuxPartition", true) { System = true },
+                // The console's flash: the kernel's own files, to look at and copy from, never to change.
+                new Drive("Flash", @"\SystemRoot", true) { System = true },
             };
         }
 

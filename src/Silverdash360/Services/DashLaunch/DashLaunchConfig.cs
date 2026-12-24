@@ -73,6 +73,10 @@ namespace Silverdash360.Services.DashLaunch
             new KeyValuePair<string, string>("Hdd1", "Hdd:"),
             new KeyValuePair<string, string>("Usb0", "Usb:"),
             new KeyValuePair<string, string>("Mu0", "Mu:"),
+            new KeyValuePair<string, string>("FlashMu", "FlashMu:"),
+            new KeyValuePair<string, string>("IntMu", "IntMu:"),
+            new KeyValuePair<string, string>("MmcMu", "MmcMu:"),
+            new KeyValuePair<string, string>("Flash", "Sfc:"),
         };
 
         public static readonly List<DashLaunchOption> Options = BuildOptions();
@@ -80,38 +84,20 @@ namespace Silverdash360.Services.DashLaunch
         private readonly XboxFileSystem files;
 
         // The console's built-in storage, where DashLaunch looks after the drives, in its order (its drive list:
-        // FlashMu, IntMu, MmcMu, Sfc): the memory units inside some consoles, and the flash itself, which the kernel
-        // has as \SystemRoot. Read only, and in no list of drives: Silverdash changes nothing there.
-        private static readonly KeyValuePair<string, string>[] BuiltInDrives =
-        {
-            new KeyValuePair<string, string>("FlashMu", @"\Device\BuiltInMuSfc"),
-            new KeyValuePair<string, string>("IntMu", @"\Device\BuiltInMuUsb\Storage"),
-            new KeyValuePair<string, string>("MmcMu", @"\Device\BuiltInMuMmc\Storage"),
-            new KeyValuePair<string, string>("Flash", @"\SystemRoot"),
-        };
+        // FlashMu, IntMu, MmcMu, Sfc): the file tree's drives for the memory units inside some consoles and for the
+        // flash itself. A launch.ini there is read and never written by these settings.
+        private static readonly string[] BuiltInDrives = { "FlashMu", "IntMu", "MmcMu", "Flash" };
 
         public DashLaunchConfig(XboxFileSystem files)
         {
             this.files = files;
-#if !SILVERDASH_PC
-            lock (files.Drives)
-            {
-                foreach (KeyValuePair<string, string> drive in BuiltInDrives)
-                {
-                    if (!files.Drives.Any(d => d.Name == drive.Key))
-                    {
-                        files.Drives.Add(new Drive(drive.Key, drive.Value, true) { Listed = false, System = true });
-                    }
-                }
-            }
-#endif
         }
 
         /// <summary>Whether a launch.ini is one in the console's built-in storage, which is read and never written.</summary>
         public static bool IsBuiltIn(string path)
         {
             string drive = (path ?? "").TrimStart('/').Split('/')[0];
-            return BuiltInDrives.Any(d => string.Equals(d.Key, drive, StringComparison.OrdinalIgnoreCase));
+            return BuiltInDrives.Any(d => string.Equals(d, drive, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>The launch.ini in the console's built-in storage that DashLaunch reads when no drive has one: the
@@ -119,9 +105,9 @@ namespace Silverdash360.Services.DashLaunch
         public string BuiltIn()
         {
 #if !SILVERDASH_PC
-            foreach (KeyValuePair<string, string> drive in BuiltInDrives)
+            foreach (string drive in BuiltInDrives)
             {
-                string path = "/" + drive.Key + "/" + FileName;
+                string path = "/" + drive + "/" + FileName;
                 FileEntry entry = Stat(path);
                 if (entry != null && !entry.IsDirectory)
                 {
@@ -155,15 +141,17 @@ namespace Silverdash360.Services.DashLaunch
             return drives;
         }
 
-        /// <summary>The drive of the first plugin a file names, as the file tree has it; null when it names none there.</summary>
+        /// <summary>The drive of the first plugin a file names that's on a drive a launch.ini can go on; null when it
+        /// names none there.</summary>
         public static string PluginDrive(LaunchIni ini)
         {
             for (int i = 1; ini != null && i <= PluginSlots; i++)
             {
                 string tree = ToTree(ini.Get("plugin" + i));
-                if (tree != null)
+                string drive = tree != null ? tree.TrimStart('/').Split('/')[0] : null;
+                if (drive != null && IniDrives.Contains(drive))
                 {
-                    return tree.TrimStart('/').Split('/')[0];
+                    return drive;
                 }
             }
             return null;

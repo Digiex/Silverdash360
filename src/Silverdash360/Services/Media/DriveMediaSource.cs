@@ -34,6 +34,10 @@ namespace Silverdash360.Services.Media
             {
                 case "Hdd1": return Strings.Get("MediaSource.Drive.HardDrive");
                 case "Dvd": return Strings.Get("MediaSource.Drive.Disc");
+                case "FlashMu":
+                case "IntMu":
+                case "MmcMu": return Strings.Get("MediaSource.Drive.BuiltInMemoryUnit");
+                case "Flash": return Strings.Get("MediaSource.Drive.Flash");
                 default:
                     // Usb0 is the first USB drive: USB storage 1.
                     int number;

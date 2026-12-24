@@ -65,7 +65,7 @@ Connected Devices isn't here yet, nor Network Settings' PC and Windows Media Cen
 On a console with [DashLaunch](https://github.com/cOzInABox/dashLaunch), **DashLaunch** opens its settings: what starts with the console, the quick launch buttons, its five plugins, and its patches and network options. Each option is listed by the name it has in DashLaunch's `launch.ini`, with what it does under it.
 
 - **Where they're kept.** DashLaunch reads the first `launch.ini` it finds: on the USB drives, then the hard drive, then the console's built-in memory. Silverdash360 edits the first one on a USB drive or the hard drive, and the page names it.
-- **A file in the console's built-in memory** is shown but never changed. With no file on a drive, the page lists its settings and offers **Copy it to a drive to change it**: the copy starts with the same settings, and DashLaunch reads it in place of the built-in one whenever that drive is connected as the console starts. The drive suggested is the one the plugins it loads are on, else the hard drive, where the store puts DashLaunch plugins. With no file anywhere, it offers to make an empty one.
+- **A file in the console's built-in memory** (a built-in memory unit or the flash) is shown but never changed by these settings. With no file on a drive, the page lists its settings and offers **Copy it to a drive to change it**: the copy starts with the same settings, and DashLaunch reads it in place of the built-in one whenever that drive is connected as the console starts. The drive suggested is the one the plugins it loads are on, else the hard drive, where the store puts DashLaunch plugins. With no file anywhere, it offers to make an empty one.
 - **When they apply.** A change is saved at once, and DashLaunch uses it the next time the console starts. The file as it was before the last change is kept beside it as `launch.ini.bak`.
 - **Paths.** A program is picked from the library, or typed as DashLaunch writes it, such as `Hdd:\Apps\Name\default.xex`. DashLaunch reads only letters, digits, spaces and `. _ - ( ) $` in a path.
 - **Asked first.** Turning the Guide off (`nohud`), letting the console find system updates (`noupdater` off) and unblocking Xbox Live (`liveblock` off) are asked about before they're saved.
@@ -143,7 +143,7 @@ The FTP server shares the console's drives while Silverdash360 runs. **FTP serve
 The user name is `xbox` and the password six digits made up at the first start; both stay the same until you change them. A on **FTP user name** or **FTP password** opens the console's keyboard to change it.
 
 - Connect with plain FTP, such as FileZilla with **Only use plain FTP**; there's no TLS.
-- Each drive is a folder: `Hdd1`, `Usb0` to `Usb2`, `Mu0`, `Mu1` and `Dvd` (read only).
+- Each drive is a folder: `Hdd1`, `Usb0` to `Usb2`, `Mu0`, `Mu1`, the console's built-in memory unit (`FlashMu`, `IntMu` or `MmcMu`, by the console's model), `Dvd` (read-only) and `Flash`, the console's flash memory with the system's own files (read-only).
 - You can download, upload, rename and delete, and make and remove folders.
 - FTP sends the password unencrypted, so use it on a network you trust.
 
