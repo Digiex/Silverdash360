@@ -536,7 +536,9 @@ decoded pictures: `memory.large` (new; large objects allocated since its last re
 or NXE's art), held until its bitmap is made. `ArtImage.Rent` borrows them from a pool of the app's own that keeps four
 a size (the shared pool keeps 32 a size for each core, which for arrays this size is no bound), `ImageService` gives
 them back when the bitmap exists or the picture is dropped, and the copies `ReadPixels` and the blank check made go
-through a pool as well. The apps shelf's first scroll, the build without against the build with (the shared pool, as
+through a pool as well. The pictures were checked by eye and by number: five read-backs of the screen (the apps
+shelf before and after its first scroll, further along, back again, and the games shelf) differ from the build
+without the pool only inside the header's row, where the clock is. The apps shelf's first scroll, the build without against the build with (the shared pool, as
 first written), four runs each in turn at 1080p:
 
 | | without | with |
@@ -553,12 +555,15 @@ picture files' bytes (`byte[]` of 12 to 131 KB, read whole before they are decod
 changed nothing that can be measured: `main` to the first frame was 3.01-3.03 s with the old profile and 3.00-3.06 s
 with the new one (six launches each, in turn), and the second round's build, measured in the same session, starts in
 2.99-3.03 s, not the 2.98 s it had the day before. The 0.03-0.1 s the third round seemed to lose was one session
-against another.
+against another. The bounded pools came after that recording, so their 14 methods (9 KB) are compiled by
+the JIT at the first picture; a recording that has them was merged and tried, and started in 3.01-3.07 s (nine
+launches) against 3.00-3.04 s (six, in turn), so it was left out.
 
 **A crash of the debug server's `memory` command**, in since the third round: its call for the collector's sizes
 waited for the collector's lock inside a P/Invoke, which the runtime answers by ending the app (status 134) when the
-lock is held just then. Two of three long sessions ended that way before it was understood; with the command in a
-loop from two connections while a third scrolls it happened at once, and after the host's fix 800 calls passed.
+lock is held just then. One long session's exit record shows it and another ended the same way (of four this round) before it was
+understood; with the command in a loop from two connections while a third scrolls it happened at once, and after
+the host's fix 800 calls passed.
 Only a build with the debug server could reach it.
 
 **Against the build from before the first round**, both on the devkit in one session at 1080p, the same Data folder:
@@ -577,7 +582,9 @@ Only a build with the debug server could reach it.
 | collections of the whole heap during it | 0, 4, 0 | 0, 0 |
 | all six suites | | 78 passed, 0 failed, 8 skipped |
 
-The right-hand column is the last build, one session of it. The three builds of this round before it (the shared
+The right-hand column is one session of the round's last host and code. The package built from the commit differs
+from it in a comment and in a line only the PC build runs; it passed the six suites again (78 passed, 0 failed,
+8 skipped), 600 `memory` calls beside scrolling, and starts in 3.02-3.05 s. The three builds of this round before it (the shared
 pool; the bounded one; both before the host's fix) gave, where they were measured: 3.01-3.09 s to the first frame,
 4.66-4.69 s to the hub, 308.4 and 309.9 MB free at the hub, 229.7 and 239.8 MB after the tour, the suite's apps shelf
 at 20.7 / 37 / 2, 20.0 / 36 / 2 and 20.5 / 33 / 2, a title's page in 543, 567 and 505 ms, and the logged first scroll
@@ -587,10 +594,11 @@ heap is no faster than it was before the first round (22 ms then, 20-24 now, wit
 nursery where the old build had one): what the rounds took out of it is the slow case.
 
 **The JIT's pool** is 8 MB of the image and Silverdash has used 0.6-0.7 MB of it by the hub, 1.0-1.3 MB after a tour
-and 1.5-1.9 MB after the tour and the six suites, plug-ins without images among them (over 60 runs). `Adk360AotJitPool`
-at 4 MB would give 4 MB back and still hold twice the most seen. It stays 8: a full pool ends the app, a plug-in
-without images is compiled into it whole, and nobody has measured a large one. With images required of plug-ins,
-4 MB is the size to build with.
+and 1.5-1.9 MB after the tour and the six suites (over 60 runs, none with a plug-in installed). `Adk360AotJitPool`
+at 4 MB would give 4 MB back and leave 2.1 MB over the most seen. A plug-in's image is compiled on the console at
+its first use, so its code comes out of the pool only when that leaves no image (`aot\<id>.tried`), and what one
+takes then hasn't been measured; a full pool ends the app. So it stays 8 until a plug-in on the JIT has been
+measured: if the largest takes under 2 MB, 4 MB is the size to build with.
 
 ## XAML layouts (2026-12-10)
 

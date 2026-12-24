@@ -177,7 +177,7 @@ namespace System.Windows.Media.Imaging
             using ILockedFramebuffer frame = bitmap.Lock();
             if (BitConverter.IsLittleEndian && frame.RowBytes == width * 4)
             {
-                Marshal.Copy(pixels, 0, frame.Address, pixels.Length);
+                Marshal.Copy(pixels, 0, frame.Address, width * height); // not pixels.Length: a rented array is longer
                 return;
             }
             // Big-endian (the console): 0xAARRGGBB is A, R, G, B in memory, so each is turned to B, G, R, A.
