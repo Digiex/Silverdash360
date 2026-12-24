@@ -150,9 +150,14 @@ namespace Silverdash360.Services.Files
                 if (IsDriveRoot(path) && drive.Name != "Flash")
                 {
                     // Only some folders of the drive can be reached.
-                    return drive.StandardFolders.Where(f => Directory.Exists(folder.TrimEnd('/') + "/" + f))
-                                .Select(f => new FileEntry { Name = f, IsDirectory = true, Modified = DateTime.Now })
-                                .ToList();
+                    List<FileEntry> reached = drive.StandardFolders.Where(f => Directory.Exists(folder.TrimEnd('/') + "/" + f))
+                                                   .Select(f => new FileEntry { Name = f, IsDirectory = true, Modified = DateTime.Now })
+                                                   .ToList();
+                    // With none of them there the drive is gone, as one unplugged: that's said, not shown as an empty drive.
+                    if (reached.Count > 0)
+                    {
+                        return reached;
+                    }
                 }
                 throw Translated(e, path);
             }
@@ -669,6 +674,13 @@ namespace Silverdash360.Services.Files
             StringBuilder device = new StringBuilder(drive.DevicePath);
             for (int i = 1; i < parts.Length; i++)
             {
+                // A name is one folder or file below the last: "." and "..", and a name with the kernel's separator in
+                // it, would be read as another place, as far as outside the folder a caller keeps to (Combine resolves
+                // them for the paths that may have them).
+                if (parts[i] == "." || parts[i] == ".." || parts[i].IndexOf('\\') >= 0)
+                {
+                    throw new FileNotFoundException(Core.Strings.Format("FileSystem.DoesNotExist", path));
+                }
                 device.Append('\\').Append(parts[i]);
             }
             // The root of a mount such as \??\name: opens as name:\ only, and a

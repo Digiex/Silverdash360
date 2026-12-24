@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using Silverdash360.Core;
@@ -57,15 +58,23 @@ namespace Silverdash360.Services
             new Thread(delegate()
             {
                 int done = 0;
-                foreach (uint titleId in titleIds)
+                try
                 {
-                    UiIdle.WaitWhileMoving(UiIdle.BackgroundQuietMs);
-                    if (!MarketplaceArt.CacheAll(titleId))
+                    foreach (uint titleId in titleIds)
                     {
-                        break;
+                        UiIdle.WaitWhileMoving(UiIdle.BackgroundQuietMs);
+                        if (!MarketplaceArt.CacheAll(titleId))
+                        {
+                            break;
+                        }
+                        done++;
+                        Thread.Sleep(PauseMs);
                     }
-                    done++;
-                    Thread.Sleep(PauseMs);
+                }
+                catch (Exception e)
+                {
+                    // Nothing else would catch it on a thread of its own: the art stops here until the next refresh.
+                    Log.Write("Marketplace art stopped: {0}", e);
                 }
                 Log.Write("Marketplace art kept for {0} of {1} titles", done, titleIds.Count);
                 Activity.Art = "idle";

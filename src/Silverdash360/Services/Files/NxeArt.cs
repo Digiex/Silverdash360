@@ -168,21 +168,39 @@ namespace Silverdash360.Services.Files
             {
                 return null;
             }
-            BitmapImage wrap = new BitmapImage();
-            wrap.SetSource(new MemoryStream(file));
-            int left = AuroraAsset.FrontOf(wrap.PixelWidth, wrap.PixelHeight);
-            if (left == 0)
+            // The size is in the file's first bytes: a cover that is the front alone, as most are, isn't decoded here
+            // only to be decoded again for the screen.
+            int knownWidth, knownHeight;
+            if (ImageSize.Read(file, out knownWidth, out knownHeight) && AuroraAsset.FrontOf(knownWidth, knownHeight) == 0)
             {
                 return file;
             }
-            int[] all = new WriteableBitmap(wrap).Pixels;
-            int width = wrap.PixelWidth - left;
-            int[] front = ArtImage.Rent(width * wrap.PixelHeight);
-            for (int y = 0; y < wrap.PixelHeight; y++)
+            BitmapImage wrap = new BitmapImage();
+            wrap.SetSource(new MemoryStream(file));
+            try
             {
-                Array.Copy(all, y * wrap.PixelWidth + left, front, y * width, width);
+                int left = AuroraAsset.FrontOf(wrap.PixelWidth, wrap.PixelHeight);
+                if (left == 0)
+                {
+                    return file;
+                }
+                int[] all = new WriteableBitmap(wrap).Pixels;
+                int width = wrap.PixelWidth - left;
+                int[] front = ArtImage.Rent(width * wrap.PixelHeight);
+                for (int y = 0; y < wrap.PixelHeight; y++)
+                {
+                    Array.Copy(all, y * wrap.PixelWidth + left, front, y * width, width);
+                }
+                return new ArtImage(front, width, wrap.PixelHeight, true);
             }
-            return new ArtImage(front, width, wrap.PixelHeight, true);
+            finally
+            {
+                // The decoded wrap was for its pixels alone.
+                if (wrap.Bitmap != null)
+                {
+                    wrap.Bitmap.Dispose();
+                }
+            }
         }
 
         private static byte[] ReadAt(Stream package, long position, int count)

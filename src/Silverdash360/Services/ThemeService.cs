@@ -281,6 +281,11 @@ namespace Silverdash360.Services
             @"\Device\Harddisk0\SystemExtPartition\FFFE07DF00000006",
         };
         private const string PackMount = "sdpack";
+        // One reader of the DashPack at a time, and one of a theme package (ThemeLock): each is mounted under the one
+        // name, and themes are read on the pool's threads side by side, as when a page lists the built-in themes
+        // while one is loaded. A second mount of a name fails, or the first reader closes it under the second.
+        private static readonly object PackLock = new object();
+        private static readonly object ThemeLock = new object();
 
         // The theme in use, kept per profile so a start doesn't mount its
         // package, read its wallpapers and work out its colours again:
@@ -372,19 +377,28 @@ namespace Silverdash360.Services
             get { return builtInThemes ?? new List<int>(); }
         }
 
+        private int builtInTried;
+
         /// <summary>
         /// Reads which built-in themes the dashboard has, once, in the
         /// background; done is called on the UI thread when they're new.
         /// </summary>
         public void FindBuiltInThemes(Action done)
         {
-            if (builtInThemes != null)
+            // After a read that failed, not again within the minute: each try opens the package anew.
+            if (builtInThemes != null || (builtInTried != 0 && Environment.TickCount - builtInTried < 60000))
             {
                 return;
             }
             Background.Run(() => FindBuiltIn(), delegate(List<int> found, Exception error)
             {
-                builtInThemes = found ?? new List<int>();
+                // Not read: they aren't taken for none, and are looked for again a while later.
+                if (found == null)
+                {
+                    builtInTried = Environment.TickCount | 1;
+                    return;
+                }
+                builtInThemes = found;
                 done();
             });
         }
@@ -1131,8 +1145,9 @@ namespace Silverdash360.Services
             // decode then, raw ones among them, and is worked out again.
             if (meta.TryGetValue("colours", out value))
             {
-                theme.PaletteKnown = true;
+                // Colours that don't read, as from a file cut short, aren't taken for none: they're worked out again.
                 theme.Palette = ParsePalette(value);
+                theme.PaletteKnown = theme.Palette != null || value.Trim() == NoPalette;
             }
             Log.Write("Theme {0} from the cache: {1} wallpapers{2}", theme.Name, count,
                       theme.PaletteKnown ? ", its colours" : "");
@@ -1187,6 +1202,11 @@ namespace Silverdash360.Services
             return meta.TryGetValue(key, out value) && int.TryParse(value, out number) ? number : fallback;
         }
 
+        private const string NoPalette = "none";
+        // The words of a whole palette: the four colours and the background's three, which the theme editor has a
+        // row for each of.
+        private const int PaletteWords = 7;
+
         // The colours as AARRGGBB words: accent, sub text, panel, panel
         // highlight and the background's; "none" for a wallpaper with too
         // little colour, which keeps Silverdash's.
@@ -1194,7 +1214,7 @@ namespace Silverdash360.Services
         {
             if (palette == null)
             {
-                return "none";
+                return NoPalette;
             }
             List<System.Windows.Media.Color> colors = new List<System.Windows.Media.Color>
             {
@@ -1207,7 +1227,7 @@ namespace Silverdash360.Services
         private static Theme.Palette ParsePalette(string text)
         {
             string[] words = text.Split(' ');
-            if (words.Length < 5)
+            if (words.Length < PaletteWords)
             {
                 return null;
             }
@@ -1250,48 +1270,60 @@ namespace Silverdash360.Services
         }
 
         // The built-in themes' numbers: the DashPack's ThemeN folders that
-        // have a wallpaper, counting up from 0.
+        // have a wallpaper, counting up from 0; null when the DashPack
+        // couldn't be opened.
         private static List<int> FindBuiltIn()
         {
             List<int> found = new List<int>();
-            if (!OpenDashPack())
+#if SILVERDASH_PC
+            // A PC has none.
+            return found;
+#else
+            lock (PackLock)
             {
-                return found;
-            }
-            try
-            {
-                for (int n = 0; n < MaxBuiltIn; n++)
+                if (!OpenDashPack())
                 {
-                    if (ReadFile(@"\??\" + PackMount + @":\Theme" + n + @"\Wallpaper1", 8) == null)
-                    {
-                        break;
-                    }
-                    found.Add(n);
+                    return null;
                 }
-            }
-            finally
-            {
-                Xam.XamContentClose(PackMount, 0);
+                try
+                {
+                    for (int n = 0; n < MaxBuiltIn; n++)
+                    {
+                        if (ReadFile(@"\??\" + PackMount + @":\Theme" + n + @"\Wallpaper1", 8) == null)
+                        {
+                            break;
+                        }
+                        found.Add(n);
+                    }
+                }
+                finally
+                {
+                    Xam.XamContentClose(PackMount, 0);
+                }
             }
             Log.Write("The Xbox Dashboard has {0} built-in themes", found.Count);
             return found;
+#endif
         }
 
         // Reads one of the dashboard's built-in themes from its DashPack.
         private static DashTheme ReadBuiltIn(int number)
         {
-            if (!OpenDashPack())
-            {
-                return null;
-            }
             DashTheme theme = new DashTheme(number) { BladeStyle = -1, SphereColor = -1 };
-            try
+            lock (PackLock)
             {
-                ReadThemeFiles(theme, @"\??\" + PackMount + @":\Theme" + number + @"\");
-            }
-            finally
-            {
-                Xam.XamContentClose(PackMount, 0);
+                if (!OpenDashPack())
+                {
+                    return null;
+                }
+                try
+                {
+                    ReadThemeFiles(theme, @"\??\" + PackMount + @":\Theme" + number + @"\");
+                }
+                finally
+                {
+                    Xam.XamContentClose(PackMount, 0);
+                }
             }
             return theme.Wallpapers.Count > 0 ? theme : null;
         }
@@ -1365,6 +1397,7 @@ namespace Silverdash360.Services
         private static DashTheme ReadTheme(ContentItem package)
         {
             DashTheme theme = new DashTheme(package) { BladeStyle = -1, SphereColor = -1 };
+            lock (ThemeLock)
             using (NativeBuffer record = new NativeBuffer(package.Record))
             {
                 uint result = Xam.XamContentCreateInternal(ThemeMount, record.Address, OpenExisting, 0, 0, 0, 0, 0);

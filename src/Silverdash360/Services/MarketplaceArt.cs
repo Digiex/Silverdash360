@@ -203,7 +203,7 @@ namespace Silverdash360.Services
         private static byte[] Kept(uint titleId, string file)
         {
             byte[] kept = AppStorage.ReadBytes(Folder + "/" + titleId.ToString("X8") + "/" + file);
-            return kept != null && kept.Length > 0 && !IsPlaceholder(kept) ? kept : null;
+            return kept != null && kept.Length > 0 && !IsPlaceholder(kept) && IsReadable(file, kept) ? kept : null;
         }
 
         // x360db's copy of one of the images it keeps, under the title ID given; null otherwise.
@@ -329,7 +329,7 @@ namespace Silverdash360.Services
             foreach (string url in urls)
             {
                 string file = url.Substring(url.LastIndexOf('/') + 1);
-                if (file.Length == 0 || kept.ContainsKey(file))
+                if (!IsFileName(file) || kept.ContainsKey(file))
                 {
                     continue;
                 }
@@ -341,6 +341,31 @@ namespace Silverdash360.Services
                 }
             }
             AppStorage.WriteBytes(folder + CompleteMarker, new byte[0], null);
+            return true;
+        }
+
+        // The longest name kept: the console's drives take 42 characters, and the .missing marker of a file the
+        // server hasn't got has to fit, with the .saved it has while it's saved.
+        private const int LongestFile = 42 - 8 - 6;
+
+        // Whether the last part of an address the catalog gave can be a file's name in the title's folder: letters,
+        // digits, dots, dashes and underscores, starting with none of the dots. The catalog is asked over plain HTTP,
+        // so what it names is whatever answered: a name with a way out of the folder in it, or a marker's, isn't kept.
+        private static bool IsFileName(string file)
+        {
+            if (file.Length == 0 || file.Length > LongestFile || file[0] == '.')
+            {
+                return false;
+            }
+            foreach (char c in file)
+            {
+                bool plain = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+                             c == '.' || c == '-' || c == '_';
+                if (!plain)
+                {
+                    return false;
+                }
+            }
             return true;
         }
 
@@ -497,14 +522,23 @@ namespace Silverdash360.Services
             byte[] kept = AppStorage.ReadBytes(path);
             if (kept != null && kept.Length > 0)
             {
-                if (!IsPlaceholder(kept))
+                if (!IsReadable(file, kept))
+                {
+                    // Kept before answers were checked, from something that answered in the server's place: it's
+                    // asked for again.
+                    AppStorage.Delete(path);
+                }
+                else if (!IsPlaceholder(kept))
                 {
                     return kept;
                 }
-                // Kept before placeholders were told apart.
-                AppStorage.Delete(path);
-                AppStorage.WriteBytes(path + MissingSuffix, new byte[0], null);
-                return null;
+                else
+                {
+                    // Kept before placeholders were told apart.
+                    AppStorage.Delete(path);
+                    AppStorage.WriteBytes(path + MissingSuffix, new byte[0], null);
+                    return null;
+                }
             }
             Activity.Art = "checking " + path;
             FileEntry missing = AppStorage.Stat(path + MissingSuffix);
@@ -535,6 +569,15 @@ namespace Silverdash360.Services
                 // The catalog answers an unknown title with an empty feed,
                 // the image server with its stock box front.
                 status = 404;
+            }
+            else if (body != null && status == 200 && !IsReadable(file, body))
+            {
+                // Something else answered, as a network's sign-in page does for the Marketplace's plain HTTP
+                // addresses: it isn't kept, and counts as the server not reached rather than as a file the server
+                // hasn't got. Over HTTPS it is the server's own answer, and one file that doesn't read is that
+                // file's fault alone.
+                Log.Write("{0}: the answer for {1} isn't {2}", source.Name, url, file);
+                status = source == Marketplace && IsAnotherHostsPage(body) ? 0 : 404;
             }
             else if (body != null && status == 200)
             {
@@ -575,6 +618,46 @@ namespace Silverdash360.Services
                 hex.Append(b.ToString("x2"));
             }
             return Array.IndexOf(PlaceholderHashes, hex.ToString()) >= 0;
+        }
+
+        // Whether a reply, or a file kept from one, is what its name says: a picture whose size can be read, a title's
+        // details as the catalog's feed, with something of the Marketplace's in it, or the catalog's list with the
+        // title IDs the map is made from. Other files are taken as they are.
+        // A web page, as a network's sign-in page is, going by its first few hundred bytes. A picture or a list that
+        // just doesn't read is the server's own file, and that one file's fault.
+        private static bool IsAnotherHostsPage(byte[] body)
+        {
+            string start = Encoding.ASCII.GetString(body, 0, Math.Min(body.Length, 512)).ToLowerInvariant();
+            return start.Contains("<html") || start.Contains("<!doctype html");
+        }
+
+        private static bool IsReadable(string file, byte[] body)
+        {
+            if (file == Details)
+            {
+                try
+                {
+                    XNamespace live = LiveNamespace;
+                    XElement root = XDocument.Load(new MemoryStream(body)).Root;
+                    return root != null && root.DescendantsAndSelf().Any(e => e.Name.Namespace == live);
+                }
+                catch (Exception)
+                {
+                    return false;
+                }
+            }
+            if (file == OriginalsList)
+            {
+                // Read as the map's maker reads it, as text: the list is large.
+                return Encoding.UTF8.GetString(body, 0, body.Length).IndexOf("<live:titleId>", StringComparison.Ordinal) >= 0;
+            }
+            string lower = file.ToLowerInvariant();
+            if (lower.EndsWith(".jpg") || lower.EndsWith(".jpeg") || lower.EndsWith(".png"))
+            {
+                int width, height;
+                return ImageSize.Read(body, out width, out height);
+            }
+            return true;
         }
 
         // Whether a reply has what was asked for: the catalog's feed for an

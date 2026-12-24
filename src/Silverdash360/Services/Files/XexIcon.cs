@@ -39,13 +39,21 @@ namespace Silverdash360.Services.Files
         {
             try
             {
-                using (KernelFile file = files.OpenRead(path))
+                try
                 {
-                    byte[] icon = Read(file);
-                    if (icon != null)
+                    using (KernelFile file = files.OpenRead(path))
                     {
-                        return icon;
+                        byte[] icon = Read(file);
+                        if (icon != null)
+                        {
+                            return icon;
+                        }
                     }
+                }
+                catch (Exception e)
+                {
+                    // An executable that can't be read through may still have its picture beside it.
+                    Log.Write("No icon in {0}: {1}", path, e.Message);
                 }
                 string art = path.Substring(0, path.LastIndexOf('/') + 1) + DiscArt;
                 return files.Stat(art) != null ? PackageHeader.ReadThumbnail(files, art) : null;

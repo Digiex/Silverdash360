@@ -102,6 +102,11 @@ namespace Silverdash360.Services
         private readonly Dictionary<string, ImageSource> cache = new Dictionary<string, ImageSource>();
         private readonly Dictionary<string, int> pixels = new Dictionary<string, int>();
         private int keptPixels;
+        // The keys whose read had nothing, and when (Environment.TickCount): kept as no picture for NothingMs only.
+        // A read has nothing for a title with no picture, but as well when the server didn't answer, is being left
+        // alone for a while or a drive gave an error, and those have one later.
+        private readonly Dictionary<string, int> nothing = new Dictionary<string, int>();
+        private const int NothingMs = 5 * 60 * 1000;
         private readonly LinkedList<string> recent = new LinkedList<string>();
         private readonly Dictionary<string, List<Action<ImageSource>>> pending = new Dictionary<string, List<Action<ImageSource>>>();
 
@@ -461,13 +466,19 @@ namespace Silverdash360.Services
             ImageSource image;
             if (cache.TryGetValue(key, out image))
             {
-                recent.Remove(key);
-                recent.AddLast(key);
-                if (image != null)
+                int since;
+                if (image != null || !nothing.TryGetValue(key, out since) || Environment.TickCount - since < NothingMs)
                 {
-                    done(image);
+                    recent.Remove(key);
+                    recent.AddLast(key);
+                    if (image != null)
+                    {
+                        done(image);
+                    }
+                    return;
                 }
-                return;
+                // A read that had nothing, long enough ago: it's read again, below.
+                Forget(key);
             }
             List<Action<ImageSource>> waiting;
             if (pending.TryGetValue(key, out waiting))
@@ -568,6 +579,11 @@ namespace Silverdash360.Services
                 DecodedPixels += decoded.PixelWidth * decoded.PixelHeight;
             }
             Keep(key, image);
+            if (read == null)
+            {
+                // What was read and can't be shown stays so; a read with nothing is tried again in a while.
+                nothing[key] = Environment.TickCount;
+            }
             if (image != null)
             {
                 foreach (Action<ImageSource> callback in callbacks)
@@ -716,6 +732,7 @@ namespace Silverdash360.Services
             }
             cache.Remove(key);
             recent.Remove(key);
+            nothing.Remove(key);
         }
 
         /// <summary>Forgets a plugin's pictures (its titles' and those it asked for itself), as when it's loaded again.</summary>
@@ -739,6 +756,7 @@ namespace Silverdash360.Services
             pixels.Clear();
             keptPixels = 0;
             recent.Clear();
+            nothing.Clear();
         }
     }
 }

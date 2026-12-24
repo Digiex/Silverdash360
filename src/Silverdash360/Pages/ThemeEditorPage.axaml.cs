@@ -156,10 +156,17 @@ namespace Silverdash360.Pages
             // Back to the theme page unsaved: the colours as they were. To
             // a picker, the draft stays as it is.
             string next = Frame != null ? Frame.NextAddress ?? "" : "";
-            if (!saved && next.IndexOf("Picker", StringComparison.OrdinalIgnoreCase) < 0 &&
-                next.IndexOf("FilesPage", StringComparison.OrdinalIgnoreCase) < 0)
+            bool picker = next.IndexOf("Picker", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                          next.IndexOf("FilesPage", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (!saved && !picker)
             {
                 SilverTheme.Apply(ThemeDraft.Original, ThemeDraft.OriginalIsDefault);
+            }
+            if (saved || next.IndexOf("ThemePage", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                // Back at the theme page, saved or not, the draft's pictures aren't wanted any more. Another page
+                // opened over the editor leaves them, as the editor is come back to.
+                ThemeDraft.Left();
             }
         }
 

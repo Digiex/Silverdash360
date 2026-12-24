@@ -81,6 +81,15 @@ namespace Silverdash360.Pages
             Picked = false;
         }
 
+        /// <summary>
+        /// The editor was left: the pictures picked for it are let go of, each of them megabytes that nothing else
+        /// may be keeping. The slots stay, empty, for the pages that read them.
+        /// </summary>
+        public static void Left()
+        {
+            Wallpapers = new byte[Slots][];
+        }
+
         /// <summary>The wallpapers set, in slot order, without the empty slots.</summary>
         public static List<byte[]> SetWallpapers()
         {
