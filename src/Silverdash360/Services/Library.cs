@@ -559,6 +559,17 @@ namespace Silverdash360.Services
             Background.OnUi(() => OnProgress(progress));
         }
 
+        // A step only a traced start marks (app.txt's env:XSDK_START_TRACE=1).
+        private static void StartTrace(string what)
+        {
+#if !SILVERDASH_PC
+            if (Adk360.Platform.XboxApp.StartTrace)
+            {
+                Adk360.Platform.XboxApp.Mark(what);
+            }
+#endif
+        }
+
         private LoadResult Load(bool full)
         {
             DateTime started = DateTime.UtcNow;
@@ -566,6 +577,7 @@ namespace Silverdash360.Services
             Gamer gamer = profiles.SignedIn().FirstOrDefault();
             Log.Write("Library: reading for {0}", gamer != null ? gamer.Describe() : "nobody signed in");
             List<PlayedTitle> played = gamer != null ? profiles.PlayedTitles(gamer) : new List<PlayedTitle>();
+            StartTrace("library: the profile's played titles listed (" + played.Count + ")");
 
             // What earlier runs read from package and executable headers: of
             // the console's packages, kept whoever is signed in, and of the
@@ -590,6 +602,9 @@ namespace Silverdash360.Services
             else
             {
                 Report(Strings.Get("Library.Service.OpeningSaved"), null);
+                // A start's first read, with the splash still up, doesn't
+                // stand aside for anything (LibraryCache.Paced).
+                LibraryCache.Paced = IsLoaded;
                 // The profile's packages are few: they go up with the first
                 // section, its themes among them.
                 if (profileCache != null)
@@ -629,6 +644,7 @@ namespace Silverdash360.Services
                         }
                     });
                 });
+                LibraryCache.Paced = true;
                 // A file from before the console's packages had one of their
                 // own can have a profile's: those its records say are one's
                 // are left out, and everything is listed again once.
@@ -1200,7 +1216,8 @@ namespace Silverdash360.Services
 
         private static void Breathe(int step)
         {
-            if (step % BreatheEvery == 0)
+            // Not in a start's first read of the saved library (LibraryCache.Paced).
+            if (step % BreatheEvery == 0 && LibraryCache.Paced)
             {
                 UiIdle.WaitWhileMoving(UiIdle.BackgroundQuietMs);
                 WaitForProfile();

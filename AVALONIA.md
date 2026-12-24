@@ -600,6 +600,111 @@ its first use, so its code comes out of the pool only when that leaves no image 
 takes then hasn't been measured; a full pool ends the app. So it stays 8 until a plug-in on the JIT has been
 measured: if the largest takes under 2 MB, 4 MB is the size to build with.
 
+### A start, step by step (2026-12-24)
+
+Where a start's time goes, from the host's `main` to the hub on screen, and why. Measured on the devkit at 1080p from
+the hard drive, without the debug server, with a library of 2 441 packages and 182 games with Aurora art, a profile
+signed in. The steps come from a traced start (`env:XSDK_START_TRACE=1` in `app.txt`; the fork's CONSOLE.md and the
+kit's docs/console-runs.md, "A start, step by step", say what it prints), four launches, median and range; the
+totals from five launches without the trace, which costs a start about 70 ms.
+
+**What "the hub drawn" is.** Silverdash holds its splash until the home shows its content and no picture of the first
+screen is pending (`Dashboard.DismissSplashWhenReady`). The "first frame presented" that the earlier rounds timed is a
+frame of the splash alone, with the hub under it: nothing changes on screen then. The hub is on screen when the splash
+is released and the app's next frame is shown; it then fades in over 700 ms and takes input meanwhile.
+
+| | before this round | now |
+|---|---|---|
+| `main` to the first frame presented (the splash alone) | 3.05–3.08 s | 3.37–3.40 s |
+| `main` to the splash released | 4.82–4.89 s | **3.78–3.84 s** |
+| `main` to the hub on screen (traced) | 4.94 s | **4.06 s** |
+| `main` to the fade's end (traced) | 5.77 s | 4.87 s |
+| the splash picture on screen after `main` | 0.59 s | 0.16 s |
+
+Two things found by the trace made the difference, and neither was work:
+
+- **The saved library was read politely.** The reader of the library's cache stands aside while the user moves
+  (500 ms of quiet) and while a profile is being read. At a start, showing the hub counts as a move, and the console
+  reports the profile that is already signed in as a sign-in, which the reader waited a second for
+  (`ProfileSettleMs`). The cache's 0.2 s of reading and building ended 1.6 s after it began. A start's first read no longer
+  stands aside (`LibraryCache.Paced`): the library is there 0.25 s after the hub is made, before the first frame, and
+  the splash goes 1.03 s sooner. The first frame is 0.3 s later for it, as the home's tiles are now made before it
+  instead of after, under the same splash.
+- **The splash picture took 450 ms to read**, in 3 607 reads of 1 KB through the C library's buffer (the fork's host,
+  `read_picture`). It's now one read, 40 ms. That put the picture on screen 0.43 s sooner; the start is no shorter
+  for it, as the main thread waits for the native images in that time anyway.
+
+Reading cover pixels without the 250 ms of quiet under the splash was tried too and changed nothing (3.82 s both
+ways): not kept.
+
+#### The steps
+
+Before `main`, from the launch command: 0.28 s for the console to leave the dashboard and start the title, 0.79 s
+for the kernel to load `default.xex` (20.7 MB: read, checked and relocated, about 26 MB a second), and 0.04 s to
+`main`. 1.1 s that only a smaller `default.xex` shortens.
+
+From `main`, the main thread's steps one after another (hardware thread 0), each with what it waits for:
+
+| step | ms | share | what it is |
+|---|---|---|---|
+| native images loaded, splash up | 596 (595–599) | 15% | The 22 native images (13.9 MB) load on a thread of their own on hardware thread 5, one `XexLoadImage` each, 591 ms: 7 ms for a small one, 118 ms for Avalonia.Base's 3.4 MB, 111 ms for CoreLib's 3.1 MB. Main reads `splash.raw` (40 ms), opens the GPU (57 ms), shows the splash (62 ms), and then **waits 437 ms** for the images. Disk and kernel. |
+| the runtime started | 113 | 3% | `mono_jit_init`: CoreLib's 4.9 MB read (36 ms), its image taken up, the root domain and its first classes. |
+| `Main` entered | 213 (206–217) | 5% | The app's assembly and the 19 it needs first, read whole: 14.7 MB in 31 reads, 162 ms of the 213 on disk. The resolve-ahead thread starts here (hardware thread 4) and runs 1.3 s beside the next steps: 11 274 methods' tables, 6.6 MB more of assemblies read. |
+| `Main` to `XboxApp.Run` | 392 (383–398) | 10% | App storage and the log file opened (236 ms: the first files, directories, encodings and time zone, 21 of the JIT's methods), crash handlers, the staged-install check, the saved display mode (11 ms together), the language and its strings (126 ms). CPU: first calls. |
+| the GPU open | 92 | 2% | The console's writer, vulkan4xenon's device on the splash's display, the font files' headers (438 small reads, 14 ms). |
+| Avalonia set up | 388 (379–397) | 10% | Avalonia configured (20 ms), its platform services (110), `App.Initialize` (72), the theme's styles (147), the rest (40). No disk; 586 compiled methods called for the first time (213 ms with the classes they bring in), 29 through the JIT (33 ms). |
+| to `Dashboard.Start` | 122 | 3% | The fonts' thread started (two files, 437 KB, read on hardware thread 5 meanwhile); `SharpCompress.dll` loaded, 2.5 MB read in 21 ms, though nothing is unpacked at a start. |
+| services and modules made | 124 | 3% | The context, the library service (its thread starts reading at the end of the next step), the modules. |
+| the hub made | 289 (288–290) | 7% | `HubPage` and its controls from compiled XAML: 769 methods' first calls. |
+| the window made | 245 (245–254) | 6% | The top level, its compositor and renderer; the kit's `SplashScreen` reads `splash.raw` again (3.6 MB, 30 ms); a collection (25 ms). The library's cache is read and unpacked beside it (0.25 s, its own thread). |
+| the window shown | 246 (244–249) | 6% | Fonts added (7 ms after 100 ms of styles), the first layout: measure and arrange of the whole tree. 27 methods through the JIT (29 ms). |
+| the first jobs run | 365 (364–366) | 9% | The dispatcher's queue: the sign-in, the library published, **the home built (200 ms)**: its tiles and their bindings, the theme shown. Drive checks run beside it on other threads (262 opens and stats, most of their time an empty DVD drive answering in 25–30 ms). |
+| the first frame presented | 276 (271–282) | 7% | The render thread (hardware thread 2) draws the first frame, 170–240 ms: Skia's first pass, shaders from the cache, glyphs, uploads; then the vertical blank. Main waits for it. Still the splash on screen. |
+| no picture pending | 394 | 10% | The first screen's 30 covers, on worker threads: 1 168 opens and stats (298 ms) and 592 reads (5 MB, 196 ms) in Aurora's asset files, and their decoding. Main runs frames and waits. |
+| the hub on screen | 200 | 5% | Three frames with everything ready, then the splash is released (34 ms), the app's frames let through (100 ms), the first one drawn and shown (60–90 ms). |
+| **total** | **4 056** | | then 0.82 s of fade, during which the hub already takes input |
+
+After that: the games section is built as the fade starts (it's the next one over), the apps section 0.5 s later, the other four some seconds later, once the hub is idle. The drives are listed again in the background, standing aside for the
+user as before.
+
+#### What the time is
+
+- **The disk**: on the path, 591 ms of native images (the kernel's loads) and about 270 ms of the main thread's own
+  reads (17.6 MB of assemblies in 184 ms, `splash.raw` twice, fonts): 0.86 s of the 4.06 s, a fifth. Beside the
+  path, on other threads: 6.9 MB of assemblies for the resolve-ahead thread (100 ms), the covers (6.2 MB, 200 ms),
+  the library's cache (0.6 MB, 6 ms). The files are read at 95–135 MB a second; opening one is 0.1–0.3 ms on the
+  hard drive. Every other `open` was a `stat` of the same path first: 172 calls, 19 ms on main in all.
+- **The JIT**: 161 methods on the main thread up to the first frame, 184 ms in the traced starts, of which 45 ms are
+  the trace's own (`string.Join<long>` for its counters). About 140 ms, 3.5% of the start, is left: generic
+  instances over value types that no image holds (86 methods, most of the time:
+  `ConcurrentDictionary<IntPtr, SKObject>` alone is 34 ms), runtime-invoke and delegate wrappers (70 methods,
+  45 ms), a compiled regular expression (10 ms), and the few methods this round changed (the profile wasn't recorded
+  again: about 10 ms). 47 methods more on other threads. There is no interpreter in the runtime as built.
+- **Compiled methods' first calls**: 4 000 on the main thread, 0.81 s counting the classes, vtables and generic
+  instances each brings in: the largest single thing, a fifth of the start, and the runtime's code rather than the
+  app's (sampled, 45% of the main thread's time between `.NET`'s start and the first frame is in the runtime's
+  metadata and class set-up, about 15% in compiled managed code; those
+  starts had the debug server on). The resolve-ahead thread already takes 1.3 s of the
+  same work off the path.
+- **Collections**: two or three of the nursery, 17–26 ms each. No whole-heap one.
+- **Waits on the path**: 437 ms for the native images, 170–240 ms for the first render, 394 ms for the covers.
+
+#### What could still go, and the floor
+
+| what | how much | what makes it hard |
+|---|---|---|
+| The runtime started while the images still load (CoreLib's first), or the images on two threads | 100–300 ms | An assembly loaded before its image is registered runs through the JIT, so each has to wait for its own image; whether the kernel loads two images at once isn't known. They stay separate files either way. |
+| The home's covers kept ready-made (one file of the first screen's decoded tiles), or fewer file probes (over a thousand opens and stats for 30 covers) | 100–300 ms | A cache to keep true to the art folders; the probes are the cheap half. |
+| The hub on screen as soon as its tiles are there, covers fading in | up to 394 ms | A choice of looks, not of speed. |
+| Generic instances and wrappers into the images | about 100 ms | Why the profile's compile leaves these instances out hasn't been looked into; wrappers for every signature cost 12 MB of image and 1.1 s when tried. |
+| The first files and the language off the path (the log file opened on its thread, strings read ahead) | 50–150 ms | First-call cost moves rather than goes unless it runs beside the main thread. |
+| The home built from fewer first calls, the first layout and render | 100–200 ms | Spread thin over Avalonia's own set-up; no one hot function. |
+| Releasing the splash a frame after the last cover, the kit's second read of `splash.raw`, `SharpCompress.dll` loaded when first used | 50–130 ms | Little. |
+
+Taken together, with what is reasonable: about **3.0–3.3 s from `main` to the hub on screen** on this library, 2.6 s
+or so with the covers fading in after. Under that, the start is the runtime's first-call work on one thread and
+1.1 s of kernel loading before `main`, and both go only with less code: a smaller host, or fewer classes touched.
+
 ## XAML layouts (2026-12-10)
 
 The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the

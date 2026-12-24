@@ -38,21 +38,41 @@ public static partial class Program
 #if !SILVERDASH_PC
     public static int Main(string[] args)
     {
+        XboxApp.Mark("Main entered");
         Log.Sink = line => Console.WriteLine("log: " + line);
+        if (XboxApp.StartTrace)
+        {
+            // A traced start (app.txt's env:XSDK_START_TRACE=1): the first half minute's log lines are marks too, on the
+            // start's clock and with its counters, since the log's own times are the wall clock's, which a time sync moves.
+            long until = Environment.TickCount64 + 30000;
+            Log.Sink = line =>
+            {
+                Console.WriteLine("log: " + line);
+                if (Environment.TickCount64 < until)
+                {
+                    XboxApp.Mark("log, " + line.Substring(Math.Min(13, line.Length), Math.Min(48, Math.Max(0, line.Length - 13))).Replace(" at ", " @ "));
+                }
+            };
+        }
         // Data\Logs\silverdash.log too, and the run before's as silverdash.log.last, so a crashed run's log outlasts
         // the restart, as in 0.5.0.
         LogFile.Start();
+        Dashboard.Trace("log file started");
         // A dashboard isn't left by holding BACK and START (the kit's exit chord): on the shelves they're shelf options and
         // details, and 0.5.0 had no such chord.
         XboxApp.ExitOnBackAndStart = false;
         // Exceptions on other threads and unobserved tasks', logged (Core/Crashes.cs); the UI thread's in Dashboard.Start.
         Crashes.Watch();
+        Dashboard.Trace("crashes watched");
         // A build tools/deploy.py staged copies itself into the dashboard's folder and starts from there.
         InstallStaged();
+        Dashboard.Trace("staged build looked for");
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.
         Silverdash360.Services.DisplayModes.Restore();
+        Dashboard.Trace("display mode restored");
         // The language first: it orders the fonts.
         Languages.Start();
+        Dashboard.Trace("language set");
         bool nativeCheck = args.Contains("--native-check") || System.IO.File.Exists("native-check");
         if (!nativeCheck)
         {
@@ -319,6 +339,15 @@ public static class Dashboard
         return Frame;
     }
 
+    // A step only a traced start marks (app.txt's env:XSDK_START_TRACE=1).
+    internal static void Trace(string what)
+    {
+        if (XboxApp.StartTrace)
+        {
+            XboxApp.Mark(what);
+        }
+    }
+
     /// <summary>The longest the splash stays up, as in 0.5.0.</summary>
     public const double SplashSeconds = 10;
     // Frames in a row the first page has to be ready: a picture shown may ask for the next.
@@ -329,6 +358,7 @@ public static class Dashboard
     private static void DismissSplashWhenReady()
     {
         int ready = 0;
+        bool sawLibrary = false, sawContent = false, sawPictures = false;
         Action check = null;
         check = () =>
         {
@@ -337,6 +367,25 @@ public static class Dashboard
                 HubPage hub = Frame.Content as HubPage;
                 bool shows = !Shell.IsHomeShown ||
                              ((hub != null ? hub.ShowsContent : Context.Library.IsLoaded) && Context.Images.Pending == 0);
+                if (XboxApp.StartTrace)
+                {
+                    // What the splash waits for, each the first time it holds.
+                    if (!sawLibrary && Context.Library.IsLoaded)
+                    {
+                        sawLibrary = true;
+                        XboxApp.Mark("splash waits: the library is loaded");
+                    }
+                    if (!sawContent && (!Shell.IsHomeShown || (hub != null ? hub.ShowsContent : Context.Library.IsLoaded)))
+                    {
+                        sawContent = true;
+                        XboxApp.Mark("splash waits: the home shows its content, " + Context.Images.Pending + " pictures pending");
+                    }
+                    if (!sawPictures && sawContent && Context.Images.Pending == 0)
+                    {
+                        sawPictures = true;
+                        XboxApp.Mark("splash waits: no picture pending");
+                    }
+                }
                 ready = shows ? ready + 1 : 0;
                 if (ready < SplashReadyFrames)
                 {
