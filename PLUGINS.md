@@ -250,8 +250,9 @@ What the player can play limits what a streaming plugin can do (the ADK's `docs/
 When any plugin is installed, settings has a **Plugins** entry, after Dashboard style. Its page lists each plugin with
 its version, author and state: on, off, failed, or a change waiting for the next start. A plugin's own page has these
 rows:
-- **Turned on.** It takes effect at the next start, as an assembly can't be unloaded. The setting is `plugin.<id>` in
-  Silverdash's settings. An off plugin isn't loaded at all.
+- **Turned on.** On a console it takes effect at the next start, as an assembly in use can't be replaced there; on a
+  PC at once (see [On a PC: no restart](#on-a-pc-no-restart)). The setting is `plugin.<id>` in Silverdash's settings.
+  An off plugin isn't loaded at all.
 - **The settings the plugin declares.** Each shell draws them; the values go in the plugin's `Settings`:
   - `PluginSetting.Switch(key, title, on)`: A turns it on and off.
   - `PluginSetting.Choice(key, title, values, names)`: with two values A goes to the other; with more, A shows them
@@ -347,7 +348,42 @@ dashboard. What can be done is done:
 - **The way out.** A file named `plugins-off` beside `default.xex` starts Silverdash with no plugin loaded, whatever
   the settings say, as `shell-hub` does for shells.
 - **Stopping.** `Stop` is called on every running plugin before Silverdash starts a title, starts again, or returns to
-  the console's dashboard.
+  the console's dashboard; on a PC also before the plugin is replaced, removed or turned off while Silverdash runs.
+
+### On a PC: no restart
+
+On a PC ([docs/pc.md](docs/pc.md)) plugins and shells follow their folders while Silverdash runs
+(`PluginImages.HotReload`). A console is as described above: a plugin's file is in use until Silverdash ends, and its
+native image is compiled at a start.
+
+- **How they're loaded.** Each plugin and shell is loaded from its file's bytes into an assembly context of its own
+  (`Silverdash360.Pc/Services/PluginContext.cs`). The file stays free to be written over or deleted, and a second
+  version of the same assembly name can be loaded while the first is still in memory. Silverdash360, the ADK,
+  Avalonia and .NET come from the app, so `IPlugin` is the app's; a library beside `plugin.dll` is loaded the same
+  way, with it.
+- **What starts it.** `PluginRegistry.Rescan` reads `Plugins\` again. It's called a moment after anything in
+  `Plugins\` or `Shells\` changes (`PluginWatcher`: a copy by hand, a build's output, the store), and when a plugin is
+  turned on or off. The store puts a plugin in place, or deletes it, at once (`StoreInstaller`), with no
+  `StorePending` and no **Restart Silverdash** row.
+- **A plugin that went, changed or was turned off** (its `plugin.json` or `plugin.dll` differs in size or time) is
+  taken off: `Stop` is called, with two seconds to finish, and its titles, recent items, media sources, settings,
+  pages and decoded pictures go. If one of its pages is the page shown, that page is left.
+- **A plugin that's new** is read, loaded and started as at a start, and its titles listed. A changed plugin is
+  taken off and then is new.
+- **Shelves.** When the shelves the running plugins declare change, the shelves and the shell are made again
+  (`Dashboard.RemakeShell`). The page shown stays, and B goes back to the new home; when the home is the page shown,
+  it's shown again at the section it was at.
+- **Shells.** Picking another dashboard style makes it at once and shows its home, with nothing to go back to. The
+  shell in use is made again when its file in `Shells\` is replaced; when the file is taken away the hub is shown,
+  saying why. A shell that's made again isn't told that the one before is gone: what that one subscribed to stays
+  subscribed, so a shell shouldn't do lasting work from events alone.
+- **What isn't replaced.** A plugin's or shell's old code stays in memory until nothing uses it, which may be never:
+  a thread it left running goes on running, so `Stop` has to end what `Start` began. Compiled XAML and files read
+  from the plugin's folder are the new version's. `avares://` addresses into a plugin's own assembly are untried
+  with plugins loaded this way, and Avalonia finds such an assembly by its name, so an updated plugin may get its
+  earlier version's: read a plugin's files from its folder (`host.Folder`) instead.
+- **Debug server:** `plugin.rescan` reads the folder now, `plugin.enable <id> on|off` is the switch, `shell.pick <id>`
+  picks a style and `shell.info` says which is in use. `tests/pc_plugin_tests.py` drives all of this with no window.
 - **Debug server** (`Debugging/PluginCommands.cs`):
   - `plugin.list`: each plugin's state, error, assembly, titles, pages and shelves.
   - `plugin.titles <id>`: what its sources last gave.

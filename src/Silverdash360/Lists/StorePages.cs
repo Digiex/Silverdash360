@@ -665,6 +665,12 @@ namespace Silverdash360.Lists
                 context.ShowStatus(Strings.Format("Store.InstalledRestart", app.Name));
                 return;
             }
+            if (app.IsPlugin)
+            {
+                // In use at once (a PC): nothing to list or start.
+                context.ShowStatus(Strings.Format("Store.InstalledApp", app.Name));
+                return;
+            }
             string collection = StoreInstaller.CollectionOf(app);
             string root = result.Folder + "/";
             List<string> found = result.Executables;
@@ -718,7 +724,7 @@ namespace Silverdash360.Lists
                         context.Store.Uninstall(installed, problem =>
                         {
                             context.ShowStatus(problem != null ? Strings.Format("Store.Failed", name, problem)
-                                : Strings.Format(installed.Folder.Contains("/" + PluginRegistry.FolderName + "/") ? "Store.RemovedRestart" : "Store.Removed", name));
+                                : Strings.Format(installed.Folder.Contains("/" + PluginRegistry.FolderName + "/") && !PluginRegistry.HotReload ? "Store.RemovedRestart" : "Store.Removed", name));
                             context.Library.Refresh();
                         });
                     }

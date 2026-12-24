@@ -2046,9 +2046,6 @@ Starta om nu?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A skriv   X radera   START klar   B avbryt</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam är inte installerat</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Den här bilden kan inte visas.   {0}</value>
   </data>

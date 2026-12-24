@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A beírás   X törlés   START kész   B mégse</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>A Steam nincs telepítve</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Ez a kép nem jeleníthető meg.   {0}</value>
   </data>

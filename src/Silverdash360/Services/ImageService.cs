@@ -195,6 +195,10 @@ namespace Silverdash360.Services
                 PluginArt("boxart:", title, CustomArt.BoxArt, title.Plugin.Title.BoxArt, done);
                 return;
             }
+            if (UserArt("boxart:", title, CustomArt.BoxArt, done))
+            {
+                return;
+            }
             TitleImage("boxart:", title, delegate
             {
                 // Taking a cover's pixels out is work a scrolling shelf would feel, and it isn't shown before it stops.
@@ -213,7 +217,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void LargeBoxArt(TitleEntry title, Action<ImageSource> done)
         {
-            if (Aurora != null && Aurora.MayHave(title))
+            if (TitleOptions.ArtVersion(title.Key, CustomArt.BoxArt) == null && Aurora != null && Aurora.MayHave(title))
             {
                 Get("front:" + title.ArtTitleId.ToString("X8"), () => Aurora.Cover(title, false), done, fronts);
             }
@@ -230,8 +234,26 @@ namespace Silverdash360.Services
                 PluginArt("backdrop:", title, CustomArt.Background, title.Plugin.Title.Backdrop, done);
                 return;
             }
+            if (UserArt("backdrop:", title, CustomArt.Background, done))
+            {
+                return;
+            }
             TitleImage("backdrop:", title, () => Aurora.Background(title), CustomArt.Background, MarketplaceArt.Background,
                        () => NxeArt.Background(Files, title), done);
+        }
+
+        // The picture the user picked for the title on its page (TitleOptions) comes before any other. It's kept under
+        // a key of its own that changes with the picture, so that another picked is shown at once.
+        private bool UserArt(string kind, TitleEntry title, string file, Action<ImageSource> done)
+        {
+            string version = TitleOptions.ArtVersion(title.Key, file);
+            if (version == null)
+            {
+                return false;
+            }
+            string key = title.Key;
+            Get("user:" + kind + key + ":" + version, () => TitleOptions.Art(key, file), done);
+            return true;
         }
 
         // A title with an art folder of its own is kept by its key, as
@@ -245,7 +267,16 @@ namespace Silverdash360.Services
             bool own = Custom != null && CustomArt.FolderOf(title) != null;
             string key = kind + (own ? title.Key : artId.ToString("X8"));
             bool inAurora = Aurora != null && Aurora.MayHave(title);
+#if SILVERDASH_PC
+            // A launcher's game with no picture on this PC: its store's own (PcOnlineArt).
+            Func<ArtImage> downloaded = delegate
+            {
+                byte[] fetched = PcOnlineArt.Image(title, customFile);
+                return fetched != null ? (ArtImage)fetched : null;
+            };
+#else
             Func<ArtImage> downloaded = () => MarketplaceArt.Image(artId, marketplaceFile);
+#endif
             if (inAurora || own)
             {
                 Get(key, () => (inAurora ? aurora() : null) ?? (own ? Custom.Image(title, customFile) ?? game() : null),
@@ -685,6 +716,20 @@ namespace Silverdash360.Services
             }
             cache.Remove(key);
             recent.Remove(key);
+        }
+
+        /// <summary>Forgets a plugin's pictures (its titles' and those it asked for itself), as when it's loaded again.</summary>
+        public void ForgetPlugin(string id)
+        {
+            // "boxart:<id>:<key>", "plugin:<id>:<key>": after the kind, the plugin's id.
+            foreach (string key in cache.Keys.ToList())
+            {
+                int kind = key.IndexOf(':');
+                if (kind >= 0 && string.Compare(key, kind + 1, id + ":", 0, id.Length + 1, StringComparison.OrdinalIgnoreCase) == 0)
+                {
+                    Forget(key);
+                }
+            }
         }
 
         /// <summary>Forgets everything, for when the library is read again.</summary>

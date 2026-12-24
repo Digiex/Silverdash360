@@ -131,11 +131,38 @@ namespace Silverdash360.Shells
         /// <summary>The id of the shell in use, once made.</summary>
         public static string CurrentId { get; private set; }
 
+        // The file the shell in use was loaded from, as it then was (StampOf); null for one built in.
+        private static string loadedStamp;
+
+        /// <summary>
+        /// Whether the shell is to be made again (Dashboard.RemakeShell), where shells are loaded while Silverdash
+        /// runs (PluginImages.HotReload): the file of the one in use was replaced or taken away, or the one the
+        /// setting names, which isn't the one in use, has a file that hasn't failed as it now is.
+        /// </summary>
+        public static bool NeedsRemake
+        {
+            get
+            {
+                if (!PluginImages.HotReload || File.Exists("shell-hub"))
+                {
+                    return false;
+                }
+                if (loadedStamp != null)
+                {
+                    return StampOf(CurrentId) != loadedStamp;
+                }
+                string id = Settings.ReadNow(SettingKey);
+                return !string.IsNullOrEmpty(id) && !string.Equals(id, CurrentId, StringComparison.OrdinalIgnoreCase) &&
+                       File.Exists(PathOf(id)) && FailedBefore(id) == null;
+            }
+        }
+
         /// <summary>The hub, the shell to fall back on.</summary>
         public static IDashboardShell CreateHub(DashboardContext context)
         {
             IDashboardShell hub = Factories[0].Value(context);
             CurrentId = hub.Id;
+            loadedStamp = null;
             return hub;
         }
 
@@ -215,6 +242,7 @@ namespace Silverdash360.Shells
         public static IDashboardShell Create(DashboardContext context)
         {
             string id = Settings.ReadNow(SettingKey);
+            Problem = null;
             if (string.IsNullOrEmpty(id) || File.Exists("shell-hub"))
             {
                 return CreateHub(context);
@@ -231,13 +259,16 @@ namespace Silverdash360.Shells
             {
                 IDashboardShell made = chosen.Value(context);
                 CurrentId = made.Id;
+                loadedStamp = null;
                 return made;
             }
             try
             {
+                string stamp = StampOf(id);
                 IDashboardShell plugin = LoadPlugin(id, context);
                 Log.Write("Shell: {0} from {1}", plugin.Id, plugin.GetType().Assembly.FullName);
                 CurrentId = id;
+                loadedStamp = stamp;
                 return plugin;
             }
             catch (Exception e)
@@ -252,21 +283,29 @@ namespace Silverdash360.Shells
         private static readonly byte[] Mark = System.Text.Encoding.UTF8.GetBytes(nameof(DashboardShellAttribute));
         private static readonly Dictionary<string, bool> known = new Dictionary<string, bool>();
 
-        // Whether a DLL in Shells\ is a shell, not a library one brought with it; read once, without loading it.
-        private static bool IsShell(string path)
+        // Whether a DLL in Shells\ is a shell, not a library one brought with it; read once for the file as it is,
+        // without loading it.
+        private static bool IsShell(string file)
         {
+            string path = file;
             lock (known)
             {
+                if (PluginImages.HotReload)
+                {
+                    // One replaced while Silverdash runs is read again.
+                    FileInfo info = new FileInfo(file);
+                    path = file + "|" + (info.Exists ? info.Length + " " + info.LastWriteTimeUtc.Ticks : "");
+                }
                 bool shell;
                 if (!known.TryGetValue(path, out shell))
                 {
                     try
                     {
-                        shell = File.ReadAllBytes(path).AsSpan().IndexOf(Mark) >= 0;
+                        shell = File.ReadAllBytes(file).AsSpan().IndexOf(Mark) >= 0;
                     }
                     catch (Exception e)
                     {
-                        Log.Write("Shell: can't read {0}: {1}", path, e.Message);
+                        Log.Write("Shell: can't read {0}: {1}", file, e.Message);
                     }
                     known[path] = shell;
                 }
@@ -301,24 +340,32 @@ namespace Silverdash360.Shells
                 throw new InvalidOperationException(Strings.Format("Plugins.State.NameTaken", id));
             }
             Assembly assembly = File.Exists(path) ? PluginImages.Load(id, path) : Assembly.Load(new AssemblyName(id));
-            DashboardShellAttribute mark = assembly.GetCustomAttribute<DashboardShellAttribute>();
-            if (mark == null)
+            try
             {
-                throw new InvalidOperationException(Strings.Get("Settings.Shell.NotAStyle"));
+                DashboardShellAttribute mark = assembly.GetCustomAttribute<DashboardShellAttribute>();
+                if (mark == null)
+                {
+                    throw new InvalidOperationException(Strings.Get("Settings.Shell.NotAStyle"));
+                }
+                if (mark.ApiVersion != ApiVersion)
+                {
+                    throw new InvalidOperationException(Strings.Format("Settings.Shell.Api", mark.ApiVersion, ApiVersion));
+                }
+                if (!typeof(IDashboardShell).IsAssignableFrom(mark.Shell))
+                {
+                    // Two copies of this assembly (the plugin brought its own) make two IDashboardShells.
+                    Log.Write("Shell: {0} isn't an IDashboardShell of {1} (its references: {2})", mark.Shell.AssemblyQualifiedName,
+                              typeof(IDashboardShell).Assembly.FullName,
+                              string.Join(", ", assembly.GetReferencedAssemblies().Select(a => a.FullName)));
+                    throw new InvalidOperationException(Strings.Get("Settings.Shell.NotAStyle"));
+                }
+                return (IDashboardShell)Activator.CreateInstance(mark.Shell, context);
             }
-            if (mark.ApiVersion != ApiVersion)
+            catch (Exception)
             {
-                throw new InvalidOperationException(Strings.Format("Settings.Shell.Api", mark.ApiVersion, ApiVersion));
+                PluginImages.Unload(assembly);
+                throw;
             }
-            if (!typeof(IDashboardShell).IsAssignableFrom(mark.Shell))
-            {
-                // Two copies of this assembly (the plugin brought its own) make two IDashboardShells.
-                Log.Write("Shell: {0} isn't an IDashboardShell of {1} (its references: {2})", mark.Shell.AssemblyQualifiedName,
-                          typeof(IDashboardShell).Assembly.FullName,
-                          string.Join(", ", assembly.GetReferencedAssemblies().Select(a => a.FullName)));
-                throw new InvalidOperationException(Strings.Get("Settings.Shell.NotAStyle"));
-            }
-            return (IDashboardShell)Activator.CreateInstance(mark.Shell, context);
         }
     }
 }

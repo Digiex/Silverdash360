@@ -7,7 +7,8 @@
 // list, and only then moved into place, so a half-installed app is never listed. A new app's folder is renamed in; an
 // update's files are moved over the old ones, so what the app keeps in its folder (an emulator's saves and settings)
 // stays. A plugin's DLL is in use while Silverdash runs, so a plugin goes to StorePending\<id> and is put in place by
-// ApplyPending when Silverdash next starts, before any plugin is read.
+// ApplyPending when Silverdash next starts, before any plugin is read. On a PC, where a plugin is let go of and loaded
+// again while Silverdash runs (PluginRegistry.HotReload), it is put in place, or taken off, at once.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -443,7 +444,21 @@ namespace Silverdash360.Services.Store
                 IsPlacing = true;
                 progress(Strings.Format("Store.Placing", app.Name), -1);
                 Result result = new Result { Folder = target };
-                if (app.IsPlugin)
+                if (app.IsPlugin && Silverdash360.Plugins.PluginRegistry.HotReload)
+                {
+                    // In place now: the one running is stopped and let go of, and the new one read and started.
+                    Silverdash360.Plugins.PluginRegistry.Release(app.Folder);
+                    MakeFolders(target.Substring(0, target.LastIndexOf('/')));
+                    if (StatOrNull(target) != null)
+                    {
+                        DeleteTree(target);
+                    }
+                    files.Rename(root, target);
+                    result.Executables = new List<string>();
+                    Log.Write("Store: plugin {0} put in place", app.Folder);
+                    Silverdash360.Plugins.PluginRegistry.Rescan();
+                }
+                else if (app.IsPlugin)
                 {
                     // In place at the next start (ApplyPending), when its DLL isn't loaded.
                     string pending = HomeFolder + "/" + PendingFolder;
@@ -568,6 +583,17 @@ namespace Silverdash360.Services.Store
                     return false;
                 }
                 app = ReadManifest(plugins + name) ?? new InstalledApp { Folder = plugins + name };
+            }
+            if (app.Folder.StartsWith(plugins, StringComparison.OrdinalIgnoreCase) && Silverdash360.Plugins.PluginRegistry.HotReload)
+            {
+                // Off now: stopped and let go of, then its folder deleted.
+                string id = app.Folder.Substring(plugins.Length);
+                Silverdash360.Plugins.PluginRegistry.Release(id);
+                DeleteTree(app.Folder);
+                DeleteIfThere(pending + "/" + id + RemoveSuffix);
+                Log.Write("Store: plugin {0} taken off", id);
+                Silverdash360.Plugins.PluginRegistry.Rescan();
+                return false;
             }
             if (app.Folder.StartsWith(plugins, StringComparison.OrdinalIgnoreCase))
             {

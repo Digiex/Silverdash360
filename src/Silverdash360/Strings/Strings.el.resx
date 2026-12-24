@@ -2046,9 +2046,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A πληκτρολόγηση   X διαγραφή   START τέλος   B άκυρο</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Το Steam δεν είναι εγκατεστημένο</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Η εικόνα δεν μπορεί να εμφανιστεί.   {0}</value>
   </data>

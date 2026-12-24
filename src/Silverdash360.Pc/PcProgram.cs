@@ -25,6 +25,14 @@ public static partial class Program
     public static int Main(string[] args)
     {
         PcOptions.Read(args);
+        if (PcOptions.SourcesFolder != null)
+        {
+            Services.Sources.PcEnvironment.Current = new Services.Sources.FixtureEnvironment(PcOptions.SourcesFolder);
+        }
+        if (PcOptions.ListSources != null)
+        {
+            return ListSources(PcOptions.ListSources == "names");
+        }
         // The strings, fonts and plugins are beside the program, by relative paths, as on the console.
         Environment.CurrentDirectory = AppContext.BaseDirectory;
         if (!IsOnly())
@@ -37,6 +45,7 @@ public static partial class Program
         XboxApp.ExitOnBackAndStart = false;
         Crashes.Watch();
         Languages.Start();
+        Services.PcBrowser.Use();
         Guide.DesktopKeyboard = OverlayKeyboard.ShowAsync;
         OverlayKeyboard.LegendText = Strings.Get("Pc.Keyboard.Legend");
         OverlayKeyboard.Letters = Strings.Get("Controls.Keyboard.Letters");
@@ -47,7 +56,16 @@ public static partial class Program
         SplashScreen.Hold(Dashboard.SplashSeconds);
         int code = XboxApp.RunDesktop<App>(Dashboard.Start, builder =>
         {
-            builder.UsePlatformDetect();
+            if (PcOptions.Headless)
+            {
+                // No window on the screen: Skia draws in memory, and the debug server is the input (tests).
+                Avalonia.Headless.AvaloniaHeadlessPlatformExtensions.UseHeadless(
+                    builder.UseSkia(), new Avalonia.Headless.AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+            }
+            else
+            {
+                builder.UsePlatformDetect();
+            }
             UseFonts(builder);
         }, new DesktopOptions
         {
@@ -56,6 +74,8 @@ public static partial class Program
             FullScreen = !PcOptions.Windowed && Settings.ReadNow(FullScreenSetting) == "1",
             FullScreenChanged = full => Settings.SetBool(FullScreenSetting, full),
             SplashImage = Path.Combine(AppContext.BaseDirectory, "Assets", "SplashScreenImage.png"),
+            // A run with no window is driven by the debug server alone, not by a controller in use for something else.
+            Controllers = !PcOptions.Headless,
         });
         if (Settings.IsLoaded)
         {
@@ -63,6 +83,33 @@ public static partial class Program
         }
         Silverdash360.Plugins.PluginRegistry.StopAll();
         return code;
+    }
+
+    // What each source finds on this PC, read only: how many, and where asked the names, which are the user's own
+    // business and go nowhere but the console.
+    static int ListSources(bool names)
+    {
+        Log.Sink = line => Console.WriteLine("log: " + line);
+        Services.Sources.PcEnvironment pc = Services.Sources.PcEnvironment.Current;
+        Services.Sources.GameSources.Found found = Services.Sources.GameSources.Collect(pc, id => true);
+        foreach (Services.Sources.IGameSource source in Services.Sources.GameSources.All)
+        {
+            Console.WriteLine("{0,-10} {1,-24} {2,-13} {3,3} listed", source.Id, source.Name, source.IsInstalled(pc) ? "installed" : "not installed",
+                              found.Counts[source.Id]);
+        }
+        Console.WriteLine("{0,-10} {1,-24} {2,-13} {3,3} listed", Services.Sources.GameSources.LaunchersId, "The launchers themselves", "",
+                          found.Counts[Services.Sources.GameSources.LaunchersId]);
+        Console.WriteLine("{0} left out as another source's game", found.Duplicates);
+        Console.WriteLine("ms: " + string.Join(", ", System.Linq.Enumerable.Select(found.Ms, m => m.Key + " " + m.Value)));
+        foreach (Services.Sources.PcGame game in found.Games)
+        {
+            if (names)
+            {
+                Console.WriteLine("{0}\t{1}\t{2}\t{3:X8}\t{4} {5}\ticon={6} cover={7}\tparameters={8}", game.Source, game.IsApp ? "app" : "game", game.Name,
+                                  game.TitleId, game.Target, game.Arguments, game.Icon ?? game.IconProgram, game.Cover, game.TakesParameters);
+            }
+        }
+        return 0;
     }
 
     // One Silverdash360 for each data folder, as two would write the same settings and log.
@@ -105,13 +152,14 @@ public static partial class Program
     [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
 
-    // Games installed or played while Silverdash360 was in the background: looked for as its window becomes active.
+    // Games installed, removed or (Steam's) played while Silverdash360 was in the background: looked for as its window
+    // becomes active.
     internal static void WatchSteam(Library library)
     {
         string seen = null;
         void Look()
         {
-            Background.Run(() => SteamLibrary.Stamp(), delegate(string stamp, Exception error)
+            Background.Run(() => Services.Sources.GameSources.Stamp(Services.Sources.PcEnvironment.Current), delegate(string stamp, Exception error)
             {
                 if (stamp == null || stamp == seen)
                 {
@@ -121,7 +169,7 @@ public static partial class Program
                 seen = stamp;
                 if (!first)
                 {
-                    Log.Write("Steam's games changed");
+                    Log.Write("The installed games changed");
                     library.Refresh();
                 }
             });

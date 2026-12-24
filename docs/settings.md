@@ -20,12 +20,13 @@
 | **Welcome screen** | The basic settings, as at the first start: see [Welcome screen](#welcome-screen) |
 | **Scan folders** | More folders to look in for games and apps, besides each drive's `Games` and `Apps`: see [Scan folders](#scan-folders) |
 | **Refresh library** | Reads every package again, add-ons, saves and videos too, for when something is missing or out of date |
+| **Removed from the library** | The games and apps taken out with **Remove from library** on their pages; A on one puts it back: see [A title's details](games-and-apps.md#a-titles-details) |
 | **Sign in** | Signs a profile in |
 | **System version**, **Console time** | The console's |
 | **Running as title**, **Running from** | The title ID Silverdash360 runs as, and its folder |
 | **Version** | Silverdash360's version, build and commit. It also says when some of Silverdash360's files are missing: install it again then |
 | **Check for updates** | Looks for a new version: see [Updating](updating.md) |
-| **About**, **Digiex**, **Built with** | Where Silverdash360, its makers and the kit it's made with are on the web |
+| **About**, **Digiex**, **Built with** | Where Silverdash360, its makers and the kit it's made with are on the web. On a [PC](pc.md), A opens the page in your browser, and **Game and app sources** switches each launcher's and store's games on or off |
 | **Return to the Xbox Dashboard** | Leaves Silverdash360 for the console's own dashboard, as **Xbox Dashboard** in apps does, even where Silverdash360 is the default dashboard |
 | **Debug server** | For testing and development, off unless you turn it on: see [Debug server](#debug-server). With it on, anyone on your network can control Silverdash360 |
 
@@ -68,7 +69,7 @@ Times and dates are written the way your language and country do, and the hub's 
 
 ## Dashboard style
 
-A dashboard style replaces the whole look, with the same games, apps, media and settings in it. **Dashboard style** lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated.
+A dashboard style replaces the whole look, with the same games, apps, media and settings in it. **Dashboard style** lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated. On a PC a style is shown as soon as it's picked, without starting again.
 
 ## Welcome screen
 

@@ -246,35 +246,7 @@ public static class Dashboard
 
         Frame = new AppFrame();
         Remote.Attach(Frame, () => Shell.HomeAddress);
-        try
-        {
-            Shell.Register(Frame);
-        }
-        catch (Exception e) when (!(Shell is HubShell))
-        {
-            // A plugin shell that fails to start: the hub instead, so the dashboard still comes up.
-            Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
-            ShellRegistry.Failed(Shell.Id, e);
-            Shell = ShellRegistry.CreateHub(Context);
-            Shell.Register(Frame);
-        }
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, TitlePage.Address, () => new TitlePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SearchPage.Address, () => new SearchPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, LanguagePage.Address, () => new LanguagePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ChoicePage.Address, () => new ChoicePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WelcomePage.Address, () => new WelcomePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, UpdatePage.Address, () => new UpdatePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, StoragePage.Address, () => new StoragePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemePage.Address, () => new ThemePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, FilesPage.Address, () => new FilesPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, MediaPage.Address, () => new MediaPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PicturePage.Address, () => new PicturePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PlayerPage.Address, () => new PlayerPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, Silverdash360.Plugins.PluginPage.Address, () => new Silverdash360.Plugins.PluginPage(Context));
+        RegisterShell();
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
@@ -288,18 +260,14 @@ public static class Dashboard
                 Context.ShowStatus("Not on Avalonia yet: " + address);
             }
         };
-        try
-        {
-            Frame.Navigate(Shell.HomeAddress);
-        }
-        catch (Exception e) when (!(Shell is HubShell))
-        {
-            Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
-            ShellRegistry.Failed(Shell.Id, e);
-            Shell = ShellRegistry.CreateHub(Context);
-            Shell.Register(Frame);
-            Frame.Navigate(Shell.HomeAddress);
-        }
+        ShowHome();
+        // Where plugins are loaded while Silverdash runs (a PC): a plugin with a shelf of its own came or went, or one
+        // whose page is shown is being taken off.
+        Silverdash360.Plugins.PluginRegistry.ShelvesChanged += delegate { RemakeShell(); };
+        Silverdash360.Plugins.PluginRegistry.Leaving = LeavePlugin;
+#if SILVERDASH_PC
+        Silverdash360.Services.PluginWatcher.Start(RemakeShell);
+#endif
         XboxApp.Mark("hub made");
         if (ShellRegistry.Problem != null)
         {
@@ -374,6 +342,112 @@ public static class Dashboard
 
     // The splash stays up until the home page shows its content and the pictures it asked for are in, so that it isn't
     // seen building up; another page over it, such as the welcome screen, shows at once.
+    // Puts the shell's pages in the frame, and Silverdash's own, each the shell's where it has one of its own. A plugin
+    // shell that fails gives the hub, so the dashboard still comes up.
+    private static void RegisterShell()
+    {
+        try
+        {
+            Shell.Register(Frame);
+        }
+        catch (Exception e) when (!(Shell is HubShell))
+        {
+            Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
+            ShellRegistry.Failed(Shell.Id, e);
+            Shell = ShellRegistry.CreateHub(Context);
+            Shell.Register(Frame);
+        }
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, TitlePage.Address, () => new TitlePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SearchPage.Address, () => new SearchPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, LanguagePage.Address, () => new LanguagePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ChoicePage.Address, () => new ChoicePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WelcomePage.Address, () => new WelcomePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, UpdatePage.Address, () => new UpdatePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, StoragePage.Address, () => new StoragePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemePage.Address, () => new ThemePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, FilesPage.Address, () => new FilesPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, MediaPage.Address, () => new MediaPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PicturePage.Address, () => new PicturePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PlayerPage.Address, () => new PlayerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, Silverdash360.Plugins.PluginPage.Address, () => new Silverdash360.Plugins.PluginPage(Context));
+    }
+
+    // Shows the shell's home as the first page, with nothing to go back to.
+    private static void ShowHome()
+    {
+        try
+        {
+            Frame.Restart(Shell.HomeAddress);
+        }
+        catch (Exception e) when (!(Shell is HubShell))
+        {
+            Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
+            ShellRegistry.Failed(Shell.Id, e);
+            Shell = ShellRegistry.CreateHub(Context);
+            RegisterShell();
+            Frame.Restart(Shell.HomeAddress);
+        }
+    }
+
+    /// <summary>
+    /// Makes the shelves and the shell again while Silverdash runs (on the UI thread; a PC): another shell was picked,
+    /// the shell's file was replaced or taken away, or the shelves plugins declare changed. The page shown stays when
+    /// the shell is the one it was and its home isn't that page, and B then goes back to the new home; else the new
+    /// home is shown, at the section the old one was at.
+    /// </summary>
+    public static void RemakeShell()
+    {
+        string was = Shell.Id, section = null;
+        bool home = true;
+        try
+        {
+            home = Shell.IsHomeShown;
+            section = Shell.CurrentSection;
+        }
+        catch (Exception e)
+        {
+            Log.Write("Shell: {0} didn't say what it shows: {1}", was, e.Message);
+        }
+        Context.Shelves = Shelves.Create(Context);
+        Shell = ShellRegistry.Create(Context);
+        RegisterShell();
+        if (home || Shell.Id != was)
+        {
+            ShowHome();
+            try
+            {
+                if (section != null)
+                {
+                    Shell.ShowSection(section);
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Shell: {0} didn't show {1}: {2}", Shell.Id, section, e.Message);
+            }
+        }
+        Log.Write("Shell: made again: {0}{1}", Shell.Id, Shell.Id != was ? " (was " + was + ")" : "");
+        if (ShellRegistry.Problem != null)
+        {
+            Context.ShowStatus(ShellRegistry.ProblemText);
+        }
+    }
+
+    // A plugin is being taken off: its page, if that's the one shown, is left.
+    private static void LeavePlugin(string id)
+    {
+        AppPage page = Frame.Page;
+        if (page is Silverdash360.Plugins.PluginPage && page.Address != null &&
+            page.Address.StartsWith(Silverdash360.Plugins.PluginPage.AddressOf(id, null, null), StringComparison.OrdinalIgnoreCase) && Frame.CanGoBack)
+        {
+            Frame.GoBack();
+        }
+    }
+
     private static void DismissSplashWhenReady()
     {
         // Raised as the frames are let through, before the first of them is rendered.

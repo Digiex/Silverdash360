@@ -471,6 +471,11 @@ namespace Silverdash360.Services
             public bool Complete = true;
             /// <summary>The executables found in the Apps and Games folders.</summary>
             public List<ExecutableItem> Executables = new List<ExecutableItem>();
+
+            public LoadResult Copy()
+            {
+                return (LoadResult)MemberwiseClone();
+            }
         }
 
         // A null result is a refresh that found what's shown already.
@@ -512,6 +517,7 @@ namespace Silverdash360.Services
         // on neither), found by key, and searched.
         private static LoadResult WithPlugins(LoadResult result, List<TitleEntry> plugins)
         {
+            result = WithoutHidden(result);
             if (plugins.Count == 0)
             {
                 return result;
@@ -540,6 +546,37 @@ namespace Silverdash360.Services
             shown.Search = new SearchIndex(shown.Games.Concat(shown.Apps).Concat(plugins.Where(t => t.Plugin.Title.Shelf != null))
                                                      .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase));
             return shown;
+        }
+
+        // Without the titles the user took out of the library (TitleOptions): they're on no shelf, not among the recent
+        // and not searched, and still found by key, as the list in settings that puts them back does.
+        private static LoadResult WithoutHidden(LoadResult result)
+        {
+            if (!TitleOptions.AnyHidden)
+            {
+                return result;
+            }
+            Func<TitleEntry, bool> listed = t => !TitleOptions.IsHidden(t.Key);
+            if (result.Games.All(listed) && result.Apps.All(listed) && result.Recent.All(listed))
+            {
+                return result;
+            }
+            LoadResult shown = result.Copy();
+            shown.Games = result.Games.Where(listed).ToList();
+            shown.Apps = result.Apps.Where(listed).ToList();
+            shown.Recent = result.Recent.Where(listed).ToList();
+            shown.Search = new SearchIndex(shown.Games.Concat(shown.Apps).OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase));
+            return shown;
+        }
+
+        /// <summary>
+        /// Shows the library again after a title was taken out of it or put back (TitleOptions.SetHidden), on the UI
+        /// thread: nothing is read again.
+        /// </summary>
+        public void ApplyHidden()
+        {
+            withPlugins = WithPlugins(current, pluginTitles);
+            OnChanged();
         }
 
         // On the UI thread; null when the refresh is over.

@@ -215,7 +215,7 @@ namespace Silverdash360.Controls
         {
             ContentItem launch = title.LaunchItem;
             PlayedTitle played = title.Played;
-            return themeVersion + "|" + title.Key + "|" + title.Name + "|" + (int)title.Kind + "|" +
+            return themeVersion + "|" + title.Key + "|" + title.Name + "|" + (int)title.Kind + "|" + TitleOptions.ArtStamp(title.Key) + "|" +
                    (played != null ? played.GamerscoreEarned + "/" + played.GamerscoreTotal : "") + "|" +
                    (title.IsDisc ? "disc" : "") + "|" +
                    (launch != null

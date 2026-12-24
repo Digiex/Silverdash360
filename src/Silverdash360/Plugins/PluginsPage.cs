@@ -85,6 +85,10 @@ namespace Silverdash360.Plugins
             ListPage page = new ListPage { Title = info.Name };
             page.Rows = () =>
             {
+                // As it is now: where plugins are loaded while Silverdash runs, one turned on or off, or updated, is
+                // taken off and read again.
+                info = PluginRegistry.Find(id) ?? info;
+                page.Title = info.Name;
                 page.Subtitle = info.Error != null ? info.Error : info.Description;
                 List<ListRow> rows = new List<ListRow>
                 {
@@ -92,7 +96,7 @@ namespace Silverdash360.Plugins
                     {
                         Title = Strings.Get("Plugins.On"),
                         Detail = Strings.Get(info.Enabled ? "Settings.On" : "Settings.Off"),
-                        Subtitle = Strings.Get("Plugins.On.Detail"),
+                        Subtitle = Strings.Get(PluginRegistry.HotReload ? "Plugins.On.DetailNow" : "Plugins.On.Detail"),
                         Run = () =>
                         {
                             PluginRegistry.SetEnabled(info, !info.Enabled);
@@ -121,7 +125,9 @@ namespace Silverdash360.Plugins
                 });
                 return rows;
             };
-            return PluginPageContent.Of(page);
+            EventHandler changed = delegate { page.OnChanged(); };
+            PluginRegistry.StatesChanged += changed;
+            return new PluginPageContent { List = page, Left = () => PluginRegistry.StatesChanged -= changed };
         }
 
         private static ListRow SettingRow(DashboardContext context, PluginHost host, PluginSetting setting, ListPage page)

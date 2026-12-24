@@ -2106,9 +2106,6 @@
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A ввести   X видалити   START готово   B скасувати</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam не встановлено</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Не вдається показати це зображення.   {0}</value>
   </data>

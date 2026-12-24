@@ -55,6 +55,8 @@ namespace Silverdash360.Pages
 #if SILVERDASH_PC
             /// <summary>What a place at the root says in place of what kind of thing it is.</summary>
             public string Subtitle;
+            /// <summary>A packaged app's picture file (ExecutableScanner.StoreApps).</summary>
+            public string Icon;
 #endif
             public PackageHeader Package;
             // For a folder: Games or Apps when the library scans it.
@@ -91,6 +93,8 @@ namespace Silverdash360.Pages
         private string path;
         // Picking a wallpaper for the theme editor: A on a picture takes it.
         private bool picking;
+        // Picking a picture for something else, such as a title's box front (PicturePick).
+        private bool pickingPicture;
         // Listing the folders the library scans rather than a folder.
         private bool scanList;
         // The executable or folder being added to the library, while the
@@ -124,6 +128,16 @@ namespace Silverdash360.Pages
                     e.Handled = true;
                 }
             };
+            // The right mouse button on a row: what Y shows for it.
+            Items.ItemMenu += delegate(object sender, ItemEventArgs e)
+            {
+                Item item = e.Item as Item;
+                if (item != null && !picking && adding == null && (item.Kind == Kind.Executable || CanScan(item)))
+                {
+                    ShowChoices(item);
+                    e.Handled = true;
+                }
+            };
             Items.SelectionChanged += delegate { ShowLegend(); };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) =>
             {
@@ -148,17 +162,18 @@ namespace Silverdash360.Pages
             pageKey = e.Address;
             backRow = BackSelection.Arrived(pageKey);
             string query;
-            picking = e.Query.TryGetValue("pick", out query) && query == "wallpaper";
+            pickingPicture = e.Query.TryGetValue("pick", out query) && query == "picture";
+            picking = pickingPicture || (e.Query.TryGetValue("pick", out query) && query == "wallpaper");
             // Picked on a folder further in: back to the editor, once this
             // navigation is over.
-            if (picking && ThemeDraft.Picked)
+            if (picking && (pickingPicture ? PicturePick.Picked : ThemeDraft.Picked))
             {
                 Silverdash360.Core.Background.OnUi(GoBack);
                 return;
             }
             if (picking)
             {
-                StatusText.Text = Strings.Get("Files.PickWallpaper");
+                StatusText.Text = pickingPicture ? PicturePick.Prompt : Strings.Get("Files.PickWallpaper");
             }
             scanList = e.Query.TryGetValue("scan", out query) && query == "1";
             path = e.Query.TryGetValue("path", out query) ? query : "/";
@@ -170,6 +185,10 @@ namespace Silverdash360.Pages
         private string Heading()
         {
 #if SILVERDASH_PC
+            if (!scanList && string.Equals(path, ExecutableScanner.StoreAppsPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return Strings.Get("Pc.Files.StoreApps");
+            }
             if (!scanList && path != "/")
             {
                 return ExecutableScanner.LocationOf(path);
@@ -261,6 +280,14 @@ namespace Silverdash360.Pages
             {
                 return Places();
             }
+            if (string.Equals(folder, ExecutableScanner.StoreAppsPath, StringComparison.OrdinalIgnoreCase))
+            {
+                return ExecutableScanner.StoreApps().Select(app => new Item
+                {
+                    Name = app.Name, Path = app.Path, Kind = Kind.Executable, Icon = app.Icon,
+                    ScannedFor = added.Where(a => string.Equals(a.Key, app.Path, StringComparison.OrdinalIgnoreCase)).Select(a => a.Value).FirstOrDefault(),
+                }).ToList();
+            }
 #endif
             foreach (FileEntry entry in Files.List(folder))
             {
@@ -329,10 +356,19 @@ namespace Silverdash360.Pages
                 string placePath = string.IsNullOrEmpty(folder) ? null : Files.PathOf(folder);
                 if (placePath != null && System.IO.Directory.Exists(folder))
                 {
-                    string shown = PcArt.DisplayName(folder) ?? System.IO.Path.GetFileName(folder);
+                    // Explorer calls both of the Start menu's folders "Programs", which says little here.
+                    string shown = place == Environment.SpecialFolder.Programs ? Strings.Get("Pc.Files.StartMenu")
+                        : place == Environment.SpecialFolder.CommonPrograms ? Strings.Get("Pc.Files.StartMenu.All")
+                        : PcArt.DisplayName(folder) ?? System.IO.Path.GetFileName(folder);
                     items.Add(new Item { Name = shown, Path = placePath, Kind = Kind.Folder, Subtitle = folder });
                 }
             }
+            // The packaged apps, which are in no folder: the Microsoft Store's and Windows' own.
+            items.Add(new Item
+            {
+                Name = Strings.Get("Pc.Files.StoreApps"), Path = ExecutableScanner.StoreAppsPath, Kind = Kind.Folder,
+                Subtitle = Strings.Get("Pc.Files.StoreApps.Detail"),
+            });
             foreach (Drive drive in Files.AvailableDrives)
             {
                 items.Add(new Item
@@ -388,7 +424,14 @@ namespace Silverdash360.Pages
         {
             if (item.Kind == Kind.Folder)
             {
-                Context.OpenFiles(item.Path, true);
+                if (pickingPicture)
+                {
+                    Context.OpenPicturePicker(item.Path);
+                }
+                else
+                {
+                    Context.OpenFiles(item.Path, true);
+                }
                 return;
             }
             if (!ThemeDraft.IsPicture(item.Name))
@@ -406,7 +449,14 @@ namespace Silverdash360.Pages
                     StatusText.Text = Strings.Format("Files.PictureFailed", item.Name, error != null ? error.Message : Strings.Get("Files.PictureEmpty"));
                     return;
                 }
-                ThemeDraft.Pick(bytes);
+                if (pickingPicture)
+                {
+                    PicturePick.Take(bytes);
+                }
+                else
+                {
+                    ThemeDraft.Pick(bytes);
+                }
                 GoBack();
             });
         }
@@ -451,6 +501,16 @@ namespace Silverdash360.Pages
 
         private void StartExecutable(Item item)
         {
+#if SILVERDASH_PC
+            if (ExecutableScanner.IsStoreApp(item.Path))
+            {
+                // A packaged app starts as its package says, not as a file.
+                ExecutableItem app = ExecutableScanner.StoreItem(item.Path);
+                StatusText.Text = app == null ? Strings.Format("System.Launch.Failed", item.Name)
+                    : Context.System.Launch(app) ?? Strings.Format("Context.Starting", item.Name);
+                return;
+            }
+#endif
             string folder = item.Path.Substring(0, item.Path.LastIndexOf('/'));
             ExecutableItem executable = new ExecutableItem
             {
@@ -640,10 +700,21 @@ namespace Silverdash360.Pages
                     break;
                 case Kind.Executable:
 #if SILVERDASH_PC
-                    row.Subtitle = Strings.Get(item.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? "Pc.Files.Shortcut" : "Pc.Files.Program");
+                    bool packaged = ExecutableScanner.IsStoreApp(item.Path);
+                    row.Subtitle = Strings.Get(packaged ? "Pc.Files.StoreApp"
+                        : item.Name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? "Pc.Files.Shortcut" : "Pc.Files.Program");
                     if (item.ScannedFor != null)
                     {
                         row.Subtitle = Strings.Format(IsApps(item.ScannedFor) ? "Pc.Files.InApps" : "Pc.Files.InGames", row.Subtitle);
+                    }
+                    if (packaged)
+                    {
+                        string picture = item.Icon;
+                        if (picture != null)
+                        {
+                            row.Art = done => Context.Images.Picture("icon:" + picture, () => System.IO.File.ReadAllBytes(picture), image => done(image));
+                        }
+                        break;
                     }
                     string program = Files.DevicePath(item.Path);
                     row.Art = done => Context.Images.Picture("icon:" + program, () => PcArt.Icon(program), image => done(image));

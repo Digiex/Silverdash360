@@ -93,6 +93,10 @@ A title's page has its backdrop, the store's description, developer, genre and r
 
 **Rename** gives the title a name of your own with the console's keyboard, which the shelves, search and its page show from then on, in place of any other. **Use its own name** puts back the name it had. The names are kept in `Data\names.txt`.
 
+**Change box art** and **Change background** open the file browser to pick a JPEG or PNG picture of your own for the title's box front and for the backdrop of its page; it comes before any other art, Aurora's too. **Use its own box art** and **Use its own background** go back. **Remove from library** takes the title off the shelves, out of Jump back in and out of search without deleting anything; **settings > Removed from the library** lists what was removed, and A on one puts it back. These are kept by title in `Data\title-options.txt`, the pictures in `Data\TitleArt`, so they stay when the library is read again. A plugin's title has its own actions instead.
+
+With a USB mouse, the right button on a game or app opens this page for the one under the cursor, as START does for the selected one; anywhere else it's B. In the file browser it shows what Y does for the row. On a [PC](pc.md), what's started as a program also has **Launch parameters**.
+
 | | |
 |---|---|
 | ![Achievements](images/title-details.webp) | ![Stored content](images/title-content.webp) |

@@ -2076,9 +2076,6 @@ Reštartovať teraz?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A písať   X zmazať   START hotovo   B zrušiť</value>
   </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam nie je nainštalovaný</value>
-  </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Tento obrázok sa nedá zobraziť.   {0}</value>
   </data>

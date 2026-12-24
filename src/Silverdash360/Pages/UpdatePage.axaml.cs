@@ -24,6 +24,7 @@ namespace Silverdash360.Pages
 
         private sealed class Choice
         {
+            public string Id;
             public string Title;
             public string Detail;
             public Action Run;
@@ -60,6 +61,21 @@ namespace Silverdash360.Pages
 
         private UpdateService Updates { get { return context.Updates; } }
 
+        /// <summary>What the code knows the choice that opens the release's page by.</summary>
+        public const string ReadMoreId = "readmore";
+
+        /// <summary>Does the choice with an id, as A on it does; false when it isn't shown.</summary>
+        public bool RunChoice(string id)
+        {
+            Choice choice = (actions.Items ?? new List<object>()).Cast<Choice>().FirstOrDefault(c => c.Id == id);
+            if (choice == null || installing)
+            {
+                return false;
+            }
+            choice.Run();
+            return true;
+        }
+
         protected override void OnNavigatedTo(NavigationArgs e)
         {
             release = Updates.Offered;
@@ -72,7 +88,7 @@ namespace Silverdash360.Pages
             nameText.Text = Strings.Format("Update.IsOut", release.Name);
             currentText.Text = Strings.Format("Update.YouHave", BuildInfo.Version);
             notesText.Text = Notes(release.Notes);
-            actions.Items = new List<object>
+            List<object> choices = new List<object>
             {
                 new Choice { Title = Strings.Get("Update.Now"), Detail = Strings.Get("Update.Now.Detail"), Run = Update },
                 new Choice { Title = Strings.Get("Update.Later"), Detail = Strings.Get("Update.Later.Detail"), Run = Later },
@@ -83,6 +99,19 @@ namespace Silverdash360.Pages
                     Run = Skip,
                 },
             };
+            // Where there's a browser (a PC): the release's own page, with the notes as the web shows them.
+            if (Browser.CanOpen && release.Page != null)
+            {
+                string page = release.Page;
+                choices.Insert(1, new Choice
+                {
+                    Id = ReadMoreId,
+                    Title = Strings.Get("Update.ReadMore"),
+                    Detail = Strings.Get("Update.ReadMore.Detail"),
+                    Run = () => { StatusText.Text = Strings.Get(Browser.Open(page) ? "Link.Opened" : "Link.Failed"); },
+                });
+            }
+            actions.Items = choices;
             FocusHelper.Focus(actions);
         }
 

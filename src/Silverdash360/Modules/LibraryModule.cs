@@ -106,6 +106,16 @@ namespace Silverdash360.Modules
                     Context.OpenTitle(title);
                 }
             };
+            // The right mouse button on a title: its page, with what can be done with it, as Start shows.
+            grid.ItemMenu += delegate(object sender, ItemEventArgs e)
+            {
+                TitleEntry title = e.Item as TitleEntry;
+                if (title != null)
+                {
+                    Context.ShowDetails(title);
+                    e.Handled = true;
+                }
+            };
             grid.SelectionChanged += delegate
             {
                 bool wasLetter = lastLetter != null;
