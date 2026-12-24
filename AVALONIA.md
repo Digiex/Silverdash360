@@ -720,8 +720,8 @@ or so with the covers fading in after. Under that, the start is the runtime's fi
 
 The table of "what could still go" above, taken from the top. Same devkit, 1080p, hard drive, library and profile;
 every figure is `main` to the splash released (the hub is on screen a frame later, 0.03–0.05 s), from starts without
-the trace and without the debug server, four or five to a build. The native images stay one `.ni.dll` an assembly:
-23 of them now, 13.9 MB.
+the trace and without the debug server, four or five to a build unless said. The native images stay one `.ni.dll`
+an assembly: 23 of them now, 13.9 MB.
 
 | build, each on top of the one before | `main` to the splash released |
 |---|---|
@@ -731,13 +731,16 @@ the trace and without the debug server, four or five to a build. The native imag
 | the splash's first frame rendered while the home is built, pictures unpaced under the splash, generic instances and a shared wrapper in the images | 3.29–3.42 s |
 | Aurora's folders listed as the dashboard starts | 3.22–3.35 s |
 | the profile recorded again (twice), `Adk360.NativeImages` compiled ahead of time | 3.23–3.38 s, 3.25–3.40 s again |
+| generic instances placed by their assemblies' references (below): the same images but for where a few instances sit | 3.21–3.35 s; 3.25–3.43 s later (eight) |
+| the images loaded on two threads | **3.24–3.33 s** (eight, in turn with the row above's eight) |
 
 What each was:
 
 - **The runtime starts while the images load** (the fork's CONSOLE.md, "The runtime starts while the images load").
   The main thread waited 437 ms for the images; it waits 150–220 ms for those it needs sooner than the loader has
-  them, and `Main` is entered at 0.83–0.85 s instead of 0.92 s. Two loader threads overlap but gave nothing, and
-  holding the resolve-ahead thread back until the images were in cost 0.1 s: both left out.
+  them, and `Main` is entered at 0.83–0.85 s instead of 0.92 s. A second loader thread takes another 0.05 s off
+  (means of eight starts each, 3.30 s against 3.35 s; the main thread waits 104 ms). Holding the resolve-ahead
+  thread back until the images were in cost 0.1 s: left out.
 - **Aurora's art.** One title ID had 47 folders in Aurora's data (its games share an ID), and every library entry with
   that ID walked them all, once for its icon and once for its cover: 453 opens for icons and 165 for covers before
   the home's 30 pictures were in. `AuroraArt` remembers which folder gave a title's picture, or that none did, until
@@ -751,9 +754,12 @@ What each was:
 - **Pictures under the splash aren't paced** (`ImageService.Eager`, until the splash is dismissed). Covers waited a
   quarter second for the UI to be still before each read, and their pixels were turned into bitmaps only when the
   UI thread was idle: courtesy to a user who is scrolling, with a splash over the screen and nobody to feel it.
-- **The JIT's share**: 264 methods and 399 ms in a traced start (all threads; the trace compiles a few of its own) to
-  141 methods and 151 ms. Generic instances the profile named but no image held (the fork's CONSOLE.md,
-  "Runtime-invoke wrappers shared, profile instances placed") were most of it; the profile was recorded again on the
+- **The JIT's share**, up to the splash's release in a traced start (all threads; the trace compiles a few methods
+  of its own): 231 methods and 298 ms in the fourth round's build, 133 methods and 137–147 ms now. Generic
+  instances the profile named but no image held (the fork's CONSOLE.md,
+  "Runtime-invoke wrappers shared, profile instances placed") were most of it: each goes into the image of the
+  assembly that references all the others it names, so that no image names an assembly its own doesn't reference
+  (the first version of the rule did, and such an image goes stale in the build's cache without a word); the profile was recorded again on the
   new build and merged, twice, as each build's new code was missing from the one before; `Adk360.NativeImages`
   (a small assembly asked which images are missing at every start, 20 ms through the JIT) is in
   `aot-assemblies.txt`. By themselves the recordings changed no start time that four launches could show.
@@ -767,9 +773,12 @@ What each was:
 the kernel loads the 20.7 MB `default.xex`, in every run. What is in it is in the fork's CONSOLE.md ("What is in a
 20.7 MB `default.xex`"): Skia 9 MB, OpenSSL 3.3, the runtime 3.1, HarfBuzz 2.1; no ICU, no managed code, and the
 JIT's pool isn't in the file. Linked without the Skia and HarfBuzz entry points Silverdash can't call
-(`-p:Adk360AotRelink=true`, new in the kit) it is 18.6 MB and loads in 0.74 s, 57 ms sooner; the starts with it
-were 3.65–3.72 s against 3.68–3.80 s for the same code on the full host. It needs WSL and the runtime built from
-source, so the project doesn't set it; a release built on this machine can.
+(`-p:Adk360AotRelink=true`, new in the kit) it is 18.6 MB and loads in 0.74 s, 57 ms sooner: `main` came
+1.00–1.02 s after the launch command instead of 1.05–1.08 s. It needs WSL and the runtime built from source, and
+links whichever xsdk the kit is configured with, so the project doesn't set it: built through the property here,
+against the configured xsdk, which lacks the `adk` branch's lock changes the measured hosts have, a build of
+earlier in the day reached `main` at 1.00–1.02 s and released its splash 3.49–3.54 s after it, later on the whole
+than the full host (two starts; not a like-for-like pair).
 
 **The harness.** `ui.state` has `contentShown`: a frame presented that isn't the held splash's. The test tools'
 "hub drawn" was the first frame, which is the splash; they read `contentShown` now. With the debug server polled the
@@ -777,8 +786,8 @@ figure is about 0.4 s later than the marks of an unpolled start, so it serves to
 
 #### All five rounds
 
-Each build run again on 2026-12-24 in one session, four starts each (the final build twice, eight starts), without
-the trace or the debug server. The launch command is XBDM's `magicboot`; `main` came 1.06–1.09 s after it in every
+Each build run again on 2026-12-24 in one session, four starts each (the final build eight), without the trace or
+the debug server. The launch command is XBDM's `magicboot`; `main` came 1.06–1.09 s after it in every
 build.
 
 | build | `main` to the first frame (the splash) | `main` to the splash released | launch command to the splash released |
@@ -786,11 +795,13 @@ build.
 | before the first round (2026-12-23, morning) | 4.01–4.06 s | 4.51–4.58 s | 5.57–5.66 s |
 | before the fourth round (the third's final) | 3.00–3.03 s | 4.78–5.08 s | 5.84–6.16 s |
 | before this round (the step-by-step pass) | 3.39–3.41 s | 3.79–3.82 s | 4.86–4.89 s |
-| now | 3.05–3.18 s | **3.23–3.40 s** | **4.32–4.48 s** |
+| now | 3.07–3.11 s | **3.24–3.33 s** | **4.29–4.40 s** |
 
-The first three rounds brought the first frame a second sooner and the hub none: it was the splash's frame they
-timed, and the splash's release hung on waits (a second's settling after the sign-in notification, the library's
-read standing aside for a UI that had just "moved"), which the step-by-step pass removed.
+The first three rounds brought the first frame a second sooner and the hub 0.2–0.5 s later: it was the splash's
+frame they timed, and the splash's release hung on waits (a second's settling after the sign-in notification, the
+library's read standing aside for a UI that had just "moved"), which the step-by-step pass removed. The two oldest
+builds ran here over the `Data` folder the newer builds had left (library cache, settings), not the one of their
+day.
 
 What is left in a start of 3.3 s: 0.85 s until `Main` (the runtime's start and the images), 0.9 s of Avalonia's and
 the kit's set-up, 0.6 s of the dashboard's services and the hub, 0.4 s for the window and its first layout, and 0.6 s
