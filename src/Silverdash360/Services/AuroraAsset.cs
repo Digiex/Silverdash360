@@ -92,7 +92,9 @@ namespace Silverdash360.Services
                 return null;
             }
             int step = half ? 2 : 1;
-            int[] pixels = new int[wide / step * (high / step)];
+            // Borrowed: a cover's pixels are a quarter megabyte, a large object to the collector, and one is made for
+            // every tile (ArtImage.Release gives them back once the image is made).
+            int[] pixels = ArtImage.Rent(wide / step * (high / step));
             byte[] row = new byte[rowBytes];
             int[] block = new int[16];
             int[] colors = new int[4];
@@ -126,7 +128,7 @@ namespace Silverdash360.Services
                     Put(block, pixels, wide / step, x, y, half);
                 }
             }
-            return new ArtImage(pixels, wide / step, high / step);
+            return new ArtImage(pixels, wide / step, high / step, true);
         }
 
         /// <summary>Where the front starts on a cover, a multiple of four: 0 for one that isn't a whole wrap.</summary>
@@ -298,11 +300,41 @@ namespace Silverdash360.Services
             File = file;
         }
 
-        public ArtImage(int[] pixels, int width, int height)
+        private readonly bool rented;
+        private int released;
+
+        /// <summary>Pixels may be longer than Width times Height when rented is set (see Rent).</summary>
+        public ArtImage(int[] pixels, int width, int height, bool rented = false)
         {
             Pixels = pixels;
             Width = width;
             Height = height;
+            this.rented = rented;
+        }
+
+        // A pool of its own, which keeps four arrays a size up to 256 by 256 pixels (2 MB at most) and lets larger ones
+        // go: the shared pool keeps what it is given back for each thread and core, 32 arrays a size and core.
+        private static readonly System.Buffers.ArrayPool<int> Pool = System.Buffers.ArrayPool<int>.Create(1 << 16, 4);
+
+        /// <summary>
+        /// An array of at least count pixels, cleared, from the pool: arrays this size are large objects, which
+        /// only a collection of the whole heap frees, and a shelf's first scroll made hundreds. Pass true to the
+        /// constructor, and Release gives it back.
+        /// </summary>
+        public static int[] Rent(int count)
+        {
+            int[] pixels = Pool.Rent(count);
+            Array.Clear(pixels, 0, count);
+            return pixels;
+        }
+
+        /// <summary>Gives rented pixels back, once: they mustn't be read after this.</summary>
+        public void Release()
+        {
+            if (rented && System.Threading.Interlocked.Exchange(ref released, 1) == 0)
+            {
+                Pool.Return(Pixels);
+            }
         }
 
         /// <summary>A file's bytes, or null for none.</summary>

@@ -54,6 +54,16 @@ namespace Silverdash360.Modules
             ForwardEdges(played, Edge.Left, Edge.Right);
             Grid = played;
             played.ItemInvoked += delegate(object sender, ItemEventArgs e) { Context.OpenTitle((TitleEntry)e.Item); };
+            // The right mouse button on a title: its page, with what can be done with it, as Start shows.
+            played.ItemMenu += delegate(object sender, ItemEventArgs e)
+            {
+                TitleEntry title = e.Item as TitleEntry;
+                if (title != null)
+                {
+                    Context.ShowDetails(title);
+                    e.Handled = true;
+                }
+            };
             played.ItemButton += delegate(object sender, ItemEventArgs e)
             {
                 Gamer gamer = Context.Library.Gamer;

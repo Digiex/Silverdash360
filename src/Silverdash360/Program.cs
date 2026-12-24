@@ -38,21 +38,41 @@ public static partial class Program
 #if !SILVERDASH_PC
     public static int Main(string[] args)
     {
+        XboxApp.Mark("Main entered");
         Log.Sink = line => Console.WriteLine("log: " + line);
+        if (XboxApp.StartTrace)
+        {
+            // A traced start (app.txt's env:XSDK_START_TRACE=1): the first half minute's log lines are marks too, on the
+            // start's clock and with its counters, since the log's own times are the wall clock's, which a time sync moves.
+            long until = Environment.TickCount64 + 30000;
+            Log.Sink = line =>
+            {
+                Console.WriteLine("log: " + line);
+                if (Environment.TickCount64 < until)
+                {
+                    XboxApp.Mark("log, " + line.Substring(Math.Min(13, line.Length), Math.Min(48, Math.Max(0, line.Length - 13))).Replace(" at ", " @ "));
+                }
+            };
+        }
         // Data\Logs\silverdash.log too, and the run before's as silverdash.log.last, so a crashed run's log outlasts
         // the restart, as in 0.5.0.
         LogFile.Start();
+        Dashboard.Trace("log file started");
         // A dashboard isn't left by holding BACK and START (the kit's exit chord): on the shelves they're shelf options and
         // details, and 0.5.0 had no such chord.
         XboxApp.ExitOnBackAndStart = false;
         // Exceptions on other threads and unobserved tasks', logged (Core/Crashes.cs); the UI thread's in Dashboard.Start.
         Crashes.Watch();
+        Dashboard.Trace("crashes watched");
         // A build tools/deploy.py staged copies itself into the dashboard's folder and starts from there.
         InstallStaged();
+        Dashboard.Trace("staged build looked for");
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.
         Silverdash360.Services.DisplayModes.Restore();
+        Dashboard.Trace("display mode restored");
         // The language first: it orders the fonts.
         Languages.Start();
+        Dashboard.Trace("language set");
         bool nativeCheck = args.Contains("--native-check") || System.IO.File.Exists("native-check");
         if (!nativeCheck)
         {
@@ -147,7 +167,9 @@ public static class Dashboard
             LastExit = Strings.Get("Crash.LastTime") + "\n{1}\n" + exit,
         };
         // On the debug channel too, whose timestamps time a launch (Xbox360ADK docs/console-runs.md, "Startup").
-        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented ({0} collections, {1} of the whole heap)", GC.CollectionCount(0), GC.CollectionCount(GC.MaxGeneration));
+        // With the splash held that frame is the splash's alone, drawn while the home is built: the home's own frames
+        // come with the line DismissSplashWhenReady writes.
+        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented{0} ({1} collections, {2} of the whole heap)", SplashScreen.IsHeld ? ", the splash's" : "", GC.CollectionCount(0), GC.CollectionCount(GC.MaxGeneration));
         Languages.Start();
         ProfileService profiles = new ProfileService();
         // The console's packages, and with the test library setting made-up ones too (Services/TestLibrary.cs).
@@ -171,6 +193,8 @@ public static class Dashboard
         // refresh, as drives come and go.
         AuroraArt aurora = new AuroraArt(files);
         Context.Images.Aurora = aurora;
+        aurora.LookAhead();
+        aurora.Changed += () => Dispatcher.UIThread.Post(() => Context.Images.Clear());
         library.Progress += delegate
         {
             if (library.IsLoaded && !library.IsLoading && library.CurrentProgress == null)
@@ -209,42 +233,23 @@ public static class Dashboard
         PluginImages.Prune(ShellRegistry.Ids.Concat(Silverdash360.Plugins.PluginRegistry.AssemblyNames()).ToList());
 #endif
         Silverdash360.Plugins.PluginRegistry.LoadAssemblies();
-        XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
+        // Once the first page is on screen: after the held splash, whose own first frame comes while the page is built.
+        Action startPlugins = () => Dispatcher.UIThread.Post(Silverdash360.Plugins.PluginRegistry.StartAll, DispatcherPriority.Background);
+        if (SplashScreen.IsHeld)
+        {
+            SplashScreen.Dismissed += startPlugins;
+        }
+        else
+        {
+            XboxApp.FirstPresented += startPlugins;
+        }
         Shell = ShellRegistry.Create(Context);
         XboxApp.Mark("services and modules made");
         library.Changed += delegate { Dispatcher.UIThread.Post(() => Shell.Refresh()); };
 
         Frame = new AppFrame();
         Remote.Attach(Frame, () => Shell.HomeAddress);
-        try
-        {
-            Shell.Register(Frame);
-        }
-        catch (Exception e) when (!(Shell is HubShell))
-        {
-            // A plugin shell that fails to start: the hub instead, so the dashboard still comes up.
-            Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
-            ShellRegistry.Failed(Shell.Id, e);
-            Shell = ShellRegistry.CreateHub(Context);
-            Shell.Register(Frame);
-        }
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, TitlePage.Address, () => new TitlePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SearchPage.Address, () => new SearchPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, LanguagePage.Address, () => new LanguagePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ChoicePage.Address, () => new ChoicePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WelcomePage.Address, () => new WelcomePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, UpdatePage.Address, () => new UpdatePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, StoragePage.Address, () => new StoragePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemePage.Address, () => new ThemePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, FilesPage.Address, () => new FilesPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, MediaPage.Address, () => new MediaPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PicturePage.Address, () => new PicturePage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PlayerPage.Address, () => new PlayerPage(Context));
-        Silverdash360.Shells.ShellPages.Register(Frame, Shell, Silverdash360.Plugins.PluginPage.Address, () => new Silverdash360.Plugins.PluginPage(Context));
+        RegisterShell();
         Context.Navigate = uri =>
         {
             string address = uri.OriginalString;
@@ -258,22 +263,27 @@ public static class Dashboard
                 Context.ShowStatus("Not on Avalonia yet: " + address);
             }
         };
-        try
-        {
-            Frame.Navigate(Shell.HomeAddress);
-        }
-        catch (Exception e) when (!(Shell is HubShell))
-        {
-            Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
-            ShellRegistry.Failed(Shell.Id, e);
-            Shell = ShellRegistry.CreateHub(Context);
-            Shell.Register(Frame);
-            Frame.Navigate(Shell.HomeAddress);
-        }
+        ShowHome();
+        // Where plugins are loaded while Silverdash runs (a PC): a plugin with a shelf of its own came or went, or one
+        // whose page is shown is being taken off.
+        Silverdash360.Plugins.PluginRegistry.ShelvesChanged += delegate { RemakeShell(); };
+        Silverdash360.Plugins.PluginRegistry.Leaving = LeavePlugin;
+#if SILVERDASH_PC
+        Silverdash360.Services.PluginWatcher.Start(RemakeShell);
+#endif
         XboxApp.Mark("hub made");
         if (ShellRegistry.Problem != null)
         {
-            XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(() => Context.ShowStatus(ShellRegistry.ProblemText));
+            // Where it can be read: not under the held splash.
+            Action showProblem = () => Dispatcher.UIThread.Post(() => Context.ShowStatus(ShellRegistry.ProblemText));
+            if (SplashScreen.IsHeld)
+            {
+                SplashScreen.Dismissed += showProblem;
+            }
+            else
+            {
+                XboxApp.FirstPresented += showProblem;
+            }
         }
         DismissSplashWhenReady();
         // Every 5 s in the log while the debug server runs: frames run and presented, as a check that the loop goes on.
@@ -319,16 +329,149 @@ public static class Dashboard
         return Frame;
     }
 
+    // A step only a traced start marks (app.txt's env:XSDK_START_TRACE=1).
+    internal static void Trace(string what)
+    {
+        if (XboxApp.StartTrace)
+        {
+            XboxApp.Mark(what);
+        }
+    }
+
     /// <summary>The longest the splash stays up, as in 0.5.0.</summary>
     public const double SplashSeconds = 10;
     // Frames in a row the first page has to be ready: a picture shown may ask for the next.
-    private const int SplashReadyFrames = 3;
+    private const int SplashReadyFrames = 2;
+
+    // Frames presented when the splash was dismissed; -1 while it is held.
+    private static int presentedAtDismiss = -1;
+
+    /// <summary>Whether a frame of the app's own content has been presented: one past the held splash's.</summary>
+    internal static bool ContentShown
+    {
+        get { return SplashScreen.IsHeld ? false : presentedAtDismiss < 0 ? XboxApp.Presented > 0 : XboxApp.Presented > presentedAtDismiss; }
+    }
 
     // The splash stays up until the home page shows its content and the pictures it asked for are in, so that it isn't
     // seen building up; another page over it, such as the welcome screen, shows at once.
+    // Puts the shell's pages in the frame, and Silverdash's own, each the shell's where it has one of its own. A plugin
+    // shell that fails gives the hub, so the dashboard still comes up.
+    private static void RegisterShell()
+    {
+        try
+        {
+            Shell.Register(Frame);
+        }
+        catch (Exception e) when (!(Shell is HubShell))
+        {
+            Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
+            ShellRegistry.Failed(Shell.Id, e);
+            Shell = ShellRegistry.CreateHub(Context);
+            Shell.Register(Frame);
+        }
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, TitlePage.Address, () => new TitlePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SearchPage.Address, () => new SearchPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, LanguagePage.Address, () => new LanguagePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ChoicePage.Address, () => new ChoicePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WelcomePage.Address, () => new WelcomePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ShelfOptionsPage.Address, () => new ShelfOptionsPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, UpdatePage.Address, () => new UpdatePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, StoragePage.Address, () => new StoragePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemePage.Address, () => new ThemePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, WallpaperPickerPage.Address, () => new WallpaperPickerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, ThemeEditorPage.Address, () => new ThemeEditorPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, FilesPage.Address, () => new FilesPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, SystemSettingsPage.Address, () => new SystemSettingsPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, MediaPage.Address, () => new MediaPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PicturePage.Address, () => new PicturePage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, PlayerPage.Address, () => new PlayerPage(Context));
+        Silverdash360.Shells.ShellPages.Register(Frame, Shell, Silverdash360.Plugins.PluginPage.Address, () => new Silverdash360.Plugins.PluginPage(Context));
+    }
+
+    // Shows the shell's home as the first page, with nothing to go back to.
+    private static void ShowHome()
+    {
+        try
+        {
+            Frame.Restart(Shell.HomeAddress);
+        }
+        catch (Exception e) when (!(Shell is HubShell))
+        {
+            Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
+            ShellRegistry.Failed(Shell.Id, e);
+            Shell = ShellRegistry.CreateHub(Context);
+            RegisterShell();
+            Frame.Restart(Shell.HomeAddress);
+        }
+    }
+
+    /// <summary>
+    /// Makes the shelves and the shell again while Silverdash runs (on the UI thread; a PC): another shell was picked,
+    /// the shell's file was replaced or taken away, or the shelves plugins declare changed. The page shown stays when
+    /// the shell is the one it was and its home isn't that page, and B then goes back to the new home; else the new
+    /// home is shown, at the section the old one was at.
+    /// </summary>
+    public static void RemakeShell()
+    {
+        string was = Shell.Id, section = null;
+        bool home = true;
+        try
+        {
+            home = Shell.IsHomeShown;
+            section = Shell.CurrentSection;
+        }
+        catch (Exception e)
+        {
+            Log.Write("Shell: {0} didn't say what it shows: {1}", was, e.Message);
+        }
+        Context.Shelves = Shelves.Create(Context);
+        Shell = ShellRegistry.Create(Context);
+        RegisterShell();
+        if (home || Shell.Id != was)
+        {
+            ShowHome();
+            try
+            {
+                if (section != null)
+                {
+                    Shell.ShowSection(section);
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Shell: {0} didn't show {1}: {2}", Shell.Id, section, e.Message);
+            }
+        }
+        Log.Write("Shell: made again: {0}{1}", Shell.Id, Shell.Id != was ? " (was " + was + ")" : "");
+        if (ShellRegistry.Problem != null)
+        {
+            Context.ShowStatus(ShellRegistry.ProblemText);
+        }
+    }
+
+    // A plugin is being taken off: its page, if that's the one shown, is left.
+    private static void LeavePlugin(string id)
+    {
+        AppPage page = Frame.Page;
+        if (page is Silverdash360.Plugins.PluginPage && page.Address != null &&
+            page.Address.StartsWith(Silverdash360.Plugins.PluginPage.AddressOf(id, null, null), StringComparison.OrdinalIgnoreCase) && Frame.CanGoBack)
+        {
+            Frame.GoBack();
+        }
+    }
+
     private static void DismissSplashWhenReady()
     {
+        // Raised as the frames are let through, before the first of them is rendered.
+        SplashScreen.Dismissed += () =>
+        {
+            presentedAtDismiss = XboxApp.Presented;
+            Context.Images.Eager = false;
+            Log.Write("Startup: the splash dismissed, the home's frames follow");
+        };
+        Context.Images.Eager = SplashScreen.IsHeld;
         int ready = 0;
+        bool sawLibrary = false, sawContent = false, sawPictures = false;
         Action check = null;
         check = () =>
         {
@@ -337,6 +480,25 @@ public static class Dashboard
                 HubPage hub = Frame.Content as HubPage;
                 bool shows = !Shell.IsHomeShown ||
                              ((hub != null ? hub.ShowsContent : Context.Library.IsLoaded) && Context.Images.Pending == 0);
+                if (XboxApp.StartTrace)
+                {
+                    // What the splash waits for, each the first time it holds.
+                    if (!sawLibrary && Context.Library.IsLoaded)
+                    {
+                        sawLibrary = true;
+                        XboxApp.Mark("splash waits: the library is loaded");
+                    }
+                    if (!sawContent && (!Shell.IsHomeShown || (hub != null ? hub.ShowsContent : Context.Library.IsLoaded)))
+                    {
+                        sawContent = true;
+                        XboxApp.Mark("splash waits: the home shows its content, " + Context.Images.Pending + " pictures pending");
+                    }
+                    if (!sawPictures && sawContent && Context.Images.Pending == 0)
+                    {
+                        sawPictures = true;
+                        XboxApp.Mark("splash waits: no picture pending");
+                    }
+                }
                 ready = shows ? ready + 1 : 0;
                 if (ready < SplashReadyFrames)
                 {

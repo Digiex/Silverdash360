@@ -47,6 +47,12 @@ They show the console's own titles, profile and theme.
 
 In xenia, run with `--systemlink_transport=off` (if your build has that option; one without it doesn't start with it) and `--ftp-port 2121`, since xenia moves ports below 1024, and with a `--target` under `/Hdd1/Content`, the only folder of its hard drive xenia has. xenia mounts a launched title's folder read-only and as `\Device\Package_0`, so `app.location` can't name it. Relaunching needs xenia-edge's `pr-socket-accept-relaunch` fix: before it, a title that relaunched while a thread waited in `accept` crashed the emulator at its next socket.
 
+## The PC version's tests
+
+`python tests/pc_tests.py` tests the PC version (docs/pc.md) on the PC it's built on, with no window and nothing started: build `src\Silverdash360.Pc` in Release first. It makes up a PC in a temporary folder (launchers' install records with made-up games), checks what each source lists there and how each game would start, then runs the program with `--headless --dry-run --debug-server` on it and drives it: the sources' switches in settings, the right mouse button on a tile, a title's actions (box art, background, launch parameters, removing and putting back), the links, whose pages are only recorded, and the covers fetched from the launchers' servers, which a server of the test's own on this PC stands for. The real PC's launchers aren't read; `Silverdash360.exe --list-sources` prints what they have.
+
+`python tests/pc_plugin_tests.py` tests plugins and dashboard styles loaded while the PC version runs (PLUGINS.md, "On a PC: no restart"), the same way: no window, nothing started, nothing asked of the internet. It builds two versions of a test plugin and of a test style (`tests/plugins/reload`, `tests/plugins/hotshell`) against the PC build and runs a copy of that build from a temporary folder, so the build's own `Plugins` folder isn't touched. Without ever restarting it, it copies the plugin in, writes the second version over it, deletes it while its page is shown, turns it off and on, has the store install, update and remove it (an index of the test's own, the packages from a server on this PC), and picks, replaces and takes away the style.
+
 ## Running the tests
 
 You need Python 3, with nothing else installed. Start the dashboard, find the console's address under Settings > Debug server, and then (a development kit has two addresses: XBDM's, and the title's, which Settings shows and XBDM's `altaddr` command gives; use the title's):

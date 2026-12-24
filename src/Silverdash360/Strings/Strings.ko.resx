@@ -1139,6 +1139,12 @@
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0}은(는) {1} 콘텐츠이며 타이틀을 시작하지 않습니다.</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>배경으로 쓸 JPEG 또는 PNG 사진을 고르세요.</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>박스 아트로 쓸 JPEG 또는 PNG 사진을 고르세요.</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>배경 화면으로 쓸 JPEG 또는 PNG 사진을 고르세요.</value>
   </data>
@@ -1480,6 +1486,12 @@
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>타이틀 {0}개</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>페이지를 열지 못했습니다</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>브라우저에서 열었습니다</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>도전 과제 {0}개</value>
@@ -2037,6 +2049,21 @@
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>바로 가기</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>시작 메뉴</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>시작 메뉴(모든 사용자)</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store 앱</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store 앱</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>바로 가기 파일이 없는 설치된 앱</value>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>전체 화면</value>
   </data>
@@ -2045,9 +2072,6 @@
   </data>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A 입력   X 삭제   START 완료   B 취소</value>
-  </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam이 설치되어 있지 않습니다</value>
   </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>이 사진은 표시할 수 없습니다.   {0}</value>
@@ -2129,6 +2153,9 @@
   </data>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>다음에 Silverdash를 시작할 때 적용됩니다.</value>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>바로 적용됩니다.</value>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B 뒤로</value>
@@ -2334,6 +2361,24 @@
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>읽는 중...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>라이브러리에서 제거한 항목</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0}을(를) 라이브러리에 되돌렸습니다</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>게임 또는 앱 {0}개</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>게임과 앱 {0}개</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>제거한 항목이 없습니다</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>되돌리기</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Xbox 대시보드로 돌아가기</value>
   </data>
@@ -2373,6 +2418,9 @@
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. A를 눌러 다른 스타일을 고르면 대시보드가 그 스타일로 다시 시작됩니다.</value>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. A를 눌러 다른 스타일을 고르세요.</value>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0}을(를) 시작하지 못해 허브를 표시합니다: {1}</value>
   </data>
@@ -2393,6 +2441,39 @@
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>{0}(으)로 로그인됨</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>게임 및 앱 출처</value>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>인터넷에서 표지 받기</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>런처가 이 PC에 표지를 보관하지 않는 게임에 사용됩니다. 게임의 ID를 해당 스토어로(Microsoft Store 앱은 패키지 이름을 Microsoft로), Rockstar, EA, Ubisoft 게임의 이름을 Steam으로 보냅니다.</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>{1}개 중 {0}개 켜짐</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>{0}개 찾음</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>{0}개 찾음</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>런처 및 스토어</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>Steam, Xbox 앱 등을 앱 목록에 표시</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>설치 안 됨</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>켜짐</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>저장소</value>
@@ -3216,6 +3297,24 @@
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>도전 과제</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>배경 바꾸기</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>박스 아트 바꾸기</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>시작 매개 변수 지우기</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>원래 배경 사용</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>원래 박스 아트 사용</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>시작 매개 변수</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>플레이</value>
   </data>
@@ -3228,6 +3327,9 @@
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>버전 {0} 플레이</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>라이브러리에서 제거</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>이름 바꾸기</value>
   </data>
@@ -3236,6 +3338,24 @@
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>원래 이름 사용</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>사진을 사용하지 못했습니다: {0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>사진이 아닙니다</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>저장하지 못했습니다</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>원래 사진을 다시 사용합니다</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>사진을 바꿨습니다</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>너무 큽니다</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3257,6 +3377,21 @@
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>타이틀을 찾을 수 없음</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>시작할 때 명령줄에 추가되는 내용입니다(예: -windowed).</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>시작 매개 변수를 지웠습니다</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>다음으로 시작: {0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>시작 매개 변수</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0}을(를) 라이브러리에서 제거했습니다. 설정에서 되돌릴 수 있습니다.</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>라이브러리에 표시되는 이 타이틀의 이름입니다.</value>
@@ -3368,6 +3503,12 @@
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>다운로드하고 설치한 다음 시작</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>브라우저에서 자세히 보기</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>릴리스 페이지를 엽니다</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>이 버전 건너뛰기</value>

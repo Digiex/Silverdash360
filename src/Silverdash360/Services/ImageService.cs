@@ -142,6 +142,23 @@ namespace Silverdash360.Services
         /// <summary>Images asked for and not shown yet; on the UI thread.</summary>
         public int Pending { get { return pending.Count; } }
 
+        /// <summary>
+        /// Pictures read and shown as soon as they can be, with none of the waits for the user to be still: set
+        /// while the start's splash is up, which hides the screen and stays until the first page's pictures are in
+        /// (2026-12-24: those waits were 0.2 s of every start, the covers' reads begun a quarter second late).
+        /// </summary>
+        public volatile bool Eager;
+
+        // A traced start (app.txt's env:XSDK_START_TRACE=1) marks each picture asked for and shown under the splash.
+        private static bool Tracing
+        {
+#if SILVERDASH_PC
+            get { return false; }
+#else
+            get { return Adk360.Platform.XboxApp.StartTrace; }
+#endif
+        }
+
         /// <summary>The title's art; the callback isn't called when there is none.</summary>
         public void TitleArt(TitleEntry title, uint userIndex, Action<ImageSource> done)
         {
@@ -178,10 +195,17 @@ namespace Silverdash360.Services
                 PluginArt("boxart:", title, CustomArt.BoxArt, title.Plugin.Title.BoxArt, done);
                 return;
             }
+            if (UserArt("boxart:", title, CustomArt.BoxArt, done))
+            {
+                return;
+            }
             TitleImage("boxart:", title, delegate
             {
                 // Taking a cover's pixels out is work a scrolling shelf would feel, and it isn't shown before it stops.
-                UiIdle.WaitWhileMoving(UiIdle.QuietMs);
+                if (!Eager)
+                {
+                    UiIdle.WaitWhileMoving(UiIdle.QuietMs);
+                }
                 return Aurora.Cover(title, true);
             }, CustomArt.BoxArt, MarketplaceArt.BoxArt,
                        () => NxeArt.BoxArt(Files, title), done);
@@ -193,7 +217,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void LargeBoxArt(TitleEntry title, Action<ImageSource> done)
         {
-            if (Aurora != null && Aurora.MayHave(title))
+            if (TitleOptions.ArtVersion(title.Key, CustomArt.BoxArt) == null && Aurora != null && Aurora.MayHave(title))
             {
                 Get("front:" + title.ArtTitleId.ToString("X8"), () => Aurora.Cover(title, false), done, fronts);
             }
@@ -210,8 +234,26 @@ namespace Silverdash360.Services
                 PluginArt("backdrop:", title, CustomArt.Background, title.Plugin.Title.Backdrop, done);
                 return;
             }
+            if (UserArt("backdrop:", title, CustomArt.Background, done))
+            {
+                return;
+            }
             TitleImage("backdrop:", title, () => Aurora.Background(title), CustomArt.Background, MarketplaceArt.Background,
                        () => NxeArt.Background(Files, title), done);
+        }
+
+        // The picture the user picked for the title on its page (TitleOptions) comes before any other. It's kept under
+        // a key of its own that changes with the picture, so that another picked is shown at once.
+        private bool UserArt(string kind, TitleEntry title, string file, Action<ImageSource> done)
+        {
+            string version = TitleOptions.ArtVersion(title.Key, file);
+            if (version == null)
+            {
+                return false;
+            }
+            string key = title.Key;
+            Get("user:" + kind + key + ":" + version, () => TitleOptions.Art(key, file), done);
+            return true;
         }
 
         // A title with an art folder of its own is kept by its key, as
@@ -225,7 +267,16 @@ namespace Silverdash360.Services
             bool own = Custom != null && CustomArt.FolderOf(title) != null;
             string key = kind + (own ? title.Key : artId.ToString("X8"));
             bool inAurora = Aurora != null && Aurora.MayHave(title);
+#if SILVERDASH_PC
+            // A launcher's game with no picture on this PC: its store's own (PcOnlineArt).
+            Func<ArtImage> downloaded = delegate
+            {
+                byte[] fetched = PcOnlineArt.Image(title, customFile);
+                return fetched != null ? (ArtImage)fetched : null;
+            };
+#else
             Func<ArtImage> downloaded = () => MarketplaceArt.Image(artId, marketplaceFile);
+#endif
             if (inAurora || own)
             {
                 Get(key, () => (inAurora ? aurora() : null) ?? (own ? Custom.Image(title, customFile) ?? game() : null),
@@ -425,6 +476,10 @@ namespace Silverdash360.Services
                 return;
             }
             pending.Add(key, new List<Action<ImageSource>> { done });
+            if (Eager && Tracing)
+            {
+                Dashboard.Trace("picture asked: " + key);
+            }
             Enqueue(new Request { Key = key, Read = read, Next = next }, reader);
         }
 
@@ -435,6 +490,16 @@ namespace Silverdash360.Services
         {
             if (!pending.ContainsKey(key))
             {
+                read?.Release();
+                return;
+            }
+            if (Eager)
+            {
+                Finish(key, read);
+                if (Tracing)
+                {
+                    Dashboard.Trace("picture in: " + key + ", " + pending.Count + " pending");
+                }
                 return;
             }
             if (decodes.Count == 0)
@@ -445,6 +510,7 @@ namespace Silverdash360.Services
             while (decodes.Count > MaxDecodes)
             {
                 pending.Remove(decodes.First.Value.Key);
+                decodes.First.Value.Value?.Release();
                 decodes.RemoveFirst();
             }
             if (!decoding)
@@ -488,6 +554,7 @@ namespace Silverdash360.Services
             List<Action<ImageSource>> callbacks;
             if (!pending.TryGetValue(key, out callbacks))
             {
+                read?.Release();
                 return;
             }
             pending.Remove(key);
@@ -597,7 +664,9 @@ namespace Silverdash360.Services
             {
                 if (read.Pixels != null)
                 {
-                    return new PixelImage(read.Width, read.Height, read.Pixels);
+                    PixelImage image = new PixelImage(read.Width, read.Height, read.Pixels);
+                    read.Release();
+                    return image;
                 }
                 BitmapImage bitmap = new BitmapImage();
                 bitmap.SetSource(new MemoryStream(read.File));
@@ -618,15 +687,7 @@ namespace Silverdash360.Services
         // an icon with only a little drawn on it isn't taken for blank.
         private static bool IsBlank(BitmapSource bitmap)
         {
-            int[] pixels = new WriteableBitmap(bitmap).Pixels;
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                if ((pixels[i] & unchecked((int)0xFF000000)) != 0)
-                {
-                    return false;
-                }
-            }
-            return true;
+            return !BitmapSource.AnyAlpha(bitmap.Bitmap);
         }
 
         // Keeps an image, dropping the least recently used past the limits.
@@ -655,6 +716,20 @@ namespace Silverdash360.Services
             }
             cache.Remove(key);
             recent.Remove(key);
+        }
+
+        /// <summary>Forgets a plugin's pictures (its titles' and those it asked for itself), as when it's loaded again.</summary>
+        public void ForgetPlugin(string id)
+        {
+            // "boxart:<id>:<key>", "plugin:<id>:<key>": after the kind, the plugin's id.
+            foreach (string key in cache.Keys.ToList())
+            {
+                int kind = key.IndexOf(':');
+                if (kind >= 0 && string.Compare(key, kind + 1, id + ":", 0, id.Length + 1, StringComparison.OrdinalIgnoreCase) == 0)
+                {
+                    Forget(key);
+                }
+            }
         }
 
         /// <summary>Forgets everything, for when the library is read again.</summary>

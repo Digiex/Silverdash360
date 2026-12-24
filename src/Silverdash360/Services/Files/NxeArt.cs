@@ -177,12 +177,12 @@ namespace Silverdash360.Services.Files
             }
             int[] all = new WriteableBitmap(wrap).Pixels;
             int width = wrap.PixelWidth - left;
-            int[] front = new int[width * wrap.PixelHeight];
+            int[] front = ArtImage.Rent(width * wrap.PixelHeight);
             for (int y = 0; y < wrap.PixelHeight; y++)
             {
                 Array.Copy(all, y * wrap.PixelWidth + left, front, y * width, width);
             }
-            return new ArtImage(front, width, wrap.PixelHeight);
+            return new ArtImage(front, width, wrap.PixelHeight, true);
         }
 
         private static byte[] ReadAt(Stream package, long position, int count)

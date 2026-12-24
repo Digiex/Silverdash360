@@ -325,7 +325,18 @@ namespace Silverdash360.Services.Files
             {
                 this.file = file;
                 this.path = path;
-                length = file.Length;
+                try
+                {
+                    length = file.Length;
+                }
+                catch
+                {
+                    // The caller never gets the stream to dispose of: the file is closed here, the buffer handed back.
+                    file.Dispose();
+                    System.Buffers.ArrayPool<byte>.Shared.Return(buffer);
+                    buffer = null;
+                    throw;
+                }
             }
 
             public override bool CanRead { get { return true; } }

@@ -26,25 +26,67 @@ namespace System.Windows.Media.Imaging
         {
             int width = bitmap.PixelSize.Width;
             int height = bitmap.PixelSize.Height;
-            byte[] bytes = new byte[width * height * 4];
+            // The bytes are borrowed: four times the pixels, a large object for any image past 44 by 44.
+            byte[] bytes = CopyBytes(bitmap, width, height);
+            try
+            {
+                bool rgba = bitmap.Format == PixelFormat.Rgba8888;
+                int[] pixels = new int[width * height];
+                for (int i = 0, j = 0; i < pixels.Length; i++, j += 4)
+                {
+                    int r = rgba ? bytes[j] : bytes[j + 2];
+                    int b = rgba ? bytes[j + 2] : bytes[j];
+                    pixels[i] = (bytes[j + 3] << 24) | (r << 16) | (bytes[j + 1] << 8) | b;
+                }
+                return pixels;
+            }
+            finally
+            {
+                Pool.Return(bytes);
+            }
+        }
+
+        /// <summary>Whether any pixel isn't fully transparent.</summary>
+        internal static bool AnyAlpha(AvaloniaBitmap bitmap)
+        {
+            int width = bitmap.PixelSize.Width;
+            int height = bitmap.PixelSize.Height;
+            byte[] bytes = CopyBytes(bitmap, width, height);
+            try
+            {
+                for (int i = 3, end = width * height * 4; i < end; i += 4)
+                {
+                    if (bytes[i] != 0)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            finally
+            {
+                Pool.Return(bytes);
+            }
+        }
+
+        // The bitmap's pixels, four bytes each, in an array from the pool for the caller to give back.
+        // Two arrays a size up to 256 by 256 pixels, 1 MB at most; a larger bitmap's copy is allocated and dropped.
+        private static readonly System.Buffers.ArrayPool<byte> Pool = System.Buffers.ArrayPool<byte>.Create(1 << 18, 2);
+
+        private static byte[] CopyBytes(AvaloniaBitmap bitmap, int width, int height)
+        {
+            int count = width * height * 4;
+            byte[] bytes = Pool.Rent(count);
             GCHandle pin = GCHandle.Alloc(bytes, GCHandleType.Pinned);
             try
             {
-                bitmap.CopyPixels(new PixelRect(0, 0, width, height), pin.AddrOfPinnedObject(), bytes.Length, width * 4);
+                bitmap.CopyPixels(new PixelRect(0, 0, width, height), pin.AddrOfPinnedObject(), count, width * 4);
             }
             finally
             {
                 pin.Free();
             }
-            bool rgba = bitmap.Format == PixelFormat.Rgba8888;
-            int[] pixels = new int[width * height];
-            for (int i = 0, j = 0; i < pixels.Length; i++, j += 4)
-            {
-                int r = rgba ? bytes[j] : bytes[j + 2];
-                int b = rgba ? bytes[j + 2] : bytes[j];
-                pixels[i] = (bytes[j + 3] << 24) | (r << 16) | (bytes[j + 1] << 8) | b;
-            }
-            return pixels;
+            return bytes;
         }
     }
 
@@ -135,7 +177,7 @@ namespace System.Windows.Media.Imaging
             using ILockedFramebuffer frame = bitmap.Lock();
             if (BitConverter.IsLittleEndian && frame.RowBytes == width * 4)
             {
-                Marshal.Copy(pixels, 0, frame.Address, pixels.Length);
+                Marshal.Copy(pixels, 0, frame.Address, width * height); // not pixels.Length: a rented array is longer
                 return;
             }
             // Big-endian (the console): 0xAARRGGBB is A, R, G, B in memory, so each is turned to B, G, R, A.

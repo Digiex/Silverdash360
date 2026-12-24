@@ -68,6 +68,15 @@ namespace Silverdash360.Services
         private const byte HeaderNotRead = 0;
         private const byte HeaderMetadata = 1;
         private const int BreatheEvery = 64;
+
+        /// <summary>
+        /// Whether reading the records stands aside for the user's moves and for a profile being read. Off only from
+        /// the beginning of a start's first read to the first section it shows (Library.Load sets it back there),
+        /// while nothing is on screen: showing the hub counts as a move, and the sign-in the console reports at every
+        /// start as a profile to wait for, which kept the splash up a second longer. One flag for the process: the
+        /// library is read by one thread at a time.
+        /// </summary>
+        public static volatile bool Paced = true;
         private const byte HeaderWithoutMetadata = 2;
 
         /// <summary>A package's identity: where it's stored and its file name.</summary>
@@ -105,7 +114,9 @@ namespace Silverdash360.Services
                 {
                     return contents;
                 }
+                Dashboard.Trace("library cache: " + fileName + " read");
                 contents = Deserialize(new MemoryStream(bytes), section);
+                Dashboard.Trace("library cache: " + fileName + " unpacked");
                 Log.Write("Library cache {0}: {1} packages, {2} executables", fileName, contents.Content.Count,
                           contents.Executables.Count);
             }
@@ -175,7 +186,7 @@ namespace Silverdash360.Services
             for (int i = 0; i < count; i++)
             {
                 // Thousands of records take seconds: they wait while the user moves.
-                if (i % BreatheEvery == 0)
+                if (i % BreatheEvery == 0 && Paced)
                 {
                     UiIdle.WaitWhileMoving(UiIdle.BackgroundQuietMs);
                     Library.WaitForProfile();

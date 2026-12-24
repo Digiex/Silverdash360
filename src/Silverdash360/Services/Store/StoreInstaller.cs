@@ -7,7 +7,8 @@
 // list, and only then moved into place, so a half-installed app is never listed. A new app's folder is renamed in; an
 // update's files are moved over the old ones, so what the app keeps in its folder (an emulator's saves and settings)
 // stays. A plugin's DLL is in use while Silverdash runs, so a plugin goes to StorePending\<id> and is put in place by
-// ApplyPending when Silverdash next starts, before any plugin is read.
+// ApplyPending when Silverdash next starts, before any plugin is read. On a PC, where a plugin is let go of and loaded
+// again while Silverdash runs (PluginRegistry.HotReload), it is put in place, or taken off, at once.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -55,6 +56,8 @@ namespace Silverdash360.Services.Store
         /// <summary>Plugins installed or updated while Silverdash runs, in its folder; put in place at its next start.</summary>
         public const string PendingFolder = "StorePending";
         private const string RemoveSuffix = ".remove";
+        // Beside a plugin's new files while it's put in place (PC): the one it replaces.
+        private const string ReplacedSuffix = ".replaced";
         private const int MaxName = 42;
         /// <summary>Where DashLaunch plugins go, a folder each: on the hard drive, the one drive DashLaunch's name for
         /// is sure, in a folder no dashboard lists programs from.</summary>
@@ -481,7 +484,59 @@ namespace Silverdash360.Services.Store
                 IsPlacing = true;
                 progress(Strings.Format("Store.Placing", app.Name), -1);
                 Result result = new Result { Folder = target };
-                if (app.IsPlugin)
+                if (app.IsPlugin && Silverdash360.Plugins.PluginRegistry.HotReload)
+                {
+                    // In place now: the one running is stopped and let go of, and the new one read and started.
+                    Silverdash360.Plugins.PluginRegistry.Release(app.Folder);
+                    MakeFolders(target.Substring(0, target.LastIndexOf('/')));
+                    // The one installed is moved aside, beside the new one's files and not among the plugins, and
+                    // deleted only once the new one is in its place: if that fails it's put back, and still there.
+                    string aside = root + ReplacedSuffix;
+                    bool had = StatOrNull(target) != null;
+                    try
+                    {
+                        if (StatOrNull(aside) != null)
+                        {
+                            DeleteTree(aside);
+                        }
+                        if (had)
+                        {
+                            files.Rename(target, aside);
+                        }
+                        try
+                        {
+                            files.Rename(root, target);
+                        }
+                        catch (Exception)
+                        {
+                            if (had)
+                            {
+                                files.Rename(aside, target);
+                                Log.Write("Store: plugin {0} couldn't be replaced; the one installed is back in place", app.Folder);
+                            }
+                            throw;
+                        }
+                    }
+                    finally
+                    {
+                        // Whichever is in place now is read and started.
+                        Silverdash360.Plugins.PluginRegistry.Rescan();
+                    }
+                    if (had)
+                    {
+                        try
+                        {
+                            DeleteTree(aside);
+                        }
+                        catch (Exception e)
+                        {
+                            Log.Write("Store: plugin {0}'s replaced files not deleted: {1}", app.Folder, e.Message);
+                        }
+                    }
+                    result.Executables = new List<string>();
+                    Log.Write("Store: plugin {0} put in place", app.Folder);
+                }
+                else if (app.IsPlugin)
                 {
                     // In place at the next start (ApplyPending), when its DLL isn't loaded.
                     string pending = HomeFolder + "/" + PendingFolder;
@@ -668,6 +723,17 @@ namespace Silverdash360.Services.Store
                     return false;
                 }
                 app = ReadManifest(plugins + name) ?? new InstalledApp { Folder = plugins + name };
+            }
+            if (app.Folder.StartsWith(plugins, StringComparison.OrdinalIgnoreCase) && Silverdash360.Plugins.PluginRegistry.HotReload)
+            {
+                // Off now: stopped and let go of, then its folder deleted.
+                string id = app.Folder.Substring(plugins.Length);
+                Silverdash360.Plugins.PluginRegistry.Release(id);
+                DeleteTree(app.Folder);
+                DeleteIfThere(pending + "/" + id + RemoveSuffix);
+                Log.Write("Store: plugin {0} taken off", id);
+                Silverdash360.Plugins.PluginRegistry.Rescan();
+                return false;
             }
             if (app.Folder.StartsWith(plugins, StringComparison.OrdinalIgnoreCase))
             {
@@ -994,11 +1060,17 @@ namespace Silverdash360.Services.Store
         // one, which unpacks zips several times slower; 7z's LZMA stays SharpCompress's.
         // Made when an archive is first opened, not with the class: the class is used at every start (ApplyPending),
         // and making this there loaded SharpCompress (2.5 MB) and compiled its start-up and a regular expression's.
-        private static CompressionProviderRegistry systemDeflate;
+        // And in a class of its own: a static field of SharpCompress's type in this one had the runtime load
+        // SharpCompress.dll to lay the class out, at every start all the same (2026-12-24: 21 ms of reading).
+        private static class Providers
+        {
+            public static readonly CompressionProviderRegistry SystemDeflate =
+                CompressionProviderRegistry.Default.With(new SystemDeflateCompressionProvider());
+        }
 
         private static CompressionProviderRegistry SystemDeflate
         {
-            get { return systemDeflate ??= CompressionProviderRegistry.Default.With(new SystemDeflateCompressionProvider()); }
+            get { return Providers.SystemDeflate; }
         }
 
         // Each entry in the archive's order, after total gets the size of everything in it; returns what kind of

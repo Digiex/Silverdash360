@@ -471,6 +471,11 @@ namespace Silverdash360.Services
             public bool Complete = true;
             /// <summary>The executables found in the Apps and Games folders.</summary>
             public List<ExecutableItem> Executables = new List<ExecutableItem>();
+
+            public LoadResult Copy()
+            {
+                return (LoadResult)MemberwiseClone();
+            }
         }
 
         // A null result is a refresh that found what's shown already.
@@ -512,6 +517,7 @@ namespace Silverdash360.Services
         // on neither), found by key, and searched.
         private static LoadResult WithPlugins(LoadResult result, List<TitleEntry> plugins)
         {
+            result = WithoutHidden(result);
             if (plugins.Count == 0)
             {
                 return result;
@@ -542,6 +548,37 @@ namespace Silverdash360.Services
             return shown;
         }
 
+        // Without the titles the user took out of the library (TitleOptions): they're on no shelf, not among the recent
+        // and not searched, and still found by key, as the list in settings that puts them back does.
+        private static LoadResult WithoutHidden(LoadResult result)
+        {
+            if (!TitleOptions.AnyHidden)
+            {
+                return result;
+            }
+            Func<TitleEntry, bool> listed = t => !TitleOptions.IsHidden(t.Key);
+            if (result.Games.All(listed) && result.Apps.All(listed) && result.Recent.All(listed))
+            {
+                return result;
+            }
+            LoadResult shown = result.Copy();
+            shown.Games = result.Games.Where(listed).ToList();
+            shown.Apps = result.Apps.Where(listed).ToList();
+            shown.Recent = result.Recent.Where(listed).ToList();
+            shown.Search = new SearchIndex(shown.Games.Concat(shown.Apps).OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase));
+            return shown;
+        }
+
+        /// <summary>
+        /// Shows the library again after a title was taken out of it or put back (TitleOptions.SetHidden), on the UI
+        /// thread: nothing is read again.
+        /// </summary>
+        public void ApplyHidden()
+        {
+            withPlugins = WithPlugins(current, pluginTitles);
+            OnChanged();
+        }
+
         // On the UI thread; null when the refresh is over.
         private void OnProgress(LibraryProgress progress)
         {
@@ -559,6 +596,17 @@ namespace Silverdash360.Services
             Background.OnUi(() => OnProgress(progress));
         }
 
+        // A step only a traced start marks (app.txt's env:XSDK_START_TRACE=1).
+        private static void StartTrace(string what)
+        {
+#if !SILVERDASH_PC
+            if (Adk360.Platform.XboxApp.StartTrace)
+            {
+                Adk360.Platform.XboxApp.Mark(what);
+            }
+#endif
+        }
+
         private LoadResult Load(bool full)
         {
             DateTime started = DateTime.UtcNow;
@@ -566,6 +614,7 @@ namespace Silverdash360.Services
             Gamer gamer = profiles.SignedIn().FirstOrDefault();
             Log.Write("Library: reading for {0}", gamer != null ? gamer.Describe() : "nobody signed in");
             List<PlayedTitle> played = gamer != null ? profiles.PlayedTitles(gamer) : new List<PlayedTitle>();
+            StartTrace("library: the profile's played titles listed (" + played.Count + ")");
 
             // What earlier runs read from package and executable headers: of
             // the console's packages, kept whoever is signed in, and of the
@@ -590,45 +639,60 @@ namespace Silverdash360.Services
             else
             {
                 Report(Strings.Get("Library.Service.OpeningSaved"), null);
-                // The profile's packages are few: they go up with the first
-                // section, its themes among them.
-                if (profileCache != null)
+                // A start's first read doesn't stand aside for anything
+                // (LibraryCache.Paced) up to the first section it shows:
+                // from there on the user may be moving on what is shown.
+                LibraryCache.Paced = IsLoaded;
+                LibraryCache.Contents cached;
+                try
                 {
-                    ownCached = Owned(profileCache.Load(null).Content, gamer.OfflineXuid);
-                }
-                // On a start, each section goes up as soon as it's read: the
-                // first screens' titles, then every title, then the rest.
-                bool showSections = !IsLoaded;
-                LibraryCache.Contents cached = cache.Load(section =>
-                {
-                    if (!showSections || (section.Content.Count == 0 && section.Executables.Count == 0))
+                    // The profile's packages are few: they go up with the first
+                    // section, its themes among them.
+                    if (profileCache != null)
                     {
-                        return;
+                        ownCached = Owned(profileCache.Load(null).Content, gamer.OfflineXuid);
                     }
-                    int building = Environment.TickCount;
-                    // With the profile signed in since this started, when
-                    // one was, rather than the one it started with.
-                    ProfileRead read = latestProfile;
-                    // A file saved before profiles had their own has the
-                    // packages of whoever was signed in then: those its
-                    // records say are a profile's aren't shown, and the rest
-                    // go when the console's are listed again.
-                    List<ContentItem> packages = section.Content.Where(c => c.Xuid == 0 || section.ConsoleOnly)
-                                                        .Concat(read != null ? read.Own : ownCached).ToList();
-                    LoadResult partial = Build(packages, section.Executables, read != null ? read.Gamer : gamer,
-                                               read != null ? read.Played : played);
-                    partial.Complete = section.Complete;
-                    Log.Write("Library: showing {0} saved packages{1}, built in {2} ms", packages.Count,
-                              section.Complete ? "" : " so far", Environment.TickCount - building);
-                    Background.OnUi(() =>
+                    // On a start, each section goes up as soon as it's read: the
+                    // first screens' titles, then every title, then the rest.
+                    bool showSections = !IsLoaded;
+                    cached = cache.Load(section =>
                     {
-                        // A profile read while it was built is newer.
-                        if (latestProfile == read)
+                        if (!showSections || (section.Content.Count == 0 && section.Executables.Count == 0))
                         {
-                            Publish(partial);
+                            return;
                         }
+                        int building = Environment.TickCount;
+                        // With the profile signed in since this started, when
+                        // one was, rather than the one it started with.
+                        ProfileRead read = latestProfile;
+                        // A file saved before profiles had their own has the
+                        // packages of whoever was signed in then: those its
+                        // records say are a profile's aren't shown, and the rest
+                        // go when the console's are listed again.
+                        List<ContentItem> packages = section.Content.Where(c => c.Xuid == 0 || section.ConsoleOnly)
+                                                            .Concat(read != null ? read.Own : ownCached).ToList();
+                        LoadResult partial = Build(packages, section.Executables, read != null ? read.Gamer : gamer,
+                                                   read != null ? read.Played : played);
+                        partial.Complete = section.Complete;
+                        Log.Write("Library: showing {0} saved packages{1}, built in {2} ms", packages.Count,
+                                  section.Complete ? "" : " so far", Environment.TickCount - building);
+                        Background.OnUi(() =>
+                        {
+                            // A profile read while it was built is newer.
+                            if (latestProfile == read)
+                            {
+                                Publish(partial);
+                            }
+                        });
+                        // Something is on its way to the screen: the rest is
+                        // read as any later read is.
+                        LibraryCache.Paced = true;
                     });
-                });
+                }
+                finally
+                {
+                    LibraryCache.Paced = true;
+                }
                 // A file from before the console's packages had one of their
                 // own can have a profile's: those its records say are one's
                 // are left out, and everything is listed again once.
@@ -1200,7 +1264,8 @@ namespace Silverdash360.Services
 
         private static void Breathe(int step)
         {
-            if (step % BreatheEvery == 0)
+            // Not in a start's first read of the saved library, up to its first section (LibraryCache.Paced).
+            if (step % BreatheEvery == 0 && LibraryCache.Paced)
             {
                 UiIdle.WaitWhileMoving(UiIdle.BackgroundQuietMs);
                 WaitForProfile();

@@ -50,6 +50,8 @@ namespace Silverdash360.Pages
 
         private sealed class ActionEntry
         {
+            // What the code knows it by: the text is translated. Null for those nothing looks for.
+            public string Id;
             public string Text;
             public Action Run;
         }
@@ -150,12 +152,48 @@ namespace Silverdash360.Pages
                 return;
             }
             waitingFor = key;
+            // Back from picking a picture for it.
+            PicturePick.Done();
+            TitleOptions.Changed -= OnOptionsChanged;
+            TitleOptions.Changed += OnOptionsChanged;
             Open();
+        }
+
+        /// <summary>The actions shown, by what the code knows them by (the debug server, the tests).</summary>
+        public IList<string> ActionIds
+        {
+            get { return (actions.Items ?? new List<object>()).Cast<ActionEntry>().Select(a => a.Id ?? a.Text).ToList(); }
+        }
+
+        /// <summary>Does an action, as A on it does; false when the title has none by that id.</summary>
+        public bool RunAction(string id)
+        {
+            ActionEntry entry = (actions.Items ?? new List<object>()).Cast<ActionEntry>().FirstOrDefault(a => a.Id == id);
+            if (entry == null)
+            {
+                return false;
+            }
+            entry.Run();
+            return true;
         }
 
         protected override void OnNavigatedFrom()
         {
             context.Library.Changed -= OnLibraryChanged;
+            TitleOptions.Changed -= OnOptionsChanged;
+        }
+
+        // Something was set for a title (TitleOptions), perhaps by the page shown before this one, whose picture is
+        // saved in the background: this title's page shows it as it is now.
+        private void OnOptionsChanged(string key)
+        {
+            Core.Background.OnUi(() =>
+            {
+                if (title != null && title.Key == key && Frame?.Page == this)
+                {
+                    ShowTitle();
+                }
+            });
         }
 
         // The key of a title the library hasn't listed yet.
@@ -299,7 +337,7 @@ namespace Silverdash360.Pages
             }
             if (title.IsInstalled)
             {
-                entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.Play"), Run = () => context.Launch(title) });
+                entries.Add(new ActionEntry { Id = "play", Text = Strings.Get("Title.Action.Play"), Run = () => context.Launch(title) });
                 foreach (ContentItem disc in title.OtherDiscs)
                 {
                     ContentItem start = disc;
@@ -346,12 +384,36 @@ namespace Silverdash360.Pages
                 Run = () => { ShowTab(IndexOfTab("content")); FocusHelper.Focus(details); },
             });
 #endif
-            entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.Rename"), Run = Rename });
+            entries.Add(new ActionEntry { Id = "rename", Text = Strings.Get("Title.Action.Rename"), Run = Rename });
             renamed = TitleNames.Of(title.Key) != null;
             if (renamed)
             {
-                entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.UseOwnName"), Run = () => SetName(null) });
+                entries.Add(new ActionEntry { Id = "own-name", Text = Strings.Get("Title.Action.UseOwnName"), Run = () => SetName(null) });
             }
+            // What else the user sets for it (TitleOptions): pictures of their own, what it's started with, and
+            // whether the library lists it.
+            entries.Add(new ActionEntry { Id = "boxart", Text = Strings.Get("Title.Action.BoxArt"), Run = () => PickArt(CustomArt.BoxArt) });
+            if (TitleOptions.ArtVersion(title.Key, CustomArt.BoxArt) != null)
+            {
+                entries.Add(new ActionEntry { Id = "own-boxart", Text = Strings.Get("Title.Action.OwnBoxArt"), Run = () => SetArt(title, CustomArt.BoxArt, null) });
+            }
+            entries.Add(new ActionEntry { Id = "background", Text = Strings.Get("Title.Action.Background"), Run = () => PickArt(CustomArt.Background) });
+            if (TitleOptions.ArtVersion(title.Key, CustomArt.Background) != null)
+            {
+                entries.Add(new ActionEntry { Id = "own-background", Text = Strings.Get("Title.Action.OwnBackground"), Run = () => SetArt(title, CustomArt.Background, null) });
+            }
+#if SILVERDASH_PC
+            // Only what can be given them: a launcher that starts a game by its address takes none.
+            if (title.Executable != null && SystemService.TakesParameters(title.Executable))
+            {
+                entries.Add(new ActionEntry { Id = "parameters", Text = Strings.Get("Title.Action.Parameters"), Run = AskParameters });
+                if (TitleOptions.Parameters(title.Key) != null)
+                {
+                    entries.Add(new ActionEntry { Id = "no-parameters", Text = Strings.Get("Title.Action.NoParameters"), Run = () => SetParameters(null) });
+                }
+            }
+#endif
+            entries.Add(new ActionEntry { Id = "remove", Text = Strings.Get("Title.Action.Remove"), Run = Remove });
             actions.Items = entries.Cast<object>().ToList();
 
             BuildTabs();
@@ -372,6 +434,69 @@ namespace Silverdash360.Pages
                 title.Plugin.Host.Log("action {0}: {1}", action.Title, e);
                 context.ShowStatus(e.Message);
             }
+        }
+
+        // A picture of the user's for the title's box front or backdrop, picked in the file browser.
+        private void PickArt(string file)
+        {
+            TitleEntry picking = title;
+            PicturePick.Start(Strings.Get(file == CustomArt.BoxArt ? "Files.PickBoxArt" : "Files.PickBackground"),
+                              picture => SetArt(picking, file, picture));
+            context.OpenPicturePicker("/");
+        }
+
+        // Keeps the picture, or with null goes back to the title's own, and shows the title and its tiles with it.
+        private void SetArt(TitleEntry changing, string file, byte[] picture)
+        {
+            string key = changing.Key;
+            string problem = TitleOptions.ArtProblem(picture);
+            Core.Background.Run(() => TitleOptions.SetArt(key, file, picture), delegate(bool saved, Exception error)
+            {
+                if (error != null || !saved)
+                {
+                    context.ShowStatus(Strings.Format("Title.ArtFailed", error != null ? error.Message : Strings.Get(problem ?? "Title.ArtNotSaved")));
+                    return;
+                }
+                context.ShowStatus(Strings.Get(picture != null ? "Title.ArtSet" : "Title.ArtOwn"));
+                // The shelves' tiles are made again for the titles whose pictures changed.
+                context.Library.OnChanged();
+            });
+        }
+
+#if SILVERDASH_PC
+        private void AskParameters()
+        {
+            BasicSettings.Ask(context, Strings.Get("Title.Parameters.Title"), Strings.Get("Title.Parameters.Description"),
+                              TitleOptions.Parameters(title.Key), SetParameters);
+        }
+
+        private void SetParameters(string parameters)
+        {
+            TitleOptions.SetParameters(title.Key, parameters);
+            context.ShowStatus(parameters != null ? Strings.Format("Title.Parameters.Set", TitleOptions.Parameters(title.Key))
+                                                  : Strings.Get("Title.Parameters.None"));
+        }
+#endif
+
+        // Takes the title out of the library: it's on no shelf and not searched, until Settings puts it back. Nothing
+        // of it is deleted.
+        private void Remove()
+        {
+            TitleEntry removing = title;
+            Core.Background.Run(() => { TitleOptions.SetHidden(removing.Key, removing.Name, true); return true; }, delegate(bool done, Exception error)
+            {
+                if (error != null)
+                {
+                    context.ShowStatus(error.Message);
+                    return;
+                }
+                context.Library.ApplyHidden();
+                context.ShowStatus(Strings.Format("Title.Removed", removing.Name));
+                if (title != null && title.Key == removing.Key && Frame?.Page == this)
+                {
+                    Frame.GoBack();
+                }
+            });
         }
 
         // Whether the user renamed the title, read when it's shown.
@@ -574,7 +699,7 @@ namespace Silverdash360.Pages
             {
                 Title = item.Name,
 #if SILVERDASH_PC
-                Subtitle = ExecutableScanner.SteamIdOf(item) != 0 ? item.DeviceFolder : item.DevicePath,
+                Subtitle = ExecutableScanner.GameNow(item) != null || ExecutableScanner.IsSourceItem(item) ? (string.IsNullOrEmpty(item.DeviceFolder) ? item.Location : item.DeviceFolder) : item.DevicePath,
 #else
                 Subtitle = Strings.Format("Title.Row.Executable", item.Path.TrimStart('/').Replace('/', '\\')),
 #endif

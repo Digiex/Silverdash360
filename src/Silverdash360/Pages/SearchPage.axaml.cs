@@ -38,6 +38,16 @@ namespace Silverdash360.Pages
 
             results.TileTemplate = new RowTemplate(o => Row((TitleEntry)o));
             results.ItemInvoked += delegate(object sender, ItemEventArgs e) { context.OpenTitle((TitleEntry)e.Item); };
+            // The right mouse button on a title: its page, with what can be done with it, as Start shows.
+            results.ItemMenu += delegate(object sender, ItemEventArgs e)
+            {
+                TitleEntry title = e.Item as TitleEntry;
+                if (title != null)
+                {
+                    context.ShowDetails(title);
+                    e.Handled = true;
+                }
+            };
             results.EdgeReached += delegate(object sender, EdgeEventArgs e)
             {
                 if (e.Edge == Edge.Left)

@@ -1139,6 +1139,12 @@
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0}: тип «{1}», не запускает игру.</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>Выберите изображение JPEG или PNG для фона.</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>Выберите изображение JPEG или PNG для обложки.</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>Выберите изображение JPEG или PNG для обоев.</value>
   </data>
@@ -1510,6 +1516,12 @@
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>Показано: {0}</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>Не удалось открыть страницу</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>Открыто в браузере</value>
   </data>
   <data name="Me.AchievementsEarned.Few" xml:space="preserve">
     <value>{0} достижения</value>
@@ -2097,6 +2109,21 @@
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>Ярлык</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Меню «Пуск»</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Меню «Пуск» (все пользователи)</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Приложение Microsoft Store</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Приложения Microsoft Store</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Установленные приложения без файла ярлыка</value>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>Во весь экран</value>
   </data>
@@ -2105,9 +2132,6 @@
   </data>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A ввод   X удалить   START готово   B отмена</value>
-  </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam не установлен</value>
   </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Не удается показать это изображение.   {0}</value>
@@ -2189,6 +2213,9 @@
   </data>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>Вступит в силу при следующем запуске Silverdash.</value>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Применяется сразу.</value>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B назад</value>
@@ -2406,6 +2433,24 @@
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Чтение...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>Убрано из библиотеки</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} снова в библиотеке</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} игра или приложение</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>Игр и приложений: {0}</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>Ничего не убрано</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Вернуться в панель управления Xbox</value>
   </data>
@@ -2445,6 +2490,9 @@
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Нажмите A, чтобы выбрать другой: оболочка перезапустится с ним.</value>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Нажмите A, чтобы выбрать другой.</value>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} не запустился, поэтому показан хаб: {1}</value>
   </data>
@@ -2465,6 +2513,39 @@
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>Вход выполнен: {0}</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>Источники игр и приложений</value>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Обложки из Интернета</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>Для игр, обложки которых лаунчер не хранит на этом компьютере. Идентификатор игры отправляется в ее магазин (для приложения Microsoft Store — имя пакета в Microsoft), а названия игр Rockstar, EA и Ubisoft — в Steam.</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>Включено: {0} из {1}</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>Найдено: {0}</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>Лаунчеры и магазины</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>Steam, приложение Xbox и другие — среди приложений</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>Не установлено</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>Вкл.</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Память</value>
@@ -3330,6 +3411,24 @@
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>Достижения</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>Изменить фон</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>Изменить обложку</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>Сбросить параметры запуска</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>Использовать свой фон</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>Использовать свою обложку</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>Параметры запуска</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>Играть</value>
   </data>
@@ -3342,6 +3441,9 @@
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>Играть в версию {0}</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>Убрать из библиотеки</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>Переименовать</value>
   </data>
@@ -3350,6 +3452,24 @@
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>Использовать свое название</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>Не удалось сохранить изображение: {0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>это не изображение</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>его не удалось записать</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>Снова используется свое изображение</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>Изображение изменено</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>оно слишком большое</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3371,6 +3491,21 @@
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>Игра не найдена</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>То, что добавляется в командную строку при запуске, например -windowed.</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>Параметры запуска сброшены</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>Запуск с параметрами: {0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>Параметры запуска</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>Убрано из библиотеки: {0}. Вернуть можно в настройках.</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>Название этой игры в библиотеке.</value>
@@ -3488,6 +3623,12 @@
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>Загрузить, установить и запустить</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>Подробнее в браузере</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>Открывает страницу выпуска</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>Пропустить эту версию</value>

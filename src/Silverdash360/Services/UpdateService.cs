@@ -103,6 +103,8 @@ namespace Silverdash360.Services
             public string Name;
             /// <summary>Its notes, as the release has them (Markdown).</summary>
             public string Notes;
+            /// <summary>The release's page on the web, for reading the notes in a browser.</summary>
+            public string Page;
             /// <summary>The API's URL for the zip, which answers with the file.</summary>
             public string ZipUrl;
             public long ZipSize;
@@ -180,6 +182,28 @@ namespace Silverdash360.Services
             Settings.Set(SkipSetting, release.Tag);
         }
 
+        /// <summary>The releases' pages on the web, before a release's tag.</summary>
+        public const string ReleasePages = "https://github.com/Digiex/Silverdash360/releases/tag/";
+
+        // The page the release names for itself when it's one of the project's own, else the tag's: what the answer
+        // says isn't opened in a browser unchecked.
+        internal static string PageOf(string named, string tag)
+        {
+            // Compared as it's understood, not as it's written: "releases/tag/../.." is another page.
+            Uri page = Browser.WebAddress(named), pages = new Uri(ReleasePages);
+            if (page != null && page.Scheme == Uri.UriSchemeHttps && page.IsDefaultPort && page.UserInfo.Length == 0 &&
+                string.Equals(page.Host, pages.Host, StringComparison.OrdinalIgnoreCase) &&
+                page.AbsolutePath.StartsWith(pages.AbsolutePath, StringComparison.OrdinalIgnoreCase))
+            {
+                string release = Uri.UnescapeDataString(page.AbsolutePath.Substring(pages.AbsolutePath.Length));
+                if (release.Length > 0 && release.IndexOfAny(new[] { '/', '\\' }) < 0 && !release.Contains(".."))
+                {
+                    return page.AbsoluteUri;
+                }
+            }
+            return ReleasePages + Uri.EscapeDataString(tag);
+        }
+
         private static Release Parse(string json)
         {
             IDictionary<string, object> latest = (IDictionary<string, object>)JsonReader.Parse(json);
@@ -200,6 +224,7 @@ namespace Silverdash360.Services
                 Tag = tag,
                 Name = JsonReader.String(latest, "name") ?? "Silverdash360 " + version,
                 Notes = JsonReader.String(latest, "body") ?? "",
+                Page = PageOf(JsonReader.String(latest, "html_url"), tag),
             };
             object assets;
             if (latest.TryGetValue("assets", out assets) && assets is List<object>)

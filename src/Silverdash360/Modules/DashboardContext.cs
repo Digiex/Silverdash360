@@ -136,6 +136,12 @@ namespace Silverdash360.Modules
                              UriKind.Relative));
         }
 
+        /// <summary>The files page picking a picture for whoever started a PicturePick: A on one takes it.</summary>
+        public void OpenPicturePicker(string path)
+        {
+            Navigate(new Uri("/Pages/FilesPage.xaml?path=" + Uri.EscapeDataString(path) + "&pick=picture", UriKind.Relative));
+        }
+
         /// <summary>The folders the library scans for games and apps, besides the drives' Games and Apps.</summary>
         public void OpenScanFolders()
         {
@@ -325,7 +331,12 @@ namespace Silverdash360.Modules
                 return;
             }
             ShowStatus(Strings.Format("Context.Starting", title.Name));
+#if SILVERDASH_PC
+            // With the parameters the user set on its page.
+            string error = item != null ? System.Launch(item) : System.Launch(executable, TitleOptions.Parameters(title.Key));
+#else
             string error = item != null ? System.Launch(item) : System.Launch(executable);
+#endif
             if (error != null)
             {
                 ShowStatus(error);

@@ -20,6 +20,12 @@ namespace Silverdash360.Lists
         // Ids of the entries others go after.
         private const string BasicAfterId = "ftp";
         private const string BuiltWithId = "builtwith";
+        /// <summary>Game and app sources, on a PC.</summary>
+        public const string SourcesId = "sources";
+        /// <summary>What was removed from the library.</summary>
+        public const string RemovedId = "removed";
+        public const string AboutId = "about";
+        public const string DigiexId = "digiex";
 
         /// <summary>The entries as they are now; changed is called when one changed what's shown, to show them again.</summary>
         public static List<MenuEntry> Entries(DashboardContext context, Action changed)
@@ -40,12 +46,20 @@ namespace Silverdash360.Lists
                     Detail = Strings.Get(library.IsLoading ? "Settings.RefreshLibrary.Reading" : "Settings.RefreshLibrary.Detail"),
                     Run = () => library.Refresh(true),
                 },
-                new MenuEntry { Title = "Steam", Detail = SteamLibrary.Folder() ?? Strings.Get("Pc.Steam.NotInstalled") },
+                RemovedEntry(context),
+                new MenuEntry
+                {
+                    Id = SourcesId,
+                    Title = Strings.Get("Settings.Sources"),
+                    Detail = Services.Sources.SourcesMenu.Describe(),
+                    Run = () => context.OpenChoice(Services.Sources.SourcesMenu.Create(context)),
+                },
                 new MenuEntry { Title = Strings.Get("Settings.CheckForUpdates"), Detail = Strings.Get("Settings.CheckForUpdates.Detail"), Run = context.CheckForUpdate },
                 new MenuEntry { Title = Strings.Get("Settings.Version"), Detail = ShownVersion() },
-                new MenuEntry { Title = Strings.Get("Settings.About"), Detail = "github.com/Digiex/Silverdash360" },
-                new MenuEntry { Title = "Digiex", Detail = "digiex.net" },
-                new MenuEntry { Id = BuiltWithId, Title = Strings.Get("Settings.BuiltWith"), Detail = "github.com/Digiex/Xbox360ADK" },
+                // A PC has a browser: A opens the page.
+                Link(context, AboutId, Strings.Get("Settings.About"), "github.com/Digiex/Silverdash360"),
+                Link(context, DigiexId, "Digiex", "digiex.net"),
+                Link(context, BuiltWithId, Strings.Get("Settings.BuiltWith"), "github.com/Digiex/Xbox360ADK"),
                 new MenuEntry { Title = Strings.Get("Settings.ReturnToDashboard"), Run = system.ExitToDashboard },
             };
 #else
@@ -70,6 +84,7 @@ namespace Silverdash360.Lists
                     Detail = Strings.Get(library.IsLoading ? "Settings.RefreshLibrary.Reading" : "Settings.RefreshLibrary.Detail"),
                     Run = () => library.Refresh(true),
                 },
+                RemovedEntry(context),
                 new MenuEntry
                 {
                     Title = Strings.Get("Settings.SignIn"),
@@ -133,6 +148,60 @@ namespace Silverdash360.Lists
             return entries;
         }
 
+        // A web page named by its address without the https://, as the row shows it: where there's a browser, A
+        // opens it.
+        private static MenuEntry Link(DashboardContext context, string id, string title, string address)
+        {
+            MenuEntry entry = new MenuEntry { Id = id, Title = title, Detail = address };
+            if (Browser.CanOpen)
+            {
+                entry.Run = () => context.ShowStatus(Strings.Get(Browser.Open("https://" + address) ? "Link.Opened" : "Link.Failed"));
+            }
+            return entry;
+        }
+
+        // The titles taken out of the library on their pages (TitleOptions): A lists them, and A on one puts it back.
+        private static MenuEntry RemovedEntry(DashboardContext context)
+        {
+            int count = TitleOptions.Hidden().Count;
+            return new MenuEntry
+            {
+                Id = RemovedId,
+                Title = Strings.Get("Settings.Removed"),
+                Detail = count == 0 ? Strings.Get("Settings.Removed.None") : Strings.Count("Settings.Removed.Detail", count),
+                Run = () =>
+                {
+                    ChoiceMenu menu = RemovedMenu(context);
+                    if (menu.Items.Count == 0)
+                    {
+                        context.ShowStatus(Strings.Get("Settings.Removed.None"));
+                        return;
+                    }
+                    context.OpenChoice(menu);
+                },
+            };
+        }
+
+        /// <summary>The titles removed from the library, each by its key: picking one puts it back, and the list stays open while any is left.</summary>
+        public static ChoiceMenu RemovedMenu(DashboardContext context)
+        {
+            ChoiceMenu menu = new ChoiceMenu { Title = Strings.Get("Settings.Removed") };
+            foreach (KeyValuePair<string, string> hidden in TitleOptions.Hidden())
+            {
+                menu.Items.Add(new ChoiceMenu.Item { Key = hidden.Key, Name = hidden.Value, Detail = Strings.Get("Settings.Removed.PutBack") });
+            }
+            menu.Pick = key =>
+            {
+                ChoiceMenu.Item item = menu.Items.First(i => i.Key == key);
+                TitleOptions.SetHidden(key, null, false);
+                context.Library.ApplyHidden();
+                menu.Items.Remove(item);
+                context.ShowStatus(Strings.Format("Settings.Removed.Back", item.Name));
+                return menu.Items.Count == 0 ? null : "";
+            };
+            return menu;
+        }
+
         /// <summary>
         /// Such as "0.1.0, build 43 (commit 56aa54d)"; "with changes" for one
         /// made from files changed since that commit. The log's first line
@@ -164,9 +233,10 @@ namespace Silverdash360.Lists
             string current = shells.FirstOrDefault(s => string.Equals(s, ShellRegistry.CurrentId, StringComparison.OrdinalIgnoreCase)) ?? shells[0];
             return new MenuEntry
             {
+                Id = "shell",
                 Title = Strings.Get("Settings.Shell"),
                 Detail = ShellRegistry.Problem != null ? ShellRegistry.ProblemText
-                    : ButtonNames.Format("Settings.Shell.Detail", GamePadButton.A, ShellRegistry.NameOf(current)),
+                    : ButtonNames.Format(PluginImages.HotReload ? "Settings.Shell.DetailNow" : "Settings.Shell.Detail", GamePadButton.A, ShellRegistry.NameOf(current)),
                 Run = () => context.OpenChoice(new ChoiceMenu
                 {
                     Title = Strings.Get("Settings.Shell"),
@@ -182,6 +252,12 @@ namespace Silverdash360.Lists
                             return null;
                         }
                         ShellRegistry.Pick(picked);
+                        if (PluginImages.HotReload)
+                        {
+                            // Made while Silverdash runs: its home is shown, with nothing to go back to.
+                            Dashboard.RemakeShell();
+                            return null;
+                        }
                         string restarting = Strings.Get("Settings.Shell.Restarting");
                         context.ShowStatus(restarting);
                         // After the page has said so, as the language page starts again.

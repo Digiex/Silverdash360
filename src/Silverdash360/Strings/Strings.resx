@@ -2040,6 +2040,14 @@ Restart now?</value>
     <value>{0} is {1} content and doesn't start a title.</value>
     <comment>{0} is the package name, {1} its kind in lower case (such as "saved game")</comment>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>Pick a JPEG or PNG picture for the background.</value>
+    <comment>Status line when the file browser is opened to pick a title's background</comment>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>Pick a JPEG or PNG picture for the box art.</value>
+    <comment>Status line when the file browser is opened to pick a title's box art</comment>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>Pick a JPEG or PNG picture for the wallpaper.</value>
     <comment>Status line when the file browser is opened to pick a theme wallpaper</comment>
@@ -2493,6 +2501,14 @@ Restart now?</value>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} titles</value>
     <comment>Count of titles on a plugin's shelf</comment>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>Couldn't open the page</value>
+    <comment>Said when a link didn't open</comment>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>Opened in your browser</value>
+    <comment>Said when a link was opened on a PC</comment>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} achievement</value>
@@ -3243,6 +3259,26 @@ Restart now?</value>
     <value>Shortcut</value>
     <comment>Under a .lnk file in the file browser on a PC</comment>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Start menu</value>
+    <comment>In the file browser on a PC: the folder of the user's Start menu shortcuts.</comment>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Start menu (all users)</value>
+    <comment>In the file browser on a PC: the folder of the Start menu shortcuts every user of the PC has.</comment>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store app</value>
+    <comment>What a row is, in the list of Pc.Files.StoreApps.</comment>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store apps</value>
+    <comment>In the file browser on a PC: a list of the installed Microsoft Store apps, to add to the library.</comment>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Installed apps that have no shortcut file</value>
+    <comment>Under Pc.Files.StoreApps.</comment>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>Full screen</value>
     <comment>Setting on a PC</comment>
@@ -3254,10 +3290,6 @@ Restart now?</value>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A type   X delete   START done   B cancel</value>
     <comment>Buttons of the on-screen keyboard on a PC</comment>
-  </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam isn't installed</value>
-    <comment>Under Steam in settings on a PC</comment>
   </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>This picture can't be shown.   {0}</value>
@@ -3364,6 +3396,10 @@ Restart now?</value>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>Takes effect the next time Silverdash starts.</value>
     <comment>Under a plugin's on/off setting</comment>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Takes effect at once.</value>
+    <comment>Under the switch that turns a plugin on or off, on a PC, where no restart is needed.</comment>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B back</value>
@@ -3637,6 +3673,30 @@ Restart now?</value>
     <value>Reading...</value>
     <comment>Under Settings.RefreshLibrary while the library is read</comment>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>Removed from the library</value>
+    <comment>Row in settings: the games and apps the user took out of the library</comment>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} is back in the library</value>
+    <comment>{0} is the title's name</comment>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} game or app</value>
+    <comment>Under Settings.Removed; {0} is the number removed</comment>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>{0} games and apps</value>
+    <comment>Under Settings.Removed; {0} is the number removed</comment>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>Nothing has been removed</value>
+    <comment>Under Settings.Removed, and said when it's chosen with nothing removed</comment>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>Put back</value>
+    <comment>At the end of a removed title's row: choosing it puts the title back in the library</comment>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Return to the Xbox Dashboard</value>
     <comment>Row in settings</comment>
@@ -3688,6 +3748,10 @@ Restart now?</value>
     <value>{0}. Press A to pick another: the dashboard starts again with it.</value>
     <comment>{0} the style in use</comment>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Press A to pick another.</value>
+    <comment>{0} is the dashboard style in use, such as Hub. On a PC, where the style changes at once.</comment>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} didn't start, so the hub is shown: {1}</value>
     <comment>{0} a dashboard style, {1} why</comment>
@@ -3714,6 +3778,50 @@ Restart now?</value>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>Signed in as {0}</value>
     <comment>Under Settings.SignIn; {0} is the gamertag</comment>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>Game and app sources</value>
+    <comment>Row in settings on a PC: the launchers and stores the library lists games and apps from</comment>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Covers from the internet</value>
+    <comment>A switch on a PC, in the list of game launchers: whether box covers are downloaded.</comment>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>For games whose launcher keeps no cover on this PC. Sends the game's ID to its own store (for a Microsoft Store app, its package's name to Microsoft), and the names of Rockstar, EA and Ubisoft games to Steam.</value>
+    <comment>Under the switch above: says what is sent over the internet when it's on.</comment>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>{0} of {1} on</value>
+    <comment>Under Settings.Sources; {0} is how many sources are switched on, {1} how many this PC has</comment>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>{0} found</value>
+    <comment>Under a source; {0} is the number of games and apps it gave the library</comment>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>{0} found</value>
+    <comment>Under a source; {0} is the number of games and apps it gave the library</comment>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>Launchers and stores</value>
+    <comment>A row among the sources: whether the launchers themselves are listed among the apps</comment>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>Steam, the Xbox app and the others, among the apps</value>
+    <comment>Under Settings.Sources.Launchers</comment>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>Not installed</value>
+    <comment>Under a source, such as a launcher, that this PC doesn't have</comment>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>A source that's switched off</comment>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>On</value>
+    <comment>A source that's switched on</comment>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Storage</value>
@@ -4904,6 +5012,30 @@ Restart now?</value>
     <value>Achievements</value>
     <comment>Action that opens the achievements list</comment>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>Change background</value>
+    <comment>Action on a title's page: picks a picture shown behind its page</comment>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>Change box art</value>
+    <comment>Action on a title's page: picks a picture for its box front</comment>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>Clear launch parameters</value>
+    <comment>Action that takes the launch parameters away</comment>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>Use its own background</value>
+    <comment>Action that goes back from the picture the user picked to the title's own background</comment>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>Use its own box art</value>
+    <comment>Action that goes back from the picture the user picked to the title's own box art</comment>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>Launch parameters</value>
+    <comment>Action on a PC: sets what's added to the command line when the game or app starts</comment>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>Play</value>
     <comment>Action that starts the title</comment>
@@ -4920,6 +5052,10 @@ Restart now?</value>
     <value>Play version {0}</value>
     <comment>Starts an older version; {0} is a version number</comment>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>Remove from library</value>
+    <comment>Action that takes the title out of the library, without deleting anything</comment>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>Rename</value>
     <comment>Action that renames the title in the library</comment>
@@ -4931,6 +5067,30 @@ Restart now?</value>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>Use its own name</value>
     <comment>Action that takes away the name the user gave a title</comment>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>Couldn't keep the picture: {0}</value>
+    <comment>{0} is the error message, or Title.ArtTooLarge</comment>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>it isn't a picture</value>
+    <comment>The reason in Title.ArtFailed ({0} there) when the file picked isn't a picture that can be shown</comment>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>it couldn't be saved</value>
+    <comment>The reason in Title.ArtFailed ({0} there) when the picture couldn't be written to storage</comment>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>Using its own picture again</value>
+    <comment>Said when a title went back to its own box art or background</comment>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>Picture changed</value>
+    <comment>Said when a title's box art or background was changed</comment>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>it's too large</value>
+    <comment>Goes in Title.ArtFailed</comment>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -4959,6 +5119,26 @@ Restart now?</value>
   <data name="Title.NotFound" xml:space="preserve">
     <value>Title not found</value>
     <comment>Shown as a title's name when the library has no such title</comment>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>What's added to the command line when it starts, such as -windowed.</value>
+    <comment>Description on the keyboard for launch parameters; -windowed is an example and stays as it is</comment>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>Launch parameters cleared</value>
+    <comment>Said when a title's launch parameters were taken away</comment>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>Starts with: {0}</value>
+    <comment>{0} is the launch parameters</comment>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>Launch parameters</value>
+    <comment>Title of the keyboard for a title's launch parameters</comment>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0} removed from the library. Settings puts it back.</value>
+    <comment>{0} is the title's name</comment>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>The name the library shows for this title.</value>
@@ -5104,6 +5284,14 @@ Restart now?</value>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>Download it, install it and start it</value>
     <comment>Subtitle of Update now</comment>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>Read more in the browser</value>
+    <comment>Choice on the update page on a PC: opens the release's web page</comment>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>Opens the release's page</value>
+    <comment>Subtitle of Update.ReadMore</comment>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>Skip this version</value>

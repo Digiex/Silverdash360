@@ -47,7 +47,7 @@
     <Compile Remove="$(Silverdash360Src)Debugging\AppCommands.cs" />
     <Compile Remove="$(Silverdash360Src)Debugging\SelfInstall.cs" />
     <Compile Remove="$(Silverdash360Src)Debugging\SysCacheCommands.cs" />
-    <Compile Include="*.cs;Services\*.cs" />
+    <Compile Include="*.cs;Services\**\*.cs" />
     <EmbeddedResource Include="Silverdash360.ico" LogicalName="Silverdash360.ico" />
   </ItemGroup>
   <ItemGroup>

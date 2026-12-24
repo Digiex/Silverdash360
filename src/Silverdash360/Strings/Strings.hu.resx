@@ -1139,6 +1139,12 @@
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0}: {1} típusú tartalom, nem indítható.</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>Válassz egy JPEG vagy PNG képet háttérnek.</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>Válassz egy JPEG vagy PNG képet borítónak.</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>Válassz egy JPEG vagy PNG képet háttérképnek.</value>
   </data>
@@ -1480,6 +1486,12 @@
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} cím</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>Az oldalt nem sikerült megnyitni</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>Megnyitva a böngészőben</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} teljesítmény</value>
@@ -2037,6 +2049,21 @@
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>Parancsikon</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Start menü</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Start menü (minden felhasználó)</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store-alkalmazás</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store-alkalmazások</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Telepített alkalmazások, amelyeknek nincs parancsikonfájljuk</value>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>Teljes képernyő</value>
   </data>
@@ -2045,9 +2072,6 @@
   </data>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A beírás   X törlés   START kész   B mégse</value>
-  </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>A Steam nincs telepítve</value>
   </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Ez a kép nem jeleníthető meg.   {0}</value>
@@ -2129,6 +2153,9 @@
   </data>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>A Silverdash következő indításakor lép érvénybe.</value>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Azonnal érvénybe lép.</value>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B vissza</value>
@@ -2334,6 +2361,24 @@
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Olvasás...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>Eltávolítva a könyvtárból</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} újra a könyvtárban van</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} játék vagy alkalmazás</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>{0} játék és alkalmazás</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>Semmi sincs eltávolítva</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>Visszahelyezés</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Vissza az Xbox irányítópultra</value>
   </data>
@@ -2373,6 +2418,9 @@
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Nyomd meg az A gombot egy másik választásához: az irányítópult újraindul vele.</value>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Nyomd meg az A gombot egy másik választásához.</value>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} nem indult el, ezért a hub látható: {1}</value>
   </data>
@@ -2393,6 +2441,39 @@
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>Bejelentkezve: {0}</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>Játék- és alkalmazásforrások</value>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Borítók az internetről</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>Azokhoz a játékokhoz, amelyeknek az indítója nem tárol borítót ezen a számítógépen. Elküldi a játék azonosítóját a saját áruházának (Microsoft Store-alkalmazásnál a csomag nevét a Microsoftnak), a Rockstar-, EA- és Ubisoft-játékok nevét pedig a Steamnek.</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>{0} / {1} bekapcsolva</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>{0} találat</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>{0} találat</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>Indítók és áruházak</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>A Steam, az Xbox alkalmazás és a többi, az alkalmazások között</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>Nincs telepítve</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>Be</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Tárhely</value>
@@ -3216,6 +3297,24 @@
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>Teljesítmények</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>Háttér módosítása</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>Borító módosítása</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>Indítási paraméterek törlése</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>Saját hátterének használata</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>Saját borítójának használata</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>Indítási paraméterek</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>Játék</value>
   </data>
@@ -3228,6 +3327,9 @@
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>{0} verzió indítása</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>Eltávolítás a könyvtárból</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>Átnevezés</value>
   </data>
@@ -3236,6 +3338,24 @@
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>Saját nevének használata</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>A képet nem sikerült megtartani: {0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>ez nem kép</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>nem sikerült menteni</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>Újra a saját képét használja</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>Kép módosítva</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>túl nagy</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3257,6 +3377,21 @@
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>A cím nem található</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>Amit indításkor a parancssorhoz ad, például -windowed.</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>Indítási paraméterek törölve</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>Indítás ezzel: {0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>Indítási paraméterek</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0} eltávolítva a könyvtárból. A beállításokban visszahelyezheted.</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>A cím neve a könyvtárban.</value>
@@ -3368,6 +3503,12 @@
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>Letöltés, telepítés és indítás</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>Bővebben a böngészőben</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>Megnyitja a kiadás oldalát</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>Verzió kihagyása</value>

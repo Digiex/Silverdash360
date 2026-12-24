@@ -1139,6 +1139,12 @@
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0} 是{1}，无法启动。</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>选择一张 JPEG 或 PNG 图片作为背景。</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>选择一张 JPEG 或 PNG 图片作为封面。</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>选择一张 JPEG 或 PNG 图片作为壁纸。</value>
   </data>
@@ -1480,6 +1486,12 @@
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} 个项目</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>无法打开页面</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>已在浏览器中打开</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} 项成就</value>
@@ -2037,6 +2049,21 @@
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>快捷方式</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>开始菜单</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>开始菜单（所有用户）</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store 应用程序</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store 应用程序</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>没有快捷方式文件的已安装应用程序</value>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>全屏</value>
   </data>
@@ -2045,9 +2072,6 @@
   </data>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A 输入   X 删除   START 完成   B 取消</value>
-  </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>未安装 Steam</value>
   </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>无法显示此图片。   {0}</value>
@@ -2129,6 +2153,9 @@
   </data>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>下次启动 Silverdash 时生效。</value>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>立即生效。</value>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B 返回</value>
@@ -2334,6 +2361,24 @@
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>正在读取...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>已从收藏库移除</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} 已回到收藏库</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} 个游戏或应用程序</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>{0} 个游戏和应用程序</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>没有移除任何内容</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>放回</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>返回 Xbox 操作面板</value>
   </data>
@@ -2373,6 +2418,9 @@
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}。按 A 选择其他样式：仪表板将以该样式重新启动。</value>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}。按 A 选择其他样式。</value>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} 未能启动，因此显示中心：{1}</value>
   </data>
@@ -2393,6 +2441,39 @@
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>已登录为 {0}</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>游戏和应用程序来源</value>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>从 Internet 获取封面</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>适用于启动器未在这台电脑上保存封面的游戏。会将游戏的 ID 发送到其所属商店（Microsoft Store 应用程序则将其包名称发送给 Microsoft），并将 Rockstar、EA 和 Ubisoft 游戏的名称发送到 Steam。</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>已开启 {0} 个，共 {1} 个</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>找到 {0} 个</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>找到 {0} 个</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>启动器和商店</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>将 Steam、Xbox 应用程序等列入应用程序</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>开启</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>存储</value>
@@ -3216,6 +3297,24 @@
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>成就</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>更改背景</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>更改封面</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>清除启动参数</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>使用原来的背景</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>使用原来的封面</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>启动参数</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>游玩</value>
   </data>
@@ -3228,6 +3327,9 @@
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>游玩版本 {0}</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>从收藏库移除</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>重命名</value>
   </data>
@@ -3236,6 +3338,24 @@
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>使用原来的名称</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>无法保存图片：{0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>它不是图片</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>写入失败</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>已恢复使用原来的图片</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>图片已更改</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>文件太大</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3257,6 +3377,21 @@
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>找不到项目</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>启动时添加到命令行的内容，例如 -windowed。</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>启动参数已清除</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>启动参数：{0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>启动参数</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0} 已从收藏库移除。可在设置中放回。</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>收藏库中显示的此项目名称。</value>
@@ -3368,6 +3503,12 @@
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>下载、安装并启动</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>在浏览器中阅读更多</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>打开该版本的页面</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>跳过此版本</value>

@@ -1139,6 +1139,12 @@ Genstart nu?</value>
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0} er indhold af typen {1} og starter ikke en titel.</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>Vælg et JPEG- eller PNG-billede til baggrunden.</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>Vælg et JPEG- eller PNG-billede til omslaget.</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>Vælg et JPEG- eller PNG-billede som baggrund.</value>
   </data>
@@ -1480,6 +1486,12 @@ Genstart nu?</value>
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} titler</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>Siden kunne ikke åbnes</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>Åbnet i din browser</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} præstation</value>
@@ -2037,6 +2049,21 @@ Genstart nu?</value>
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>Genvej</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Startmenu</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Startmenu (alle brugere)</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Microsoft Store-app</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Microsoft Store-apps</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Installerede apps uden genvejsfil</value>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>Fuld skærm</value>
   </data>
@@ -2045,9 +2072,6 @@ Genstart nu?</value>
   </data>
   <data name="Pc.Keyboard.Legend" xml:space="preserve">
     <value>A skriv   X slet   START færdig   B annuller</value>
-  </data>
-  <data name="Pc.Steam.NotInstalled" xml:space="preserve">
-    <value>Steam er ikke installeret</value>
   </data>
   <data name="Picture.CantShow" xml:space="preserve">
     <value>Dette billede kan ikke vises.   {0}</value>
@@ -2129,6 +2153,9 @@ Genstart nu?</value>
   </data>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>Træder i kraft, næste gang Silverdash starter.</value>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Træder i kraft med det samme.</value>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B tilbage</value>
@@ -2334,6 +2361,24 @@ Genstart nu?</value>
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Læser...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>Fjernet fra biblioteket</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} er tilbage i biblioteket</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} spil eller app</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>{0} spil og apps</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>Intet er fjernet</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>Sæt tilbage</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Tilbage til Xbox Dashboard</value>
   </data>
@@ -2373,6 +2418,9 @@ Genstart nu?</value>
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Tryk på A for at vælge en anden: dashboardet starter igen med den.</value>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Tryk på A for at vælge en anden.</value>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} startede ikke, så hubben vises: {1}</value>
   </data>
@@ -2393,6 +2441,39 @@ Genstart nu?</value>
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>Logget på som {0}</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>Kilder til spil og apps</value>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Omslag fra internettet</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>Til spil, hvis launcher ikke har et omslag på denne pc. Sender spillets id til dets egen butik (for en Microsoft Store-app pakkens navn til Microsoft) og navnene på spil fra Rockstar, EA og Ubisoft til Steam.</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>{0} af {1} slået til</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>{0} fundet</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>{0} fundet</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>Launchere og butikker</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>Steam, Xbox-appen og de andre, blandt apps</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>Ikke installeret</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>Fra</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>Til</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Lager</value>
@@ -3216,6 +3297,24 @@ Genstart nu?</value>
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>Præstationer</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>Skift baggrund</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>Skift omslag</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>Ryd startparametre</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>Brug dets egen baggrund</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>Brug dets eget omslag</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>Startparametre</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>Spil</value>
   </data>
@@ -3228,6 +3327,9 @@ Genstart nu?</value>
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>Spil version {0}</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>Fjern fra biblioteket</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>Omdøb</value>
   </data>
@@ -3236,6 +3338,24 @@ Genstart nu?</value>
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>Brug dets eget navn</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>Billedet kunne ikke bruges: {0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>det er ikke et billede</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>det kunne ikke gemmes</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>Bruger sit eget billede igen</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>Billedet er ændret</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>det er for stort</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3257,6 +3377,21 @@ Genstart nu?</value>
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>Titel ikke fundet</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>Det, der føjes til kommandolinjen ved start, f.eks. -windowed.</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>Startparametre ryddet</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>Starter med: {0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>Startparametre</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0} er fjernet fra biblioteket. Den kan sættes tilbage under indstillinger.</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>Det navn, biblioteket viser for denne titel.</value>
@@ -3368,6 +3503,12 @@ Genstart nu?</value>
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>Download den, installer den, og start den</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>Læs mere i browseren</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>Åbner udgivelsens side</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>Spring denne version over</value>

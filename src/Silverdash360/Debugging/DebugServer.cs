@@ -110,7 +110,7 @@ namespace Silverdash360.Debugging
 #if !SILVERDASH_PC
                 new AppCommands(context), new SysCacheCommands(context),
 #endif
-                new ThemeCommands(context), new LanguageCommands(), new DisplayCommands(),
+                new ThemeCommands(context), new ItemCommands(context), new LanguageCommands(), new DisplayCommands(),
                 new PluginCommands(context), new StoreCommands(context), new UpdateCommands(context),
                 new DashLaunchCommands(context),
             })

@@ -49,7 +49,7 @@ namespace Silverdash360.Pages
             {
                 Title = item.Name,
                 Subtitle = item.Subtitle,
-                Detail = item.Key == menu.Current ? Strings.Get("SystemSettings.Current") : null,
+                Detail = item.Detail ?? (item.Key == menu.Current ? Strings.Get("SystemSettings.Current") : null),
             };
         }
 
@@ -69,6 +69,20 @@ namespace Silverdash360.Pages
             if (said == null)
             {
                 Frame?.GoBack();
+                return;
+            }
+            if (said.Length == 0)
+            {
+                // Still open: the rows as they are now, the one picked still selected.
+                int at = System.Math.Min(items.SelectedIndex, menu.Items.Count - 1);
+                if (menu.Items.Count == 0)
+                {
+                    Frame?.GoBack();
+                    return;
+                }
+                currentText.Text = menu.NameOf(menu.Current);
+                items.Items = menu.Items.Cast<object>().ToList();
+                items.SelectedIndex = System.Math.Max(0, at);
                 return;
             }
             picked = true;

@@ -699,6 +699,12 @@ namespace Silverdash360.Lists
                     : Strings.Format("Store.DashLaunch.NotNamed", app.Name));
                 return;
             }
+            if (app.IsPlugin)
+            {
+                // In use at once (a PC): nothing to list or start.
+                context.ShowStatus(Strings.Format("Store.InstalledApp", app.Name));
+                return;
+            }
             string collection = StoreInstaller.CollectionOf(app);
             string root = result.Folder + "/";
             // Its DashLaunch plugin isn't something to start.
@@ -916,7 +922,7 @@ namespace Silverdash360.Lists
                         context.Store.Uninstall(installed, problem =>
                         {
                             context.ShowStatus(problem != null ? Strings.Format("Store.Failed", name, problem)
-                                : Strings.Format(installed.Folder.Contains("/" + PluginRegistry.FolderName + "/") ? "Store.RemovedRestart" : "Store.Removed", name));
+                                : Strings.Format(installed.Folder.Contains("/" + PluginRegistry.FolderName + "/") && !PluginRegistry.HotReload ? "Store.RemovedRestart" : "Store.Removed", name));
                             context.Library.Refresh();
                         });
                     }
