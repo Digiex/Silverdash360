@@ -639,8 +639,9 @@ namespace Silverdash360.Services
             else
             {
                 Report(Strings.Get("Library.Service.OpeningSaved"), null);
-                // A start's first read, with the splash still up, doesn't
-                // stand aside for anything (LibraryCache.Paced).
+                // A start's first read doesn't stand aside for anything
+                // (LibraryCache.Paced) up to the first section it shows:
+                // from there on the user may be moving on what is shown.
                 LibraryCache.Paced = IsLoaded;
                 LibraryCache.Contents cached;
                 try
@@ -683,6 +684,9 @@ namespace Silverdash360.Services
                                 Publish(partial);
                             }
                         });
+                        // Something is on its way to the screen: the rest is
+                        // read as any later read is.
+                        LibraryCache.Paced = true;
                     });
                 }
                 finally
@@ -1260,7 +1264,7 @@ namespace Silverdash360.Services
 
         private static void Breathe(int step)
         {
-            // Not in a start's first read of the saved library (LibraryCache.Paced).
+            // Not in a start's first read of the saved library, up to its first section (LibraryCache.Paced).
             if (step % BreatheEvery == 0 && LibraryCache.Paced)
             {
                 UiIdle.WaitWhileMoving(UiIdle.BackgroundQuietMs);

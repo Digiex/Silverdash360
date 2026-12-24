@@ -167,7 +167,9 @@ public static class Dashboard
             LastExit = Strings.Get("Crash.LastTime") + "\n{1}\n" + exit,
         };
         // On the debug channel too, whose timestamps time a launch (Xbox360ADK docs/console-runs.md, "Startup").
-        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented ({0} collections, {1} of the whole heap)", GC.CollectionCount(0), GC.CollectionCount(GC.MaxGeneration));
+        // With the splash held that frame is the splash's alone, drawn while the home is built: the home's own frames
+        // come with the line DismissSplashWhenReady writes.
+        XboxApp.FirstPresented += () => Log.Write("Startup: the first frame presented{0} ({1} collections, {2} of the whole heap)", SplashScreen.IsHeld ? ", the splash's" : "", GC.CollectionCount(0), GC.CollectionCount(GC.MaxGeneration));
         Languages.Start();
         ProfileService profiles = new ProfileService();
         // The console's packages, and with the test library setting made-up ones too (Services/TestLibrary.cs).
@@ -192,6 +194,7 @@ public static class Dashboard
         AuroraArt aurora = new AuroraArt(files);
         Context.Images.Aurora = aurora;
         aurora.LookAhead();
+        aurora.Changed += () => Dispatcher.UIThread.Post(() => Context.Images.Clear());
         library.Progress += delegate
         {
             if (library.IsLoaded && !library.IsLoading && library.CurrentProgress == null)
@@ -271,7 +274,16 @@ public static class Dashboard
         XboxApp.Mark("hub made");
         if (ShellRegistry.Problem != null)
         {
-            XboxApp.FirstPresented += () => Dispatcher.UIThread.Post(() => Context.ShowStatus(ShellRegistry.ProblemText));
+            // Where it can be read: not under the held splash.
+            Action showProblem = () => Dispatcher.UIThread.Post(() => Context.ShowStatus(ShellRegistry.ProblemText));
+            if (SplashScreen.IsHeld)
+            {
+                SplashScreen.Dismissed += showProblem;
+            }
+            else
+            {
+                XboxApp.FirstPresented += showProblem;
+            }
         }
         DismissSplashWhenReady();
         // Every 5 s in the log while the debug server runs: frames run and presented, as a check that the loop goes on.
@@ -455,6 +467,7 @@ public static class Dashboard
         {
             presentedAtDismiss = XboxApp.Presented;
             Context.Images.Eager = false;
+            Log.Write("Startup: the splash dismissed, the home's frames follow");
         };
         Context.Images.Eager = SplashScreen.IsHeld;
         int ready = 0;

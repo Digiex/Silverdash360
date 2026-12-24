@@ -810,6 +810,32 @@ screen's tiles ready-made would take the covers' share of the last (not measured
 wasn't made, as it has to be kept true to the art folders, the library and the theme. OpenSSL out of the XEX
 (3.3 MB, about 0.13 s before `main`) needs a title DLL of its own.
 
+#### After a review (2026-12-24)
+
+A review of the round's changes found these, fixed the same day (the runtime's and the kit's are in the fork's
+CONSOLE.md, "After a review", and the kit's docs/console-runs.md):
+
+- **Aurora's folders, looked for again.** The refresh after the library's first read stood on the look of a second
+  before and did nothing more, so a USB drive that came up just after that look was missed until the next refresh,
+  and a title's "no picture" stayed remembered as long. The refresh still stands on a recent look, but another is
+  made once that look is five seconds old (`AuroraArt.Changed` tells the pictures to be read again if it found
+  something else): 0.15 s of listing on a pool thread, about six seconds into a start.
+- **The library's first read is unpaced only up to the first section it shows** (`LibraryCache.Paced`). It was off
+  for the whole first read, which shows its sections as it goes: the later ones were read without standing aside
+  for the user, who may already be moving.
+- **"The first frame presented" in the log** is the splash's frame while the splash is held, and says so; the line
+  "the splash dismissed, the home's frames follow" marks the home's. A shell's problem text is shown when the splash
+  is dismissed, not under it.
+- **`OpenStream`** closes the file and returns its buffer when the file's length can't be read.
+
+`main` to the splash released, before and after all the review's fixes (fork, kit and here), starts taken in turn
+on the devkit: 3.31–3.50 s (mean 3.40 s, eight starts) and 3.30–3.39 s (mean 3.32 s, eight); the package built
+last, 3.28–3.29 s (four). Both are of the tree
+after the `pc-features` merge, which starts about 0.1 s later than the table's last row. A traced start of it has
+65 more methods going through the JIT (198 against 133, 0.25 s against 0.14 s, all threads), as the profile was
+recorded before the merge, and these fixes add six (compiler-made names that moved): the profile is to be recorded
+again.
+
 ## XAML layouts (2026-12-10)
 
 The pages' layouts went from code (`X.Layout.cs`, an `InitializeLayout()` building the tree) to `X.axaml`, as the

@@ -35,6 +35,14 @@ namespace Silverdash360.Services
         // When Aurora was last looked for (Environment.TickCount), and how long that answer stands for Refresh.
         private int scannedAt;
         private const int RecentMs = 5000;
+        // A Refresh that stood on a recent answer has another one owed, once that answer is no longer recent.
+        private bool owed;
+
+        /// <summary>
+        /// What's there has changed, as found by the look Refresh put off (on a thread of the pool's): a drive that
+        /// came just after the last look.
+        /// </summary>
+        public event Action Changed;
 
         public AuroraArt(XboxFileSystem files)
         {
@@ -116,12 +124,27 @@ namespace Silverdash360.Services
             lock (scanning)
             {
                 Dictionary<uint, List<string>> before = games;
-                // Just looked for (the start's library is read a second after LookAhead): the same answer, and the
-                // first pictures are being read from the drive right now.
-                if (before != null && unchecked((uint)(Environment.TickCount - scannedAt)) < RecentMs)
+                // Just looked for (the start's library is read a second after LookAhead): the same answer for now, and
+                // the first pictures are being read from the drive right now. Looked for again once that answer is
+                // RecentMs old, for a drive that came in between: Changed says if so.
+                uint age = unchecked((uint)(Environment.TickCount - scannedAt));
+                if (before != null && age < RecentMs)
                 {
+                    if (!owed)
+                    {
+                        owed = true;
+                        System.Threading.Tasks.Task.Delay(RecentMs - (int)age + 50).ContinueWith(t =>
+                        {
+                            Action changed = Changed;
+                            if (Refresh() && changed != null)
+                            {
+                                changed();
+                            }
+                        });
+                    }
                     return false;
                 }
+                owed = false;
                 Scan();
                 return before != null &&
                        (before.Count != games.Count ||

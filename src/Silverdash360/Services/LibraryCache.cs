@@ -70,9 +70,11 @@ namespace Silverdash360.Services
         private const int BreatheEvery = 64;
 
         /// <summary>
-        /// Whether reading the records stands aside for the user's moves and for a profile being read. Off for a
-        /// start's first read, which nothing is shown before: showing the hub counts as a move, and the sign-in the
-        /// console reports at every start as a profile to wait for, which kept the splash up a second longer.
+        /// Whether reading the records stands aside for the user's moves and for a profile being read. Off only from
+        /// the beginning of a start's first read to the first section it shows (Library.Load sets it back there),
+        /// while nothing is on screen: showing the hub counts as a move, and the sign-in the console reports at every
+        /// start as a profile to wait for, which kept the splash up a second longer. One flag for the process: the
+        /// library is read by one thread at a time.
         /// </summary>
         public static volatile bool Paced = true;
         private const byte HeaderWithoutMetadata = 2;
