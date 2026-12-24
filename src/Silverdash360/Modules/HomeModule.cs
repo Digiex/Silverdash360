@@ -17,7 +17,7 @@ namespace Silverdash360.Modules
     /// The first section: the titles played most recently as large tiles, and
     /// the apps below them. Up and down move between the two rows.
     /// </summary>
-    public sealed class HomeModule : DashboardModule
+    public sealed class HomeModule : DashboardModule, System.IDisposable
     {
         private TileGrid recent;
         private TileGrid apps;
@@ -129,12 +129,20 @@ namespace Silverdash360.Modules
             };
             Grid = recent;
             MoreGrids = new[] { apps };
-            Context.Discs.Changed += delegate
-            {
-                Refresh();
-                Context.RefreshLegend();
-            };
+            Context.Discs.Changed += OnDiscsChanged;
             return view;
+        }
+
+        private void OnDiscsChanged(object sender, System.EventArgs e)
+        {
+            Refresh();
+            Context.RefreshLegend();
+        }
+
+        /// <summary>The section is no longer shown (the shell was made again): it stops following the disc tray.</summary>
+        public void Dispose()
+        {
+            Context.Discs.Changed -= OnDiscsChanged;
         }
 
         private void ShowSelected(TileGrid grid)

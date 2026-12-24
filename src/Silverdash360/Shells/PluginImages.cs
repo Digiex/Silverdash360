@@ -25,6 +25,9 @@ namespace Silverdash360.Shells
         private const string TriedSuffix = ".tried";
         // Compiles that leave no image: the first may have been cut off by the power.
         private const int Tries = 2;
+        // The longest assembly name that gets an image: the console's drives take file names of 42 characters, and the
+        // image's is the name and ".ni.dll".
+        private const int MaxName = 35;
 
         // The assemblies whose images are in place.
         private static readonly HashSet<string> loaded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -79,6 +82,16 @@ namespace Silverdash360.Shells
                 try
                 {
                     string copy = CopyOf(wanted.Name);
+                    if (wanted.Name.Length > MaxName)
+                    {
+                        // No file is made for it, and a copy an earlier start left isn't loaded in place of its file.
+                        Log.Write("Plugin images: {0}'s name is over {1} characters, so through the JIT", wanted.Name, MaxName);
+                        if (!IsPackages(wanted.Name) && File.Exists(copy))
+                        {
+                            File.Delete(copy);
+                        }
+                        continue;
+                    }
                     // A copy made just now isn't in the runtime's list of assemblies until the next start; nor its image.
                     bool copied = Refresh(wanted.Path, copy);
                     long started = Environment.TickCount64;
@@ -117,18 +130,32 @@ namespace Silverdash360.Shells
             try
             {
                 Directory.CreateDirectory(AotFolder);
+                // One whose try can't be counted isn't compiled, as it would be at every start; the rest still are.
+                List<Wanted> counted = new List<Wanted>();
                 foreach (Wanted wanted in missing)
                 {
-                    string copy = CopyOf(wanted.Name);
-                    File.WriteAllText(TriedFile(wanted.Name), Stamp(copy) + "\n" + (TimesTried(wanted.Name, copy) + 1));
+                    try
+                    {
+                        string copy = CopyOf(wanted.Name);
+                        File.WriteAllText(TriedFile(wanted.Name), Stamp(copy) + "\n" + (TimesTried(wanted.Name, copy) + 1));
+                        counted.Add(wanted);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("Plugin images: {0} isn't compiled, so through the JIT: {1}", wanted.Name, e.Message);
+                    }
+                }
+                if (counted.Count == 0)
+                {
+                    return;
                 }
                 Log.Write("Plugin images: compiling {0} on the console; the dashboard starts again",
-                          string.Join(", ", missing.Select(w => w.Name)));
+                          string.Join(", ", counted.Select(w => w.Name)));
                 Console.Out.Flush();
                 // The host's own font has only English letters: the text is a picture, or else the host's own text.
                 NativeImages.CompileScreen = CompileScreen.Draw(
-                    Strings.Format("Plugins.Compiling", string.Join(", ", missing.Select(w => w.Title))));
-                NativeImages.CompileAndRestart(missing.Select(w => w.Name).ToList());
+                    Strings.Format("Plugins.Compiling", string.Join(", ", counted.Select(w => w.Title))));
+                NativeImages.CompileAndRestart(counted.Select(w => w.Name).ToList());
             }
             catch (NotSupportedException)
             {

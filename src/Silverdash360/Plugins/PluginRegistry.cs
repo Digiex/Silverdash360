@@ -409,12 +409,13 @@ namespace Silverdash360.Plugins
                     }
                     Background.OnUi(OnStatesChanged);
                     OnMediaChanged();
-                    foreach (PluginInfo info in loaded.Where(p => p.State == PluginState.Running))
-                    {
-                        ListTitlesNow(info);
-                    }
-                    Background.OnUi(PublishTitles);
                 }
+                // Not under the lock, as ListTitles isn't: a long listing doesn't keep the store from taking a plugin off.
+                foreach (PluginInfo info in loaded.Where(p => p.State == PluginState.Running))
+                {
+                    ListTitlesNow(info);
+                }
+                Background.OnUi(PublishTitles);
             }) { IsBackground = true, Name = "Plugins" }.Start();
         }
 
@@ -486,13 +487,30 @@ namespace Silverdash360.Plugins
             {
                 return;
             }
+            // One waiting for the lock reads the folder as it then is, so more needn't wait behind it.
+            if (Interlocked.Exchange(ref rescanWaiting, 1) == 1)
+            {
+                return;
+            }
             ThreadPool.QueueUserWorkItem(delegate
             {
                 try
                 {
+                    List<PluginInfo> added;
                     lock (reloadLock)
                     {
-                        RescanNow();
+                        Interlocked.Exchange(ref rescanWaiting, 0);
+                        added = RescanNow();
+                    }
+                    // Their titles not under the lock, as in StartLoaded.
+                    added = added.Where(p => p.State == PluginState.Running).ToList();
+                    if (added.Count > 0)
+                    {
+                        foreach (PluginInfo info in added)
+                        {
+                            ListTitlesNow(info);
+                        }
+                        Background.OnUi(PublishTitles);
                     }
                 }
                 catch (Exception e)
@@ -502,7 +520,11 @@ namespace Silverdash360.Plugins
             });
         }
 
-        private static void RescanNow()
+        // 1 while a rescan is queued and hasn't begun.
+        private static int rescanWaiting;
+
+        // Reads the folder again, under the lock; the plugins that are new, whose titles are still to be listed.
+        private static List<PluginInfo> RescanNow()
         {
             string shelves = ShelvesKey();
             AllOff = File.Exists(OffFile);
@@ -534,10 +556,6 @@ namespace Silverdash360.Plugins
                     {
                         StartOne(info);
                     }
-                    if (info.State == PluginState.Running)
-                    {
-                        ListTitlesNow(info);
-                    }
                     changes.Add(info.Id + " " + info.Version + " (" + info.State + ")");
                 }
             }
@@ -546,12 +564,13 @@ namespace Silverdash360.Plugins
                 Log.Write("Plugins: read again: {0}", string.Join(", ", changes));
                 Changed(shelves);
             }
+            return added;
         }
 
         /// <summary>
         /// Stops a plugin and lets go of it, before its folder is replaced or deleted (the store): it's back, if it's
-        /// still there, at the next Rescan. Blocks, for as long as its Stop takes at most; nothing where plugins
-        /// aren't loaded again while Silverdash runs.
+        /// still there, at the next Rescan. Blocks, for as long as its Stop takes at most, or ReleaseMs while plugins
+        /// are being started; nothing where plugins aren't loaded again while Silverdash runs.
         /// </summary>
         public static void Release(string id)
         {
@@ -559,7 +578,14 @@ namespace Silverdash360.Plugins
             {
                 return;
             }
-            lock (reloadLock)
+            // A plugin whose Start hangs holds the lock for good: the store then goes on, and the next Rescan takes
+            // off the plugin whose files it replaced, which runs from memory until then.
+            if (!Monitor.TryEnter(reloadLock, ReleaseMs))
+            {
+                Log.Write("Plugins: {0} not let go of in {1} ms, as plugins are being started", id, ReleaseMs);
+                return;
+            }
+            try
             {
                 PluginInfo info = Find(id);
                 if (info != null)
@@ -570,7 +596,14 @@ namespace Silverdash360.Plugins
                     Changed(shelves);
                 }
             }
+            finally
+            {
+                Monitor.Exit(reloadLock);
+            }
         }
+
+        // How long Release waits for plugins being started or read again.
+        private const int ReleaseMs = 10000;
 
         // Tells the rest what a rescan changed; shelves is ShelvesKey before it.
         private static void Changed(string shelves)
@@ -662,6 +695,7 @@ namespace Silverdash360.Plugins
                     info.State = PluginState.Loaded;
                 }
             }) { IsBackground = true, Name = "Plugins stopping" };
+            stoppingAll = stopping;
             stopping.Start();
             if (!stopping.Join(StopMs))
             {
@@ -670,12 +704,30 @@ namespace Silverdash360.Plugins
             }
         }
 
+        // The thread of the last StopAll, which may still be stopping plugins after StopAll gave up waiting.
+        private static Thread stoppingAll;
+
         /// <summary>Makes and starts again the plugins StopAll stopped.</summary>
         public static void StartStopped()
         {
-            if (started)
+            if (!started)
             {
-                StartLoaded();
+                return;
+            }
+            Thread stopping = stoppingAll;
+            bool late = stopping != null && stopping.IsAlive;
+            StartLoaded();
+            if (late)
+            {
+                // The ones that stop only after StopAll's time are started once they have.
+                new Thread(delegate()
+                {
+                    stopping.Join();
+                    if (stoppingAll == stopping)
+                    {
+                        StartLoaded();
+                    }
+                }) { IsBackground = true, Name = "Plugins starting" }.Start();
             }
         }
 
@@ -880,15 +932,30 @@ namespace Silverdash360.Plugins
 
         internal static void AddRecentItem(PluginHost host, PluginTitle title)
         {
+            // Not from a plugin taken off or replaced since (its Stop may still run): nothing would take the item away.
+            if (!IsHostInUse(host))
+            {
+                return;
+            }
             TitleEntry entry = MakeTitle(host.Info, title);
             RecentStore.Record(entry.Key, 0);
             entry.Played = new PlayedTitle { Name = entry.Name, LastPlayed = DateTime.Now };
             lock (recentItems)
             {
+                // Again under the lock TakeOff clears its items under, after it left the list.
+                if (!IsHostInUse(host))
+                {
+                    return;
+                }
                 recentItems.RemoveAll(t => t.Key == entry.Key);
                 recentItems.Insert(0, entry);
             }
             Background.OnUi(() => context.Library.OnChanged());
+        }
+
+        private static bool IsHostInUse(PluginHost host)
+        {
+            return Find(host.Info.Id) == host.Info && host.Info.Host == host;
         }
 
         /// <summary>A recent item a running plugin added this run, or one of its titles, by key; null for none.</summary>

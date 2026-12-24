@@ -55,6 +55,12 @@ namespace Silverdash360.Plugins
             root.Children.Clear();
             if (content.View != null)
             {
+                // A plugin may give the control it gave before, which the page shown then still has.
+                Panel had = content.View.Parent as Panel;
+                if (had != null)
+                {
+                    had.Children.Remove(content.View);
+                }
                 root.Children.Add(content.View);
                 FocusHelper.Focus(content.View);
                 return;

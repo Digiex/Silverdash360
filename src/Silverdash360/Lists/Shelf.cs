@@ -19,7 +19,7 @@ namespace Silverdash360.Lists
         public int Count;
     }
 
-    public sealed class Shelf
+    public sealed class Shelf : IDisposable
     {
         // Letters head the titles only in a shelf at least this many screens long: in a shorter one they take room and
         // save little scrolling.
@@ -46,7 +46,18 @@ namespace Silverdash360.Lists
             this.select = select;
             this.emptyText = emptyText;
             Options = new ShelfOptions(id);
-            Settings.Loaded += delegate { OnOptionsChanged(); };
+            Settings.Loaded += OnSettingsLoaded;
+        }
+
+        private void OnSettingsLoaded(object sender, EventArgs e)
+        {
+            OnOptionsChanged();
+        }
+
+        /// <summary>The shelf is no longer one of the shelves (they were made again): it stops following the settings.</summary>
+        public void Dispose()
+        {
+            Settings.Loaded -= OnSettingsLoaded;
         }
 
         /// <summary>A plugin's shelf (PLUGINS.md, "A shelf of its own"): its count said as countText says it.</summary>

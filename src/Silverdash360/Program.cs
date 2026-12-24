@@ -67,6 +67,21 @@ public static partial class Program
         // A build tools/deploy.py staged copies itself into the dashboard's folder and starts from there.
         InstallStaged();
         Dashboard.Trace("staged build looked for");
+        // An update cut short while its files were swapped is finished, or undone, before more of them are loaded
+        // (one look for its journal when there's none). What this run has loaded is of both versions then, so the
+        // dashboard starts again.
+        try
+        {
+            if (new Silverdash360.Services.UpdateService(new Silverdash360.Services.Files.XboxFileSystem()).Recover())
+            {
+                Silverdash360.Services.SystemService.RestartDashboard();
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Write("Update: the one cut short wasn't looked at: {0}", e.Message);
+        }
+        Dashboard.Trace("update journal looked for");
         // The display mode Silverdash360 set, before the display opens: the kernel forgets it at a start.
         Silverdash360.Services.DisplayModes.Restore();
         Dashboard.Trace("display mode restored");
@@ -371,7 +386,8 @@ public static class Dashboard
         catch (Exception e) when (!(Shell is HubShell))
         {
             Log.Write("Shell: {0} failed to register, the hub instead: {1}", Shell.Id, e);
-            ShellRegistry.Failed(Shell.Id, e);
+            // Under the id its file goes by, which the setting names: the shell's own may differ.
+            ShellRegistry.Failed(ShellRegistry.CurrentId, e);
             Shell = ShellRegistry.CreateHub(Context);
             Shell.Register(Frame);
         }
@@ -404,7 +420,8 @@ public static class Dashboard
         catch (Exception e) when (!(Shell is HubShell))
         {
             Log.Write("Shell: {0} failed to show, the hub instead: {1}", Shell.Id, e);
-            ShellRegistry.Failed(Shell.Id, e);
+            // Under the id its file goes by, which the setting names: the shell's own may differ.
+            ShellRegistry.Failed(ShellRegistry.CurrentId, e);
             Shell = ShellRegistry.CreateHub(Context);
             RegisterShell();
             Frame.Restart(Shell.HomeAddress);
@@ -430,9 +447,12 @@ public static class Dashboard
         {
             Log.Write("Shell: {0} didn't say what it shows: {1}", was, e.Message);
         }
+        IDashboardShell old = Shell;
+        IList<Shelf> oldShelves = Context.Shelves;
         Context.Shelves = Shelves.Create(Context);
         Shell = ShellRegistry.Create(Context);
         RegisterShell();
+        LetGo(old, oldShelves);
         if (home || Shell.Id != was)
         {
             ShowHome();
@@ -452,6 +472,34 @@ public static class Dashboard
         if (ShellRegistry.Problem != null)
         {
             Context.ShowStatus(ShellRegistry.ProblemText);
+        }
+    }
+
+    // The shell and the shelves that were: what of them listens to the services, which outlive them, stops, so they
+    // neither answer events any more nor are kept. A shell, a section or a shelf that is an IDisposable is told.
+    private static void LetGo(IDashboardShell shell, IList<Shelf> shelves)
+    {
+        List<object> parts = new List<object>();
+        HubShell hub = shell as HubShell;
+        if (hub != null)
+        {
+            parts.AddRange(hub.Modules);
+        }
+        parts.Add(shell);
+        if (shelves != null)
+        {
+            parts.AddRange(shelves);
+        }
+        foreach (IDisposable part in parts.OfType<IDisposable>())
+        {
+            try
+            {
+                part.Dispose();
+            }
+            catch (Exception e)
+            {
+                Log.Write("Shell: {0} not let go of: {1}", part.GetType().Name, e.Message);
+            }
         }
     }
 

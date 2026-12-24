@@ -9,7 +9,7 @@ using Silverdash360.Services.Media;
 
 namespace Silverdash360.Lists
 {
-    public sealed class MediaMenu
+    public sealed class MediaMenu : IDisposable
     {
         private readonly DashboardContext context;
         private List<IMediaSource> drives = new List<IMediaSource>();
@@ -18,8 +18,25 @@ namespace Silverdash360.Lists
         public MediaMenu(DashboardContext context)
         {
             this.context = context;
-            context.Media.ServersChanged += delegate { OnChanged(); };
-            Plugins.PluginRegistry.MediaChanged += delegate { Background.OnUi(OnChanged); };
+            context.Media.ServersChanged += OnServersChanged;
+            Plugins.PluginRegistry.MediaChanged += OnPluginMediaChanged;
+        }
+
+        private void OnServersChanged(object sender, EventArgs e)
+        {
+            OnChanged();
+        }
+
+        private void OnPluginMediaChanged(object sender, EventArgs e)
+        {
+            Background.OnUi(OnChanged);
+        }
+
+        /// <summary>The menu is no longer shown: it stops following the media servers and the plugins' sources.</summary>
+        public void Dispose()
+        {
+            context.Media.ServersChanged -= OnServersChanged;
+            Plugins.PluginRegistry.MediaChanged -= OnPluginMediaChanged;
         }
 
         /// <summary>The entries changed: the drives were read, or a media server came or went.</summary>

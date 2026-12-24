@@ -39,8 +39,13 @@ namespace Silverdash360.Debugging
             commands.Add("plugin.enable", "<id> <on|off>", "Turns a plugin on or off, as its switch in settings does: at once on a PC, from the next start on a console.", r =>
             {
                 PluginInfo info = Plugin(r);
-                PluginRegistry.SetEnabled(info, r.Arg(1, "on or off", true) == "on");
-                return info.Enabled;
+                bool on = r.Arg(1, "on or off", true) == "on";
+                // On the UI thread, as the switch in settings is: what follows the change draws.
+                return UiThread.Invoke(() =>
+                {
+                    PluginRegistry.SetEnabled(info, on);
+                    return info.Enabled;
+                });
             });
             commands.Add("shell.pick", "<id>", "Picks a dashboard style, as settings does: made at once on a PC; on a console it's the one after a restart, which this doesn't do.", r =>
             {

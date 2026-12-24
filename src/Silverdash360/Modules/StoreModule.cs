@@ -11,7 +11,7 @@ using Silverdash360.Lists;
 
 namespace Silverdash360.Modules
 {
-    public sealed class StoreModule : DashboardModule
+    public sealed class StoreModule : DashboardModule, IDisposable
     {
         private const int StopMs = 500;
         private TileGrid list;
@@ -19,7 +19,18 @@ namespace Silverdash360.Modules
 
         public StoreModule(DashboardContext context) : base(context)
         {
-            context.Store.Changed += delegate { Show(); };
+            context.Store.Changed += OnStoreChanged;
+        }
+
+        private void OnStoreChanged(object sender, EventArgs e)
+        {
+            Show();
+        }
+
+        /// <summary>The section is no longer shown (the shell was made again): it stops following the store.</summary>
+        public void Dispose()
+        {
+            Context.Store.Changed -= OnStoreChanged;
         }
 
         public override string Id { get { return "store"; } }
