@@ -786,8 +786,8 @@ figure is about 0.4 s later than the marks of an unpolled start, so it serves to
 
 #### All five rounds
 
-Each build run again on 2026-12-24 in one session, four starts each (the final build eight), without the trace or
-the debug server. The launch command is XBDM's `magicboot`; `main` came 1.06–1.09 s after it in every
+Each build run again on 2026-12-24 in one session, four starts each (the final build eleven: the eight of the loader comparison and three after its suites), without
+the trace or the debug server. The launch command is XBDM's `magicboot`; `main` came 1.06–1.09 s after it in every
 build.
 
 | build | `main` to the first frame (the splash) | `main` to the splash released | launch command to the splash released |
@@ -795,7 +795,7 @@ build.
 | before the first round (2026-12-23, morning) | 4.01–4.06 s | 4.51–4.58 s | 5.57–5.66 s |
 | before the fourth round (the third's final) | 3.00–3.03 s | 4.78–5.08 s | 5.84–6.16 s |
 | before this round (the step-by-step pass) | 3.39–3.41 s | 3.79–3.82 s | 4.86–4.89 s |
-| now | 3.07–3.11 s | **3.24–3.33 s** | **4.29–4.40 s** |
+| now | 3.07–3.16 s | **3.22–3.38 s** | **4.29–4.45 s** |
 
 The first three rounds brought the first frame a second sooner and the hub 0.2–0.5 s later: it was the splash's
 frame they timed, and the splash's release hung on waits (a second's settling after the sign-in notification, the
