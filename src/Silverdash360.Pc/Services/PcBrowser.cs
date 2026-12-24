@@ -17,7 +17,8 @@ namespace Silverdash360.Services
             Log.Write("Opening {0} in the browser{1}", url, PcOptions.DryRun ? " (dry run: not opened)" : "");
             if (!PcOptions.DryRun)
             {
-                // Browser.Open lets only http and https addresses through, so Windows starts a browser and nothing else.
+                // Browser.Open lets only http and https addresses through, and gives the address as it understood it,
+                // so Windows starts a browser and nothing else.
                 using (Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }))
                 {
                 }

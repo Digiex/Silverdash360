@@ -24,7 +24,6 @@ namespace Silverdash360.Services
 
         private static readonly object Lock = new object();
         private static Dictionary<string, Dictionary<string, string>> options;
-        private static bool changed;
 
         /// <summary>Something was set for the title with this key; on the thread that set it.</summary>
         public static event Action<string> Changed;
@@ -89,13 +88,45 @@ namespace Silverdash360.Services
             return Get(key, ArtField + file);
         }
 
-        /// <summary>The picture the user set, or null.</summary>
+        /// <summary>
+        /// The picture the user set, or null. One that's gone, or isn't a picture, is forgotten here, so that the
+        /// title shows its own again rather than nothing. Reads a file: not for the UI thread.
+        /// </summary>
         public static byte[] Art(string key, string file)
         {
-            return ArtVersion(key, file) != null ? AppStorage.ReadBytes(ArtPath(key, file)) : null;
+            if (ArtVersion(key, file) == null)
+            {
+                return null;
+            }
+            byte[] picture = AppStorage.ReadBytes(ArtPath(key, file));
+            if (!IsPicture(picture))
+            {
+                Core.Log.Write("Title options: {0}'s {1} isn't a picture, and is let go of", key, file);
+                SetArt(key, file, null);
+                return null;
+            }
+            return picture;
         }
 
-        /// <summary>Keeps a picture as the title's box front or backdrop, or with null goes back to the title's own. False when it couldn't be saved.</summary>
+        /// <summary>Whether bytes are a picture of a kind that's drawn: one whose size can be read (ImageSize).</summary>
+        public static bool IsPicture(byte[] bytes)
+        {
+            int width, height;
+            return bytes != null && bytes.Length <= MaxPictureSize && Core.ImageSize.Read(bytes, out width, out height);
+        }
+
+        /// <summary>Why a picture can't be kept, as a string's key (too large, or not a picture); null when it can.</summary>
+        public static string ArtProblem(byte[] picture)
+        {
+            return picture == null ? null
+                : picture.Length > MaxPictureSize ? "Title.ArtTooLarge"
+                : !IsPicture(picture) ? "Title.ArtNotPicture" : null;
+        }
+
+        /// <summary>
+        /// Keeps a picture as the title's box front or backdrop, or with null goes back to the title's own. False
+        /// when it isn't a picture (ArtProblem) or couldn't be saved.
+        /// </summary>
         public static bool SetArt(string key, string file, byte[] picture)
         {
             if (picture == null)
@@ -104,11 +135,17 @@ namespace Silverdash360.Services
                 Set(key, ArtField + file, null);
                 return true;
             }
-            if (picture.Length == 0 || picture.Length > MaxPictureSize || !AppStorage.WriteBytes(ArtPath(key, file), picture, null))
+            if (ArtProblem(picture) != null || !AppStorage.WriteBytes(ArtPath(key, file), picture, null))
             {
                 return false;
             }
-            Set(key, ArtField + file, DateTime.UtcNow.Ticks.ToString("x", CultureInfo.InvariantCulture));
+            if (!Set(key, ArtField + file, DateTime.UtcNow.Ticks.ToString("x", CultureInfo.InvariantCulture)))
+            {
+                // Not noted, so it would be shown until the next start and never again.
+                AppStorage.Delete(ArtPath(key, file));
+                Set(key, ArtField + file, null);
+                return false;
+            }
             return true;
         }
 
@@ -121,17 +158,6 @@ namespace Silverdash360.Services
                 Dictionary<string, string> set;
                 return !options.TryGetValue(key, out set) ? ""
                     : string.Join(",", set.Where(s => s.Key.StartsWith(ArtField, StringComparison.Ordinal)).Select(s => s.Value).ToArray());
-            }
-        }
-
-        /// <summary>Whether anything was set since this was last asked: the library is then built again, as a title taken out isn't listed.</summary>
-        public static bool TakeChanged()
-        {
-            lock (Lock)
-            {
-                bool was = changed;
-                changed = false;
-                return was;
             }
         }
 
@@ -163,8 +189,10 @@ namespace Silverdash360.Services
             }
         }
 
-        private static void Set(string key, string field, string value)
+        // False when what's set couldn't be saved: it then holds until Silverdash360 is closed.
+        private static bool Set(string key, string field, string value)
         {
+            bool saved;
             lock (Lock)
             {
                 Load();
@@ -173,7 +201,7 @@ namespace Silverdash360.Services
                 {
                     if (value == null)
                     {
-                        return;
+                        return true;
                     }
                     options[key] = set = new Dictionary<string, string>();
                 }
@@ -190,7 +218,6 @@ namespace Silverdash360.Services
                     // A line each: no line ends or tabs within one.
                     set[field] = value.Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' ');
                 }
-                changed = true;
                 StringBuilder text = new StringBuilder();
                 foreach (KeyValuePair<string, Dictionary<string, string>> title in options)
                 {
@@ -199,13 +226,18 @@ namespace Silverdash360.Services
                         text.Append(title.Key).Append('\t').Append(pair.Key).Append('\t').Append(pair.Value).Append('\n');
                     }
                 }
-                AppStorage.WriteText(FileName, text.ToString());
+                saved = AppStorage.WriteBytes(FileName, Encoding.UTF8.GetBytes(text.ToString()), null);
+                if (!saved)
+                {
+                    Core.Log.Write("Title options: what was set for {0} couldn't be saved", key);
+                }
             }
             Action<string> listeners = Changed;
             if (listeners != null)
             {
                 listeners(key);
             }
+            return saved;
         }
 
         private static void Load()
@@ -227,15 +259,6 @@ namespace Silverdash360.Services
                     }
                     set[parts[1]] = parts[2];
                 }
-            }
-        }
-
-        /// <summary>Forgets what was read, for the tests: the file is read again.</summary>
-        internal static void Reload()
-        {
-            lock (Lock)
-            {
-                options = null;
             }
         }
     }
