@@ -199,7 +199,10 @@ namespace Silverdash360.Services.Store
                     return Strings.Get("Store.NoPlace");
                 }
                 // DashLaunch is told the plugin's file by a path, which has to be one it reads whole.
+                // And code that loads as the console starts is only taken as a .xex whose bytes the store vouches for.
                 if (IsDashLaunch && (Launch == null || !StoreInstaller.ValidName(Launch) ||
+                                     !Launch.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
+                                     string.IsNullOrEmpty(Package.Sha256) ||
                                      !Silverdash360.Services.DashLaunch.LaunchIni.ValidValue(Folder + "\\" + Launch)))
                 {
                     return Strings.Get("Store.NoPackage");

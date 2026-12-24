@@ -89,7 +89,7 @@ namespace Silverdash360.Services.DashLaunch
         {
             if (!ValidValue(value))
             {
-                throw new ArgumentException("DashLaunch doesn't take every character of " + value);
+                throw new ArgumentException(Silverdash360.Core.Strings.Format("DashLaunch.Error.BadCharacters", value));
             }
             int at, from, to;
             if (Find(name, out at, out from, out to))

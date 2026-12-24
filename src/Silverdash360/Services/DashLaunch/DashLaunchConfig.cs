@@ -51,6 +51,7 @@ namespace Silverdash360.Services.DashLaunch
         public const string FileName = "launch.ini";
         private const string NewSuffix = ".new";
         private const string BackupSuffix = ".bak";
+        private const string OriginalSuffix = ".original";
         public const int PluginSlots = 5;
         /// <summary>The Xbox Dashboard, as a quick launch button's program.</summary>
         public const string XboxDashboard = @"Sfc:\dash.xex";
@@ -164,7 +165,7 @@ namespace Silverdash360.Services.DashLaunch
             string path = "/" + drive + "/" + FileName;
             if (!IniDrives.Contains(drive) || Stat(path) != null)
             {
-                throw new IOException(path + " can't be made: it's there already, or not where DashLaunch looks");
+                throw new IOException(Strings.Format("DashLaunch.Error.CantMake", path));
             }
             Save(path, template ?? new LaunchIni());
             return path;
@@ -392,54 +393,126 @@ namespace Silverdash360.Services.DashLaunch
             byte[] bytes = files.ReadAllBytes(path);
             if (!LaunchIni.Readable(bytes))
             {
-                throw new IOException("DashLaunch doesn't read " + path + ": it isn't plain text");
+                throw new IOException(Strings.Format("DashLaunch.Error.NotText", path));
             }
             return LaunchIni.Parse(bytes);
         }
 
+        /// <summary>Held from a file's reading to its writing, so two changes (the settings page's, the store's on its
+        /// worker thread, the debug server's) never share the file being written or lose one another's.</summary>
+        public static readonly object Gate = new object();
+
         /// <summary>Writes the file: to a new one beside it, read back, then put in its place, with the one before
-        /// kept as launch.ini.bak.</summary>
+        /// kept as launch.ini.bak, and the first one ever replaced as launch.ini.original.</summary>
         public void Save(string path, LaunchIni ini)
         {
             if (IsBuiltIn(path))
             {
-                throw new IOException(path + " is in the console's built-in memory, which Silverdash360 doesn't write");
+                throw new IOException(Strings.Format("DashLaunch.Error.BuiltIn", path));
             }
-            byte[] bytes = ini.ToBytes();
-            string fresh = path + NewSuffix, backup = path + BackupSuffix;
-            DeleteIfThere(fresh);
-            using (Stream output = files.CreateStream(fresh))
+            lock (Gate)
             {
-                output.Write(bytes, 0, bytes.Length);
-            }
-            byte[] written = files.ReadAllBytes(fresh);
-            if (written.Length != bytes.Length || !written.SequenceEqual(bytes))
-            {
+                byte[] bytes = ini.ToBytes();
+                string fresh = path + NewSuffix, backup = path + BackupSuffix;
+                // What an unfinished write left is put right first: its new file isn't deleted from under it.
+                Recover(path);
                 DeleteIfThere(fresh);
-                throw new IOException(path + " wasn't written whole");
+                using (Stream output = files.CreateStream(fresh))
+                {
+                    output.Write(bytes, 0, bytes.Length);
+                }
+                byte[] written = files.ReadAllBytes(fresh);
+                if (written.Length != bytes.Length || !written.SequenceEqual(bytes))
+                {
+                    DeleteIfThere(fresh);
+                    throw new IOException(Strings.Format("DashLaunch.Error.NotWhole", path));
+                }
+                bool had = Stat(path) != null;
+                if (had)
+                {
+                    KeepOriginal(path);
+                    DeleteIfThere(backup);
+                    files.Rename(path, backup);
+                }
+                try
+                {
+                    files.Rename(fresh, path);
+                }
+                catch (Exception)
+                {
+                    // The drive has no launch.ini at this point: the one before goes back. If that fails too, both
+                    // files stay beside where it was, and Recover puts the new one in at the next look.
+                    if (had)
+                    {
+                        try
+                        {
+                            files.Rename(backup, path);
+                            DeleteIfThere(fresh);
+                        }
+                        catch (Exception e)
+                        {
+                            Log.Write("DashLaunch: {0} not put back after a failed write: {1}", path, e.Message);
+                        }
+                    }
+                    throw;
+                }
+                Log.Write("DashLaunch: {0} written, {1} bytes", path, bytes.Length);
             }
-            if (Stat(path) != null)
+        }
+
+        // The file as it was before Silverdash360 first changed it, kept once and never written again: the .bak is
+        // only one step back, and one install can take several steps.
+        private void KeepOriginal(string path)
+        {
+            string original = path + OriginalSuffix;
+            try
             {
-                DeleteIfThere(backup);
-                files.Rename(path, backup);
+                if (Stat(original) == null)
+                {
+                    byte[] bytes = files.ReadAllBytes(path);
+                    using (Stream output = files.CreateStream(original))
+                    {
+                        output.Write(bytes, 0, bytes.Length);
+                    }
+                }
             }
-            files.Rename(fresh, path);
-            Log.Write("DashLaunch: {0} written, {1} bytes", path, bytes.Length);
+            catch (Exception e)
+            {
+                Log.Write("DashLaunch: {0} not kept: {1}", original, e.Message);
+            }
+        }
+
+        /// <summary>Puts right what a write that was cut short left, on every drive DashLaunch looks at: called as
+        /// Silverdash360 starts, so it doesn't wait for the settings page to be opened.</summary>
+        public void RecoverAll()
+        {
+            lock (Gate)
+            {
+                HashSet<string> there = new HashSet<string>(files.AvailableDrives.Select(d => d.Name), StringComparer.OrdinalIgnoreCase);
+                foreach (string drive in IniDrives.Where(there.Contains))
+                {
+                    Recover("/" + drive + "/" + FileName);
+                }
+            }
         }
 
         // A write stopped between its two renames leaves no launch.ini, and the new one beside where it was.
         private void Recover(string path)
         {
-            if (Stat(path) == null && Stat(path + NewSuffix) != null && Stat(path + BackupSuffix) != null)
+            // Under the gate: a write that's between its two renames on another thread looks the same.
+            lock (Gate)
             {
-                try
+                if (Stat(path) == null && Stat(path + NewSuffix) != null && Stat(path + BackupSuffix) != null)
                 {
-                    files.Rename(path + NewSuffix, path);
-                    Log.Write("DashLaunch: {0} put in place from an unfinished write", path);
-                }
-                catch (Exception e)
-                {
-                    Log.Write("DashLaunch: {0} not put in place: {1}", path, e.Message);
+                    try
+                    {
+                        files.Rename(path + NewSuffix, path);
+                        Log.Write("DashLaunch: {0} put in place from an unfinished write", path);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("DashLaunch: {0} not put in place: {1}", path, e.Message);
+                    }
                 }
             }
         }
@@ -471,9 +544,12 @@ namespace Silverdash360.Services.DashLaunch
         /// <summary>Loads the file, sets one option and writes it.</summary>
         public void Set(string path, DashLaunchOption option, string value)
         {
-            LaunchIni ini = Load(path);
-            ini.Set(option.Key, value, option.Section);
-            Save(path, ini);
+            lock (Gate)
+            {
+                LaunchIni ini = Load(path);
+                ini.Set(option.Key, value, option.Section);
+                Save(path, ini);
+            }
         }
 
         /// <summary>What typed text is as a number option's value; null when it isn't one it takes.</summary>
@@ -590,74 +666,98 @@ namespace Silverdash360.Services.DashLaunch
         /// 0 when there is no launch.ini to write or no slot free; nothing another plugin has is changed.</summary>
         public int AddPlugin(string dashLaunchPath)
         {
-            string path = ActivePath();
-            if (path == null)
+            string written;
+            return AddPlugin(dashLaunchPath, true, out written);
+        }
+
+        /// <summary>Points the slot a plugin has at its file as it's now named, and takes no new one: what an update
+        /// does, so a plugin the player took out of launch.ini stays out. Returns the slot, 0 when it has none.</summary>
+        public int KeepPlugin(string dashLaunchPath, out string ini)
+        {
+            return AddPlugin(dashLaunchPath, false, out ini);
+        }
+
+        /// <summary>As AddPlugin; ini gets the launch.ini that names it (the first DashLaunch finds, which is a USB
+        /// drive's while one with a file is connected).</summary>
+        public int AddPlugin(string dashLaunchPath, bool takeFree, out string ini)
+        {
+            lock (Gate)
             {
-                return 0;
-            }
-            LaunchIni ini = Load(path);
-            int slot = SlotOf(ini, dashLaunchPath);
-            if (slot != 0)
-            {
+                ini = null;
+                string path = ActivePath();
+                if (path == null)
+                {
+                    return 0;
+                }
+                LaunchIni read = Load(path);
+                int slot = SlotOf(read, dashLaunchPath);
+                if (slot != 0)
+                {
+                    ini = path;
+                    return slot;
+                }
+                // The slot an earlier version of it has, under another file name, is its own to point anew.
+                int cut = dashLaunchPath.LastIndexOf('\\');
+                slot = cut > 0 ? SlotIn(read, dashLaunchPath.Substring(0, cut)) : 0;
+                if (slot == 0 && takeFree)
+                {
+                    slot = FreeSlot(read);
+                }
+                if (slot == 0)
+                {
+                    return 0;
+                }
+                read.Set("plugin" + slot, dashLaunchPath, "Plugins");
+                Save(path, read);
+                ini = path;
                 return slot;
             }
-            // The slot an earlier version of it has, under another file name, is its own to point anew.
-            int cut = dashLaunchPath.LastIndexOf('\\');
-            slot = cut > 0 ? SlotIn(ini, dashLaunchPath.Substring(0, cut)) : 0;
-            if (slot != 0)
-            {
-                ini.Set("plugin" + slot, dashLaunchPath, "Plugins");
-                Save(path, ini);
-                return slot;
-            }
-            slot = FreeSlot(ini);
-            if (slot == 0)
-            {
-                return 0;
-            }
-            ini.Set("plugin" + slot, dashLaunchPath, "Plugins");
-            Save(path, ini);
-            return slot;
         }
 
         /// <summary>Empties the slot a plugin's file is in, in every launch.ini that names it. Returns whether one did.</summary>
         public bool RemovePlugin(string dashLaunchPath)
         {
-            bool removed = false;
-            foreach (string path in Found())
+            lock (Gate)
             {
-                LaunchIni ini = Load(path);
-                int slot = SlotOf(ini, dashLaunchPath);
-                if (slot != 0)
+                bool removed = false;
+                foreach (string path in Found())
                 {
-                    ini.Set("plugin" + slot, "", "Plugins");
-                    Save(path, ini);
-                    removed = true;
+                    LaunchIni ini = Load(path);
+                    int slot = SlotOf(ini, dashLaunchPath);
+                    if (slot != 0)
+                    {
+                        ini.Set("plugin" + slot, "", "Plugins");
+                        Save(path, ini);
+                        removed = true;
+                    }
                 }
+                return removed;
             }
-            return removed;
         }
 
         /// <summary>Empties every slot that names a file in a folder, in every launch.ini. Returns whether one did.</summary>
         public bool RemovePluginsIn(string dashLaunchFolder)
         {
-            bool removed = false;
-            foreach (string path in Found())
+            lock (Gate)
             {
-                LaunchIni ini = Load(path);
-                bool changed = false;
-                for (int slot = SlotIn(ini, dashLaunchFolder); slot != 0; slot = SlotIn(ini, dashLaunchFolder))
+                bool removed = false;
+                foreach (string path in Found())
                 {
-                    ini.Set("plugin" + slot, "", "Plugins");
-                    changed = true;
+                    LaunchIni ini = Load(path);
+                    bool changed = false;
+                    for (int slot = SlotIn(ini, dashLaunchFolder); slot != 0; slot = SlotIn(ini, dashLaunchFolder))
+                    {
+                        ini.Set("plugin" + slot, "", "Plugins");
+                        changed = true;
+                    }
+                    if (changed)
+                    {
+                        Save(path, ini);
+                        removed = true;
+                    }
                 }
-                if (changed)
-                {
-                    Save(path, ini);
-                    removed = true;
-                }
+                return removed;
             }
-            return removed;
         }
 
         private FileEntry Stat(string path)

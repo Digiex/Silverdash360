@@ -265,6 +265,41 @@ namespace Silverdash360.Services.Store
             /// <summary>For a DashLaunch plugin: the slot of launch.ini it's named in, which DashLaunch loads as the
             /// console next starts.</summary>
             public int DashLaunchSlot;
+            /// <summary>The launch.ini that names it, when one does.</summary>
+            public string DashLaunchIni;
+        }
+
+        // ---- DashLaunch plugins: only on the player's yes ----
+
+        private string dashLaunchYes;
+
+        /// <summary>The player has said yes to this item's code loading as the console starts: its next install may
+        /// put it under DashLaunch and take a plugin slot. Good for that one install.</summary>
+        public void AllowDashLaunch(string id)
+        {
+            dashLaunchYes = id;
+        }
+
+        /// <summary>Whether an install is a DashLaunch plugin's: an update of one needs no new yes.</summary>
+        public static bool IsPluginInstall(InstalledApp installed)
+        {
+            return installed != null && installed.Folder.StartsWith(DashLaunchFolder + "/", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>Why an install of the item can't go ahead as an update does, without asking; null when it can.
+        /// A DashLaunch plugin that isn't one yet needs the player's yes, and an item that was installed as the other
+        /// kind (an app that became a plugin, or the reverse) is uninstalled first, so nothing of it is left behind.</summary>
+        public static string NeedsAsking(StoreApp app, bool allowed, InstalledApp installed)
+        {
+            if (installed != null && IsPluginInstall(installed) != app.IsDashLaunch)
+            {
+                return Strings.Format("Store.DashLaunch.KindChanged", app.Name);
+            }
+            if (app.IsDashLaunch && !allowed && !IsPluginInstall(installed))
+            {
+                return Strings.Get("Store.DashLaunch.NeedsYes");
+            }
+            return null;
         }
 
         /// <summary>What a folder holds: to compare a previous install with the new one.</summary>
@@ -380,9 +415,18 @@ namespace Silverdash360.Services.Store
             }
             string target = TargetOf(app, drive);
             drive = DriveOf(target);
+            // The yes is for this install only, whatever comes of it.
+            bool takeSlot = app.IsDashLaunch && dashLaunchYes == app.Id;
+            dashLaunchYes = null;
+            // As the drives have it now, not as a list read earlier does.
+            string asking = NeedsAsking(app, takeSlot, FindInstalled().FirstOrDefault(i => i.Id == app.Id || (app.RepoId != 0 && i.RepoId == app.RepoId)));
+            if (asking != null)
+            {
+                throw new InvalidOperationException(asking);
+            }
             if (app.IsDashLaunch)
             {
-                CheckDashLaunch(app, target);
+                CheckDashLaunch(app, target, takeSlot);
             }
             string stage = "/" + drive + "/Apps/" + StageFolder + "/" + DateTime.UtcNow.Ticks.ToString("x");
             cancelled = false;
@@ -440,6 +484,7 @@ namespace Silverdash360.Services.Store
                 {
                     Extract(package, root, progress, app.Name);
                     Log.Write("Store: {0} extracted in {1} ms", app.Id, clock.ElapsedMilliseconds);
+                    root = Unwrapped(root);
                 }
                 if (app.IsPlugin)
                 {
@@ -551,25 +596,59 @@ namespace Silverdash360.Services.Store
                 }
                 else
                 {
+                    if (app.IsDashLaunch)
+                    {
+                        // Again, now that the download is done: launch.ini may have changed meanwhile, and nothing is
+                        // put on the drive when there's no slot for it.
+                        CheckDashLaunch(app, target, takeSlot);
+                    }
                     MakeFolders(target.Substring(0, target.LastIndexOf('/')));
+                    string old = null;
                     if (StatOrNull(target) == null)
                     {
                         files.Rename(root, target);
                     }
                     else
                     {
-                        RemoveOldExecutable(app, target);
+                        old = OldExecutable(app, target);
+                        byte[] detailsBefore = ReadIfThere(target + "/" + ManifestName);
+                        if (old != null && !app.IsDashLaunch)
+                        {
+                            RemoveOld(app, target, old);
+                        }
                         MoveOver(root, target, result.InUse);
                         if (result.InUse.Count > 0)
                         {
                             Log.Write("Store: {0} kept as they were, in use: {1}", app.Id, string.Join(", ", result.InUse.ToArray()));
+                            // Not all of the new version is in: its details stay the old one's, so the update is still
+                            // offered, and isn't shown as done.
+                            if (detailsBefore != null)
+                            {
+                                using (Stream output = files.CreateStream(target + "/" + ManifestName))
+                                {
+                                    output.Write(detailsBefore, 0, detailsBefore.Length);
+                                }
+                            }
                         }
                     }
                     if (app.IsDashLaunch)
                     {
                         // Named in launch.ini once its file is in place: DashLaunch loads it as the console next starts.
-                        result.DashLaunchSlot = DashLaunch().AddPlugin(DashLaunchPath(app, target));
-                        Log.Write("Store: {0} is DashLaunch's plugin{1}", app.Id, result.DashLaunchSlot);
+                        // A new slot is taken only on the player's yes; an update keeps the slot it has, and a plugin
+                        // the player took out of launch.ini stays out.
+                        bool replaced = !result.InUse.Contains(app.Launch, StringComparer.OrdinalIgnoreCase);
+                        if (replaced)
+                        {
+                            string ini;
+                            result.DashLaunchSlot = DashLaunch().AddPlugin(DashLaunchPath(app, target), takeSlot, out ini);
+                            result.DashLaunchIni = ini;
+                            Log.Write("Store: {0} is DashLaunch's plugin{1} in {2}", app.Id, result.DashLaunchSlot, ini ?? "no launch.ini");
+                        }
+                        // Its file under the name before goes only now, when launch.ini no longer names it.
+                        if (old != null && replaced)
+                        {
+                            RemoveOld(app, target, old);
+                        }
                     }
                     else
                     {
@@ -613,7 +692,7 @@ namespace Silverdash360.Services.Store
 
         // Before anything is downloaded: a DashLaunch plugin needs the hard drive, a launch.ini to be named in, and
         // a slot of it: the one it has already, or a free one. Another plugin's slot is never taken.
-        private void CheckDashLaunch(StoreApp app, string target)
+        private void CheckDashLaunch(StoreApp app, string target, bool takeSlot)
         {
             Silverdash360.Services.DashLaunch.DashLaunchConfig config = DashLaunch();
             if (!Drives().Any(d => d.Name == "Hdd1") || DashLaunchPath(app, target) == null)
@@ -626,26 +705,57 @@ namespace Silverdash360.Services.Store
                 throw new IOException(Strings.Get("Store.DashLaunch.NoFile"));
             }
             Silverdash360.Services.DashLaunch.LaunchIni read = config.Load(ini);
-            if (Silverdash360.Services.DashLaunch.DashLaunchConfig.SlotIn(read, Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(target)) == 0 &&
+            if (takeSlot &&
+                Silverdash360.Services.DashLaunch.DashLaunchConfig.SlotIn(read, Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(target)) == 0 &&
                 Silverdash360.Services.DashLaunch.DashLaunchConfig.FreeSlot(read) == 0)
             {
                 throw new IOException(Strings.Get("Store.DashLaunch.NoSlot"));
             }
         }
 
-        // A package that is the executable itself replaces the one before it: when a release names its file anew
-        // (tube-0.4.6.xex, then tube-0.4.7.xex), the old file would stay beside the new and stay listed.
-        private void RemoveOldExecutable(StoreApp app, string target)
+        // A package that was the executable itself is replaced by the one after it: when a release names its file anew
+        // (tube-0.4.6.xex, then tube-0.4.7.xex), or comes as a zip from then on, the old file would stay beside the new
+        // and stay listed. The old install's file name, when the new one hasn't a file of that name; else null.
+        private string OldExecutable(StoreApp app, string target)
         {
-            InstalledApp before = app.Package.File != null ? ReadManifest(target) : null;
+            InstalledApp before = ReadManifest(target);
             string old = before != null ? JsonReader.String(StoreApp.Member(before.Manifest, "package") ?? new Dictionary<string, object>(), "file") : null;
             if (old == null || !ValidName(old) || string.Equals(old, app.Package.File, StringComparison.OrdinalIgnoreCase))
             {
+                return null;
+            }
+            return old;
+        }
+
+        private void RemoveOld(StoreApp app, string target, string old)
+        {
+            if (StatOrNull(target + "/" + old) != null && !MakeWay(target + "/" + old))
+            {
+                Log.Write("Store: {0}'s earlier executable {1} is in use and stays", app.Id, old);
                 return;
             }
-            DeleteIfThere(target + "/" + old);
             ExecutableScanner.SetAdded(target + "/" + old, null);
             Log.Write("Store: {0}'s earlier executable {1} removed", app.Id, old);
+        }
+
+        private byte[] ReadIfThere(string path)
+        {
+            try
+            {
+                return StatOrNull(path) != null ? files.ReadAllBytes(path) : null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        // A zip made by zipping a folder holds everything inside that one folder (FORMAT.md allows it): what's in it is
+        // the package's root.
+        private string Unwrapped(string root)
+        {
+            List<FileEntry> entries = files.List(root);
+            return entries.Count == 1 && entries[0].IsDirectory ? root + "/" + entries[0].Name : root;
         }
 
         /// <summary>The files in a folder and its subfolders, but for the store's details and art; paths gets each
@@ -1150,7 +1260,8 @@ namespace Silverdash360.Services.Store
             {
                 name = name.Replace(c, '_');
             }
-            if (name.Length <= MaxName)
+            // A PC's drives take long names, and an exe app's files are named by one another (a .NET app's DLLs).
+            if (name.Length <= MaxName || Silverdash360.Plugins.PluginRegistry.HotReload)
             {
                 return name;
             }

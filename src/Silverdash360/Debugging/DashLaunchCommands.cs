@@ -1,6 +1,7 @@
 // DashLaunch's settings (Services/DashLaunch) from the debug server: which launch.ini it reads, an option read or set,
 // and a check that a file is written back as it was.
 using System;
+using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using Silverdash360.Modules;
@@ -28,6 +29,8 @@ namespace Silverdash360.Debugging
             commands.Add("dashlaunch.get", "[option]", "An option's value in the launch.ini DashLaunch reads next, or every option's.", Get);
             commands.Add("dashlaunch.set", "<option> [value]", "Sets an option in that launch.ini (no value empties it); the file before is kept as launch.ini.bak.", Set);
             commands.Add("dashlaunch.create", "<drive>", "Makes a drive's launch.ini (Hdd1, Usb0..2) as a copy of the built-in one, or empty when there is none. Never over a file that's there.", Create);
+            commands.Add("dashlaunch.edit", "<file as base64> <name> <section> [value as base64]", "For tests: sets a name in a made-up launch.ini's text and gives the text after, as base64. Touches no file.", Edit);
+            commands.Add("dashlaunch.slots", "<file as base64> <plugin path as base64>", "For tests: the slot a made-up launch.ini has the plugin's file in, the slot it has its folder in, and its first free slot. Touches no file.", Slots);
             commands.Add("dashlaunch.roundtrip", "[path]", "Reads a launch.ini and says whether writing it would give the same bytes; writes nothing.", RoundTrip);
         }
 
@@ -82,6 +85,11 @@ namespace Silverdash360.Debugging
             {
                 return "true or false";
             }
+            // What the settings page asks about first needs its yes here too.
+            if (option.AskBefore == value && request.Arg(2, "") != "confirm")
+            {
+                return "the settings page asks before this: dashlaunch.set " + option.Key + " " + value + " confirm";
+            }
             Config.Set(path, option, value);
             return new Dictionary<string, object> { { "path", path }, { "value", DashLaunchConfig.ValueOf(Config.Load(path), option) } };
         }
@@ -91,6 +99,51 @@ namespace Silverdash360.Debugging
             string builtIn = Config.BuiltIn();
             string made = Config.Create(request.Arg(0, "drive", true), builtIn != null ? Config.Load(builtIn) : null);
             return new Dictionary<string, object> { { "path", made }, { "copyOf", builtIn } };
+        }
+
+        private static string Text(string base64)
+        {
+            return Encoding.GetEncoding("ISO-8859-1").GetString(Convert.FromBase64String(base64 ?? ""));
+        }
+
+        private object Edit(DebugRequest request)
+        {
+            byte[] bytes = Convert.FromBase64String(request.Arg(0, "file", true));
+            if (!LaunchIni.Readable(bytes))
+            {
+                return new Dictionary<string, object> { { "readable", false } };
+            }
+            LaunchIni ini = LaunchIni.Parse(bytes);
+            string name = request.Arg(1, "name", true);
+            string before = ini.Get(name);
+            string problem = null;
+            try
+            {
+                ini.Set(name, Text(request.Arg(3, "")), request.Arg(2, "section", true));
+            }
+            catch (ArgumentException e)
+            {
+                problem = e.Message;
+            }
+            return new Dictionary<string, object>
+            {
+                { "readable", true }, { "before", before }, { "after", ini.Get(name) }, { "problem", problem },
+                { "file", Convert.ToBase64String(ini.ToBytes()) },
+            };
+        }
+
+        private object Slots(DebugRequest request)
+        {
+            LaunchIni ini = LaunchIni.Parse(Convert.FromBase64String(request.Arg(0, "file", true)));
+            string path = Text(request.Arg(1, "path", true));
+            int cut = path.LastIndexOf('\\');
+            return new Dictionary<string, object>
+            {
+                { "slot", DashLaunchConfig.SlotOf(ini, path) },
+                { "folderSlot", cut > 0 ? DashLaunchConfig.SlotIn(ini, path.Substring(0, cut)) : 0 },
+                { "free", DashLaunchConfig.FreeSlot(ini) },
+                { "livestrong", DashLaunchConfig.ValueOf(ini, DashLaunchConfig.Option("livestrong")) },
+            };
         }
 
         private object RoundTrip(DebugRequest request)

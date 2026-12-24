@@ -370,7 +370,19 @@ namespace Silverdash360.Lists
                     {
                         Title = Strings.Format("Store.UpdateTo", app.Version),
                         Subtitle = Strings.Format("Store.InstalledVersion", installed.Version, PlaceOf(installed.Folder)),
-                        Run = store.Busy ? null : (Action)(() => Start(context, app, installed.Drive, false)),
+                        Run = store.Busy ? null : (Action)(() =>
+                        {
+                            // An item that has become a DashLaunch plugin isn't made one by an update: it's asked
+                            // about as a new one is (and the installer wants the old kind uninstalled first).
+                            if (app.IsDashLaunch && !StoreInstaller.IsPluginInstall(installed))
+                            {
+                                AskDashLaunch(context, app);
+                            }
+                            else
+                            {
+                                Start(context, app, installed.Drive, false);
+                            }
+                        }),
                         Dimmed = store.Busy,
                     });
                     break;
@@ -435,7 +447,7 @@ namespace Silverdash360.Lists
                         });
                     }
                 }
-                if (app.DashLaunchPlugin != null && !installed.Pending && !installed.Removing)
+                if (PluginFile(app) != null && !installed.Pending && !installed.Removing)
                 {
                     rows.Add(PluginRow(context, app, installed, changed));
                 }
@@ -562,7 +574,11 @@ namespace Silverdash360.Lists
             {
                 if (picked == "yes")
                 {
-                    Background.OnUi(() => Start(context, app, "Hdd1", true));
+                    Background.OnUi(() =>
+                    {
+                        context.Store.Installer.AllowDashLaunch(app.Id);
+                        Start(context, app, "Hdd1", true);
+                    });
                 }
                 return null;
             };
@@ -666,6 +682,15 @@ namespace Silverdash360.Lists
             }
             StoreApp app = updates[0];
             InstalledApp installed = context.Store.InstalledOf(app);
+            string asking = StoreInstaller.NeedsAsking(app, false, installed);
+            if (asking != null)
+            {
+                // Not without the player's yes on its own page; the rest are updated.
+                Log.Write("Store: {0} left out of the updates: {1}", app.Id, asking);
+                context.ShowStatus(Strings.Format("Store.Failed", app.Name, asking));
+                UpdateAll(context, updates.Skip(1).ToList());
+                return;
+            }
             context.Store.Install(app, installed != null ? installed.Drive : "Hdd1", delegate(StoreInstaller.Result result, string problem)
             {
                 if (problem != null)
@@ -695,8 +720,25 @@ namespace Silverdash360.Lists
             }
             if (app.IsDashLaunch)
             {
-                context.ShowStatus(result.DashLaunchSlot != 0 ? Strings.Format("Store.DashLaunch.Installed", app.Name, result.DashLaunchSlot)
-                    : Strings.Format("Store.DashLaunch.NotNamed", app.Name));
+                if (result.InUse.Count > 0)
+                {
+                    // The loaded file couldn't be replaced: the version before is still the one in place.
+                    context.ShowStatus(Strings.Format("Store.DashLaunch.InUse", app.Name));
+                }
+                else if (result.DashLaunchSlot == 0)
+                {
+                    context.ShowStatus(Strings.Format("Store.DashLaunch.NotNamed", app.Name));
+                }
+                else if (result.DashLaunchIni != null && !result.DashLaunchIni.StartsWith("/Hdd1/", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Named in a USB drive's launch.ini, the one DashLaunch reads while that drive is connected.
+                    context.ShowStatus(Strings.Format("Store.DashLaunch.InstalledOn", app.Name, result.DashLaunchSlot,
+                                                      result.DashLaunchIni.TrimStart('/').Replace("/", ":\\")));
+                }
+                else
+                {
+                    context.ShowStatus(Strings.Format("Store.DashLaunch.Installed", app.Name, result.DashLaunchSlot));
+                }
                 return;
             }
             if (app.IsPlugin)
@@ -764,11 +806,18 @@ namespace Silverdash360.Lists
         // package didn't have it.
         private static string PluginPath(DashboardContext context, StoreApp app, string folder)
         {
-            if (app.DashLaunchPlugin == null || context.Ftp.Files.Stat(folder + "/" + app.DashLaunchPlugin) == null)
+            string file = PluginFile(app);
+            if (file == null || context.Ftp.Files.Stat(folder + "/" + file) == null)
             {
                 return null;
             }
-            return DashLaunchConfig.ToDashLaunch(folder + "/" + app.DashLaunchPlugin);
+            return DashLaunchConfig.ToDashLaunch(folder + "/" + file);
+        }
+
+        // The file DashLaunch loads: a DashLaunch plugin's own, or the one an app comes with.
+        private static string PluginFile(StoreApp app)
+        {
+            return app.IsDashLaunch ? app.Launch : app.DashLaunchPlugin;
         }
 
         // The slot of launch.ini that names it, 0 when none does or there's no launch.ini.
@@ -823,7 +872,7 @@ namespace Silverdash360.Lists
                 for (int i = 1; i <= DashLaunchConfig.PluginSlots; i++)
                 {
                     string other = read.Get("plugin" + i) ?? "";
-                    if (other.EndsWith("\\" + app.DashLaunchPlugin, StringComparison.OrdinalIgnoreCase))
+                    if (other.EndsWith("\\" + PluginFile(app), StringComparison.OrdinalIgnoreCase))
                     {
                         context.ShowStatus(Strings.Format("Store.AppPlugin.Already", other, i));
                         return;

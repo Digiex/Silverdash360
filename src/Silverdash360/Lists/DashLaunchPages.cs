@@ -134,7 +134,20 @@ namespace Silverdash360.Lists
                         {
                             Title = Strings.Get(template != null ? "DashLaunch.MakeCopy" : "DashLaunch.MakeNew"),
                             Subtitle = Strings.Get(template != null ? "DashLaunch.MakeCopy.Detail" : "DashLaunch.Create.Detail"),
-                            Run = () => PickNewDrive(context, page, template),
+                            Run = () =>
+                            {
+                                // DashLaunch has settings this can't show (a built-in file that didn't read, or one
+                                // on a memory unit): an empty file on a drive would be read in their place.
+                                if (template == null && (builtIn != null || (running != null && running.IniOutOfReach)))
+                                {
+                                    Confirm(context, Strings.Get("DashLaunch.MakeNew"), Strings.Get("DashLaunch.Warn.Shadow"),
+                                            () => PickNewDrive(context, page, null));
+                                }
+                                else
+                                {
+                                    PickNewDrive(context, page, template);
+                                }
+                            },
                         });
                     }
                     if (template != null)
@@ -146,7 +159,7 @@ namespace Silverdash360.Lists
                 string active = found[0];
                 string note = found.Count > 1 ? Strings.Format("DashLaunch.File.Several", string.Join(", ", found.Skip(1).Select(Shown).ToArray())) : null;
                 // What it read as the console started, when that's another file than the one it reads next.
-                if (running != null && running.IniDevice >= 0 && !string.Equals("/" + running.IniDrive + "/" + DashLaunchConfig.FileName, active, StringComparison.OrdinalIgnoreCase))
+                if (running != null && (running.IniDrive != null || running.IniOutOfReach) && !string.Equals("/" + running.IniDrive + "/" + DashLaunchConfig.FileName, active, StringComparison.OrdinalIgnoreCase))
                 {
                     note = Strings.Get("DashLaunch.File.Other") + (note != null ? "  " + note : "");
                 }

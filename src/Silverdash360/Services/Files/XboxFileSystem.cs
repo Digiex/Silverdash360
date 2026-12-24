@@ -146,7 +146,7 @@ namespace Silverdash360.Services.Files
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                if (IsDriveRoot(path))
+                if (IsDriveRoot(path) && drive.StandardFolders.Length > 0)
                 {
                     // Only some folders of the drive can be reached.
                     return drive.StandardFolders.Where(f => Directory.Exists(folder.TrimEnd('/') + "/" + f))
