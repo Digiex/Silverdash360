@@ -57,9 +57,19 @@ namespace Silverdash360.Services.Sources
         /// </summary>
         public string CoverUrl;
 
+        public string BackgroundUrl;
+
         /// <summary>A packaged app's family name, which Microsoft's catalogue knows it by; the Xbox app's too, whose <see cref="Id"/> is a launcher's.</summary>
         public string CatalogId;
-        public string BackgroundUrl;
+
+        /// <summary>
+        /// Whether a packaged app came from the Microsoft Store, whose catalogue is then asked for its pictures
+        /// (PcOnlineArt). One installed from elsewhere isn't asked about: its name is nobody else's to know.
+        /// </summary>
+        public bool InCatalog;
+
+        /// <summary>The name is the game's folder's, as its launcher's records gave none: shown, but not searched for anywhere.</summary>
+        public bool NameIsFolder;
 
         /// <summary>A program whose icon Windows shows, when there's no <see cref="Icon"/>.</summary>
         public string IconProgram;
@@ -146,8 +156,9 @@ namespace Silverdash360.Services.Sources
 
     /// <summary>
     /// Somewhere games or apps come from on a PC: a store's launcher, read from the records it keeps on this PC of
-    /// what it installed (its files and the registry). Nothing is asked of the store, nobody is signed in, and nothing
-    /// of the launcher's is written.
+    /// what it installed (its files and the registry). Nobody is signed in, and nothing of the launcher's is written.
+    /// Finding the games asks nothing of any server; a cover the launcher doesn't keep on this PC is asked of the
+    /// store's servers afterwards, unless that's switched off (PcOnlineArt, which says what is sent).
     /// </summary>
     public interface IGameSource
     {

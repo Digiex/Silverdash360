@@ -26,9 +26,24 @@ namespace Silverdash360.Services
 
         // The sources' games as the scan last found them, by the path each is listed under.
         // Null before the sources have been asked: the library saved by the last run is shown before this run's scan,
-        // and its covers and what starts its games are the sources' to tell, so the first to ask reads them.
-        private static Dictionary<string, PcGame> games;
+        // and its covers and what starts its games are the sources' to tell, so the first to ask from a background
+        // thread reads them (GameOf); the UI thread never does, nor waits for a scan (GameNow).
+        // A scan builds its own list, with scanLock held so that there's one at a time, and puts it here when it's
+        // done: gamesLock is held only to put one in place.
+        private static volatile Dictionary<string, PcGame> games;
         private static readonly object gamesLock = new object();
+        private static readonly object scanLock = new object();
+        private static volatile bool scanning;
+
+        // The packaged apps as the file browser last listed them, by the path each is listed under there, so that
+        // starting one from the list reads no package again.
+        private static volatile Dictionary<string, PcGame> listedApps = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Whether the sources have been asked this run: before that, GameNow knows no game.</summary>
+        public static bool IsScanned { get { return games != null; } }
+
+        /// <summary>Whether the sources are being asked now.</summary>
+        public static bool IsScanning { get { return scanning; } }
 
         /// <summary>How many games and apps each source gave the last scan, by its id; null before the first.</summary>
         public static GameSources.Found LastFound { get; private set; }
@@ -54,47 +69,75 @@ namespace Silverdash360.Services
             return name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase);
         }
 
-        /// <summary>The source's game an item of the library is, with how it's started and its pictures; null for a program or shortcut the user added.</summary>
+        /// <summary>
+        /// The source's game an item of the library is, with how it's started and its pictures; null for a program or
+        /// shortcut the user added. Before the first scan of a run this waits for it, or asks the sources itself: for
+        /// background threads only. The UI thread asks GameNow.
+        /// </summary>
         public static PcGame GameOf(ExecutableItem item)
         {
             if (item == null || item.Path == null)
             {
                 return null;
             }
-            Dictionary<string, PcGame> now;
-            lock (gamesLock)
-            {
-                if (games == null)
-                {
-                    Collect();
-                }
-                now = games;
-            }
-            PcGame game;
-            return now.TryGetValue(item.Path, out game) ? game : null;
+            return Find(Scanned(), item.Path);
         }
 
-        /// <summary>A source's game by the source's id and the game's there, as the last scan found it; null for none.</summary>
+        /// <summary>
+        /// The same without waiting or reading anything, for the UI thread: null too while the first scan of a run
+        /// isn't done (IsScanned), when an item of a source (IsSourceItem) isn't known yet.
+        /// </summary>
+        public static PcGame GameNow(ExecutableItem item)
+        {
+            Dictionary<string, PcGame> now = games;
+            return item == null || item.Path == null || now == null ? null : Find(now, item.Path);
+        }
+
+        private static PcGame Find(Dictionary<string, PcGame> now, string path)
+        {
+            PcGame game;
+            return now.TryGetValue(path, out game) || listedApps.TryGetValue(path, out game) ? game : null;
+        }
+
+        /// <summary>Whether the library lists an item as a source's game, under the source's name, rather than as a file on a drive.</summary>
+        public static bool IsSourceItem(ExecutableItem item)
+        {
+            if (item == null || item.Path == null)
+            {
+                return false;
+            }
+            string drive = item.Path.TrimStart('/').Split('/')[0];
+            return GameSources.All.Any(s => string.Equals(drive, DriveOf(s), StringComparison.OrdinalIgnoreCase));
+        }
+
+        // The games of the last scan; the first of a run is waited for, or made here.
+        private static Dictionary<string, PcGame> Scanned()
+        {
+            Dictionary<string, PcGame> now = games;
+            if (now == null)
+            {
+                lock (scanLock)
+                {
+                    if (games == null)
+                    {
+                        Collect();
+                    }
+                    now = games;
+                }
+            }
+            return now;
+        }
+
+        /// <summary>A source's game by the source's id and the game's there, as the last scan found it; null for none. Not for the UI thread.</summary>
         public static PcGame Find(string source, string id)
         {
-            GameOf(new ExecutableItem { Path = "/" });
-            lock (gamesLock)
-            {
-                return games.Values.FirstOrDefault(g => g.Source == source && string.Equals(g.Id, id, StringComparison.OrdinalIgnoreCase));
-            }
+            return Scanned().Values.FirstOrDefault(g => g.Source == source && string.Equals(g.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>The sources' games as the last scan found them.</summary>
+        /// <summary>The sources' games as the last scan found them. Not for the UI thread.</summary>
         public static List<PcGame> Games
         {
-            get
-            {
-                GameOf(new ExecutableItem { Path = "/" });
-                lock (gamesLock)
-                {
-                    return games.Values.ToList();
-                }
-            }
+            get { return Scanned().Values.ToList(); }
         }
 
         /// <summary>
@@ -124,7 +167,17 @@ namespace Silverdash360.Services
             string family = path.Substring(StoreAppsPath.Length + 1);
             PcEnvironment pc = PcEnvironment.Current;
             StorePackage package = StorePackages.All(pc).FirstOrDefault(p => string.Equals(p.FamilyName, family, StringComparison.OrdinalIgnoreCase));
-            return package != null ? StoreAppsSource.Game(pc, GameSources.Find("store"), package, app) : null;
+            return package != null ? StoreGame(pc, package, app) : null;
+        }
+
+        // A packaged app that no scan of the sources listed, with the title ID it's known by: the same as a scan
+        // would give it, so what's set for it stays if the Microsoft Store source comes to list it.
+        private static PcGame StoreGame(PcEnvironment pc, StorePackage package, bool app)
+        {
+            IGameSource store = GameSources.Find("store");
+            PcGame game = StoreAppsSource.Game(pc, store, package, app);
+            game.TitleId = PcTitles.Of(store.Prefix, game.Id);
+            return game;
         }
 
         /// <summary>Every packaged app with a place in the Start menu, by name. Reads the packages: not for the UI thread.</summary>
@@ -132,75 +185,107 @@ namespace Silverdash360.Services
         {
             PcEnvironment pc = PcEnvironment.Current;
             List<StoreApp> apps = new List<StoreApp>();
+            Dictionary<string, PcGame> listed = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
             foreach (StorePackage package in StorePackages.All(pc))
             {
-                PcGame game = StoreAppsSource.Game(pc, GameSources.Find("store"), package, true);
+                PcGame game = StoreGame(pc, package, true);
                 if (!string.IsNullOrWhiteSpace(game.Name) && !game.Name.StartsWith("ms-resource:", StringComparison.OrdinalIgnoreCase))
                 {
-                    apps.Add(new StoreApp { Name = game.Name, Path = StoreAppsPath + "/" + package.FamilyName, Icon = game.Icon });
+                    string path = StoreAppsPath + "/" + package.FamilyName;
+                    apps.Add(new StoreApp { Name = game.Name, Path = path, Icon = game.Icon });
+                    // By both paths: the one it's listed under here, and the one the library would list it under.
+                    listed[path] = game;
+                    listed[OfSource(game).Path] = game;
                 }
             }
+            listedApps = listed;
             return apps.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
-        /// <summary>A packaged app by its path in the file browser, as it's started from there; null for none.</summary>
+        /// <summary>
+        /// A packaged app by its path in the file browser, as it's started from there; null for none. One the file
+        /// browser listed (StoreApps) is known without reading anything, as the UI thread asks; another is looked
+        /// for among the packages.
+        /// </summary>
         public static ExecutableItem StoreItem(string path)
         {
-            PcGame game = StoreGame(path, true);
-            if (game == null)
+            PcGame game;
+            if (!listedApps.TryGetValue(path, out game))
             {
-                return null;
-            }
-            ExecutableItem item = OfSource(game);
-            lock (gamesLock)
-            {
-                if (games != null && !games.ContainsKey(item.Path))
+                game = StoreGame(path, true);
+                if (game == null)
+                {
+                    return null;
+                }
+                lock (gamesLock)
                 {
                     // Known from here on, so that it starts as its package wants.
-                    games = new Dictionary<string, PcGame>(games, StringComparer.OrdinalIgnoreCase) { { item.Path, game } };
+                    listedApps = new Dictionary<string, PcGame>(listedApps, StringComparer.OrdinalIgnoreCase) { [path] = game, [OfSource(game).Path] = game };
                 }
             }
-            return item;
+            return OfSource(game);
         }
 
-        // Asks the sources for their games, which GameOf then knows; the items the library lists them as.
+        // Asks the sources for their games, which GameOf then knows; the items the library lists them as. The list
+        // in use stays in place until this one is whole, so nothing that asks about a game waits for a scan.
         private static List<ExecutableItem> Collect()
         {
-            lock (gamesLock)
+            lock (scanLock)
             {
-                List<ExecutableItem> found = new List<ExecutableItem>();
-                GameSources.Found sources = GameSources.Collect(PcEnvironment.Current, GameSources.IsOn);
-                Dictionary<string, PcGame> byPath = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
-                foreach (PcGame game in sources.Games)
+                scanning = true;
+                try
                 {
-                    ExecutableItem item = OfSource(game);
-                    byPath[item.Path] = game;
-                    found.Add(item);
-                }
-                // The packaged apps the user added from the file browser, which no source took for a game or a TV app.
-                foreach (KeyValuePair<string, string> added in Added().Where(a => IsStoreApp(a.Key)))
-                {
-                    try
+                    PcEnvironment pc = PcEnvironment.Current;
+                    pc.Pace();
+                    List<ExecutableItem> found = new List<ExecutableItem>();
+                    GameSources.Found sources = GameSources.Collect(pc, GameSources.IsOn);
+                    Dictionary<string, PcGame> byPath = new Dictionary<string, PcGame>(StringComparer.OrdinalIgnoreCase);
+                    foreach (PcGame game in sources.Games)
                     {
-                        PcGame game = StoreGame(added.Key, string.Equals(added.Value, "Apps", StringComparison.OrdinalIgnoreCase));
-                        ExecutableItem item = game != null ? OfSource(game) : null;
-                        if (item != null && !byPath.ContainsKey(item.Path))
+                        ExecutableItem item = OfSource(game);
+                        if (byPath.ContainsKey(item.Path))
                         {
-                            byPath[item.Path] = game;
-                            found.Add(item);
+                            // Two IDs of one source that differ only in what a path can't have.
+                            item.Path = item.Path + "~" + game.TitleId.ToString("X8");
+                        }
+                        byPath[item.Path] = game;
+                        found.Add(item);
+                    }
+                    // The packaged apps the user added from the file browser. One that a source lists too (a game of
+                    // the Xbox app's, an app for a TV, the Xbox app itself) is that source's, and listed once.
+                    HashSet<string> packaged = new HashSet<string>(sources.Games.Where(g => g.CatalogId != null).Select(g => g.CatalogId), StringComparer.OrdinalIgnoreCase);
+                    foreach (KeyValuePair<string, string> added in Added().Where(a => IsStoreApp(a.Key)))
+                    {
+                        try
+                        {
+                            PcGame game = StoreGame(added.Key, string.Equals(added.Value, "Apps", StringComparison.OrdinalIgnoreCase));
+                            ExecutableItem item = game != null && packaged.Add(game.CatalogId) ? OfSource(game) : null;
+                            if (item != null && !byPath.ContainsKey(item.Path))
+                            {
+                                byPath[item.Path] = game;
+                                found.Add(item);
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            Log.Write("Library: an added packaged app unreadable: {0}", e.Message);
                         }
                     }
-                    catch (Exception e)
+                    HashSet<string> installed = new HashSet<string>(GameSources.All.Where(s => s.IsInstalled(pc)).Select(s => s.Id));
+                    lock (gamesLock)
                     {
-                        Log.Write("Library: an added packaged app unreadable: {0}", e.Message);
+                        games = byPath;
+                        LastFound = sources;
+                        LastInstalled = installed;
                     }
+                    Log.Write("Library: {0}; {1} left out as another source's",
+                              string.Join(", ", sources.Counts.Where(c => c.Value > 0).Select(c => c.Value + " from " + c.Key).ToArray()), sources.Duplicates);
+                    return found;
                 }
-                games = byPath;
-                LastFound = sources;
-                LastInstalled = new HashSet<string>(GameSources.All.Where(s => s.IsInstalled(PcEnvironment.Current)).Select(s => s.Id));
-                Log.Write("Library: {0}; {1} left out as another source's",
-                          string.Join(", ", sources.Counts.Where(c => c.Value > 0).Select(c => c.Value + " from " + c.Key).ToArray()), sources.Duplicates);
-                return found;
+                finally
+                {
+                    scanning = false;
+                }
             }
         }
 
@@ -227,7 +312,7 @@ namespace Silverdash360.Services
         private static ExecutableItem OfSource(PcGame game)
         {
             IGameSource source = GameSources.Find(game.Source);
-            string drive = source != null ? source.Name.Replace('/', '-') : game.Source;
+            string drive = source != null ? DriveOf(source) : game.Source;
             System.Text.StringBuilder id = new System.Text.StringBuilder();
             foreach (char c in game.Id)
             {
@@ -249,6 +334,12 @@ namespace Silverdash360.Services
                 Size = game.Size,
                 Modified = game.Updated,
             };
+        }
+
+        // What a source's games are listed under, as a drive would be.
+        private static string DriveOf(IGameSource source)
+        {
+            return source.Name.Replace('/', '-');
         }
 
         private void AddFile(string path, string collection, HashSet<string> listed, List<ExecutableItem> found)

@@ -133,6 +133,28 @@ namespace Silverdash360.Services.Sources
 
         /// <summary>The keys Windows lists installed programs under, for all users and for this one.</summary>
         /// <summary>Where a store's catalogue or pictures are asked for (PcOnlineArt), by a name: the usual address on a PC.</summary>
+        // The stores' own servers, by the ends of their names: the catalogues asked about a game, and where the
+        // pictures they and Epic's launcher name are.
+        private static readonly string[] ArtServers =
+        {
+            "microsoft.com", "s-microsoft.com", "gog.com", "gog-statics.com", "steampowered.com", "steamstatic.com", "epicgames.com",
+        };
+
+        /// <summary>
+        /// Whether a cover may be asked for at an address: only by https, and only of the stores' own servers,
+        /// whatever a launcher's records or a server's answer name.
+        /// </summary>
+        public virtual bool MayFetch(Uri address)
+        {
+            return address.Scheme == Uri.UriSchemeHttps &&
+                   ArtServers.Any(s => string.Equals(address.Host, s, StringComparison.OrdinalIgnoreCase) || address.Host.EndsWith("." + s, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>Called as a scan of the sources starts: nothing on a PC; the tests' fixture can make a scan take its time.</summary>
+        public virtual void Pace()
+        {
+        }
+
         public virtual string Endpoint(string name, string usual)
         {
             return usual;
@@ -255,6 +277,25 @@ namespace Silverdash360.Services.Sources
                 }
             }
             return "http://127.0.0.1:9/none/";
+        }
+
+        // The tests' own server too, which is on this PC and named in endpoints.txt.
+        public override bool MayFetch(Uri address)
+        {
+            string file = Path.Combine(root, "endpoints.txt");
+            return base.MayFetch(address) ||
+                   (address.IsLoopback && File.Exists(file) && File.ReadAllLines(file).Any(l => l.Contains("\t" + address.GetLeftPart(UriPartial.Authority) + "/")));
+        }
+
+        // scan-delay.txt: how many milliseconds a scan takes, for the tests of what goes on meanwhile.
+        public override void Pace()
+        {
+            string file = Path.Combine(root, "scan-delay.txt");
+            int ms;
+            if (File.Exists(file) && int.TryParse(File.ReadAllText(file).Trim(), out ms) && ms > 0)
+            {
+                System.Threading.Thread.Sleep(Math.Min(ms, 30000));
+            }
         }
 
         public override string Resource(string indirect)

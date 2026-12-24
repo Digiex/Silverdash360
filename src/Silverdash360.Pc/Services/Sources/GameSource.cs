@@ -37,9 +37,20 @@ namespace Silverdash360.Services.Sources
             return launchers;
         }
 
+        /// <summary>
+        /// Changes when something is installed or removed. Asked each time the window is back in front, so it reads
+        /// names of registry keys and no more: here the programs Windows lists as installed, which is where the
+        /// sources without a list of their own find their games.
+        /// </summary>
         public virtual string Stamp(PcEnvironment pc)
         {
-            return string.Join("|", Games(pc).Select(g => g.Id).OrderBy(i => i, StringComparer.Ordinal).ToArray());
+            return KeysStamp(pc, PcEnvironment.UninstallKeys);
+        }
+
+        /// <summary>The names of the keys under some registry keys, as a stamp.</summary>
+        protected static string KeysStamp(PcEnvironment pc, params string[] keys)
+        {
+            return string.Join("|", keys.SelectMany(k => pc.RegistryKeys(k).OrderBy(n => n, StringComparer.OrdinalIgnoreCase)).ToArray());
         }
 
         /// <summary>A program in a folder, when both are there; else null.</summary>

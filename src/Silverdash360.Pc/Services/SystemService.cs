@@ -76,8 +76,10 @@ namespace Silverdash360.Services
         /// <summary>Whether the user's parameters can be passed to a game or app: to a program, a shortcut, and the sources' games whose launcher takes them.</summary>
         public static bool TakesParameters(ExecutableItem executable)
         {
-            PcGame game = ExecutableScanner.GameOf(executable);
-            return game == null || game.TakesParameters;
+            // Asked on the UI thread, for a title's menu: without waiting for a scan. A source's game that the first
+            // scan of a run hasn't found yet takes none until it's known.
+            PcGame game = ExecutableScanner.GameNow(executable);
+            return game != null ? game.TakesParameters : !ExecutableScanner.IsSourceItem(executable);
         }
 
         /// <summary>What was last started, or with --dry-run would have been: the program or address, a tab and its arguments. For the tests.</summary>
@@ -95,17 +97,18 @@ namespace Silverdash360.Services
             startedPath = path;
             startedAt = Environment.TickCount64;
             uint titleId = executable.TitleId != 0 ? executable.TitleId : PcTitles.OfFile(executable.Path);
-            ProcessStartInfo start = StartInfo(executable, parameters);
-            LastStarted = start.FileName + "\t" + start.Arguments;
-            Log.Write("Launching {0} {1}{2}", start.FileName, start.Arguments, PcOptions.DryRun ? " (dry run: not started)" : "");
-            // An address is the launcher's to answer; a program has to be there.
-            if (PcGame.IsFile(start.FileName) && !File.Exists(start.FileName))
-            {
-                startedPath = null;
-                return Strings.Format("System.Launch.Failed", executable.Name);
-            }
             return OnShell(executable.Name, () =>
             {
+                // On the shell's thread, not the UI thread: how a source's game starts is the scan's to tell, and
+                // before the first scan of a run is done this waits for it.
+                ProcessStartInfo start = StartInfo(executable, parameters);
+                LastStarted = start.FileName + "\t" + start.Arguments;
+                Log.Write("Launching {0} {1}{2}", start.FileName, start.Arguments, PcOptions.DryRun ? " (dry run: not started)" : "");
+                // An address is the launcher's to answer; a program has to be there.
+                if (PcGame.IsFile(start.FileName) && !File.Exists(start.FileName))
+                {
+                    throw new FileNotFoundException("The program isn't there", start.FileName);
+                }
                 if (!PcOptions.DryRun)
                 {
                     using (Process.Start(start))
@@ -113,7 +116,7 @@ namespace Silverdash360.Services
                     }
                 }
                 PcTitles.Played(titleId);
-            });
+            }, ExecutableScanner.IsScanned || !ExecutableScanner.IsSourceItem(executable) ? AnswerMs : 0);
         }
 
         /// <summary>Opens a file, such as a picture or a video, in the program Windows has for it; as Launch answers.</summary>
@@ -128,12 +131,13 @@ namespace Silverdash360.Services
                     {
                     }
                 }
-            });
+            }, AnswerMs);
         }
 
         // Windows' shell can take its time, as while it asks whether a program may change the PC: on a thread of its own,
-        // a single-threaded apartment as shell extensions want, with the window still drawn.
-        private string OnShell(string name, Action start)
+        // a single-threaded apartment as shell extensions want, with the window still drawn. A start that fails within
+        // waitMs is said by the answer; one that's known to wait first (for a scan) isn't waited for at all.
+        private string OnShell(string name, Action start, int waitMs)
         {
             string error = null;
             bool answered = false;
@@ -177,7 +181,7 @@ namespace Silverdash360.Services
                 thread.Start();
                 if (!answered)
                 {
-                    Monitor.Wait(answer, AnswerMs);
+                    Monitor.Wait(answer, waitMs);
                 }
                 answered = true;
                 if (error != null)

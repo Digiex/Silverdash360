@@ -29,6 +29,15 @@ public static partial class Program
         {
             Services.Sources.PcEnvironment.Current = new Services.Sources.FixtureEnvironment(PcOptions.SourcesFolder);
         }
+        try
+        {
+            // What's written out (the log's lines, --list-sources) names games and folders in any alphabet.
+            Console.OutputEncoding = new System.Text.UTF8Encoding(false);
+        }
+        catch (Exception)
+        {
+            // Nowhere to write to.
+        }
         if (PcOptions.ListSources != null)
         {
             return ListSources(PcOptions.ListSources == "names");
