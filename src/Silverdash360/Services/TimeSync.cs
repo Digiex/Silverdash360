@@ -18,7 +18,10 @@ namespace Silverdash360.Services
         public const string Server = "time.windows.com";
         private const int Port = 123;
         private const string EnabledSetting = "clock.sync";
-        private const int Attempts = 3;
+        // Tries, and the wait before each after the first (ms), doubling: a little over two minutes in all, as the
+        // dashboard can start before the network is up, when even the server's name can't be looked up.
+        private const int Attempts = 7;
+        private const int FirstRetryWaitMs = 2000;
         private const int ReplyWaitMs = 3000;
         // Seconds from 1601, FILETIME's epoch, to 1900, NTP's.
         private const long SecondsFrom1601To1900 = 9435484800L;
@@ -86,13 +89,21 @@ namespace Silverdash360.Services
         // The server's time, then the clock set to it; on a worker thread.
         private static DateTime Sync()
         {
-            System.Net.IPAddress ip = NetSockets.Resolve(Server);
             Exception last = null;
             for (int attempt = 0; attempt < Attempts; attempt++)
             {
+                if (attempt > 0)
+                {
+                    System.Threading.Thread.Sleep(FirstRetryWaitMs << (attempt - 1));
+                    if (!ClockIsWrong)
+                    {
+                        throw new InvalidOperationException("something else set the clock meanwhile");
+                    }
+                }
                 try
                 {
-                    DateTime now = Ask(ip);
+                    // Looked up each time: it fails too while the network isn't up.
+                    DateTime now = Ask(NetSockets.Resolve(Server));
                     if (now < Built)
                     {
                         throw new InvalidOperationException("the server's time, " + now.ToString("u") + ", is older than the build");
@@ -116,22 +127,49 @@ namespace Silverdash360.Services
                 // A client's request: no leap warning, version 3, mode 3 (client); the rest zero.
                 byte[] request = new byte[48];
                 request[0] = 0x1B;
-                int sent = Environment.TickCount;
+                // The request's transmit time is any number: the server sends it back as the answer's originate
+                // time, which tells its answer to this request from anything else sent to the port.
+                byte[] sentAs = new byte[8];
+                new Random().NextBytes(sentAs);
+                Buffer.BlockCopy(sentAs, 0, request, 40, 8);
+                long sent = Environment.TickCount64;
                 socket.SendTo(request, new System.Net.IPEndPoint(ip, Port));
-                if (!socket.WaitReadable(ReplyWaitMs))
+                int length;
+                while (true)
                 {
-                    throw new TimeoutException("no answer in " + ReplyWaitMs + " ms");
+                    int left = (int)(sent + ReplyWaitMs - Environment.TickCount64);
+                    if (left <= 0 || !socket.WaitReadable(left))
+                    {
+                        throw new TimeoutException("no answer in " + ReplyWaitMs + " ms");
+                    }
+                    System.Net.EndPoint from = new System.Net.IPEndPoint(System.Net.IPAddress.Any, 0);
+                    length = socket.ReceiveFrom(reply, ref from);
+                    bool ours = length >= 48;
+                    for (int i = 0; ours && i < 8; i++)
+                    {
+                        ours = reply[24 + i] == sentAs[i];
+                    }
+                    if (ours)
+                    {
+                        break;
+                    }
+                    // Someone else's datagram, or an answer to an earlier try: the wait goes on.
                 }
-                System.Net.EndPoint from = new System.Net.IPEndPoint(System.Net.IPAddress.Any, 0);
-                int length = socket.ReceiveFrom(reply, ref from);
-                int roundTrip = Environment.TickCount - sent;
+                int roundTrip = (int)(Environment.TickCount64 - sent);
                 byte mode = (byte)(reply[0] & 7), stratum = reply[1];
                 // The transmit time: seconds from 1900, then a 32-bit fraction.
-                uint seconds = BigEndian.U32(reply, 40), fraction = BigEndian.U32(reply, 44);
-                if (length < 48 || mode != 4 || stratum == 0 || stratum > 15 || seconds == 0)
+                long seconds = BigEndian.U32(reply, 40);
+                uint fraction = BigEndian.U32(reply, 44);
+                if (mode != 4 || stratum == 0 || stratum > 15 || seconds == 0)
                 {
                     throw new InvalidOperationException(string.Format(
                         "not a server's answer ({0} bytes, mode {1}, stratum {2})", length, mode, stratum));
+                }
+                // The seconds wrap in 2036. This build is from after 1968, so a count in the lower half is from after
+                // the wrap.
+                if (seconds < 0x80000000L)
+                {
+                    seconds += 1L << 32;
                 }
                 long ticks = (SecondsFrom1601To1900 + seconds) * TimeSpan.TicksPerSecond +
                     (long)((ulong)fraction * TimeSpan.TicksPerSecond >> 32);

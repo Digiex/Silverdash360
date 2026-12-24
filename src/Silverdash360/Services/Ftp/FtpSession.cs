@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
+using Silverdash360.Core;
 using Silverdash360.Native;
 using Silverdash360.Services.Files;
 using Silverlight360;
@@ -23,12 +24,27 @@ namespace Silverdash360.Services.Ftp
         private const int WriteSize = 0x40000;
         /// <summary>How long to wait for a data connection, in milliseconds.</summary>
         private const int DataTimeout = 30000;
+        /// <summary>How long an upload waits for its sender's next bytes, in milliseconds.</summary>
+        private const int StallTimeout = 120000;
+        // How long a client may send no command before it's dropped (ms), so one that vanished doesn't hold a thread
+        // and a socket for ever. Not counted while a transfer runs: the session reads no commands then.
+        private const int IdleTimeout = 15 * 60 * 1000;
+        private const int LoginTimeout = 60 * 1000;
+        // Wrong passwords before the session is closed, and the wait before each is answered (ms).
+        private const int LoginTries = 3;
+        private const int WrongPasswordDelay = 2000;
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 
         private readonly FtpServer server;
         private readonly Socket control;
         private readonly byte[] input = new byte[1024];
         private readonly StringBuilder pending = new StringBuilder();
+        // Keeps the bytes of a character split between two receives.
+        private readonly Decoder decoder = Encoding.UTF8.GetDecoder();
+        private readonly char[] decoded = new char[Encoding.UTF8.GetMaxCharCount(1024)];
+        // The client's address as a number, 0 when it's unknown.
+        private readonly uint peer;
+        private int wrongPasswords;
         private Socket passive;
         private uint activeAddress;
         private int activePort;
@@ -43,6 +59,20 @@ namespace Silverdash360.Services.Ftp
         {
             this.server = server;
             this.control = control;
+            peer = PeerOf(control);
+        }
+
+        private static uint PeerOf(Socket socket)
+        {
+            try
+            {
+                System.Net.IPEndPoint remote = socket.RemoteEndPoint as System.Net.IPEndPoint;
+                return remote != null ? NetSockets.ToNumber(remote.Address) : 0;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
         }
 
         private XboxFileSystem Files { get { return server.Files; } }
@@ -101,15 +131,34 @@ namespace Silverdash360.Services.Ftp
                     Reply(331, "Password, please.");
                     return;
                 case "PASS":
-                    loggedIn = (user == server.UserName && argument == server.Password) ||
-                               (server.AllowsAnonymous && string.Equals(user, FtpServer.AnonymousUserName, StringComparison.OrdinalIgnoreCase));
+                    // Anonymous, while it's allowed, takes any password and is never held up or locked out.
+                    bool lockedOut = false;
+                    loggedIn = server.AllowsAnonymous && string.Equals(user, FtpServer.AnonymousUserName, StringComparison.OrdinalIgnoreCase);
+                    if (!loggedIn)
+                    {
+                        lockedOut = server.IsLockedOut(peer);
+                        loggedIn = !lockedOut && user == server.UserName && argument == server.Password;
+                        if (loggedIn)
+                        {
+                            server.NoteLogin(peer);
+                        }
+                    }
                     if (loggedIn)
                     {
                         Reply(230, "Logged in.");
+                        return;
                     }
-                    else
+                    // A wrong one is answered late, a few end the session and more lock the address out for a
+                    // while: the password is short, and guessing it must take longer than anyone would wait.
+                    if (!lockedOut)
                     {
-                        Reply(530, "Wrong user or password. They're in the dashboard's settings.");
+                        server.NoteFailedLogin(peer);
+                    }
+                    Thread.Sleep(WrongPasswordDelay);
+                    Reply(530, "Wrong user or password. They're in the dashboard's settings.");
+                    if (++wrongPasswords >= LoginTries)
+                    {
+                        closed = true;
                     }
                     return;
                 case "QUIT":
@@ -193,7 +242,13 @@ namespace Silverdash360.Services.Ftp
                     }
                     break;
                 case "REST":
-                    restartAt = long.Parse(argument, Invariant);
+                    long restart;
+                    if (!long.TryParse(argument.Trim(), NumberStyles.Integer, Invariant, out restart) || restart < 0)
+                    {
+                        Reply(501, "That isn't an offset.");
+                        break;
+                    }
+                    restartAt = restart;
                     Reply(350, "Restarting at " + restartAt + ".");
                     break;
                 case "RETR":
@@ -328,6 +383,13 @@ namespace Silverdash360.Services.Ftp
                     activeAddress = ParseAddress(parts);
                     activePort = int.Parse(parts[4], Invariant) << 8 | int.Parse(parts[5], Invariant);
                 }
+                // Only back to the client itself, not to whatever address it names.
+                if (peer != 0 && activeAddress != peer)
+                {
+                    activePort = 0;
+                    Reply(501, "Only to your own address.");
+                    return;
+                }
                 Reply(200, "OK.");
             }
             catch (Exception)
@@ -363,7 +425,16 @@ namespace Silverdash360.Services.Ftp
                         Reply(425, "The data connection didn't arrive.");
                         return null;
                     }
-                    return passive.AcceptWaiting(() => closed);
+                    Socket accepted = passive.AcceptWaiting(() => closed);
+                    // The client's own connection only: another host that found the port first isn't it.
+                    uint from = accepted != null ? PeerOf(accepted) : 0;
+                    if (accepted != null && peer != 0 && from != 0 && from != peer)
+                    {
+                        accepted.Dispose();
+                        Reply(425, "The data connection came from another address.");
+                        return null;
+                    }
+                    return accepted;
                 }
                 return NetSockets.Connect(NetSockets.FromNumber(activeAddress), activePort);
             }
@@ -450,19 +521,22 @@ namespace Silverdash360.Services.Ftp
                 FileEntry entry = Files.Stat(path);
                 start = entry != null && !entry.IsDirectory ? entry.Size : 0;
             }
+            // Whether the file can be written at all is found out first, without emptying it, so that the client is
+            // told why before it starts sending.
+            using (Files.OpenWrite(path, true))
+            {
+            }
+            // Then the data connection: opening the file to empty it is for a transfer that has started.
+            Socket data = OpenData();
+            if (data == null)
+            {
+                return;
+            }
+            using (data)
             using (KernelFile file = Files.OpenWrite(path, start > 0))
             {
-                Socket data = OpenData();
-                if (data == null)
-                {
-                    return;
-                }
-                long received;
                 int longestWait;
-                using (data)
-                {
-                    received = Receive(data, file, start, () => closed, out longestWait);
-                }
+                long received = Receive(data, file, start, () => closed, out longestWait, StallTimeout);
                 server.Report("FTP received {0} ({1} bytes)", path, received);
             }
             Reply(226, "Received.");
@@ -474,9 +548,11 @@ namespace Silverdash360.Services.Ftp
         /// WriteSize at a time, so two uploads at once seek between their files less often (9.4 MB/s together with
         /// 64 KB writes, 11.3, the link, with 256 KB), and on a thread of its own, so receiving goes on meanwhile: a
         /// receive gives one window, the title's 63 KB, and a window not read while a write ran stopped the sender
-        /// (one upload 10.0 MB/s with the writes in line, 11.3 without; the devkit, 2026-12-12).
+        /// (one upload 10.0 MB/s with the writes in line, 11.3 without; the devkit, 2026-12-12). With stallMs, a
+        /// sender that sends nothing for that long ends it with an IOException (-1: it waits for ever).
         /// </summary>
-        internal static long Receive(Socket data, KernelFile file, long offset, Func<bool> stop, out int longestWait)
+        internal static long Receive(Socket data, KernelFile file, long offset, Func<bool> stop, out int longestWait,
+                                     int stallMs = -1)
         {
             longestWait = 0;
             object sync = new object();
@@ -546,7 +622,7 @@ namespace Silverdash360.Services.Ftp
                     if (!stop())
                     {
                         long asked = Environment.TickCount64;
-                        received = data.ReceiveWaiting(buffers[current].Bytes, filled, WriteSize - filled, stop);
+                        received = data.ReceiveWaiting(buffers[current].Bytes, filled, WriteSize - filled, stop, stallMs);
                         longestWait = (int)Math.Max(longestWait, Environment.TickCount64 - asked);
                     }
                     ended = received <= 0;
@@ -599,12 +675,28 @@ namespace Silverdash360.Services.Ftp
                 {
                     return null;
                 }
+                if (!control.WaitReadable(loggedIn ? IdleTimeout : LoginTimeout, () => closed))
+                {
+                    if (!closed)
+                    {
+                        Log.Write("FTP: a client sent nothing for a while and is dropped");
+                        try
+                        {
+                            Reply(421, "Idle for too long. Bye.");
+                        }
+                        catch (IOException)
+                        {
+                            // It has gone already.
+                        }
+                    }
+                    return null;
+                }
                 int received = control.ReceiveWaiting(input, 0, input.Length, () => closed);
                 if (received == 0)
                 {
                     return null;
                 }
-                pending.Append(Encoding.UTF8.GetString(input, 0, received));
+                pending.Append(decoded, 0, decoder.GetChars(input, 0, received, decoded, 0));
             }
         }
     }

@@ -59,6 +59,7 @@ namespace Silverdash360.Services.Media
                 socket.SendTo(search, group);
                 socket.SendTo(search, group);
                 int deadline = Environment.TickCount + milliseconds;
+                int failed = 0;
                 while (true)
                 {
                     int left = deadline - Environment.TickCount;
@@ -67,7 +68,22 @@ namespace Silverdash360.Services.Media
                         break;
                     }
                     System.Net.EndPoint sender = new System.Net.IPEndPoint(System.Net.IPAddress.Any, 0);
-                    int received = socket.ReceiveFrom(buffer, ref sender);
+                    int received;
+                    try
+                    {
+                        received = socket.ReceiveFrom(buffer, ref sender);
+                        failed = 0;
+                    }
+                    catch (System.Net.Sockets.SocketException)
+                    {
+                        // One datagram that can't be read (too long, or a host's refusal of ours) costs that one,
+                        // not the answers already in; a socket that only fails ends the search.
+                        if (++failed >= 8)
+                        {
+                            break;
+                        }
+                        continue;
+                    }
                     if (from != null)
                     {
                         System.Net.IPEndPoint answered = (System.Net.IPEndPoint)sender;
@@ -102,6 +118,8 @@ namespace Silverdash360.Services.Media
     {
         private const int PageSize = 200;
         private const int MaxEntries = 5000;
+        // The most pages asked of one folder, whatever the server says of its size.
+        private const int MaxPages = 2 * MaxEntries / PageSize;
         private const string ContentDirectory = "urn:schemas-upnp-org:service:ContentDirectory:1";
 
         private static readonly XNamespace Device = "urn:schemas-upnp-org:device-1-0";
@@ -154,13 +172,16 @@ namespace Silverdash360.Services.Media
             string id = folder != null ? folder.Id : "0";
             List<MediaEntry> entries = new List<MediaEntry>();
             int start = 0;
-            while (entries.Count < MaxEntries)
+            for (int page = 0; page < MaxPages && entries.Count < MaxEntries; page++)
             {
                 int returned, total;
                 string didl = Browse(id, start, out returned, out total);
-                Parse(didl, entries);
-                start += returned;
-                if (returned == 0 || start >= total)
+                // The children in the answer are counted, not NumberReturned taken for it: a wrong one would skip
+                // or repeat entries, or never end. TotalMatches may be 0 for "not known": then a page that isn't
+                // full is the last.
+                int children = Parse(didl, entries);
+                start += children;
+                if (children == 0 || (total > 0 ? start >= total : children < PageSize))
                 {
                     break;
                 }
@@ -228,15 +249,18 @@ namespace Silverdash360.Services.Media
             return element != null && int.TryParse(element.Value, out value) ? value : 0;
         }
 
-        private void Parse(string didl, List<MediaEntry> entries)
+        // Adds the folders and media in a Browse result; the number of children it had, listed or not.
+        private int Parse(string didl, List<MediaEntry> entries)
         {
             if (didl.Length == 0)
             {
-                return;
+                return 0;
             }
             XElement root = XDocument.Parse(didl).Root;
+            int children = 0;
             foreach (XElement node in root.Elements())
             {
+                children++;
                 string id = (string)node.Attribute("id");
                 string title = (string)node.Element(Dc + "title") ?? "";
                 if (node.Name == Didl + "container")
@@ -254,6 +278,7 @@ namespace Silverdash360.Services.Media
                     entries.Add(item);
                 }
             }
+            return children;
         }
 
         // An item with a resource the console plays; media in a format it
@@ -412,7 +437,9 @@ namespace Silverdash360.Services.Media
 
         private static string Escape(string text)
         {
-            return text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;");
+            // Line breaks too: the request's body stays one line, whatever a server puts in an object's id.
+            return text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;")
+                       .Replace("\r", "&#13;").Replace("\n", "&#10;");
         }
     }
 }

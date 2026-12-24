@@ -31,6 +31,8 @@ namespace Silverdash360.Debugging
         public const int PortsTried = 10;
         public const int ProtocolVersion = 1;
 
+        // Accept errors in a row before the server gives up and stops.
+        private const int AcceptRetries = 5;
         private const string EnabledSetting = "debugServer.on";
 #if DEBUG_SERVER
         private const bool EnabledByDefault = true;
@@ -182,26 +184,64 @@ namespace Silverdash360.Debugging
         private void AcceptLoop(object state)
         {
             Socket socket = (Socket)state;
+            int failed = 0;
             while (true)
             {
                 Socket client;
                 try
                 {
                     client = socket.AcceptWaiting(null);
+                    failed = 0;
                 }
                 catch (Exception e)
                 {
-                    if (IsRunning)
+                    // Stop closed the socket, or one connection went wrong: that one is tried again a few times,
+                    // then the server stops, so it doesn't say it runs while nothing accepts.
+                    bool ours, giveUp = false;
+                    lock (sync)
                     {
-                        Log.Write("Debug server stopped accepting: {0}", e.Message);
+                        ours = ReferenceEquals(listener, socket);
+                        if (ours && ++failed > AcceptRetries)
+                        {
+                            listener = null;
+                            giveUp = true;
+                        }
                     }
+                    if (!ours)
+                    {
+                        return;
+                    }
+                    Log.Write(giveUp ? "Debug server stopped accepting: {0}" : "Debug server accept failed: {0}", e.Message);
+                    if (!giveUp)
+                    {
+                        Thread.Sleep(NetSockets.Slice);
+                        continue;
+                    }
+                    socket.Dispose();
                     return;
+                }
+                if (client == null)
+                {
+                    continue;
                 }
                 lock (sync)
                 {
                     open.Add(client);
                 }
-                new Thread(Serve) { IsBackground = true, Name = "Debug client" }.Start(client);
+                try
+                {
+                    new Thread(Serve) { IsBackground = true, Name = "Debug client" }.Start(client);
+                }
+                catch (Exception e)
+                {
+                    // No thread for it: this client goes, the server stays.
+                    Log.Write("Debug client dropped: {0}", e.Message);
+                    lock (sync)
+                    {
+                        open.Remove(client);
+                    }
+                    client.Dispose();
+                }
             }
         }
 
@@ -227,8 +267,11 @@ namespace Silverdash360.Debugging
                         },
                     }) + "\n");
                     StringBuilder pending = new StringBuilder();
+                    // Keeps the bytes of a character split between two receives.
+                    Decoder decoder = Encoding.UTF8.GetDecoder();
+                    char[] decoded = new char[Encoding.UTF8.GetMaxCharCount(input.Length)];
                     string line;
-                    while ((line = ReadLine(client, input, pending)) != null)
+                    while ((line = ReadLine(client, input, pending, decoder, decoded)) != null)
                     {
                         if (line.Trim().Length == 0)
                         {
@@ -299,7 +342,7 @@ namespace Silverdash360.Debugging
             return Json.Write(reply);
         }
 
-        private static string ReadLine(Socket client, byte[] input, StringBuilder pending)
+        private static string ReadLine(Socket client, byte[] input, StringBuilder pending, Decoder decoder, char[] decoded)
         {
             while (true)
             {
@@ -319,7 +362,7 @@ namespace Silverdash360.Debugging
                 {
                     return null;
                 }
-                pending.Append(Encoding.UTF8.GetString(input, 0, received));
+                pending.Append(decoded, 0, decoder.GetChars(input, 0, received, decoded, 0));
             }
         }
 

@@ -51,6 +51,18 @@ namespace Silverdash360.Services.Media
             return offline.Uri;
         }
 
+        /// <summary>The most bytes a whole body is read to when its reader names no limit, and the most as text.</summary>
+        public const long MostBytes = 32L << 20;
+        public const long MostText = 8L << 20;
+
+        /// <summary>A body longer than its reader takes.</summary>
+        public sealed class TooLargeException : IOException
+        {
+            public TooLargeException() : base("The server's answer is too large.")
+            {
+            }
+        }
+
         public sealed class Response : IDisposable
         {
             private HttpResponseMessage message;
@@ -107,22 +119,39 @@ namespace Silverdash360.Services.Media
                 }
             }
 
-            /// <summary>The whole body as text.</summary>
+            /// <summary>The whole body as text; throws <see cref="TooLargeException"/> past <see cref="MostText"/>.</summary>
             public string ReadText()
             {
-                byte[] bytes = ReadBytes();
+                byte[] bytes = ReadBytes(MostText);
                 return Encoding.UTF8.GetString(bytes, 0, bytes.Length);
             }
 
-            /// <summary>The whole body.</summary>
+            /// <summary>The whole body; throws <see cref="TooLargeException"/> past <see cref="MostBytes"/>.</summary>
             public byte[] ReadBytes()
             {
+                return ReadBytes(MostBytes);
+            }
+
+            /// <summary>
+            /// The whole body, up to most bytes: a longer one, by its Content-Length or as it comes, throws
+            /// <see cref="TooLargeException"/>, so no server can have the console's memory filled.
+            /// </summary>
+            public byte[] ReadBytes(long most)
+            {
                 long length = ContentLength;
+                if (length > most)
+                {
+                    throw new TooLargeException();
+                }
                 MemoryStream all = new MemoryStream(length > 0 && length < int.MaxValue ? (int)length : 0x4000);
                 byte[] block = new byte[0x4000];
                 int got;
                 while ((got = Read(block, 0, block.Length)) > 0)
                 {
+                    if (all.Length + got > most)
+                    {
+                        throw new TooLargeException();
+                    }
                     all.Write(block, 0, got);
                 }
                 if (length >= 0 && all.Length < length)

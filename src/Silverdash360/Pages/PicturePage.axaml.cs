@@ -30,14 +30,23 @@ namespace Silverdash360.Pages
         // The compat timer (Compat/Threading.cs), not Avalonia's: Avalonia's stops for good after a Tick that throws.
         private readonly System.Windows.Threading.DispatcherTimer slideshow = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(SlideMs) };
         private bool retried;
-        // Counts the pictures asked for, so a late one doesn't replace a newer.
-        private int loads;
+        // Counts the pictures asked for, so a late one doesn't replace a newer. Read on the fetches' threads too.
+        private volatile int loads;
+        // Whether the picture asked for last is still on its way: the slideshow waits for it.
+        private bool loading;
 
         public PicturePage(DashboardContext context)
         {
             this.context = context;
             InitializeComponent();
-            slideshow.Tick += delegate { Step(1); };
+            // Not past a picture that hasn't arrived: on a slow link none would ever be shown.
+            slideshow.Tick += delegate
+            {
+                if (!loading)
+                {
+                    Step(1);
+                }
+            };
             AddHandler(GamePad.ButtonDownEvent, (object sender, GamePadButtonEventArgs e) => OnButtonDown(e));
             AddHandler(GamePad.MediaCommandEvent, (object sender, GamePadMediaCommandEventArgs e) => e.Handled = Do(e.Command));
         }
@@ -73,7 +82,9 @@ namespace Silverdash360.Pages
                 Current = null;
             }
             slideshow.Stop();
+            Adk360.Platform.ScreenSaver.Suppressed = false;
             loads++;
+            loading = false;
             SetPicture(null);
         }
 
@@ -106,6 +117,9 @@ namespace Silverdash360.Pages
             {
                 slideshow.Stop();
             }
+            // A slideshow goes on with no button pressed, so the screen isn't dimmed over it; over a single picture,
+            // which stays as it is, it still is.
+            Adk360.Platform.ScreenSaver.Suppressed = run && Media.Queue != null && Media.Queue.Count > 1;
             statusText.Text = Legend();
         }
 
@@ -152,6 +166,7 @@ namespace Silverdash360.Pages
             if (entry.Size > MaxBytes)
             {
                 loads++;
+                loading = false;
                 SetPicture(null);
                 statusText.Text = Strings.Format("Picture.TooLarge", Legend());
                 return;
@@ -164,6 +179,7 @@ namespace Silverdash360.Pages
         {
             statusText.Text = Legend();
             int load = ++loads;
+            loading = true;
             Uri url;
             try
             {
@@ -171,11 +187,12 @@ namespace Silverdash360.Pages
             }
             catch (Exception e)
             {
+                loading = false;
                 SetPicture(null);
                 statusText.Text = Strings.Format("Picture.CantShowBecause", e.Message, Legend());
                 return;
             }
-            Core.Background.Run(() => Fetch(url), delegate(Bitmap bitmap, Exception error)
+            Core.Background.Run(() => Fetch(url, () => load != loads), delegate(Bitmap bitmap, Exception error)
             {
                 if (load != loads)
                 {
@@ -185,9 +202,22 @@ namespace Silverdash360.Pages
                     }
                     return;
                 }
+                loading = false;
                 if (error == null && bitmap != null)
                 {
                     SetPicture(bitmap);
+                    // Each picture gets its full time on screen, however long it took to arrive.
+                    if (slideshow.IsEnabled)
+                    {
+                        slideshow.Stop();
+                        slideshow.Start();
+                    }
+                    return;
+                }
+                if (error is Http.TooLargeException)
+                {
+                    SetPicture(null);
+                    statusText.Text = Strings.Format("Picture.TooLarge", Legend());
                     return;
                 }
                 Log.Write("Picture failed: {0}: {1}", entry, error != null ? error.Message : "");
@@ -204,8 +234,10 @@ namespace Silverdash360.Pages
             });
         }
 
-        // On a background thread: the file, then the picture decoded small enough for the screen.
-        private static Bitmap Fetch(Uri url)
+        // On a background thread: the file, then the picture decoded small enough for the screen. Null once stale
+        // says another picture was asked for since, which spares the rest of the work. A file past MaxBytes isn't
+        // read, whatever size its entry gave.
+        private static Bitmap Fetch(Uri url, Func<bool> stale)
         {
             byte[] bytes;
             using (Http.Response response = Http.Send("GET", url, null, null))
@@ -214,7 +246,15 @@ namespace Silverdash360.Pages
                 {
                     throw new IOException(Strings.Format("MediaSource.Http.Answered", url, response.Status));
                 }
-                bytes = response.ReadBytes();
+                if (stale())
+                {
+                    return null;
+                }
+                bytes = response.ReadBytes(MaxBytes);
+            }
+            if (stale())
+            {
+                return null;
             }
             int width, height;
             double scale = ImageSize.Read(bytes, out width, out height) ? FitScale(width, height) : 1;

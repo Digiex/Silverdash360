@@ -39,6 +39,13 @@ namespace Silverdash360.Services.Media
         private readonly object sync = new object();
         private readonly string token;
         private System.Net.Sockets.Socket listener;
+        // Requests being served, and the most at once: more are closed unanswered, so a machine on the network
+        // can't take all of the title's sockets and threads through this port.
+        private int serving;
+        private const int MaxConnections = 16;
+        // The most header lines, and characters in them, a request may have.
+        private const int MaxHeaderLines = 100;
+        private const int MaxHeaderChars = 0x8000;
 
         public LocalMediaServer(XboxFileSystem files)
         {
@@ -235,7 +242,18 @@ namespace Silverdash360.Services.Media
                     header.Append("HTTP/1.1 ").Append(status).Append(' ').Append(StatusText(status)).Append("\r\n");
                     if (playlist && response.IsSuccessStatusCode)
                     {
-                        string text = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+                        string text;
+                        using (CancellationTokenSource wait = new CancellationTokenSource(Http.Timeout))
+                        {
+                            try
+                            {
+                                text = response.Content.ReadAsStringAsync(wait.Token).GetAwaiter().GetResult();
+                            }
+                            catch (OperationCanceledException)
+                            {
+                                throw new IOException(Strings.Get("MediaSource.Http.NoAnswer"));
+                            }
+                        }
                         byte[] body = Encoding.UTF8.GetBytes(RewritePlaylist(text, response.RequestMessage.RequestUri ?? remote, set));
                         header.Append("Content-Type: application/vnd.apple.mpegurl\r\nContent-Length: ").Append(body.Length).Append("\r\nConnection: close\r\n\r\n");
                         client.Send(header.ToString());
@@ -278,7 +296,7 @@ namespace Silverdash360.Services.Media
                         using (NativeBuffer block = new NativeBuffer(BlockSize))
                         {
                             int got;
-                            while ((got = stream.Read(block.Bytes, 0, BlockSize)) > 0)
+                            while ((got = ReadUpstream(stream, block.Bytes, BlockSize)) > 0)
                             {
                                 client.Send(block, got);
                                 sentBytes += got;
@@ -296,6 +314,23 @@ namespace Silverdash360.Services.Media
                                   range != null ? " " + range : "", status, sentBytes, length.HasValue ? length.Value.ToString() : "?",
                                   Environment.TickCount64 - started, ended, client.Via);
                     }
+                }
+            }
+        }
+
+        // Up to count bytes of a fetched body; throws when the server sends nothing for a while, so a server that
+        // stops mid-answer doesn't hold the request's thread and sockets for ever.
+        private static int ReadUpstream(Stream stream, byte[] target, int count)
+        {
+            using (CancellationTokenSource wait = new CancellationTokenSource(Http.Timeout))
+            {
+                try
+                {
+                    return stream.ReadAsync(target, 0, count, wait.Token).GetAwaiter().GetResult();
+                }
+                catch (OperationCanceledException)
+                {
+                    throw new IOException(Strings.Get("MediaSource.Http.NoAnswer"));
                 }
             }
         }
@@ -448,37 +483,63 @@ namespace Silverdash360.Services.Media
 
         private void Start()
         {
+            System.Net.Sockets.Socket started;
             lock (sync)
             {
                 if (listener != null)
                 {
                     return;
                 }
-                listener = NetSockets.Listen(Port, 4);
+                listener = started = NetSockets.Listen(Port, 4);
             }
-            new Thread(Accept) { IsBackground = true, Name = "Media server" }.Start();
+            new Thread(Accept) { IsBackground = true, Name = "Media server" }.Start(started);
             Log.Write("Media server listening on port {0}", Port);
         }
 
-        private void Accept()
+        private void Accept(object state)
         {
+            System.Net.Sockets.Socket socket = (System.Net.Sockets.Socket)state;
             while (true)
             {
                 System.Net.Sockets.Socket client;
                 try
                 {
-                    client = listener.AcceptWaiting(null);
+                    client = socket.AcceptWaiting(null);
                 }
                 catch (Exception e)
                 {
                     Log.Write("Media server stopped: {0}", e.Message);
+                    // Closed, so the port is free when the next URL asked for starts a new listener.
                     lock (sync)
                     {
-                        listener = null;
+                        if (ReferenceEquals(listener, socket))
+                        {
+                            listener = null;
+                        }
                     }
+                    socket.Dispose();
                     return;
                 }
-                new Thread(Serve) { IsBackground = true, Name = "Media request" }.Start(client);
+                if (client == null)
+                {
+                    continue;
+                }
+                if (Interlocked.Increment(ref serving) > MaxConnections)
+                {
+                    Interlocked.Decrement(ref serving);
+                    client.Dispose();
+                    continue;
+                }
+                try
+                {
+                    new Thread(Serve) { IsBackground = true, Name = "Media request" }.Start(client);
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Media request dropped: {0}", e.Message);
+                    Interlocked.Decrement(ref serving);
+                    client.Dispose();
+                }
             }
         }
 
@@ -489,18 +550,30 @@ namespace Silverdash360.Services.Media
             try
             {
                 string request = reader.ReadLine();
+                string[] parts = request.Split(' ');
+                // Without the token nothing is served, so nothing more is read either.
+                if (parts.Length < 2 || !parts[1].StartsWith("/" + token + "/", StringComparison.Ordinal))
+                {
+                    Reply(new SocketAnswer(client), "404 Not Found", null);
+                    return;
+                }
                 Dictionary<string, string> headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 string line;
+                int lines = 0, chars = 0;
                 while ((line = reader.ReadLine()).Length > 0)
                 {
+                    chars += line.Length;
+                    if (++lines > MaxHeaderLines || chars > MaxHeaderChars)
+                    {
+                        throw new IOException("Too many headers.");
+                    }
                     int colon = line.IndexOf(':');
                     if (colon > 0)
                     {
                         headers[line.Substring(0, colon).Trim()] = line.Substring(colon + 1).Trim();
                     }
                 }
-                string[] parts = request.Split(' ');
-                if (parts.Length < 2 || (parts[0] != "GET" && parts[0] != "HEAD"))
+                if (parts[0] != "GET" && parts[0] != "HEAD")
                 {
                     Reply(new SocketAnswer(client), "405 Method Not Allowed", null);
                     return;
@@ -517,6 +590,7 @@ namespace Silverdash360.Services.Media
             finally
             {
                 reader.Dispose();
+                Interlocked.Decrement(ref serving);
             }
         }
 
@@ -735,7 +809,8 @@ namespace Silverdash360.Services.Media
                 }
                 partial = true;
             }
-            if (start >= size && size > 0)
+            // Past the end, or a range that ends before it starts.
+            if (size > 0 && (start >= size || end < start))
             {
                 Reply(client, "416 Range Not Satisfiable", "Content-Range: bytes */" + size + "\r\n");
                 return;
