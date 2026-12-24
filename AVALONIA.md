@@ -828,8 +828,8 @@ CONSOLE.md, "After a review", and the kit's docs/console-runs.md):
   is dismissed, not under it.
 - **`OpenStream`** closes the file and returns its buffer when the file's length can't be read.
 
-`main` to the splash released, before and after all the review's fixes (fork, kit and here), starts taken in turn
-on the devkit: 3.31–3.50 s (mean 3.40 s, eight starts) and 3.30–3.39 s (mean 3.32 s, eight); the package built
+`main` to the splash released, before and after all the review's fixes (fork, kit and here), on the devkit in two
+batches of one session (each in turn with a third build that read the same in both): 3.31–3.50 s (mean 3.40 s, eight starts) and 3.30–3.39 s (mean 3.32 s, eight); the package built
 last, 3.28–3.29 s (four). Both are of the tree
 after the `pc-features` merge, which starts about 0.1 s later than the table's last row. A traced start of it has
 65 more methods going through the JIT (198 against 133, 0.25 s against 0.14 s, all threads), as the profile was
