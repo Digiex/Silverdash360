@@ -671,15 +671,25 @@ namespace Silverdash360.Services.Store
                 }
                 return true;
             }
-            if (app.Folder.StartsWith(DashLaunchFolder + "/", StringComparison.OrdinalIgnoreCase))
+            // Out of launch.ini first, so DashLaunch isn't left naming a file that's gone: every slot that names a file
+            // of this folder, a DashLaunch plugin's or an app's that came with one.
+            string named = Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(app.Folder);
+            try
             {
-                // Out of launch.ini first, so DashLaunch isn't left naming a file that's gone: every slot that names
-                // a file of this folder.
-                string named = Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(app.Folder);
                 if (named != null && DashLaunch().RemovePluginsIn(named))
                 {
                     Log.Write("Store: {0} taken out of launch.ini", named);
                 }
+            }
+            catch (Exception e)
+            {
+                // A plugin's folder isn't removed while launch.ini still names it; an app's is, as its plugin may never
+                // have been named.
+                if (app.Folder.StartsWith(DashLaunchFolder + "/", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw;
+                }
+                Log.Write("Store: launch.ini wasn't checked for {0}: {1}", named, e.Message);
             }
             DeleteTree(app.Folder);
             foreach (KeyValuePair<string, string> added in ExecutableScanner.Added())

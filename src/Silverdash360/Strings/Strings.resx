@@ -3959,6 +3959,58 @@ Restart now?</value>
     <value>Everything is up to date</value>
     <comment>Shown after updating all</comment>
   </data>
+  <data name="Store.AppPlugin.Ask" xml:space="preserve">
+    <value>Have DashLaunch load {0}'s plugin?</value>
+    <comment>{0} app name; asked after an app that comes with a DashLaunch plugin is installed</comment>
+  </data>
+  <data name="Store.AppPlugin.Load" xml:space="preserve">
+    <value>Have DashLaunch load its plugin</value>
+    <comment>Row and choice: write the app's plugin into DashLaunch's launch.ini</comment>
+  </data>
+  <data name="Store.AppPlugin.Loaded" xml:space="preserve">
+    <value>DashLaunch loads its plugin</value>
+    <comment>Row on an installed app's page</comment>
+  </data>
+  <data name="Store.AppPlugin.LoadedWhy" xml:space="preserve">
+    <value>Plugin {0} in launch.ini, loaded each time the console starts. Press A to stop that.</value>
+    <comment>{0} slot number 1 to 5</comment>
+  </data>
+  <data name="Store.AppPlugin.LoadWhy" xml:space="preserve">
+    <value>The app comes with a DashLaunch plugin, which isn't loaded yet</value>
+    <comment>Under Have DashLaunch load its plugin</comment>
+  </data>
+  <data name="Store.AppPlugin.NoFile" xml:space="preserve">
+    <value>{0} is installed. Its plugin needs a launch.ini on a drive: see Settings &gt; DashLaunch, then this app's page in the store.</value>
+    <comment>{0} app name</comment>
+  </data>
+  <data name="Store.AppPlugin.NotNow" xml:space="preserve">
+    <value>Not now</value>
+    <comment>Choice: don't register the plugin</comment>
+  </data>
+  <data name="Store.AppPlugin.NotNowWhy" xml:space="preserve">
+    <value>The app is installed either way. Its page in the store has this choice again.</value>
+    <comment>Under Not now</comment>
+  </data>
+  <data name="Store.AppPlugin.Stop" xml:space="preserve">
+    <value>Stop loading it</value>
+    <comment>Choice: take the plugin out of launch.ini</comment>
+  </data>
+  <data name="Store.AppPlugin.StopAsk" xml:space="preserve">
+    <value>Stop DashLaunch loading {0}'s plugin?</value>
+    <comment>{0} app name</comment>
+  </data>
+  <data name="Store.AppPlugin.StopWhy" xml:space="preserve">
+    <value>Its line is taken out of launch.ini; the app stays installed. In force the next time the console starts.</value>
+    <comment>Under Stop loading it</comment>
+  </data>
+  <data name="Store.AppPlugin.WrongDrive" xml:space="preserve">
+    <value>{0} is installed. DashLaunch can only be told to load its plugin from the hard drive or the first USB drive.</value>
+    <comment>{0} app name</comment>
+  </data>
+  <data name="Store.AppPlugin.WrongDriveRow" xml:space="preserve">
+    <value>DashLaunch can only be told to load it from the hard drive or the first USB drive</value>
+    <comment>Why the row is dimmed</comment>
+  </data>
   <data name="Store.Apps" xml:space="preserve">
     <value>Apps</value>
     <comment>Store category</comment>

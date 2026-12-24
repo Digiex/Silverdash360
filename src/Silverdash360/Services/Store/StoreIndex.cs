@@ -103,6 +103,9 @@ namespace Silverdash360.Services.Store
         /// <summary>Where it goes, "Apps/<folder>" or "Plugins/<id>"; null when Silverdash can't place it.</summary>
         public string Install;
         public string Launch;
+        /// <summary>For an app that comes with a DashLaunch plugin: the plugin's .xex in the app's folder, which
+        /// DashLaunch loads as the console starts once it's named in launch.ini. Null for an app without one.</summary>
+        public string DashLaunchPlugin;
         public string PluginId;
         public string Assembly;
         public string Icon;
@@ -237,6 +240,7 @@ namespace Silverdash360.Services.Store
                 Section = JsonReader.String(json, "section"),
                 Install = JsonReader.String(json, "install"),
                 Launch = JsonReader.String(json, "launch"),
+                DashLaunchPlugin = JsonReader.String(json, "dashlaunchPlugin"),
                 PluginId = JsonReader.String(json, "pluginId"),
                 Assembly = JsonReader.String(json, "assembly"),
                 Icon = JsonReader.String(json, "icon"),
@@ -271,6 +275,13 @@ namespace Silverdash360.Services.Store
             if (app.Package != null && app.Package.File != null && !StoreInstaller.ValidName(app.Package.File))
             {
                 app.Package = null;
+            }
+            // A plugin of DashLaunch's beside an app is taken only as a .xex by a name DashLaunch reads whole.
+            if (app.DashLaunchPlugin != null && (app.Format != "xex" || !StoreInstaller.ValidName(app.DashLaunchPlugin) ||
+                                                 !app.DashLaunchPlugin.EndsWith(".xex", StringComparison.OrdinalIgnoreCase) ||
+                                                 !Silverdash360.Services.DashLaunch.LaunchIni.ValidValue(app.DashLaunchPlugin)))
+            {
+                app.DashLaunchPlugin = null;
             }
             // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep,
             // and the one its format goes in.

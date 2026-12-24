@@ -27,6 +27,8 @@ Items that come in several downloads, or that go somewhere other than a folder o
 
 A DashLaunch plugin isn't an app: it loads each time the console starts and stays loaded under every game and dashboard. The store asks before installing one. It goes in `Hdd1:\DashLaunch\<name>`, and its file is written into a free plugin slot of DashLaunch's `launch.ini`, so it loads from the console's next start. That needs a `launch.ini` on a drive: when DashLaunch's is in the console's built-in memory, copy it to a drive in [Settings > DashLaunch](settings.md#dashlaunch) first. DashLaunch has five slots: when all are taken, nothing is installed, and [Settings > DashLaunch](settings.md#dashlaunch) > Plugins is where to free one. Uninstalling a plugin empties its slot.
 
+**An app that comes with a DashLaunch plugin.** Some apps have a plugin of their own in the same download. The app is installed like any other, and Silverdash then asks whether DashLaunch should load its plugin; on yes it goes into a free slot of `launch.ini`. The app's page in the store shows whether the plugin is loaded, and A there starts or stops that. DashLaunch can only be told to load it from the hard drive or the first USB drive, so install such an app on one of those. Uninstalling the app empties the slot.
+
 ## Updates
 
 Each app the store installs keeps the store's details of the release it came from in its folder, in `silverdash-store.json`. That's how Silverdash knows the version installed, on whichever drive it is, even after the drive was in another console. When the store has another release, the app shows **Update** and appears under **Updates**.

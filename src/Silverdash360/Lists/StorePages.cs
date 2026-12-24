@@ -10,6 +10,7 @@ using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Plugins;
 using Silverdash360.Services;
+using Silverdash360.Services.DashLaunch;
 using Silverdash360.Services.Media;
 using Silverdash360.Services.Store;
 using Silverlight360.Https;
@@ -335,12 +336,12 @@ namespace Silverdash360.Lists
             page.Rows = () =>
             {
                 StoreApp app = store.Index != null ? store.Index.Find(id) : null;
-                return app != null ? AppRows(context, app) : new List<ListRow>();
+                return app != null ? AppRows(context, app, page.OnChanged) : new List<ListRow>();
             };
             return page;
         }
 
-        private static List<ListRow> AppRows(DashboardContext context, StoreApp app)
+        private static List<ListRow> AppRows(DashboardContext context, StoreApp app, Action changed)
         {
             StoreService store = context.Store;
             StoreAppState state = store.StateOf(app);
@@ -433,6 +434,10 @@ namespace Silverdash360.Lists
                             Run = store.Busy ? null : (Action)(() => Start(context, app, installed.Drive, true)),
                         });
                     }
+                }
+                if (app.DashLaunchPlugin != null && !installed.Pending && !installed.Removing)
+                {
+                    rows.Add(PluginRow(context, app, installed, changed));
                 }
                 if (!installed.Removing)
                 {
@@ -696,7 +701,9 @@ namespace Silverdash360.Lists
             }
             string collection = StoreInstaller.CollectionOf(app);
             string root = result.Folder + "/";
-            List<string> found = result.Executables;
+            // Its DashLaunch plugin isn't something to start.
+            List<string> found = result.Executables.Where(p => app.DashLaunchPlugin == null ||
+                !string.Equals(p, root + app.DashLaunchPlugin, StringComparison.OrdinalIgnoreCase)).ToList();
             string chosen = null;
             if (app.Launch != null)
             {
@@ -733,6 +740,152 @@ namespace Silverdash360.Lists
             }
             context.ShowStatus(Strings.Format(found.Count > 0 ? "Store.InstalledApp" : "Store.InstalledNoExecutable", app.Name));
             context.Library.Refresh();
+            if (app.DashLaunchPlugin != null)
+            {
+                OfferPlugin(context, app, result.Folder, ask, null);
+            }
+        }
+
+        // ---- An app's own DashLaunch plugin ----
+
+        // The plugin's file as launch.ini names it; null on a drive DashLaunch has no sure name for, or when the
+        // package didn't have it.
+        private static string PluginPath(DashboardContext context, StoreApp app, string folder)
+        {
+            if (app.DashLaunchPlugin == null || context.Ftp.Files.Stat(folder + "/" + app.DashLaunchPlugin) == null)
+            {
+                return null;
+            }
+            return DashLaunchConfig.ToDashLaunch(folder + "/" + app.DashLaunchPlugin);
+        }
+
+        // The slot of launch.ini that names it, 0 when none does or there's no launch.ini.
+        private static int PluginSlot(DashboardContext context, string path)
+        {
+            try
+            {
+                DashLaunchConfig config = new DashLaunchConfig(context.Ftp.Files);
+                string ini = config.ActivePath();
+                return ini != null && path != null ? DashLaunchConfig.SlotOf(config.Load(ini), path) : 0;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
+        // After an app with a DashLaunch plugin is installed: a slot it has already is pointed at the file as it's now
+        // named, and a new one is taken only on the player's yes. Never another plugin's slot.
+        private static void OfferPlugin(DashboardContext context, StoreApp app, string folder, bool ask, Action changed)
+        {
+            try
+            {
+                DashLaunchConfig config = new DashLaunchConfig(context.Ftp.Files);
+                string path = PluginPath(context, app, folder);
+                if (path == null)
+                {
+                    context.ShowStatus(Strings.Format("Store.AppPlugin.WrongDrive", app.Name));
+                    return;
+                }
+                string ini = config.ActivePath();
+                if (ini == null)
+                {
+                    context.ShowStatus(Strings.Format("Store.AppPlugin.NoFile", app.Name));
+                    return;
+                }
+                LaunchIni read = config.Load(ini);
+                if (DashLaunchConfig.SlotOf(read, path) != 0)
+                {
+                    return;
+                }
+                if (DashLaunchConfig.SlotIn(read, DashLaunchConfig.ToDashLaunch(folder)) != 0)
+                {
+                    config.AddPlugin(path);
+                    return;
+                }
+                if (DashLaunchConfig.FreeSlot(read) == 0)
+                {
+                    context.ShowStatus(Strings.Get("Store.DashLaunch.NoSlot"));
+                    return;
+                }
+                if (!ask)
+                {
+                    return;
+                }
+                ChoiceMenu menu = new ChoiceMenu { Title = Strings.Format("Store.AppPlugin.Ask", app.Name), Current = "no" };
+                menu.Items.Add(new ChoiceMenu.Item { Key = "no", Name = Strings.Get("Store.AppPlugin.NotNow"), Subtitle = Strings.Get("Store.AppPlugin.NotNowWhy") });
+                menu.Items.Add(new ChoiceMenu.Item { Key = "yes", Name = Strings.Get("Store.AppPlugin.Load"), Subtitle = Strings.Get("Store.DashLaunch.AskWhy") });
+                menu.Pick = picked =>
+                {
+                    if (picked == "yes")
+                    {
+                        try
+                        {
+                            int slot = config.AddPlugin(path);
+                            context.ShowStatus(slot != 0 ? Strings.Format("Store.DashLaunch.Installed", app.Name, slot) : Strings.Get("Store.DashLaunch.NoSlot"));
+                        }
+                        catch (Exception e)
+                        {
+                            context.ShowStatus(Strings.Format("DashLaunch.NotSaved", e.Message));
+                        }
+                        if (changed != null)
+                        {
+                            changed();
+                        }
+                    }
+                    return null;
+                };
+                context.OpenChoice(menu);
+            }
+            catch (Exception e)
+            {
+                Log.Write("Store: {0}'s DashLaunch plugin wasn't offered: {1}", app.Id, e.Message);
+            }
+        }
+
+        // The app page's row for its plugin: whether DashLaunch loads it, and A to have it loaded or to stop that.
+        private static ListRow PluginRow(DashboardContext context, StoreApp app, InstalledApp installed, Action changed)
+        {
+            string path = PluginPath(context, app, installed.Folder);
+            int slot = PluginSlot(context, path);
+            if (slot != 0)
+            {
+                return new ListRow
+                {
+                    Title = Strings.Get("Store.AppPlugin.Loaded"),
+                    Subtitle = Strings.Format("Store.AppPlugin.LoadedWhy", slot),
+                    Run = () =>
+                    {
+                        ChoiceMenu menu = new ChoiceMenu { Title = Strings.Format("Store.AppPlugin.StopAsk", app.Name), Current = "no" };
+                        menu.Items.Add(new ChoiceMenu.Item { Key = "no", Name = Strings.Get("Store.Keep") });
+                        menu.Items.Add(new ChoiceMenu.Item { Key = "yes", Name = Strings.Get("Store.AppPlugin.Stop"), Subtitle = Strings.Get("Store.AppPlugin.StopWhy") });
+                        menu.Pick = picked =>
+                        {
+                            if (picked == "yes")
+                            {
+                                try
+                                {
+                                    new DashLaunchConfig(context.Ftp.Files).RemovePlugin(path);
+                                }
+                                catch (Exception e)
+                                {
+                                    context.ShowStatus(Strings.Format("DashLaunch.NotSaved", e.Message));
+                                }
+                                changed();
+                            }
+                            return null;
+                        };
+                        context.OpenChoice(menu);
+                    },
+                };
+            }
+            return new ListRow
+            {
+                Title = Strings.Get("Store.AppPlugin.Load"),
+                Subtitle = Strings.Get(path == null ? "Store.AppPlugin.WrongDriveRow" : "Store.AppPlugin.LoadWhy"),
+                Dimmed = path == null,
+                Run = path == null ? null : (Action)(() => OfferPlugin(context, app, installed.Folder, true, changed)),
+            };
         }
 
         private static void ConfirmUninstall(DashboardContext context, string name, InstalledApp installed)
