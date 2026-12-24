@@ -3244,8 +3244,8 @@ Restart now?</value>
     <comment>A switch on a PC, in the list of game launchers: whether box covers are downloaded.</comment>
   </data>
   <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
-    <value>For games whose launcher keeps no cover on this PC: from its own servers, or by the game's name from Steam's.</value>
-    <comment>Under the switch above.</comment>
+    <value>For games whose launcher keeps no cover on this PC. Sends the game's ID to its own store (for a Microsoft Store app, its package's name to Microsoft), and the names of Rockstar, EA and Ubisoft games to Steam.</value>
+    <comment>Under the switch above: says what is sent over the internet when it's on.</comment>
   </data>
   <data name="Settings.Sources.Detail" xml:space="preserve">
     <value>{0} of {1} on</value>
@@ -4431,6 +4431,14 @@ Restart now?</value>
   <data name="Title.ArtFailed" xml:space="preserve">
     <value>Couldn't keep the picture: {0}</value>
     <comment>{0} is the error message, or Title.ArtTooLarge</comment>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>it isn't a picture</value>
+    <comment>The reason in Title.ArtFailed ({0} there) when the file picked isn't a picture that can be shown</comment>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>it couldn't be saved</value>
+    <comment>The reason in Title.ArtFailed ({0} there) when the picture couldn't be written to storage</comment>
   </data>
   <data name="Title.ArtOwn" xml:space="preserve">
     <value>Using its own picture again</value>
