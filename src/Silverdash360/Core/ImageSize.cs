@@ -26,8 +26,9 @@ namespace Silverdash360.Core
             else if (bytes[0] == 'B' && bytes[1] == 'M')
             {
                 width = Little(bytes, 18, 4);
-                // Negative for a picture stored from the top down.
-                height = Math.Abs(Little(bytes, 22, 4));
+                // Negative for a picture stored from the top down. The lowest value has no positive, and is no height.
+                int stored = Little(bytes, 22, 4);
+                height = stored == int.MinValue ? 0 : Math.Abs(stored);
             }
             else if (bytes[0] == 0xFF && bytes[1] == 0xD8)
             {

@@ -24,6 +24,10 @@ namespace Silverdash360.Services
 
         private static readonly object Lock = new object();
         private static Dictionary<string, Dictionary<string, string>> options;
+        // The file couldn't be read. What's in it is unknown, so it isn't written over: what's set meanwhile is
+        // kept here (key, what's set, value) and put on top of the file's once a later change can read it.
+        private static bool unread;
+        private static readonly List<string[]> waiting = new List<string[]>();
 
         /// <summary>Something was set for the title with this key; on the thread that set it.</summary>
         public static event Action<string> Changed;
@@ -101,6 +105,11 @@ namespace Silverdash360.Services
                 return null;
             }
             byte[] picture = AppStorage.ReadBytes(ArtPath(key, file));
+            if (picture == null && OldArtPath(key, file) != ArtPath(key, file))
+            {
+                // Kept before the names were cut to what the console's drives take.
+                picture = AppStorage.ReadBytes(OldArtPath(key, file));
+            }
             if (picture != null && !LooksLikePicture(picture))
             {
                 Core.Log.Write("Title options: {0}'s {1} isn't a picture, and is let go of", key, file);
@@ -142,8 +151,12 @@ namespace Silverdash360.Services
         {
             if (picture == null)
             {
-                AppStorage.Delete(ArtPath(key, file));
-                Set(key, ArtField + file, null);
+                // Noted first: a picture deleted while what's stored still names it would be gone for good.
+                if (!Set(key, ArtField + file, null))
+                {
+                    return false;
+                }
+                DeleteArt(key, file, true);
                 return true;
             }
             if (ArtProblem(picture) != null || !AppStorage.WriteBytes(ArtPath(key, file), picture, null))
@@ -152,12 +165,30 @@ namespace Silverdash360.Services
             }
             if (!Set(key, ArtField + file, DateTime.UtcNow.Ticks.ToString("x", CultureInfo.InvariantCulture)))
             {
-                // Not noted, so it would be shown until the next start and never again.
-                AppStorage.Delete(ArtPath(key, file));
-                Set(key, ArtField + file, null);
+                // Not noted, so it would be shown until the next start and never again. The file goes only once
+                // what's stored names none: until then it's kept, as what's stored may still name one.
+                if (Set(key, ArtField + file, null))
+                {
+                    DeleteArt(key, file, true);
+                }
                 return false;
             }
+            // The new one took the place of one kept under the name used before.
+            DeleteArt(key, file, false);
             return true;
+        }
+
+        // Deletes a title's picture under the name used before, and with current under today's too.
+        private static void DeleteArt(string key, string file, bool current)
+        {
+            if (current)
+            {
+                AppStorage.Delete(ArtPath(key, file));
+            }
+            if (OldArtPath(key, file) != ArtPath(key, file))
+            {
+                AppStorage.Delete(OldArtPath(key, file));
+            }
         }
 
         /// <summary>For a tile's key: changes when the title's pictures do.</summary>
@@ -173,15 +204,28 @@ namespace Silverdash360.Services
         }
 
         // A file name for a title's picture: the key's letters and digits for reading it by, and its hash, as keys
-        // can differ only in what a file name can't have.
+        // can differ only in what a file name can't have. As many of the key's as leave the whole name one the
+        // console's drives take (12 for a backdrop): a title ID's eight always fit.
         private static string ArtPath(string key, string file)
+        {
+            return ArtPath(key, file, Math.Max(0, AppStorage.LongestName - 10 - file.Length));
+        }
+
+        // The name before that: up to 40 of the key's, which the console's drives took for few keys. Pictures kept
+        // under it are still read.
+        private static string OldArtPath(string key, string file)
+        {
+            return ArtPath(key, file, 40);
+        }
+
+        private static string ArtPath(string key, string file, int most)
         {
             uint hash = 2166136261;
             StringBuilder name = new StringBuilder();
             foreach (char c in key)
             {
                 hash = unchecked((hash ^ c) * 16777619);
-                if (name.Length < 40 && (c < 128 && char.IsLetterOrDigit(c)))
+                if (name.Length < most && (c < 128 && char.IsLetterOrDigit(c)))
                 {
                     name.Append(c);
                 }
@@ -207,40 +251,36 @@ namespace Silverdash360.Services
             lock (Lock)
             {
                 Load();
-                Dictionary<string, string> set;
-                if (!options.TryGetValue(key, out set))
+                string stored;
+                if (unread && AppStorage.TryReadText(FileName, out stored))
                 {
-                    if (value == null)
+                    // Readable now: the file's, and on top of it what was set while it wasn't.
+                    options = new Dictionary<string, Dictionary<string, string>>();
+                    Parse(stored);
+                    foreach (string[] change in waiting)
                     {
-                        return true;
+                        Apply(change[0], change[1], change[2]);
                     }
-                    options[key] = set = new Dictionary<string, string>();
+                    waiting.Clear();
+                    unread = false;
                 }
-                if (value == null)
+                if (unread)
                 {
-                    set.Remove(field);
-                    if (set.Count == 0)
-                    {
-                        options.Remove(key);
-                    }
+                    waiting.Add(new[] { key, field, value });
+                }
+                else if (value == null && !options.ContainsKey(key))
+                {
+                    return true;
+                }
+                Apply(key, field, value);
+                if (unread)
+                {
+                    Core.Log.Write("Title options: what was set for {0} isn't saved, as what's stored can't be read", key);
+                    saved = false;
                 }
                 else
                 {
-                    // A line each: no line ends or tabs within one.
-                    set[field] = value.Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' ');
-                }
-                StringBuilder text = new StringBuilder();
-                foreach (KeyValuePair<string, Dictionary<string, string>> title in options)
-                {
-                    foreach (KeyValuePair<string, string> pair in title.Value)
-                    {
-                        text.Append(title.Key).Append('\t').Append(pair.Key).Append('\t').Append(pair.Value).Append('\n');
-                    }
-                }
-                saved = AppStorage.WriteBytes(FileName, Encoding.UTF8.GetBytes(text.ToString()), null);
-                if (!saved)
-                {
-                    Core.Log.Write("Title options: what was set for {0} couldn't be saved", key);
+                    saved = Save(key);
                 }
             }
             Action<string> listeners = Changed;
@@ -251,6 +291,54 @@ namespace Silverdash360.Services
             return saved;
         }
 
+        // Sets one thing for a title, or with null takes it away, in memory. Under the lock.
+        private static void Apply(string key, string field, string value)
+        {
+            Dictionary<string, string> set;
+            if (!options.TryGetValue(key, out set))
+            {
+                if (value == null)
+                {
+                    return;
+                }
+                options[key] = set = new Dictionary<string, string>();
+            }
+            if (value == null)
+            {
+                set.Remove(field);
+                if (set.Count == 0)
+                {
+                    options.Remove(key);
+                }
+            }
+            else
+            {
+                // A line each: no line ends or tabs within one.
+                set[field] = value.Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' ');
+            }
+        }
+
+        // Writes the file; key is the title a change was for. Under the lock.
+        private static bool Save(string key)
+        {
+            {
+                StringBuilder text = new StringBuilder();
+                foreach (KeyValuePair<string, Dictionary<string, string>> title in options)
+                {
+                    foreach (KeyValuePair<string, string> pair in title.Value)
+                    {
+                        text.Append(title.Key).Append('\t').Append(pair.Key).Append('\t').Append(pair.Value).Append('\n');
+                    }
+                }
+                bool saved = AppStorage.WriteBytes(FileName, Encoding.UTF8.GetBytes(text.ToString()), null);
+                if (!saved)
+                {
+                    Core.Log.Write("Title options: what was set for {0} couldn't be saved", key);
+                }
+                return saved;
+            }
+        }
+
         private static void Load()
         {
             if (options != null)
@@ -258,7 +346,15 @@ namespace Silverdash360.Services
                 return;
             }
             options = new Dictionary<string, Dictionary<string, string>>();
-            foreach (string line in (AppStorage.ReadText(FileName) ?? "").Split('\n'))
+            string text;
+            unread = !AppStorage.TryReadText(FileName, out text);
+            Parse(text);
+        }
+
+        // Takes a file's lines into what's set. Under the lock.
+        private static void Parse(string text)
+        {
+            foreach (string line in (text ?? "").Split('\n'))
             {
                 string[] parts = line.TrimEnd('\r').Split('\t');
                 if (parts.Length == 3 && parts[0].Length > 0 && parts[2].Length > 0)

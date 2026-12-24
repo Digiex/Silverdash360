@@ -441,8 +441,21 @@ namespace Silverdash360.Services
             return CollectionOf(Added(), path);
         }
 
-        /// <summary>Adds an executable to Apps or Games, or with a null collection takes it out.</summary>
+        /// <summary>Adds an executable to Apps or Games, or with a null collection takes it out. A list that couldn't be changed is only logged.</summary>
         public static void SetAdded(string path, string collection)
+        {
+            try
+            {
+                SaveAdded(path, collection);
+            }
+            catch (IOException e)
+            {
+                Log.Write("{0} isn't changed for {1}: {2}", AddedFile, path, e.Message);
+            }
+        }
+
+        /// <summary>As SetAdded, but throws an IOException when the list couldn't be read or saved.</summary>
+        public static void SaveAdded(string path, string collection)
         {
             WriteList(AddedFile, path, collection);
         }
@@ -459,16 +472,34 @@ namespace Silverdash360.Services
             return CollectionOf(ScanFolders(), folder);
         }
 
-        /// <summary>Scans a folder for Apps or Games, or with a null collection stops scanning it.</summary>
+        /// <summary>Scans a folder for Apps or Games, or with a null collection stops scanning it. A list that couldn't be changed is only logged.</summary>
         public static void SetScanFolder(string folder, string collection)
+        {
+            try
+            {
+                SaveScanFolder(folder, collection);
+            }
+            catch (IOException e)
+            {
+                Log.Write("{0} isn't changed for {1}: {2}", ScanFoldersFile, folder, e.Message);
+            }
+        }
+
+        /// <summary>As SetScanFolder, but throws an IOException when the list couldn't be read or saved.</summary>
+        public static void SaveScanFolder(string folder, string collection)
         {
             WriteList(ScanFoldersFile, folder, collection);
         }
 
         private static List<KeyValuePair<string, string>> ReadList(string fileName)
         {
+            return ParseList(AppStorage.ReadText(fileName));
+        }
+
+        private static List<KeyValuePair<string, string>> ParseList(string text)
+        {
             List<KeyValuePair<string, string>> list = new List<KeyValuePair<string, string>>();
-            foreach (string line in (AppStorage.ReadText(fileName) ?? "").Split('\n'))
+            foreach (string line in (text ?? "").Split('\n'))
             {
                 int tab = line.IndexOf('\t');
                 if (tab > 0)
@@ -484,15 +515,31 @@ namespace Silverdash360.Services
             return list.Where(a => string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase)).Select(a => a.Value).FirstOrDefault();
         }
 
+        private static readonly object listLock = new object();
+
         private static void WriteList(string fileName, string path, string collection)
         {
-            List<KeyValuePair<string, string>> list = ReadList(fileName).Where(
-                a => !string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase)).ToList();
-            if (collection != null)
+            // One change at a time: two would each write the list as they read it. A list that can't be read now isn't
+            // written over with this one entry: that's thrown, so that nothing says it was added.
+            lock (listLock)
             {
-                list.Add(new KeyValuePair<string, string>(path, collection));
+                string stored;
+                if (!AppStorage.TryReadText(fileName, out stored))
+                {
+                    throw new IOException("The list can't be read");
+                }
+                List<KeyValuePair<string, string>> list = ParseList(stored).Where(
+                    a => !string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase)).ToList();
+                if (collection != null)
+                {
+                    list.Add(new KeyValuePair<string, string>(path, collection));
+                }
+                string text = string.Join("\n", list.Select(a => a.Value + "\t" + a.Key).ToArray());
+                if (!AppStorage.WriteBytes(fileName, System.Text.Encoding.UTF8.GetBytes(text), null))
+                {
+                    throw new IOException("The list couldn't be saved");
+                }
             }
-            AppStorage.WriteText(fileName, string.Join("\n", list.Select(a => a.Value + "\t" + a.Key).ToArray()));
         }
     }
 }

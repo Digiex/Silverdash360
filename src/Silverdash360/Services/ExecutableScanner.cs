@@ -38,6 +38,8 @@ namespace Silverdash360.Services
         private const uint XexMagic = 0x58455832; // "XEX2"
         private const uint ExecutionInfoKey = 0x00040006;
         private const int HeaderRead = 0x1000;
+        // One change of a list at a time: each reads the file, changes it and writes it.
+        private static readonly object ListLock = new object();
 
         private readonly XboxFileSystem files;
         private readonly CustomArt custom;
@@ -203,13 +205,18 @@ namespace Silverdash360.Services
                 {
                     continue;
                 }
+                if (path.LastIndexOf('/') <= 0)
+                {
+                    // Not a path in the file tree: a line that was edited by hand.
+                    continue;
+                }
                 // A default.xex is named after its folder, another after itself.
                 string folder = path.Substring(0, path.LastIndexOf('/'));
                 string fileName = path.Substring(folder.Length + 1);
                 string name = string.Equals(fileName, DefaultExecutable, StringComparison.OrdinalIgnoreCase) ||
                               string.Equals(fileName, OriginalXboxExecutable, StringComparison.OrdinalIgnoreCase)
                     ? folder.Substring(folder.LastIndexOf('/') + 1)
-                    : fileName.Substring(0, fileName.Length - 4);
+                    : fileName.Length > 4 ? fileName.Substring(0, fileName.Length - 4) : fileName;
                 ExecutableItem item = Item(path, name, true, added.Value, DriveOf(path), file, known);
                 item.Location = LocationOf(folder);
                 found.Add(item);
@@ -281,8 +288,21 @@ namespace Silverdash360.Services
             return CollectionOf(Added(), path);
         }
 
-        /// <summary>Adds an executable to Apps or Games, or with a null collection takes it out.</summary>
+        /// <summary>Adds an executable to Apps or Games, or with a null collection takes it out. A list that couldn't be changed is only logged.</summary>
         public static void SetAdded(string path, string collection)
+        {
+            try
+            {
+                SaveAdded(path, collection);
+            }
+            catch (IOException e)
+            {
+                Log.Write("{0} isn't changed for {1}: {2}", AddedFile, path, e.Message);
+            }
+        }
+
+        /// <summary>As SetAdded, but throws an IOException when the list couldn't be read or saved.</summary>
+        public static void SaveAdded(string path, string collection)
         {
             WriteList(AddedFile, path, collection);
         }
@@ -302,8 +322,21 @@ namespace Silverdash360.Services
             return CollectionOf(ScanFolders(), folder);
         }
 
-        /// <summary>Scans a folder for Apps or Games, or with a null collection stops scanning it.</summary>
+        /// <summary>Scans a folder for Apps or Games, or with a null collection stops scanning it. A list that couldn't be changed is only logged.</summary>
         public static void SetScanFolder(string folder, string collection)
+        {
+            try
+            {
+                SaveScanFolder(folder, collection);
+            }
+            catch (IOException e)
+            {
+                Log.Write("{0} isn't changed for {1}: {2}", ScanFoldersFile, folder, e.Message);
+            }
+        }
+
+        /// <summary>As SetScanFolder, but throws an IOException when the list couldn't be read or saved.</summary>
+        public static void SaveScanFolder(string folder, string collection)
         {
             WriteList(ScanFoldersFile, folder, collection);
         }
@@ -312,8 +345,13 @@ namespace Silverdash360.Services
         // collection, a tab and the path.
         private static List<KeyValuePair<string, string>> ReadList(string fileName)
         {
+            return ParseList(AppStorage.ReadText(fileName));
+        }
+
+        private static List<KeyValuePair<string, string>> ParseList(string text)
+        {
             List<KeyValuePair<string, string>> list = new List<KeyValuePair<string, string>>();
-            foreach (string line in (AppStorage.ReadText(fileName) ?? "").Split('\n'))
+            foreach (string line in (text ?? "").Split('\n'))
             {
                 int tab = line.IndexOf('\t');
                 if (tab > 0)
@@ -332,13 +370,26 @@ namespace Silverdash360.Services
 
         private static void WriteList(string fileName, string path, string collection)
         {
-            List<KeyValuePair<string, string>> list = ReadList(fileName).Where(
-                a => !string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase)).ToList();
-            if (collection != null)
+            lock (ListLock)
             {
-                list.Add(new KeyValuePair<string, string>(path, collection));
+                string stored;
+                if (!AppStorage.TryReadText(fileName, out stored))
+                {
+                    // Writing now would leave only this one in it. Thrown, so that nothing says it was added.
+                    throw new IOException("The list can't be read");
+                }
+                List<KeyValuePair<string, string>> list = ParseList(stored).Where(
+                    a => !string.Equals(a.Key, path, StringComparison.OrdinalIgnoreCase)).ToList();
+                if (collection != null)
+                {
+                    list.Add(new KeyValuePair<string, string>(path, collection));
+                }
+                string text = string.Join("\n", list.Select(a => a.Value + "\t" + a.Key).ToArray());
+                if (!AppStorage.WriteBytes(fileName, Encoding.UTF8.GetBytes(text), null))
+                {
+                    throw new IOException("The list couldn't be saved");
+                }
             }
-            AppStorage.WriteText(fileName, string.Join("\n", list.Select(a => a.Value + "\t" + a.Key).ToArray()));
         }
 
         // The .xex an app's folder starts from without a default.xex: the one
@@ -379,8 +430,9 @@ namespace Silverdash360.Services
                     return TitleIdOf(file);
                 }
             }
-            catch (IOException e)
+            catch (Exception e)
             {
+                // Whatever is wrong with one file, the rest are still listed.
                 Log.Write("Couldn't read {0}: {1}", path, e.Message);
             }
             return 0;
@@ -404,7 +456,8 @@ namespace Silverdash360.Services
                         return 0;
                     }
                     uint offset = LittleEndian(header, 0x118) - LittleEndian(header, 0x104);
-                    if (offset + 0x5C > read)
+                    // As a long: an address below the base wraps to an offset near the top.
+                    if ((long)offset + 0x5C > read)
                     {
                         if (offset > 0x100000)
                         {
@@ -432,7 +485,7 @@ namespace Silverdash360.Services
                     return LittleEndian(header, at + 8);
                 }
             }
-            catch (IOException e)
+            catch (Exception e)
             {
                 Log.Write("Couldn't read {0}: {1}", path, e.Message);
             }
@@ -464,7 +517,7 @@ namespace Silverdash360.Services
                         continue;
                     }
                     uint at = header.U32(0x1C + i * 8);
-                    if (at + 0x10 <= read)
+                    if ((long)at + 0x10 <= read)
                     {
                         return header.U32((int)at + 0xC);
                     }

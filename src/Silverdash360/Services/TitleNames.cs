@@ -14,6 +14,10 @@ namespace Silverdash360.Services
 
         private static readonly object Lock = new object();
         private static Dictionary<string, string> names;
+        // The file couldn't be read. What's in it is unknown, so it isn't written over: the names given meanwhile
+        // (null for one taken away) are kept here and put on top of the file's once a later change can read it.
+        private static bool unread;
+        private static readonly Dictionary<string, string> waiting = new Dictionary<string, string>();
 
         /// <summary>The name the user gave the title, or null; reads the file the first time.</summary>
         public static string Of(string key)
@@ -32,15 +36,38 @@ namespace Silverdash360.Services
             lock (Lock)
             {
                 Load();
-                if (name == null)
+                string stored;
+                if (unread && AppStorage.TryReadText(FileName, out stored))
                 {
-                    names.Remove(key);
+                    names = new Dictionary<string, string>();
+                    Parse(stored);
+                    foreach (KeyValuePair<string, string> change in waiting)
+                    {
+                        Apply(change.Key, change.Value);
+                    }
+                    waiting.Clear();
+                    unread = false;
                 }
-                else
+                Apply(key, name);
+                if (unread)
                 {
-                    names[key] = name;
+                    waiting[key] = name;
+                    Core.Log.Write("Title names: {0}'s name isn't saved, as what's stored can't be read", key);
+                    return;
                 }
                 AppStorage.WriteText(FileName, string.Join("\n", names.Select(n => n.Key + "\t" + n.Value).ToArray()));
+            }
+        }
+
+        private static void Apply(string key, string name)
+        {
+            if (name == null)
+            {
+                names.Remove(key);
+            }
+            else
+            {
+                names[key] = name;
             }
         }
 
@@ -51,7 +78,14 @@ namespace Silverdash360.Services
                 return;
             }
             names = new Dictionary<string, string>();
-            foreach (string line in (AppStorage.ReadText(FileName) ?? "").Split('\n'))
+            string text;
+            unread = !AppStorage.TryReadText(FileName, out text);
+            Parse(text);
+        }
+
+        private static void Parse(string text)
+        {
+            foreach (string line in (text ?? "").Split('\n'))
             {
                 int tab = line.IndexOf('\t');
                 if (tab > 0 && line.Substring(tab + 1).Trim().Length > 0)
