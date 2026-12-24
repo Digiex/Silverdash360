@@ -25,8 +25,10 @@ namespace Silverdash360.Services
     /// dashboard's folder: the running file moved into the bak folder (the
     /// system lets a file in use be renamed) and the new one into its place,
     /// and the DLLs the new version doesn't have into bak too. A failure part
-    /// way puts the old files back. The dashboard then starts again from its
-    /// folder. bak keeps the version replaced until the next update.
+    /// way puts the old files back; a journal in the folder while the files
+    /// move lets the next start finish, or undo, a swap that was cut short
+    /// (Recover). The dashboard then starts again from its folder. bak keeps
+    /// the version replaced until the next update.
     /// </summary>
     public sealed class UpdateService
     {
@@ -86,6 +88,17 @@ namespace Silverdash360.Services
         private const string ZipName = "release.zip";
         private const string UnpackedFolder = "files";
 
+        // The swap's journal, in the dashboard's folder from before its first rename until after its last: the paths it
+        // places, a line each, then the line that says the list is whole. While it's there no file of either version is
+        // deleted, only moved between the staging folder, its place and bak, so a swap cut short (the power, the Guide,
+        // the window closed) is finished or undone at the next start.
+        public const string JournalName = "updating.txt";
+        private const string JournalEnd = "#end";
+
+        // Placed last, once everything they load is in place: the run after a swap cut short before them is the old
+        // version's.
+        private static readonly string[] PlacedLast = { "Silverdash360.dll", HostName };
+
         private readonly XboxFileSystem files;
         private readonly StoreInstaller installer;
 
@@ -112,11 +125,33 @@ namespace Silverdash360.Services
             public string ZipSha256;
         }
 
-        /// <summary>This build's version.</summary>
+        /// <summary>This build's version; what follows a - or + in it (a pre-release's name) left out.</summary>
         public static Version Current
         {
-            get { return new Version(BuildInfo.Version); }
+            get
+            {
+                string text = BuildInfo.Version;
+                int cut = text.IndexOfAny(new[] { '-', '+' });
+                try
+                {
+                    return ToVersion(cut < 0 ? text : text.Substring(0, cut));
+                }
+                catch (Exception)
+                {
+                    return new Version(0, 0);
+                }
+            }
         }
+
+        // A version as a tag has it: "v1.2.0", or "v2" for 2.0, which Version takes no one-part text for.
+        private static Version ToVersion(string text)
+        {
+            text = text.Trim().TrimStart('v');
+            return new Version(text.IndexOf('.') < 0 ? text + ".0" : text);
+        }
+
+        /// <summary>An update's files are in place, and the run that put them there is still the one before's.</summary>
+        public bool Installed { get; private set; }
 
         /// <summary>The release found to offer, until the user answers it.</summary>
         public Release Offered { get; set; }
@@ -211,7 +246,7 @@ namespace Silverdash360.Services
             Version version;
             try
             {
-                version = new Version(tag.TrimStart('v'));
+                version = ToVersion(tag);
             }
             catch (Exception)
             {
@@ -335,7 +370,11 @@ namespace Silverdash360.Services
                 {
                     try
                     {
-                        installer.DeleteTree(stage);
+                        // A swap that couldn't be undone keeps its files, for the next start to finish it with.
+                        if (files.Stat(folder + "/" + JournalName) == null)
+                        {
+                            installer.DeleteTree(stage);
+                        }
                     }
                     catch (Exception e)
                     {
@@ -351,8 +390,23 @@ namespace Silverdash360.Services
                     return;
                 }
                 Log.Write("Installed {0}: {1} files; starting it", release.Tag, count);
+                Installed = true;
                 progress(Strings.Format("Update.Starting", release.Name), 1);
-                Restart();
+                try
+                {
+                    Restart();
+#if SILVERDASH_PC
+                    // The next run is started, and this one's window is closing.
+                    return;
+#endif
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Update: {0} not started: {1}", release.Tag, e.Message);
+                }
+                // The new files are in place and this run goes on: said, so that the page isn't left waiting.
+                Log.Write("Update: {0} is installed, and wasn't started", release.Tag);
+                failed(Strings.Format("Store.InstalledRestart", release.Name));
             });
         }
 
@@ -369,6 +423,11 @@ namespace Silverdash360.Services
         private string Stage(string folder)
         {
             string stage = folder + "/" + StageFolder;
+            // A swap cut short that the start couldn't put right still needs what's there.
+            if (files.Stat(folder + "/" + JournalName) != null)
+            {
+                throw new IOException(Strings.Get("Update.FolderReadOnly"));
+            }
             if (files.Stat(stage) != null)
             {
                 installer.DeleteTree(stage);
@@ -394,42 +453,253 @@ namespace Silverdash360.Services
                     installer.DeleteTree(retired);
                 }
             }, "emptying " + RetiredFolder);
-            List<string> moved = new List<string>();
-            List<string> placed = new List<string>();
+            string journal = folder + "/" + JournalName;
+            WriteJournal(journal, paths);
             try
             {
-                foreach (string relative in paths)
+                Place(folder, unpacked, paths);
+            }
+            catch (Exception)
+            {
+                // With a file that didn't go back the journal stays, and the next start tries again.
+                if (PutBack(folder, unpacked, paths, true))
                 {
-                    string path = folder + "/" + relative;
-                    CreateFolders(path.Substring(0, path.LastIndexOf('/')));
-                    if (files.Stat(path) != null)
-                    {
-                        Retire(folder, relative);
-                        moved.Add(relative);
-                    }
-                    files.Rename(unpacked + "/" + relative, path);
-                    placed.Add(relative);
+                    Try(() => DeleteIfThere(journal), "deleting " + JournalName);
                 }
-                foreach (string name in Unlisted(folder))
+                throw;
+            }
+            Try(() => DeleteIfThere(journal), "deleting " + JournalName);
+            Log.Write("Update: {0} files put in place; the version replaced is in {1}", paths.Count, RetiredFolder);
+            return paths.Count;
+        }
+
+        private static bool IsPlacedLast(string relative)
+        {
+            foreach (string name in PlacedLast)
+            {
+                if (string.Equals(relative, name, StringComparison.OrdinalIgnoreCase))
                 {
-                    Retire(folder, name);
-                    moved.Add(name);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Moves each of the paths still in the staging folder into place, the file there into bak, then the DLLs the
+        // new build doesn't list into bak, then the host and Silverdash360.dll. A path that's no longer in the staging
+        // folder was placed before the swap was cut short.
+        private void Place(string folder, string unpacked, List<string> paths)
+        {
+            foreach (string relative in paths.Where(p => !IsPlacedLast(p)))
+            {
+                PlaceOne(folder, unpacked, relative);
+            }
+            foreach (string name in Unlisted(folder))
+            {
+                Retire(folder, name);
+            }
+            foreach (string relative in paths.Where(IsPlacedLast))
+            {
+                PlaceOne(folder, unpacked, relative);
+            }
+        }
+
+        private void PlaceOne(string folder, string unpacked, string relative)
+        {
+            string staged = unpacked + "/" + relative;
+            if (files.Stat(staged) == null)
+            {
+                return;
+            }
+            string path = folder + "/" + relative;
+            CreateFolders(path.Substring(0, path.LastIndexOf('/')));
+            if (files.Stat(path) != null)
+            {
+                Retire(folder, relative);
+            }
+            files.Rename(staged, path);
+        }
+
+        // Undoes Place, however far it got: each new file in place goes back into the staging folder (moved, not
+        // deleted: a file this run has loaded can't be, and the swap can still be finished from there), and the file
+        // bak has for it back into its place; then the DLLs of the old build that Place moved into bak. A file in place
+        // with nothing in bak is a new one the old build didn't have, to the swap that just placed it (placedNow); at a
+        // later start there's no telling whose it is, and it's left. False when a file didn't go back.
+        private bool PutBack(string folder, string unpacked, List<string> paths, bool placedNow)
+        {
+            string retired = folder + "/" + RetiredFolder;
+            bool all = true;
+            // The last placed first.
+            foreach (string relative in paths.Where(IsPlacedLast).Concat(paths.Where(p => !IsPlacedLast(p))))
+            {
+                try
+                {
+                    string path = folder + "/" + relative, kept = retired + "/" + relative, staged = unpacked + "/" + relative;
+                    bool isKept = files.Stat(kept) != null, there = files.Stat(path) != null;
+                    if (files.Stat(staged) != null)
+                    {
+                        // Not placed: what's in its place is the old file, unless that had just gone into bak.
+                        if (isKept && !there)
+                        {
+                            files.Rename(kept, path);
+                        }
+                        continue;
+                    }
+                    if (there && (isKept || placedNow))
+                    {
+                        CreateFolders(staged.Substring(0, staged.LastIndexOf('/')));
+                        files.Rename(path, staged);
+                    }
+                    if (isKept)
+                    {
+                        files.Rename(kept, path);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Update: putting back {0} failed: {1}", relative, e.Message);
+                    all = false;
+                }
+            }
+            try
+            {
+                // The old build's list is back by now; one from before there was a list has every DLL in bak back.
+                HashSet<string> listed = ReadLines(folder + "/" + FileList);
+                if (files.Stat(retired) != null)
+                {
+                    foreach (FileEntry entry in files.List(retired))
+                    {
+                        if (!entry.IsDirectory && entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) &&
+                            (listed == null || listed.Contains(entry.Name)) && files.Stat(folder + "/" + entry.Name) == null)
+                        {
+                            files.Rename(retired + "/" + entry.Name, folder + "/" + entry.Name);
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Update: putting back the DLLs in {0} failed: {1}", RetiredFolder, e.Message);
+                all = false;
+            }
+            return all;
+        }
+
+        private void WriteJournal(string journal, List<string> paths)
+        {
+            byte[] bytes = Encoding.UTF8.GetBytes(string.Join("\n", paths.ToArray()) + "\n" + JournalEnd + "\n");
+            try
+            {
+                using (Stream stream = files.CreateStream(journal))
+                {
+                    stream.Write(bytes, 0, bytes.Length);
                 }
             }
             catch (Exception)
             {
-                foreach (string relative in placed)
-                {
-                    Try(() => DeleteIfThere(folder + "/" + relative), "putting back " + relative);
-                }
-                foreach (string relative in moved)
-                {
-                    Try(() => files.Rename(retired + "/" + relative, folder + "/" + relative), "putting back " + relative);
-                }
+                // Half a list would have the next start place half a build.
+                Try(() => DeleteIfThere(journal), "deleting " + JournalName);
                 throw;
             }
-            Log.Write("Update: {0} files put in place, {1} moved into {2}", paths.Count, moved.Count, RetiredFolder);
-            return paths.Count;
+        }
+
+        // The journal's paths; null for one that wasn't written to its end, or isn't a list of paths in the folder.
+        private List<string> ReadJournal(string journal)
+        {
+            byte[] bytes = files.ReadAllBytes(journal);
+            List<string> paths = new List<string>();
+            foreach (string line in Encoding.UTF8.GetString(bytes, 0, bytes.Length).Split('\n'))
+            {
+                string path = line.Trim().Trim('\uFEFF');
+                if (path == JournalEnd)
+                {
+                    return paths;
+                }
+                if (path.StartsWith("/") || path.Contains("..") || path.IndexOfAny(new[] { ':', '\\' }) >= 0)
+                {
+                    return null;
+                }
+                if (path.Length > 0)
+                {
+                    paths.Add(path);
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Puts right an update whose swap was cut short, by the journal it left: finished from the staging folder
+        /// where that's still there, else, or where finishing fails, the version in bak put back. Called at the
+        /// start, before more of the build's files load. True when it did either: the run has loaded files of both
+        /// versions by then, and is to start again. False with nothing to put right, or when it couldn't be (the
+        /// journal stays, for the next start).
+        /// </summary>
+        public bool Recover()
+        {
+            try
+            {
+                string folder = AppFolder.Path(files);
+                if (folder == null)
+                {
+                    return false;
+                }
+                string journal = folder + "/" + JournalName;
+                if (files.Stat(journal) == null || files.IsReadOnly(folder))
+                {
+                    return false;
+                }
+                List<string> paths = ReadJournal(journal);
+                if (paths == null)
+                {
+                    // Cut short while the journal was written: no file had moved.
+                    Log.Write("Update: {0} is unfinished; deleted", JournalName);
+                    files.Delete(journal, false);
+                    return false;
+                }
+                string stage = folder + "/" + StageFolder;
+                string unpacked = stage + "/" + UnpackedFolder;
+                Log.Write("Update: the last one was cut short while its {0} files were put in place", paths.Count);
+                bool finished = false;
+                if (files.Stat(unpacked) != null &&
+                    paths.All(p => files.Stat(unpacked + "/" + p) != null || files.Stat(folder + "/" + p) != null))
+                {
+                    try
+                    {
+                        Place(folder, unpacked, paths);
+                        finished = true;
+                        Log.Write("Update: finished from {0}", StageFolder);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("Update: not finished: {0}", e.Message);
+                    }
+                }
+                if (!finished)
+                {
+                    if (!PutBack(folder, unpacked, paths, false))
+                    {
+                        Log.Write("Update: the version in {0} isn't all back; {1} stays", RetiredFolder, JournalName);
+                        return false;
+                    }
+                    // A DLL only the new build has would be loaded by the old one's host.
+                    Try(() => RetireUnlisted(folder), "moving the new build's DLLs away");
+                    Log.Write("Update: the version in {0} is back", RetiredFolder);
+                }
+                files.Delete(journal, false);
+                Try(() =>
+                {
+                    if (files.Stat(stage) != null)
+                    {
+                        installer.DeleteTree(stage);
+                    }
+                }, "deleting " + StageFolder);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Log.Write("Update: the one cut short wasn't put right: {0}", e.Message);
+                return false;
+            }
         }
 
         private static void Try(Action action, string what)
@@ -472,7 +742,9 @@ namespace Silverdash360.Services
         /// <summary>
         /// Deletes the files an update left (the ones it replaced, and any it
         /// didn't finish), and the ones an older release had that a newer one
-        /// replaced under another name, on a background thread.
+        /// replaced under another name, on a background thread. An update cut
+        /// short is put right first, where the start hasn't done that already,
+        /// and the dashboard started again.
         /// </summary>
         public void CleanUp()
         {
@@ -481,6 +753,15 @@ namespace Silverdash360.Services
                 // Nothing to tidy where the folder can't be written (a run in an emulator, from a disc).
                 string folder = AppFolder.Path(files);
                 if (folder == null || files.IsReadOnly(folder))
+                {
+                    return 0;
+                }
+                if (Recover())
+                {
+                    return 1;
+                }
+                // One that couldn't be put right keeps the staging folder and bak, for the next start to try with.
+                if (files.Stat(folder + "/" + JournalName) != null)
                 {
                     return 0;
                 }
@@ -498,6 +779,11 @@ namespace Silverdash360.Services
                 {
                     Log.Write("Update: couldn't tidy the dashboard's folder: {0}", e.Message);
                 }
+                else if (r == 1)
+                {
+                    Log.Write("Update: starting again with the files put right");
+                    Restart();
+                }
             });
         }
 
@@ -508,9 +794,12 @@ namespace Silverdash360.Services
                 string path = folder + "/" + entry.Name;
                 if (entry.IsDirectory)
                 {
-                    // Not the dashboard's data, a staged build or what an older one left.
+                    // Not the dashboard's data, a staged build or what an older one left, nor the plugins' and shells'
+                    // folders, whose files are theirs to name.
                     if (depth < 2 && entry.Name != AppStorage.FolderName && entry.Name != AppFolder.StagingFolder &&
-                        entry.Name != RetiredFolder)
+                        entry.Name != RetiredFolder &&
+                        !string.Equals(entry.Name, Plugins.PluginRegistry.FolderName, StringComparison.OrdinalIgnoreCase) &&
+                        !string.Equals(entry.Name, Shells.ShellRegistry.PluginFolder, StringComparison.OrdinalIgnoreCase))
                     {
                         CleanUp(path, depth + 1);
                     }
@@ -578,7 +867,8 @@ namespace Silverdash360.Services
             HashSet<string> lines = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (string line in Encoding.UTF8.GetString(bytes, 0, bytes.Length).Split('\n'))
             {
-                string entryName = line.Trim().Split(' ')[0].Replace('\\', '/');
+                // A byte order mark, as an editor may put before the first line, isn't part of its name.
+                string entryName = line.Trim().Trim('\uFEFF').Split(' ')[0].Replace('\\', '/');
                 if (entryName.Length > 0 && !entryName.StartsWith("#"))
                 {
                     lines.Add(entryName);
@@ -649,7 +939,8 @@ namespace Silverdash360.Services
             url = Http.Offline(url);
             Background.Run(() =>
             {
-                using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 300 })
+                // A release's answer is some tens of kilobytes: one far larger isn't read into memory.
+                using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 300, MaxResponseBytes = 4 << 20 })
                 {
                     // GitHub's API turns away a request with no User-Agent.
                     HttpsResponse response = client.Send("GET", url.ToString(),

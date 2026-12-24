@@ -24,7 +24,16 @@ public static partial class Program
     [STAThread]
     public static int Main(string[] args)
     {
-        PcOptions.Read(args);
+        try
+        {
+            PcOptions.Read(args);
+        }
+        catch (Exception e)
+        {
+            // A data folder that can't be made or isn't a path: there's no log to say so in yet.
+            Console.Error.WriteLine("Silverdash360: the data folder can't be used: " + e.Message);
+            return 2;
+        }
         if (PcOptions.SourcesFolder != null)
         {
             Services.Sources.PcEnvironment.Current = new Services.Sources.FixtureEnvironment(PcOptions.SourcesFolder);
@@ -53,6 +62,21 @@ public static partial class Program
         LogFile.Start();
         XboxApp.ExitOnBackAndStart = false;
         Crashes.Watch();
+        // An update cut short while its files were swapped is finished, or undone, before more of them are loaded. What
+        // this run has loaded is of both versions then, so another takes its place.
+        if (new UpdateService(new Services.Files.XboxFileSystem()).Recover())
+        {
+            try
+            {
+                SystemService.StartAgain();
+                running.ReleaseMutex();
+                return 0;
+            }
+            catch (Exception e)
+            {
+                Log.Write("Not started again after the update was put right: {0}", e.Message);
+            }
+        }
         Languages.Start();
         Services.PcBrowser.Use();
         Guide.DesktopKeyboard = OverlayKeyboard.ShowAsync;

@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
+using System.Windows;
 using Adk360.Platform;
 using Silverdash360.Core;
 using Silverdash360.Model;
@@ -195,21 +196,31 @@ namespace Silverdash360.Services
         /// <summary>Starts Silverdash360 again, as for another language: the new run waits for this one to end.</summary>
         public static void RestartDashboard()
         {
-            Leave(() =>
+            Leave(StartAgain);
+            if (Deployment.Current.Dispatcher.CheckAccess())
             {
-                ProcessStartInfo start = new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = false };
-                foreach (string argument in PcOptions.Arguments)
-                {
-                    start.ArgumentList.Add(argument);
-                }
-                start.ArgumentList.Add("--restarted");
-                using (Process.Start(start))
-                {
-                }
-            });
+                // On the UI thread, as after an update: the window closes once this returns, and waiting here would
+                // only hold it, and the run that waits for this one, up.
+                XboxApp.Exit();
+                return;
+            }
             Background.OnUi(() => XboxApp.Exit());
             // The caller takes a return as a start that failed.
             Thread.Sleep(10000);
+        }
+
+        /// <summary>Starts another Silverdash360 with this one's arguments; it waits for this one to end.</summary>
+        public static void StartAgain()
+        {
+            ProcessStartInfo start = new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = false };
+            foreach (string argument in PcOptions.Arguments)
+            {
+                start.ArgumentList.Add(argument);
+            }
+            start.ArgumentList.Add("--restarted");
+            using (Process.Start(start))
+            {
+            }
         }
 
         /// <summary>Closes Silverdash360.</summary>

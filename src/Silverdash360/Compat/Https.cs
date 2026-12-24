@@ -152,7 +152,11 @@ namespace Silverlight360.Https
                     {
                         if (++redirects > MaxRedirects)
                             throw new HttpsException(HttpsException.TooManyRedirects, "too many redirects");
-                        uri = new Uri(uri, response.Headers.Location);
+                        var next = new Uri(uri, response.Headers.Location);
+                        // What was asked for over HTTPS isn't asked for again in the clear.
+                        if (uri.Scheme == Uri.UriSchemeHttps && next.Scheme != Uri.UriSchemeHttps)
+                            throw new HttpsException(HttpsException.UnsupportedProtocol, "redirected from https to " + next.Scheme);
+                        uri = next;
                         if (status == 303 || ((status == 301 || status == 302) && method == "POST"))
                         {
                             method = "GET";
@@ -328,6 +332,7 @@ namespace Silverlight360.Https
     /// <summary>A request that got no response; Code is the curl code Https360 gave for it.</summary>
     public sealed class HttpsException : Exception
     {
+        public const int UnsupportedProtocol = 1;
         public const int CouldNotResolve = 6;
         public const int CouldNotConnect = 7;
         public const int WriteError = 23;

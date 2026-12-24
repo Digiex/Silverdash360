@@ -137,6 +137,13 @@ namespace Silverdash360.Pages
                             {
                                 installing = false;
                                 progressPanel.IsVisible = false;
+                                if (Updates.Installed)
+                                {
+                                    // It's in place and only wasn't started: nothing is left to choose, and B goes back.
+                                    Updates.Offered = null;
+                                    StatusText.Text = problem;
+                                    return;
+                                }
                                 actions.IsVisible = true;
                                 FocusHelper.Focus(actions);
                                 Legend.Text = Strings.Get("Update.Legend");

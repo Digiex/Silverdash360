@@ -19,7 +19,8 @@ namespace Silverdash360.Core
 
         public static object Parse(string text)
         {
-            int at = 0;
+            // A byte order mark, as an editor may put before a file's text, isn't white space to char.
+            int at = text.Length > 0 && text[0] == '\uFEFF' ? 1 : 0;
             object value = Value(text, ref at, 0);
             SkipSpace(text, ref at);
             if (at != text.Length)
