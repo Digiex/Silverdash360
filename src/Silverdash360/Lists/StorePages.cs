@@ -585,7 +585,7 @@ namespace Silverdash360.Lists
                     context.ShowStatus(Strings.Format("Store.Failed", app.Name, problem));
                     return;
                 }
-                AfterInstall(context, app, result, true);
+                AfterInstall(context, app, result, true, ask);
             });
         }
 
@@ -686,7 +686,7 @@ namespace Silverdash360.Lists
 
         /// <summary>After an install: which executable is listed when it isn't default.xex (asked when there are several
         /// and ask is set), then the library read again, or a restart offered for a plugin.</summary>
-        public static void AfterInstall(DashboardContext context, StoreApp app, StoreInstaller.Result result, bool ask)
+        public static void AfterInstall(DashboardContext context, StoreApp app, StoreInstaller.Result result, bool ask, bool offerPlugin = false)
         {
             if (result.NeedsRestart)
             {
@@ -740,9 +740,15 @@ namespace Silverdash360.Lists
             }
             context.ShowStatus(Strings.Format(found.Count > 0 ? "Store.InstalledApp" : "Store.InstalledNoExecutable", app.Name));
             context.Library.Refresh();
+            if (result.InUse.Count > 0)
+            {
+                // After the "installed" above, which this replaces: not all of it was.
+                context.ShowStatus(Strings.Format("Store.InUse", app.Name, string.Join(", ", result.InUse.ToArray())));
+            }
             if (app.DashLaunchPlugin != null)
             {
-                OfferPlugin(context, app, result.Folder, ask, null);
+                // An update only keeps a slot it has; a new one is asked about at an install, and on the app's page.
+                OfferPlugin(context, app, result.Folder, offerPlugin, null);
             }
         }
 
@@ -803,13 +809,23 @@ namespace Silverdash360.Lists
                     config.AddPlugin(path);
                     return;
                 }
+                if (!ask)
+                {
+                    return;
+                }
+                // A copy put in by hand, as an app's own instructions may say to: the same plugin isn't loaded twice.
+                for (int i = 1; i <= DashLaunchConfig.PluginSlots; i++)
+                {
+                    string other = read.Get("plugin" + i) ?? "";
+                    if (other.EndsWith("\\" + app.DashLaunchPlugin, StringComparison.OrdinalIgnoreCase))
+                    {
+                        context.ShowStatus(Strings.Format("Store.AppPlugin.Already", other, i));
+                        return;
+                    }
+                }
                 if (DashLaunchConfig.FreeSlot(read) == 0)
                 {
                     context.ShowStatus(Strings.Get("Store.DashLaunch.NoSlot"));
-                    return;
-                }
-                if (!ask)
-                {
                     return;
                 }
                 ChoiceMenu menu = new ChoiceMenu { Title = Strings.Format("Store.AppPlugin.Ask", app.Name), Current = "no" };

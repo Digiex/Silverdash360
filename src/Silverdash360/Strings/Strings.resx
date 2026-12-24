@@ -3959,6 +3959,10 @@ Restart now?</value>
     <value>Everything is up to date</value>
     <comment>Shown after updating all</comment>
   </data>
+  <data name="Store.AppPlugin.Already" xml:space="preserve">
+    <value>DashLaunch already loads {0} as plugin {1}. Take that one out in Settings &gt; DashLaunch &gt; Plugins to load this one.</value>
+    <comment>{0} a path such as Hdd:\Plugins\Name.xex, {1} slot number</comment>
+  </data>
   <data name="Store.AppPlugin.Ask" xml:space="preserve">
     <value>Have DashLaunch load {0}'s plugin?</value>
     <comment>{0} app name; asked after an app that comes with a DashLaunch plugin is installed</comment>
@@ -4004,11 +4008,11 @@ Restart now?</value>
     <comment>Under Stop loading it</comment>
   </data>
   <data name="Store.AppPlugin.WrongDrive" xml:space="preserve">
-    <value>{0} is installed. DashLaunch can only be told to load its plugin from the hard drive or the first USB drive.</value>
+    <value>{0} is installed. DashLaunch can only be told to load its plugin from the hard drive, the first USB drive or a memory unit.</value>
     <comment>{0} app name</comment>
   </data>
   <data name="Store.AppPlugin.WrongDriveRow" xml:space="preserve">
-    <value>DashLaunch can only be told to load it from the hard drive or the first USB drive</value>
+    <value>DashLaunch can only be told to load it from the hard drive, the first USB drive or a memory unit</value>
     <comment>Why the row is dimmed</comment>
   </data>
   <data name="Store.Apps" xml:space="preserve">
@@ -4204,6 +4208,10 @@ Restart now?</value>
   <data name="Store.InstallOverWhy" xml:space="preserve">
     <value>It's on the console, but its version isn't known. The store's release replaces its files.</value>
     <comment>Explains installing over an app that's already there</comment>
+  </data>
+  <data name="Store.InUse" xml:space="preserve">
+    <value>{0} is updated, except {1}: the console is using it. Restart the console and update again.</value>
+    <comment>{0} app name, {1} file names</comment>
   </data>
   <data name="Store.Keep" xml:space="preserve">
     <value>Keep it</value>

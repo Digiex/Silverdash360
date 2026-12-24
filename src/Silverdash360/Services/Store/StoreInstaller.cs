@@ -253,6 +253,9 @@ namespace Silverdash360.Services.Store
         {
             /// <summary>Where it went (for a plugin, where it will be after a restart).</summary>
             public string Folder;
+            /// <summary>Files of the install before that couldn't be replaced, as something had them open (a plugin
+            /// DashLaunch has loaded): the old ones are still there, by name.</summary>
+            public List<string> InUse = new List<string>();
             /// <summary>The executables in its folder, default.xex first; empty for a plugin.</summary>
             public List<string> Executables = new List<string>();
             public bool NeedsRestart;
@@ -501,7 +504,11 @@ namespace Silverdash360.Services.Store
                     else
                     {
                         RemoveOldExecutable(app, target);
-                        MoveOver(root, target);
+                        MoveOver(root, target, result.InUse);
+                        if (result.InUse.Count > 0)
+                        {
+                            Log.Write("Store: {0} kept as they were, in use: {1}", app.Id, string.Join(", ", result.InUse.ToArray()));
+                        }
                     }
                     if (app.IsDashLaunch)
                     {
@@ -1194,8 +1201,53 @@ namespace Silverdash360.Services.Store
         // ---- Files ----
 
         // Moves a folder's files over another's, replacing what's there and keeping the rest.
-        private void MoveOver(string from, string to)
+        // The name a file that's in use is moved to, out of the new one's way: one in a folder, gone at the next install.
+        private const string AsideName = "~replaced.bin";
+
+        // A file that can't be deleted because something has it open (a plugin that DashLaunch loaded as the console
+        // started) is moved aside under another name, which an open file often allows. False when neither worked:
+        // the old file stays, and the new one isn't put in.
+        private bool MakeWay(string target)
         {
+            try
+            {
+                files.Delete(target, false);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Log.Write("Store: {0} couldn't be deleted ({1}); moving it aside", target, e.Message);
+            }
+            string aside = target.Substring(0, target.LastIndexOf('/') + 1) + AsideName;
+            try
+            {
+                if (StatOrNull(aside) != null)
+                {
+                    files.Delete(aside, false);
+                }
+                files.Rename(target, aside);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Log.Write("Store: {0} couldn't be moved aside: {1}", target, e.Message);
+                return false;
+            }
+        }
+
+        private void MoveOver(string from, string to, List<string> inUse = null)
+        {
+            // What an install before moved aside can go now, if nothing has it open any more.
+            try
+            {
+                if (StatOrNull(to + "/" + AsideName) != null)
+                {
+                    files.Delete(to + "/" + AsideName, false);
+                }
+            }
+            catch (Exception)
+            {
+            }
             foreach (FileEntry entry in files.List(from))
             {
                 string source = from + "/" + entry.Name, target = to + "/" + entry.Name;
@@ -1214,7 +1266,7 @@ namespace Silverdash360.Services.Store
                             files.Rename(source, target);
                             continue;
                         }
-                        MoveOver(source, target);
+                        MoveOver(source, target, inUse);
                     }
                     continue;
                 }
@@ -1224,9 +1276,14 @@ namespace Silverdash360.Services.Store
                     {
                         DeleteTree(target);
                     }
-                    else
+                    else if (inUse == null)
                     {
                         files.Delete(target, false);
+                    }
+                    else if (!MakeWay(target))
+                    {
+                        inUse.Add(entry.Name);
+                        continue;
                     }
                 }
                 files.Rename(source, target);
