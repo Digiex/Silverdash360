@@ -169,7 +169,19 @@ namespace Silverdash360.Modules
         public static void Ask(DashboardContext context, string title, string description, string text,
                                 Action<string> changed)
         {
-            OpenKeyboard(context, title, description, text ?? "", changed, KeyboardTries);
+            OpenKeyboard(context, title, description, text ?? "", changed, KeyboardTries, false);
+        }
+
+        /// <summary>
+        /// The console's keyboard; changed is called on the UI thread with
+        /// what was typed just as it was typed, spaces at its ends and an
+        /// empty answer included, unless it was cancelled: for a password,
+        /// whose spaces count, and for a field that an empty answer clears.
+        /// </summary>
+        public static void AskAsTyped(DashboardContext context, string title, string description, string text,
+                                      Action<string> changed)
+        {
+            OpenKeyboard(context, title, description, text ?? "", changed, KeyboardTries, true);
         }
 
         // How often, and how many times, it's tried again: a dialog takes about a second to close, and XAM refuses the
@@ -180,7 +192,7 @@ namespace Silverdash360.Modules
         // XAM's keyboard through the kit's Guide, whose answer comes on the UI thread's frame. Where the Guide or a
         // dialog is up, or has only just closed, the kit throws at once instead: tried again for a little while.
         private static void OpenKeyboard(DashboardContext context, string title, string description, string text,
-                                         Action<string> changed, int tries)
+                                         Action<string> changed, int tries, bool asTyped)
         {
             System.Threading.Tasks.Task<string> answer;
             try
@@ -194,7 +206,7 @@ namespace Silverdash360.Modules
                     Log.Write("The keyboard can't open yet: the Guide or a dialog is up, or has just closed");
                 }
                 System.Threading.Tasks.Task.Delay(KeyboardRetryMs).ContinueWith(t =>
-                    Background.OnUi(() => OpenKeyboard(context, title, description, text, changed, tries - 1)));
+                    Background.OnUi(() => OpenKeyboard(context, title, description, text, changed, tries - 1, asTyped)));
                 return;
             }
             catch (Exception e)
@@ -207,6 +219,16 @@ namespace Silverdash360.Modules
                 if (task.IsFaulted)
                 {
                     Background.OnUi(() => KeyboardDidntOpen(context, task.Exception.GetBaseException()));
+                    return;
+                }
+                if (asTyped)
+                {
+                    // Cancelled, the keyboard answers nothing at all.
+                    string given = task.Result;
+                    if (given != null)
+                    {
+                        Background.OnUi(() => changed(given));
+                    }
                     return;
                 }
                 string typed = (task.Result ?? "").Trim();

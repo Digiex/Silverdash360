@@ -98,7 +98,15 @@ namespace Silverdash360.Pages
             new Thread(delegate()
             {
                 Thread.Sleep(500);
-                SystemService.RestartDashboard();
+                try
+                {
+                    SystemService.RestartDashboard();
+                }
+                catch (System.Exception e)
+                {
+                    // Nothing catches above a thread: left alone, it would end Silverdash360.
+                    Log.Write("Silverdash360 couldn't start again: {0}", e);
+                }
                 // It returns only when it couldn't start again.
                 Core.Background.OnUi(delegate
                 {

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text;
 using Silverdash360.Core;
 using Silverdash360.Native;
 using Silverlight360;
@@ -51,7 +53,10 @@ namespace Silverdash360.Services
     /// <summary>What a setting's action asks of the page showing it.</summary>
     public interface ISettingHost
     {
-        /// <summary>The console's keyboard; done is called with what was typed, unless it was cancelled.</summary>
+        /// <summary>
+        /// The console's keyboard; done is called with what was typed, unless it was cancelled: as it was typed, so
+        /// with the spaces at its ends, and empty when nothing was.
+        /// </summary>
         void Ask(string title, string description, string text, Action<string> done);
         void Status(string text);
         /// <summary>Shows the settings again, as they are now.</summary>
@@ -310,6 +315,12 @@ namespace Silverdash360.Services
                 Name = Strings.Get("Console.ConsoleName.Custom"), Value = CustomName,
                 Run = host => host.Ask(ConsoleNamePage, Strings.Get("Console.ConsoleName.Enter"), XConfig.ConsoleName(), typed =>
                 {
+                    // No name typed leaves the name as it is.
+                    typed = typed.Trim();
+                    if (typed.Length == 0)
+                    {
+                        return;
+                    }
                     XConfig.SetConsoleName(typed);
                     Log.Write("Console named {0}", typed);
                     host.Status(Strings.Format("Console.ConsoleName.Named", typed));
@@ -612,6 +623,12 @@ namespace Silverdash360.Services
                     host.Ask(TvSizePage, tvSizeInInches ? Strings.Get("Console.TvSize.AskInches") : Strings.Get("Console.TvSize.AskCentimeters"),
                              shown == 0 ? "" : shown.ToString(), typed =>
                     {
+                        // Nothing typed leaves the size as it is.
+                        typed = typed.Trim();
+                        if (typed.Length == 0)
+                        {
+                            return;
+                        }
                         uint entered;
                         if (!uint.TryParse(typed, out entered) || entered == 0 || entered > 9999)
                         {
@@ -1049,19 +1066,51 @@ namespace Silverdash360.Services
         public static bool StartTrial(ConsoleSetting setting, SettingChoice choice)
         {
             uint old = setting.Read();
-            if (setting.ResolutionPack != uint.MaxValue && !Override(choice.Value, choice.Interlaced, 0))
+            bool resolution = setting.ResolutionPack != uint.MaxValue;
+            if (resolution && !Override(choice.Value, choice.Interlaced, 0))
             {
                 XConfig.ClearDisplayModeOverride();
                 throw new InvalidOperationException(Strings.Format("Console.Resolution.CantShow", choice.Name));
             }
-            setting.Write(choice.Value);
             Trial trial = new Trial { Setting = setting, Old = old, New = choice.Value, Interlaced = choice.Interlaced, Timing = 0,
                                       OldMode = DisplayModes.Saved() };
-            if (setting.ResolutionPack != uint.MaxValue)
+            // The record before the setting: a setting written with no record of the old one couldn't be put back by
+            // the next start, after the power went or on a drive that's full. Without the record nothing is changed.
+            if (!SaveTrial(trial))
             {
-                SaveMode(trial);
+                if (resolution)
+                {
+                    XConfig.ClearDisplayModeOverride();
+                }
+                throw new System.IO.IOException(TrialFile + " can't be written.");
             }
-            SaveTrial(trial);
+            try
+            {
+                setting.Write(choice.Value);
+                if (resolution)
+                {
+                    SaveMode(trial);
+                }
+            }
+            catch (Exception)
+            {
+                // Not on trial after all: as it was, with no record left to ask about at the next start.
+                try
+                {
+                    setting.Write(old);
+                    if (resolution)
+                    {
+                        XConfig.ClearDisplayModeOverride();
+                        DisplayModes.PutBack(trial.OldMode);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Console setting {0} wasn't put back: {1}", setting.Title, e.Message);
+                }
+                AppStorage.Delete(TrialFile);
+                throw;
+            }
             Log.Write("Console setting {0} on trial: {1:X8}, was {2:X8}", setting.Title, choice.Value, old);
             return ApplyDisplay();
         }
@@ -1078,10 +1127,12 @@ namespace Silverdash360.Services
             return XConfig.OverrideDisplayMode((int)(mode >> 16), height, interlaced, timing);
         }
 
-        private static void SaveTrial(Trial trial)
+        // False when the record couldn't be written.
+        private static bool SaveTrial(Trial trial)
         {
-            AppStorage.WriteText(TrialFile, (trial.Setting.Id ?? trial.Setting.Title) + "\n" + trial.Old.ToString("X8") + "\n" + trial.New.ToString("X8") +
-                                            "\n" + trial.Timing + "\n" + (trial.Interlaced ? 1 : 0) + "\n" + (trial.OldMode == null ? "-" : trial.OldMode.Trim()));
+            string text = (trial.Setting.Id ?? trial.Setting.Title) + "\n" + trial.Old.ToString("X8") + "\n" + trial.New.ToString("X8") +
+                          "\n" + trial.Timing + "\n" + (trial.Interlaced ? 1 : 0) + "\n" + (trial.OldMode == null ? "-" : trial.OldMode.Trim());
+            return AppStorage.WriteBytes(TrialFile, Encoding.UTF8.GetBytes(text), null);
         }
 
         /// <summary>The setting on trial and its old value, or null.</summary>
@@ -1093,32 +1144,84 @@ namespace Silverdash360.Services
                 return null;
             }
             string[] lines = text.Split('\n');
-            ConsoleSetting setting = lines.Length >= 5 ? All().FirstOrDefault(s => (s.Id ?? s.Title) == lines[0]) : null;
+            string id = lines[0].Trim();
+            ConsoleSetting setting = All().FirstOrDefault(s => (s.Id ?? s.Title) == id);
             if (setting == null)
             {
                 AppStorage.Delete(TrialFile);
                 return null;
             }
+            uint old = 0, tried = 0;
+            int timing = 0;
+            bool oldRead = lines.Length >= 2 && TryHex(lines[1], out old);
+            if (!oldRead || lines.Length < 5 || !TryHex(lines[2], out tried) ||
+                !int.TryParse(lines[3].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out timing) || timing < 0)
+            {
+                // A record that can't be read says nothing to ask about, and would fail the same way at every start:
+                // the old value goes back where the record still gives it, the mode saved for the trial is dropped so
+                // the next start doesn't take it again, and the record goes.
+                Log.Write("Console setting {0}: its trial's record can't be read, so it isn't kept", setting.Title);
+                try
+                {
+                    if (oldRead)
+                    {
+                        setting.Write(old);
+                    }
+                    if (setting.ResolutionPack != uint.MaxValue)
+                    {
+                        DisplayModes.Clear();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Log.Write("Console setting {0} wasn't put back: {1}", setting.Title, e.Message);
+                }
+                AppStorage.Delete(TrialFile);
+                return null;
+            }
             return new Trial
             {
-                Setting = setting, Old = Convert.ToUInt32(lines[1], 16), New = Convert.ToUInt32(lines[2], 16),
-                Timing = int.Parse(lines[3]), Interlaced = lines[4].Trim() == "1",
+                Setting = setting, Old = old, New = tried,
+                Timing = timing, Interlaced = lines[4].Trim() == "1",
                 OldMode = lines.Length >= 6 && lines[5].Trim() != "-" && lines[5].Trim() != "" ? lines[5].Trim() : null,
             };
+        }
+
+        private static bool TryHex(string text, out uint value)
+        {
+            return uint.TryParse(text.Trim(), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out value);
+        }
+
+        /// <summary>
+        /// Forgets a display setting on trial and the display mode taken again at each start, without changing a
+        /// setting: for when the console's settings are all cleared.
+        /// </summary>
+        public static void ForgetDisplay()
+        {
+            AppStorage.Delete(TrialFile);
+            DisplayModes.Clear();
         }
 
         /// <summary>Keeps the setting on trial, and for a resolution the timing it was shown at.</summary>
         public static void KeepTrial(Trial trial)
         {
             uint pack = trial.Setting.ResolutionPack;
-            if (pack != uint.MaxValue)
+            try
             {
-                // Two bits a cable, HDMI's in the fifth pair (0x9227E858).
-                int shift = 2 * (int)(pack == PackHdmi ? 4 : pack);
-                XConfig.SetBits(User, Timings, 3u << shift, (uint)trial.Timing << shift);
-                DisplayModes.ClearIfSettingsGiveIt();
+                if (pack != uint.MaxValue)
+                {
+                    // Two bits a cable, HDMI's in the fifth pair (0x9227E858).
+                    int shift = 2 * (int)(pack == PackHdmi ? 4 : pack);
+                    XConfig.SetBits(User, Timings, 3u << shift, (uint)trial.Timing << shift);
+                    DisplayModes.ClearIfSettingsGiveIt();
+                }
             }
-            AppStorage.Delete(TrialFile);
+            finally
+            {
+                // Kept is kept, even where the timing couldn't be noted: the record left would put it back at the
+                // next start.
+                AppStorage.Delete(TrialFile);
+            }
         }
 
         /// <summary>
@@ -1129,13 +1232,30 @@ namespace Silverdash360.Services
         /// </summary>
         public static bool RevertTrial(Trial trial, out bool live)
         {
+            return RevertTrial(trial, true, out live);
+        }
+
+        /// <summary>
+        /// Turns the setting on trial down for good: the old value back, with no further timing tried, as when the
+        /// page asking about it is left and nobody would see the next one. True when the output changed while
+        /// Silverdash360 runs; false when Silverdash360 has to start again to show the old setting.
+        /// </summary>
+        public static bool PutTrialBack(Trial trial)
+        {
+            bool live;
+            RevertTrial(trial, false, out live);
+            return live;
+        }
+
+        private static bool RevertTrial(Trial trial, bool tryNext, out bool live)
+        {
             trial.Setting.Write(trial.Old);
             uint pack = trial.Setting.ResolutionPack;
             if (pack != uint.MaxValue)
             {
                 XConfig.ClearDisplayModeOverride();
                 bool timings = pack == PackHdmi || pack == PackHdmiAudio || pack == PackVga;
-                if (timings && Override(trial.New, trial.Interlaced, trial.Timing + 1))
+                if (tryNext && timings && Override(trial.New, trial.Interlaced, trial.Timing + 1))
                 {
                     trial.Timing++;
                     trial.Setting.Write(trial.New);

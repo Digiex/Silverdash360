@@ -58,6 +58,36 @@ namespace Silverdash360.Services
 
         // The configuration being edited, from Configure Network's opening.
         private static byte[] draft = new byte[XNet.ParametersSize];
+        // Whether the draft began as the console's configuration, read or set whole here: only such a draft is saved.
+        // One never read, or left from before a read that failed, would write over what the console has.
+        private static bool draftLoaded;
+
+        private static void LoadDraft()
+        {
+            draftLoaded = false;
+            draft = XNet.LoadParameters();
+            draftLoaded = true;
+        }
+
+        /// <summary>
+        /// A page was come back to with B. Coming back to Configure Network, the draft is read again: what a page
+        /// under it changed and didn't save with its Done is dropped, so another page's Done doesn't save it.
+        /// </summary>
+        public static void CameBackTo(string page)
+        {
+            if (page != Configure)
+            {
+                return;
+            }
+            try
+            {
+                LoadDraft();
+            }
+            catch (Exception e)
+            {
+                Log.Write("Network settings can't be read: {0}", e.Message);
+            }
+        }
 
         private static ushort DraftFlags
         {
@@ -120,7 +150,7 @@ namespace Silverdash360.Services
             all.Add(new ConsoleSetting
             {
                 Group = Page, Title = PageTitle(Configure), Description = Strings.Get("Network.Configure.Description"),
-                Opens = Configure, OnOpen = () => draft = XNet.LoadParameters(),
+                Opens = Configure, OnOpen = LoadDraft,
                 Value = ConnectionType,
             });
             all.Add(new ConsoleSetting
@@ -230,6 +260,7 @@ namespace Silverdash360.Services
                         Forget();
                     }
                     draft = new byte[XNet.ParametersSize];
+                    draftLoaded = true;
                     Save(host, Strings.Get("Network.Restore.Done"));
                 }),
             });
@@ -295,6 +326,11 @@ namespace Silverdash360.Services
                     host.Ask(title, Strings.Get(askKey),
                              value == 0 ? "" : XNet.FormatAddress(value), typed =>
                     {
+                        // Nothing typed leaves the address as it is.
+                        if (typed.Trim().Length == 0)
+                        {
+                            return;
+                        }
                         uint? address = XNet.ParseAddress(typed);
                         if (address == null || (mask && (~address.Value & (~address.Value + 1)) != 0))
                         {
@@ -327,8 +363,44 @@ namespace Silverdash360.Services
             };
         }
 
+        // What the draft lacks to be saved, whichever page's it is, or null: every Done saves all of it.
+        private static string Missing()
+        {
+            if (DraftFlag(StaticIp) && (BigEndian.U32(draft, IpAddress) == 0 || BigEndian.U32(draft, SubnetMask) == 0))
+            {
+                return Strings.Get("Network.Ip.Missing");
+            }
+            if (DraftFlag(ManualDns) && BigEndian.U32(draft, PrimaryDns) == 0)
+            {
+                return Strings.Get("Network.Dns.Missing");
+            }
+            return null;
+        }
+
+        // Whether the draft can be saved; says why when it can't.
+        private static bool CanSave(ISettingHost host)
+        {
+            if (!draftLoaded)
+            {
+                Log.Write("Network settings weren't saved: they were never read");
+                host.Status(Strings.Format("Network.NotSaved", "the console's network settings couldn't be read."));
+                return false;
+            }
+            string why = Missing();
+            if (why != null)
+            {
+                host.Status(why);
+                return false;
+            }
+            return true;
+        }
+
         private static void Save(ISettingHost host, string done)
         {
+            if (!CanSave(host))
+            {
+                return;
+            }
             try
             {
                 XNet.SaveParameters(draft);
@@ -382,6 +454,16 @@ namespace Silverdash360.Services
                 },
                 Run = host => host.Ask(title, Strings.Get(askKey), secret ? "" : DraftText(offset, size), typed =>
                 {
+                    // A password as typed: its spaces count, and none typed leaves it, as its keyboard opens empty.
+                    // Nothing typed clears another field.
+                    if (secret && typed.Length == 0)
+                    {
+                        return;
+                    }
+                    if (!secret)
+                    {
+                        typed = typed.Trim();
+                    }
                     SetDraftText(offset, size, typed.Length > size - 1 ? typed.Substring(0, size - 1) : typed);
                     if (group == PppoePage)
                     {
@@ -543,6 +625,11 @@ namespace Silverdash360.Services
                     Value = () => current,
                     Run = host =>
                     {
+                        // Nothing is forgotten when the configuration saved with it wouldn't be.
+                        if (!CanSave(host))
+                        {
+                            return;
+                        }
                         Forget();
                         Save(host, Strings.Format("Network.Wireless.Forgotten", current));
                     },
@@ -604,6 +691,11 @@ namespace Silverdash360.Services
             string ask = network.Security == 1 ? Strings.Get("Network.Wireless.AskWepKey") : Strings.Get("Network.Wireless.AskPassword");
             host.Ask(network.Ssid, ask, "", typed =>
             {
+                // The key as typed: its spaces count. Nothing typed is no answer.
+                if (typed.Length == 0)
+                {
+                    return;
+                }
                 byte[] key = Key(network.Security, typed);
                 if (key == null)
                 {
@@ -616,21 +708,23 @@ namespace Silverdash360.Services
 
         // The key as the adapter takes it (0x922D3B28, 0x922E0720): WEP 5 or
         // 13 bytes, as text or hex; WPA a passphrase of 8 to 63 characters,
-        // or 64 hex digits for 32 bytes.
+        // or 64 hex digits for 32 bytes. Text counts by its bytes: characters
+        // that take more than one would make a key longer than the option holds.
         private static byte[] Key(uint security, string typed)
         {
             bool hex = typed.All(Uri.IsHexDigit);
+            byte[] text = Encoding.UTF8.GetBytes(typed);
             if (security == 1)
             {
                 if (typed.Length == 5 || typed.Length == 13)
                 {
-                    return Encoding.UTF8.GetBytes(typed);
+                    return text.Length == typed.Length ? text : null;
                 }
                 return hex && (typed.Length == 10 || typed.Length == 26) ? FromHex(typed) : null;
             }
             if (typed.Length >= 8 && typed.Length <= 63)
             {
-                return Encoding.UTF8.GetBytes(typed);
+                return text.Length <= 63 ? text : null;
             }
             return hex && typed.Length == 64 ? FromHex(typed) : null;
         }
@@ -651,6 +745,13 @@ namespace Silverdash360.Services
         {
             try
             {
+                // Before the adapter is told anything: the configuration saved with the network has to be one that
+                // can be saved.
+                LoadDraft();
+                if (!CanSave(host))
+                {
+                    return;
+                }
                 XNet.SetOption(OptInfrastructure, U32(1));
                 XNet.SetOption(OptNetworkType, U32(4));
                 byte[] security = new byte[0x48];
@@ -660,7 +761,7 @@ namespace Silverdash360.Services
                 XNet.SetOption(OptSecurity, security);
                 XNet.SetOption(OptSsid, Ssid(network.Ssid));
                 Log.Write("Wireless network set: {0}", network.Ssid);
-                draft = XNet.LoadParameters();
+                LoadDraft();
                 Save(host, Strings.Format("Network.Wireless.ConnectingTo", network.Ssid));
                 WaitForJoin(host, network.Ssid);
             }
@@ -756,6 +857,8 @@ namespace Silverdash360.Services
         // keeps from running show Blocked. A row's result is one of the
         // states below, shown in the language's words, or a measurement
         // already written out; the rows are by their English ids.
+        // The test's thread writes the results and the UI thread reads them:
+        // each under the lock.
         private static readonly Dictionary<string, string> results = new Dictionary<string, string>();
         private static bool testing;
         private static string tested;
@@ -764,6 +867,23 @@ namespace Silverdash360.Services
         private const string ResultFailed = "failed";
         private const string ResultBlocked = "blocked";
         private const string ResultUnknown = "unknown";
+        private static string Result(string row)
+        {
+            lock (results)
+            {
+                string result;
+                return results.TryGetValue(row, out result) ? result : null;
+            }
+        }
+
+        private static void SetResult(string row, string result)
+        {
+            lock (results)
+            {
+                results[row] = result;
+            }
+        }
+
         private static readonly string[] TestRows = { "Network", "Internet", "Xbox Live" };
         private static readonly string[] StatisticsRows =
         {
@@ -815,8 +935,8 @@ namespace Silverdash360.Services
                 string name = row;
                 all.Add(Info(page, RowTitle(name), () =>
                 {
-                    string result;
-                    return ShowResult(tested == page && results.TryGetValue(name, out result) ? result : ResultUnknown);
+                    string result = tested == page ? Result(name) : null;
+                    return ShowResult(result ?? ResultUnknown);
                 }));
             }
             all.Add(new ConsoleSetting
@@ -844,12 +964,15 @@ namespace Silverdash360.Services
             }
             testing = true;
             tested = page;
-            results.Clear();
-            foreach (string row in Rows(page))
+            lock (results)
             {
-                results[row] = ResultBlocked;
+                results.Clear();
+                foreach (string row in Rows(page))
+                {
+                    results[row] = ResultBlocked;
+                }
+                results["Network"] = results["Internet"] = results["Xbox Live"] = ResultTesting;
             }
-            results["Network"] = results["Internet"] = results["Xbox Live"] = ResultTesting;
             RaiseChanged();
             new Thread(() => RunTest(page)) { IsBackground = true, Name = "Network test" }.Start();
         }
@@ -889,9 +1012,9 @@ namespace Silverdash360.Services
             catch (Exception e)
             {
                 Log.Write("Network test failed: {0}", e);
-                foreach (string row in Rows(page).Where(r => results[r] == ResultTesting).ToList())
+                foreach (string row in Rows(page).Where(r => Result(r) == ResultTesting).ToList())
                 {
-                    results[row] = ResultFailed;
+                    SetResult(row, ResultFailed);
                 }
             }
             finally
@@ -903,7 +1026,7 @@ namespace Silverdash360.Services
 
         private static void Pass(string row)
         {
-            results[row] = ResultConnected;
+            SetResult(row, ResultConnected);
             RaiseChanged();
         }
 
@@ -912,16 +1035,19 @@ namespace Silverdash360.Services
         private static void Fail(string row)
         {
             bool after = false;
-            foreach (string name in Rows(tested))
+            lock (results)
             {
-                if (name == row)
+                foreach (string name in Rows(tested))
                 {
-                    results[name] = ResultFailed;
-                    after = true;
-                }
-                else if (after)
-                {
-                    results[name] = tested == StatisticsPage ? ResultBlocked : ResultUnknown;
+                    if (name == row)
+                    {
+                        results[name] = ResultFailed;
+                        after = true;
+                    }
+                    else if (after)
+                    {
+                        results[name] = tested == StatisticsPage ? ResultBlocked : ResultUnknown;
+                    }
                 }
             }
         }
@@ -930,35 +1056,37 @@ namespace Silverdash360.Services
         // formats; each test has 10 s, as the Xbox Dashboard gives it.
         private static void RunStatistics()
         {
-            results["Latency"] = results["Packet loss"] = ResultTesting;
+            SetResult("Latency", ResultTesting);
+            SetResult("Packet loss", ResultTesting);
             RaiseChanged();
             int latency, loss;
             if (!Measure("latency", MeasureLatency, out latency, out loss))
             {
-                results["Latency"] = results["Packet loss"] = ResultFailed;
+                SetResult("Latency", ResultFailed);
+                SetResult("Packet loss", ResultFailed);
                 return;
             }
-            results["Latency"] = Strings.Format("Network.Statistics.Milliseconds", latency);
-            results["Packet loss"] = Strings.Format("Network.Statistics.Percent", loss);
-            results["Upload speed"] = ResultTesting;
+            SetResult("Latency", Strings.Format("Network.Statistics.Milliseconds", latency));
+            SetResult("Packet loss", Strings.Format("Network.Statistics.Percent", loss));
+            SetResult("Upload speed", ResultTesting);
             RaiseChanged();
             string upload = Speed("upload", MeasureUpload);
-            results["Upload speed"] = upload ?? ResultFailed;
+            SetResult("Upload speed", upload ?? ResultFailed);
             if (upload == null)
             {
                 return;
             }
-            results["Download speed"] = ResultTesting;
+            SetResult("Download speed", ResultTesting);
             RaiseChanged();
-            results["Download speed"] = Speed("download", MeasureDownload) ?? ResultFailed;
+            SetResult("Download speed", Speed("download", MeasureDownload) ?? ResultFailed);
             if (WirelessAdapter())
             {
                 byte[] rssi = XNet.GetOption(OptRssi, 4);
                 byte[] speed = XNet.GetOption(OptLinkSpeed, 4);
-                results["Signal strength"] = rssi == null ? ResultUnknown
-                    : Strings.Format("Network.Statistics.Percent", Math.Max(0, Math.Min(100, ((int)BigEndian.U32(rssi, 0) + 100) * 2)));
-                results["Wi-Fi speed"] = speed == null ? ResultUnknown
-                    : Strings.Format("Network.Statistics.Mbps", (BigEndian.U32(speed, 0) / 1000000).ToString());
+                SetResult("Signal strength", rssi == null ? ResultUnknown
+                    : Strings.Format("Network.Statistics.Percent", Math.Max(0, Math.Min(100, ((int)BigEndian.U32(rssi, 0) + 100) * 2))));
+                SetResult("Wi-Fi speed", speed == null ? ResultUnknown
+                    : Strings.Format("Network.Statistics.Mbps", (BigEndian.U32(speed, 0) / 1000000).ToString()));
             }
         }
 
@@ -969,7 +1097,12 @@ namespace Silverdash360.Services
             latency = loss = 0;
             try
             {
-                return test(out latency, out loss);
+                int measured = 0, lost = 0;
+                bool ok = false;
+                InTime(name, () => ok = test(out measured, out lost));
+                latency = measured;
+                loss = lost;
+                return ok;
             }
             catch (Exception e)
             {
@@ -981,10 +1114,12 @@ namespace Silverdash360.Services
         // A rate in bits/s as the Xbox Dashboard shows it, or null for none.
         private static string Speed(string name, Func<double> test)
         {
-            double bitsPerSecond;
+            double bitsPerSecond = 0;
             try
             {
-                bitsPerSecond = test();
+                double measured = 0;
+                InTime(name, () => measured = test());
+                bitsPerSecond = measured;
             }
             catch (Exception e)
             {
@@ -995,8 +1130,39 @@ namespace Silverdash360.Services
                 : Strings.Format("Network.Statistics.Mbps", ((bitsPerSecond + 5000) * 1e-6).ToString("0.00"));
         }
 
+        // A measurement on a thread of its own, given up on a while after
+        // its 10 s: a look-up, a connection or a send that never comes back
+        // would leave the page at Testing... for the rest of the run, and no
+        // test could be started again. The thread given up on ends when its
+        // call does, and what it measured is then left unread.
+        private static void InTime(string name, Action measure)
+        {
+            Exception error = null;
+            Thread thread = new Thread(() =>
+            {
+                try
+                {
+                    measure();
+                }
+                catch (Exception e)
+                {
+                    error = e;
+                }
+            }) { IsBackground = true, Name = "Network test: " + name };
+            thread.Start();
+            if (!thread.Join(TestMilliseconds + GiveUpMilliseconds))
+            {
+                throw new TimeoutException("it didn't finish in time.");
+            }
+            if (error != null)
+            {
+                throw new IOException(error.Message, error);
+            }
+        }
+
         private const int EchoCount = 250;
         private const int TestMilliseconds = 10000;
+        private const int GiveUpMilliseconds = 20000;
         private static readonly byte[] EchoText = Encoding.UTF8.GetBytes("Xbox One Echo Test\0");
 
         // Latency and packet loss: 250 UDP echoes to x1ds.xboxlive.com:3074,

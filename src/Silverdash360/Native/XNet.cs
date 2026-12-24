@@ -53,6 +53,8 @@ namespace Silverdash360.Native
             Start();
             using (NativeBuffer buffer = new NativeBuffer(ParametersSize))
             {
+                // The call answers nothing that tells a failed read from a good one, so what it returns isn't looked
+                // at: a configuration that can't be read comes back empty, as one never set does.
                 XnpLoadConfigParams(Caller, buffer.Address);
                 return buffer.Slice(0, ParametersSize);
             }
@@ -65,10 +67,12 @@ namespace Silverdash360.Native
             using (NativeBuffer buffer = new NativeBuffer(parameters))
             {
                 int result = XnpSaveConfigParams(Caller, buffer.Address);
-                if (result != 0)
+                if (result == 0)
                 {
-                    XnpConfig(Caller, buffer.Address, 0);
+                    // Nothing was stored, so there's nothing new to take into use.
+                    throw new System.IO.IOException("the console didn't store them.");
                 }
+                XnpConfig(Caller, buffer.Address, 0);
             }
         }
 

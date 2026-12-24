@@ -271,6 +271,9 @@ namespace Silverdash360.Services
             {
                 XConfig.Set(7, 0x14, kept);
             }
+            // The display mode Silverdash360 saved, and a setting on trial, go with the settings they came from: the
+            // next start would put the output back in that mode, over the settings just cleared.
+            ConsoleSettings.ForgetDisplay();
             XConfig.SmcSend(0x95, 0x01);
             XConfig.ReturnToFirmware(6);
         }

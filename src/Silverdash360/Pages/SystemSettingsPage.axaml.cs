@@ -78,16 +78,39 @@ namespace Silverdash360.Pages
             }
             else
             {
-                e.Query.TryGetValue("group", out group);
                 string title;
                 if (e.Query.TryGetValue("setting", out title))
                 {
-                    chosen = Load().FirstOrDefault(s => s.Title == title);
+                    string page;
+                    e.Query.TryGetValue("group", out page);
+                    chosen = Find(Load(), page, title);
+                }
+                else
+                {
+                    e.Query.TryGetValue("group", out group);
+                    if (e.Back)
+                    {
+                        NetworkSettings.CameBackTo(group);
+                    }
                 }
                 Show();
                 Resume();
             }
             FocusHelper.Focus(Rows);
+        }
+
+        // A setting with choices, by its page and title: a title alone can be two items', as the item that opens a page
+        // and the setting on that page are both IP Settings. With no page given, the first of that title.
+        private static ConsoleSetting Find(List<ConsoleSetting> all, string page, string title)
+        {
+            return all.FirstOrDefault(s => s.Title == title && s.Choices != null && (page == null || s.Group == page));
+        }
+
+        // The address of a setting's choices: its title, then its page.
+        private static string SettingQuery(ConsoleSetting setting)
+        {
+            return "setting=" + Uri.EscapeDataString(setting.Title) +
+                   (setting.Group != null ? "&group=" + Uri.EscapeDataString(setting.Group) : "");
         }
 
         // Each page's row last opened, by PageKey, so going back to it
@@ -193,7 +216,28 @@ namespace Silverdash360.Pages
             // B leaves a trial as not kept.
             if (trial != null && !busy)
             {
-                EndTrial(false);
+                LeaveTrial();
+            }
+        }
+
+        // The trial's page was left: the old setting back for good. No further timing is tried, as nobody would see
+        // the question about it, and nothing goes back, as the frame is already leaving this page.
+        private void LeaveTrial()
+        {
+            ConsoleSettings.Trial left = trial;
+            trial = null;
+            bool live = false;
+            try
+            {
+                live = ConsoleSettings.PutTrialBack(left);
+            }
+            catch (Exception e)
+            {
+                Log.Write("Console setting {0} wasn't put back: {1}", left.Setting.Title, e);
+            }
+            if (!live)
+            {
+                StartAgain(Strings.Get("SystemSettings.Trial.GoingBack"), left.Setting.Group);
             }
         }
 
@@ -218,7 +262,7 @@ namespace Silverdash360.Pages
             Load();
             if (chosen != null)
             {
-                chosen = settings.FirstOrDefault(s => s.Title == chosen.Title) ?? chosen;
+                chosen = Find(settings, chosen.Group, chosen.Title) ?? chosen;
             }
             Show();
         }
@@ -240,7 +284,10 @@ namespace Silverdash360.Pages
             {
                 TitleText.Text = chosen.Title;
                 IntroText.Text = Strings.Format("SystemSettings.DescriptionAndEffect", chosen.Description, EffectText(chosen.Effect));
-                rows.AddRange(chosen.Choices.Cast<object>());
+                if (chosen.Choices != null)
+                {
+                    rows.AddRange(chosen.Choices.Cast<object>());
+                }
                 if (selected < 0)
                 {
                     SettingChoice current = Safe(() => chosen.Current());
@@ -361,7 +408,7 @@ namespace Silverdash360.Pages
             {
                 // A category with one setting is its choices, as Auto-Play is.
                 List<ConsoleSetting> items = settings.Where(s => s.Group == category.Name).ToList();
-                Open(items.Count == 1 && items[0].Choices != null ? "setting=" + Uri.EscapeDataString(items[0].Title)
+                Open(items.Count == 1 && items[0].Choices != null ? SettingQuery(items[0])
                                                                   : "group=" + Uri.EscapeDataString(category.Name));
                 return;
             }
@@ -381,13 +428,23 @@ namespace Silverdash360.Pages
                 {
                     if (setting.OnOpen != null)
                     {
-                        Safe(() => { setting.OnOpen(); return ""; });
+                        try
+                        {
+                            setting.OnOpen();
+                        }
+                        catch (Exception e)
+                        {
+                            // Said, and the page opens all the same, as it shows what it can: one that saves what
+                            // its opening reads refuses to by itself.
+                            Log.Write("{0}: what its page opens with can't be read: {1}", setting.Title, e);
+                            Context.ShowStatus(Strings.Format("SystemSettings.CantRead", e.Message));
+                        }
                     }
                     Open("group=" + Uri.EscapeDataString(setting.Opens));
                 }
-                else
+                else if (setting.Choices != null)
                 {
-                    Open("setting=" + Uri.EscapeDataString(setting.Title));
+                    Open(SettingQuery(setting));
                 }
                 return;
             }
@@ -501,7 +558,7 @@ namespace Silverdash360.Pages
                     StartAgain(Strings.Get("SystemSettings.StartingAgain"), chosen.Group);
                     break;
                 case SettingEffect.RestartConsole:
-                    Restart(Strings.Get("SystemSettings.RestartingConsole"), XConfig.Restart);
+                    Restart(Strings.Get("SystemSettings.RestartingConsole"), XConfig.Restart, Strings.Get("SystemSettings.Effect.RestartConsole"));
                     break;
                 case SettingEffect.NextStart:
                     Context.ShowStatus(Strings.Format("SystemSettings.ChangedNextStart", chosen.Title, choice.Name));
@@ -529,10 +586,11 @@ namespace Silverdash360.Pages
             {
                 Log.Write("The page to come back to wasn't saved: {0}", e.Message);
             }
-            Restart(text, SystemService.RestartDashboard);
+            Restart(text, SystemService.RestartDashboard, Strings.Get("SystemSettings.Effect.RestartDashboard"));
         }
 
-        private void Restart(string text, Action restart)
+        // notDone is what's shown when the restart didn't happen: what the setting still needs.
+        private void Restart(string text, Action restart, string notDone)
         {
             busy = true;
             IntroText.Text = text;
@@ -540,13 +598,29 @@ namespace Silverdash360.Pages
             new Thread(delegate()
             {
                 Thread.Sleep(500);
-                restart();
+                try
+                {
+                    restart();
+                }
+                catch (Exception e)
+                {
+                    // Nothing catches above a thread: left alone, it would end Silverdash360.
+                    Log.Write("The restart failed: {0}", e);
+                }
+                // It returns only when it couldn't restart: the page takes buttons again.
+                Core.Background.OnUi(delegate
+                {
+                    busy = false;
+                    IntroText.Text = notDone;
+                    Context.ShowStatus(notDone);
+                });
             }) { IsBackground = true, Name = "Restart" }.Start();
         }
 
         public void Ask(string title, string description, string text, Action<string> done)
         {
-            BasicSettings.Ask(Context, title, description, text, done);
+            // As typed, an empty answer too: a setting's own action says what spaces and nothing typed mean to it.
+            BasicSettings.AskAsTyped(Context, title, description, text, done);
         }
 
         public void Status(string text)
@@ -723,7 +797,7 @@ namespace Silverdash360.Pages
 
         private void EndTrial(bool keep)
         {
-            if (busy)
+            if (busy || trial == null)
             {
                 return;
             }
@@ -764,8 +838,12 @@ namespace Silverdash360.Pages
                 Back();
                 return;
             }
+            // Ended here either way: leaving the page afterwards, where the start again didn't happen, doesn't end it
+            // a second time.
+            string page = trial.Setting.Group;
+            trial = null;
             StartAgain(retrying ? Strings.Get("SystemSettings.Trial.Retrying")
-                                : Strings.Get("SystemSettings.Trial.GoingBack"), trial.Setting.Group);
+                                : Strings.Get("SystemSettings.Trial.GoingBack"), page);
 
         }
 
