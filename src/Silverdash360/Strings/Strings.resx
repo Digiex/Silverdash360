@@ -1371,7 +1371,7 @@ Restart now?</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.BuiltIn.Detail" xml:space="preserve">
-    <value>DashLaunch reads this file from the console's built-in memory. Silverdash360 shows it and doesn't change it: make a copy on a drive to change the settings.</value>
+    <value>In the console's built-in memory: shown here, never changed. Copy it to a drive to change the settings.</value>
     <comment>Under the file's name, when it's in the console's flash or built-in memory unit</comment>
   </data>
   <data name="DashLaunch.CantRead" xml:space="preserve">
@@ -1383,7 +1383,7 @@ Restart now?</value>
     <comment>{0} the file, such as Hdd1:\launch.ini</comment>
   </data>
   <data name="DashLaunch.Create.Detail" xml:space="preserve">
-    <value>It starts empty, so every setting is DashLaunch's own until it's changed here. DashLaunch reads a drive's file in place of the settings it uses now, so set what starts with the console before turning it off.</value>
+    <value>It starts empty: every setting is DashLaunch's own until changed here, so set what starts with the console first.</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.Entry.Detail" xml:space="preserve">
@@ -1471,7 +1471,7 @@ Restart now?</value>
     <comment>Makes a launch.ini on a drive from the built-in one</comment>
   </data>
   <data name="DashLaunch.MakeCopy.Detail" xml:space="preserve">
-    <value>The copy starts with the same settings. DashLaunch reads a drive's file in place of the built-in one whenever that drive is connected as the console starts, and the built-in one again when it isn't.</value>
+    <value>It starts with the same settings. DashLaunch reads a drive's file in place of the built-in one while that drive is connected.</value>
     <comment>Under Copy it to a drive</comment>
   </data>
   <data name="DashLaunch.MakeNew" xml:space="preserve">
@@ -1479,7 +1479,7 @@ Restart now?</value>
     <comment>Makes an empty launch.ini</comment>
   </data>
   <data name="DashLaunch.NextStart" xml:space="preserve">
-    <value>Changes are saved at once, and DashLaunch uses them the next time the console starts</value>
+    <value>Saved at once, used from the next start</value>
     <comment>DashLaunch settings</comment>
   </data>
   <data name="DashLaunch.NoFile" xml:space="preserve">
@@ -4170,7 +4170,7 @@ Restart now?</value>
     <comment>{0} plugin name</comment>
   </data>
   <data name="Store.DashLaunch.AskWhy" xml:space="preserve">
-    <value>It loads each time the console starts and stays loaded under every game and dashboard. A plugin that goes wrong can stop the console from starting properly; remove it here, or take its line out of launch.ini.</value>
+    <value>It loads at every start, under every game and dashboard. One that goes wrong can stop the console from starting properly.</value>
     <comment>Warning before installing a DashLaunch plugin</comment>
   </data>
   <data name="Store.DashLaunch.Goes" xml:space="preserve">
