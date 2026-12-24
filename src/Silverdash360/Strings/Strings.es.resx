@@ -1139,6 +1139,12 @@
   <data name="Files.NotLaunchable" xml:space="preserve">
     <value>{0} es contenido de tipo {1} y no inicia ningún título.</value>
   </data>
+  <data name="Files.PickBackground" xml:space="preserve">
+    <value>Elija una imagen JPEG o PNG para el fondo.</value>
+  </data>
+  <data name="Files.PickBoxArt" xml:space="preserve">
+    <value>Elija una imagen JPEG o PNG para la portada.</value>
+  </data>
   <data name="Files.PickWallpaper" xml:space="preserve">
     <value>Elija una imagen JPEG o PNG para el fondo de pantalla.</value>
   </data>
@@ -1480,6 +1486,12 @@
   </data>
   <data name="Library.Titles.Other" xml:space="preserve">
     <value>{0} títulos</value>
+  </data>
+  <data name="Link.Failed" xml:space="preserve">
+    <value>No se pudo abrir la página</value>
+  </data>
+  <data name="Link.Opened" xml:space="preserve">
+    <value>Se abrió en el navegador</value>
   </data>
   <data name="Me.AchievementsEarned.One" xml:space="preserve">
     <value>{0} logro</value>
@@ -2037,6 +2049,21 @@
   <data name="Pc.Files.Shortcut" xml:space="preserve">
     <value>Acceso directo</value>
   </data>
+  <data name="Pc.Files.StartMenu" xml:space="preserve">
+    <value>Menú Inicio</value>
+  </data>
+  <data name="Pc.Files.StartMenu.All" xml:space="preserve">
+    <value>Menú Inicio (todos los usuarios)</value>
+  </data>
+  <data name="Pc.Files.StoreApp" xml:space="preserve">
+    <value>Aplicación de Microsoft Store</value>
+  </data>
+  <data name="Pc.Files.StoreApps" xml:space="preserve">
+    <value>Aplicaciones de Microsoft Store</value>
+  </data>
+  <data name="Pc.Files.StoreApps.Detail" xml:space="preserve">
+    <value>Aplicaciones instaladas que no tienen acceso directo</value>
+  </data>
   <data name="Pc.FullScreen" xml:space="preserve">
     <value>Pantalla completa</value>
   </data>
@@ -2126,6 +2153,9 @@
   </data>
   <data name="Plugins.On.Detail" xml:space="preserve">
     <value>Se aplica la próxima vez que se inicie Silverdash.</value>
+  </data>
+  <data name="Plugins.On.DetailNow" xml:space="preserve">
+    <value>Se aplica de inmediato.</value>
   </data>
   <data name="Plugins.Page.BackLegend" xml:space="preserve">
     <value>B atrás</value>
@@ -2331,6 +2361,24 @@
   <data name="Settings.RefreshLibrary.Reading" xml:space="preserve">
     <value>Leyendo...</value>
   </data>
+  <data name="Settings.Removed" xml:space="preserve">
+    <value>Quitados de la biblioteca</value>
+  </data>
+  <data name="Settings.Removed.Back" xml:space="preserve">
+    <value>{0} vuelve a estar en la biblioteca</value>
+  </data>
+  <data name="Settings.Removed.Detail.One" xml:space="preserve">
+    <value>{0} juego o aplicación</value>
+  </data>
+  <data name="Settings.Removed.Detail.Other" xml:space="preserve">
+    <value>{0} juegos y aplicaciones</value>
+  </data>
+  <data name="Settings.Removed.None" xml:space="preserve">
+    <value>No se ha quitado nada</value>
+  </data>
+  <data name="Settings.Removed.PutBack" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
   <data name="Settings.ReturnToDashboard" xml:space="preserve">
     <value>Volver a la Interfaz Xbox</value>
   </data>
@@ -2370,6 +2418,9 @@
   <data name="Settings.Shell.Detail" xml:space="preserve">
     <value>{0}. Presione A para elegir otro: el panel se reinicia con él.</value>
   </data>
+  <data name="Settings.Shell.DetailNow" xml:space="preserve">
+    <value>{0}. Presione A para elegir otro.</value>
+  </data>
   <data name="Settings.Shell.Failed" xml:space="preserve">
     <value>{0} no se inició, así que se muestra el hub: {1}</value>
   </data>
@@ -2390,6 +2441,39 @@
   </data>
   <data name="Settings.SignIn.SignedInAs" xml:space="preserve">
     <value>Sesión iniciada como {0}</value>
+  </data>
+  <data name="Settings.Sources" xml:space="preserve">
+    <value>Fuentes de juegos y aplicaciones</value>
+  </data>
+  <data name="Settings.Sources.Covers" xml:space="preserve">
+    <value>Portadas de internet</value>
+  </data>
+  <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
+    <value>Para los juegos cuyo lanzador no guarda ninguna portada en este PC. Envía el ID del juego a su propia tienda (en el caso de una aplicación de Microsoft Store, el nombre de su paquete a Microsoft) y los nombres de los juegos de Rockstar, EA y Ubisoft a Steam.</value>
+  </data>
+  <data name="Settings.Sources.Detail" xml:space="preserve">
+    <value>{0} de {1} activadas</value>
+  </data>
+  <data name="Settings.Sources.Found.One" xml:space="preserve">
+    <value>{0} encontrado</value>
+  </data>
+  <data name="Settings.Sources.Found.Other" xml:space="preserve">
+    <value>{0} encontrados</value>
+  </data>
+  <data name="Settings.Sources.Launchers" xml:space="preserve">
+    <value>Lanzadores y tiendas</value>
+  </data>
+  <data name="Settings.Sources.Launchers.Detail" xml:space="preserve">
+    <value>Steam, la aplicación Xbox y los demás, entre las aplicaciones</value>
+  </data>
+  <data name="Settings.Sources.NotInstalled" xml:space="preserve">
+    <value>No instalado</value>
+  </data>
+  <data name="Settings.Sources.Off" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="Settings.Sources.On" xml:space="preserve">
+    <value>Activado</value>
   </data>
   <data name="Settings.Storage" xml:space="preserve">
     <value>Almacenamiento</value>
@@ -3213,6 +3297,24 @@
   <data name="Title.Action.Achievements" xml:space="preserve">
     <value>Logros</value>
   </data>
+  <data name="Title.Action.Background" xml:space="preserve">
+    <value>Cambiar fondo</value>
+  </data>
+  <data name="Title.Action.BoxArt" xml:space="preserve">
+    <value>Cambiar portada</value>
+  </data>
+  <data name="Title.Action.NoParameters" xml:space="preserve">
+    <value>Borrar parámetros de inicio</value>
+  </data>
+  <data name="Title.Action.OwnBackground" xml:space="preserve">
+    <value>Usar su propio fondo</value>
+  </data>
+  <data name="Title.Action.OwnBoxArt" xml:space="preserve">
+    <value>Usar su propia portada</value>
+  </data>
+  <data name="Title.Action.Parameters" xml:space="preserve">
+    <value>Parámetros de inicio</value>
+  </data>
   <data name="Title.Action.Play" xml:space="preserve">
     <value>Jugar</value>
   </data>
@@ -3225,6 +3327,9 @@
   <data name="Title.Action.PlayVersion" xml:space="preserve">
     <value>Jugar versión {0}</value>
   </data>
+  <data name="Title.Action.Remove" xml:space="preserve">
+    <value>Quitar de la biblioteca</value>
+  </data>
   <data name="Title.Action.Rename" xml:space="preserve">
     <value>Cambiar nombre</value>
   </data>
@@ -3233,6 +3338,24 @@
   </data>
   <data name="Title.Action.UseOwnName" xml:space="preserve">
     <value>Usar su propio nombre</value>
+  </data>
+  <data name="Title.ArtFailed" xml:space="preserve">
+    <value>No se pudo conservar la imagen: {0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>no es una imagen</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>no se pudo guardar</value>
+  </data>
+  <data name="Title.ArtOwn" xml:space="preserve">
+    <value>Vuelve a usar su propia imagen</value>
+  </data>
+  <data name="Title.ArtSet" xml:space="preserve">
+    <value>Imagen cambiada</value>
+  </data>
+  <data name="Title.ArtTooLarge" xml:space="preserve">
+    <value>es demasiado grande</value>
   </data>
   <data name="Title.Gamerscore" xml:space="preserve">
     <value>{0} / {1} G</value>
@@ -3254,6 +3377,21 @@
   </data>
   <data name="Title.NotFound" xml:space="preserve">
     <value>No se encontró el título</value>
+  </data>
+  <data name="Title.Parameters.Description" xml:space="preserve">
+    <value>Lo que se agrega a la línea de comandos al iniciarse, como -windowed.</value>
+  </data>
+  <data name="Title.Parameters.None" xml:space="preserve">
+    <value>Parámetros de inicio borrados</value>
+  </data>
+  <data name="Title.Parameters.Set" xml:space="preserve">
+    <value>Se inicia con: {0}</value>
+  </data>
+  <data name="Title.Parameters.Title" xml:space="preserve">
+    <value>Parámetros de inicio</value>
+  </data>
+  <data name="Title.Removed" xml:space="preserve">
+    <value>{0} se quitó de la biblioteca. Puede restaurarlo en configuración.</value>
   </data>
   <data name="Title.Rename.Description" xml:space="preserve">
     <value>El nombre que muestra la biblioteca para este título.</value>
@@ -3365,6 +3503,12 @@
   </data>
   <data name="Update.Now.Detail" xml:space="preserve">
     <value>Descargarla, instalarla e iniciarla</value>
+  </data>
+  <data name="Update.ReadMore" xml:space="preserve">
+    <value>Leer más en el navegador</value>
+  </data>
+  <data name="Update.ReadMore.Detail" xml:space="preserve">
+    <value>Abre la página de la versión</value>
   </data>
   <data name="Update.Skip" xml:space="preserve">
     <value>Omitir esta versión</value>
