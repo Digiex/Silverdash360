@@ -3953,6 +3953,42 @@ Restart now?</value>
     <value>the package is damaged ({0} doesn't match its checksum)</value>
     <comment>Install error; {0} is a file in the package</comment>
   </data>
+  <data name="Store.DashLaunch" xml:space="preserve">
+    <value>DashLaunch plugins</value>
+    <comment>Store category: plugins for DashLaunch, a name</comment>
+  </data>
+  <data name="Store.DashLaunch.Ask" xml:space="preserve">
+    <value>Install {0} as a DashLaunch plugin?</value>
+    <comment>{0} plugin name</comment>
+  </data>
+  <data name="Store.DashLaunch.AskWhy" xml:space="preserve">
+    <value>It loads each time the console starts and stays loaded under every game and dashboard. A plugin that goes wrong can stop the console from starting properly; remove it here, or take its line out of launch.ini.</value>
+    <comment>Warning before installing a DashLaunch plugin</comment>
+  </data>
+  <data name="Store.DashLaunch.Goes" xml:space="preserve">
+    <value>Goes on the hard drive, and loads each time the console starts</value>
+    <comment>Under Install, for a DashLaunch plugin</comment>
+  </data>
+  <data name="Store.DashLaunch.Installed" xml:space="preserve">
+    <value>{0} is installed as plugin {1}, and loads the next time the console starts</value>
+    <comment>{0} plugin name, {1} slot number 1 to 5</comment>
+  </data>
+  <data name="Store.DashLaunch.NoDrive" xml:space="preserve">
+    <value>A DashLaunch plugin goes on the console's hard drive, and there isn't one</value>
+    <comment>Why an install failed</comment>
+  </data>
+  <data name="Store.DashLaunch.NoFile" xml:space="preserve">
+    <value>No launch.ini was found on a drive for the plugin to be named in. Open Settings &gt; DashLaunch first.</value>
+    <comment>Why an install failed</comment>
+  </data>
+  <data name="Store.DashLaunch.NoSlot" xml:space="preserve">
+    <value>DashLaunch loads five plugins and all five slots are taken. Free one in Settings &gt; DashLaunch &gt; Plugins.</value>
+    <comment>Why an install failed</comment>
+  </data>
+  <data name="Store.DashLaunch.NotNamed" xml:space="preserve">
+    <value>{0} is on the hard drive but isn't named in launch.ini. Pick it in Settings &gt; DashLaunch &gt; Plugins.</value>
+    <comment>{0} plugin name</comment>
+  </data>
   <data name="Store.DownloadFailed" xml:space="preserve">
     <value>the download failed ({0})</value>
     <comment>Install error; {0} is the error</comment>

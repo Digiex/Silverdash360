@@ -54,10 +54,10 @@ namespace Silverdash360.Lists
                 Detail = updates > 0 ? Strings.Count("Store.UpdatesCount", updates) : Strings.Get("Store.NoUpdates"),
                 Run = () => Open(context, UpdatesList),
             });
-            foreach (string category in new[] { StoreApp.Apps, StoreApp.Games, StoreApp.Plugins, StoreApp.Shells })
+            foreach (string category in StoreApp.Categories)
             {
                 int count = index.Apps.Count(a => a.Fits && a.Section == null && a.Category == category);
-                if (count == 0 && (category == StoreApp.Plugins || category == StoreApp.Shells))
+                if (count == 0 && category != StoreApp.Apps && category != StoreApp.Games)
                 {
                     continue;
                 }
@@ -107,6 +107,7 @@ namespace Silverdash360.Lists
                 case StoreApp.Games: return Strings.Get("Store.Games");
                 case StoreApp.Plugins: return Strings.Get("Store.Plugins");
                 case StoreApp.Shells: return Strings.Get("Store.Shells");
+                case StoreApp.DashLaunch: return Strings.Get("Store.DashLaunch");
                 default: return Strings.Get("Store.Apps");
             }
         }
@@ -190,7 +191,7 @@ namespace Silverdash360.Lists
                     page.Rows = () =>
                     {
                         List<StoreApp> apps = store.Index != null ? store.Index.Apps.Where(a => a.Fits && a.Section == parts[0]).ToList() : new List<StoreApp>();
-                        List<ListRow> rows = new[] { StoreApp.Apps, StoreApp.Games, StoreApp.Plugins, StoreApp.Shells }
+                        List<ListRow> rows = StoreApp.Categories
                             .Where(c => apps.Any(a => a.Category == c))
                             .Select(c => new ListRow
                             {
@@ -388,13 +389,17 @@ namespace Silverdash360.Lists
                         {
                             Title = Strings.Get(already ? "Store.InstallOver" : "Store.Install"),
                             Subtitle = already ? Strings.Get("Store.InstallOverWhy") + (there != null && !app.IsPlugin ? "  " + PlaceOf(there) : "")
-                                : app.IsPlugin ? Strings.Get("Store.PluginGoes") : Strings.Get("Store.PickDrive"),
+                                : app.IsPlugin ? Strings.Get("Store.PluginGoes") : app.IsDashLaunch ? Strings.Get("Store.DashLaunch.Goes") : Strings.Get("Store.PickDrive"),
                             Detail = app.SizeShown,
                             Run = store.Busy ? null : (Action)(() =>
                             {
                                 if (app.IsPlugin)
                                 {
                                     Start(context, app, null, true);
+                                }
+                                else if (app.IsDashLaunch)
+                                {
+                                    AskDashLaunch(context, app);
                                 }
                                 else if (there != null)
                                 {
@@ -541,6 +546,24 @@ namespace Silverdash360.Lists
             context.OpenChoice(menu);
         }
 
+        // A DashLaunch plugin is asked about first, in plain words: it isn't an app that runs when started, but code that
+        // loads with the console and stays under everything.
+        private static void AskDashLaunch(DashboardContext context, StoreApp app)
+        {
+            ChoiceMenu menu = new ChoiceMenu { Title = Strings.Format("Store.DashLaunch.Ask", app.Name), Current = "no" };
+            menu.Items.Add(new ChoiceMenu.Item { Key = "no", Name = Strings.Get("Store.Cancel") });
+            menu.Items.Add(new ChoiceMenu.Item { Key = "yes", Name = Strings.Get("Store.Install"), Subtitle = Strings.Get("Store.DashLaunch.AskWhy") });
+            menu.Pick = picked =>
+            {
+                if (picked == "yes")
+                {
+                    Background.OnUi(() => Start(context, app, "Hdd1", true));
+                }
+                return null;
+            };
+            context.OpenChoice(menu);
+        }
+
         // Installs it; ask is whether a previous install is replaced only when the player says so (not for an update,
         // which the player asked for by its version).
         private static void Start(DashboardContext context, StoreApp app, string drive, bool ask)
@@ -663,6 +686,12 @@ namespace Silverdash360.Lists
             if (result.NeedsRestart)
             {
                 context.ShowStatus(Strings.Format("Store.InstalledRestart", app.Name));
+                return;
+            }
+            if (app.IsDashLaunch)
+            {
+                context.ShowStatus(result.DashLaunchSlot != 0 ? Strings.Format("Store.DashLaunch.Installed", app.Name, result.DashLaunchSlot)
+                    : Strings.Format("Store.DashLaunch.NotNamed", app.Name));
                 return;
             }
             string collection = StoreInstaller.CollectionOf(app);

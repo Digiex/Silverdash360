@@ -23,6 +23,10 @@ Apps and plugins that need a newer Silverdash360 than yours aren't listed, and n
 
 Items that come in several downloads, or that go somewhere other than a folder of `Apps` or `Games` (such as a profile's packages or a drive's root), say so on their page and can't be installed from Silverdash yet. Shells can't either.
 
+### DashLaunch plugins
+
+A DashLaunch plugin isn't an app: it loads each time the console starts and stays loaded under every game and dashboard. The store asks before installing one. It goes in `Hdd1:\DashLaunch\<name>`, and its file is written into a free plugin slot of DashLaunch's `launch.ini`, so it loads from the console's next start. DashLaunch has five slots: when all are taken, nothing is installed, and [Settings > DashLaunch](settings.md#dashlaunch) > Plugins is where to free one. Uninstalling a plugin empties its slot.
+
 ## Updates
 
 Each app the store installs keeps the store's details of the release it came from in its folder, in `silverdash-store.json`. That's how Silverdash knows the version installed, on whichever drive it is, even after the drive was in another console. When the store has another release, the app shows **Update** and appears under **Updates**.

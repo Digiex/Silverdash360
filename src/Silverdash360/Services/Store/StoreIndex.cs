@@ -52,6 +52,10 @@ namespace Silverdash360.Services.Store
         public const string Games = "games";
         public const string Plugins = "plugins";
         public const string Shells = "shells";
+        /// <summary>DashLaunch plugins: a category of their own.</summary>
+        public const string DashLaunch = "dashlaunch";
+        /// <summary>The store's categories, in the order they're listed.</summary>
+        public static readonly string[] Categories = { Apps, Games, Plugins, Shells, DashLaunch };
 
         public const string Xbox360 = "xbox360";
         public const string Windows = "windows";
@@ -126,6 +130,12 @@ namespace Silverdash360.Services.Store
             get { return Format == "plugin"; }
         }
 
+        /// <summary>A plugin of DashLaunch's: a .xex it loads as the console starts, named in its launch.ini.</summary>
+        public bool IsDashLaunch
+        {
+            get { return Format == "dashlaunch"; }
+        }
+
         /// <summary>Whether it states a version an update can be told by.</summary>
         public bool HasVersion
         {
@@ -184,6 +194,12 @@ namespace Silverdash360.Services.Store
                 if (Install == null)
                 {
                     return Strings.Get("Store.NoPlace");
+                }
+                // DashLaunch is told the plugin's file by a path, which has to be one it reads whole.
+                if (IsDashLaunch && (Launch == null || !StoreInstaller.ValidName(Launch) ||
+                                     !Silverdash360.Services.DashLaunch.LaunchIni.ValidValue(Folder + "\\" + Launch)))
+                {
+                    return Strings.Get("Store.NoPackage");
                 }
                 return null;
             }
@@ -256,8 +272,11 @@ namespace Silverdash360.Services.Store
             {
                 app.Package = null;
             }
-            // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep.
-            if (app.Install != null && !ValidInstall(app.Install))
+            // A place the store names is taken only when it's one Silverdash keeps apps or plugins in, one folder deep,
+            // and the one its format goes in.
+            if (app.Install != null && (!ValidInstall(app.Install) ||
+                                        app.Install.StartsWith("DashLaunch/") != app.IsDashLaunch ||
+                                        app.Install.StartsWith("Plugins/") != app.IsPlugin))
             {
                 app.Install = null;
             }
@@ -267,7 +286,7 @@ namespace Silverdash360.Services.Store
         private static bool ValidInstall(string install)
         {
             string[] parts = install.Split('/');
-            return parts.Length == 2 && (parts[0] == "Apps" || parts[0] == "Plugins") &&
+            return parts.Length == 2 && (parts[0] == "Apps" || parts[0] == "Plugins" || parts[0] == "DashLaunch") &&
                    StoreInstaller.ValidName(parts[1]);
         }
 

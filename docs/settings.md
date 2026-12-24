@@ -60,6 +60,17 @@ Only what your cable, TV and region have is shown, as in the Xbox Dashboard: PAL
 
 Connected Devices isn't here yet, nor Network Settings' PC and Windows Media Center tests, ad-hoc networks and wireless bridges.
 
+## DashLaunch
+
+On a console with [DashLaunch](https://github.com/cOzInABox/dashLaunch), **DashLaunch** opens its settings: what starts with the console, the quick launch buttons, its five plugins, and its patches and network options. Each option is listed by the name it has in DashLaunch's `launch.ini`, with what it does under it.
+
+- **Where they're kept.** DashLaunch reads the first `launch.ini` it finds: on the USB drives, then the hard drive, then the console's built-in memory. Silverdash360 edits the first one on a USB drive or the hard drive, and the page names it. With none there, it offers to make one on the hard drive, which DashLaunch then reads in place of what it uses now.
+- **When they apply.** A change is saved at once, and DashLaunch uses it the next time the console starts. The file as it was before the last change is kept beside it as `launch.ini.bak`.
+- **Paths.** A program is picked from the library, or typed as DashLaunch writes it, such as `Hdd:\Apps\Name\default.xex`. DashLaunch reads only letters, digits, spaces and `. _ - ( ) $` in a path.
+- **Asked first.** Turning the Guide off (`nohud`), letting the console find system updates (`noupdater` off) and unblocking Xbox Live (`liveblock` off) are asked about before they're saved.
+
+The rest of the file, comments and options Silverdash360 doesn't know included, is written back as it was.
+
 ## The clock
 
 A console that's been without power can come back with its clock years off, and then no secure connection works: no art, no store, no updates. With **Set the clock from the internet** on, as it is unless you turn it off, Silverdash360 asks an internet time server when the clock is older than your version of Silverdash360, and sets it. It leaves the clock alone otherwise. The time zone and daylight saving are the console's own settings.
