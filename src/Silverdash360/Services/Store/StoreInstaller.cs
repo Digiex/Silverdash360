@@ -564,7 +564,7 @@ namespace Silverdash360.Services.Store
                 throw new IOException(Strings.Get("Store.DashLaunch.NoFile"));
             }
             Silverdash360.Services.DashLaunch.LaunchIni read = config.Load(ini);
-            if (Silverdash360.Services.DashLaunch.DashLaunchConfig.SlotOf(read, DashLaunchPath(app, target)) == 0 &&
+            if (Silverdash360.Services.DashLaunch.DashLaunchConfig.SlotIn(read, Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(target)) == 0 &&
                 Silverdash360.Services.DashLaunch.DashLaunchConfig.FreeSlot(read) == 0)
             {
                 throw new IOException(Strings.Get("Store.DashLaunch.NoSlot"));
@@ -673,15 +673,12 @@ namespace Silverdash360.Services.Store
             }
             if (app.Folder.StartsWith(DashLaunchFolder + "/", StringComparison.OrdinalIgnoreCase))
             {
-                // Out of launch.ini first, so DashLaunch isn't left naming a file that's gone; every .xex of the folder,
-                // as the slot may name one from an earlier version.
-                foreach (FileEntry file in ListOrEmpty(app.Folder).Where(e => !e.IsDirectory && e.Name.EndsWith(".xex", StringComparison.OrdinalIgnoreCase)))
+                // Out of launch.ini first, so DashLaunch isn't left naming a file that's gone: every slot that names
+                // a file of this folder.
+                string named = Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(app.Folder);
+                if (named != null && DashLaunch().RemovePluginsIn(named))
                 {
-                    string named = Silverdash360.Services.DashLaunch.DashLaunchConfig.ToDashLaunch(app.Folder + "/" + file.Name);
-                    if (named != null && DashLaunch().RemovePlugin(named))
-                    {
-                        Log.Write("Store: {0} taken out of launch.ini", named);
-                    }
+                    Log.Write("Store: {0} taken out of launch.ini", named);
                 }
             }
             DeleteTree(app.Folder);

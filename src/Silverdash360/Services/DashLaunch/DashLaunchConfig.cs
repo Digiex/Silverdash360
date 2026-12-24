@@ -143,7 +143,7 @@ namespace Silverdash360.Services.DashLaunch
             flag("debugout", Behaviour, true, null);
 
             flag("liveblock", Network, true, "false");
-            flag("livestrong", Network, false, null);
+            flag("livestrong", Network, true, null);
             flag("pingpatch", Network, false, null);
             flag("signnotice", Network, false, null);
             flag("xhttp", Network, true, null);
@@ -472,6 +472,22 @@ namespace Silverdash360.Services.DashLaunch
             return 0;
         }
 
+        /// <summary>The slot that names a file in a folder (as DashLaunch writes it, "Hdd:\\DashLaunch\\Name"), 0 when
+        /// none does: a plugin's slot is known by its folder, as its file can change name between versions.</summary>
+        public static int SlotIn(LaunchIni ini, string dashLaunchFolder)
+        {
+            string under = dashLaunchFolder.TrimEnd('\\') + "\\";
+            for (int i = 1; i <= PluginSlots; i++)
+            {
+                string value = ini.Get("plugin" + i);
+                if (value != null && value.StartsWith(under, StringComparison.OrdinalIgnoreCase))
+                {
+                    return i;
+                }
+            }
+            return 0;
+        }
+
         /// <summary>The first slot with nothing in it, 0 when all five are taken.</summary>
         public static int FreeSlot(LaunchIni ini)
         {
@@ -500,6 +516,15 @@ namespace Silverdash360.Services.DashLaunch
             {
                 return slot;
             }
+            // The slot an earlier version of it has, under another file name, is its own to point anew.
+            int cut = dashLaunchPath.LastIndexOf('\\');
+            slot = cut > 0 ? SlotIn(ini, dashLaunchPath.Substring(0, cut)) : 0;
+            if (slot != 0)
+            {
+                ini.Set("plugin" + slot, dashLaunchPath, "Plugins");
+                Save(path, ini);
+                return slot;
+            }
             slot = FreeSlot(ini);
             if (slot == 0)
             {
@@ -521,6 +546,28 @@ namespace Silverdash360.Services.DashLaunch
                 if (slot != 0)
                 {
                     ini.Set("plugin" + slot, "", "Plugins");
+                    Save(path, ini);
+                    removed = true;
+                }
+            }
+            return removed;
+        }
+
+        /// <summary>Empties every slot that names a file in a folder, in every launch.ini. Returns whether one did.</summary>
+        public bool RemovePluginsIn(string dashLaunchFolder)
+        {
+            bool removed = false;
+            foreach (string path in Found())
+            {
+                LaunchIni ini = Load(path);
+                bool changed = false;
+                for (int slot = SlotIn(ini, dashLaunchFolder); slot != 0; slot = SlotIn(ini, dashLaunchFolder))
+                {
+                    ini.Set("plugin" + slot, "", "Plugins");
+                    changed = true;
+                }
+                if (changed)
+                {
                     Save(path, ini);
                     removed = true;
                 }
