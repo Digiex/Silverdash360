@@ -42,8 +42,9 @@ namespace Silverdash360.Services.Sources
                 string key = GamesKey + "\\" + id;
                 string name = pc.RegistryValue(key, "gameName");
                 string program = pc.RegistryValue(key, "exe");
-                // An add-on names the game it depends on.
-                if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(program) ||
+                // An add-on names the game it depends on. What's there in place of a program's path (a value of
+                // another kind, say) is no game to start.
+                if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(program) || !PcGame.IsFile(program.Trim().Trim('"')) ||
                     !string.IsNullOrWhiteSpace(pc.RegistryValue(key, "dependsOn")))
                 {
                     continue;
@@ -53,6 +54,11 @@ namespace Silverdash360.Services.Sources
                     .Program(program, pc.RegistryValue(key, "launchParam"), string.IsNullOrWhiteSpace(working) ? Path.GetDirectoryName(program) : working));
             }
             return games;
+        }
+
+        public override string Stamp(PcEnvironment pc)
+        {
+            return KeysStamp(pc, GamesKey);
         }
     }
 
@@ -153,18 +159,28 @@ namespace Silverdash360.Services.Sources
             foreach (string id in pc.RegistryKeys(LauncherKey + @"\Installs"))
             {
                 string folder = (pc.RegistryValue(LauncherKey + @"\Installs\" + id, "InstallDir") ?? "").Replace('/', '\\').TrimEnd('\\');
-                if (folder.Length == 0)
+                // A folder's whole path: a value of another kind there is no install.
+                if (!PcGame.IsFile(folder + "\\"))
                 {
                     continue;
                 }
                 string name;
-                if (!names.TryGetValue(id, out name))
+                bool listed = names.TryGetValue(id, out name);
+                if (!listed)
                 {
                     name = Path.GetFileName(folder);
                 }
-                games.Add(new PcGame { Source = Id, Id = id, Name = name, Folder = folder, Target = "uplay://launch/" + id + "/0", IconProgram = MainProgram(folder) });
+                games.Add(new PcGame
+                {
+                    Source = Id, Id = id, Name = name, NameIsFolder = !listed, Folder = folder, Target = "uplay://launch/" + id + "/0", IconProgram = MainProgram(folder),
+                });
             }
             return games;
+        }
+
+        public override string Stamp(PcEnvironment pc)
+        {
+            return KeysStamp(pc, LauncherKey + @"\Installs");
         }
     }
 
@@ -264,6 +280,11 @@ namespace Silverdash360.Services.Sources
                 games.Add(game);
             }
             return games;
+        }
+
+        public override string Stamp(PcEnvironment pc)
+        {
+            return KeysStamp(pc, Key);
         }
     }
 

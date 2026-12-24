@@ -2449,7 +2449,7 @@ Käynnistetäänkö nyt uudelleen?</value>
     <value>Kansikuvat internetistä</value>
   </data>
   <data name="Settings.Sources.Covers.Detail" xml:space="preserve">
-    <value>Peleille, joiden käynnistin ei säilytä kansikuvaa tällä PC:llä: sen omilta palvelimilta tai pelin nimellä Steamin palvelimilta.</value>
+    <value>Peleille, joiden käynnistin ei säilytä kansikuvaa tällä PC:llä. Lähettää pelin tunnisteen sen omaan kauppaan (Microsoft Store -sovelluksesta paketin nimen Microsoftille) ja Rockstarin, EA:n ja Ubisoftin pelien nimet Steamille.</value>
   </data>
   <data name="Settings.Sources.Detail" xml:space="preserve">
     <value>{0}/{1} käytössä</value>
@@ -3341,6 +3341,12 @@ Käynnistetäänkö nyt uudelleen?</value>
   </data>
   <data name="Title.ArtFailed" xml:space="preserve">
     <value>Kuvaa ei voitu tallentaa: {0}</value>
+  </data>
+  <data name="Title.ArtNotPicture" xml:space="preserve">
+    <value>se ei ole kuva</value>
+  </data>
+  <data name="Title.ArtNotSaved" xml:space="preserve">
+    <value>sitä ei voitu tallentaa</value>
   </data>
   <data name="Title.ArtOwn" xml:space="preserve">
     <value>Alkuperäinen kuva on taas käytössä</value>

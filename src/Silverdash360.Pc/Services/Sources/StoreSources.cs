@@ -295,6 +295,36 @@ namespace Silverdash360.Services.Sources
             return best;
         }
 
+        // In a package's signature (AppxSignature.p7x in its folder) when the Microsoft Store signed it.
+        private static readonly byte[] StoreSigner = System.Text.Encoding.ASCII.GetBytes("Microsoft Marketplace");
+        private const int MaxSignatureBytes = 256 * 1024;
+
+        /// <summary>
+        /// Whether a package came from the Microsoft Store: Gaming Services installed it, or its signature is the
+        /// Store's. One a developer signed, or that's registered from a folder with no signature, did not; nor one
+        /// whose signature can't be read.
+        /// </summary>
+        public static bool IsFromStore(StorePackage package)
+        {
+            if (package.FromGamingServices)
+            {
+                return true;
+            }
+            try
+            {
+                FileInfo signature = new FileInfo(Path.Combine(package.Root, "AppxSignature.p7x"));
+                if (!signature.Exists || signature.Length > MaxSignatureBytes)
+                {
+                    return false;
+                }
+                return File.ReadAllBytes(signature.FullName).AsSpan().IndexOf(StoreSigner) >= 0;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         /// <summary>Changes when a package is installed, removed or updated.</summary>
         public static string Stamp(PcEnvironment pc)
         {
@@ -361,8 +391,9 @@ namespace Silverdash360.Services.Sources
     /// </summary>
     public sealed class StoreAppsSource : IGameSource
     {
-        // Parts of the names of media apps' packages (the part before the underscore in a package's name). A short
-        // one has to be a whole part between dots; a longer one can be anywhere in the name.
+        // Parts of the names of media apps' packages (the part before the underscore in a package's name), between
+        // its dots. A short one has to be a whole part; a longer one can be what a part starts with, as in
+        // SpotifyMusic. In a package of Microsoft's own tools (Tools) only a whole part counts.
         internal static readonly string[] KnownMediaApps =
         {
             "Netflix", "Disney", "PrimeVideo", "AmazonVideo", "AmazonMusic", "Spotify", "Kodi", "Plex", "PlexHTPC", "AppleTV", "AppleMusic",
@@ -386,8 +417,9 @@ namespace Silverdash360.Services.Sources
         public static bool IsKnown(string packageName)
         {
             string[] parts = packageName.Split('.');
-            return KnownMediaApps.Any(known => parts.Any(p => string.Equals(p, known, StringComparison.OrdinalIgnoreCase)) ||
-                                               (known.Length >= 6 && packageName.IndexOf(known, StringComparison.OrdinalIgnoreCase) >= 0));
+            bool tool = Tools.Any(t => packageName.StartsWith(t, StringComparison.OrdinalIgnoreCase));
+            return KnownMediaApps.Any(known => parts.Any(p => string.Equals(p, known, StringComparison.OrdinalIgnoreCase) ||
+                                                              (!tool && known.Length >= 6 && p.StartsWith(known, StringComparison.OrdinalIgnoreCase))));
         }
 
         /// <summary>Whether an app suits a TV, and so is listed without being added.</summary>
@@ -450,6 +482,7 @@ namespace Silverdash360.Services.Sources
                 Icon = StorePackages.Picture(package.Root, package.GameLogo) ?? StorePackages.Largest(package.Root, package.AppLogo, package.OtherLogos) ??
                        StorePackages.Picture(package.Root, package.Logo),
                 CatalogId = package.FamilyName,
+                InCatalog = StorePackages.IsFromStore(package),
                 Updated = updated,
             };
         }

@@ -71,10 +71,17 @@ def program(path, size=2048):
     return write(path, b'MZ' + b'\x00' * size)
 
 
-def package(root, registry, name, publisher_id, app_id, display, capabilities='', families='', game_config=False, gaming=False):
-    """A packaged app as Windows keeps it: its folder with a manifest, and its line in the package repository."""
+def package(root, registry, name, publisher_id, app_id, display, capabilities='', families='', game_config=False, gaming=False, store=True,
+            manifest=None):
+    """A packaged app as Windows keeps it: its folder with a manifest, and its line in the package repository. One from the Store has the
+    Store's signature (here only the signer's name, which is what's looked for); a sideloaded one has a developer's."""
     full = '%s_1.0.0.0_x64__%s' % (name, publisher_id)
     folder = os.path.join(root, 'WindowsApps', full)
+    write(os.path.join(folder, 'AppxSignature.p7x'), b'PKCX' + b'\x30\x82' + (b'Microsoft Marketplace CA G 027' if store else b'Made Up Developer CA') + b'\x00' * 64)
+    if manifest is not None:
+        write(os.path.join(folder, 'AppxManifest.xml'), manifest)
+        registry.append((PACKAGES + '\\' + full, 'PackageRootFolder', folder))
+        return None
     write(os.path.join(folder, 'Assets', 'Logo.png'), png())
     # A tile's logo at twice the size, a larger file than any other: a small mark in an empty square.
     write(os.path.join(folder, 'Assets', 'Logo.scale-200.png'), png(80, 80, (9, 9, 9)) + b'\x00' * 4096)
@@ -103,6 +110,24 @@ def package(root, registry, name, publisher_id, app_id, display, capabilities=''
     if gaming:
         registry.append((GAMING, full, '1'))
     return '%s_%s!%s' % (name, publisher_id, app_id)
+
+
+def title_hash(id):
+    """The 24 bits of a title ID a source's ID gives (PcTitles.Hash): FNV-1a, folded."""
+    value = 2166136261
+    for c in id.lower():
+        value = ((value ^ ord(c)) * 16777619) & 0xffffffff
+    return (value >> 24) ^ (value & 0xffffff)
+
+
+def same_title_id(prefix):
+    """Two numbers a store could know games by whose title IDs would be the same."""
+    seen = {}
+    for number in range(10 ** 8):
+        id = '%s%08d' % (prefix, number)
+        other = seen.setdefault(title_hash(id), id)
+        if other != id:
+            return other, id
 
 
 def make_pc(root):
@@ -138,7 +163,9 @@ def make_pc(root):
     epic_item('A2', 'racer', 'Night Racer')
     epic_item('A3', 'pierdlc', 'Puzzle Pier: More Piers', MainGameAppName='pier')
     epic_item('A4', 'half', 'Half There', bIsIncompleteInstall=True)
+    epic_item('A5', 'cove', 'Quiet Cove')
     expected[('epic', 'game', 'Puzzle Pier')] = 'com.epicgames.launcher://apps/nspier%3Aitempier%3Apier?action=launch&silent=true'
+    expected[('epic', 'game', 'Quiet Cove')] = 'com.epicgames.launcher://apps/nscove%3Aitemcove%3Acove?action=launch&silent=true'
 
     # GOG: a game started by its own program, and an add-on.
     gog = os.path.join(root, 'GOG', 'Star Garden')
@@ -148,6 +175,17 @@ def make_pc(root):
     key = r'HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\1900000002'
     registry += [(key, 'gameName', 'Star Garden: Night Bloom'), (key, 'exe', garden), (key, 'path', gog), (key, 'dependsOn', '1900000001')]
     expected[('gog', 'game', 'Star Garden')] = garden
+    key = r'HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\1900000003'
+    registry += [(key, 'gameName', 'Not A Path'), (key, 'exe', '12345'), (key, 'path', '67890')]
+    for id, name in zip(same_title_id('29'), ('Echo One', 'Echo Two')):
+        folder = os.path.join(root, 'GOG', name)
+        key = r'HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\\'[:-1] + id
+        registry += [(key, 'gameName', name), (key, 'exe', program(os.path.join(folder, 'echo.exe'))), (key, 'path', folder)]
+        expected[('gog', 'game', name)] = os.path.join(folder, 'echo.exe')
+    folder = os.path.join(root, 'GOG', 'Marks')
+    key = r'HKLM\SOFTWARE\WOW6432Node\GOG.com\Games\1900000009'
+    registry += [(key, 'gameName', '!!!'), (key, 'exe', program(os.path.join(folder, 'marks.exe'))), (key, 'path', folder)]
+    expected[('gog', 'game', '!!!')] = os.path.join(folder, 'marks.exe')
 
     # The EA app: a game with its installer's data.
     town = os.path.join(root, 'EA', 'Tile Town')
@@ -170,6 +208,11 @@ def make_pc(root):
                  (UNINSTALL + r'\Uplay Install 4242', 'DisplayName', 'Harbor Lights'),
                  (UNINSTALL + r'\Uplay Install 4242', 'InstallLocation', harbor)]
     expected[('ubisoft', 'game', 'Harbor Lights')] = 'uplay://launch/4242/0'
+    lantern = os.path.join(ubisoft, 'games', 'Lantern Bay')
+    program(os.path.join(lantern, 'Lantern.exe'))
+    registry += [(r'HKLM\SOFTWARE\WOW6432Node\Ubisoft\Launcher\Installs\4343', 'InstallDir', lantern.replace('\\', '/') + '/'),
+                 (r'HKLM\SOFTWARE\WOW6432Node\Ubisoft\Launcher\Installs\9999', 'InstallDir', '7')]
+    expected[('ubisoft', 'game', 'Lantern Bay')] = 'uplay://launch/4343/0'
 
     # Battle.net: itself, a game it starts by a code it knows and one it only opens.
     battle = os.path.join(root, 'Battle.net')
@@ -192,6 +235,11 @@ def make_pc(root):
     registry += [(r'HKLM\SOFTWARE\WOW6432Node\Rockstar Games\Launcher', 'InstallFolder', os.path.dirname(rockstar_program)),
                  (r'HKLM\SOFTWARE\WOW6432Node\Rockstar Games\Desert Run', 'InstallFolder', desert)]
     expected[('rockstar', 'game', 'Desert Run')] = '%s -launchTitleInFolder "%s"' % (rockstar_program, desert)
+    for name, folder in (('Mesa Mile', 'Mesa1'), ('Mesa_Mile', 'Mesa2')):
+        mesa = os.path.join(rockstar, folder)
+        program(os.path.join(mesa, 'Mesa.exe'))
+        registry.append((r'HKLM\SOFTWARE\WOW6432Node\Rockstar Games\\'[:-1] + name, 'InstallFolder', mesa))
+        expected[('rockstar', 'game', name)] = '%s -launchTitleInFolder "%s"' % (rockstar_program, mesa)
 
     # Amazon Games: its launcher in the user's folder and a game with Amazon's remover.
     program(os.path.join(root, 'LocalAppData', 'Amazon Games', 'App', 'Amazon Games.exe'))
@@ -201,12 +249,20 @@ def make_pc(root):
     registry += [(key, 'DisplayName', 'River Kingdom'), (key, 'InstallLocation', river),
                  (key, 'UninstallString', r'"C:\Users\someone\AppData\Local\Amazon Games\App\Amazon Game Remover.exe" -m Game -p amzn1.adg.product.0000-made-up')]
     expected[('amazon', 'game', 'River Kingdom')] = 'amazon-games://play/amzn1.adg.product.0000-made-up'
+    key = USER_UNINSTALL + r'\AmazonGames/Marks'
+    registry += [(key, 'DisplayName', '???'), (key, 'InstallLocation', os.path.join(root, 'Amazon', 'Marks')),
+                 (key, 'UninstallString', r'"C:\Users\someone\AppData\Local\Amazon Games\App\Amazon Game Remover.exe" -m Game -p amzn1.adg.product.0001-made-up')]
+    expected[('amazon', 'game', '???')] = 'amazon-games://play/amzn1.adg.product.0001-made-up'
 
     # itch: a game in its apps folder, named by its receipt.
     boats = os.path.join(root, 'AppData', 'itch', 'apps', 'paper-boats')
     boats_program = program(os.path.join(boats, 'paper-boats.exe'))
     write(os.path.join(boats, '.itch', 'receipt.json.gz'), gzip.compress(json.dumps({'game': {'id': 778899, 'title': 'Paper Boats'}}).encode('utf-8')))
     expected[('itch', 'game', 'Paper Boats')] = boats_program
+    pear = os.path.join(root, 'AppData', 'itch', 'apps', 'p\u00e4\u00e4ryn\u00e4-peli')
+    pear_program = program(os.path.join(pear, 'p\u00e4\u00e4ryn\u00e4-peli.exe'))
+    write(os.path.join(pear, '.itch', 'receipt.json.gz'), gzip.compress(json.dumps({'game': {'id': 778900, 'title': 'P\u00e4\u00e4ryn\u00e4peli'}}).encode('utf-8')))
+    expected[('itch', 'game', 'P\u00e4\u00e4ryn\u00e4peli')] = pear_program
 
     # Packaged apps: a game of the Xbox app's, the Xbox app, two apps for a TV (one known by name, one by what its
     # manifest says) and a desktop tool that isn't listed.
@@ -219,6 +275,17 @@ def make_pc(root):
                      capabilities='backgroundMediaPlayback videosLibrary', families='Windows.Universal')
     expected[('store', 'app', 'Film Night')] = 'shell:AppsFolder\\' + family
     package(root, registry, 'MadeUp.SheetEditor', 'aaaabbbbcccc4', 'App', 'Sheet Editor', families='Windows.Desktop')
+    # A media app known by what a part of its name starts with; a tool whose name only has such a name inside it, and one of Microsoft's
+    # own with one in it, which aren't apps for a TV; and a player a developer installed, which no store is asked about.
+    family = package(root, registry, 'MadeUp.SpotifyMusic', 'aaaabbbbcccc5', 'App', 'Tune Box')
+    expected[('store', 'app', 'Tune Box')] = 'shell:AppsFolder\\' + family
+    package(root, registry, 'MadeUp.UnSpotifyTools', 'aaaabbbbcccc6', 'App', 'Unrelated Tool')
+    package(root, registry, 'Microsoft.NetflixHelper', '8wekyb3d8bbwe', 'App', 'Vendor Helper')
+    family = package(root, registry, 'MadeUp.Zither', 'aaaabbbbcccc7', 'App', 'Zither Player',
+                     capabilities='backgroundMediaPlayback musicLibrary', families='Windows.Universal', store=False)
+    expected[('store', 'app', 'Zither Player')] = 'shell:AppsFolder\\' + family
+    # A package whose manifest is cut short: the others are still listed.
+    package(root, registry, 'MadeUp.Broken', 'aaaabbbbcccc8', 'App', 'Broken', manifest='<?xml version="1.0"?>\n<Package><Identity Name="MadeUp.Bro')
 
     write(os.path.join(root, 'registry.txt'), ''.join('%s\t%s\t%s\n' % line for line in registry))
     return expected
@@ -245,6 +312,8 @@ class Stores:
         self.asked = []
         self.later = False     # as a week later: the store has a poster it hadn't
         self.broken = False    # answers that aren't the catalogues': a sign-in page, say
+        self.shape = False     # answers in JSON that isn't made as a catalogue's is
+        self.status = None     # every answer is this error
         self.pictures = {'/epic/pier-tall.png': png(12, 18, (10, 120, 60)), '/epic/pier-wide.png': png(32, 18, (10, 60, 120)),
                          '/ms/poster.png': png(12, 18, (120, 10, 60)), '/ms/hero.png': png(32, 18, (60, 10, 120)),
                          '/gog/box.png': png(12, 18, (90, 90, 10)), '/steam/steam/apps/910002/abc/library_600x900.jpg': png(12, 18, (10, 90, 90)),
@@ -255,15 +324,35 @@ class Stores:
                 stores.asked.append(self.path)
                 path = self.path.split('?')[0]
                 body, kind = stores.pictures.get(path), 'image/png'
-                if path == '/ms/lookup' and 'value=MadeUp.SkyIslands_aaaabbbbcccc1' in self.path:
+                moved = {'/epic/moved-wide.png': stores.url('/epic/pier-wide.png'),      # to the same server: followed
+                         '/epic/away.png': 'https://example.invalid/away.png'}.get(path)   # to someone else's: not followed
+                if stores.status or moved:
+                    self.send_response(stores.status or 302)
+                    if moved and not stores.status:
+                        self.send_header('Location', moved)
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    return
+                if path == '/ms/page.html':
+                    # A page where a picture should be.
+                    body, kind = b'<html><body>' + b'No picture here. ' * 40 + b'</body></html>', 'text/html'
+                elif path == '/ms/huge.png':
+                    # More than any picture is.
+                    body = png() + b'\x00' * (9 * 1024 * 1024)
+                elif path == '/ms/lookup' and 'value=Microsoft.GamingApp_8wekyb3d8bbwe' in self.path:
+                    body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
+                        {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/film.png')},
+                        {'ImagePurpose': 'SuperHeroArt', 'Uri': stores.url('/ms/huge.png')}]}]}]}).encode(), 'application/json'
+                elif path == '/ms/lookup' and 'value=MadeUp.FilmNight_aaaabbbbcccc3' in self.path:
+                    body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
+                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
+                        {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/film.png')},
+                        {'ImagePurpose': 'SuperHeroArt', 'Uri': stores.url('/ms/page.html')}]}]}]}).encode(), 'application/json'
+                elif path == '/ms/lookup' and 'value=MadeUp.SkyIslands_aaaabbbbcccc1' in self.path:
                     body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
                         {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
                         {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/poster.png')},
                         {'ImagePurpose': 'SuperHeroArt', 'Uri': stores.url('/ms/hero.png')}]}]}]}).encode(), 'application/json'
-                elif path == '/ms/lookup' and ('value=MadeUp.FilmNight_aaaabbbbcccc3' in self.path or 'value=Microsoft.GamingApp_8wekyb3d8bbwe' in self.path):
-                    body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
-                        {'ImagePurpose': 'Logo', 'Uri': stores.url('/ms/logo.png')},
-                        {'ImagePurpose': 'Poster', 'Uri': stores.url('/ms/film.png')}]}]}]}).encode(), 'application/json'
                 elif path == '/ms/lookup':
                     # An app the store shows with a logo only.
                     body, kind = json.dumps({'Products': [{'LocalizedProperties': [{'Images': [
@@ -285,6 +374,9 @@ class Stores:
                     body, kind = json.dumps({'_links': {'boxArtImage': {'href': stores.url('/gog/box.png')}}}).encode(), 'application/json'
                 if stores.broken and kind == 'application/json':
                     body, kind = b'<html><body>Sign in to this network</body></html>', 'text/html'
+                if stores.shape and kind == 'application/json':
+                    body = json.dumps({'Products': [5, 'x', {'LocalizedProperties': [7, {'Images': [3, {'ImagePurpose': 9}]}]}], 'response': [1],
+                                       '_links': {'boxArtImage': 'here'}, 'items': {'a': 1}}).encode()
                 self.send_response(200 if body else 404)
                 self.send_header('Content-Type', kind)
                 self.send_header('Content-Length', str(len(body or b'')))
@@ -306,7 +398,10 @@ class Stores:
     def fixture(self, pc):
         """What the made-up PC has of them: Epic's catalogue with its pictures' addresses, and where the others are asked."""
         catalogue = [{'id': 'itempier', 'title': 'Puzzle Pier', 'keyImages': [
-            {'type': 'DieselGameBoxTall', 'url': self.url('/epic/pier-tall.png')}, {'type': 'DieselGameBox', 'url': self.url('/epic/pier-wide.png')}]},
+            {'type': 'DieselGameBoxTall', 'url': self.url('/epic/pier-tall.png')}, {'type': 'DieselGameBox', 'url': self.url('/epic/moved-wide.png')}]},
+            # A catalogue that names what isn't Epic's: an answer that sends on elsewhere, and an address not asked by https.
+            {'id': 'itemcove', 'title': 'Quiet Cove', 'keyImages': [
+                {'type': 'DieselGameBoxTall', 'url': self.url('/epic/away.png')}, {'type': 'DieselGameBox', 'url': 'http://cdn1.epicgames.com/cove.png'}]},
             {'id': 'itemelse', 'title': 'Not installed', 'keyImages': [{'type': 'DieselGameBoxTall', 'url': self.url('/epic/else.png')}]}]
         write(os.path.join(pc, 'ProgramData', 'Epic', 'EpicGamesLauncher', 'Data', 'Catalog', 'catcache.bin'),
               base64.b64encode(json.dumps(catalogue).encode()))
@@ -320,10 +415,10 @@ def test_store_apps(t, app):
         while app.call('ui.state')['canGoBack']:
             app.call('ui.back')
     app.call('ui.navigate', 'files', '/StoreApps')
-    state = app.wait(lambda: app.call('ui.state') if (app.call('ui.state').get('grid') or {}).get('items', 0) >= 5 else None) or {}
-    t.check('the file browser lists the packaged apps', (state.get('grid') or {}).get('items') == 5, str(state.get('grid')))
+    state = app.wait(lambda: app.call('ui.state') if (app.call('ui.state').get('grid') or {}).get('items', 0) >= 9 else None) or {}
+    t.check('the file browser lists the packaged apps, but for one whose manifest is cut short', (state.get('grid') or {}).get('items') == 9, str(state.get('grid')))
     t.check('an app no source lists isn\'t in the library', 'Sheet Editor' not in app.titles())
-    # By name: Film Night, Made-up Media Centre, Sheet Editor, Sky Islands, Xbox.
+    # By name: Film Night, Made-up Media Centre, Sheet Editor, Sky Islands, Tune Box, Unrelated Tool, Vendor Helper, Xbox, Zither Player.
     app.call('ui.press', 'down')
     app.call('ui.press', 'down')
     app.call('ui.press', 'y')
@@ -338,6 +433,16 @@ def test_store_apps(t, app):
     app.call('ui.press', 'a')
     started = app.wait(lambda: 'MadeUp.SheetEditor' in (app.call('pc.started')['last'] or '') or None, 10)
     t.check('A on its row starts it', bool(started), str(app.call('pc.started')))
+    t.check('it has a title ID of its own', (added or {}).get('titleId') not in (None, '', '00000000'), str(added))
+    # The next row is a game the Xbox app's source lists already: added from here too, it's still listed once.
+    app.call('ui.press', 'down')
+    app.call('ui.press', 'y')
+    time.sleep(0.5)
+    app.call('ui.press', 'a')
+    time.sleep(1.5)
+    app.call('library.wait', 60000)
+    names = [title['name'] for title in app.call('library.titles', 'all', 0, 500)['titles']]
+    t.check('an app added from there that a source lists too is listed once', names.count('Sky Islands') == 1 and names.count('Sheet Editor') == 1, str(sorted(names)))
     home()
 
 
@@ -381,8 +486,28 @@ def test_covers(t, app, stores, data):
         """A week passes for what's kept of a game with no cover."""
         folder = os.path.join(data, 'PcArt', source, id)
         old = time.time() - 8 * 86400
-        for name in ('links.txt', 'cover.missing'):
-            os.utime(os.path.join(folder, name), (old, old))
+        for name in ('links.txt', 'cover.missing', 'cover.failed'):
+            if os.path.exists(os.path.join(folder, name)):
+                os.utime(os.path.join(folder, name), (old, old))
+
+    def forget(source, id):
+        """Nothing is kept of a game: it's asked about as the first time."""
+        shutil.rmtree(os.path.join(data, 'PcArt', source, id), ignore_errors=True)
+
+    def kept(source, id, name):
+        return os.path.exists(os.path.join(data, 'PcArt', source, id, name))
+
+    # Only the stores' own servers are asked, and by https, whatever a launcher's catalogue or an answer names.
+    cove = art('epic', 'cove')
+    t.check('an answer that sends on to a server that isn\'t the store\'s isn\'t followed', cove['found'] and cove['bytes'] == 0 and '/epic/away.png' in stores.asked, str(cove))
+    t.check('an address that isn\'t asked by https isn\'t asked', art('epic', 'cove', 'background')['bytes'] == 0)
+    t.check('an answer that sends on within the store is followed', '/epic/moved-wide.png' in stores.asked and '/epic/pier-wide.png' in stores.asked, str(stores.asked))
+    # What's sent: nothing about an app a developer installed, and no folder's name.
+    zither, lantern = art('store', 'MadeUp.Zither_aaaabbbbcccc7'), art('ubisoft', '4343')
+    t.check('a packaged app that didn\'t come from the Store is never asked about', zither['found'] and zither['bytes'] == 0 and not any('Zither' in p for p in stores.asked),
+            str([p for p in stores.asked if 'Zither' in p]))
+    t.check('a game known only by its folder\'s name isn\'t searched for', lantern['found'] and lantern['bytes'] == 0 and not any('Lantern' in p for p in stores.asked),
+            str([p for p in stores.asked if 'Lantern' in p]))
 
     # A week later the store has a poster of the app that had none.
     stores.later = True
@@ -399,6 +524,66 @@ def test_covers(t, app, stores, data):
     t.check('and leaves the game to be asked about again', not os.path.exists(os.path.join(data, 'PcArt', 'ubisoft', '4242', 'links.txt')) or
             os.path.getmtime(os.path.join(data, 'PcArt', 'ubisoft', '4242', 'links.txt')) < time.time() - 86400)
     stores.broken = False
+    asked = len(stores.asked)
+    t.check('but not at once: it\'s noted for that game alone', art('ubisoft', '4242')['bytes'] == 0 and len(stores.asked) == asked and kept('ubisoft', '4242', 'cover.failed'),
+            str(stores.asked[asked:]))
+    # Other games are asked about meanwhile. A page where a picture should be isn't kept as one.
+    page = art('store', 'MadeUp.FilmNight_aaaabbbbcccc3', 'background')
+    t.check('another game is still asked about; an answer that isn\'t a picture isn\'t kept as one',
+            '/ms/page.html' in stores.asked[asked:] and page['bytes'] == 0 and page['failed'] == broken['failed'] + 1 and
+            not kept('store', 'MadeUp.FilmNight_aaaabbbbcccc3', 'background') and kept('store', 'MadeUp.FilmNight_aaaabbbbcccc3', 'background.failed'), str(page))
+    asked = len(stores.asked)
+    huge = art('xbox', 'launcher', 'background')
+    t.check('nor is one larger than any picture', any(p.startswith('/ms/huge.png') for p in stores.asked[asked:]) and huge['bytes'] == 0 and huge['failed'] == page['failed'] + 1, str(huge))
+    # A server's error about one game.
+    stores.status = 500
+    age('ubisoft', '4242')
+    error = art('ubisoft', '4242')
+    stores.status = None
+    t.check('a server\'s error about a game counts against that game', error['bytes'] == 0 and error['failed'] == huge['failed'] + 1 and
+            os.path.getmtime(os.path.join(data, 'PcArt', 'ubisoft', '4242', 'cover.failed')) > time.time() - 3600, str(error))
+    # JSON that isn't made as a catalogue's is.
+    stores.shape = True
+    odd = []
+    for source, id in (('store', 'MadeUp.SpotifyMusic_aaaabbbbcccc5'), ('gog', '1900000001'), ('steam', '910002')):
+        forget(source, id)
+        try:
+            odd.append(art(source, id)['bytes'])
+        except CommandError as wrong:
+            odd.append(str(wrong))
+    stores.shape = False
+    t.check('answers in JSON of another make are answers without a picture, not errors', odd == [0, 0, 0], str(odd))
+    # A server that wants fewer requests is left alone for a while, and nothing is noted about the game.
+    stores.status = 429
+    forget('store', 'MadeUp.Kodi_aaaabbbbcccc2')
+    busy = art('store', 'MadeUp.Kodi_aaaabbbbcccc2')
+    stores.status = None
+    asked = len(stores.asked)
+    forget('gog', '1900000001')
+    t.check('a server that wants fewer requests is left alone for a while', busy['bytes'] == 0 and not kept('store', 'MadeUp.Kodi_aaaabbbbcccc2', 'cover.failed') and
+            art('gog', '1900000001')['bytes'] == 0 and len(stores.asked) == asked, '%s; %s' % (busy, stores.asked[asked:]))
+
+
+def test_scan(t, app, pc):
+    """A scan of the sources that takes its time doesn't hold up the window (scan-delay.txt makes one take as long as it says)."""
+    garden = app.titles('games').get('Star Garden') or {}
+    delay = write(os.path.join(pc, 'scan-delay.txt'), '8000')
+    app.call('ui.navigate', 'hub')
+    app.call('library.refresh', 'full')
+    scanning = app.wait(lambda: app.call('pc.scan')['scanning'], 10)
+    began = time.time()
+    app.call('ui.navigate', 'title', garden.get('key'))
+    actions = app.wait(lambda: app.actions() if garden.get('key') in app.call('ui.state')['uri'] else None, 5) or []
+    app.call('title.action', 'play')
+    started = app.wait(lambda: (app.call('pc.started')['last'] or '').endswith('garden.exe\t'), 3)
+    took = time.time() - began
+    still = app.call('pc.scan')['scanning']
+    os.remove(delay)
+    t.check('a scan that takes a while is going on', bool(scanning) and still, '%s, %s' % (scanning, still))
+    t.check('a title\'s page, its menu and a start don\'t wait for it', 'parameters' in actions and bool(started) and took < 5,
+            '%s; %s; %.1f s' % (actions, app.call('pc.started'), took))
+    app.call('library.wait', 60000)
+    app.call('ui.navigate', 'hub')
 
 
 def list_sources(exe, pc, data):
@@ -424,16 +609,19 @@ def test_sources(t, exe, pc, data, expected):
     t.check('the sources list the made-up games and apps, and nothing else', set(games) == set(expected),
             'missing %s, extra %s' % (sorted(set(expected) - set(games)), sorted(set(games) - set(expected))))
     for key, start in sorted(expected.items()):
-        if key in games:
-            t.check('%s: %s starts by %s' % (key[0], key[2], start.replace(pc, '<pc>')), games[key]['start'] == start, games[key]['start'])
+        t.check('%s: %s starts by %s' % (key[0], key[2], start.replace(pc, '<pc>')), key in games and games[key]['start'] == start, games.get(key, {}).get('start', 'not listed'))
     t.check('a game two launchers have is listed once, the first source\'s',
             duplicates == 1 and ('epic', 'game', 'Night Racer') not in found, str(duplicates))
     t.check('an add-on, a half-installed game and a desktop tool aren\'t listed',
             not any(k[2] in ('Puzzle Pier: More Piers', 'Half There', 'Star Garden: Night Bloom', 'Sheet Editor') for k in found))
     for key, takes in ((('gog', 'game', 'Star Garden'), True), (('rockstar', 'game', 'Desert Run'), True), (('steam', 'game', 'Moon Base'), True),
                        (('epic', 'game', 'Puzzle Pier'), False), (('xbox', 'game', 'Sky Islands'), False)):
-        if key in found:
-            t.check('%s %s the user\'s launch parameters' % (key[2], 'takes' if takes else 'takes none of'), found[key]['parameters'] == takes)
+        t.check('%s %s the user\'s launch parameters' % (key[2], 'takes' if takes else 'takes none of'), key in found and found[key]['parameters'] == takes)
+    t.check('two games whose IDs give one title ID are both listed', ('gog', 'game', 'Echo One') in found and ('gog', 'game', 'Echo Two') in found)
+    t.check('games named by marks alone aren\'t taken for one another', ('gog', 'game', '!!!') in found and ('amazon', 'game', '???') in found)
+    t.check('what\'s in the registry in place of a path lists no game', not any(k[2] in ('Not A Path', '7') for k in found))
+    t.check('a tool with a media app\'s name inside its own, and one of Microsoft\'s own, aren\'t apps for a TV',
+            not any(k[2] in ('Unrelated Tool', 'Vendor Helper') for k in found) and ('store', 'app', 'Tune Box') in found)
     launchers = sorted(k[2] for k in found if k[1] == 'app' and k[0] != 'store')
     t.check('the launchers themselves are listed as apps',
             all(name in launchers for name in ('Steam', 'Steam Big Picture', 'Epic Games Launcher', 'Xbox')), str(launchers))
@@ -517,9 +705,9 @@ def test_app(t, app, pc):
     t.check('settings has the sources, what was removed and links that do something',
             all(i in entries and entries[i]['runs'] for i in ('sources', 'removed', 'about', 'digiex', 'builtwith')), str(sorted(entries)))
     t.check('links can open here', app.call('ui.links')['canOpen'])
-    for entry, url in (('about', 'https://github.com/Digiex/Silverdash360'), ('digiex', 'https://digiex.net'),
+    for entry, url in (('about', 'https://github.com/Digiex/Silverdash360'), ('digiex', 'https://digiex.net/'),
                        ('builtwith', 'https://github.com/Digiex/Xbox360ADK')):
-        if entry in entries:
+        if t.check('settings has %s' % entry, entry in entries):
             app.call('settings.run', entry)
             t.check('Settings > %s opens %s' % (entries[entry]['title'], url), app.call('ui.links')['last'] == url, str(app.call('ui.links')['last']))
 
@@ -587,6 +775,14 @@ def test_app(t, app, pc):
         t.check('and the title can go back to its own', app.wait(lambda: own in app.actions()))
     app.call('title.action', 'own-boxart')
     t.check('going back to its own box art forgets the picture', app.wait(lambda: not app.call('title.options', garden['key'])['boxart']))
+    notes = write(os.path.join(pc, 'pictures', 'notes.png'), 'Only text, whatever its name says. ' * 8)
+    app.call('title.action', 'boxart')
+    app.wait(lambda: app.page() == 'FilesPage')
+    time.sleep(0.5)
+    app.call('title.picture', notes)
+    app.wait(lambda: app.page() == 'TitlePage')
+    time.sleep(1)
+    t.check('a file that isn\'t a picture isn\'t kept as one', not app.call('title.options', garden['key'])['boxart'], str(app.call('title.options', garden['key'])))
     t.check('the background picked stays', app.call('title.options', garden['key'])['background'])
 
     # Launch parameters: typed on the keyboard the action opens, then given to the program.
@@ -636,14 +832,32 @@ def test_app(t, app, pc):
     t.check('and the page stays', app.page() == 'UpdatePage')
     app.call('ui.back')
 
+    # Only a web page's address opens, and as it was understood.
+    last = app.call('ui.links')['last']
+    refused = [address for address in ('file:///C:/Windows/notepad.exe', '\\\\server\\share\\page.html', 'C:\\Windows\\notepad.exe', 'steam://run/1',
+                                       'javascript:alert(1)', 'ms-settings:display', 'shell:AppsFolder\\Some.App!App', 'http:///nowhere')
+               if app.call('ui.open', address)['opened']]
+    t.check('a file, a share, a program and other kinds of address don\'t open', not refused and app.call('ui.links')['last'] == last, str(refused))
+    opened = app.call('ui.open', 'HTTPS://Example.COM/a/../b')
+    t.check('a web address opens as it was understood', opened['opened'] and opened['last'] == 'https://example.com/b', str(opened))
+    releases, tag = 'https://github.com/Digiex/Silverdash360/releases/tag/', 'v9.9.9'
+    t.check('a release\'s own page is the one opened', app.call('update.page', releases + 'v1.2.3', tag)['page'] == releases + 'v1.2.3')
+    hostile = [named for named in (releases + '../../../../evil/page', releases + '%2e%2e/%2e%2e/evil', releases + 'v1/../../../evil', releases + 'v1/extra',
+                                   'https://github.com.evil.example/Digiex/Silverdash360/releases/tag/v1', 'http://github.com/Digiex/Silverdash360/releases/tag/v1',
+                                   'https://someone@github.com/Digiex/Silverdash360/releases/tag/v1', 'https://github.com:444/Digiex/Silverdash360/releases/tag/v1',
+                                   'file:///C:/Digiex/Silverdash360/releases/tag/v1', releases)
+               if app.call('update.page', named, tag)['page'] != releases + tag]
+    t.check('a release that names another page as its own gets the tag\'s page', not hostile, str(hostile))
+
 
 def test_log(t, path):
     """What the run logged: what the test started (the dry run's), and nothing that failed."""
     with open(path, encoding='utf-8', errors='replace') as log:
         lines = log.read().splitlines()
     started = [line for line in lines if ' Launching ' in line]
-    t.check('only what the test started was started: a game, and an app from the file browser',
-            len(started) == 2 and 'garden.exe -windowed' in started[0] and 'MadeUp.SheetEditor' in started[1], '%d started' % len(started))
+    t.check('only what the test started was started: a game, an app from the file browser, and the game again',
+            len(started) == 3 and 'garden.exe -windowed' in started[0] and 'MadeUp.SheetEditor' in started[1] and 'garden.exe' in started[2], '%d started' % len(started))
+    t.check('addresses that aren\'t the stores\' were refused, not asked', len([line for line in lines if 'isn\'t one of the stores\' servers' in line]) >= 2)
     bad = [line for line in lines if 'not saved' in line or 'Background work failed' in line or 'Exception' in line]
     t.check('nothing failed in the log', not bad, '; '.join(bad[:3])[:400])
 
@@ -667,14 +881,44 @@ def main(argv):
         test_app(t, app, pc)
         test_store_apps(t, app)
         test_covers(t, app, stores, data)
+        test_scan(t, app, pc)
+        # Set for the next run to find: a game's parameters, and a game taken out of the library.
+        garden, pier = app.titles('games').get('Star Garden') or {}, app.titles('games').get('Puzzle Pier') or {}
+        app.call('ui.navigate', 'title', garden.get('key'))
+        app.wait(lambda: app.actions() if garden.get('key') in app.call('ui.state')['uri'] else None)
+        app.call('title.action', 'parameters')
+        time.sleep(0.5)
+        app.call('ui.type', '-again')
+        app.call('ui.press', 'start')
+        app.wait(lambda: app.call('title.options', garden.get('key'))['parameters'] == '-again')
+        app.call('ui.navigate', 'title', pier.get('key'))
+        app.wait(lambda: app.actions() if pier.get('key') in app.call('ui.state')['uri'] else None)
+        app.call('title.action', 'remove')
+        app.wait(lambda: 'Puzzle Pier' not in app.titles('games'))
         stores.close()
         app.close()
         test_log(t, app.log_path)
-        # Again with what that run saved: its library is shown before this run's scan, and the covers are asked for
-        # at once.
+        # Again with what that run saved: its library is shown before this run's scan, which here takes a while.
+        delay = write(os.path.join(pc, 'scan-delay.txt'), '15000')
         app = App(exe, pc, data)
+        app.wait(lambda: 'Star Garden' in app.titles('games'), 10)
+        options = app.call('title.options', garden.get('key'))
+        t.check('what was set for a title is read back in the next run', options['parameters'] == '-again' and options['background'] and not options['boxart'], str(options))
+        t.check('a title taken out of the library stays out', 'Puzzle Pier' not in app.titles('games') and 'Star Garden' in app.titles('games'), str(sorted(app.titles('games'))))
+        began = time.time()
+        app.call('ui.navigate', 'title', garden.get('key'))
+        actions = app.wait(lambda: app.actions() if garden.get('key') in app.call('ui.state')['uri'] else None, 5) or []
+        app.call('title.action', 'play')
+        took, scan = time.time() - began, app.call('pc.scan')
+        os.remove(delay)
+        t.check('before the first scan is done a title\'s page, its menu and a start don\'t wait for it', 'play' in actions and not scan['scanned'] and took < 5,
+                '%s; %s; %.1f s' % (actions, scan, took))
+        started = app.wait(lambda: (app.call('pc.started')['last'] or '').endswith('garden.exe\t-again'), 40)
+        t.check('and the game starts as its launcher wants once the scan is', bool(started), str(app.call('pc.started')).replace(pc, '<pc>'))
         game = app.call('pc.game', '/Steam/910001/910001')
-        t.check('a game of the saved library has its cover before the scan', game['found'] and 'library_600x900.jpg' in (game['cover'] or ''), str(game).replace(pc, '<pc>'))
+        t.check('a game of the saved library has its cover', game['found'] and 'library_600x900.jpg' in (game['cover'] or ''), str(game).replace(pc, '<pc>'))
+        app.call('library.wait', 60000)
+        t.check('the title taken out is still out after the scan', 'Puzzle Pier' not in app.titles('games') and 'Moon Base' in app.titles('games'))
         app.close()
         app = None
     finally:

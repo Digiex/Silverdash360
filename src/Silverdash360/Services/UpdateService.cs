@@ -189,8 +189,19 @@ namespace Silverdash360.Services
         // says isn't opened in a browser unchecked.
         internal static string PageOf(string named, string tag)
         {
-            return named != null && named.StartsWith(ReleasePages, StringComparison.OrdinalIgnoreCase) && Browser.IsWebAddress(named)
-                ? named : ReleasePages + Uri.EscapeDataString(tag);
+            // Compared as it's understood, not as it's written: "releases/tag/../.." is another page.
+            Uri page = Browser.WebAddress(named), pages = new Uri(ReleasePages);
+            if (page != null && page.Scheme == Uri.UriSchemeHttps && page.IsDefaultPort && page.UserInfo.Length == 0 &&
+                string.Equals(page.Host, pages.Host, StringComparison.OrdinalIgnoreCase) &&
+                page.AbsolutePath.StartsWith(pages.AbsolutePath, StringComparison.OrdinalIgnoreCase))
+            {
+                string release = Uri.UnescapeDataString(page.AbsolutePath.Substring(pages.AbsolutePath.Length));
+                if (release.Length > 0 && release.IndexOfAny(new[] { '/', '\\' }) < 0 && !release.Contains(".."))
+                {
+                    return page.AbsoluteUri;
+                }
+            }
+            return ReleasePages + Uri.EscapeDataString(tag);
         }
 
         private static Release Parse(string json)

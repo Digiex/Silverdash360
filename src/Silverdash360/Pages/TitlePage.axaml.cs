@@ -449,11 +449,12 @@ namespace Silverdash360.Pages
         private void SetArt(TitleEntry changing, string file, byte[] picture)
         {
             string key = changing.Key;
+            string problem = TitleOptions.ArtProblem(picture);
             Core.Background.Run(() => TitleOptions.SetArt(key, file, picture), delegate(bool saved, Exception error)
             {
                 if (error != null || !saved)
                 {
-                    context.ShowStatus(Strings.Format("Title.ArtFailed", error != null ? error.Message : Strings.Get("Title.ArtTooLarge")));
+                    context.ShowStatus(Strings.Format("Title.ArtFailed", error != null ? error.Message : Strings.Get(problem ?? "Title.ArtNotSaved")));
                     return;
                 }
                 context.ShowStatus(Strings.Get(picture != null ? "Title.ArtSet" : "Title.ArtOwn"));
@@ -698,7 +699,7 @@ namespace Silverdash360.Pages
             {
                 Title = item.Name,
 #if SILVERDASH_PC
-                Subtitle = ExecutableScanner.GameOf(item) != null ? (string.IsNullOrEmpty(item.DeviceFolder) ? item.Location : item.DeviceFolder) : item.DevicePath,
+                Subtitle = ExecutableScanner.GameNow(item) != null || ExecutableScanner.IsSourceItem(item) ? (string.IsNullOrEmpty(item.DeviceFolder) ? item.Location : item.DeviceFolder) : item.DevicePath,
 #else
                 Subtitle = Strings.Format("Title.Row.Executable", item.Path.TrimStart('/').Replace('/', '\\')),
 #endif

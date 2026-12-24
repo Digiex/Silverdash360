@@ -56,6 +56,8 @@ namespace Silverdash360.Services.Store
         /// <summary>Plugins installed or updated while Silverdash runs, in its folder; put in place at its next start.</summary>
         public const string PendingFolder = "StorePending";
         private const string RemoveSuffix = ".remove";
+        // Beside a plugin's new files while it's put in place (PC): the one it replaces.
+        private const string ReplacedSuffix = ".replaced";
         private const int MaxName = 42;
 
         // A download that gets nothing for this long has stalled.
@@ -449,14 +451,52 @@ namespace Silverdash360.Services.Store
                     // In place now: the one running is stopped and let go of, and the new one read and started.
                     Silverdash360.Plugins.PluginRegistry.Release(app.Folder);
                     MakeFolders(target.Substring(0, target.LastIndexOf('/')));
-                    if (StatOrNull(target) != null)
+                    // The one installed is moved aside, beside the new one's files and not among the plugins, and
+                    // deleted only once the new one is in its place: if that fails it's put back, and still there.
+                    string aside = root + ReplacedSuffix;
+                    bool had = StatOrNull(target) != null;
+                    try
                     {
-                        DeleteTree(target);
+                        if (StatOrNull(aside) != null)
+                        {
+                            DeleteTree(aside);
+                        }
+                        if (had)
+                        {
+                            files.Rename(target, aside);
+                        }
+                        try
+                        {
+                            files.Rename(root, target);
+                        }
+                        catch (Exception)
+                        {
+                            if (had)
+                            {
+                                files.Rename(aside, target);
+                                Log.Write("Store: plugin {0} couldn't be replaced; the one installed is back in place", app.Folder);
+                            }
+                            throw;
+                        }
                     }
-                    files.Rename(root, target);
+                    finally
+                    {
+                        // Whichever is in place now is read and started.
+                        Silverdash360.Plugins.PluginRegistry.Rescan();
+                    }
+                    if (had)
+                    {
+                        try
+                        {
+                            DeleteTree(aside);
+                        }
+                        catch (Exception e)
+                        {
+                            Log.Write("Store: plugin {0}'s replaced files not deleted: {1}", app.Folder, e.Message);
+                        }
+                    }
                     result.Executables = new List<string>();
                     Log.Write("Store: plugin {0} put in place", app.Folder);
-                    Silverdash360.Plugins.PluginRegistry.Rescan();
                 }
                 else if (app.IsPlugin)
                 {

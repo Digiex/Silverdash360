@@ -147,11 +147,25 @@ namespace Silverdash360.Debugging
                 { "canOpen", Browser.CanOpen },
                 { "last", Browser.LastOpened },
             });
+            commands.Add("ui.open", "<address>", "Opens an address as a link does (Browser.Open): whether it was taken for a web page's, and the page last opened. With --dry-run nothing opens.", r =>
+            {
+                bool opened = Browser.Open(string.Join(" ", r.Args.ToArray()));
+                return new JsonObject { { "opened", opened }, { "last", Browser.LastOpened } };
+            });
+            commands.Add("update.page", "<address> [tag]", "The page Read more opens for a release that names an address as its own (UpdateService.PageOf): the address when it's one of the project's release pages, else the tag's page.", r => new JsonObject
+            {
+                { "page", UpdateService.PageOf(r.Arg(0, "address", true), r.Arg(1, "v1.0.0")) },
+            });
             commands.Add("ui.tiles", "", "Where the focused grid's tiles shown are on the 1280 by 720 screen: each one's centre, and whether it's the selected one.", r => UiThread.Invoke(() => Tiles()));
 #if SILVERDASH_PC
             commands.Add("pc.started", "", "What was last started, or with --dry-run would have been: the program or address, a tab and its arguments.", r => new JsonObject
             {
                 { "last", SystemService.LastStarted },
+            });
+            commands.Add("pc.scan", "", "Whether the sources have been asked for their games this run, and whether they're being asked now.", r => new JsonObject
+            {
+                { "scanned", ExecutableScanner.IsScanned },
+                { "scanning", ExecutableScanner.IsScanning },
             });
             commands.Add("pc.game", "<path>", "The source's game the library lists under a path, such as /Steam/440/440: what starts it and its cover's file.", r =>
             {
