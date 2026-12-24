@@ -146,7 +146,8 @@ namespace Silverdash360.Services.Files
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                if (IsDriveRoot(path) && drive.StandardFolders.Length > 0)
+                // (The flash has no folders to fall back on: there, what went wrong is said, not shown as an empty drive.)
+                if (IsDriveRoot(path) && drive.Name != "Flash")
                 {
                     // Only some folders of the drive can be reached.
                     return drive.StandardFolders.Where(f => Directory.Exists(folder.TrimEnd('/') + "/" + f))
@@ -616,6 +617,13 @@ namespace Silverdash360.Services.Files
 
         public void Rename(string from, string to)
         {
+            Rename(from, to, false);
+        }
+
+        /// <summary>As Rename; with replace, a file that's at the new name is replaced in the one step, where the
+        /// drive's file system takes that (asked of the kernel, which may refuse).</summary>
+        public void Rename(string from, string to, bool replace)
+        {
             Drive fromDrive, toDrive;
             string source = Resolve(from, out fromDrive);
             string target = Resolve(to, out toDrive);
@@ -634,6 +642,7 @@ namespace Silverdash360.Services.Files
                 using (NativeBuffer info = new NativeBuffer(16 + name.Length + 1))
                 {
                     Buffer.BlockCopy(name, 0, info.Bytes, 16, name.Length);
+                    info.Bytes[0] = (byte)(replace ? 1 : 0);
                     info.SetU16(8, (ushort)name.Length);
                     info.SetU16(10, (ushort)(name.Length + 1));
                     info.SetU32(12, info[16]);

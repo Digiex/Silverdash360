@@ -431,6 +431,31 @@ namespace Silverdash360.Services.DashLaunch
                 if (had)
                 {
                     KeepOriginal(path);
+#if !SILVERDASH_PC
+                    // In one step where the drive takes it (the hard drive does, checked 2026-12-24): the file
+                    // before is copied to .bak and the new one renamed over it, so there is never a moment without
+                    // a launch.ini. Where that's refused, the two renames below.
+                    try
+                    {
+                        byte[] before = files.ReadAllBytes(path);
+                        DeleteIfThere(backup);
+                        using (Stream output = files.CreateStream(backup))
+                        {
+                            output.Write(before, 0, before.Length);
+                        }
+                        files.Rename(fresh, path, true);
+                        Log.Write("DashLaunch: {0} written, {1} bytes", path, bytes.Length);
+                        return;
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Write("DashLaunch: {0} not replaced in one step ({1}); in two", path, e.Message);
+                        if (Stat(path) == null || Stat(fresh) == null)
+                        {
+                            throw;
+                        }
+                    }
+#endif
                     DeleteIfThere(backup);
                     files.Rename(path, backup);
                 }

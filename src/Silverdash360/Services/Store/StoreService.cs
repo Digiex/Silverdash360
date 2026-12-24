@@ -304,6 +304,8 @@ namespace Silverdash360.Services.Store
         {
             if (Busy)
             {
+                // A yes to a DashLaunch plugin was for this install, which isn't happening.
+                Installer.AllowDashLaunch(null);
                 done(null, Strings.Get("Store.Busy"));
                 return;
             }

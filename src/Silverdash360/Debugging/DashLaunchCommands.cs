@@ -31,6 +31,9 @@ namespace Silverdash360.Debugging
             commands.Add("dashlaunch.create", "<drive>", "Makes a drive's launch.ini (Hdd1, Usb0..2) as a copy of the built-in one, or empty when there is none. Never over a file that's there.", Create);
             commands.Add("dashlaunch.edit", "<file as base64> <name> <section> [value as base64]", "For tests: sets a name in a made-up launch.ini's text and gives the text after, as base64. Touches no file.", Edit);
             commands.Add("dashlaunch.slots", "<file as base64> <plugin path as base64>", "For tests: the slot a made-up launch.ini has the plugin's file in, the slot it has its folder in, and its first free slot. Touches no file.", Slots);
+#if !SILVERDASH_PC
+            commands.Add("dashlaunch.probe", "<folder>", "For tests: in a scratch folder, whether a file can be renamed over another in one step. Makes and deletes two small files there.", Probe);
+#endif
             commands.Add("dashlaunch.roundtrip", "[path]", "Reads a launch.ini and says whether writing it would give the same bytes; writes nothing.", RoundTrip);
         }
 
@@ -145,6 +148,42 @@ namespace Silverdash360.Debugging
                 { "livestrong", DashLaunchConfig.ValueOf(ini, DashLaunchConfig.Option("livestrong")) },
             };
         }
+
+#if !SILVERDASH_PC
+        private object Probe(DebugRequest request)
+        {
+            string folder = request.Arg(0, "folder", true).TrimEnd('/');
+            string a = folder + "/probe-a.txt", b = folder + "/probe-b.txt";
+            Silverdash360.Services.Files.XboxFileSystem files = context.Ftp.Files;
+            foreach (string path in new[] { a, b })
+            {
+                using (System.IO.Stream output = files.CreateStream(path))
+                {
+                    byte[] text = Encoding.ASCII.GetBytes(path == a ? "new" : "old");
+                    output.Write(text, 0, text.Length);
+                }
+            }
+            string problem = null;
+            try
+            {
+                files.Rename(a, b, true);
+            }
+            catch (Exception e)
+            {
+                problem = e.GetType().Name + ": " + e.Message;
+            }
+            bool aThere = files.Stat(a) != null;
+            string now = files.Stat(b) != null ? Encoding.ASCII.GetString(files.ReadAllBytes(b)) : null;
+            foreach (string path in new[] { a, b })
+            {
+                if (files.Stat(path) != null)
+                {
+                    files.Delete(path, false);
+                }
+            }
+            return new Dictionary<string, object> { { "replaced", problem == null && !aThere && now == "new" }, { "problem", problem }, { "sourceLeft", aThere }, { "target", now } };
+        }
+#endif
 
         private object RoundTrip(DebugRequest request)
         {

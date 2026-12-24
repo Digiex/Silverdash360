@@ -484,7 +484,12 @@ namespace Silverdash360.Services.Store
                 {
                     Extract(package, root, progress, app.Name);
                     Log.Write("Store: {0} extracted in {1} ms", app.Id, clock.ElapsedMilliseconds);
-                    root = Unwrapped(root);
+                    // A plugin's file is looked for at the package's root, which FORMAT.md lets be one folder down
+                    // (a zip made by zipping a folder). Other packages go on the drive as they are, as they always have.
+                    if (app.IsDashLaunch || app.DashLaunchPlugin != null)
+                    {
+                        root = Unwrapped(root);
+                    }
                 }
                 if (app.IsPlugin)
                 {
@@ -610,7 +615,7 @@ namespace Silverdash360.Services.Store
                     }
                     else
                     {
-                        old = OldExecutable(app, target);
+                        old = OldExecutable(app, target, root);
                         byte[] detailsBefore = ReadIfThere(target + "/" + ManifestName);
                         if (old != null && !app.IsDashLaunch)
                         {
@@ -642,7 +647,8 @@ namespace Silverdash360.Services.Store
                             string ini;
                             result.DashLaunchSlot = DashLaunch().AddPlugin(DashLaunchPath(app, target), takeSlot, out ini);
                             result.DashLaunchIni = ini;
-                            Log.Write("Store: {0} is DashLaunch's plugin{1} in {2}", app.Id, result.DashLaunchSlot, ini ?? "no launch.ini");
+                            Log.Write(result.DashLaunchSlot != 0 ? "Store: {0} is DashLaunch's plugin{1} in {2}" : "Store: {0} has no slot in launch.ini, and none was taken",
+                                      app.Id, result.DashLaunchSlot, ini);
                         }
                         // Its file under the name before goes only now, when launch.ini no longer names it.
                         if (old != null && replaced)
@@ -716,12 +722,14 @@ namespace Silverdash360.Services.Store
         // A package that was the executable itself is replaced by the one after it: when a release names its file anew
         // (tube-0.4.6.xex, then tube-0.4.7.xex), or comes as a zip from then on, the old file would stay beside the new
         // and stay listed. The old install's file name, when the new one hasn't a file of that name; else null.
-        private string OldExecutable(StoreApp app, string target)
+        private string OldExecutable(StoreApp app, string target, string root)
         {
             InstalledApp before = ReadManifest(target);
             string old = before != null ? JsonReader.String(StoreApp.Member(before.Manifest, "package") ?? new Dictionary<string, object>(), "file") : null;
-            if (old == null || !ValidName(old) || string.Equals(old, app.Package.File, StringComparison.OrdinalIgnoreCase))
+            if (old == null || !ValidName(old) || string.Equals(old, app.Package.File, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(old, app.Launch, StringComparison.OrdinalIgnoreCase) || StatOrNull(root + "/" + old) != null)
             {
+                // The new package has a file of that name: it replaces the old one, and is not to be deleted after.
                 return null;
             }
             return old;
