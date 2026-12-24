@@ -89,8 +89,10 @@ namespace Silverdash360.Services
         }
 
         /// <summary>
-        /// The picture the user set, or null. One that's gone, or isn't a picture, is forgotten here, so that the
-        /// title shows its own again rather than nothing. Reads a file: not for the UI thread.
+        /// The picture the user set, or null. What was kept and plainly isn't a picture (something else's bytes, kept
+        /// before pictures were checked) is forgotten here, so that the title shows its own again rather than
+        /// nothing. A file that couldn't be read just now is left as it is: the drive may be back. Reads a file: not
+        /// for the UI thread.
         /// </summary>
         public static byte[] Art(string key, string file)
         {
@@ -99,13 +101,22 @@ namespace Silverdash360.Services
                 return null;
             }
             byte[] picture = AppStorage.ReadBytes(ArtPath(key, file));
-            if (!IsPicture(picture))
+            if (picture != null && !LooksLikePicture(picture))
             {
                 Core.Log.Write("Title options: {0}'s {1} isn't a picture, and is let go of", key, file);
                 SetArt(key, file, null);
                 return null;
             }
             return picture;
+        }
+
+        // By how a picture file begins (PNG, JPEG, GIF, BMP): less than IsPicture asks, as this decides whether what
+        // the user picked is let go of.
+        private static bool LooksLikePicture(byte[] bytes)
+        {
+            return bytes.Length > 8 &&
+                   ((bytes[0] == 0x89 && bytes[1] == 'P' && bytes[2] == 'N' && bytes[3] == 'G') || (bytes[0] == 0xFF && bytes[1] == 0xD8) ||
+                    (bytes[0] == 'G' && bytes[1] == 'I' && bytes[2] == 'F') || (bytes[0] == 'B' && bytes[1] == 'M'));
         }
 
         /// <summary>Whether bytes are a picture of a kind that's drawn: one whose size can be read (ImageSize).</summary>

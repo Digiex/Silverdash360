@@ -134,10 +134,12 @@ namespace Silverdash360.Services.Sources
         /// <summary>The keys Windows lists installed programs under, for all users and for this one.</summary>
         /// <summary>Where a store's catalogue or pictures are asked for (PcOnlineArt), by a name: the usual address on a PC.</summary>
         // The stores' own servers, by the ends of their names: the catalogues asked about a game, and where the
-        // pictures they and Epic's launcher name are.
+        // pictures they and Epic's launcher name are. xboxlive.com is where Microsoft's catalogue has older games'
+        // pictures, and unrealengine.com where Epic's has some of its own.
         private static readonly string[] ArtServers =
         {
-            "microsoft.com", "s-microsoft.com", "gog.com", "gog-statics.com", "steampowered.com", "steamstatic.com", "epicgames.com",
+            "microsoft.com", "s-microsoft.com", "xboxlive.com", "gog.com", "gog-statics.com", "steampowered.com", "steamstatic.com",
+            "epicgames.com", "unrealengine.com",
         };
 
         /// <summary>
