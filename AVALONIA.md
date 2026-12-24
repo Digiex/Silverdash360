@@ -606,7 +606,8 @@ Where a start's time goes, from the host's `main` to the hub on screen, and why.
 the hard drive, without the debug server, with a library of 2 441 packages and 182 games with Aurora art, a profile
 signed in. The steps come from a traced start (`env:XSDK_START_TRACE=1` in `app.txt`; the fork's CONSOLE.md and the
 kit's docs/console-runs.md, "A start, step by step", say what it prints), four launches, median and range; the
-totals from five launches without the trace, which costs a start about 70 ms.
+totals from launches without the trace, which costs a start about 70 ms: six before (the first, 5.25 s to the
+splash released, is left out of the range below) and five after.
 
 **What "the hub drawn" is.** Silverdash holds its splash until the home shows its content and no picture of the first
 screen is pending (`Dashboard.DismissSplashWhenReady`). The "first frame presented" that the earlier rounds timed is a
@@ -664,13 +665,22 @@ From `main`, the main thread's steps one after another (hardware thread 0), each
 | the hub on screen | 200 | 5% | Three frames with everything ready, then the splash is released (34 ms), the app's frames let through (100 ms), the first one drawn and shown (60–90 ms). |
 | **total** | **4 056** | | then 0.82 s of fade, during which the hub already takes input |
 
+Off the path, or too small to have a row: the settings (19 small file calls from 1.2 s on, 2 ms); plug-ins (none
+installed here: one folder looked for); the theme (the built-in one, shown twice within the first jobs); the drives
+(the USB stick and the system partitions answer in a millisecond; 43 questions to the empty DVD drive took 0.84 s
+between them, on other threads); the network (nothing before the hub in these starts; a console that has lost its
+clock asks a time server, in the background); xsdk's own set-up, inside the 0.04 s before `main`.
+
 After that: the games section is built as the fade starts (it's the next one over), the apps section 0.5 s later, the other four some seconds later, once the hub is idle. The drives are listed again in the background, standing aside for the
 user as before.
 
 #### What the time is
 
-- **The disk**: on the path, 591 ms of native images (the kernel's loads) and about 270 ms of the main thread's own
-  reads (17.6 MB of assemblies in 184 ms, `splash.raw` twice, fonts): 0.86 s of the 4.06 s, a fifth. Beside the
+- **The disk**: on the path, about 270 ms of the main thread's own reads (17.6 MB of assemblies in 184 ms,
+  `splash.raw` twice, fonts) and the reading part of the native images' 591 ms. How much of that is reading wasn't
+  measured: files come off this drive at 95–135 MB a second, which would make 13.9 MB of images 0.10–0.15 s, and the
+  rest the kernel's work on each image (checking, relocating, binding). So about 0.4 s of the 4.06 s is disk, a tenth,
+  and the images' other 0.45 s is waited for all the same. Beside the
   path, on other threads: 6.9 MB of assemblies for the resolve-ahead thread (100 ms), the covers (6.2 MB, 200 ms),
   the library's cache (0.6 MB, 6 ms). The files are read at 95–135 MB a second; opening one is 0.1–0.3 ms on the
   hard drive. Every other `open` was a `stat` of the same path first: 172 calls, 19 ms on main in all.
@@ -680,8 +690,9 @@ user as before.
   `ConcurrentDictionary<IntPtr, SKObject>` alone is 34 ms), runtime-invoke and delegate wrappers (70 methods,
   45 ms), a compiled regular expression (10 ms), and the few methods this round changed (the profile wasn't recorded
   again: about 10 ms). 47 methods more on other threads. There is no interpreter in the runtime as built.
-- **Compiled methods' first calls**: 4 000 on the main thread, 0.81 s counting the classes, vtables and generic
-  instances each brings in: the largest single thing, a fifth of the start, and the runtime's code rather than the
+- **Compiled methods' first calls**: 4 000 on the main thread, 0.81 s counting everything each sets off: the
+  classes, vtables and generic instances it brings in, and an assembly's read where it is the first to need one (so
+  this figure overlaps the disk's and can't be added to it): the largest single thing, a fifth of the start, and the runtime's code rather than the
   app's (sampled, 45% of the main thread's time between `.NET`'s start and the first frame is in the runtime's
   metadata and class set-up, about 15% in compiled managed code; those
   starts had the debug server on). The resolve-ahead thread already takes 1.3 s of the
