@@ -275,7 +275,10 @@ namespace Silverdash360.Modules
             grid.Items = items;
             if (selected != null)
             {
-                TitleEntry same = items.OfType<TitleEntry>().FirstOrDefault(t => t.TitleId == selected.TitleId);
+                // By its key: several titles can share a title ID, as homebrew does. A title no longer listed
+                // under its key leaves the selection on one with its ID.
+                TitleEntry same = items.OfType<TitleEntry>().FirstOrDefault(t => t.Key == selected.Key)
+                                  ?? items.OfType<TitleEntry>().FirstOrDefault(t => t.TitleId == selected.TitleId);
                 if (same != null)
                 {
                     grid.SelectItem(same);

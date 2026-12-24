@@ -28,6 +28,8 @@ namespace Silverdash360.Pages
         // The Marketplace's backdrops are made to sit behind text; the title's
         // own art, standing in for one, is kept fainter.
         private const double MarketplaceBackdropOpacity = 0.3;
+        // The backdrop's opacity in the layout, for the title's own art.
+        private const double ArtBackdropOpacity = 0.12;
         // A box front's width in the 300-pixel frame, at its 219 by 300.
         private const double BoxFrontWidth = 219;
 
@@ -254,19 +256,41 @@ namespace Silverdash360.Pages
             });
         }
 
+        // The cover the title is shown with, and which showing of it the
+        // pictures are for: a title is shown again after it's renamed or
+        // its pictures are changed.
+        private Control shownCover;
+        private int showing;
+
         private void ShowTitle()
         {
             nameText.Text = title.Name;
             artFrame.Background = null;
             artInitials.Text = "";
+            // Shown again, it starts without the pictures from before: one
+            // the user took away has nothing to replace it otherwise. A
+            // picture still on its way for the showing before is left out.
+            int thisShowing = ++showing;
+            if (shownCover != null)
+            {
+                artFrame.Children.Remove(shownCover);
+            }
+            art.Source = null;
+            backdrop.Source = null;
+            backdrop.Opacity = ArtBackdropOpacity;
             // The kind's cover, a box front's shape in the square frame,
             // with the title's icon; the box front goes over it.
             Covers.Cover cover = Covers.For(title, 1.3);
             cover.Root.Width = BoxFrontWidth;
             artFrame.Children.Insert(0, cover.Root);
+            shownCover = cover.Root;
             bool hasBackdrop = false;
             context.Images.TitleArt(title, context.UserIndex, source =>
             {
+                if (thisShowing != showing)
+                {
+                    return;
+                }
                 cover.SetIcon(source);
                 if (!hasBackdrop && backdrop.Source == null)
                 {
@@ -276,7 +300,7 @@ namespace Silverdash360.Pages
             bool hasLargeArt = false;
             context.Images.BoxArt(title, source =>
             {
-                if (hasLargeArt)
+                if (hasLargeArt || thisShowing != showing)
                 {
                     return;
                 }
@@ -289,6 +313,10 @@ namespace Silverdash360.Pages
             });
             context.Images.LargeBoxArt(title, source =>
             {
+                if (thisShowing != showing)
+                {
+                    return;
+                }
                 hasLargeArt = true;
                 art.Source = source;
                 cover.Root.IsVisible = false;
@@ -299,6 +327,10 @@ namespace Silverdash360.Pages
             });
             context.Images.Backdrop(title, source =>
             {
+                if (thisShowing != showing)
+                {
+                    return;
+                }
                 hasBackdrop = true;
                 backdrop.Source = source;
                 backdrop.Opacity = MarketplaceBackdropOpacity;
@@ -524,12 +556,14 @@ namespace Silverdash360.Pages
                 {
                     renaming.Name = name;
                 }
-                context.Library.Refresh();
+                // Built again with the names as they are, whatever else changed.
+                context.Library.RefreshNames();
                 if (title == renaming)
                 {
                     ShowTitle();
                     // The library read again has it as it's named now.
                     waitingFor = key;
+                    context.Library.Changed -= OnLibraryChanged;
                     context.Library.Changed += OnLibraryChanged;
                 }
             });

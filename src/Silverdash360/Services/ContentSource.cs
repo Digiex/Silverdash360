@@ -90,12 +90,25 @@ namespace Silverdash360.Services
         // XamEnumerate's answer once there's no more.
         private const uint NoMoreFiles = 18;
 
+        // Whether this thread's last listing failed before its end: the
+        // listings that return only their packages have no other way to
+        // say so.
+        [ThreadStatic]
+        private static bool lastListingFailed;
+
+        /// <summary>
+        /// Whether the calling thread's last listing failed before its end, for the callers of
+        /// <see cref="EnumerateType"/> and <see cref="EnumerateTitle"/>, which give the packages alone.
+        /// </summary>
+        public static bool LastListingFailed { get { return lastListingFailed; } }
+
         // Title 0 is every title.
         private List<ContentItem> Enumerate(ulong xuid, uint titleId, uint contentType, Action<int> found, Action pace,
                                             out bool complete)
         {
             List<ContentItem> items = new List<ContentItem>();
             complete = false;
+            lastListingFailed = true;
             uint handle;
             uint result = Xam.XamContentAggregateCreateEnumerator(xuid, 0, contentType, titleId, out handle);
             if (result != Xam.ErrorSuccess)
@@ -148,6 +161,7 @@ namespace Silverdash360.Services
             }
             // Waiting out empty answers leaves it at success.
             complete = result == NoMoreFiles || result == Xam.ErrorSuccess;
+            lastListingFailed = !complete;
             if (titleId == 0)
             {
                 Log.Write("Found {0} packages for {1:X16}; the enumeration ended with {2}{3}", items.Count, xuid,
@@ -157,18 +171,26 @@ namespace Silverdash360.Services
         }
 
         private const string AppMount = "sdapp";
+        // One package at a time under the name, whichever thread or source
+        // asks: a second mount would fail, or be closed under the first.
+        private static readonly object AppMountLock = new object();
         private const uint OpenExisting = 3;
         private const string DefaultExecutable = "default.xex";
 
+        /// <summary>
+        /// Whether the package holds a default.xex. A package that can't be
+        /// opened throws: it wasn't looked in, which isn't "no app inside".
+        /// </summary>
         public bool HoldsApp(ContentItem item)
         {
+            lock (AppMountLock)
             using (NativeBuffer record = new NativeBuffer(item.Record))
             {
                 uint result = Xam.XamContentCreateInternal(AppMount, record.Address, OpenExisting, 0, 0, 0, 0, 0);
                 if (result != Xam.ErrorSuccess)
                 {
                     Log.Write("Couldn't open {0} to look for an app: {1}", item, result);
-                    return false;
+                    throw new InvalidOperationException("The package couldn't be opened: " + result);
                 }
                 try
                 {
@@ -188,9 +210,11 @@ namespace Silverdash360.Services
         private const string ShortcutConfig = "config.ini";
         private const int ShortcutConfigSize = 1024;
 
+        // A package that can't be opened is left as not looked in; the
+        // library then saves it as one with nothing in it.
         public void LookInside(ContentItem item)
         {
-            item.Inside = ContentItem.InsideNothing;
+            lock (AppMountLock)
             using (NativeBuffer record = new NativeBuffer(item.Record))
             {
                 uint result = Xam.XamContentCreateInternal(AppMount, record.Address, OpenExisting, 0, 0, 0, 0, 0);
@@ -199,6 +223,7 @@ namespace Silverdash360.Services
                     Log.Write("Couldn't open {0} to look inside: {1}", item, result);
                     return;
                 }
+                item.Inside = ContentItem.InsideNothing;
                 try
                 {
                     string root = @"\??\" + AppMount + @":\";

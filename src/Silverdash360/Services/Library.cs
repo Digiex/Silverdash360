@@ -134,6 +134,25 @@ namespace Silverdash360.Services
             Background.Run(() => Load(full), Loaded);
         }
 
+        // A title was renamed since the library was last built: names.txt
+        // isn't among what a refresh compares, so the refresh is told.
+        // Set and taken with Interlocked, so a rename during a refresh isn't lost.
+        private int namesChanged;
+        // The console's packages in the library are a listing that failed
+        // before its end, with nothing saved to fill it in: it isn't saved
+        // as the library, by a title's page either, until a listing is whole.
+        private volatile bool sharedIncomplete;
+
+        /// <summary>
+        /// Reads the library again after a title was renamed or given its own name back: it's built again with the
+        /// names as they are now, as the shelves and the search sort by them, whether or not anything else changed.
+        /// </summary>
+        public void RefreshNames()
+        {
+            Interlocked.Exchange(ref namesChanged, 1);
+            Refresh(false);
+        }
+
         // Shows what a load read. It read the profile signed in when it
         // started: a change since is read now, and a load the change broke
         // is read again whole.
@@ -748,9 +767,22 @@ namespace Silverdash360.Services
             // Common content (games, apps, add-ons) is stored under XUID 0, the
             // profile's own (saves, its themes) under its offline XUID. The
             // profile's are few, so they're all listed.
-            List<ContentItem> own = gamer != null
-                ? Owned(source.Enumerate(gamer.OfflineXuid, null, pace), gamer.OfflineXuid)
-                : new List<ContentItem>();
+            List<ContentItem> own = new List<ContentItem>();
+            if (gamer != null)
+            {
+                bool ownComplete;
+                own = Owned(source.Enumerate(gamer.OfflineXuid, null, pace, out ownComplete), gamer.OfflineXuid);
+                if (!ownComplete)
+                {
+                    // A listing that failed before its end isn't all of them:
+                    // the saved ones it didn't get to stay, and the profile is
+                    // read again in a while.
+                    Log.Write("Library: listing the profile's packages failed before its end; the {0} saved are kept",
+                              ownCached.Count);
+                    gamer.ReadFailed = true;
+                    AddMissing(own, ownCached);
+                }
+            }
 
             Report(Strings.Get("Library.Service.LookingInFolders"), null);
             List<ExecutableItem> found = executables.Scan(knownExecutables, paceExecutable);
@@ -770,6 +802,9 @@ namespace Silverdash360.Services
             List<ContentItem> content = null;
             List<ContentItem> unread = new List<ContentItem>();
             int appsChecked = 0;
+            // The console's packages were all listed: false with nothing
+            // saved to fill in for a listing that failed before its end.
+            bool sharedListed = true;
             for (int pass = 0; pass < passes.Count; pass++)
             {
                 uint[] types = passes[pass];
@@ -777,20 +812,36 @@ namespace Silverdash360.Services
                 if (types == null)
                 {
                     Report(Strings.Get("Library.Service.LookingForContent"), null);
-                    listed = source.Enumerate(0, count => Report(Strings.Format("Library.Service.LookingForContentFound", count), null), pace);
+                    bool complete;
+                    listed = source.Enumerate(0, count => Report(Strings.Format("Library.Service.LookingForContentFound", count), null), pace,
+                                              out complete);
+                    if (!complete)
+                    {
+                        // What it found is shown, with the saved packages it
+                        // didn't get to. With none saved, the short list isn't
+                        // saved as the library: the next start lists again.
+                        Log.Write("Library: listing the console's packages failed before its end, with {0} found; the {1} saved are kept",
+                                  listed.Count, sharedCached.Count);
+                        AddMissing(listed, sharedCached);
+                        sharedListed = sharedCached.Count > 0;
+                    }
+                    sharedIncomplete = !sharedListed;
                     shared = listed;
                 }
                 else
                 {
                     Report(Strings.Get("Library.Service.LookingForGamesAndApps"), null);
-                    listed = ListTypes(types);
+                    uint[] failed;
+                    listed = ListTypes(types, out failed);
                     pace();
                     // The kept records of the types not listed, with the
-                    // listed ones as they are now.
+                    // listed ones as they are now. A type whose listing failed
+                    // before its end keeps its records too: the ones listed
+                    // again are taken once, below.
                     List<ContentItem> kept = new List<ContentItem>(shared.Count);
                     foreach (ContentItem item in shared)
                     {
-                        if (!InTypes(types, item.Type))
+                        if (!InTypes(types, item.Type) || InTypes(failed, item.Type))
                         {
                             kept.Add(item);
                         }
@@ -919,9 +970,13 @@ namespace Silverdash360.Services
 
             // Each file is saved whenever its packages changed, the console's
             // also when the executables did.
+            // An executable moved between Games and Apps, or given a name
+            // of its own, changed as well: both are saved with it.
             bool executablesChanged = found.Count != knownExecutables.Count ||
                                       found.Any(e => !knownExecutables.ContainsKey(e.Path) ||
-                                                     knownExecutables[e.Path].TitleId != e.TitleId);
+                                                     knownExecutables[e.Path].TitleId != e.TitleId ||
+                                                     !string.Equals(knownExecutables[e.Path].Collection, e.Collection) ||
+                                                     !string.Equals(knownExecutables[e.Path].CustomName, e.CustomName));
 #if SILVERDASH_PC
             // Built and saved each time: there's little of it, and what was played, renamed or moved between Games and
             // Apps doesn't show in the list of executables.
@@ -933,9 +988,15 @@ namespace Silverdash360.Services
                                  Differs(sharedContent, sharedCached, unread.Count(c => c.Owner == 0));
             bool ownChanged = profileCache != null && Differs(ownContent, ownCached, unread.Count(c => c.Owner != 0));
             bool changed = sharedChanged || ownChanged;
-            // What's on screen came from the same packages: nothing to redo.
-            LoadResult built = changed || !shown ? Build(content, found, gamer, played) : null;
-            if (sharedChanged)
+            // What's on screen came from the same packages: nothing to redo,
+            // unless a title was renamed, which is built again and not saved.
+            bool renamed = Interlocked.Exchange(ref namesChanged, 0) != 0;
+            LoadResult built = changed || renamed || !shown ? Build(content, found, gamer, played) : null;
+            if (sharedChanged && !sharedListed)
+            {
+                Log.Write("Library: not saved, as not every package was listed");
+            }
+            else if (sharedChanged)
             {
                 Report(Strings.Get("Library.Service.Saving"), 1);
                 List<IList<ContentItem>> sections = CacheSections(built)
@@ -947,9 +1008,33 @@ namespace Silverdash360.Services
                 profileCache.Save(new List<IList<ContentItem>> { ownContent }, new List<ExecutableItem>(), paceSave);
             }
             Log.Write("Library: {0} packages, {1} headers read, {2} executables, {3}, in {4} ms", content.Count,
-                      unread.Count, found.Count, changed ? "changed" : "unchanged",
+                      unread.Count, found.Count, changed ? "changed" : renamed ? "renamed" : "unchanged",
                       (int)(DateTime.UtcNow - started).TotalMilliseconds);
             return built;
+        }
+
+        // After a listing that failed before its end: the kept packages it
+        // didn't get to, added after those it did.
+        private static void AddMissing(List<ContentItem> listed, List<ContentItem> kept)
+        {
+            if (kept.Count == 0)
+            {
+                return;
+            }
+            Dictionary<string, bool> seen = new Dictionary<string, bool>();
+            foreach (ContentItem item in listed)
+            {
+                seen[LibraryCache.KeyOf(item)] = true;
+            }
+            foreach (ContentItem item in kept)
+            {
+                string key = LibraryCache.KeyOf(item);
+                if (!seen.ContainsKey(key))
+                {
+                    seen[key] = true;
+                    listed.Add(item);
+                }
+            }
         }
 
         // A profile's own packages, with what was read of them when it was
@@ -971,6 +1056,8 @@ namespace Silverdash360.Services
             if (!complete)
             {
                 gamer.ReadFailed = true;
+                // The saved ones the listing didn't get to stay.
+                AddMissing(listed, saved);
             }
             foreach (ContentItem item in Owned(listed, gamer.OfflineXuid))
             {
@@ -1035,9 +1122,12 @@ namespace Silverdash360.Services
         // order. A listing takes the console over two seconds however few
         // packages it finds, and listings at once overlap: on a console the
         // nine start types took 25 s one after another and 13 s at once.
-        private List<ContentItem> ListTypes(uint[] types)
+        // failed has the types whose listing failed before its end: what was
+        // listed of them is there, and the caller keeps what it had of them.
+        private List<ContentItem> ListTypes(uint[] types, out uint[] failed)
         {
             List<ContentItem>[] lists = new List<ContentItem>[types.Length];
+            bool[] cutShort = new bool[types.Length];
             Exception[] errors = new Exception[types.Length];
             Thread[] threads = new Thread[types.Length];
             for (int i = 0; i < types.Length; i++)
@@ -1048,6 +1138,9 @@ namespace Silverdash360.Services
                     try
                     {
                         lists[index] = source.EnumerateType(0, types[index], 0);
+#if !SILVERDASH_PC
+                        cutShort[index] = XamContentSource.LastListingFailed;
+#endif
                     }
                     catch (Exception e)
                     {
@@ -1072,6 +1165,16 @@ namespace Silverdash360.Services
                 }
                 listed.AddRange(lists[i]);
             }
+            List<uint> failedTypes = new List<uint>();
+            for (int i = 0; i < types.Length; i++)
+            {
+                if (cutShort[i])
+                {
+                    Log.Write("Library: listing type {0:X8} failed before its end; its saved packages are kept", types[i]);
+                    failedTypes.Add(types[i]);
+                }
+            }
+            failed = failedTypes.ToArray();
             return listed;
         }
 
@@ -1106,6 +1209,7 @@ namespace Silverdash360.Services
             {
                 return;
             }
+            // Marked now, so it isn't listed twice at once.
             refreshedTitles[id] = true;
             LoadResult before = current;
             Background.Run(() => ListTitle(before, id), delegate(LoadResult result, Exception error)
@@ -1115,6 +1219,12 @@ namespace Silverdash360.Services
                 {
                     Publish(result);
                     SaveSoon();
+                }
+                else if (result != null || error != null)
+                {
+                    // A listing that failed, or whose result came too late to
+                    // use, is made again the next time the title's page opens.
+                    refreshedTitles.Remove(id);
                 }
                 done();
             });
@@ -1128,9 +1238,13 @@ namespace Silverdash360.Services
             // Once each: the listing can report a package twice, as the
             // start's does.
             List<ContentItem> shared = Unique(source.EnumerateType(0, ContentType.Any, id));
-            List<ContentItem> own = gamer != null
-                ? Unique(Owned(source.EnumerateType(gamer.OfflineXuid, ContentType.Any, id), gamer.OfflineXuid))
-                : new List<ContentItem>();
+            ListedToTheEnd(id);
+            List<ContentItem> own = new List<ContentItem>();
+            if (gamer != null)
+            {
+                own = Unique(Owned(source.EnumerateType(gamer.OfflineXuid, ContentType.Any, id), gamer.OfflineXuid));
+                ListedToTheEnd(id);
+            }
             Dictionary<string, ContentItem> kept = new Dictionary<string, ContentItem>();
             foreach (TitleEntry title in before.Titles)
             {
@@ -1195,6 +1309,19 @@ namespace Silverdash360.Services
             return result;
         }
 
+        // A title's listing that failed before its end would drop the
+        // packages it didn't get to, and the library is saved after: the
+        // title is left as it was instead.
+        private static void ListedToTheEnd(uint id)
+        {
+#if !SILVERDASH_PC
+            if (XamContentSource.LastListingFailed)
+            {
+                throw new InvalidOperationException("Listing title " + id.ToString("X8") + " failed before its end");
+            }
+#endif
+        }
+
         private static List<ContentItem> Unique(List<ContentItem> packages)
         {
             Dictionary<string, bool> seen = new Dictionary<string, bool>();
@@ -1219,7 +1346,7 @@ namespace Silverdash360.Services
             Gamer gamer = saving.Gamer;
             Background.Run(() =>
             {
-                if (IsLoading)
+                if (IsLoading || sharedIncomplete)
                 {
                     return 0;
                 }
@@ -1313,6 +1440,7 @@ namespace Silverdash360.Services
                 }
             }
             int checkedCount = 0;
+            bool reported = false;
             foreach (ContentItem item in content)
             {
                 if (item.Type != ContentType.MarketplaceContent || item.AppCheck != ContentItem.AppNotChecked ||
@@ -1320,11 +1448,24 @@ namespace Silverdash360.Services
                 {
                     continue;
                 }
-                if (checkedCount == 0)
+                if (!reported)
                 {
+                    reported = true;
                     Report(Strings.Get("Library.Service.LookingInAddOns"), null);
                 }
-                item.AppCheck = source.HoldsApp(item) ? ContentItem.AppInside : ContentItem.AppNone;
+                bool holds;
+                try
+                {
+                    holds = source.HoldsApp(item);
+                }
+                catch (InvalidOperationException)
+                {
+                    // It couldn't be opened, which the source doesn't say
+                    // the reason for: saved as holding none, as one that can
+                    // never be opened would be opened again at every start.
+                    holds = false;
+                }
+                item.AppCheck = holds ? ContentItem.AppInside : ContentItem.AppNone;
                 checkedCount++;
                 if (item.AppCheck == ContentItem.AppInside)
                 {
@@ -1345,6 +1486,7 @@ namespace Silverdash360.Services
         private int LookInsideHomebrew(List<ContentItem> content, Dictionary<string, ContentItem> known, Action pace)
         {
             int opened = 0;
+            bool reported = false;
             foreach (ContentItem item in content)
             {
                 if (!item.IsHomebrewPackage || item.IsCorrupt || item.IsPartial)
@@ -1360,11 +1502,19 @@ namespace Silverdash360.Services
                     item.InsideSize = before.InsideSize;
                     continue;
                 }
-                if (opened == 0)
+                if (!reported)
                 {
+                    reported = true;
                     Report(Strings.Get("Library.Service.LookingInHomebrew"), null);
                 }
                 source.LookInside(item);
+                if (item.Inside == ContentItem.InsideNotChecked)
+                {
+                    // It couldn't be opened: saved as having nothing in it, as
+                    // one that can never be opened would be opened again at
+                    // every start.
+                    item.Inside = ContentItem.InsideNothing;
+                }
                 opened++;
                 if (pace != null)
                 {
@@ -1610,6 +1760,15 @@ namespace Silverdash360.Services
         private LoadResult Build(IEnumerable<ContentItem> content, IEnumerable<ExecutableItem> found, Gamer gamer,
                                  List<PlayedTitle> played)
         {
+            return Build(content, found, gamer, played, true);
+        }
+
+        // As above; dashboard is whether the console's own dashboard is added.
+        // A part built to go with titles kept from before, the dashboard
+        // among them, leaves it out.
+        private LoadResult Build(IEnumerable<ContentItem> content, IEnumerable<ExecutableItem> found, Gamer gamer,
+                                 List<PlayedTitle> played, bool dashboard)
+        {
             Dictionary<uint, TitleEntry> byId = new Dictionary<uint, TitleEntry>();
             List<ContentItem> allContent = new List<ContentItem>();
             List<ContentItem> shared = new List<ContentItem>();
@@ -1688,9 +1847,12 @@ namespace Silverdash360.Services
             AddHomebrewPackages(homebrew, found, all);
             SplitGames(all);
 #if !SILVERDASH_PC
-            TitleEntry dashboard = new TitleEntry(XboxDashboard.TitleId, "xex:" + XboxDashboard.Path);
-            dashboard.Executables.Add(XboxDashboard);
-            all.Add(dashboard);
+            if (dashboard)
+            {
+                TitleEntry console = new TitleEntry(XboxDashboard.TitleId, "xex:" + XboxDashboard.Path);
+                console.Executables.Add(XboxDashboard);
+                all.Add(console);
+            }
 #endif
             int splitMs = Environment.TickCount - at;
             at = Environment.TickCount;
@@ -1851,6 +2013,16 @@ namespace Silverdash360.Services
             {
                 rebuild[refreshId] = true;
             }
+            // The console's dashboard is kept from before with every title
+            // that isn't touched, and the part doesn't add another. Touched,
+            // as by a profile that has it among its played titles, it goes
+            // with the others of its ID and the part makes it again, as a
+            // whole build does.
+            bool dashboardTouched = touched.ContainsKey(XboxDashboard.TitleId);
+            if (dashboardTouched)
+            {
+                rebuild[XboxDashboard.TitleId] = true;
+            }
             Dictionary<uint, PlayedTitle> playedById = new Dictionary<uint, PlayedTitle>();
             foreach (PlayedTitle p in played)
             {
@@ -1926,7 +2098,7 @@ namespace Silverdash360.Services
                 partContent.AddRange(refreshShared);
             }
             LoadResult part = Build(partContent, before.Executables.Where(e => rebuild.ContainsKey(e.TitleId)).ToList(),
-                                    gamer, played.Where(p => rebuild.ContainsKey(p.TitleId)).ToList());
+                                    gamer, played.Where(p => rebuild.ContainsKey(p.TitleId)).ToList(), dashboardTouched);
             string partSteps = LastBuildSteps;
             // The copies into the rebuilt part's lists, as Build files them.
             List<TitleEntry> copiedGames = new List<TitleEntry>();

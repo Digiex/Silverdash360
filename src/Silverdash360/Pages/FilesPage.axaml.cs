@@ -101,6 +101,12 @@ namespace Silverdash360.Pages
         // choices show.
         private Item adding;
         private IList<object> folderItems;
+        // A choice made is being saved: the folder is listed again when it
+        // is, so no other choices are shown meanwhile.
+        private bool changing;
+        // How many times the page was left: work begun before isn't acted
+        // on after.
+        private int left;
 
         public FilesPage(DashboardContext context)
         {
@@ -121,7 +127,7 @@ namespace Silverdash360.Pages
             Items.ItemButton += delegate(object sender, ItemEventArgs e)
             {
                 Item item = e.Item as Item;
-                if (e.Button == GamePadButton.Y && item != null && !picking &&
+                if (e.Button == GamePadButton.Y && item != null && !picking && !changing &&
                     (item.Kind == Kind.Executable || CanScan(item)))
                 {
                     ShowChoices(item);
@@ -132,7 +138,7 @@ namespace Silverdash360.Pages
             Items.ItemMenu += delegate(object sender, ItemEventArgs e)
             {
                 Item item = e.Item as Item;
-                if (item != null && !picking && adding == null && (item.Kind == Kind.Executable || CanScan(item)))
+                if (item != null && !picking && adding == null && !changing && (item.Kind == Kind.Executable || CanScan(item)))
                 {
                     ShowChoices(item);
                     e.Handled = true;
@@ -265,6 +271,7 @@ namespace Silverdash360.Pages
 
         protected override void OnNavigatedFrom()
         {
+            left++;
             BackSelection.Leaving(pageKey, Items);
         }
 
@@ -442,8 +449,15 @@ namespace Silverdash360.Pages
             StatusText.Text = Strings.Format("Files.ReadingPicture", item.Name);
             string picture = item.Path;
             long size = item.Size;
+            int leftAt = left;
             Silverdash360.Core.Background.Run(() => ThemeDraft.ReadPicture(Files, picture, size), delegate(byte[] bytes, Exception error)
             {
+                // The page was left while the picture was read, as with B:
+                // it isn't taken, and nothing goes back again.
+                if (left != leftAt)
+                {
+                    return;
+                }
                 if (error != null || bytes == null)
                 {
                     StatusText.Text = Strings.Format("Files.PictureFailed", item.Name, error != null ? error.Message : Strings.Get("Files.PictureEmpty"));
@@ -564,10 +578,11 @@ namespace Silverdash360.Pages
         {
             bool folder = item.Kind == Kind.Folder;
             string itemPath = item.Path;
+            int leftAt = left;
             Silverdash360.Core.Background.Run(() => folder ? ExecutableScanner.ScannedFor(itemPath) : ExecutableScanner.AddedTo(itemPath),
                                                delegate(string current, Exception error)
             {
-                if (adding != null)
+                if (adding != null || changing || left != leftAt)
                 {
                     return;
                 }
@@ -600,9 +615,12 @@ namespace Silverdash360.Pages
                 }
                 FolderText.Text = folder ? Strings.Format("Files.Heading.Scan", item.Name) : Strings.Format("Files.Heading.Add", item.Name);
                 Items.Items = choices;
-                if (current != null)
+                // The collection as the list has it, however it's written there.
+                Choice chosen = current == null ? null
+                    : choices.Cast<Choice>().FirstOrDefault(c => string.Equals(c.Collection, current, StringComparison.OrdinalIgnoreCase));
+                if (chosen != null)
                 {
-                    Items.SelectItem(choices.Cast<Choice>().First(c => c.Collection == current));
+                    Items.SelectItem(chosen);
                 }
                 ShowLegend();
             });
@@ -627,19 +645,21 @@ namespace Silverdash360.Pages
             string name = adding.Name;
             string collection = choice.Collection;
             EndChoices();
+            changing = true;
             Silverdash360.Core.Background.Run(() =>
             {
                 if (folder)
                 {
-                    ExecutableScanner.SetScanFolder(itemPath, collection);
+                    ExecutableScanner.SaveScanFolder(itemPath, collection);
                 }
                 else
                 {
-                    ExecutableScanner.SetAdded(itemPath, collection);
+                    ExecutableScanner.SaveAdded(itemPath, collection);
                 }
                 return true;
             }, delegate(bool done, Exception error)
             {
+                changing = false;
                 if (error != null)
                 {
                     StatusText.Text = Strings.Format("Files.ChangeFailed", error.Message);
