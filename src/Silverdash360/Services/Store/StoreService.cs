@@ -314,21 +314,30 @@ namespace Silverdash360.Services.Store
             WorkProgress = -1;
             CanCancel = true;
             Cancelled = false;
+            // Here, before the work is queued: Cancel is offered from now on, and one made before the worker has
+            // started is not to be lost.
+            Installer.Begin();
             OnChanged();
             Background.Run(() =>
             {
-                StoreInstaller.Result result = Installer.Install(app, drive, (text, fraction) => Background.OnUi(delegate
+                try
                 {
-                    if (WorkingOn == app.Id && !Cancelled)
+                    return Installer.Install(app, drive, (text, fraction) => Background.OnUi(delegate
                     {
-                        CanCancel = !Installer.IsPlacing;
-                        WorkText = text;
-                        WorkProgress = fraction;
-                        OnChanged();
-                    }
-                }), replace);
-                installed = Installer.FindInstalled();
-                return result;
+                        if (WorkingOn == app.Id && !Cancelled)
+                        {
+                            CanCancel = !Installer.IsPlacing;
+                            WorkText = text;
+                            WorkProgress = fraction;
+                            OnChanged();
+                        }
+                    }), replace);
+                }
+                finally
+                {
+                    // Also after an install that failed: some of it may be in place.
+                    RereadInstalled();
+                }
             }, delegate(StoreInstaller.Result result, Exception error)
             {
                 WorkingOn = null;
@@ -367,9 +376,15 @@ namespace Silverdash360.Services.Store
             OnChanged();
             Background.Run(() =>
             {
-                bool restart = Installer.Uninstall(app);
-                installed = Installer.FindInstalled();
-                return restart;
+                try
+                {
+                    return Installer.Uninstall(app);
+                }
+                finally
+                {
+                    // Also after one that failed: some of it may be gone.
+                    RereadInstalled();
+                }
             }, delegate(bool restart, Exception error)
             {
                 WorkingOn = null;
@@ -384,6 +399,20 @@ namespace Silverdash360.Services.Store
                 OnChanged();
                 done(error != null ? error.Message : null);
             });
+        }
+
+        // On the worker thread, after an install or a removal, whatever came of it. What goes wrong here is not what
+        // the work is said to have failed of.
+        private void RereadInstalled()
+        {
+            try
+            {
+                installed = Installer.FindInstalled();
+            }
+            catch (Exception e)
+            {
+                Log.Write("Store: what's installed wasn't read again: {0}", e.Message);
+            }
         }
 
         private void OnChanged()

@@ -92,7 +92,9 @@ namespace Silverdash360.Services.Store
         /// <summary>A name the console's drives take as one folder or file.</summary>
         public static bool ValidName(string name)
         {
+            // A name ending in a dot or a space is another name's on a PC, which drops them.
             return !string.IsNullOrEmpty(name) && name.Length <= MaxName && name != "." && name != ".." &&
+                   name[name.Length - 1] != '.' && name[name.Length - 1] != ' ' &&
                    name.IndexOfAny(new[] { '/', '\\', ':', '*', '?', '"', '<', '>', '|' }) < 0;
         }
 
@@ -327,6 +329,13 @@ namespace Silverdash360.Services.Store
             cancelled = true;
         }
 
+        /// <summary>Before an install is queued, on the thread that offers Cancel: a Cancel from then on is the new
+        /// install's, also one made before its worker has started.</summary>
+        public void Begin()
+        {
+            cancelled = false;
+        }
+
         /// <summary>Whether the install going on is putting its files in place, which Cancel doesn't stop.</summary>
         public bool IsPlacing { get; private set; }
 
@@ -418,19 +427,33 @@ namespace Silverdash360.Services.Store
             // The yes is for this install only, whatever comes of it.
             bool takeSlot = app.IsDashLaunch && dashLaunchYes == app.Id;
             dashLaunchYes = null;
+            IsPlacing = false;
             // As the drives have it now, not as a list read earlier does.
-            string asking = NeedsAsking(app, takeSlot, FindInstalled().FirstOrDefault(i => i.Id == app.Id || (app.RepoId != 0 && i.RepoId == app.RepoId)));
+            List<InstalledApp> installed = FindInstalled();
+            string asking = NeedsAsking(app, takeSlot, installed.FirstOrDefault(i => i.Id == app.Id || (app.RepoId != 0 && i.RepoId == app.RepoId)));
             if (asking != null)
             {
                 throw new InvalidOperationException(asking);
             }
+            // Listing the drives takes a while, and Cancel is offered meanwhile.
+            ThrowIfCancelled();
             if (app.IsDashLaunch)
             {
                 CheckDashLaunch(app, target, takeSlot);
             }
+            else if (!app.IsPlugin)
+            {
+                // An app or game that's on this drive already is updated where it is: the store may since have given it
+                // another folder or category, and a second copy there would leave the first one listed, and its update
+                // offered for ever.
+                InstalledApp there = InstalledOn(installed, app, drive);
+                if (there != null && !string.Equals(there.Folder, target, StringComparison.OrdinalIgnoreCase))
+                {
+                    Log.Write("Store: {0} is in {1}, and is updated there, not in {2}", app.Id, there.Folder, target);
+                    target = there.Folder;
+                }
+            }
             string stage = "/" + drive + "/Apps/" + StageFolder + "/" + DateTime.UtcNow.Ticks.ToString("x");
-            cancelled = false;
-            IsPlacing = false;
             Action<string, double> report = progress;
             progress = (text, fraction) =>
             {
@@ -682,7 +705,21 @@ namespace Silverdash360.Services.Store
                     stageNow = null;
                     DeleteEmptyStages("/" + drive + "/Apps/" + StageFolder);
                 }
+                // A Cancel was this install's: it doesn't stop a download made after it.
+                cancelled = false;
             }
+        }
+
+        // The store's install of an app in a drive's Apps or Games, found as StoreService.InstalledOf finds it: by its
+        // repository's number, or else its id.
+        private static InstalledApp InstalledOn(List<InstalledApp> installed, StoreApp app, string drive)
+        {
+            // A folder right in Apps or Games: one deeper is a plugin's or a shell's, in the dashboard's own folder.
+            List<InstalledApp> on = installed.Where(i => !i.Pending && i.Folder != null && i.Folder.LastIndexOf('/') > 0 &&
+                (string.Equals(i.Folder.Substring(0, i.Folder.LastIndexOf('/')), "/" + drive + "/Apps", StringComparison.OrdinalIgnoreCase) ||
+                 string.Equals(i.Folder.Substring(0, i.Folder.LastIndexOf('/')), "/" + drive + "/Games", StringComparison.OrdinalIgnoreCase))).ToList();
+            InstalledApp same = app.RepoId != 0 ? on.FirstOrDefault(i => i.RepoId == app.RepoId) : null;
+            return same ?? on.FirstOrDefault(i => string.Equals(i.Id, app.Id, StringComparison.OrdinalIgnoreCase));
         }
 
         private Silverdash360.Services.DashLaunch.DashLaunchConfig DashLaunch()
@@ -948,10 +985,17 @@ namespace Silverdash360.Services.Store
             }
         }
 
+        // A name with no folder or drive in it, of any length (a PC's plugin may have a long one).
+        private static bool PlainName(string name)
+        {
+            return name.Length > 0 && name != "." && name != ".." && name.IndexOfAny(new[] { '/', '\\', ':' }) < 0;
+        }
+
         // A plugin's native image, compiled on the console from the DLL replaced.
         private static void DropImage(string assembly)
         {
-            if (!string.IsNullOrEmpty(assembly))
+            // Only by a plain name: one with a folder in it would name a file somewhere else.
+            if (!string.IsNullOrEmpty(assembly) && PlainName(assembly))
             {
                 Silverdash360.Shells.PluginImages.Remove(assembly);
             }
@@ -1099,6 +1143,9 @@ namespace Silverdash360.Services.Store
         internal void Extract(string archivePath, string folder, Action<string, double> progress, string name)
         {
             HashSet<string> made = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { folder };
+            // The files written: two entries that come to one name on the drive (by case, or once cut to its 42
+            // characters) would leave only the later one, with the install shown as done.
+            HashSet<string> written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             using (Stream input = files.OpenStream(archivePath))
             using (BufferedStream buffered = new BufferedStream(input, 256 * 1024))
             {
@@ -1122,6 +1169,11 @@ namespace Silverdash360.Services.Store
                     {
                         MakeFolders(path, made);
                         return;
+                    }
+                    if (!written.Add(path))
+                    {
+                        Log.Write("Store: {0} is in the package twice, as the drive names it ({1})", relative, entry.Key);
+                        throw new IOException(Strings.Format("Store.Damaged", relative));
                     }
                     MakeFolders(path.Substring(0, path.LastIndexOf('/')), made);
                     using (Stream output = files.CreateStream(path))
@@ -1285,6 +1337,12 @@ namespace Silverdash360.Services.Store
         {
             string path = new Uri(url).AbsolutePath;
             string name = Uri.UnescapeDataString(path.Substring(path.LastIndexOf('/') + 1));
+            // What was escaped in the address may be a separator, and one name is all it gives.
+            foreach (char c in new[] { '/', '\\', ':' })
+            {
+                name = name.Replace(c, '_');
+            }
+            name = name.TrimEnd('.', ' ');
             return name.Length > 0 ? name : "file";
         }
 
@@ -1305,6 +1363,11 @@ namespace Silverdash360.Services.Store
                 throw new IOException(misfit);
             }
             string assembly = JsonReader.String(json, "assembly");
+            // A plain name, which the check below is by: one with a folder in it would pass as no DLL of Silverdash's.
+            if (assembly != null && !PlainName(assembly))
+            {
+                throw new IOException(Strings.Get("Store.NotAPlugin"));
+            }
             if (assembly != null && Silverdash360.Shells.PluginImages.IsPackages(assembly))
             {
                 throw new IOException(Strings.Format("Plugins.State.NameTaken", assembly));
@@ -1439,7 +1502,9 @@ namespace Silverdash360.Services.Store
             catch (Exception)
             {
             }
-            foreach (FileEntry entry in files.List(from))
+            // The store's details last: if a file can't be moved the old details stay, and the update is still offered,
+            // not shown as done over a mix of old and new files.
+            foreach (FileEntry entry in files.List(from).OrderBy(e => string.Equals(e.Name, ManifestName, StringComparison.OrdinalIgnoreCase) ? 1 : 0))
             {
                 string source = from + "/" + entry.Name, target = to + "/" + entry.Name;
                 FileEntry there = StatOrNull(target);

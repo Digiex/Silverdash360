@@ -274,6 +274,11 @@ namespace Silverdash360.Services.Store
             {
                 return null;
             }
+            // The executable to list is a path inside the app's folder: one that leads out of it is none.
+            if (app.Launch != null && (app.Launch.IndexOf(':') >= 0 || app.Launch.Replace('\\', '/').Split('/').Any(p => p == "..")))
+            {
+                app.Launch = null;
+            }
             // A file is kept under the name the store gives only when it's one the drives take: else there's no package.
             if (app.Package != null && app.Package.File != null && !StoreInstaller.ValidName(app.Package.File))
             {

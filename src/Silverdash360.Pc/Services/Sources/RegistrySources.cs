@@ -42,9 +42,11 @@ namespace Silverdash360.Services.Sources
                 string key = GamesKey + "\\" + id;
                 string name = pc.RegistryValue(key, "gameName");
                 string program = pc.RegistryValue(key, "exe");
+                // The path as it's started and its folder taken, without the quotes or spaces some installers put round it.
+                program = program != null ? program.Trim().Trim('"') : null;
                 // An add-on names the game it depends on. What's there in place of a program's path (a value of
                 // another kind, say) is no game to start.
-                if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(program) || !PcGame.IsFile(program.Trim().Trim('"')) ||
+                if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(program) || !PcGame.IsFile(program) ||
                     !string.IsNullOrWhiteSpace(pc.RegistryValue(key, "dependsOn")))
                 {
                     continue;

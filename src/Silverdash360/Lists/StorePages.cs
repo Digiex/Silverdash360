@@ -28,6 +28,9 @@ namespace Silverdash360.Lists
         private static readonly Queue<string> IconOrder = new Queue<string>();
         private const int IconBytes = 8 << 20;
         private static int iconBytes;
+        // The icons that couldn't be read, and when: asked for again after a while, not at every drawing of a row.
+        private static readonly Dictionary<string, DateTime> IconFailed = new Dictionary<string, DateTime>();
+        private const int IconRetrySeconds = 60;
 
         // ---- The section's menu ----
 
@@ -160,7 +163,7 @@ namespace Silverdash360.Lists
                         {
                             Title = Strings.Get("Store.UpdateAll"),
                             Subtitle = store.Busy ? store.WorkText : Strings.Count("Store.UpdatesCount", updates.Count),
-                            Run = store.Busy ? null : (Action)(() => UpdateAll(context, updates)),
+                            Run = store.Busy ? null : (Action)(() => UpdateAll(context, updates, new List<string>())),
                         });
                     }
                     rows.AddRange(updates.Select(a => AppRow(context, a)));
@@ -283,6 +286,11 @@ namespace Silverdash360.Lists
                     {
                         return known;
                     }
+                    DateTime failed;
+                    if (IconFailed.TryGetValue(url, out failed) && (DateTime.UtcNow - failed).TotalSeconds < IconRetrySeconds)
+                    {
+                        return null;
+                    }
                 }
                 byte[] bytes = null;
                 try
@@ -300,11 +308,18 @@ namespace Silverdash360.Lists
                 }
                 lock (Icons)
                 {
+                    if (bytes == null)
+                    {
+                        // Not kept as having none: the network may be back later.
+                        IconFailed[url] = DateTime.UtcNow;
+                        return null;
+                    }
+                    IconFailed.Remove(url);
                     if (!Icons.ContainsKey(url))
                     {
                         Icons[url] = bytes;
                         IconOrder.Enqueue(url);
-                        iconBytes += bytes != null ? bytes.Length : 0;
+                        iconBytes += bytes.Length;
                     }
                     while (iconBytes > IconBytes && IconOrder.Count > 1)
                     {
@@ -673,11 +688,13 @@ namespace Silverdash360.Lists
             return Services.SystemService.FormatSize(bytes);
         }
 
-        private static void UpdateAll(DashboardContext context, List<StoreApp> updates)
+        // failed gets what's said of each update that wasn't installed: the rest are updated all the same, and those
+        // are said again at the end, where "everything is up to date" would be wrong.
+        private static void UpdateAll(DashboardContext context, List<StoreApp> updates, List<string> failed)
         {
             if (updates.Count == 0)
             {
-                context.ShowStatus(Strings.Get("Store.AllUpdated"));
+                context.ShowStatus(failed.Count == 0 ? Strings.Get("Store.AllUpdated") : string.Join("  ·  ", failed.ToArray()));
                 return;
             }
             StoreApp app = updates[0];
@@ -687,15 +704,19 @@ namespace Silverdash360.Lists
             {
                 // Not without the player's yes on its own page; the rest are updated.
                 Log.Write("Store: {0} left out of the updates: {1}", app.Id, asking);
-                context.ShowStatus(Strings.Format("Store.Failed", app.Name, asking));
-                UpdateAll(context, updates.Skip(1).ToList());
+                failed.Add(Strings.Format("Store.Failed", app.Name, asking));
+                context.ShowStatus(failed[failed.Count - 1]);
+                UpdateAll(context, updates.Skip(1).ToList(), failed);
                 return;
             }
             context.Store.Install(app, installed != null ? installed.Drive : "Hdd1", delegate(StoreInstaller.Result result, string problem)
             {
                 if (problem != null)
                 {
-                    context.ShowStatus(Strings.Format("Store.Failed", app.Name, problem));
+                    // One that fails doesn't keep the others from their updates.
+                    failed.Add(Strings.Format("Store.Failed", app.Name, problem));
+                    context.ShowStatus(failed[failed.Count - 1]);
+                    UpdateAll(context, updates.Skip(1).ToList(), failed);
                     return;
                 }
                 if (result == null)
@@ -705,7 +726,7 @@ namespace Silverdash360.Lists
                     return;
                 }
                 AfterInstall(context, app, result, false);
-                UpdateAll(context, updates.Skip(1).ToList());
+                UpdateAll(context, updates.Skip(1).ToList(), failed);
             });
         }
 
@@ -778,7 +799,10 @@ namespace Silverdash360.Lists
                 context.ShowStatus(Strings.Format("Store.InstalledApp", app.Name));
                 return;
             }
-            if (chosen == null && !atRoot && found.Count > 0)
+            // The first of them is listed only when none is yet: at an update, the one picked or added before stays the
+            // one listed, and no second one joins it.
+            if (chosen == null && !atRoot && found.Count > 0 &&
+                !ExecutableScanner.Added().Any(a => found.Contains(a.Key, StringComparer.OrdinalIgnoreCase)))
             {
                 chosen = found[0];
             }
