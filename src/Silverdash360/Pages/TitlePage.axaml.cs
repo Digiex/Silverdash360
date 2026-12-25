@@ -406,8 +406,9 @@ namespace Silverdash360.Pages
             {
                 entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.PlayFromDisc"), Run = () => context.OpenDisc(inDrive) });
 #if !SILVERDASH_PC
-                // A game disc goes to a drive, one at a time; while this one does, the action stops it.
-                if (context.Discs.Kind == DiscKind.Game)
+                // A game disc goes to a drive, one at a time; while this one does, the action stops it. A game
+                // that's on a drive already, however it got there, isn't offered.
+                if (context.Discs.Kind == DiscKind.Game && (title.IsDisc || !title.IsInstalled || InstallingThis))
                 {
                     if (InstallingThis)
                     {
@@ -527,7 +528,7 @@ namespace Silverdash360.Pages
             menu.Pick = key =>
             {
                 InstallMethod method = key == "package" ? InstallMethod.Package : InstallMethod.Files;
-                List<Drive> drives = context.Installs.Drives();
+                List<Drive> drives = context.Installs.Drives(method);
                 if (drives.Count == 0)
                 {
                     context.ShowStatus(Strings.Format("Install.Failed", Strings.Get("Install.NoDrive")));

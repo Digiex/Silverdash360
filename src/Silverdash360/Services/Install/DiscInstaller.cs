@@ -62,12 +62,18 @@ namespace Silverdash360.Services.Install
         /// <summary>An install started, got further or ended; on the UI thread.</summary>
         public event EventHandler Changed;
 
-        /// <summary>The drives a game can be installed to.</summary>
-        public List<Drive> Drives()
+        /// <summary>
+        /// The drives a game can be installed to in a way. A package goes only where the console keeps its content
+        /// and so lists it: not a USB drive as a PC formats one, where the package would be written and never found.
+        /// </summary>
+        public List<Drive> Drives(InstallMethod method)
         {
             return files.AvailableDrives.Where(d => !d.ReadOnly && !d.System && d.Listed &&
-                                               !string.Equals(d.Name, "Dvd", StringComparison.OrdinalIgnoreCase)).ToList();
+                                               !string.Equals(d.Name, "Dvd", StringComparison.OrdinalIgnoreCase) &&
+                                               (method == InstallMethod.Files || !d.DevicePath.StartsWith(UsbDevice, StringComparison.OrdinalIgnoreCase))).ToList();
         }
+
+        private const string UsbDevice = @"\Device\Mass";
 
         /// <summary>
         /// Installs the disc in the drive. done is told, on the UI thread, where the game went and null, or null and
@@ -198,7 +204,7 @@ namespace Silverdash360.Services.Install
                 Log.Write("Installing title {0:X8} as a package: {1} data files, {2} bytes, to {3}", game.TitleId, plan.Files, plan.Size, header);
                 // What an install that was cut off left: data files and no header.
                 RemovePackageData(data, plan.Files);
-                MakeFolders(folder);
+                List<string> made = MakeFolders(folder);
                 files.CreateDirectory(data);
                 try
                 {
@@ -216,6 +222,7 @@ namespace Silverdash360.Services.Install
                 {
                     Quietly(() => { if (files.Stat(header) != null) files.Delete(header, false); });
                     Quietly(() => RemovePackageData(data, plan.Files));
+                    Quietly(() => RemoveEmpty(made));
                     throw;
                 }
                 return header;
@@ -353,9 +360,10 @@ namespace Silverdash360.Services.Install
             }
         }
 
-        // Makes a folder and the ones above it that aren't there.
-        private void MakeFolders(string path)
+        // Makes a folder and the ones above it that aren't there, and returns the ones it made.
+        private List<string> MakeFolders(string path)
         {
+            List<string> made = new List<string>();
             string[] parts = path.TrimStart('/').Split('/');
             string at = "/" + parts[0];
             for (int i = 1; i < parts.Length; i++)
@@ -364,7 +372,22 @@ namespace Silverdash360.Services.Install
                 if (files.Stat(at) == null)
                 {
                     files.CreateDirectory(at);
+                    made.Add(at);
                 }
+            }
+            return made;
+        }
+
+        // The folders an install made, the deepest first, as long as nothing is in them.
+        private void RemoveEmpty(List<string> made)
+        {
+            for (int i = made.Count - 1; i >= 0; i--)
+            {
+                if (files.Stat(made[i]) == null || files.List(made[i]).Count > 0)
+                {
+                    return;
+                }
+                files.Delete(made[i], true);
             }
         }
 

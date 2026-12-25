@@ -928,6 +928,14 @@ def test_game_package(t, app, root):
         f.write(bytes([byte[0] ^ 0x40]))
     problems, package = disc_image.check(image, os.path.join(out, made['header']))
     t.check('and a byte changed in a data file is caught by the hashes', bool(problems), 'no problem found')
+    # A disc that stops giving bytes before its last file's end isn't written as zeros under good hashes.
+    with open(image, 'r+b') as f:
+        f.truncate(os.path.getsize(image) - disc_image.SECTOR)
+    try:
+        cut = app.call('install.image', image, os.path.join(root, 'cut'), 'Cut short')
+    except CommandError as e:
+        cut = str(e)
+    t.check('a volume that ends before its last file does is refused, its directories whole', isinstance(cut, str) and 'couldn\'t be read' in cut, str(cut)[:200])
     for path in (image, data):
         os.remove(path)
 
@@ -940,7 +948,8 @@ def test_log(t, path):
     t.check('only what the test started was started: a game, an app from the file browser, and the game again',
             len(started) == 3 and 'garden.exe -windowed' in started[0] and 'MadeUp.SheetEditor' in started[1] and 'garden.exe' in started[2], '%d started' % len(started))
     t.check('addresses that aren\'t the stores\' were refused, not asked', len([line for line in lines if 'isn\'t one of the stores\' servers' in line]) >= 2)
-    bad = [line for line in lines if 'not saved' in line or 'Background work failed' in line or 'Exception' in line]
+    # But for the refusal test_game_package asks for.
+    bad = [line for line in lines if ('not saved' in line or 'Background work failed' in line or 'Exception' in line) and '"Cut short"' not in line]
     t.check('nothing failed in the log', not bad, '; '.join(bad[:3])[:400])
 
 

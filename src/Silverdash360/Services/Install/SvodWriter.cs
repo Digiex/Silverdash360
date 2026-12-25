@@ -87,6 +87,7 @@ namespace Silverdash360.Services.Install
             using (NativeBuffer firsts = new NativeBuffer(result.Files * Block))
             {
                 long block = 0;
+                long end = volume.EndSector * GdfVolume.Sector;
                 for (int index = 0; index < result.Files; index++)
                 {
                     using (IInstallFile file = folder.Create(FileName(index)))
@@ -98,7 +99,7 @@ namespace Silverdash360.Services.Install
                                 throw new OperationCanceledException();
                             }
                             int count = (int)Math.Min(GroupBlocks, stored - block);
-                            Fill(disc, result.StartBlock, block, count, group);
+                            Fill(disc, result.StartBlock, block, count, group, end);
                             Array.Clear(group.Bytes, 0, Block);
                             for (int i = 0; i < count; i++)
                             {
@@ -135,26 +136,32 @@ namespace Silverdash360.Services.Install
         }
 
         // The stored blocks from one on, read after the group's hash block: the descriptor's block first, then
-        // the volume from its start block. Past the volume's end they're zeros.
-        private static void Fill(IDiscReader disc, long startBlock, long block, int count, NativeBuffer group)
+        // the volume from its start block. Past the last sector a file uses they're zeros.
+        private static void Fill(IDiscReader disc, long startBlock, long block, int count, NativeBuffer group, long end)
         {
             int at = Block;
             if (block == 0)
             {
-                Read(disc, group, at, Block, DescriptorBlock * Block);
+                Read(disc, group, at, Block, DescriptorBlock * Block, end);
                 at += Block;
                 block++;
                 count--;
             }
             if (count > 0)
             {
-                Read(disc, group, at, count * Block, (startBlock + block - 1) * Block);
+                Read(disc, group, at, count * Block, (startBlock + block - 1) * Block, end);
             }
         }
 
-        private static void Read(IDiscReader disc, NativeBuffer buffer, int at, int count, long position)
+        // Everything up to the volume's end has to be read: a disc that stops giving bytes before it isn't
+        // written as zeros, which would have good hashes.
+        private static void Read(IDiscReader disc, NativeBuffer buffer, int at, int count, long position, long end)
         {
             int read = disc.Read(buffer, at, count, position);
+            if (read < Math.Min(count, end - position))
+            {
+                throw new IOException(Core.Strings.Get("Install.DamagedDisc"));
+            }
             if (read < count)
             {
                 Array.Clear(buffer.Bytes, at + read, count - read);

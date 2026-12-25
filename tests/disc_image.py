@@ -23,6 +23,7 @@ BLOCK = 0x1000
 MARK = b'MICROSOFT*XBOX*MEDIA'
 TITLE_ID = 0xFFFF0D15
 MEDIA_ID = 0x1234ABCD
+LAST = 'zz-last.bin'
 
 # The package's arithmetic.
 GROUP = 0xCC                  # data blocks under one hash block
@@ -77,7 +78,7 @@ def make(path, megabytes=176):
             'deep': {'b.dat': generated('b', 70000), 'nothing': {}},
             'big.bin': ('big', megabytes * 1024 * 1024 + 4321),
         },
-        'zz-last.bin': generated('last', 5000),
+        LAST: generated('last', 5000),
     }
     files = {}
     # An odd sector, so the package's first block starts a sector before the first one used.
@@ -91,8 +92,12 @@ def make(path, megabytes=176):
 
     def place(folder, below):
         entries = []
+        # The root's last file goes after the root's table, so the volume ends in a file and not a directory.
+        late = [name for name in folder if not below and name == LAST]
         for name, value in folder.items():
             where = below + name
+            if name in late:
+                continue
             if isinstance(value, dict):
                 sector, size = place(value, where + '/')
                 entries.append((name, sector, size, True))
@@ -103,12 +108,18 @@ def make(path, megabytes=176):
                     chunks.append((sector, value))
                 files[where] = (sector, size)
                 entries.append((name, sector, size, False))
-        if not entries:
+        if not entries and not late:
             return 0, 0
-        bytes_ = table(entries)
-        sector = take(len(bytes_))
-        chunks.append((sector, bytes_))
-        return sector, len(bytes_)
+        # A table's size depends on its names alone, so it's placed before the late files are.
+        size = len(table(entries + [(name, 0, 0, False) for name in late]))
+        sector = take(size)
+        for name in late:
+            first = take(len(folder[name]))
+            chunks.append((first, folder[name]))
+            files[below + name] = (first, len(folder[name]))
+            entries.append((name, first, len(folder[name]), False))
+        chunks.append((sector, table(entries)))
+        return sector, size
 
     root_sector, root_size = place(tree, '')
     with open(path, 'wb') as image:
