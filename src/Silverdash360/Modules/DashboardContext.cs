@@ -59,6 +59,10 @@ namespace Silverdash360.Modules
 
         /// <summary>The disc drive; set by the app once the media service exists.</summary>
         public DiscService Discs { get; set; }
+#if !SILVERDASH_PC
+        /// <summary>Installs the game disc in the drive to a drive.</summary>
+        public Services.Install.DiscInstaller Installs { get; set; }
+#endif
 
         /// <summary>The store's index, installs and updates (Services/Store).</summary>
         public Services.Store.StoreService Store { get; set; }
@@ -308,6 +312,11 @@ namespace Silverdash360.Modules
             else if (known != null)
             {
                 OpenTitle(known);
+            }
+            else if (Discs.Kind == DiscKind.Game)
+            {
+                // A game the library has nothing of yet: the disc's own page, to play it from or install it.
+                OpenTitle(title);
             }
             else
             {

@@ -17,6 +17,7 @@ A dashboard for the Xbox 360. It lists the games and apps on your console, with 
 
 - **Games and apps** from the hard drive and USB drives: Games on Demand, Arcade, Indie, demos, original Xbox games and homebrew in `Apps` and `Games` folders, with box art from [x360db](https://github.com/xenia-manager/x360db) and the Xbox Marketplace and store details from the Marketplace, kept for offline use.
 - **Jump back in** with the titles you played last, and the disc in the drive first.
+- **Install a game from its disc** to a drive, as a game package or as a folder of its files.
 - **Covers or a list**, sorted and filtered as you like, with letters to jump through a long shelf.
 - **Media**: music, videos and pictures from the drives, data discs and DLNA media servers such as Plex, and the videos you downloaded from Xbox LIVE.
 - **Your profile**, gamerscore and achievements. Each profile has its own saves, theme and played titles, and it works with nobody signed in too.

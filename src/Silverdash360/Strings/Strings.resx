@@ -2352,6 +2352,90 @@ Restart now?</value>
     <value>store</value>
     <comment>The hub's store section header (lowercase like the other section headers)</comment>
   </data>
+  <data name="Install.AlreadyInstalled" xml:space="preserve">
+    <value>This game is already installed on the drive.</value>
+    <comment>Why a disc isn't installed</comment>
+  </data>
+  <data name="Install.Busy" xml:space="preserve">
+    <value>Another game is being installed.</value>
+    <comment>Why a disc isn't installed</comment>
+  </data>
+  <data name="Install.Cancelled" xml:space="preserve">
+    <value>The install was cancelled.</value>
+    <comment>Status line</comment>
+  </data>
+  <data name="Install.DamagedDisc" xml:space="preserve">
+    <value>The disc couldn't be read.</value>
+    <comment>Why a disc isn't installed</comment>
+  </data>
+  <data name="Install.Done" xml:space="preserve">
+    <value>{0} is installed.</value>
+    <comment>Status line; {0} is a game's name</comment>
+  </data>
+  <data name="Install.Drive.Free" xml:space="preserve">
+    <value>{0} free</value>
+    <comment>Under a drive's name in the menu of drives to install to; {0} is a size</comment>
+  </data>
+  <data name="Install.Drive.Title" xml:space="preserve">
+    <value>Install to</value>
+    <comment>Heading of the menu of drives to install a disc to</comment>
+  </data>
+  <data name="Install.Failed" xml:space="preserve">
+    <value>The game wasn't installed: {0}</value>
+    <comment>Status line; {0} is what went wrong</comment>
+  </data>
+  <data name="Install.Method.Files" xml:space="preserve">
+    <value>As a folder of files</value>
+    <comment>A way to install a game disc</comment>
+  </data>
+  <data name="Install.Method.Files.Detail" xml:space="preserve">
+    <value>Copies the disc's files to the drive's Games folder. Plays without the disc.</value>
+    <comment>Under Install.Method.Files</comment>
+  </data>
+  <data name="Install.Method.Package" xml:space="preserve">
+    <value>As a game package</value>
+    <comment>A way to install a game disc</comment>
+  </data>
+  <data name="Install.Method.Package.Detail" xml:space="preserve">
+    <value>Keeps the disc whole in one package with the console's games. Plays without the disc.</value>
+    <comment>Under Install.Method.Package</comment>
+  </data>
+  <data name="Install.Method.Title" xml:space="preserve">
+    <value>Install the game</value>
+    <comment>Heading of the menu of ways to install a game disc</comment>
+  </data>
+  <data name="Install.NameTooLong" xml:space="preserve">
+    <value>A file's name is too long for the drive: {0}</value>
+    <comment>Why a disc isn't installed; {0} is a file's path</comment>
+  </data>
+  <data name="Install.NoDrive" xml:space="preserve">
+    <value>There's no drive to install to.</value>
+    <comment>Why a disc isn't installed</comment>
+  </data>
+  <data name="Install.NoSpace" xml:space="preserve">
+    <value>The game needs {0} and the drive has {1} free.</value>
+    <comment>Why a disc isn't installed; {0} and {1} are sizes</comment>
+  </data>
+  <data name="Install.NotAGameDisc" xml:space="preserve">
+    <value>There's no Xbox 360 game disc in the drive that can be read.</value>
+    <comment>Why a disc isn't installed</comment>
+  </data>
+  <data name="Install.Progress" xml:space="preserve">
+    <value>Installing {0}: {1} %</value>
+    <comment>Status line; {0} is a game's name, {1} a number</comment>
+  </data>
+  <data name="Install.ReadShort" xml:space="preserve">
+    <value>A file couldn't be read to its end: {0}</value>
+    <comment>Why a disc isn't installed; {0} is a file's path</comment>
+  </data>
+  <data name="Install.Started" xml:space="preserve">
+    <value>Installing {0}. The disc has to stay in the drive until it's done.</value>
+    <comment>Status line; {0} is a game's name</comment>
+  </data>
+  <data name="Install.TooLarge" xml:space="preserve">
+    <value>The disc is too large for one package.</value>
+    <comment>Why a disc isn't installed</comment>
+  </data>
   <data name="Language.ConsoleValue" xml:space="preserve">
     <value>{0}, as the console</value>
     <comment>The language setting's value when it follows the console; {0} is the language</comment>
@@ -5059,6 +5143,14 @@ Restart now?</value>
   <data name="Title.Action.BoxArt" xml:space="preserve">
     <value>Change box art</value>
     <comment>Action on a title's page: picks a picture for its box front</comment>
+  </data>
+  <data name="Title.Action.CancelInstall" xml:space="preserve">
+    <value>Cancel the install</value>
+    <comment>Action on a title being installed from its disc</comment>
+  </data>
+  <data name="Title.Action.Install" xml:space="preserve">
+    <value>Install to a drive</value>
+    <comment>Action on a title whose disc is in the drive</comment>
   </data>
   <data name="Title.Action.NoParameters" xml:space="preserve">
     <value>Clear launch parameters</value>

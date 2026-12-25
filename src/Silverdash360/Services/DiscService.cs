@@ -45,6 +45,21 @@ namespace Silverdash360.Services
         /// <summary>Stops asking for the tray's state, for the debug server.</summary>
         public bool Paused { get; set; }
 
+        /// <summary>
+        /// For the debug server, on the UI thread: has the lists and pages take the drive as holding a game disc of a
+        /// title, whatever is in it, and stops asking the drive. What reads the disc itself still finds what's there.
+        /// </summary>
+        public void Pretend(uint titleId)
+        {
+            Paused = true;
+            Kind = DiscKind.Game;
+            TitleId = titleId;
+            if (Changed != null)
+            {
+                Changed(this, EventArgs.Empty);
+            }
+        }
+
         /// <summary>The tray moved, or what's in the drive changed; on the UI thread.</summary>
         public event EventHandler Changed;
 

@@ -193,6 +193,16 @@ namespace Silverdash360.Native
         [DllImport("xboxkrnl.exe", EntryPoint = "#36")]
         public static extern void HalOpenCloseODDTray(uint open);
 
+        // 0x192: VOID XeCryptSha(three inputs with their sizes, PBYTE digest, DWORD digestSize): SHA-1 of the inputs
+        //   one after another; an input of size 0 is left out.
+        [DllImport("xboxkrnl.exe", EntryPoint = "#402")]
+        public static extern void XeCryptSha(uint input1, uint size1, uint input2, uint size2, uint input3, uint size3,
+                                             uint digest, uint digestSize);
+
+        // 0x2B2: NTSTATUS XeKeysGetMediaID(PBYTE id, DWORD kind): the 16 bytes that name the game disc in the drive.
+        [DllImport("xboxkrnl.exe", EntryPoint = "#690")]
+        public static extern int XeKeysGetMediaID(uint id, uint kind);
+
         // 0xCF: NTSTATUS NtClose(HANDLE)
         [DllImport("xboxkrnl.exe", EntryPoint = "#207")]
         public static extern int NtClose(uint handle);

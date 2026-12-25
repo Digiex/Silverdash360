@@ -890,6 +890,33 @@ namespace Silverdash360.Services.Files
             return (int)io.U32(4);
         }
 
+        /// <summary>As Read, into a place in the buffer.</summary>
+        public int Read(NativeBuffer buffer, int at, int count, long offset)
+        {
+            io.SetU64(8, (ulong)offset);
+            int status = Kernel.NtReadFile(Handle, 0, 0, 0, io[0], buffer[at], (uint)count, io[8]);
+            if (status == Kernel.StatusEndOfFile)
+            {
+                return 0;
+            }
+            if (status != Kernel.StatusSuccess)
+            {
+                throw new IOException(Core.Strings.Format("FileSystem.ReadFailed", status));
+            }
+            return (int)io.U32(4);
+        }
+
+        /// <summary>As Write, from a place in the buffer.</summary>
+        public void Write(NativeBuffer buffer, int at, int count, long offset)
+        {
+            io.SetU64(8, (ulong)offset);
+            int status = Kernel.NtWriteFile(Handle, 0, 0, 0, io[0], buffer[at], (uint)count, io[8]);
+            if (status != Kernel.StatusSuccess)
+            {
+                throw new IOException(Core.Strings.Format("FileSystem.WriteFailed", status));
+            }
+        }
+
         public void Write(NativeBuffer buffer, int count, long offset)
         {
             io.SetU64(8, (ulong)offset);

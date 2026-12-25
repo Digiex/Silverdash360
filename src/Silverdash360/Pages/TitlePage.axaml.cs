@@ -16,6 +16,11 @@ using Silverdash360.Lists;
 using Silverdash360.Model;
 using Silverdash360.Modules;
 using Silverdash360.Services;
+#if !SILVERDASH_PC
+using Silverdash360.Services.Files;
+using Silverdash360.Services.Install;
+using Silverdash360.Services.Media;
+#endif
 
 namespace Silverdash360.Pages
 {
@@ -158,6 +163,12 @@ namespace Silverdash360.Pages
             PicturePick.Done();
             TitleOptions.Changed -= OnOptionsChanged;
             TitleOptions.Changed += OnOptionsChanged;
+#if !SILVERDASH_PC
+            context.Installs.Changed -= OnInstallChanged;
+            context.Installs.Changed += OnInstallChanged;
+#endif
+            context.Discs.Changed -= OnDiscChanged;
+            context.Discs.Changed += OnDiscChanged;
             Open();
         }
 
@@ -183,6 +194,10 @@ namespace Silverdash360.Pages
         {
             context.Library.Changed -= OnLibraryChanged;
             TitleOptions.Changed -= OnOptionsChanged;
+#if !SILVERDASH_PC
+            context.Installs.Changed -= OnInstallChanged;
+#endif
+            context.Discs.Changed -= OnDiscChanged;
         }
 
         // Something was set for a title (TitleOptions), perhaps by the page shown before this one, whose picture is
@@ -206,10 +221,12 @@ namespace Silverdash360.Pages
         private void Open()
         {
             context.Library.Changed -= OnLibraryChanged;
-            title = context.Library.Find(waitingFor);
+            // The disc in the drive, for a game the library has nothing of: its page is the disc's.
+            TitleEntry disc = waitingFor == DiscKey ? context.Discs.AsTitle(context.Library) : null;
+            title = disc ?? context.Library.Find(waitingFor);
             if (title == null)
             {
-                if (context.Library.IsComplete)
+                if (context.Library.IsComplete || waitingFor == DiscKey)
                 {
                     nameText.Text = Strings.Get("Title.NotFound");
                 }
@@ -223,6 +240,10 @@ namespace Silverdash360.Pages
             waitingFor = null;
             ShowTitle();
             FocusHelper.Focus(actions);
+            if (title.IsDisc)
+            {
+                return;
+            }
             // Its saves and add-ons as they are now: a start doesn't list them.
             string titleKey = title.Key;
             context.Library.RefreshTitle(title, delegate
@@ -242,6 +263,24 @@ namespace Silverdash360.Pages
                     }
                 }
             });
+        }
+
+        // The key of the disc's entry (DiscService.AsTitle).
+        private const string DiscKey = "disc";
+
+        // The tray moved or the disc changed: the actions follow it, and a disc's own page goes with its disc.
+        private void OnDiscChanged(object sender, EventArgs e)
+        {
+            if (title == null || Frame?.Page != this)
+            {
+                return;
+            }
+            if (title.IsDisc && context.Discs.AsTitle(context.Library)?.TitleId != title.TitleId)
+            {
+                Frame.GoBack();
+                return;
+            }
+            ShowTitle();
         }
 
         private void OnLibraryChanged(object sender, EventArgs e)
@@ -366,6 +405,27 @@ namespace Silverdash360.Pages
             if (inDrive != null && inDrive.TitleId != 0 && inDrive.TitleId == title.TitleId)
             {
                 entries.Add(new ActionEntry { Text = Strings.Get("Title.Action.PlayFromDisc"), Run = () => context.OpenDisc(inDrive) });
+#if !SILVERDASH_PC
+                // A game disc goes to a drive, one at a time; while this one does, the action stops it.
+                if (context.Discs.Kind == DiscKind.Game)
+                {
+                    if (InstallingThis)
+                    {
+                        entries.Add(new ActionEntry { Id = "cancel-install", Text = Strings.Get("Title.Action.CancelInstall"), Run = () => context.Installs.Cancel() });
+                    }
+                    else if (!context.Installs.Running)
+                    {
+                        entries.Add(new ActionEntry { Id = "install", Text = Strings.Get("Title.Action.Install"), Run = AskInstall });
+                    }
+                }
+#endif
+            }
+            if (title.IsDisc)
+            {
+                // A disc's own page: there's nothing of the game on the console to list or to set.
+                actions.Items = entries.Cast<object>().ToList();
+                BuildTabs();
+                return;
             }
             if (title.IsInstalled)
             {
@@ -450,6 +510,106 @@ namespace Silverdash360.Pages
 
             BuildTabs();
         }
+
+#if !SILVERDASH_PC
+        private bool InstallingThis
+        {
+            get { return context.Installs.Running && title != null && context.Installs.TitleKey == title.TitleId.ToString("X8"); }
+        }
+
+        // How the disc is installed, then where to when there's more than one drive for it.
+        private void AskInstall()
+        {
+            ChoiceMenu menu = new ChoiceMenu { Title = Strings.Get("Install.Method.Title") };
+            menu.Items.Add(new ChoiceMenu.Item { Key = "package", Name = Strings.Get("Install.Method.Package"), Subtitle = Strings.Get("Install.Method.Package.Detail"), Detail = "" });
+            menu.Items.Add(new ChoiceMenu.Item { Key = "files", Name = Strings.Get("Install.Method.Files"), Subtitle = Strings.Get("Install.Method.Files.Detail"), Detail = "" });
+            TitleEntry installing = title;
+            menu.Pick = key =>
+            {
+                InstallMethod method = key == "package" ? InstallMethod.Package : InstallMethod.Files;
+                List<Drive> drives = context.Installs.Drives();
+                if (drives.Count == 0)
+                {
+                    context.ShowStatus(Strings.Format("Install.Failed", Strings.Get("Install.NoDrive")));
+                }
+                else if (drives.Count == 1)
+                {
+                    StartInstall(installing, method, drives[0].Name);
+                }
+                else
+                {
+                    // Once this menu's page has gone back, the next one opens.
+                    Core.Background.OnUi(() => AskDrive(installing, method, drives));
+                }
+                return null;
+            };
+            context.OpenChoice(menu);
+        }
+
+        private void AskDrive(TitleEntry installing, InstallMethod method, List<Drive> drives)
+        {
+            ChoiceMenu menu = new ChoiceMenu { Title = Strings.Get("Install.Drive.Title") };
+            foreach (Drive drive in drives)
+            {
+                long free = context.Ftp.Files.FreeSpace(drive.Name);
+                menu.Items.Add(new ChoiceMenu.Item
+                {
+                    Key = drive.Name,
+                    Name = drive.Name,
+                    Subtitle = free >= 0 ? Strings.Format("Install.Drive.Free", SystemService.FormatSize(free)) : null,
+                    Detail = "",
+                });
+            }
+            menu.Pick = drive =>
+            {
+                StartInstall(installing, method, drive);
+                return null;
+            };
+            context.OpenChoice(menu);
+        }
+
+        private void StartInstall(TitleEntry installing, InstallMethod method, string drive)
+        {
+            // A disc nothing names is installed under its title ID.
+            string name = string.IsNullOrEmpty(installing.Name) || installing.Name == Strings.Get("Disc.GameDisc") ? installing.TitleId.ToString("X8") : installing.Name;
+            DashboardContext dashboard = context;
+            context.ShowStatus(Strings.Format("Install.Started", name));
+            context.Installs.Start(method, drive, installing.TitleId.ToString("X8"), name, delegate(string made, string problem)
+            {
+                // The page may have gone by now: the dashboard says how it went, and lists the game.
+                if (made != null)
+                {
+                    dashboard.ShowStatus(Strings.Format("Install.Done", name));
+                    dashboard.Library.Refresh();
+                }
+                else
+                {
+                    dashboard.ShowStatus(problem.Length == 0 ? Strings.Get("Install.Cancelled") : Strings.Format("Install.Failed", problem));
+                }
+            });
+        }
+
+        // An install started, got further or ended: this title's shows how far it is, and the actions follow it.
+        private bool installShown;
+
+        private void OnInstallChanged(object sender, EventArgs e)
+        {
+            if (title == null)
+            {
+                return;
+            }
+            bool installing = InstallingThis;
+            if (installing)
+            {
+                statusText.Text = Strings.Format("Install.Progress", title.Name, (int)(context.Installs.Fraction * 100));
+            }
+            if (installing != installShown || !context.Installs.Running)
+            {
+                installShown = installing;
+                ShowTitle();
+            }
+        }
+#endif
 
         private void RunPluginAction(MenuEntry action)
         {

@@ -905,6 +905,33 @@ def test_app(t, app, pc):
     t.check('a release that names another page as its own gets the tag\'s page', not hostile, str(hostile))
 
 
+def test_game_package(t, app, root):
+    """A made-up game disc's volume written as a content package (the console's install of a disc as a package,
+    whose writer runs here too), and read back as the console reads one (disc_image.py)."""
+    import disc_image
+    image, out = os.path.join(root, 'game.img'), os.path.join(root, 'package')
+    files = disc_image.make(image)
+    made = app.call('install.image', image, out, 'Made-up Game')
+    t.check('a disc\'s volume is read: its title, its files and the sectors they use',
+            made['titleId'] == '%08X' % disc_image.TITLE_ID and made['firstSector'] == 1001 and made['entries'] == len(files) + 3, str(made))
+    t.check('a volume over 170 MB takes two data files, from the block its first file is in', made['files'] == 2 and made['startBlock'] == 500, str(made))
+    problems, package = disc_image.check(image, os.path.join(out, made['header']))
+    t.check('the package holds every file of the volume, each block under its hash up to the header\'s', not problems, '; '.join(problems[:5]))
+    t.check('its header names the title and the disc', package.title_id == disc_image.TITLE_ID and package.media_id == disc_image.MEDIA_ID,
+            '%08X %08X' % (package.title_id, package.media_id))
+    # A damaged block is found by the reader, so the check above isn't one that passes anything.
+    data = os.path.join(out, made['header'] + '.data', 'Data0001')
+    with open(data, 'r+b') as f:
+        f.seek(0x5000 + 123)
+        byte = f.read(1)
+        f.seek(0x5000 + 123)
+        f.write(bytes([byte[0] ^ 0x40]))
+    problems, package = disc_image.check(image, os.path.join(out, made['header']))
+    t.check('and a byte changed in a data file is caught by the hashes', bool(problems), 'no problem found')
+    for path in (image, data):
+        os.remove(path)
+
+
 def test_log(t, path):
     """What the run logged: what the test started (the dry run's), and nothing that failed."""
     with open(path, encoding='utf-8', errors='replace') as log:
@@ -938,6 +965,7 @@ def main(argv):
         test_dashlaunch(t, app)
         test_covers(t, app, stores, data)
         test_scan(t, app, pc)
+        test_game_package(t, app, root)
         # Set for the next run to find: a game's parameters, and a game taken out of the library.
         garden, pier = app.titles('games').get('Star Garden') or {}, app.titles('games').get('Puzzle Pier') or {}
         app.call('ui.navigate', 'title', garden.get('key'))

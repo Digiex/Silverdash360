@@ -226,6 +226,9 @@ public static class Dashboard
 #endif
         Context.Discs = new DiscService(files, media);
         Context.Discs.Start();
+#if !SILVERDASH_PC
+        Context.Installs = new Silverdash360.Services.Install.DiscInstaller(files);
+#endif
         Context.Updates = new UpdateService(files);
 #if !SILVERDASH_PC
         // What the last update left (.old and .new files) and files a newer release replaced under another name.

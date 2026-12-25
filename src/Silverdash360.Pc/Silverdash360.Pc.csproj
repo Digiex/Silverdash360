@@ -43,10 +43,12 @@
     <Compile Remove="$(Silverdash360Src)Services\ProfileService.cs" />
     <Compile Remove="$(Silverdash360Src)Services\SystemService.cs" />
     <Compile Remove="$(Silverdash360Src)Services\Files\XboxFileSystem.cs" />
+    <Compile Remove="$(Silverdash360Src)Services\Install\DiscInstaller.cs" />
     <!-- Debug server commands for the console's own Silverdash360: replacing it and its native images. -->
     <Compile Remove="$(Silverdash360Src)Debugging\AppCommands.cs" />
     <Compile Remove="$(Silverdash360Src)Debugging\SelfInstall.cs" />
     <Compile Remove="$(Silverdash360Src)Debugging\SysCacheCommands.cs" />
+    <Compile Remove="$(Silverdash360Src)Debugging\DiscCommands.cs" />
     <Compile Include="*.cs;Services\**\*.cs" />
     <EmbeddedResource Include="Silverdash360.ico" LogicalName="Silverdash360.ico" />
   </ItemGroup>
