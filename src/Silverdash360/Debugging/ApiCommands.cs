@@ -34,11 +34,12 @@ namespace Silverdash360.Debugging
 
         public void Register(DebugCommandSet commands)
         {
-            commands.Add("xam.system", "", "XamGetSystemVersion, XamGetCurrentTitleId and XGetLanguage, raw.", r => new JsonObject
+            commands.Add("xam.system", "", "XamGetSystemVersion, XamGetCurrentTitleId, XGetLanguage and XamGetLanguage, raw.", r => new JsonObject
             {
                 { "systemVersion", Xam.XamGetSystemVersion().ToString("X8") },
                 { "titleId", Xam.XamGetCurrentTitleId().ToString("X8") },
                 { "language", Xam.XGetLanguage() },
+                { "xamLanguage", Xam.XamGetLanguage() },
             });
             commands.Add("xam.signin", "", "Each controller's sign-in state, and the profiles signed in.", r => Signin());
             commands.Add("xam.content", "[xuid]", "Enumerates every package for common content (XUID 0) or a profile.", Content);

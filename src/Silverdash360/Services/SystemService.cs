@@ -148,8 +148,9 @@ namespace Silverdash360.Services
             get
             {
                 string[] names = { "", "English", "Japanese", "German", "French", "Spanish", "Italian", "Korean",
-                                   "Traditional Chinese", "Portuguese", "Simplified Chinese", "Polish", "Russian" };
-                uint language = Xam.XGetLanguage();
+                                   "Traditional Chinese", "Portuguese", "Simplified Chinese", "Polish", "Russian",
+                                   "Swedish", "Turkish", "Norwegian", "Dutch", "Simplified Chinese" };
+                uint language = Xam.XamGetLanguage();
                 return language < names.Length ? names[language] : "Language " + language;
             }
         }

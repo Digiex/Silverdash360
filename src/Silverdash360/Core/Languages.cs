@@ -23,7 +23,7 @@ namespace Silverdash360.Core
         // The console's language and locale from XAM, as the SDK's RuntimeHelpers gave them.
         private static class RuntimeHelpers
         {
-            public static uint GetLanguage() { return Silverdash360.Native.Xam.XGetLanguage(); }
+            public static uint GetLanguage() { return Silverdash360.Native.Xam.XamGetLanguage(); }
             public static uint GetLocale() { return Silverdash360.Native.Xam.XamGetLocale(); }
         }
 

@@ -136,7 +136,7 @@ background load"):
    had: the Silverlight build's updater installs only a zip with it, and plugins reference it). It compiles the app's `Native`, `Model`, `Core` and `Services`
    folders, listed by folder (by link until 2026-12-13, when the project was `src/Silverdash360.Avalonia`). Until the Silverlight build was taken out, a shared file changed for this build under
    `#if AVALONIA`; those blocks are resolved now (`Strings.Key` and the SDK's fonts and controls are gone; `Languages` reads the console's language
-   and locale from XAM, `XGetLanguage` and `XGetLocale`, where the SDK's `RuntimeHelpers` gave them). What the services
+   and locale from XAM, `XamGetLanguage` and `XamGetLocale`, where the SDK's `RuntimeHelpers` gave them). What the services
    took from Silverlight comes from `Compat\`: `Color`, `ImageSource`, `BitmapImage` and `WriteableBitmap` (its
    `Pixels` premultiplied ARGB as Silverlight's, turned to Avalonia's BGRA on `Invalidate`), `DispatcherTimer`,
    `Deployment.Current.Dispatcher`, `CompositionTarget.Rendering` (the ADK's `XboxApp.Frame`) and

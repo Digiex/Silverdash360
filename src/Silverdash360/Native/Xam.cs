@@ -170,9 +170,14 @@ namespace Silverdash360.Native
         [DllImport("xam.xex", EntryPoint = "#463")]
         public static extern uint XamGetCurrentTitleId();
 
-        // 0x3CD: DWORD XGetLanguage()
+        // 0x3CD: DWORD XGetLanguage(), which knows only XC_LANGUAGE_* 1 to 9: English, or the game region's language,
+        // on a console set to a later one. XamGetLanguage is the one to go by.
         [DllImport("xam.xex", EntryPoint = "#973")]
         public static extern uint XGetLanguage();
+
+        // 0x3D2: DWORD XamGetLanguage(), the console's XC_LANGUAGE_*, all 17 of them.
+        [DllImport("xam.xex", EntryPoint = "#978")]
+        public static extern uint XamGetLanguage();
 
         // 0x4A9: DWORD XamGetLocale(), the console's XC_LOCALE_*. (0x3CE beside XGetLanguage is another call, which
         // writes the locale as text into a buffer: called as this one it gave no country.)
