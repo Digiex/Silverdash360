@@ -65,7 +65,7 @@ namespace Silverdash360.Modules
                     Change = done =>
                     {
                         TimeSync.Enabled = !TimeSync.Enabled;
-                        TimeSync.CheckSoon();
+                        TimeSync.Apply();
                         done();
                     },
                 },

@@ -95,6 +95,8 @@ public static partial class Program
             SplashScreen.FadeOutMs = 700;
             SplashScreen.Hold(Dashboard.SplashSeconds);
         }
+        // The kit sets a wrong clock by itself, from Run on: not before the user's setting for it is read (TimeSync).
+        ConsoleClock.SetsItself = false;
         return XboxApp.Run<App>(nativeCheck ? NativeCheck.View : Dashboard.Start, UseFonts);
     }
 #endif
