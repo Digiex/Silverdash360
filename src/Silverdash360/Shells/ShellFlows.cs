@@ -67,7 +67,8 @@ namespace Silverdash360.Shells
                 return;
             }
             updateChecked = true;
-            UiIdle.Run(() =>
+            // Once the clock is right: with a wrong one the check fails, and there's no other this start.
+            TimeSync.WhenReady(() => UiIdle.Run(() =>
             {
                 context.Updates.Check(UpdateService.Current, false, delegate(UpdateService.Release release, string why)
                 {
@@ -78,7 +79,7 @@ namespace Silverdash360.Shells
                     }
                 });
                 return false;
-            }, UpdateCheckQuietMs);
+            }, UpdateCheckQuietMs));
 #endif
         }
 

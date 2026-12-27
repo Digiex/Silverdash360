@@ -1,4 +1,7 @@
+using System;
+using System.Threading.Tasks;
 using Adk360.Platform;
+using Silverdash360.Core;
 
 namespace Silverdash360.Services
 {
@@ -37,6 +40,38 @@ namespace Silverdash360.Services
             {
                 _ = ConsoleClock.EnsureAsync();
             }
+        }
+
+        /// <summary>
+        /// Calls back on the UI thread once HTTPS can work as far as the clock goes: at once when the clock is fine or
+        /// the setting is off, else when it's set, or couldn't be (over two minutes with no network). After the settings
+        /// are read, whenever it's called. Call it on the UI thread.
+        /// </summary>
+        public static void WhenReady(Action then)
+        {
+            if (!Settings.IsLoaded)
+            {
+                EventHandler loaded = null;
+                loaded = delegate
+                {
+                    Settings.Loaded -= loaded;
+                    WhenReady(then);
+                };
+                Settings.Loaded += loaded;
+                return;
+            }
+            if (!Enabled)
+            {
+                then();
+                return;
+            }
+            Task<bool> clock = ConsoleClock.EnsureAsync();
+            if (clock.IsCompleted)
+            {
+                then();
+                return;
+            }
+            clock.ContinueWith(delegate { Background.OnUi(then); }, TaskScheduler.Default);
         }
     }
 }
