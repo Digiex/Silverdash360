@@ -45,7 +45,7 @@ python tools/docs_screenshots.py 192.168.1.20 --only home games-covers
 
 They show the console's own titles, profile and theme.
 
-In xenia, run with `--systemlink_transport=off` (if your build has that option; one without it doesn't start with it) and `--ftp-port 2121`, since xenia moves ports below 1024, and with a `--target` under `/Hdd1/Content`, the only folder of its hard drive xenia has. xenia mounts a launched title's folder read-only and as `\Device\Package_0`, so `app.location` can't name it. Relaunching needs xenia-edge's `pr-socket-accept-relaunch` fix: before it, a title that relaunched while a thread waited in `accept` crashed the emulator at its next socket.
+In xenia, run with `--systemlink_transport=off` (if your build has that option; one without it doesn't start with it) and `--ftp-port 2121`, since xenia moves ports below 1024, and with a `--target` under `/Hdd1/Content`, the only folder of its hard drive xenia has. xenia mounts a launched title's folder as `\Device\Package_0`, a relaunched one's too, and read-only without `--allow_game_relative_writes=true` (which the kit's `Test-XboxApp.ps1` gives), so `app.location` can't name it, and an update doesn't install there even when it can be written: a throwaway build whose `AppFolder.Path` gives `/Hdd1/Content/Silverdash360` for that device does it. Relaunching needs xenia-edge's `pr-socket-accept-relaunch` fix: before it, a title that relaunched while a thread waited in `accept` crashed the emulator at its next socket.
 
 ## The PC version's tests
 
