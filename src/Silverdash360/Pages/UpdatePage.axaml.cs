@@ -87,6 +87,7 @@ namespace Silverdash360.Pages
             }
             nameText.Text = Strings.Format("Update.IsOut", release.Name);
             currentText.Text = Strings.Format("Update.YouHave", BuildInfo.Version);
+            certificateText.IsVisible = release.CertificateUnchecked;
             notesText.Text = Notes(release.Notes);
             List<object> choices = new List<object>
             {
@@ -145,6 +146,8 @@ namespace Silverdash360.Pages
                                     return;
                                 }
                                 actions.IsVisible = true;
+                                // The download may have found out.
+                                certificateText.IsVisible = release.CertificateUnchecked;
                                 FocusHelper.Focus(actions);
                                 Legend.Text = Strings.Get("Update.Legend");
                                 StatusText.Text = problem;

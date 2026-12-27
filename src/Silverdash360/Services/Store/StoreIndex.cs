@@ -22,6 +22,9 @@ namespace Silverdash360.Services.Store
         public string UserAgent;
         /// <summary>The request's Accept header; */* when null. Not in a catalogue: the updater's.</summary>
         public string Accept;
+        /// <summary>Downloads it also from a server whose certificate can't be checked
+        /// (<see cref="Silverlight360.Https.HttpsClient.AllowUncheckable"/>). Not in a catalogue: the updater's.</summary>
+        public bool AllowUncheckable;
         public string Sha256;
         public long Size = -1;
         public long Unpacked = -1;

@@ -3444,6 +3444,9 @@ Genstart nu?</value>
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Læser...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Opdateringens certifikat kunne ikke kontrolleres, så det kan ikke bekræftes, at opdateringen kommer fra GitHub.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>Den nyeste udgivelse kan ikke installeres herfra.</value>
   </data>

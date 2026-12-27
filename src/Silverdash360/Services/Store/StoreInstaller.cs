@@ -1006,7 +1006,7 @@ namespace Silverdash360.Services.Store
             string agent = file.UserAgent ?? "Silverdash360/" + BuildInfo.Version;
             string url = Silverdash360.Services.Media.Http.Offline(new Uri(file.Url)).ToString();
             // Nothing past the size the store gives is read.
-            using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 20, MaxResponseBytes = Math.Max(0, file.Size) })
+            using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 20, MaxResponseBytes = Math.Max(0, file.Size), AllowUncheckable = file.AllowUncheckable })
             using (Stream output = files.CreateStream(path))
             using (HashingStream hashed = new HashingStream(new BufferedStream(output, 256 * 1024)))
             {
@@ -1046,6 +1046,10 @@ namespace Silverdash360.Services.Store
                 if (failed != null)
                 {
                     throw new IOException(Strings.Format("Store.DownloadFailed", failed.Message), failed);
+                }
+                if (response.CertificateProblem != null)
+                {
+                    Log.Write("Store: {0} comes from a server whose certificate couldn't be checked ({1})", name, response.CertificateProblem);
                 }
                 if (response.Status < 200 || response.Status >= 300)
                 {

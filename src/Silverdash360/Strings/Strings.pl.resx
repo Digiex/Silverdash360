@@ -3558,6 +3558,9 @@ Uruchomić ponownie teraz?</value>
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Odczytywanie...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Nie udało się sprawdzić certyfikatu aktualizacji, więc nie można potwierdzić, że pochodzi ona z GitHuba.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>Najnowszej wersji nie można zainstalować stąd.</value>
   </data>

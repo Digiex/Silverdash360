@@ -3444,6 +3444,9 @@
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>読み込んでいます...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>更新の証明書を確認できなかったため、更新が GitHub からのものであることを確認できません。</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>最新リリースはここからインストールできません。</value>
   </data>

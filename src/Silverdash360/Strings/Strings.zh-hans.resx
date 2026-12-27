@@ -3444,6 +3444,9 @@
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>正在读取...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>无法检查更新的证书，因此无法确认更新来自 GitHub。</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>无法从这里安装最新版本。</value>
   </data>

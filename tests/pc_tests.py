@@ -23,11 +23,13 @@ started. The program is the Release build by default (docs/pc.md).
 
 import base64
 import gzip
+import hashlib
 import http.server
 import json
 import os
 import re
 import shutil
+import ssl
 import struct
 import subprocess
 import sys
@@ -905,6 +907,80 @@ def test_app(t, app, pc):
     t.check('a release that names another page as its own gets the tag\'s page', not hostile, str(hostile))
 
 
+def openssl():
+    """OpenSSL's program, Git for Windows' if it isn't on the path; None without one."""
+    return shutil.which('openssl') or next((p for p in (r'C:\Program Files\Git\usr\bin\openssl.exe', r'C:\Program Files\Git\mingw64\bin\openssl.exe')
+                                            if os.path.isfile(p)), None)
+
+
+class ReleaseServer:
+    """A release and its zip over HTTPS on this PC, with a certificate of its own making."""
+
+    def __init__(self, folder, name, host, expired=False, digest=True):
+        key, cert = os.path.join(folder, name + '.key'), os.path.join(folder, name + '.pem')
+        request, names = os.path.join(folder, name + '.csr'), write(os.path.join(folder, name + '.ext'), 'subjectAltName=DNS:%s\n' % host)
+        for args in (['req', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', request, '-subj', '/CN=' + host],
+                     ['x509', '-req', '-in', request, '-signkey', key, '-out', cert, '-extfile', names, '-days', '-1' if expired else '30']):
+            subprocess.run([openssl()] + args, check=True, capture_output=True)
+        body = os.urandom(200000)
+        server = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                answer = body
+                if self.path == '/latest':
+                    asset = {'name': 'Silverdash360-Windows-99.0.0.zip', 'url': server.url + '/zip', 'size': len(body)}
+                    if digest:
+                        asset['digest'] = 'sha256:' + hashlib.sha256(body).hexdigest()
+                    answer = json.dumps({'tag_name': 'v99.0.0', 'name': 'Silverdash360 99.0.0', 'body': 'Made up', 'assets': [asset]}).encode()
+                self.send_response(200)
+                self.send_header('Content-Length', str(len(answer)))
+                self.end_headers()
+                self.wfile.write(answer)
+
+            def log_message(self, *args):
+                pass
+
+        class Server(http.server.ThreadingHTTPServer):
+            def handle_error(self, request, client_address):
+                pass    # a client that turns the certificate down
+
+        self.server = Server(('127.0.0.1', 0), Handler)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(cert, key)
+        self.server.socket = context.wrap_socket(self.server.socket, server_side=True, do_handshake_on_connect=False)
+        self.url = 'https://localhost:%d' % self.server.server_port
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+def test_update_certificates(t, app, root):
+    """An update from a server whose certificate can't be checked is found, said to be unchecked, and downloaded; one
+    whose certificate is another server's isn't."""
+    if openssl() is None:
+        print('      no openssl: updates past a certificate that can\'t be checked not tested')
+        return
+    folder = os.path.join(root, 'certificates')
+    for name, host, expired, digest, taken in (('from an unknown authority', 'localhost', False, True, True), ('from an unknown authority, for a zip with no SHA-256', 'localhost', False, False, True),
+                                               ('out of its dates', 'localhost', True, True, True), ('for another server', 'example.com', False, True, False)):
+        server = ReleaseServer(folder, re.sub(r'\W+', '-', name), host, expired, digest)
+        try:
+            found = app.call('update.check', '1.0.0', server.url + '/latest')
+            if not taken:
+                t.check('no update from a server with a certificate that\'s %s' % name, 'found' not in found and bool(found.get('none')), str(found))
+                continue
+            t.check('an update from a server with a certificate that\'s %s is offered, and said to be unchecked' % name,
+                    found.get('found') == 'v99.0.0' and found.get('certificateUnchecked') is True, str(found))
+            got = app.call('update.verify')
+            t.check('and its zip is downloaded', got.get('bytes') == 200000 and not got.get('problem'), str(got))
+            app.call('ui.back')
+        finally:
+            server.close()
+
+
 def test_game_package(t, app, root):
     """A made-up game disc's volume written as a content package (the console's install of a disc as a package,
     whose writer runs here too), and read back as the console reads one (disc_image.py)."""
@@ -1012,6 +1088,8 @@ def main(argv):
         t.check('a game of the saved library has its cover', game['found'] and 'library_600x900.jpg' in (game['cover'] or ''), str(game).replace(pc, '<pc>'))
         app.call('library.wait', 60000)
         t.check('the title taken out is still out after the scan', 'Puzzle Pier' not in app.titles('games') and 'Moon Base' in app.titles('games'))
+        # In this run, as the refusal it asks for is an error in the log, which test_log has read already.
+        test_update_certificates(t, app, root)
         app.close()
         app = None
     finally:

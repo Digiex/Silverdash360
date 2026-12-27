@@ -12,6 +12,12 @@ When there's a new version, it shows what's new in it and asks:
 
 **Check for updates** in settings looks any time, and offers a version you skipped too.
 
+## When the certificate can't be checked
+
+Silverdash360 checks that it's GitHub it's talking to by its certificate. That can't be done when the console's clock is wrong, or when GitHub's certificate comes from an authority this version of Silverdash360 doesn't know. The update is offered all the same, so that you aren't left on an old version, and the update screen says that its certificate couldn't be checked. Someone on your network, or between it and GitHub, could then have put another file in the update's place, and the SHA-256 check doesn't rule that out, as it comes from the same place. If that worries you, set the console's clock and choose **Check for updates** again, or [update by hand](#updating-by-hand).
+
+A certificate that's another server's is never accepted. Only updates are treated this way: the store and the art still need a certificate that checks out.
+
 ## How an update installs
 
 Silverdash360 downloads the release's `Silverdash360-Xbox360-<version>.zip` and checks it against the release on GitHub before anything is changed: its size and its SHA-256 must match. It then puts each new file next to the one it replaces, swaps them, and starts again. The zip is the whole of Silverdash360, the runtime it runs on and its compiled code included, so every part is replaced together. If a step fails, the old files are put back and it carries on as it was. Your settings and library in the `Data` folder stay as they are.

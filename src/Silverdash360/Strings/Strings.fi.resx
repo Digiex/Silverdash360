@@ -3444,6 +3444,9 @@ Käynnistetäänkö nyt uudelleen?</value>
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Luetaan...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Päivityksen varmennetta ei voitu tarkistaa, joten ei voida varmistaa, että päivitys tulee GitHubista.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>Uusinta julkaisua ei voi asentaa täältä.</value>
   </data>

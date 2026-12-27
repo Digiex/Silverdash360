@@ -3444,6 +3444,9 @@ Nu opnieuw opstarten?</value>
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Lezen...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Het certificaat van de update kon niet worden gecontroleerd, dus er kan niet worden bevestigd dat de update van GitHub komt.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>De nieuwste release kan hiervandaan niet worden geïnstalleerd.</value>
   </data>

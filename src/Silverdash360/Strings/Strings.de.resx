@@ -3444,6 +3444,9 @@ Jetzt neu starten?</value>
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Wird gelesen...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Das Zertifikat des Updates konnte nicht geprüft werden. Es lässt sich daher nicht bestätigen, dass das Update von GitHub stammt.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>Die neueste Version kann von hier aus nicht installiert werden.</value>
   </data>

@@ -123,6 +123,9 @@ namespace Silverdash360.Services
             public long ZipSize;
             /// <summary>The zip's SHA-256 in hex, or null when GitHub gives none.</summary>
             public string ZipSha256;
+            /// <summary>The certificate of the server it was read from, or its zip's, couldn't be checked: out of its
+            /// dates, or from an unknown authority. The update page says so.</summary>
+            public bool CertificateUnchecked;
         }
 
         /// <summary>This build's version; what follows a - or + in it (a pre-release's name) left out.</summary>
@@ -164,7 +167,7 @@ namespace Silverdash360.Services
         /// </summary>
         public void Check(Version than, bool offerSkipped, Action<Release, string> done)
         {
-            Get(new Uri(Source), null, delegate(byte[] body, Exception error)
+            Get(new Uri(Source), null, delegate(HttpsResponse response, Exception error)
             {
                 Release release = null;
                 string why = null;
@@ -179,10 +182,15 @@ namespace Silverdash360.Services
                 {
                     try
                     {
-                        release = Parse(Encoding.UTF8.GetString(body, 0, body.Length));
+                        release = Parse(response.Text);
                         if (release == null)
                         {
                             why = Strings.Get("Update.Check.NotInstallable");
+                        }
+                        else if (response.CertificateProblem != null)
+                        {
+                            Log.Write("Update check: the server's certificate couldn't be checked ({0})", response.CertificateProblem);
+                            release.CertificateUnchecked = true;
                         }
                     }
                     catch (Exception e)
@@ -303,8 +311,7 @@ namespace Silverdash360.Services
             {
                 string zip = stage + "/" + ZipName;
                 // The download is the first half of the bar, the unpacking the second.
-                installer.Download(FileOf(release), zip, release.Name,
-                                   (text, fraction) => Background.OnUi(() => progress(text, fraction < 0 ? -1 : fraction / 2)));
+                Download(release, zip, (text, fraction) => Background.OnUi(() => progress(text, fraction < 0 ? -1 : fraction / 2)));
                 return zip;
             });
         }
@@ -326,7 +333,7 @@ namespace Silverdash360.Services
                 try
                 {
                     string zip = stage + "/" + ZipName;
-                    installer.Download(FileOf(release), zip, release.Name, (text, fraction) => { });
+                    Download(release, zip, (text, fraction) => { });
                     return files.Stat(zip).Size;
                 }
                 finally
@@ -410,12 +417,30 @@ namespace Silverdash360.Services
             });
         }
 
+        // The zip, also from a server whose certificate can't be checked, so that a console with a wrong clock or without
+        // a new authority's root isn't left on an old version. That's when the zip's SHA-256 came from a server that was
+        // checked, which then vouches for it, or the user has been told. Else it fails once, and the update page tells.
+        private void Download(Release release, string zip, Action<string, double> progress)
+        {
+            try
+            {
+                installer.Download(FileOf(release), zip, release.Name, progress);
+            }
+            catch (IOException e) when (!release.CertificateUnchecked && release.ZipSha256 == null &&
+                                        e.InnerException is HttpsException https && https.Code == HttpsException.BadCertificate)
+            {
+                release.CertificateUnchecked = true;
+                throw;
+            }
+        }
+
         // GitHub's API answers an asset's URL with the file when asked for application/octet-stream.
         private static StoreFile FileOf(Release release)
         {
             return new StoreFile
             {
                 Url = release.ZipUrl, Size = release.ZipSize, Sha256 = release.ZipSha256, Accept = "application/octet-stream",
+                AllowUncheckable = release.CertificateUnchecked || release.ZipSha256 != null,
             };
         }
 
@@ -933,14 +958,15 @@ namespace Silverdash360.Services
         // UI thread. The platform's HttpWebRequest reaches api.github.com,
         // but it knows only the console's old certificate authorities (it
         // can't reach github.com itself), so a change of GitHub's
-        // certificates could cut updates off; Silverlight360.Https has Mozilla's roots.
-        private static void Get(Uri url, string accept, Action<byte[], Exception> done)
+        // certificates could cut updates off; Silverlight360.Https has Mozilla's roots. A certificate that can't be
+        // checked, out of its dates or from an authority newer than those roots, doesn't stop it either: the answer says so.
+        private static void Get(Uri url, string accept, Action<HttpsResponse, Exception> done)
         {
             url = Http.Offline(url);
             Background.Run(() =>
             {
                 // A release's answer is some tens of kilobytes: one far larger isn't read into memory.
-                using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 300, MaxResponseBytes = 4 << 20 })
+                using (HttpsClient client = new HttpsClient { ConnectTimeoutSeconds = 15, TimeoutSeconds = 300, MaxResponseBytes = 4 << 20, AllowUncheckable = true })
                 {
                     // GitHub's API turns away a request with no User-Agent.
                     HttpsResponse response = client.Send("GET", url.ToString(),
@@ -950,7 +976,7 @@ namespace Silverdash360.Services
                     {
                         throw new IOException(Strings.Format("Update.GitHubStatus", response.Status));
                     }
-                    return response.Body;
+                    return response;
                 }
             }, done);
         }

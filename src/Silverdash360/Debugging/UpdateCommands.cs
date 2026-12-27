@@ -49,6 +49,7 @@ namespace Silverdash360.Debugging
                         result.Add("zip", release.ZipUrl);
                         result.Add("size", release.ZipSize);
                         result.Add("sha256", release.ZipSha256);
+                        result.Add("certificateUnchecked", release.CertificateUnchecked);
                         context.Updates.Offered = release;
                         context.OpenUpdate();
                     }

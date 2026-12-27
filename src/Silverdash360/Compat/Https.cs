@@ -9,6 +9,7 @@ using System.Net.Http;
 using System.Net.Security;
 using System.Net.Sockets;
 using System.Security.Authentication;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
 
@@ -22,6 +23,8 @@ namespace Silverlight360.Https
         private HttpClient client;
         private SocketsHttpHandler handler;
         private bool configuredInsecure;
+        private bool configuredUncheckable;
+        private volatile string certificateProblem;
         private int configuredConnect = -1;
         private CancellationTokenSource cancel = new CancellationTokenSource();
         private long received, total = -1;
@@ -59,6 +62,11 @@ namespace Silverlight360.Https
 
         public bool Insecure { get; set; }
 
+        /// <summary>Goes on when a server's certificate can't be checked, as it's out of its dates or from an authority
+        /// that isn't known here (<see cref="HttpsResponse.CertificateProblem"/> says so). One for another server, revoked
+        /// or damaged still fails. Whoever is between the console and the server can then answer as the server.</summary>
+        public bool AllowUncheckable { get; set; }
+
         public bool Verbose { get; set; }
 
         public void Resolve(string entry) => throw new NotSupportedException("Resolve isn't supported over HttpClient");
@@ -87,7 +95,7 @@ namespace Silverlight360.Https
 
         private HttpClient Client()
         {
-            if (client != null && configuredInsecure == Insecure && configuredConnect == ConnectTimeoutSeconds)
+            if (client != null && configuredInsecure == Insecure && configuredUncheckable == AllowUncheckable && configuredConnect == ConnectTimeoutSeconds)
                 return client;
             client?.Dispose();
             handler = new SocketsHttpHandler
@@ -100,10 +108,31 @@ namespace Silverlight360.Https
             };
             if (Insecure)
                 handler.SslOptions.RemoteCertificateValidationCallback = (_, _, _, _) => true;
+            else if (AllowUncheckable)
+                handler.SslOptions.RemoteCertificateValidationCallback = (_, _, chain, errors) => CheckedOrUncheckable(chain, errors);
             client = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
             configuredInsecure = Insecure;
+            configuredUncheckable = AllowUncheckable;
             configuredConnect = ConnectTimeoutSeconds;
             return client;
+        }
+
+        // A certificate that's right, or whose only faults are its dates and a root that isn't known.
+        private bool CheckedOrUncheckable(X509Chain chain, SslPolicyErrors errors)
+        {
+            if (errors == SslPolicyErrors.None)
+                return true;
+            if (errors != SslPolicyErrors.RemoteCertificateChainErrors || chain == null)
+                return false;
+            const X509ChainStatusFlags uncheckable = X509ChainStatusFlags.NotTimeValid | X509ChainStatusFlags.UntrustedRoot |
+                X509ChainStatusFlags.PartialChain;
+            X509ChainStatusFlags found = X509ChainStatusFlags.NoError;
+            foreach (X509ChainStatus status in chain.ChainStatus)
+                found |= status.Status;
+            if (found == X509ChainStatusFlags.NoError || (found & ~uncheckable) != 0)
+                return false;
+            certificateProblem = found.ToString();
+            return true;
         }
 
         private HttpsResponse Perform(string method, string url, string[] headers, byte[] body, string path, bool resume, Stream target)
@@ -112,6 +141,7 @@ namespace Silverlight360.Https
                 cancel = new CancellationTokenSource();
             Interlocked.Exchange(ref received, 0);
             Interlocked.Exchange(ref total, -1);
+            // certificateProblem stays from request to request: a connection kept open isn't checked again.
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token);
             if (TimeoutSeconds > 0)
                 limit.CancelAfter(TimeSpan.FromSeconds(TimeoutSeconds));
@@ -170,6 +200,7 @@ namespace Silverlight360.Https
                         Status = status,
                         Url = uri.ToString(),
                         Redirects = redirects,
+                        CertificateProblem = certificateProblem,
                         Headers = HeaderText(response),
                         TlsVersion = uri.Scheme == "https" ? "TLS" : "",
                         Cipher = "",
@@ -311,6 +342,10 @@ namespace Silverlight360.Https
         public string Cipher { get; internal set; }
 
         public int Redirects { get; internal set; }
+
+        /// <summary>What kept a server's certificate from being checked, by .NET's names (NotTimeValid, UntrustedRoot), this
+        /// client's earlier requests' too; null when each was right. Only with <see cref="HttpsClient.AllowUncheckable"/>.</summary>
+        public string CertificateProblem { get; internal set; }
 
         public int ElapsedMilliseconds { get; internal set; }
 

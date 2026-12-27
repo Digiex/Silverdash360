@@ -1332,6 +1332,9 @@
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>A ler...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Não foi possível verificar o certificado da atualização, pelo que não se pode confirmar que provém do GitHub.</value>
+  </data>
   <data name="Update.Check.Unreachable" xml:space="preserve">
     <value>Não foi possível aceder ao GitHub. Verifique se a consola está ligada à Internet.</value>
   </data>

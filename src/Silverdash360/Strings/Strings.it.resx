@@ -3444,6 +3444,9 @@ Riavviare ora?</value>
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Lettura...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Non è stato possibile verificare il certificato dell'aggiornamento, quindi non si può confermare che provenga da GitHub.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>L'ultima versione non può essere installata da qui.</value>
   </data>

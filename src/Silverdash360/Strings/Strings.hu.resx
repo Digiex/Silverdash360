@@ -3444,6 +3444,9 @@
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Olvasás...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>A frissítés tanúsítványát nem sikerült ellenőrizni, ezért nem erősíthető meg, hogy a frissítés a GitHubról származik.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>A legújabb kiadás innen nem telepíthető.</value>
   </data>

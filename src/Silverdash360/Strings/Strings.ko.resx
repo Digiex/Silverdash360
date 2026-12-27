@@ -3444,6 +3444,9 @@
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>읽는 중...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>업데이트의 인증서를 확인할 수 없어 업데이트가 GitHub에서 제공된 것인지 확인할 수 없습니다.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>최신 릴리스는 여기서 설치할 수 없습니다.</value>
   </data>

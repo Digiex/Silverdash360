@@ -16,6 +16,8 @@
         <adk:TextLabel Text="{p:Str Update.Heading}" FontSize="26" Foreground="{x:Static t:Theme.SubText}" />
         <adk:TextLabel x:Name="nameText" FontSize="36" Foreground="White" Margin="0,4,0,0" />
         <adk:TextLabel x:Name="currentText" FontSize="20" Foreground="{x:Static t:Theme.SubText}" Margin="0,6,0,0" />
+        <!-- Only when the server's certificate couldn't be checked. -->
+        <adk:TextLabel x:Name="certificateText" Text="{p:Str Update.Certificate}" FontSize="20" Foreground="#FFFFC04D" TextWrapping="Wrap" Margin="0,10,0,0" IsVisible="False" />
       </StackPanel>
       <adk:TextLabel x:Name="notesText" Grid.Row="1" FontSize="18" Foreground="{x:Static t:Theme.SubText}" TextWrapping="Wrap" />
       <adk:TileGrid x:Name="actions" Grid.Row="2" Direction="Vertical" Lines="1" TileWidth="0" TileHeight="72" Spacing="8" Height="236" Margin="0,16,0,0" />

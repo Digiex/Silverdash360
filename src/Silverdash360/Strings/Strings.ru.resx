@@ -3558,6 +3558,9 @@
   <data name="Title.Tab.Content.Reading" xml:space="preserve">
     <value>Чтение...</value>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>Не удалось проверить сертификат обновления, поэтому нельзя подтвердить, что оно получено с GitHub.</value>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>Последний выпуск нельзя установить отсюда.</value>
   </data>

@@ -5337,6 +5337,10 @@ Restart now?</value>
     <value>Reading...</value>
     <comment>Shown while the content tab is sorted</comment>
   </data>
+  <data name="Update.Certificate" xml:space="preserve">
+    <value>The update's certificate couldn't be checked, so it can't be confirmed that the update comes from GitHub.</value>
+    <comment>Update page, a warning under the version you have: the server's certificate is out of its dates or from an unknown authority</comment>
+  </data>
   <data name="Update.Check.NotInstallable" xml:space="preserve">
     <value>The latest release can't be installed from here.</value>
     <comment>Status line after an update check</comment>
