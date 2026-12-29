@@ -236,6 +236,10 @@
 <td>Reads every package again, add-ons, saves and videos too, for when something is missing or out of date</td>
 </tr>
 <tr>
+<td><strong>Removed from the library</strong></td>
+<td>The games and apps taken out with <strong>Remove from library</strong> on their pages; A on one puts it back: see <a href="../games-and-apps/#a-titles-details">A title's details</a></td>
+</tr>
+<tr>
 <td><strong>Sign in</strong></td>
 <td>Signs a profile in</td>
 </tr>
@@ -257,7 +261,7 @@
 </tr>
 <tr>
 <td><strong>About</strong>, <strong>Digiex</strong>, <strong>Built with</strong></td>
-<td>Where Silverdash360, its makers and the kit it's made with are on the web</td>
+<td>Where Silverdash360, its makers and the kit it's made with are on the web. On a <a href="../pc/">PC</a>, A opens the page in your browser, and <strong>Game and app sources</strong> switches each launcher's and store's games on or off</td>
 </tr>
 <tr>
 <td><strong>Return to the Xbox Dashboard</strong></td>
@@ -335,11 +339,21 @@
 </li>
 </ul>
 <p>Connected Devices isn't here yet, nor Network Settings' PC and Windows Media Center tests, ad-hoc networks and wireless bridges.</p>
+<h2 id="dashlaunch">DashLaunch<a class="headerlink" href="#dashlaunch" title="Permanent link">¶</a></h2>
+<p>On a console with <a href="https://github.com/cOzInABox/dashLaunch">DashLaunch</a>, <strong>DashLaunch</strong> opens its settings: what starts with the console, the quick launch buttons, its five plugins, and its patches and network options. Each option is listed by the name it has in DashLaunch's <code>launch.ini</code>, with what it does under it.</p>
+<ul>
+<li><strong>Where they're kept.</strong> DashLaunch reads the first <code>launch.ini</code> it finds: on the USB drives, then the hard drive, then the console's built-in memory. Silverdash360 edits the first one on a USB drive or the hard drive, and the page names it.</li>
+<li><strong>A file in the console's built-in memory</strong> (a built-in memory unit or the flash) is shown but never changed by these settings. With no file on a drive, the page lists its settings and offers <strong>Copy it to a drive to change it</strong>: the copy starts with the same settings, and DashLaunch reads it in place of the built-in one whenever that drive is connected as the console starts. The drive suggested is the one the plugins it loads are on, else the hard drive, where the store puts DashLaunch plugins. With no file anywhere, it offers to make an empty one.</li>
+<li><strong>When they apply.</strong> A change is saved at once, and DashLaunch uses it the next time the console starts. The file as it was before the last change is kept beside it as <code>launch.ini.bak</code>. The file as it was before Silverdash first changed it is kept as <code>launch.ini.original</code>, which is written once and never again.</li>
+<li><strong>Paths.</strong> A program is picked from the library, or typed as DashLaunch writes it, such as <code>Hdd:\Apps\Name\default.xex</code>. DashLaunch reads only letters, digits, spaces and <code>. _ - ( ) $</code> in a path.</li>
+<li><strong>Asked first.</strong> Turning the Guide off (<code>nohud</code>), letting the console find system updates (<code>noupdater</code> off) and unblocking Xbox Live (<code>liveblock</code> off) are asked about before they're saved.</li>
+</ul>
+<p>The rest of the file, comments and options Silverdash360 doesn't know included, is written back as it was.</p>
 <h2 id="the-clock">The clock<a class="headerlink" href="#the-clock" title="Permanent link">¶</a></h2>
 <p>A console that's been without power can come back with its clock years off, and then no secure connection works: no art, no store, no updates. With <strong>Set the clock from the internet</strong> on, as it is unless you turn it off, Silverdash360 asks an internet time server when the clock is older than your version of Silverdash360, and sets it. It leaves the clock alone otherwise. The time zone and daylight saving are the console's own settings.</p>
 <p>Times and dates are written the way your language and country do, and the hub's clock goes by the console's <strong>Time Format</strong>.</p>
 <h2 id="dashboard-style">Dashboard style<a class="headerlink" href="#dashboard-style" title="Permanent link">¶</a></h2>
-<p>A dashboard style replaces the whole look, with the same games, apps, media and settings in it. <strong>Dashboard style</strong> lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated.</p>
+<p>A dashboard style replaces the whole look, with the same games, apps, media and settings in it. <strong>Dashboard style</strong> lists the ones in Silverdash360's folder, and A on one starts Silverdash360 again in it. A new style is compiled for the console first, which takes a while once. If a style doesn't start, Silverdash360 shows its own hub, says why, and doesn't try that style again until you pick it again or it's updated. On a PC a style is shown as soon as it's picked, without starting again.</p>
 <h2 id="welcome-screen">Welcome screen<a class="headerlink" href="#welcome-screen" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../images/welcome.webp" data-desc-position="bottom"><img alt="Welcome" src="../images/welcome.webp"></a></p>
 <p>The welcome screen, <strong>Welcome to Silverdash360</strong>, opens at the first start with the basic settings: the language, setting the clock from the internet, and whether the FTP server starts with Silverdash360, with its user name and password once it does. It opens again after an update that adds basic settings, with those marked <strong>new</strong>: so it does after moving from 0.5.0 or older. Continue or B goes on to Silverdash360. <strong>Welcome screen</strong> in settings opens it any time.</p>
@@ -378,7 +392,7 @@
 <p>The user name is <code>xbox</code> and the password six digits made up at the first start; both stay the same until you change them. A on <strong>FTP user name</strong> or <strong>FTP password</strong> opens the console's keyboard to change it.</p>
 <ul>
 <li>Connect with plain FTP, such as FileZilla with <strong>Only use plain FTP</strong>; there's no TLS.</li>
-<li>Each drive is a folder: <code>Hdd1</code>, <code>Usb0</code> to <code>Usb2</code>, <code>Mu0</code>, <code>Mu1</code> and <code>Dvd</code> (read only).</li>
+<li>Each drive is a folder: <code>Hdd1</code>, <code>Usb0</code> to <code>Usb2</code>, <code>Mu0</code>, <code>Mu1</code>, the console's built-in memory unit (<code>FlashMu</code>, <code>IntMu</code> or <code>MmcMu</code>, by the console's model), <code>Dvd</code> (read-only) and <code>Flash</code>, the console's flash memory with the system's own files (read-only).</li>
 <li>You can download, upload, rename and delete, and make and remove folders.</li>
 <li>FTP sends the password unencrypted, so use it on a network you trust.</li>
 </ul>
@@ -391,6 +405,7 @@
   <aside class="toc" aria-label="On this page">
     <h2>On this page</h2>
     <a href="#system-settings">System settings</a>
+    <a href="#dashlaunch">DashLaunch</a>
     <a href="#the-clock">The clock</a>
     <a href="#dashboard-style">Dashboard style</a>
     <a href="#welcome-screen">Welcome screen</a>

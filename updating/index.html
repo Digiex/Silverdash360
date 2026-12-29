@@ -187,6 +187,9 @@
 </tbody>
 </table></div>
 <p><strong>Check for updates</strong> in settings looks any time, and offers a version you skipped too.</p>
+<h2 id="when-the-certificate-cant-be-checked">When the certificate can't be checked<a class="headerlink" href="#when-the-certificate-cant-be-checked" title="Permanent link">¶</a></h2>
+<p>Silverdash360 checks that it's GitHub it's talking to by its certificate. That can't be done when the console's clock is wrong, or when GitHub's certificate comes from an authority this version of Silverdash360 doesn't know. The update is offered all the same, so that you aren't left on an old version, and the update screen says that its certificate couldn't be checked. Someone on your network, or between it and GitHub, could then have put another file in the update's place, and the SHA-256 check doesn't rule that out, as it comes from the same place. If that worries you, set the console's clock and choose <strong>Check for updates</strong> again, or <a href="#updating-by-hand">update by hand</a>.</p>
+<p>A certificate that's another server's is never accepted. Only updates are treated this way: the store and the art still need a certificate that checks out.</p>
 <h2 id="how-an-update-installs">How an update installs<a class="headerlink" href="#how-an-update-installs" title="Permanent link">¶</a></h2>
 <p>Silverdash360 downloads the release's <code>Silverdash360-Xbox360-&lt;version&gt;.zip</code> and checks it against the release on GitHub before anything is changed: its size and its SHA-256 must match. It then puts each new file next to the one it replaces, swaps them, and starts again. The zip is the whole of Silverdash360, the runtime it runs on and its compiled code included, so every part is replaced together. If a step fails, the old files are put back and it carries on as it was. Your settings and library in the <code>Data</code> folder stay as they are.</p>
 <p>The files it replaces, and libraries the new version no longer uses, go into a <code>bak</code> folder beside <code>default.xex</code>. It holds the version you had until the next update, so you can <a href="../troubleshooting/#going-back-to-the-version-before">go back to it</a>. You can delete it.</p>
@@ -215,6 +218,7 @@
   </article>
   <aside class="toc" aria-label="On this page">
     <h2>On this page</h2>
+    <a href="#when-the-certificate-cant-be-checked">When the certificate can't be checked</a>
     <a href="#how-an-update-installs">How an update installs</a>
     <a href="#from-050-or-older">From 0.5.0 or older</a>
     <a href="#updating-by-hand">Updating by hand</a>
