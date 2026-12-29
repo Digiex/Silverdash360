@@ -67,7 +67,7 @@ Set up the [Xbox360ADK](https://github.com/Digiex/Xbox360ADK) (its getting start
 repository or named by the `ADK360` environment variable, then, from the ADK's folder:
 
 ```powershell
-.\tools\Build-XboxApp.ps1 -Project <this repository>\src\Silverdash360\Silverdash360.csproj -Aot
+.\tools\Build-XboxApp.ps1 -Project <this repository>\src\Silverdash360\Silverdash360.csproj
 ```
 
 The package is `src\Silverdash360\bin\Release\xbox`: copy the folder to the console and start its

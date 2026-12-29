@@ -258,10 +258,17 @@ apps at 27.2 (64 ms), against Silverlight's 33 (89) and 24 (57).
 
 ## Startup (2026-12-07)
 
-`Silverdash360` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1 -Aot`). `aot-assemblies.txt`
+`Silverdash360` is built ahead of time (Xbox360ADK `tools\Build-XboxApp.ps1`; with a kit before 1.4.0, `-Aot` after it). `aot-assemblies.txt`
 beside the project lists the assemblies compiled, and `app.aotprofile` the methods: it was recorded on the devkit
 over a run through every section, a title's page and the hub's pages (Xbox360ADK docs\aot.md, "Compiled from a
 profile").
+
+**From the kit's 1.4.0 (2026-12-29)** a Release build is compiled ahead of time by itself, and the runtime's and the
+kit's assemblies, their images and the host are packed inside `default.xex`, behind a small stub the console starts
+(the kit's `Adk360SingleFile`, docs\aot.md "One file"): the package is 79 files and 52 MB where 1.0.0's was 189 and
+80 MB. Silverdash360's own assemblies and image stay in files, so an update and the plugins work as before. An update
+from 1.0.0 leaves that version's images beside the new build (`ni.txt` still names them, so the updater keeps them);
+the host uses the ones in `default.xex` and says how many it passed over.
 
 **The build is `-Aot`, its images in `.ni.dll` files beside the host** (since 2026-12-10): it needs no WSL, only the
 kit and xenia (or a devkit) to compile in, and its host can load native images made later, such as a shell plugin's

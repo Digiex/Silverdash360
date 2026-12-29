@@ -3,7 +3,7 @@
 Builds Silverdash360 for the Xbox 360 and writes the zips a GitHub release carries.
 
 .DESCRIPTION
-Builds src\Silverdash360 ahead of time with the ADK's tools\Build-XboxApp.ps1 -Aot (with -SkipBuild, takes
+Builds src\Silverdash360 ahead of time with the ADK's tools\Build-XboxApp.ps1 (with -SkipBuild, takes
 the package already in bin\Release\xbox), then writes to -Out (dist\ by default), each with a .sha256 file beside it:
 
   Silverdash360-Xbox360-<Version>.zip  the package, rooted at the zip's root: what the dashboard's updater and the
@@ -94,7 +94,9 @@ if (-not $SkipBuild) {
     # MSBuild takes an environment variable as a property: the version goes into BuildInfo.Version.
     $before = $env:Silverdash360Version
     $env:Silverdash360Version = $Version
-    try { & (Join-Path $adk 'tools\Build-XboxApp.ps1') -Project $project -Aot }
+    # A Release build is compiled ahead of time by the kit's targets (from its app.aotprofile), and packed: the kit's
+    # -Aot would compile the packed package a second time, which it can't read.
+    try { & (Join-Path $adk 'tools\Build-XboxApp.ps1') -Project $project }
     finally { $env:Silverdash360Version = $before }
 }
 foreach ($required in 'default.xex', 'Silverdash360.dll', 'files.txt', 'NativeImage.txt') {
@@ -112,8 +114,14 @@ if (Test-Path -LiteralPath (Join-Path $package 'ni.txt')) {
     $images = @(Get-Content -LiteralPath (Join-Path $package 'ni.txt') | ForEach-Object { ($_ -split ' ')[0] } |
         Where-Object { $_ -like '*.ni.dll' })
     if ($images -notcontains 'Silverdash360.ni.dll') { Stop-Release 'ni.txt has no image of Silverdash360.dll' }
+    # The runtime's and the kit's images are inside default.xex (the kit's Adk360SingleFile); files.txt names the ones
+    # that are files.
+    $listed = @(Get-Content -LiteralPath (Join-Path $package 'files.txt') | ForEach-Object { $_.Trim().Replace('\', '/') })
     foreach ($image in $images) {
-        if (-not (Test-Path -LiteralPath (Join-Path $package $image))) { Stop-Release "ni.txt names $image, which isn't there" }
+        $there = Test-Path -LiteralPath (Join-Path $package $image)
+        if (-not $there -and ($listed -contains $image -or $image -eq 'Silverdash360.ni.dll')) {
+            Stop-Release "ni.txt names $image, which isn't there"
+        }
     }
 }
 # Licenses go with every copy (THIRD-PARTY-NOTICES.md).
