@@ -39,7 +39,10 @@ param(
     # 0.5.2's zip (the silverlight-autoupdate branch, AUTOUPDATE.md there), copied to -Out as AutoUpdate.zip.
     [string]$AutoUpdate,
     # Zips to try, not to hand out: what's wrong is a warning.
-    [switch]$Trial
+    [switch]$Trial,
+    # The kit's runtime profile to build with (Adk360RuntimeProfile). By default the one the kit's releases carry,
+    # runtime\release in a clone of the kit that has made one, else its runtime\xenon.
+    [string]$RuntimeProfile
 )
 $ErrorActionPreference = 'Stop'
 function Stop-Release([string]$why) {
@@ -90,14 +93,20 @@ if (-not $AutoUpdate) {
 
 # The ADK: the ADK360 environment variable, else a clone beside this repo (as the project finds it).
 $adk = if ($env:ADK360) { $env:ADK360 } else { Join-Path (Split-Path -Parent $root) 'Xbox360ADK' }
+if (-not $RuntimeProfile) {
+    $RuntimeProfile = Join-Path $adk 'runtime\release'
+    if (-not (Test-Path -LiteralPath (Join-Path $RuntimeProfile 'package\default.xex'))) { $RuntimeProfile = Join-Path $adk 'runtime\xenon' }
+}
+$RuntimeProfile = (Resolve-Path -LiteralPath $RuntimeProfile).Path
 if (-not $SkipBuild) {
     # MSBuild takes an environment variable as a property: the version goes into BuildInfo.Version.
-    $before = $env:Silverdash360Version
+    $before, $beforeProfile = $env:Silverdash360Version, $env:Adk360RuntimeProfile
     $env:Silverdash360Version = $Version
+    $env:Adk360RuntimeProfile = $RuntimeProfile
     # A Release build is compiled ahead of time by the kit's targets (from its app.aotprofile), and packed: the kit's
     # -Aot would compile the packed package a second time, which it can't read.
     try { & (Join-Path $adk 'tools\Build-XboxApp.ps1') -Project $project }
-    finally { $env:Silverdash360Version = $before }
+    finally { $env:Silverdash360Version, $env:Adk360RuntimeProfile = $before, $beforeProfile }
 }
 foreach ($required in 'default.xex', 'Silverdash360.dll', 'files.txt', 'NativeImage.txt') {
     if (-not (Test-Path -LiteralPath (Join-Path $package $required))) { throw "the package in $package has no $required" }
@@ -172,12 +181,12 @@ foreach ($file in $assets) {
 }
 
 # What it was built from, to build it again.
-$profile360 = Join-Path $adk 'runtime\xenon\profile.json'
+$profile360 = Join-Path $RuntimeProfile 'profile.json'
 @(
     "Silverdash360 $Version, commit $commit"
     "Xbox360ADK commit $(& git -C $adk rev-parse HEAD)$(if (& git -C $adk status --porcelain --untracked-files=no) { ', with changes' })"
     "Package: $built"
-    'Runtime profile:'
+    "Runtime profile: $RuntimeProfile"
     if (Test-Path -LiteralPath $profile360) { Get-Content -LiteralPath $profile360 -Raw } else { '(from the Adk360 packages)' }
 ) | Set-Content (Join-Path $Out "Silverdash360-$Version-build.txt") -Encoding utf8
 

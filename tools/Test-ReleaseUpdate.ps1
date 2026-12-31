@@ -44,7 +44,10 @@ param(
     [string]$Next,
     # The port this PC's stand-in for GitHub listens on, for a firewall that lets the console reach only some (any free one by default).
     [int]$ServerPort,
-    [string]$Repository = 'Digiex/Silverdash360'
+    [string]$Repository = 'Digiex/Silverdash360',
+    # A checkout of Silverdash360-Updater: the Xbox 360 zip's first update goes through its plugin, as it does for
+    # the users of a last release that can't update itself on a console (1.1.0).
+    [string]$ViaPlugin
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -135,6 +138,7 @@ try {
         $arguments = @((Join-Path $root 'tests\release_update.py'), '--from', $old, '--to', $new, '--next', $later,
                        '--proof', (Join-Path $Dist "Silverdash360-$Version-update-test.json"))
         if ($name -eq 'Xbox360') { $arguments += '--console', $Console, '--folder', $Folder }
+        if ($name -eq 'Xbox360' -and $ViaPlugin) { $arguments += '--via-plugin', (Resolve-Path $ViaPlugin).Path }
         if ($ServerPort) { $arguments += '--server-port', $ServerPort }
         & python @arguments | Out-Host
         if ($LASTEXITCODE) { $failed += $name }

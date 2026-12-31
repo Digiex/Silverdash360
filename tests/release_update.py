@@ -17,6 +17,9 @@ and A is pressed on its update page. Two legs:
   1. --from, unpacked as a new install, finds --to, downloads it, installs it and starts it.
   2. --to, as that left it, finds --next, downloads it, installs it and starts it.
 
+1.1.0 can't update itself on a console (its swap of default.xex fails there): --via-plugin has its first update made
+as its users make it, through the store's updater plugin (Silverdash360-Updater's tests/console_test.py).
+
 After each, the build that runs must be the new one: it names its version to the server, every file of the zip is
 there as the zip has it, the version replaced is in bak, nothing of the swap is left, and files that aren't a build's
 are kept. When both pass, the result is written to --proof under --to's name with its SHA-256, which
@@ -406,6 +409,8 @@ def main():
     parser.add_argument('--proof', help="Where the result goes (default: Silverdash360-<version>-update-test.json beside --to).")
     parser.add_argument('--server-port', type=int, default=0, help="The port this PC's stand-in for GitHub listens on (any free one by default): name one the firewall lets a console reach.")
     parser.add_argument('--keep', action='store_true', help='On a PC: keep the temporary folder, to look at.')
+    parser.add_argument('--via-plugin', help="For an Xbox 360 zip whose --from can't update itself on a console (1.1.0): a checkout of "
+                        "Silverdash360-Updater, whose plugin that version installs from the store and updates through, as its users do.")
     args = parser.parse_args()
 
     zips = []
@@ -431,11 +436,29 @@ def main():
     try:
         say('%s: %s, then %s, then %s, on %s' % (platform, versions[0], versions[1], versions[2],
                                                 'the console' if target.kind == 'console' else 'this PC'))
-        target.stage(zips[0][0])
+        first = None
+        if args.via_plugin and platform == 'Xbox360':
+            # The first update as that version's users make it: through the store's updater plugin, by that
+            # repository's own test, which puts --from in the folder, installs the plugin and checks what it leaves.
+            started = time.time()
+            say('      %s updates through the plugin in %s' % (versions[0], args.via_plugin))
+            done = subprocess.run([sys.executable, os.path.join(args.via_plugin, 'tests', 'console_test.py'), '--silverdash', ROOT,
+                                   '--console', args.console, '--folder', args.folder, '--from', zips[0][0], '--to', zips[1][0]] +
+                                  (['--port', str(args.server_port)] if args.server_port else []))
+            check(done.returncode == 0, "%s didn't update to %s through the plugin" % (versions[0], versions[1]))
+            first = {'from': versions[0], 'to': versions[1], 'through': 'Silverdash360-Updater', 'total_seconds': round(time.time() - started)}
+        else:
+            target.stage(zips[0][0])
         server = ReleaseServer(bind=target.bind, host=local_address(target.host) if target.kind == 'console' else None, port=args.server_port)
+        if first:
+            # The plugin's test put the dashboard that carries the files back: the copy starts again from it.
+            target.connect()
+            target.carrier = target.call('app.location').get('path')
+            check(target.carrier and target.carrier.lower() != target.folder.lower(), 'the dashboard that carries the files runs in %s' % target.carrier)
         target.start()
-        legs = [leg(target, server, platform, versions[0], zips[1][0], versions[1]),
-                leg(target, server, platform, versions[1], zips[2][0], versions[2])]
+        if not first:
+            first = leg(target, server, platform, versions[0], zips[1][0], versions[1])
+        legs = [first, leg(target, server, platform, versions[1], zips[2][0], versions[2])]
         commit = subprocess.run(['git', '-C', ROOT, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
         write_proof(proof, new_name, {
             'sha256': sha256_of(zips[1][0]), 'version': versions[1], 'platform': platform, 'on': target.kind,

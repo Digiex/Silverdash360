@@ -13,7 +13,8 @@ It publishes nothing unless tools\Test-ReleaseUpdate.ps1 passed for these very f
 Windows zip, Silverdash360-<Version>-update-test.json must say that:
 
   - the zip with this SHA-256 was installed by the last release (the highest v* tag below the version), through that
-    release's own updater, and started;
+    release's own updater, and started (on a console, from a release that can't update itself there, 1.1.0, through
+    the store's updater plugin, as its users do: Test-ReleaseUpdate.ps1 -ViaPlugin; the result says "through");
   - that install then updated itself to a later version, and started;
   - the Xbox 360 zip's test ran on a console.
 
@@ -97,7 +98,8 @@ foreach ($zip in $console, $windows) {
         throw "${name}'s update test doesn't have both updates: $($last.Substring(1)) to $Version, and $Version to a later version ($how)"
     }
     if ($name -like 'Silverdash360-Xbox360-*' -and $result.on -ne 'console') { throw "${name}'s update test didn't run on a console ($how)" }
-    Write-Host "$name passed the update test: $($legs[0].from) to $($legs[0].to), then to $($legs[1].to), on $($result.on) ($($result.passed))"
+    $through = if ($legs[0].through) { " (through $($legs[0].through))" } else { '' }
+    Write-Host "$name passed the update test: $($legs[0].from) to $($legs[0].to)$through, then to $($legs[1].to), on $($result.on) ($($result.passed))"
 }
 
 # The tag is the commit the zips were built from.
