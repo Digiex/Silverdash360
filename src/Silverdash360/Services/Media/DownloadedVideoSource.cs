@@ -87,10 +87,15 @@ namespace Silverdash360.Services.Media
         // Movies and TV episodes keep the video outside the package, in a folder beside it with its name and .data, cut
         // into files of 10 MB; the package has only its details. Null for a package with the video in it. The package is
         // opened all the same, so the console still says whether this console may play it.
+        private const int MaxName = 42;
+        private const string PiecesEnding = ".data";
+
         private Uri Pieces(MediaEntry entry)
         {
             ContentItem package = entry.Package;
-            if (package == null)
+            // The drive's names stop at 42 characters, which a package's own name can fill: there is no folder with
+            // ".data" after such a name, and asking the drive for one fails with "Invalid argument", not "not there".
+            if (package == null || package.FileName.Length + PiecesEnding.Length > MaxName)
             {
                 return null;
             }
