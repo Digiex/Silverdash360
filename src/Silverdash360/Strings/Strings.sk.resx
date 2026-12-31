@@ -2847,6 +2847,9 @@ Reštartovať teraz?</value>
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Vyžaduje Silverdash360 {0} alebo novší</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Len pre Silverdash360 {0} a staršie</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (novší)</value>
   </data>

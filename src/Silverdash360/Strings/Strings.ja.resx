@@ -2796,6 +2796,9 @@
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Silverdash360 {0} 以降が必要です</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Silverdash360 {0} 以前専用です</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (新しい)</value>
   </data>

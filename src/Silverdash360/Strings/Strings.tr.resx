@@ -2796,6 +2796,9 @@
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Silverdash360 {0} veya üstü gerekir</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Yalnızca Silverdash360 {0} ve öncesi için</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (daha yeni)</value>
   </data>

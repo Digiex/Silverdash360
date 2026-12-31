@@ -2796,6 +2796,9 @@ Nu opnieuw opstarten?</value>
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Vereist Silverdash360 {0} of nieuwer</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Alleen voor Silverdash360 {0} en ouder</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (nieuwer)</value>
   </data>

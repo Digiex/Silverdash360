@@ -2796,6 +2796,9 @@ Starta om nu?</value>
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Kräver Silverdash360 {0} eller senare</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Endast för Silverdash360 {0} och äldre</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (nyare)</value>
   </data>

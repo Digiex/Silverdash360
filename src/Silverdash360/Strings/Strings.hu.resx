@@ -2796,6 +2796,9 @@
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Silverdash360 {0} vagy újabb szükséges</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Csak a Silverdash360 {0} és régebbi verziókhoz</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (újabb)</value>
   </data>

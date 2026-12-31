@@ -118,6 +118,9 @@ namespace Silverdash360.Services.Store
         public bool Attested;
         /// <summary>The lowest Silverdash version it runs on, such as "1.0"; null when it doesn't say.</summary>
         public string MinSilverdash;
+        /// <summary>The highest Silverdash version that lists it, such as "1.1.0", for what only an older version needs;
+        /// null when it doesn't say.</summary>
+        public string MaxSilverdash;
         /// <summary>The plugin API it was built for; 0 when the entry doesn't say (the package's plugin.json does).</summary>
         public int Api;
         public StoreFile Package;
@@ -148,10 +151,34 @@ namespace Silverdash360.Services.Store
             get { return !string.IsNullOrEmpty(Version) && Version != "-"; }
         }
 
-        /// <summary>Whether this Silverdash runs it, by the entry's platform, minSilverdash and api.</summary>
+        /// <summary>Whether this Silverdash runs it, by the entry's platform, minSilverdash, maxSilverdash and api.</summary>
         public bool Fits
         {
-            get { return RunsHere && Misfit(MinSilverdash, IsPlugin ? Api : 0) == null; }
+            get { return RunsHere && Misfit(MinSilverdash, IsPlugin ? Api : 0) == null && Outgrown(MaxSilverdash) == null; }
+        }
+
+        /// <summary>Why this Silverdash is past what's only for versions up to one (the entry's maxSilverdash); null
+        /// when it isn't, or the entry names none. 1.1 and 1.1.0 are the same version.</summary>
+        internal static string Outgrown(string maxSilverdash)
+        {
+            return Outgrown(maxSilverdash, new Version(BuildInfo.Version));
+        }
+
+        internal static string Outgrown(string maxSilverdash, Version mine)
+        {
+            Version highest;
+            string text = maxSilverdash ?? "";
+            if (!System.Version.TryParse(text.IndexOf('.') < 0 ? text + ".0" : text, out highest))
+            {
+                return null;
+            }
+            return Padded(mine) > Padded(highest) ? Strings.Format("Store.OnlyOlder", maxSilverdash) : null;
+        }
+
+        // A version with every part given: 1.1 is 1.1.0.0, where Version itself has 1.1 below 1.1.0.
+        private static Version Padded(Version version)
+        {
+            return new Version(version.Major, version.Minor, Math.Max(version.Build, 0), Math.Max(version.Revision, 0));
         }
 
         /// <summary>Why this Silverdash doesn't run what needs a version of it, or a plugin built for an API (0 when not
@@ -180,7 +207,7 @@ namespace Silverdash360.Services.Store
                 {
                     return Strings.Format("Store.OtherPlatform", Platform == Windows ? "Windows" : Platform == Xbox360 ? "Xbox 360" : Platform);
                 }
-                string misfit = Misfit(MinSilverdash, IsPlugin ? Api : 0);
+                string misfit = Misfit(MinSilverdash, IsPlugin ? Api : 0) ?? Outgrown(MaxSilverdash);
                 if (misfit != null)
                 {
                     return misfit;
@@ -253,6 +280,7 @@ namespace Silverdash360.Services.Store
                 SizeText = JsonReader.String(json, "sizeText"),
                 Needs = JsonReader.String(json, "needs"),
                 MinSilverdash = JsonReader.String(json, "minSilverdash"),
+                MaxSilverdash = JsonReader.String(json, "maxSilverdash"),
                 Api = (int)JsonReader.Number(json, "api", 0),
                 Package = StoreFile.Parse(Member(json, "package")),
             };

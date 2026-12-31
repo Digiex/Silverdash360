@@ -4469,6 +4469,10 @@ Restart now?</value>
     <value>It needs Silverdash360 {0} or later</value>
     <comment>{0} a version</comment>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>It is only for Silverdash360 {0} and older</value>
+    <comment>{0} a version</comment>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (newer)</value>
     <comment>The newest-file date when it is later than the other install's. {0} is like: newest 10/12/2026</comment>

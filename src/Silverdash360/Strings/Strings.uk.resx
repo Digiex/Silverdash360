@@ -2898,6 +2898,9 @@
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Потрібен Silverdash360 {0} або новіший</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Лише для Silverdash360 {0} і старіших</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (новіше)</value>
   </data>

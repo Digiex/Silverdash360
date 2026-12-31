@@ -233,6 +233,21 @@ def test_store(t, app, stage, data, plugins, served):
         t.check('its folder is gone', app.wait(lambda: not os.path.exists(os.path.join(plugins, 'testreload')), 10))
         t.check('and its titles', app.wait(lambda: 'Zz Reload Two' not in app.titles('games'), 10))
         t.check('with no restart asked for', app.call('store.status')['restart'] is False)
+
+        # What's only for older versions (maxSilverdash) isn't listed by a later one, and says why.
+        package = packages.package('one.zip', os.path.join(stage, 'plugin1'))
+        with open(os.path.join(data, 'store-index.json'), 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'schema': 1, 'generated': '2026-01-01T00:00:00Z', 'apps': [
+                {'id': 'tests/' + name, 'repoId': 10 + number, 'name': 'Test: ' + name, 'version': '1.0.0', 'category': 'plugins',
+                 'format': 'plugin', 'install': 'Plugins/testreload', 'api': 1, 'author': 'tests', 'summary': 'For the tests.',
+                 'package': package, **more}
+                for number, (name, more) in enumerate((('older', {'maxSilverdash': '0.9'}), ('still', {'maxSilverdash': '9999.0'}),
+                                                       ('any', {})))]}, f)
+        app.call('store.saved')
+        listed = {a['id']: a for a in app.call('store.list', 'tests/')}
+        t.check('an entry for older versions only is hidden', listed['tests/older']['fits'] is False and '0.9' in (listed['tests/older']['cant'] or ''), str(listed['tests/older']))
+        t.check('one for versions up to a later one is listed', listed['tests/still']['fits'] is True and not listed['tests/still']['cant'], str(listed['tests/still']))
+        t.check('as is one that names no highest version', listed['tests/any']['fits'] is True, str(listed['tests/any']))
     finally:
         packages.close()
 

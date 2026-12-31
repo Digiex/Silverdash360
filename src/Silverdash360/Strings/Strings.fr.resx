@@ -2796,6 +2796,9 @@ Redémarrer maintenant ?</value>
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Nécessite Silverdash360 {0} ou version ultérieure</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Uniquement pour Silverdash360 {0} et versions antérieures</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (plus récent)</value>
   </data>

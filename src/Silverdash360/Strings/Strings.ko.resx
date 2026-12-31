@@ -2796,6 +2796,9 @@
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Silverdash360 {0} 이상이 필요합니다</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Silverdash360 {0} 이하 전용입니다</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0}(더 최신)</value>
   </data>

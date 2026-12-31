@@ -2793,6 +2793,9 @@
   <data name="Store.NeedsNewer" xml:space="preserve">
     <value>Requer o Silverdash360 {0} ou posterior</value>
   </data>
+  <data name="Store.OnlyOlder" xml:space="preserve">
+    <value>Apenas para o Silverdash360 {0} e anteriores</value>
+  </data>
   <data name="Store.Newer" xml:space="preserve">
     <value>{0} (posterior)</value>
   </data>
