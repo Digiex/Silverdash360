@@ -53,6 +53,25 @@ In xenia, run with `--systemlink_transport=off` (if your build has that option; 
 
 `python tests/pc_plugin_tests.py` tests plugins and dashboard styles loaded while the PC version runs (PLUGINS.md, "On a PC: no restart"), the same way: no window, nothing started, nothing asked of the internet. It builds two versions of a test plugin and of a test style (`tests/plugins/reload`, `tests/plugins/hotshell`) against the PC build and runs a copy of that build from a temporary folder, so the build's own `Plugins` folder isn't touched. Without ever restarting it, it copies the plugin in, writes the second version over it, deletes it while its page is shown, turns it off and on, has the store install, update and remove it (an index of the test's own, the packages from a server on this PC), and picks, replaces and takes away the style.
 
+## The update test before a release
+
+No release is published until it has updated itself twice: `tools\Test-ReleaseUpdate.ps1` runs it and `tools\Publish-Release.ps1` refuses without its result. For each of the two zips a release carries for a dashboard's own updater (`Silverdash360-Xbox360-<version>.zip` and `Silverdash360-Windows-<version>.zip`) it takes three zips: the last release's, the one going out, and the same commit built again under a later, made-up version (999.0.0). `tests/release_update.py` then has each installed by the version before it:
+
+1. The last release, unpacked as a new install, is told to look for an update (`update.check`) at a server on this PC that answers as GitHub does (`tests/release_server.py`: the release with each file's size and SHA-256, and the file sent on to another address with `%20` in it, as GitHub's storage is). It finds the new version, A is pressed on its update page, and it downloads, installs and starts it.
+2. The new version, as that left it, is offered the later version the same way, and installs and starts that.
+
+After each, the run that answers must be the new one. It names its version to the server when it asks (`User-Agent`), every file of the zip is there as the zip has it (by size and CRC on a PC, by size on a console), the version replaced is in `bak`, nothing of the swap is left (`_release`, `updating.txt`, `.new` and `.old` files), and two files that aren't a build's are still there. The old version must also have asked for the zip itself, at the address it was sent on to.
+
+The Windows zip is tried on this PC: a copy in a temporary folder, run with `--headless --dry-run --debug-server`, so no window opens, and with a made-up PC that has no launchers. Close a Silverdash360 that runs with its debug server first, as the copy listens on the same port. The Xbox 360 zip needs a console with a dashboard running and its debug server on (`-Console`): that dashboard carries the files over (`net.receive`), starts the copy (`app.launch`) and is started again at the end. The copy goes to `-Folder` (`/Hdd1/Apps/Silverdash360-UpdateTest` by default), which must be new or one the test made: it leaves a file named `update-test` there, and a `debug-server` file, which turns that copy's debug server on. The folder stays afterwards, holding the later version; delete it, or leave it for the next test, which writes the last release over it.
+
+    .\tools\Test-ReleaseUpdate.ps1 -Console 192.168.1.20
+    .\tools\Test-ReleaseUpdate.ps1 -Platform Windows
+    .\tools\Publish-Release.ps1 -Check
+
+When both updates of a zip pass, its name and SHA-256 go into `dist\Silverdash360-<version>-update-test.json`, with the versions and how long each update took. A run that fails, times out or stops part way takes that zip's result out of the file and ends with an error. `Publish-Release.ps1` wants a result for both zips whose SHA-256 is the file's own, that started from the last release, has both updates, and, for the Xbox 360 zip, ran on a console; a zip built again after its test needs the test again. It has no switch to leave the test out.
+
+It doesn't try the first step of a console on 0.5.0 or older, which goes through `AutoUpdate.zip` (the same file in every release), nor GitHub itself: try an update from the release's own files once it's out as a pre-release (docs/development.md, "Releasing").
+
 ## Running the tests
 
 You need Python 3, with nothing else installed. Start the dashboard, find the console's address under Settings > Debug server, and then (a development kit has two addresses: XBDM's, and the title's, which Settings shows and XBDM's `altaddr` command gives; use the title's):

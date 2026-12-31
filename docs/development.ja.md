@@ -31,9 +31,9 @@ PC 用のバージョンは別のプロジェクトです: [PC で使う](pc.md#
 3. `AutoUpdate.zip` は `silverlight-autoupdate` ブランチのもの (その `AUTOUPDATE.md` を参照) です。Silverlight 用の最後のバージョンで、0.5.0 以前の本体をこのバージョンに移行します。どのリリースでも同じものです。
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` は、zip を `dist` にビルドして確認します: すべてコミット済みであること、バージョンが前回のリリースより高いこと、パッケージがこのコミットのものであること、ネイティブ イメージとライセンスがそろっていること、テストで使ったものが残っていないこと。`-Trial` は、見つかった問題を警告に変えます。自分の PC にとどめる zip 用です。`.\tools\Release-Windows.ps1` は、同じ確認をして PC 用の `Silverdash360-Windows-<version>.zip` (専用の .NET が付いた 64 ビット Windows 用で、`files.txt` にすべてのファイル名が書かれています) をビルドします。PC 用ビルドのアップデート機能は、この zip だけを受け付けます。
 5. `dist\release-notes.md` を書きます。0.5.0 のアップデート画面は最初の 12 行をプレーン テキストで表示するので、アップデートがどう進むかを先頭に書きます。
-6. コミットに `v<version>` のタグを付けてプッシュし、4 つの zip とその `.sha256` ファイルを付けて、リリースを下書きとして作ります。名前順で `AutoUpdate.zip` が最初になることを確認してください: 0.5.0 は最初に見つけた zip を使います。
-7. 公開前に試します: GitHub と同じように応答するサーバーを PC で動かし、本体でそのアドレスを付けて `update.check` を実行します (0.5.2 では `update.url`。`AUTOUPDATE.md` を参照)。
-8. 下書きを公開します。`Silverdash360-<version>-build.txt` は保管しておいてください: リリースのビルドに使ったコミットとランタイムが書かれています。
+6. どのリリースも通らなければならないアップデート テストを実行します: `.\tools\Test-ReleaseUpdate.ps1 -Console <address>`。`dist` にある Xbox 360 用の zip と Windows 用の zip のそれぞれについて、前回のリリースが自分自身を新しいバージョンにアップデートし、新しいバージョンが自分自身をさらに後のバージョン (同じコミットを 999.0.0 としてビルドし直したもの) にアップデートすることを確かめます。どちらも、GitHub と同じように応答する PC 上のサーバーから、それぞれのアップデート機能を使って行います。Windows 用の zip は PC でウィンドウを出さずに試し、Xbox 360 用の zip は、ダッシュボードが動いていてデバッグ サーバーがオンになっている本体で、テスト専用のフォルダー (`-Folder`) を使って試します。通ったものは、各 zip の SHA-256 とともに `dist\Silverdash360-<version>-update-test.json` に記録されるので、zip をビルドし直したらテストもやり直す必要があります。詳しくは `tests/README.md` を参照してください。
+7. コミットに `v<version>` のタグを付けてプッシュし、`.\tools\Publish-Release.ps1` で公開します: 4 つの zip とその `.sha256` ファイルを付けたプレリリースになります。両方の zip が今の状態のままアップデート テストに通っていなければ、何も公開しません (`-Check` は確認だけを行います)。名前順で `AutoUpdate.zip` が最初になることを確認してください: 0.5.0 は最初に見つけた zip を使います。
+8. すべてのダッシュボードに案内される前に、GitHub 上の実際のファイルで試します: 本体で `update.check <an older version> https://api.github.com/repos/Digiex/Silverdash360/releases/tags/v<version>` を実行します (0.5.2 では `update.url`。`AUTOUPDATE.md` を参照)。そのあと、最新のリリースにします: `gh release edit v<version> --prerelease=false --latest`。`Silverdash360-<version>-build.txt` は保管しておいてください: リリースのビルドに使ったコミットとランタイムが書かれています。
 
 ## ドキュメント { #the-documentation }
 

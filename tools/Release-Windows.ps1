@@ -108,3 +108,4 @@ foreach ($required in 'Silverdash360.exe', 'Silverdash360.dll') {
 "$((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower())  $(Split-Path -Leaf $zip)" |
     Set-Content "$zip.sha256" -Encoding ascii -NoNewline
 Write-Host "$zip ($([math]::Round((Get-Item $zip).Length / 1MB, 1)) MB), $($listed.Count) files, built as $built"
+if (-not $Trial) { Write-Host 'Next: tools\Test-ReleaseUpdate.ps1, the update test a release must pass before tools\Publish-Release.ps1 publishes it.' }

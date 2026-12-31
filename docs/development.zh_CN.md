@@ -31,9 +31,9 @@ PC 版本是一个单独的项目：请参阅 [在 PC 上使用](pc.md#building-
 3. `AutoUpdate.zip` 来自 `silverlight-autoupdate` 分支（请参阅其 `AUTOUPDATE.md`），是 Silverlight 的最后一个版本，会把 0.5.0 或更早版本的主机迁移到这个版本；每次发布中它都相同。
 4. `.\tools\Release-Xbox360.ps1 -AutoUpdate <AutoUpdate.zip>` 会把各个 zip 构建到 `dist` 中并进行检查：所有内容都已提交、版本高于上次发布的版本、包来自这次提交、原生映像和许可证都在其中，并且没有留下任何测试内容。`-Trial` 会把发现的问题改为警告，用于只留在你自己 PC 上的 zip。`.\tools\Release-Windows.ps1` 会以相同的检查构建 PC 版的 `Silverdash360-Windows-<version>.zip`（64 位 Windows，自带 .NET，并用 `files.txt` 列出每个文件）；PC 版的更新程序只接受这一个。
 5. 填写 `dist\release-notes.md`。0.5.0 的更新界面会以纯文本显示前 12 行，因此要先写更新如何进行。
-6. 为提交添加 `v<version>` 标签，推送标签，并将发布创建为草稿，附上四个 zip 及其 `.sha256` 文件。检查按名称排序时 `AutoUpdate.zip` 是否排在第一个：0.5.0 会使用它遇到的第一个 zip。
-7. 公开之前先试用：在 PC 上运行一个像 GitHub 那样响应的服务器，并在主机上用其地址执行 `update.check`（0.5.2 上为 `update.url`，请参阅 `AUTOUPDATE.md`）。
-8. 发布草稿。请保留 `Silverdash360-<version>-build.txt`：其中记录了构建此版本所用的提交和运行时。
+6. 运行更新测试，每次发布都必须通过它：`.\tools\Test-ReleaseUpdate.ps1 -Console <address>`。对于 `dist` 中的 Xbox 360 zip 和 Windows zip，它会让上次发布的版本自行更新到新版本，再让新版本自行更新到更高的版本（同一次提交重新构建为 999.0.0），两者都通过各自的更新程序，从 PC 上一个像 GitHub 那样响应的服务器进行更新。Windows zip 在 PC 上测试，不显示窗口；Xbox 360 zip 在一台正在运行仪表板并已开启调试服务器的主机上测试，使用测试专用的文件夹 (`-Folder`)。通过的结果会连同每个 zip 的 SHA-256 一起写入 `dist\Silverdash360-<version>-update-test.json`，因此重新构建的 zip 需要重新测试。详细信息请参阅 `tests/README.md`。
+7. 为提交添加 `v<version>` 标签，推送标签，并用 `.\tools\Publish-Release.ps1` 发布：一个预发布版本，附上四个 zip 及其 `.sha256` 文件。除非两个 zip 都以当前的状态通过了更新测试，否则它什么都不会发布（`-Check` 只做检查）。检查按名称排序时 `AutoUpdate.zip` 是否排在第一个：0.5.0 会使用它遇到的第一个 zip。
+8. 在提供给所有仪表板之前，先用 GitHub 上的实际文件试用：在主机上执行 `update.check <an older version> https://api.github.com/repos/Digiex/Silverdash360/releases/tags/v<version>`（0.5.2 上为 `update.url`，请参阅 `AUTOUPDATE.md`）。然后把它设为最新版本：`gh release edit v<version> --prerelease=false --latest`。请保留 `Silverdash360-<version>-build.txt`：其中记录了构建此版本所用的提交和运行时。
 
 ## 文档 { #the-documentation }
 

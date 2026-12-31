@@ -215,3 +215,4 @@ foreach ($file in $assets) {
         Set-Content "$file.sha256" -Encoding ascii -NoNewline
     Write-Host "$file ($([math]::Round((Get-Item $file).Length / 1MB, 1)) MB)"
 }
+if (-not $Trial) { Write-Host 'Next: tools\Test-ReleaseUpdate.ps1, the update test a release must pass before tools\Publish-Release.ps1 publishes it.' }
