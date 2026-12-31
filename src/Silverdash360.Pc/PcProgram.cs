@@ -64,7 +64,10 @@ public static partial class Program
         Crashes.Watch();
         // An update cut short while its files were swapped is finished, or undone, before more of them are loaded. What
         // this run has loaded is of both versions then, so another takes its place.
-        if (new UpdateService(new Services.Files.XboxFileSystem()).Recover())
+        var updates = new UpdateService(new Services.Files.XboxFileSystem());
+        // And a job of the kit's updater that was cut short is gone on with, one that failed undone.
+        bool again = false;
+        if (updates.Recover() || updates.AtStart(() => again = true) || again)
         {
             try
             {

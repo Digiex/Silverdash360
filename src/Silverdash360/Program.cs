@@ -72,9 +72,15 @@ public static partial class Program
         // dashboard starts again.
         try
         {
-            if (new Silverdash360.Services.UpdateService(new Silverdash360.Services.Files.XboxFileSystem()).Recover())
+            var updates = new Silverdash360.Services.UpdateService(new Silverdash360.Services.Files.XboxFileSystem());
+            if (updates.Recover())
             {
                 Silverdash360.Services.SystemService.RestartDashboard();
+            }
+            // A job of the kit's updater that was cut short or failed: gone on with, or undone, by another run.
+            else if (updates.AtStart())
+            {
+                return 0;
             }
         }
         catch (Exception e)

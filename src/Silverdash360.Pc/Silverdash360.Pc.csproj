@@ -36,6 +36,8 @@
   <ItemGroup>
     <!-- The files with PC versions here. -->
     <Compile Remove="$(Silverdash360Src)NativeCheck.cs" />
+    <!-- The console build's update planner, an assembly of its own. -->
+    <Compile Remove="$(Silverdash360Src)UpdatePlanner.cs" />
     <Compile Remove="$(Silverdash360Src)Services\AppFolder.cs" />
     <Compile Remove="$(Silverdash360Src)Services\ContentSource.cs" />
     <Compile Remove="$(Silverdash360Src)Services\DiscService.cs" />

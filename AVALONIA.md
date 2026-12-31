@@ -1071,6 +1071,15 @@ This build's own updater downloads the zip to `_release` in the dashboard's fold
 against the release's size and SHA-256), unpacks it there with SharpCompress, and renames each file into place, the
 old one into `bak`. Nothing of the zip is held in memory.
 
+Since 2026-12-31 the files are put in place by the Xbox 360 ADK's updater (`AppUpdater`, its `docs/updater.md`)
+instead of `UpdateService`'s own swap: the new version's planner (`updater\planner.dll`, with
+`src/Silverdash360/UpdatePlanner.cs` in it) plans and does the job in the running dashboard, `updater\updater.xex`
+finishes it with `default.xex`, and each version settles in once at its first start, where the planner deletes what
+the Silverlight builds and 1.0.0 left (their images, manifests and splash pictures; `.old` and `.new` files).
+On the retail console (2026-12-31), builds of this commit as 1.1.5, 1.2.0 and 999.0.0 each updated to the next in
+17 s: 156 of 159 steps in the dashboard, 3 by `updater.xex`. 1.1.0 can't update itself on the console (its own
+swap fails there): it gets here through the updater plugin from the store.
+
 Measured on the devkit (512 MB, retail memory):
 
 | | took | managed at most | free at least |

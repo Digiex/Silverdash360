@@ -34,6 +34,9 @@
     <!-- Media playback: the kit's adkmedia.dll (FFmpeg) beside default.xex, which PlayerPage's MediaPlayer loads when
          something plays; the kit's tools\Build-MediaDll.ps1 builds it. -->
     <Adk360Media>true</Adk360Media>
+    <!-- updater\updater.xex, which finishes an update once the dashboard has ended, and updater\planner.dll, this
+         version's own job reader and runner with UpdatePlanner.cs in it (Services\UpdateService.cs). -->
+    <Adk360Updater>true</Adk360Updater>
     <!-- Bindings in the views' XAML compiled to code, checked at build time (x:DataType). -->
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>

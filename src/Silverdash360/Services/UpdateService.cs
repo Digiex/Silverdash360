@@ -21,14 +21,19 @@ namespace Silverdash360.Services
     /// than this build's, and not skipped, is offered. An update downloads
     /// the release's zip through the API (github.com itself doesn't answer
     /// the console, api.github.com and the file storage do), checks its size
-    /// and SHA-256 against the release's, and puts its files in the
-    /// dashboard's folder: the running file moved into the bak folder (the
-    /// system lets a file in use be renamed) and the new one into its place,
-    /// and the DLLs the new version doesn't have into bak too. A failure part
-    /// way puts the old files back; a journal in the folder while the files
-    /// move lets the next start finish, or undo, a swap that was cut short
-    /// (Recover). The dashboard then starts again from its folder. bak keeps
-    /// the version replaced until the next update.
+    /// and SHA-256 against the release's, unpacks it in the dashboard's
+    /// folder and has the kit's updater (Adk360.Platform.AppUpdater) put its
+    /// files in place: the new version's own planner (updater\planner.dll,
+    /// which UpdatePlanner.cs is part of) plans the job and does its steps
+    /// here, each file there moved into the bak folder and the new one into
+    /// its place, and what this run can't do, the running default.xex, is
+    /// left to updater\updater.xex, which the dashboard starts in its place
+    /// and which starts the new version. A job that fails has the version in
+    /// bak put back (RollBack). At a start, AtStart goes on with a job cut
+    /// short, and CleanUp settles a new version in once (AppUpdater.Settle),
+    /// however it got there. bak keeps the version replaced until the next
+    /// update. Recover is for a swap cut short by 1.1.0 and older, which
+    /// moved the files themselves and kept a journal.
     /// </summary>
     public sealed class UpdateService
     {
@@ -39,20 +44,6 @@ namespace Silverdash360.Services
         private const string SkipSetting = "update.skip";
         private const string NewSuffix = ".new";
         private const string OldSuffix = ".old";
-
-        // Files an older release had that a newer one replaced, with what
-        // replaced them: deleted once the replacement is there. Silverlight360.Https
-        // 0.1.1 is https360.dll, where 0.1.0 was https360.xex. The Avalonia
-        // build's assembly was Silverdash360.Avalonia.dll until 2026-12-13, and
-        // is Silverdash360.dll since: the host loads every DLL in the folder, so
-        // the old one, and its native image, must go.
-        private static readonly string[][] Retired =
-        {
-            new[] { "https360.xex", "https360.dll" },
-            new[] { "Silverdash360.Avalonia.dll", "Silverdash360.dll" },
-            new[] { "aot/Silverdash360.Avalonia.ni.dll", "Silverdash360.dll" },
-            new[] { "aot/Silverdash360.Avalonia.tried", "Silverdash360.dll" },
-        };
 
         // The release's zip for the console, among its files: Silverdash360-Xbox360-<version>.zip. The Silverlight
         // builds' updater (0.5.0 and older) takes the release's first zip by name instead: AutoUpdate.zip, the same
@@ -88,15 +79,13 @@ namespace Silverdash360.Services
         private const string ZipName = "release.zip";
         private const string UnpackedFolder = "files";
 
-        // The swap's journal, in the dashboard's folder from before its first rename until after its last: the paths it
-        // places, a line each, then the line that says the list is whole. While it's there no file of either version is
-        // deleted, only moved between the staging folder, its place and bak, so a swap cut short (the power, the Guide,
-        // the window closed) is finished or undone at the next start.
+        // The journal of a swap by 1.1.0 and older, in the dashboard's folder from before its first rename until after
+        // its last: the paths it places, a line each, then the line that says the list is whole. One found at a start
+        // was cut short, and is finished or undone (Recover).
         public const string JournalName = "updating.txt";
         private const string JournalEnd = "#end";
 
-        // Placed last, once everything they load is in place: the run after a swap cut short before them is the old
-        // version's.
+        // Placed last by Recover, once everything they load is in place.
         private static readonly string[] PlacedLast = { "Silverdash360.dll", HostName };
 
         private readonly XboxFileSystem files;
@@ -371,14 +360,20 @@ namespace Silverdash360.Services
                     {
                         throw new InvalidOperationException(Strings.Format("Update.Zip.OtherBuild", HostName));
                     }
-                    return Swap(folder, unpacked);
+                    // Not the dashboard's to install.
+                    foreach (string name in NotInstalled)
+                    {
+                        DeleteIfThere(unpacked + "/" + name);
+                    }
+                    return Apply(folder, (done, steps) => Background.OnUi(() => progress(Strings.Format("Update.Installing", release.Name), -1)));
                 }
                 finally
                 {
                     try
                     {
-                        // A swap that couldn't be undone keeps its files, for the next start to finish it with.
-                        if (files.Stat(folder + "/" + JournalName) == null)
+                        // A job left to updater.xex, or one from before that the start has yet to put right, still
+                        // needs what's there.
+                        if (files.Stat(folder + "/" + JournalName) == null && !JobWaits)
                         {
                             installer.DeleteTree(stage);
                         }
@@ -401,7 +396,7 @@ namespace Silverdash360.Services
                 progress(Strings.Format("Update.Starting", release.Name), 1);
                 try
                 {
-                    Restart();
+                    StartNext();
 #if SILVERDASH_PC
                     // The next run is started, and this one's window is closing.
                     return;
@@ -461,41 +456,230 @@ namespace Silverdash360.Services
             return stage;
         }
 
-        // Puts every unpacked file in place, the one there moved into the bak folder under its own path (the system lets
-        // a file in use, the running default.xex and DLLs, be renamed), and moves the DLLs the new build doesn't have
-        // there too, before it starts: its host loads every DLL in its folder. bak then holds the version replaced, to
-        // go back to by hand; the one before it goes first. A failure part way puts everything back. The number of files.
-        private int Swap(string folder, string unpacked)
+        // A job of the kit's updater is in the folder: one left to updater.xex, or one cut short.
+        private static bool JobWaits
         {
-            List<string> paths = new List<string>();
-            Collect(unpacked, "", paths);
-            string retired = folder + "/" + RetiredFolder;
-            // A file there that can't be deleted doesn't stop the update.
-            Try(() =>
+            get { return File.Exists(System.IO.Path.Combine(Adk360.Platform.AppUpdater.AppFolder, "updater", "update.job")); }
+        }
+
+        private const string RollBackMark = "updater/rollback";
+
+        /// <summary>What the start found of an update's job (AtStart); null before that.</summary>
+        public static Adk360.Platform.UpdateStart Started { get; private set; }
+
+        // Has the kit's updater put the unpacked version in place (AppUpdater.Apply): the version's own planner plans
+        // the job, and does it here as far as this run can. What it leaves, the running default.xex, is updater.xex's,
+        // which StartNext starts. A job that fails with nothing to hand it to has the version in bak put back. The
+        // job's steps.
+        private int Apply(string folder, Action<int, int> progress)
+        {
+            SetKeep(folder);
+            Adk360.Platform.UpdateRun run = Adk360.Platform.AppUpdater.Apply(StageFolder + "/" + UnpackedFolder,
+                p => progress(p.Done, p.Steps), BuildInfo.Version);
+            if (run.Finished)
             {
-                if (files.Stat(retired) != null)
+                Log.Write("Update: {0} steps done; the version replaced is in {1}", run.Steps, RetiredFolder);
+            }
+            else if (Adk360.Platform.AppUpdater.HandsOver)
+            {
+                Log.Write("Update: {0} of {1} steps done here ({2}); the rest is updater.xex's", run.DoneBefore + run.DoneNow, run.Steps, run.Error);
+            }
+            else
+            {
+                Log.Write("Update: step {0} of {1} failed: {2}", run.DoneBefore + run.DoneNow + 1, run.Steps, run.Error);
+                bool back = RollBack(folder);
+                if (back && !Adk360.Platform.AppUpdater.HandsOver)
                 {
-                    installer.DeleteTree(retired);
+                    Try(() => DeleteIfThere(folder + "/" + RollBackMark), "deleting " + RollBackMark);
                 }
-            }, "emptying " + RetiredFolder);
-            string journal = folder + "/" + JournalName;
-            WriteJournal(journal, paths);
+                throw new IOException(run.Error ?? "a step failed");
+            }
+            return run.Steps;
+        }
+
+        // The DLLs beside the host that aren't an older version's though no file list names them: the images ni.txt
+        // names, and plugins' and shells' copies.
+        private void SetKeep(string folder)
+        {
+            HashSet<string> images = ReadLines(folder + "/" + ImageList);
+            HashSet<string> plugins = PluginCopies(folder);
+            Adk360.Platform.AppUpdater.Keep = name => (images != null && images.Contains(name)) || plugins.Contains(BaseName(name));
+        }
+
+        // Puts the version in bak back, after a job that failed: each file there over the one in its place, the host
+        // last, and the DLLs beside the host that the version in bak doesn't list deleted (its host would load them).
+        // A job like an update's: what this run can't do is left to updater.xex. False with no version in bak, or
+        // when it failed too.
+        private bool RollBack(string folder)
+        {
             try
             {
-                Place(folder, unpacked, paths);
-            }
-            catch (Exception)
-            {
-                // With a file that didn't go back the journal stays, and the next start tries again.
-                if (PutBack(folder, unpacked, paths, true))
+                Adk360.Platform.AppUpdater.Forget();
+                string retired = folder + "/" + RetiredFolder;
+                if (files.Stat(retired) == null)
                 {
-                    Try(() => DeleteIfThere(journal), "deleting " + JournalName);
+                    Log.Write("Update: no version in {0} to put back", RetiredFolder);
+                    return false;
                 }
-                throw;
+                List<string> paths = new List<string>();
+                Collect(retired, "", paths);
+                if (paths.Count == 0)
+                {
+                    return false;
+                }
+                var job = new Adk360.Platform.UpdateJob();
+                foreach (string relative in paths.Where(p => !IsPlacedLast(p)).Concat(paths.Where(IsPlacedLast)))
+                {
+                    job.Replace(RetiredFolder + "/" + relative, relative);
+                }
+                HashSet<string> listed = ReadLines(retired + "/" + FileList) ?? ReadLines(folder + "/" + FileList);
+                if (listed != null)
+                {
+                    SetKeep(folder);
+                    foreach (FileEntry entry in files.List(folder))
+                    {
+                        if (!entry.IsDirectory && entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) &&
+                            !entry.Name.EndsWith(".ni.dll", StringComparison.OrdinalIgnoreCase) && !listed.Contains(entry.Name) &&
+                            !paths.Contains(entry.Name) && Adk360.Platform.AppUpdater.Keep(entry.Name) != true)
+                        {
+                            job.Delete(entry.Name, true);
+                        }
+                    }
+                }
+                using (Stream mark = files.CreateStream(folder + "/" + RollBackMark))
+                {
+                    mark.WriteByte((byte)'1');
+                }
+                Adk360.Platform.UpdateRun run = Adk360.Platform.AppUpdater.Apply(job);
+                Log.Write("Update: the version in {0} {1}", RetiredFolder,
+                          run.Finished ? "is back" : Adk360.Platform.AppUpdater.HandsOver ? "is put back by updater.xex" : "isn't all back: " + run.Error);
+                if (!run.Finished && !Adk360.Platform.AppUpdater.HandsOver)
+                {
+                    Adk360.Platform.AppUpdater.Forget();
+                    return false;
+                }
+                return true;
             }
-            Try(() => DeleteIfThere(journal), "deleting " + JournalName);
-            Log.Write("Update: {0} files put in place; the version replaced is in {1}", paths.Count, RetiredFolder);
-            return paths.Count;
+            catch (Exception e)
+            {
+                Log.Write("Update: the version in {0} wasn't put back: {1}", RetiredFolder, e.Message);
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Looks at what became of the kit's updater's job, at the start, before more of the build's files load: a
+        /// job cut short is gone on with (by updater.xex on the console), one that failed has the version in bak put
+        /// back, once. True when another run takes this one's place for that.
+        /// </summary>
+        public bool AtStart(Action startNext = null)
+        {
+            next = startNext ?? StartNext;
+            try
+            {
+                string folder = AppFolder.Path(files);
+                if (folder == null || files.IsReadOnly(folder))
+                {
+                    return false;
+                }
+                Adk360.Platform.UpdateStart start = Adk360.Platform.AppUpdater.OnStart(BuildInfo.Version);
+                Started = start;
+                bool undone = files.Stat(folder + "/" + RollBackMark) != null;
+                switch (start.State)
+                {
+                    case Adk360.Platform.UpdateState.Finished:
+                        if (undone)
+                        {
+                            Log.Write("Update: the last one failed, and the version before it is back");
+                            Try(() => DeleteIfThere(folder + "/" + RollBackMark), "deleting " + RollBackMark);
+                        }
+                        else
+                        {
+                            Log.Write(start.Settled ? "Update: this version has settled in" : "Update: finished; this is the new version's first start");
+                        }
+                        return false;
+                    case Adk360.Platform.UpdateState.Interrupted:
+                        Log.Write("Update: a job was cut short at step {0} of {1}", start.StepsDone + 1, start.Steps);
+                        if (Adk360.Platform.AppUpdater.HandsOver)
+                        {
+                            next();
+                            return true;
+                        }
+                        SetKeep(folder);
+                        Adk360.Platform.UpdateRun run = Adk360.Platform.AppUpdater.Continue();
+                        if (run != null && run.Finished)
+                        {
+                            next();
+                            return true;
+                        }
+                        return Failed(folder, start.Settling, undone);
+                    case Adk360.Platform.UpdateState.Failed:
+                        Log.Write("Update: a job failed at step {0} of {1}{2}", start.StepsDone + 1, start.Steps,
+                                  string.IsNullOrEmpty(start.Log) ? "" : "; updater.xex's log:\n" + start.Log.Trim());
+                        return Failed(folder, start.Settling, undone);
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("Update: the last one's job wasn't looked at: {0}", e.Message);
+            }
+            return false;
+        }
+
+        // What AtStart starts in this run's place: StartNext, or a PC's own way before its window is up.
+        private Action next = StartNext;
+
+        private const string SettleFailedSetting = "update.settle.failed";
+
+        // A job that failed for good: a version settling in isn't tried again, an update has the version in bak put
+        // back, and a putting back is given up.
+        private bool Failed(string folder, bool settling, bool undone)
+        {
+            if (settling)
+            {
+                Adk360.Platform.AppUpdater.Forget();
+                Settings.Set(SettleFailedSetting, BuildInfo.Version);
+                Log.Write("Update: this version didn't settle in; not tried again");
+                return false;
+            }
+            if (undone)
+            {
+                Adk360.Platform.AppUpdater.Forget();
+                Try(() => DeleteIfThere(folder + "/" + RollBackMark), "deleting " + RollBackMark);
+                Log.Write("Update: putting the version in {0} back failed too; the files are as that left them", RetiredFolder);
+                return false;
+            }
+            if (!RollBack(folder))
+            {
+                Try(() => DeleteIfThere(folder + "/" + RollBackMark), "deleting " + RollBackMark);
+                return false;
+            }
+            next();
+            return true;
+        }
+
+        // Starts what comes next: updater.xex when a job waits for it, which starts the dashboard when it's done, or
+        // else the dashboard again.
+        private static void StartNext()
+        {
+#if !SILVERDASH_PC
+            if (Adk360.Platform.AppUpdater.HandsOver)
+            {
+                string device = AppFolder.DevicePath();
+                if (device != null)
+                {
+                    Log.Write("Update: starting updater.xex for the rest");
+                    SystemService.Leave(() =>
+                    {
+                        // Let the log line and the screen out first.
+                        Thread.Sleep(300);
+                        Xam.XamLoaderLaunchTitleEx(device + @"\updater\updater.xex", device + @"\updater", null, 0);
+                    });
+                    return;
+                }
+            }
+#endif
+            Restart();
         }
 
         private static bool IsPlacedLast(string relative)
@@ -608,24 +792,6 @@ namespace Silverdash360.Services
                 all = false;
             }
             return all;
-        }
-
-        private void WriteJournal(string journal, List<string> paths)
-        {
-            byte[] bytes = Encoding.UTF8.GetBytes(string.Join("\n", paths.ToArray()) + "\n" + JournalEnd + "\n");
-            try
-            {
-                using (Stream stream = files.CreateStream(journal))
-                {
-                    stream.Write(bytes, 0, bytes.Length);
-                }
-            }
-            catch (Exception)
-            {
-                // Half a list would have the next start place half a build.
-                Try(() => DeleteIfThere(journal), "deleting " + JournalName);
-                throw;
-            }
         }
 
         // The journal's paths; null for one that wasn't written to its end, or isn't a list of paths in the folder.
@@ -790,13 +956,16 @@ namespace Silverdash360.Services
                 {
                     return 0;
                 }
+                // Nor one the kit's updater has under way.
+                if (JobWaits)
+                {
+                    return 0;
+                }
                 if (files.Stat(folder + "/" + StageFolder) != null)
                 {
                     installer.DeleteTree(folder + "/" + StageFolder);
                 }
-                CleanUp(folder, 0);
-                DeleteRetired(folder);
-                RetireUnlisted(folder);
+                Settle(folder);
                 return 0;
             }, (r, e) =>
             {
@@ -812,6 +981,41 @@ namespace Silverdash360.Services
             });
         }
 
+        // Settles this version in, once (AppUpdater.Settle, told by updater\version): an older version's DLLs beside
+        // the host go into bak, and the version's planner (UpdatePlanner.cs) deletes what older releases left. After
+        // the start's own work, since it loads the planner. A step this run can't do is left for the next start,
+        // which has updater.xex do it (AtStart).
+        private void Settle(string folder)
+        {
+            if (Started == null || !Started.NeedsSettling || Settings.Get(SettleFailedSetting, "") == BuildInfo.Version)
+            {
+                return;
+            }
+            Thread.Sleep(20000);
+            SetKeep(folder);
+            Adk360.Platform.UpdateRun run = Adk360.Platform.AppUpdater.Settle(null, BuildInfo.Version);
+            if (run == null)
+            {
+                return;
+            }
+            // What the Silverlight builds' updater left.
+            CleanUp(folder, 0);
+            if (run.Finished)
+            {
+                Log.Write("Update: version {0} has settled in{1}: {2} steps", BuildInfo.Version,
+                          Started.From.Length > 0 ? " after " + Started.From : "", run.Steps);
+            }
+            else if (Adk360.Platform.AppUpdater.HandsOver)
+            {
+                Log.Write("Update: settling in stopped at step {0} of {1} ({2}); updater.xex does the rest at the next start",
+                          run.DoneBefore + run.DoneNow + 1, run.Steps, run.Error);
+            }
+            else
+            {
+                Failed(folder, true, false);
+            }
+        }
+
         private void CleanUp(string folder, int depth)
         {
             foreach (FileEntry entry in files.List(folder))
@@ -822,7 +1026,7 @@ namespace Silverdash360.Services
                     // Not the dashboard's data, a staged build or what an older one left, nor the plugins' and shells'
                     // folders, whose files are theirs to name.
                     if (depth < 2 && entry.Name != AppStorage.FolderName && entry.Name != AppFolder.StagingFolder &&
-                        entry.Name != RetiredFolder &&
+                        entry.Name != RetiredFolder && entry.Name != "updater" &&
                         !string.Equals(entry.Name, Plugins.PluginRegistry.FolderName, StringComparison.OrdinalIgnoreCase) &&
                         !string.Equals(entry.Name, Shells.ShellRegistry.PluginFolder, StringComparison.OrdinalIgnoreCase))
                     {
@@ -900,19 +1104,6 @@ namespace Silverdash360.Services
                 }
             }
             return lines;
-        }
-
-        private void DeleteRetired(string folder)
-        {
-            foreach (string[] retired in Retired)
-            {
-                string old = folder + "/" + retired[0];
-                if (files.Stat(old) != null && files.Stat(folder + "/" + retired[1]) != null)
-                {
-                    files.Delete(old, false);
-                    Log.Write("Update: deleted {0}, which {1} replaced", old, retired[1]);
-                }
-            }
         }
 
         private string Folder()
