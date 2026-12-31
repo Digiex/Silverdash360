@@ -439,9 +439,19 @@ namespace Silverdash360.Services
             };
         }
 
+        // Settling in and installing both write the updater's job and the staging folder: one at a time. An install
+        // waits for a settling under way to end, and once one has begun this run settles nothing more: the version
+        // it installs settles itself in.
+        private static readonly object settling = new object();
+        private static bool installing;
+
         // A new, empty staging folder.
         private string Stage(string folder)
         {
+            lock (settling)
+            {
+                installing = true;
+            }
             string stage = folder + "/" + StageFolder;
             // A swap cut short that the start couldn't put right still needs what's there.
             if (files.Stat(folder + "/" + JournalName) != null)
@@ -992,6 +1002,19 @@ namespace Silverdash360.Services
                 return;
             }
             Thread.Sleep(20000);
+            lock (settling)
+            {
+                if (installing)
+                {
+                    Log.Write("Update: an update is being installed; version {0} isn't settled in", BuildInfo.Version);
+                    return;
+                }
+                SettleNow(folder);
+            }
+        }
+
+        private void SettleNow(string folder)
+        {
             SetKeep(folder);
             Adk360.Platform.UpdateRun run = Adk360.Platform.AppUpdater.Settle(null, BuildInfo.Version);
             if (run == null)
