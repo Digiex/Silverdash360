@@ -161,7 +161,13 @@ namespace Silverdash360.Pages
         {
             stats.IsVisible = !stats.IsVisible;
             statsLast = 0;
+            statsPast.Clear();
         }
+
+        // The counts of the last seconds, oldest first. Frames a second are worked out over all of them: over the half
+        // second between two updates a steady 24 frames a second counts 12 frames or 13, and read 23.2 or 25.2.
+        private readonly System.Collections.Generic.Queue<(double At, MediaStats Stats)> statsPast = new System.Collections.Generic.Queue<(double, MediaStats)>();
+        private const double StatsSpanMs = 4000;
 
         private void UpdateStats(double now)
         {
@@ -198,12 +204,19 @@ namespace Silverdash360.Pages
                 text.AppendLine(Get("audio") + Rate(Long(d, "audio_bitrate"), " · "));
             }
             text.AppendLine((Get("container").Length > 0 ? Get("container") : player.Codecs) + Rate(Long(d, "bitrate"), " · ", " overall"));
+            while (statsPast.Count > 0 && (now - statsPast.Peek().At > StatsSpanMs || statsPast.Peek().Stats.FramesDecoded > s.FramesDecoded))
+            {
+                statsPast.Dequeue();
+            }
+            (double pastAt, MediaStats past) = statsPast.Count > 0 ? statsPast.Peek() : (statsLast - seconds * 1000, statsBefore);
+            statsPast.Enqueue((now, s));
+            double span = (now - pastAt) / 1000;
             if (seconds > 0)
             {
                 text.AppendLine(string.Format("Read: {0} now, {1:0.0} MB so far", Rate((read - readBefore) * 8 / seconds, ""), read / 1048576.0));
                 text.AppendLine(string.Format("Frames a second: {0:0.0} decoded, {1:0.0} shown, {2:0.0} dropped ({3} dropped in all)",
-                    (s.FramesDecoded - statsBefore.FramesDecoded) / seconds, (s.FramesShown - statsBefore.FramesShown) / seconds,
-                    (s.FramesDropped - statsBefore.FramesDropped) / seconds, s.FramesDropped));
+                    (s.FramesDecoded - past.FramesDecoded) / span, (s.FramesShown - past.FramesShown) / span,
+                    (s.FramesDropped - past.FramesDropped) / span, s.FramesDropped));
             }
             text.AppendLine(string.Format("Buffered: video {0} packets, {1:0.0} MB; audio {2} packets, {3:0.0} MB",
                 s.VideoPacketsQueued, Long(d, "video_queue_bytes") / 1048576.0, s.AudioPacketsQueued, Long(d, "audio_queue_bytes") / 1048576.0));
