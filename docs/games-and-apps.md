@@ -11,7 +11,7 @@ The **games** and **apps** sections are shelves of everything installed on the c
 
 ## What's listed
 
-- **Xbox 360 games**: installed discs, Games on Demand and Arcade, Indie and XNA games and demos.
+- **Xbox 360 games**: installed discs, Games on Demand and Arcade, Indie and XNA games and demos. A game kept one folder too deep is put in its title's own folder when the library is read, as below.
 - **Original Xbox games**, each one its own title: installed ones, and ones kept as a folder with a `default.xbe` in `Games` or a [scan folder](settings.md#scan-folders), such as `Games\OG\Halo`. A folder game is named by its `default.xbe`, and starts in the console's own original Xbox emulator, as the Xbox Dashboard starts a disc: it needs the emulator installed, and runs the games the emulator supports.
 - **Apps**, such as media apps, told apart from games by their title ID.
 - **Homebrew**: a `default.xex` in each folder of a drive's `Apps` and `Games` folders (`Hdd1`, `Usb0` to `Usb2`), and `.xex` files right in `Apps`. A folder of `Apps` without a `default.xex` starts from the `.xex` named after the folder, such as `Aurora\Aurora.xex`, or else from its only `.xex`; one with several and none named after it isn't listed. Each is named after its folder, unless a package or your profile names it, or you name it with [your own art](#your-own-art-and-details).
@@ -19,6 +19,8 @@ The **games** and **apps** sections are shelves of everything installed on the c
 - **Executables you added** in the [file browser](settings.md#file-browser) with Y, wherever they are, on the shelf you picked: **Games** or **Apps**. One already in `Apps` or `Games` moves to the shelf you picked. A `default.xex` is named after its folder, another `.xex` after itself, and either can have [your own art](#your-own-art-and-details) beside it.
 - **QuickBoot shortcuts** show as the app or game they start; a shortcut and the folder it starts are listed once.
 - **Titles with nothing to start**, such as a game with only saves or add-ons left, are hidden until you show them with the shelf's options.
+
+A Games on Demand or Arcade game is sometimes kept in a folder named for the game, one level under `Content\0000000000000000`, where the console's listing never looks. When the library is read, `Some Game\4D530919\00007000` is moved to `4D530919\00007000`, which is where the console keeps an installed game, so Silverdash360, the Xbox Dashboard and any other dashboard list it and start it. Where that title already has a folder, a part it doesn't have yet is moved in and what is already there stays. A package with no title folder of its own, `Some Game\00007000` or `Some Game\000D0000`, is filed under the title the package names, when every package in that folder names the same title. A folder left under a name that isn't one of those, such as a demo, stays where it is. **Refresh library** reads the library again, and a start does too.
 
 Silverdash360 keeps what it read, so it starts quickly. At a start it shows the library it saved and looks only for what starts games and apps, and for themes, as they come and go; a title's add-ons, updates and saves are listed again when you open its page. **Refresh library** in settings reads everything again.
 

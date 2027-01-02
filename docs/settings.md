@@ -133,6 +133,8 @@ Silverdash360 looks for games and apps in each drive's `Games` and `Apps` folder
 
 Each folder in it is then looked in as the ones in `Games` are: its `default.xex`, or for apps also the `.xex` named after the folder (`Aurora\Aurora.xex`), and listed with the games or the apps. Only the folders right inside it are looked in, not folders inside those. The library is read again at once, and a game already found elsewhere is listed once.
 
+A Games on Demand or Arcade package in a named folder under `Content\0000000000000000` isn't found by scanning that folder: the console reads those from the title's own folder. The library moves them there itself, as [Games and apps](games-and-apps.md#whats-listed) describes, the next time it reads the games. **Refresh library** does that read.
+
 **Scan folders** in settings lists the folders scanned, with **Add a folder** to go to the drives. Y on one in the list scans it for the other shelf, or **Stop scanning** takes its games out of the library; the files stay where they are. A folder on a USB drive that isn't plugged in shows as not connected and is looked in again when it's back.
 
 Original Xbox games kept as folders, with a `default.xbe` instead of a `default.xex`, are found the same way, so `Games\OG` can be scanned for games too.

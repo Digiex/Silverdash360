@@ -784,6 +784,21 @@ namespace Silverdash360.Services
                 }
             }
 
+            // Games kept one folder too deep aren't in the console's listing until
+            // the title folder sits directly in the shared content directory.
+            try
+            {
+                int lifted = NestedContent.Lift();
+                if (lifted > 0)
+                {
+                    Log.Write("Library: put {0} nested game folders where the console keeps its games", lifted);
+                }
+            }
+            catch (Exception liftError)
+            {
+                Log.Write("Library: nested game folders were left as they are: {0}", liftError.Message);
+            }
+
             Report(Strings.Get("Library.Service.LookingInFolders"), null);
             List<ExecutableItem> found = executables.Scan(knownExecutables, paceExecutable);
 
